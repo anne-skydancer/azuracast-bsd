@@ -219,6 +219,20 @@ pub struct AudioProcessingConfig {
     /// AutoDJ-sourced audio (`StationBackendConfiguration::
     /// post_processing_include_live`). Meaningless when `method == "none"`.
     pub include_live: bool,
+    /// Fork addition (no Liquidsoap equivalent): measure each AutoDJ
+    /// track's BS.1770 integrated loudness at prepare time and level it to
+    /// `track_loudness_target_lufs` with one static gain -- the actual
+    /// "every track at the same output level" mechanism (see
+    /// `loudness.rs`). Emitted by PHP whenever the station's audio
+    /// processing method is `nrj`, because equal levels is what that
+    /// switch's operators actually expect it to mean.
+    #[serde(default)]
+    pub normalize_tracks: bool,
+    /// Leveling target in LUFS. -14 is the de facto streaming loudness
+    /// (Spotify/YouTube's normalization reference); only meaningful when
+    /// `normalize_tracks` is true.
+    #[serde(default = "default_track_loudness_target_lufs")]
+    pub track_loudness_target_lufs: f64,
     /// Absolute path to the operator-installed `stereo_tool` CLI binary.
     /// Only present (and only meaningful) when `method == "stereo_tool"`.
     #[serde(default)]
@@ -234,11 +248,17 @@ pub struct AudioProcessingConfig {
     pub stereo_tool_license_key: Option<String>,
 }
 
+fn default_track_loudness_target_lufs() -> f64 {
+    -14.0
+}
+
 impl Default for AudioProcessingConfig {
     fn default() -> Self {
         Self {
             method: "none".to_string(),
             include_live: false,
+            normalize_tracks: false,
+            track_loudness_target_lufs: default_track_loudness_target_lufs(),
             stereo_tool_binary: None,
             stereo_tool_preset_path: None,
             stereo_tool_license_key: None,

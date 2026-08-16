@@ -94,7 +94,14 @@ mod tests {
             channels: 2,
             replaygain_track_gain_db: None,
         };
-        prepare_track(decoded, &annotations, false)
+        prepare_track(
+            decoded,
+            &annotations,
+            crate::prepare::PrepareConfig {
+                replaygain_enabled: false,
+                loudness_target_lufs: None,
+            },
+        )
     }
 
     #[test]

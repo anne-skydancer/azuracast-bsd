@@ -70,7 +70,7 @@ use crate::decode::{PIPELINE_CHANNELS, PIPELINE_SAMPLE_RATE};
 use crate::feedback::FeedbackDedup;
 use crate::harbor::LiveState;
 use crate::output::NowPlaying;
-use crate::prepare::PreparedTrack;
+use crate::prepare::{PrepareConfig, PreparedTrack};
 use crate::queue::TrackQueues;
 
 pub struct Pipeline {
@@ -83,7 +83,9 @@ pub struct Pipeline {
     /// Phase 4: shared live-DJ harbor state (`harbor.rs`) -- chunk source,
     /// readiness, and the to-live transition edge.
     live: Arc<LiveState>,
-    replaygain_enabled: bool,
+    /// Replaygain + per-track loudness-leveling knobs handed to
+    /// `prepare_track` for every fetched track -- see `PrepareConfig`.
+    prepare_cfg: PrepareConfig,
     fallback_file_path: Option<String>,
     crossfade_mode: CrossfadeMode,
     thresholds: CrossfadeThresholds,
@@ -106,9 +108,12 @@ pub struct Pipeline {
     art_url_base: String,
     /// Post-cutover audio post-processing (`nrj`/`stereo_tool`/none) -- see
     /// `audio_processing.rs`. One instance for the whole pipeline lifetime
-    /// (never reset per-track), since both `NrjProcessor`'s smoothed
-    /// gain/envelope state and `StereoToolProcessor`'s subprocess pipe need
-    /// continuity across track boundaries, exactly like `StreamClock`.
+    /// (never reset per-track), since both `NrjProcessor`'s AGC gain state
+    /// and `StereoToolProcessor`'s subprocess pipe need continuity across
+    /// track boundaries, exactly like `StreamClock`. (Liquidsoap's
+    /// `normalize` default `track_sensitive=true` would reset its gain per
+    /// track -- see `NrjProcessor`'s doc for why that deviation is
+    /// accepted.)
     audio_processor: AudioProcessor,
     /// Whether `audio_processor` applies to live-DJ chunks too, or only to
     /// AutoDJ-sourced audio (`StationBackendConfiguration::
@@ -136,7 +141,14 @@ impl Pipeline {
             queues,
             control,
             live,
-            replaygain_enabled: cfg.station.replaygain_enabled,
+            prepare_cfg: PrepareConfig {
+                replaygain_enabled: cfg.station.replaygain_enabled,
+                loudness_target_lufs: if cfg.audio_processing.normalize_tracks {
+                    Some(cfg.audio_processing.track_loudness_target_lufs)
+                } else {
+                    None
+                },
+            },
             fallback_file_path: cfg.paths.fallback_file_path.clone(),
             crossfade_mode: cfg.crossfade.mode(),
             thresholds: cfg.crossfade.thresholds(),
@@ -291,7 +303,7 @@ impl Pipeline {
         let client = Arc::clone(&self.client);
         let queues = Arc::clone(&self.queues);
         let live = Arc::clone(&self.live);
-        let replaygain = self.replaygain_enabled;
+        let prepare_cfg = self.prepare_cfg;
         let fallback = self.fallback_file_path.clone();
 
         tokio::spawn(async move {
@@ -299,7 +311,7 @@ impl Pipeline {
                 &client,
                 &queues,
                 Some(live.as_ref()),
-                replaygain,
+                prepare_cfg,
                 fallback.as_deref(),
             )
             .await

@@ -140,6 +140,15 @@ final class StreamEngine extends AbstractLocalAdapter implements BackendInterfac
         } elseif (AudioProcessingMethods::Nrj === $audioProcessingMethod) {
             $audioProcessingLines[] = 'method = "nrj"';
             $audioProcessingLines[] = 'include_live = ' . self::tomlBool($backendConfig->post_processing_include_live);
+
+            // What operators actually expect "normalization" to mean: every track at the same
+            // output level. The engine measures each decoded track's BS.1770 integrated loudness
+            // and levels it to the target with one static gain at prepare time (see
+            // engine/src/loudness.rs) -- deterministic and pump-free, something the historical
+            // Liquidsoap runtime chain never delivered. -14 LUFS is the de facto streaming
+            // loudness reference.
+            $audioProcessingLines[] = 'normalize_tracks = true';
+            $audioProcessingLines[] = 'track_loudness_target_lufs = -14.0';
         } else {
             $audioProcessingLines[] = 'method = "none"';
         }

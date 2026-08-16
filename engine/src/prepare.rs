@@ -11,6 +11,25 @@ use std::collections::HashMap;
 
 use crate::annotate::Annotations;
 use crate::decode::{parse_leading_float, DecodedTrack};
+use crate::loudness;
+
+/// Station-level knobs for `prepare_track`, threaded from `EngineConfig`
+/// through the pipeline/AutoDJ fetch path as one copyable value.
+#[derive(Debug, Clone, Copy)]
+pub struct PrepareConfig {
+    /// `station.replaygain_enabled` (SPEC.md A.1
+    /// `enable_replaygain_metadata`): apply annotation/tag replaygain.
+    /// Skipped for a track that per-track loudness leveling already
+    /// handled -- two different loudness references applied together
+    /// would *de*-normalize the stream.
+    pub replaygain_enabled: bool,
+    /// `audio_processing.normalize_tracks`: measure each track's BS.1770
+    /// integrated loudness and level it to this target (LUFS) with one
+    /// static gain -- see `loudness.rs` for why this is the engine's real
+    /// "same output level for every track" mechanism. `None` = feature
+    /// off.
+    pub loudness_target_lufs: Option<f64>,
+}
 
 /// The subset of annotation-derived metadata `feedback` (SPEC.md C.6) and
 /// jingle-mode suppression (C.7 #2) care about.
@@ -119,12 +138,27 @@ pub struct PreparedTrack {
     pub is_live: bool,
 }
 
-/// Applies branch-1 autocue trim, `liq_amplify`, and (if enabled)
-/// replaygain to a freshly-decoded track.
+/// Applies branch-1 autocue trim, per-track loudness leveling (if
+/// enabled), `liq_amplify`, and (if enabled, and only when leveling didn't
+/// run) replaygain to a freshly-decoded track.
+///
+/// Gain-stage order and precedence:
+/// 1. Autocue trim first, so loudness is measured on the audio that will
+///    actually play.
+/// 2. Loudness leveling (`loudness_target_lufs`): one static gain to the
+///    station target, computed from the whole decoded track.
+/// 3. `liq_amplify` (the media manager's per-track "Amplify" field):
+///    applied ON TOP of leveling as a deliberate operator offset --
+///    "this track, N dB relative to normal" -- not silenced by it.
+/// 4. Replaygain: only when leveling didn't run (either disabled or the
+///    track was unmeasurable). RG tags reference a different loudness
+///    target (-18 LUFS), so mixing RG-leveled and target-leveled tracks
+///    in one stream would reintroduce exactly the level differences
+///    normalization exists to remove.
 pub fn prepare_track(
     mut decoded: DecodedTrack,
     annotations: &Annotations,
-    replaygain_enabled: bool,
+    prepare_cfg: PrepareConfig,
 ) -> PreparedTrack {
     let channels = decoded.channels as usize;
     let sample_rate = decoded.sample_rate as f64;
@@ -160,13 +194,39 @@ pub fn prepare_track(
             .map(|s| (s - cue_in).max(0.0));
     }
 
+    // Per-track loudness leveling -- see this function's doc for the
+    // gain-stage order/precedence rationale, and `loudness.rs` for the
+    // measurement itself.
+    let mut leveled = false;
+    if let Some(target) = prepare_cfg.loudness_target_lufs {
+        match loudness::leveling_gain_db(
+            &decoded.samples,
+            decoded.channels,
+            decoded.sample_rate,
+            target,
+        ) {
+            Some(gain_db) => {
+                tracing::debug!(
+                    "loudness leveling: applying {gain_db:+.2} dB toward {target} LUFS"
+                );
+                apply_linear_gain(&mut decoded.samples, db_to_linear(gain_db));
+                leveled = true;
+            }
+            None => {
+                tracing::debug!(
+                    "loudness leveling: track unmeasurable (too short/silent); left untouched"
+                );
+            }
+        }
+    }
+
     if let Some(amplify_str) = annotations.get("liq_amplify") {
         if let Some(db) = parse_leading_float(amplify_str) {
             apply_linear_gain(&mut decoded.samples, db_to_linear(db));
         }
     }
 
-    if replaygain_enabled {
+    if prepare_cfg.replaygain_enabled && !leveled {
         // Prefer an explicit annotation over the file's own tag, per the
         // task's stated preference order.
         let rg_db = annotations
@@ -243,6 +303,113 @@ fn apply_linear_gain(samples: &mut [f32], gain: f32) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::annotate::parse_annotated_uri;
+    use crate::decode::{PIPELINE_CHANNELS, PIPELINE_SAMPLE_RATE};
+
+    fn decoded_stereo_sine(amp_dbfs: f64, secs: f64) -> DecodedTrack {
+        let amp = 10f64.powf(amp_dbfs / 20.0);
+        let frames = (secs * PIPELINE_SAMPLE_RATE as f64) as usize;
+        let mut samples = Vec::with_capacity(frames * 2);
+        for n in 0..frames {
+            let s = (amp
+                * (2.0 * std::f64::consts::PI * 997.0 * n as f64 / PIPELINE_SAMPLE_RATE as f64)
+                    .sin()) as f32;
+            samples.push(s);
+            samples.push(s);
+        }
+        DecodedTrack {
+            samples,
+            sample_rate: PIPELINE_SAMPLE_RATE,
+            channels: PIPELINE_CHANNELS,
+            replaygain_track_gain_db: None,
+        }
+    }
+
+    fn peak(samples: &[f32]) -> f32 {
+        samples.iter().fold(0.0f32, |acc, s| acc.max(s.abs()))
+    }
+
+    const LEVELING_ON: PrepareConfig = PrepareConfig {
+        replaygain_enabled: false,
+        loudness_target_lufs: Some(-14.0),
+    };
+
+    #[test]
+    fn leveling_brings_a_quiet_track_up_to_target() {
+        // A -23 LUFS track leveled to -14 LUFS gains ~+9 dB (x2.82): peak
+        // moves from ~0.0708 to ~0.20.
+        let decoded = decoded_stereo_sine(-23.0, 5.0);
+        let track = prepare_track(decoded, &parse_annotated_uri("test.mp3"), LEVELING_ON);
+        let p = peak(&track.decoded.samples);
+        assert!(
+            (0.18..=0.22).contains(&p),
+            "expected ~+9 dB leveling toward -14 LUFS, got peak {p}"
+        );
+    }
+
+    #[test]
+    fn leveling_brings_a_hot_track_down_to_target() {
+        // A -8 LUFS track leveled to -14 LUFS is cut ~-6 dB (x0.5): peak
+        // moves from ~0.398 to ~0.20.
+        let decoded = decoded_stereo_sine(-8.0, 5.0);
+        let track = prepare_track(decoded, &parse_annotated_uri("test.mp3"), LEVELING_ON);
+        let p = peak(&track.decoded.samples);
+        assert!(
+            (0.18..=0.22).contains(&p),
+            "expected ~-6 dB leveling toward -14 LUFS, got peak {p}"
+        );
+    }
+
+    #[test]
+    fn replaygain_is_skipped_when_leveling_ran() {
+        // The file carries an (absurd) +20 dB replaygain tag; with leveling
+        // active AND replaygain enabled, only the leveling gain may apply --
+        // stacking both would blow the track ~x10 past the target.
+        let mut decoded = decoded_stereo_sine(-23.0, 5.0);
+        decoded.replaygain_track_gain_db = Some(20.0);
+        let cfg = PrepareConfig {
+            replaygain_enabled: true,
+            loudness_target_lufs: Some(-14.0),
+        };
+        let track = prepare_track(decoded, &parse_annotated_uri("test.mp3"), cfg);
+        let p = peak(&track.decoded.samples);
+        assert!(
+            (0.18..=0.22).contains(&p),
+            "expected leveling only (peak ~0.20), got peak {p} -- replaygain was stacked on top"
+        );
+    }
+
+    #[test]
+    fn replaygain_still_applies_when_track_is_unmeasurable() {
+        // 200ms is below one 400ms gating block: leveling can't measure it,
+        // so the pre-existing replaygain path takes over (+6 dB = x2).
+        let mut decoded = decoded_stereo_sine(-23.0, 0.2);
+        decoded.replaygain_track_gain_db = Some(6.0);
+        let before = peak(&decoded.samples);
+        let cfg = PrepareConfig {
+            replaygain_enabled: true,
+            loudness_target_lufs: Some(-14.0),
+        };
+        let track = prepare_track(decoded, &parse_annotated_uri("test.mp3"), cfg);
+        let p = peak(&track.decoded.samples);
+        assert!(
+            (p / before - 2.0).abs() < 0.05,
+            "expected replaygain fallback (+6 dB), got peak ratio {}",
+            p / before
+        );
+    }
+
+    #[test]
+    fn leveling_off_leaves_gain_untouched() {
+        let decoded = decoded_stereo_sine(-23.0, 5.0);
+        let before = peak(&decoded.samples);
+        let cfg = PrepareConfig {
+            replaygain_enabled: false,
+            loudness_target_lufs: None,
+        };
+        let track = prepare_track(decoded, &parse_annotated_uri("test.mp3"), cfg);
+        assert_eq!(peak(&track.decoded.samples), before);
+    }
 
     #[test]
     fn apply_overrides_wins_over_existing_values() {

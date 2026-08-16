@@ -9,6 +9,7 @@ mod decode;
 mod feedback;
 mod harbor;
 mod hls;
+mod loudness;
 mod media;
 mod output;
 mod pipeline;

@@ -12,7 +12,7 @@ use crate::callbacks::CallbackClient;
 use crate::decode::decode_to_pcm;
 use crate::harbor::LiveState;
 use crate::media::resolve_media;
-use crate::prepare::{prepare_fallback_track, prepare_track, PreparedTrack};
+use crate::prepare::{prepare_fallback_track, prepare_track, PrepareConfig, PreparedTrack};
 use crate::queue::TrackQueues;
 
 /// SPEC.md C.3: `retry_delay=10.` -- fixed, not station-configurable.
@@ -34,12 +34,12 @@ pub async fn fetch_next_track(
     client: &CallbackClient,
     queues: &TrackQueues,
     live: Option<&LiveState>,
-    replaygain_enabled: bool,
+    prepare_cfg: PrepareConfig,
     fallback_file_path: Option<&str>,
 ) -> PreparedTrack {
     loop {
         if let Some(uri) = queues.pop_interrupting() {
-            match resolve_and_prepare(client, &uri, replaygain_enabled).await {
+            match resolve_and_prepare(client, &uri, prepare_cfg).await {
                 Ok(track) => return track,
                 Err(e) => {
                     tracing::warn!("failed to prepare interrupting-queue track '{uri}' (skipping): {e}");
@@ -59,7 +59,7 @@ pub async fn fetch_next_track(
         }
 
         if let Some(uri) = queues.pop_requests() {
-            match resolve_and_prepare(client, &uri, replaygain_enabled).await {
+            match resolve_and_prepare(client, &uri, prepare_cfg).await {
                 Ok(track) => return track,
                 Err(e) => {
                     tracing::warn!("failed to prepare queued track '{uri}' (skipping): {e}");
@@ -69,7 +69,7 @@ pub async fn fetch_next_track(
         }
 
         match client.call_nextsong().await {
-            Ok(resp) => match resolve_and_prepare(client, &resp.uri, replaygain_enabled).await {
+            Ok(resp) => match resolve_and_prepare(client, &resp.uri, prepare_cfg).await {
                 Ok(track) => return track,
                 Err(e) => {
                     tracing::warn!(
@@ -112,7 +112,7 @@ pub async fn fetch_next_track(
 async fn resolve_and_prepare(
     client: &CallbackClient,
     uri: &str,
-    replaygain_enabled: bool,
+    prepare_cfg: PrepareConfig,
 ) -> Result<PreparedTrack, String> {
     let annotations = parse_annotated_uri(uri);
     if annotations.is_empty() {
@@ -128,7 +128,7 @@ async fn resolve_and_prepare(
     let decode_result = decode_to_pcm(&resolved.local_path);
     resolved.cleanup();
     let decoded = decode_result?;
-    Ok(prepare_track(decoded, &annotations, replaygain_enabled))
+    Ok(prepare_track(decoded, &annotations, prepare_cfg))
 }
 
 /// A silence-filled `PreparedTrack` of the given duration. Tagged
