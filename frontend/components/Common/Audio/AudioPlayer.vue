@@ -42,6 +42,40 @@ watch(isMuted, (newMuted) => {
     }
 });
 
+/*
+ * Pre-generated now-playing payloads (the static JSON and Centrifugo SSE
+ * pushes the public player consumes) bake stream URLs in with the system
+ * base URL's scheme at generation time. When the page itself is served over
+ * HTTPS but the payload says http://, browsers hard-block hls.js's
+ * manifest/segment XHRs as active mixed content, so HLS dies silently on
+ * the public page -- while plain <audio> mounts keep playing, because
+ * browsers auto-upgrade media-element URLs. (The admin profile panel never
+ * hits this: its URLs resolve during the HTTPS API request itself.) Mirror
+ * the browser's own auto-upgrade here, but only for the host that served
+ * this page -- its reverse proxy demonstrably speaks HTTPS, whereas foreign
+ * hosts (e.g. remote relays) get no such guarantee and are left untouched.
+ */
+const upgradeInsecureStreamUrl = (url: string): string => {
+    if (window.location.protocol !== "https:") {
+        return url;
+    }
+
+    try {
+        const parsed = new URL(url, window.location.href);
+        if (
+            parsed.protocol === "http:" &&
+            parsed.hostname === window.location.hostname
+        ) {
+            parsed.protocol = "https:";
+            return parsed.toString();
+        }
+    } catch {
+        // Not parseable as a URL: hand it to the media stack unchanged.
+    }
+
+    return url;
+};
+
 const stop = () => {
     if ($audio.value !== null) {
         $audio.value.pause();
@@ -112,22 +146,24 @@ const play = () => {
         $audio.value.muted = isMuted.value;
 
         if (current.value.url !== null) {
+            const streamUrl = upgradeInsecureStreamUrl(current.value.url);
+
             if (current.value.isHls) {
                 // HLS playback support
                 if (Hls.isSupported()) {
                     hls.value = new Hls();
-                    hls.value.loadSource(current.value.url);
+                    hls.value.loadSource(streamUrl);
                     hls.value.attachMedia($audio.value);
                 } else if (
                     $audio.value.canPlayType("application/vnd.apple.mpegurl")
                 ) {
-                    $audio.value.src = current.value.url;
+                    $audio.value.src = streamUrl;
                 } else {
                     console.log("Your browser does not support HLS.");
                 }
             } else {
                 // Standard streams
-                $audio.value.src = current.value.url;
+                $audio.value.src = streamUrl;
 
                 // Firefox caches the downloaded stream, this causes playback issues.
                 // Giving the browser a new url on each start bypasses the old cache/buffer
