@@ -102,105 +102,142 @@ impl AudioProcessor {
 }
 
 // --- nrj: normalize + compress ---------------------------------------------
+//
+// The historical chain (upstream ConfigWriter::writePostProcessingSection,
+// verified verbatim against AzuraCast main):
+//
+//     radio = normalize(target = 0., window = 0.03, gain_min = -16., gain_max = 0., radio)
+//     radio = compress.exponential(radio, mu = 1.0)
+//
+// against Liquidsoap 2.x, whose actual operators (verified against the
+// Liquidsoap source, not the docs) are:
+//
+// - `normalize` (src/libs/audio.liq): a windowed-RMS AGC updated once per
+//   output frame. Where `v` is the current linear gain: if `rms >=
+//   threshold` (default -40 dB), `v += k * (target/rms - v)` with `k = 1 -
+//   exp(-frame_duration / tau)`, `tau` being `up` (default 10s) when the
+//   gain needs to rise and `down` (default 0.1s) when it needs to fall;
+//   then clamp `v` to `[gain_min, gain_max]`. Below `threshold` the gain is
+//   FROZEN (silence is never chased). With the historical parameters
+//   (target 0 dBFS RMS, gain clamped to [-16 dB, 0 dB] i.e. attenuate-only)
+//   this is a protective attenuator: unity gain for all real-world program
+//   material, engaging only when the 30ms RMS climbs above full scale.
+//
+// - `compress.exponential` (src/core/operators/compress_exp.ml): a
+//   MEMORYLESS per-sample waveshaper, `sign(x) * (1 - (1 - |x|)^mu)`. It
+//   has no envelope, no state, and no time constant -- `mu` is a
+//   dimensionless companding exponent. At the historical chain's `mu =
+//   1.0` the curve is exactly the identity function.
+//
+// The first implementation of this module got `compress.exponential`
+// structurally wrong: it modeled it as an envelope follower with `mu`
+// misread as a 1-second time constant, applying `1/envelope` gain whenever
+// tracked chunk peaks exceeded unity. Crossfade transition mixes (two
+// faded sources summed, per crossfade.rs) routinely peak above 1.0, so
+// every crossfade tripped it into ducking the whole stream by several dB
+// and recovering over seconds -- audible pumping ("normalization is
+// broken" on a real station) that the real chain never produces.
 
-/// Target RMS level for the normalizer, in dBFS. Matches the historical
-/// `.liq` call's `target = 0.` exactly.
+/// Target RMS level for the normalizer, in dBFS (`target = 0.`).
 const NRJ_TARGET_DB: f64 = 0.0;
-/// RMS analysis window. Matches `window = 0.03` exactly.
+/// RMS analysis window (`window = 0.03`).
 const NRJ_WINDOW_SECS: f64 = 0.03;
-/// Gain range: attenuate-only (never boosts above unity), matching
-/// `gain_min = -16.` / `gain_max = 0.` exactly.
+/// Gain range: attenuate-only, never boosts above unity (`gain_min = -16.`
+/// / `gain_max = 0.`).
 const NRJ_GAIN_MIN_DB: f64 = -16.0;
 const NRJ_GAIN_MAX_DB: f64 = 0.0;
-/// Compressor envelope time constant. Matches `compress.exponential(mu =
-/// 1.0)` exactly.
-const NRJ_COMPRESSOR_MU_SECS: f64 = 1.0;
-/// How fast the normalizer's smoothed gain chases its instantaneous target.
-/// **Not extracted from anywhere** -- Liquidsoap's own internal gain-change
-/// smoothing for `normalize` isn't part of the public parameters the
-/// historical `.liq` call passed (it didn't override `up`/`down`, so used
-/// Liquidsoap's own defaults, which aren't available to verify here). This
-/// value is this implementation's own reasonable choice: fast enough to
-/// track real loudness changes, slow enough not to audibly "pump" on
-/// individual transients.
-const NRJ_GAIN_SMOOTH_SECS: f64 = 0.05;
-/// Floor for `linear_to_db` to avoid `log10(0)`; anything this quiet is
-/// treated as silence for gain-computation purposes.
-const SILENCE_FLOOR_DB: f64 = -90.0;
-
-fn linear_to_db(linear: f64) -> f64 {
-    if linear <= 0.0 {
-        return SILENCE_FLOOR_DB;
-    }
-    (20.0 * linear.log10()).max(SILENCE_FLOOR_DB)
-}
+/// Liquidsoap `normalize` defaults the historical call did not override:
+/// characteristic time for the gain to rise (`up`), to fall (`down`), and
+/// the RMS floor below which the gain is frozen entirely (`threshold`).
+const NRJ_UP_SECS: f64 = 10.0;
+const NRJ_DOWN_SECS: f64 = 0.1;
+const NRJ_THRESHOLD_DB: f64 = -40.0;
+/// `compress.exponential`'s `mu`: a dimensionless companding exponent (NOT
+/// a time constant -- see this section's header comment). The historical
+/// chain pins it at 1.0, which makes the curve the identity; the general
+/// formula is still implemented (and tested) so the constant stays an
+/// honest knob rather than dead configuration.
+const NRJ_COMPRESS_MU: f32 = 1.0;
 
 fn db_to_linear(db: f64) -> f64 {
     10f64.powf(db / 20.0)
 }
 
-/// Pure: the instantaneous (unsmoothed) gain in dB that would bring
-/// `rms_linear` to `target_db`, clamped to `[gain_min_db, gain_max_db]`.
-fn nrj_target_gain_db(rms_linear: f64, target_db: f64, gain_min_db: f64, gain_max_db: f64) -> f64 {
-    let rms_db = linear_to_db(rms_linear);
-    (target_db - rms_db).clamp(gain_min_db, gain_max_db)
-}
-
-/// Pure: one step of one-pole smoothing from `previous` toward `target`,
-/// given a per-step coefficient `alpha` (see `one_pole_alpha`).
-fn smooth_toward(previous: f64, target: f64, alpha: f64) -> f64 {
-    previous + (target - previous) * (1.0 - alpha)
-}
-
-/// Pure: the one-pole IIR coefficient for time constant `tau_secs`,
-/// evaluated once per `frames_per_step` frames at `sample_rate` (so a
-/// per-chunk update passes the chunk's own frame count, not `1`).
-fn one_pole_alpha(tau_secs: f64, sample_rate: u32, frames_per_step: usize) -> f64 {
-    if tau_secs <= 0.0 || sample_rate == 0 {
-        return 0.0;
+/// Pure: one Liquidsoap-`normalize` gain update covering `dt_secs` of
+/// audio. `gain` is the current LINEAR gain `v`; returns the new one.
+/// Mirrors audio.liq's `update()` exactly (see the section header
+/// comment): freeze below threshold, one-pole step toward `target/rms`
+/// with `up`/`down` asymmetry, clamp to the gain range.
+fn nrj_gain_update(gain: f64, rms: f64, dt_secs: f64) -> f64 {
+    let target = db_to_linear(NRJ_TARGET_DB);
+    let threshold = db_to_linear(NRJ_THRESHOLD_DB);
+    if rms < threshold {
+        return gain;
     }
-    let dt = frames_per_step as f64 / sample_rate as f64;
-    (-dt / tau_secs).exp()
-}
-
-/// Pure: one envelope-follower step -- `alpha`-smoothed toward
-/// `chunk_peak_abs` (see `compressor_gain` for how this becomes a gain).
-fn compressor_envelope_step(previous_envelope: f64, chunk_peak_abs: f64, alpha: f64) -> f64 {
-    smooth_toward(previous_envelope, chunk_peak_abs.max(0.0), alpha)
-}
-
-/// Pure: attenuate-only gain from a tracked envelope -- reduces gain when
-/// the envelope exceeds unity (0 dBFS), never boosts quiet signal. This is
-/// what makes it a compressor/limiter rather than a second normalizer.
-fn compressor_gain(envelope: f64) -> f64 {
-    if envelope > 1.0 {
-        1.0 / envelope
+    let tau = if gain * rms <= target {
+        NRJ_UP_SECS
     } else {
-        1.0
-    }
+        NRJ_DOWN_SECS
+    };
+    let k = 1.0 - (-dt_secs / tau).exp();
+    let next = gain + k * ((target / rms) - gain);
+    next.clamp(db_to_linear(NRJ_GAIN_MIN_DB), db_to_linear(NRJ_GAIN_MAX_DB))
 }
 
-/// Normalize (RMS-window automatic gain, attenuate-only) followed by a
-/// single-pole "exponential" envelope-follower compressor/limiter -- the
-/// *shape* of Liquidsoap's historical `normalize(target=0., window=0.03,
-/// gain_min=-16., gain_max=0.)` + `compress.exponential(mu=1.0)` chain (see
-/// this module's doc and SPEC.md's extracted `writePostProcessingSection`).
+/// Pure: Liquidsoap's `compress.exponential` transfer curve, `sign(x) *
+/// (1 - (1 - |x|)^mu)`, applied per sample with no state. At `mu = 1.0`
+/// this is exactly `x`. Samples with `|x| >= 1` pass through unchanged:
+/// the OCaml original's `(1 - |x|)^mu` goes NaN there for non-integral
+/// `mu` (a flaw it genuinely has), and at the one shipped value `mu =
+/// 1.0` passthrough IS the original's behavior -- so this is bit-faithful
+/// where it matters and NaN-free everywhere.
+fn compress_exponential(x: f32, mu: f32) -> f32 {
+    let ax = x.abs();
+    if ax >= 1.0 {
+        return x;
+    }
+    let sign = if x < 0.0 { -1.0f32 } else { 1.0f32 };
+    sign * (1.0 - (1.0 - ax).powf(mu))
+}
+
+/// Faithful port of the historical `normalize(target=0., window=0.03,
+/// gain_min=-16., gain_max=0.)` + `compress.exponential(mu=1.0)` chain --
+/// see this section's header comment for the verified semantics of both
+/// operators. Net audible effect, matching real Liquidsoap: unity
+/// passthrough for normal program material, with the normalizer engaging
+/// only as a protective attenuator when the 30ms RMS climbs above full
+/// scale. It never ducks crossfade transients (the compressor stage is
+/// memoryless) and never chases silence (the -40 dB threshold freeze).
 ///
-/// **Not a bit-exact port.** What's preserved exactly: the target level (0
-/// dBFS RMS), the analysis window (30ms), the gain range (attenuate-only,
-/// -16dB to 0dB), and the compressor's time constant (mu = 1.0s). The
-/// normalizer's gain-smoothing rate (`NRJ_GAIN_SMOOTH_SECS`) is this
-/// implementation's own choice -- see that constant's doc.
+/// **Known deviations, all analysis-cadence, none audible:**
+/// - Liquidsoap updates the AGC gain once per output frame (~40ms);
+///   this updates once per pipeline chunk (~100ms) with the same
+///   time-constant math (the one-pole step is computed from the actual
+///   `dt`, so cadence doesn't change the trajectory), and applies the
+///   result as a per-sample linear ramp from the previous chunk's gain
+///   (Liquidsoap steps its gain discretely per frame; ramping is strictly
+///   smoother, kept from the earlier stepped-fade fix).
+/// - Liquidsoap's `window=0.03` feeds `rms.smooth`; this keeps an exact
+///   30ms sliding window rather than a smoothed estimator.
+/// - `normalize(track_sensitive=true)` (the default) resets its gain to
+///   unity at every track boundary; the pipeline deliberately never
+///   resets this processor (see `Pipeline::audio_processor`'s doc). The
+///   difference is only observable after material hot enough to have
+///   engaged the attenuator at all (30ms RMS above 0 dBFS), where the
+///   engine releases over ~10s instead of snapping to unity at the next
+///   track -- accepted rather than plumbing a per-track reset through
+///   the pipeline for a state that is pinned at unity for real content.
 pub struct NrjProcessor {
     sample_rate: u32,
     window_frames: usize,
     window: std::collections::VecDeque<f64>,
     window_sum_sq: f64,
-    gain_db: f64,
-    envelope: f64,
-    /// The total (normalize × compress) gain actually applied at the END
-    /// of the previous chunk -- the starting point for this chunk's
-    /// per-sample gain ramp (see `process`'s doc for why ramping exists).
+    /// The normalizer's current LINEAR gain (`v` in audio.liq's
+    /// `normalize`). Clamped to `[lin(NRJ_GAIN_MIN_DB), lin(NRJ_GAIN_MAX_DB)]`.
+    gain: f64,
+    /// The normalize gain actually applied at the END of the previous
+    /// chunk -- the starting point for this chunk's per-sample gain ramp
+    /// (see `process`'s doc for why ramping exists).
     applied_gain: f32,
 }
 
@@ -212,25 +249,23 @@ impl NrjProcessor {
             window_frames,
             window: std::collections::VecDeque::with_capacity(window_frames),
             window_sum_sq: 0.0,
-            // Start at unity (no attenuation) rather than `gain_min`, so
-            // playback doesn't open unexpectedly quiet before the RMS
-            // window has filled.
-            gain_db: NRJ_GAIN_MAX_DB,
-            envelope: 0.0,
+            // Liquidsoap's `normalize` initializes `v = 1.` (unity) --
+            // with an attenuate-only gain range that's also `gain_max`, so
+            // playback opens transparent rather than unexpectedly quiet.
+            gain: 1.0,
             applied_gain: 1.0,
         }
     }
 
     /// Applies normalize+compress to `samples` (interleaved stereo `f32`)
-    /// in place. Gain is ANALYZED once per chunk (aggregate RMS/peak) but
-    /// APPLIED as a per-sample linear ramp from the previous chunk's final
-    /// gain to this chunk's computed gain. The earlier uniform-per-chunk
+    /// in place. The AGC gain is ANALYZED once per chunk (sliding-window
+    /// RMS) but APPLIED as a per-sample linear ramp from the previous
+    /// chunk's final gain to this chunk's computed gain: uniform-per-chunk
     /// application produced an audible ~10-steps/second gain staircase
-    /// whenever the level swept quickly -- confirmed live as "fade-in is
-    /// in steps" on a real station: a fade is exactly the stimulus that
-    /// makes the AGC chase hard, so consecutive 100ms chunks landed on
-    /// audibly different gains. Ramping keeps the cheap chunk-level
-    /// analysis while making the applied gain continuous.
+    /// whenever the gain moved -- confirmed live as "fade-in is in steps"
+    /// on a real station. The compressor stage is a per-sample memoryless
+    /// curve (identity at the shipped `mu = 1.0`) applied after the gain,
+    /// matching the historical chain's operator order.
     pub fn process(&mut self, samples: &mut [f32]) {
         if samples.is_empty() {
             return;
@@ -257,32 +292,22 @@ impl NrjProcessor {
             (self.window_sum_sq / self.window.len() as f64).max(0.0).sqrt()
         };
 
-        let target_gain_db =
-            nrj_target_gain_db(rms, NRJ_TARGET_DB, NRJ_GAIN_MIN_DB, NRJ_GAIN_MAX_DB);
-        let gain_alpha = one_pole_alpha(NRJ_GAIN_SMOOTH_SECS, self.sample_rate, frames);
-        self.gain_db = smooth_toward(self.gain_db, target_gain_db, gain_alpha);
-        let normalize_gain = db_to_linear(self.gain_db);
-
-        let mut chunk_peak = 0.0f64;
-        for s in samples.iter() {
-            chunk_peak = chunk_peak.max(((*s as f64) * normalize_gain).abs());
-        }
-
-        let comp_alpha = one_pole_alpha(NRJ_COMPRESSOR_MU_SECS, self.sample_rate, frames);
-        self.envelope = compressor_envelope_step(self.envelope, chunk_peak, comp_alpha);
-        let total_gain = (normalize_gain * compressor_gain(self.envelope)) as f32;
+        let dt_secs = frames as f64 / self.sample_rate as f64;
+        self.gain = nrj_gain_update(self.gain, rms, dt_secs);
+        let normalize_gain = self.gain as f32;
 
         // Per-sample ramp from last chunk's final gain to this chunk's
-        // target -- see this method's doc.
+        // target, then the memoryless compress curve -- see this method's
+        // doc.
         let start_gain = self.applied_gain;
-        let step = (total_gain - start_gain) / frames as f32;
+        let step = (normalize_gain - start_gain) / frames as f32;
         for (f, frame) in samples.chunks_exact_mut(channels).enumerate() {
             let g = start_gain + step * (f + 1) as f32;
             for s in frame.iter_mut() {
-                *s *= g;
+                *s = compress_exponential(*s * g, NRJ_COMPRESS_MU);
             }
         }
-        self.applied_gain = total_gain;
+        self.applied_gain = normalize_gain;
     }
 }
 
@@ -418,94 +443,105 @@ mod tests {
     // --- pure gain-math functions -------------------------------------
 
     #[test]
-    fn linear_to_db_and_back_round_trip() {
-        let db = linear_to_db(0.5);
-        let back = db_to_linear(db);
-        assert!((back - 0.5).abs() < 1e-9);
+    fn compress_exponential_is_exactly_identity_at_mu_one() {
+        // The shipped chain's `mu = 1.0` makes the curve `sign(x) * (1 -
+        // (1 - |x|))` = x. IEEE `pow(x, 1.0)` returns x exactly, so this
+        // holds bit-for-bit, in and out of the [-1, 1] range.
+        for x in [0.0f32, 0.25, -0.5, 0.999, -0.999, 1.0, -1.0, 1.5, -2.0] {
+            assert_eq!(compress_exponential(x, 1.0), x);
+        }
     }
 
     #[test]
-    fn linear_to_db_of_zero_hits_floor_not_negative_infinity() {
-        assert_eq!(linear_to_db(0.0), SILENCE_FLOOR_DB);
+    fn compress_exponential_mu_two_matches_the_formula() {
+        // f(x) = sign(x) * (1 - (1 - |x|)^2): f(0.5) = 1 - 0.25 = 0.75.
+        assert!((compress_exponential(0.5, 2.0) - 0.75).abs() < 1e-6);
+        assert!((compress_exponential(-0.5, 2.0) + 0.75).abs() < 1e-6);
+        // Preserves the endpoints: f(0) = 0, f(1) = 1.
+        assert_eq!(compress_exponential(0.0, 2.0), 0.0);
+        assert_eq!(compress_exponential(1.0, 2.0), 1.0);
     }
 
     #[test]
-    fn nrj_target_gain_clamps_loud_signal_to_gain_min() {
-        // A signal at 0dBFS RMS (linear 1.0) is already at target, so with
-        // no headroom needed the gain should clamp to 0dB (gain_max), not
-        // demand attenuation below it incorrectly.
-        let g = nrj_target_gain_db(1.0, NRJ_TARGET_DB, NRJ_GAIN_MIN_DB, NRJ_GAIN_MAX_DB);
-        assert_eq!(g, 0.0);
+    fn compress_exponential_out_of_range_samples_pass_through_nan_free() {
+        // |x| >= 1 with non-integral mu would NaN through powf's
+        // negative base; the guard passes such samples through instead.
+        let y = compress_exponential(1.5, 2.5);
+        assert_eq!(y, 1.5);
+        assert!(!compress_exponential(-1.2, 0.7).is_nan());
     }
 
     #[test]
-    fn nrj_target_gain_never_exceeds_gain_max_for_quiet_signal() {
-        // A very quiet signal would mathematically need a large *positive*
-        // gain to reach 0dBFS target -- but gain_max=0dB means "never
-        // boost," so it should clamp to 0dB, not amplify.
-        let g = nrj_target_gain_db(0.001, NRJ_TARGET_DB, NRJ_GAIN_MIN_DB, NRJ_GAIN_MAX_DB);
-        assert_eq!(g, NRJ_GAIN_MAX_DB);
+    fn nrj_gain_update_is_frozen_below_the_rms_threshold() {
+        // Liquidsoap freezes the AGC below threshold (-40 dB RMS) rather
+        // than chasing silence: an attenuated gain must stay put through
+        // quiet passages, not creep anywhere.
+        let attenuated = 0.5;
+        let next = nrj_gain_update(attenuated, 0.001, 0.1);
+        assert_eq!(next, attenuated);
     }
 
     #[test]
-    fn nrj_target_gain_clamps_to_gain_min_for_extremely_loud_signal() {
-        // linear_to_db(10.0) = 20dB, well above the 16dB attenuation range,
-        // so the demanded gain should clamp at gain_min rather than go
-        // further negative.
-        let g = nrj_target_gain_db(10.0, NRJ_TARGET_DB, NRJ_GAIN_MIN_DB, NRJ_GAIN_MAX_DB);
-        assert_eq!(g, NRJ_GAIN_MIN_DB);
+    fn nrj_gain_update_never_boosts_above_unity() {
+        // Quiet-but-audible signal demands a big positive gain toward the
+        // 0 dBFS RMS target, but gain_max = 0 dB means "never boost."
+        let next = nrj_gain_update(1.0, 0.1, 0.1);
+        assert_eq!(next, 1.0);
     }
 
     #[test]
-    fn smooth_toward_moves_partway_not_instantly() {
-        let next = smooth_toward(0.0, 10.0, 0.5);
-        assert!(next > 0.0 && next < 10.0);
+    fn nrj_gain_update_attenuates_hot_rms_on_the_fast_time_constant() {
+        // RMS above full scale engages the protective attenuator via the
+        // `down = 0.1s` branch: one 100ms step covers one full time
+        // constant, so the gain must move most of the way toward
+        // target/rms = 1/1.5, not linger near unity.
+        let next = nrj_gain_update(1.0, 1.5, 0.1);
+        assert!(next < 0.85, "expected fast attenuation, got {next}");
+        assert!(next > db_to_linear(NRJ_GAIN_MIN_DB));
     }
 
     #[test]
-    fn smooth_toward_alpha_zero_snaps_immediately() {
-        assert_eq!(smooth_toward(0.0, 10.0, 0.0), 10.0);
+    fn nrj_gain_update_releases_on_the_slow_time_constant() {
+        // Recovery (gain rising back toward unity) uses `up = 10s`: a
+        // 100ms step is 1% of the time constant, so the gain must rise
+        // only slightly.
+        let next = nrj_gain_update(0.5, 0.5, 0.1);
+        assert!(next > 0.5, "gain should be releasing upward");
+        assert!(next < 0.55, "release must be slow (10s tau), got {next}");
     }
 
     #[test]
-    fn smooth_toward_alpha_one_stays_put() {
-        assert_eq!(smooth_toward(3.0, 10.0, 1.0), 3.0);
-    }
-
-    #[test]
-    fn one_pole_alpha_is_between_zero_and_one_for_positive_tau() {
-        let a = one_pole_alpha(1.0, 44_100, 1024);
-        assert!(a > 0.0 && a < 1.0);
-    }
-
-    #[test]
-    fn one_pole_alpha_smaller_tau_yields_smaller_alpha() {
-        // A shorter time constant should adapt faster, i.e. retain less of
-        // the old value per step -- smaller alpha.
-        let fast = one_pole_alpha(0.01, 44_100, 1024);
-        let slow = one_pole_alpha(1.0, 44_100, 1024);
-        assert!(fast < slow);
-    }
-
-    #[test]
-    fn compressor_gain_is_unity_below_threshold() {
-        assert_eq!(compressor_gain(0.5), 1.0);
-        assert_eq!(compressor_gain(1.0), 1.0);
-    }
-
-    #[test]
-    fn compressor_gain_reduces_above_threshold() {
-        let g = compressor_gain(2.0);
-        assert!((g - 0.5).abs() < 1e-9);
+    fn nrj_gain_update_clamps_at_gain_min() {
+        // Absurdly hot RMS demands more than 16 dB of attenuation; the
+        // clamp holds at gain_min.
+        let gain_min = db_to_linear(NRJ_GAIN_MIN_DB);
+        let next = nrj_gain_update(gain_min, 100.0, 0.1);
+        assert!((next - gain_min).abs() < 1e-12);
     }
 
     // --- NrjProcessor integration-style tests (synthetic PCM, no I/O) --
 
+    /// Constant-amplitude "square" frames: RMS == amplitude, the easiest
+    /// way to place the 30ms window RMS exactly.
     fn constant_amplitude_chunk(amplitude: f32, frames: usize) -> Vec<f32> {
         let mut v = Vec::with_capacity(frames * 2);
         for _ in 0..frames {
             v.push(amplitude);
             v.push(-amplitude);
+        }
+        v
+    }
+
+    /// A 440Hz sine at the given peak, both channels identical, phase
+    /// continuing from `start_frame` -- RMS == peak / sqrt(2), like real
+    /// program material (peaks well above RMS).
+    fn sine_chunk(peak: f32, frames: usize, start_frame: usize) -> Vec<f32> {
+        let mut v = Vec::with_capacity(frames * 2);
+        for n in 0..frames {
+            let t = (start_frame + n) as f32 / 44_100.0;
+            let s = peak * (2.0 * std::f32::consts::PI * 440.0 * t).sin();
+            v.push(s);
+            v.push(s);
         }
         v
     }
@@ -521,12 +557,10 @@ mod tests {
     #[test]
     fn nrj_processor_leaves_a_signal_exactly_at_target_untouched() {
         // A signal exactly at 0dBFS RMS with target=0dB/gain_max=0dB is
-        // already at the ceiling with no headroom to give up or reclaim --
-        // both the normalizer (would-be gain = 0dB, i.e. no change) and the
-        // compressor (only reduces once the envelope exceeds unity, which
-        // an exactly-1.0 peak approaches but never crosses) should leave it
-        // alone. This pins down that "at the ceiling" isn't itself treated
-        // as an overshoot.
+        // already at the ceiling with no headroom to give up or reclaim:
+        // the AGC's would-be gain is target/rms = 1.0 (no change), and the
+        // compress curve at mu=1.0 is the identity. This pins down that
+        // "at the ceiling" isn't itself treated as an overshoot.
         let mut proc = NrjProcessor::new(44_100);
         let mut last_peak = 0.0f32;
         for _ in 0..200 {
@@ -541,11 +575,11 @@ mod tests {
     }
 
     #[test]
-    fn nrj_processor_attenuates_a_hot_sustained_signal_over_time() {
-        // A signal sustained *above* full scale (a realistic "hot"/
-        // inter-sample-peak master) should converge toward the compressor
-        // pulling its peak back down, since its envelope will climb past
-        // the unity threshold `compressor_gain` reduces from.
+    fn nrj_processor_attenuates_sustained_above_full_scale_rms() {
+        // 30ms RMS sustained ABOVE full scale is the one condition the
+        // historical normalize(target=0., gain_max=0.) chain actually
+        // engages on: the protective attenuator must pull the level back
+        // toward 0 dBFS RMS (gain -> 1/1.5) on the fast `down` constant.
         let mut proc = NrjProcessor::new(44_100);
         let mut last_peak = 1.5f32;
         for _ in 0..200 {
@@ -554,8 +588,52 @@ mod tests {
             last_peak = chunk.iter().fold(0.0f32, |acc, s| acc.max(s.abs()));
         }
         assert!(
-            last_peak < 1.5,
-            "expected sustained hot input to be attenuated, got peak {last_peak}"
+            (last_peak - 1.0).abs() < 0.05,
+            "expected over-full-scale RMS pulled back to ~0 dBFS, got peak {last_peak}"
+        );
+    }
+
+    #[test]
+    fn nrj_processor_does_not_duck_after_a_crossfade_style_peak_transient() {
+        // THE regression test for the misport this module used to ship: a
+        // crossfade transition mix has PEAKS well above 1.0 (two faded
+        // sources summed) while its 30ms RMS stays below full scale. The
+        // old envelope-follower "compressor" tracked chunk peaks, so such
+        // a transient tripped it into ducking the whole stream by several
+        // dB and releasing over seconds -- audible pumping at every
+        // crossfade. The faithful chain (RMS-driven attenuator + memoryless
+        // identity curve) must pass the material after the transient at
+        // unity gain.
+        let mut proc = NrjProcessor::new(44_100);
+        let chunk_frames = 4410; // ~100ms, the pipeline's real cadence
+        let mut frame_pos = 0usize;
+
+        // Normal program material...
+        for _ in 0..20 {
+            let mut chunk = sine_chunk(0.5, chunk_frames, frame_pos);
+            frame_pos += chunk_frames;
+            proc.process(&mut chunk);
+        }
+        // ...a ~300ms crossfade-style transient: peaks 1.4, RMS ~0.99...
+        for _ in 0..3 {
+            let mut chunk = sine_chunk(1.4, chunk_frames, frame_pos);
+            frame_pos += chunk_frames;
+            proc.process(&mut chunk);
+        }
+        // ...then normal material again, which must NOT come out ducked.
+        let mut after = sine_chunk(0.5, chunk_frames, frame_pos);
+        let before = after.clone();
+        proc.process(&mut after);
+
+        let max_dev = after
+            .iter()
+            .zip(before.iter())
+            .map(|(a, b)| (a - b).abs())
+            .fold(0.0f32, f32::max);
+        assert!(
+            max_dev < 1e-3,
+            "post-transient material was modified (max deviation {max_dev}); \
+             the processor is ducking crossfade transients again"
         );
     }
 
