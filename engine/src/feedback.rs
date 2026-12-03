@@ -9,6 +9,9 @@ use crate::prepare::PreparedTrack;
 /// `feedback` is only called when metadata actually changes.
 #[derive(Debug, Default)]
 pub struct FeedbackDedup {
+    pending: Option<tokio::sync::mpsc::Sender<(u64, FeedbackPayload)>>,
+    worker: Option<crate::task::OwnedTask<()>>,
+    next_id: u64,
     last_title: Option<String>,
     last_artist: Option<String>,
 }
@@ -18,7 +21,7 @@ impl FeedbackDedup {
         Self::default()
     }
 
-    /// Decides whether `feedback` should fire for `track`, and if so, POSTs
+    /// Decides whether `feedback` should fire for `track`, and if so, queues
     /// it and updates the dedup state. Matches SPEC.md C.6 + C.7 #2 exactly:
     ///
     /// - `is_error_file` (C.8's fallback jingle): always suppressed, dedup
@@ -64,14 +67,40 @@ impl FeedbackDedup {
             title: title.clone(),
         };
 
-        match client.call_feedback(payload).await {
-            Ok(_) => {
-                self.last_title = title;
-                self.last_artist = artist;
-            }
-            Err(e) => {
-                tracing::warn!("feedback callback failed (dedup state left unchanged): {e}");
-            }
+        if serde_json::to_vec(&payload).map_or(true, |v| v.len() > 16384) {
+            tracing::error!("feedback payload exceeds 16KiB; rejected");
+            return;
+        }
+        if self.pending.is_none() {
+            let (tx, mut rx) = tokio::sync::mpsc::channel::<(u64, FeedbackPayload)>(64);
+            let callback = client.clone();
+            self.worker = Some(crate::task::OwnedTask(tokio::spawn(async move {
+                while let Some((event_id, payload)) = rx.recv().await {
+                    for attempt in 1..=3 {
+                        match callback.call_feedback(payload.clone(), event_id).await {
+                            Ok(_) => break,
+                            Err(error) => {
+                                tracing::warn!(event_id, attempt, %error, "feedback delivery failed");
+                                if attempt == 3 {
+                                    tracing::error!(event_id, "feedback delivery exhausted; history requires reconciliation");
+                                } else {
+                                    tokio::time::sleep(std::time::Duration::from_millis(250 * attempt)).await;
+                                }
+                            }
+                        }
+                    }
+                }
+            })));
+            self.pending = Some(tx);
+        }
+        // Bounded admission: rendering never awaits HTTP or queue capacity.
+        // Preserve dedup state only after admission. Exhaustion is explicit,
+        // never an unbounded spawn or silent history-event drop.
+        self.next_id += 1;
+        let event_id = self.next_id;
+        match self.pending.as_ref().unwrap().try_send((event_id, payload)) {
+            Ok(()) => { self.last_title = title; self.last_artist = artist; }
+            Err(_) => tracing::error!(event_id, "feedback queue full/closed; event not admitted; history requires reconciliation"),
         }
     }
 }
@@ -121,4 +150,16 @@ mod tests {
         e.is_error_file = true;
         assert!(e.is_error_file);
     }
+    #[tokio::test]
+    async fn feedback_admission_is_bounded_and_dedup_only_advances_on_admission() {
+        let client = CallbackClient::new(&crate::config::CallbacksConfig {
+            base_url: "http://127.0.0.1:9".into(), api_key: "test".into(), station_id: 1,
+        });
+        let mut dedup = FeedbackDedup::new();
+        for i in 0..1000 { dedup.maybe_send(&client, &track_with(&format!("Track {i}"), "Artist")).await; }
+        assert_eq!(dedup.pending.as_ref().unwrap().capacity(), 0);
+        assert_eq!(dedup.last_title.as_deref(), Some("Track 63"));
+        assert_eq!(dedup.next_id, 1000);
+    }
+
 }

@@ -1,0 +1,24 @@
+test_control_bind_failure_is_nonzero (test_process.EngineCase.test_control_bind_failure_is_nonzero) ... ok
+test_disabled_harbor_stays_running_and_sigterm_exits_cleanly (test_process.EngineCase.test_disabled_harbor_stays_running_and_sigterm_exits_cleanly) ... ok
+test_enabled_harbor_bind_failure_is_nonzero (test_process.EngineCase.test_enabled_harbor_bind_failure_is_nonzero) ... ok
+test_control_bind_failure_is_nonzero (test_process.PlaybackCase.test_control_bind_failure_is_nonzero) ... ok
+test_disabled_harbor_stays_running_and_sigterm_exits_cleanly (test_process.PlaybackCase.test_disabled_harbor_stays_running_and_sigterm_exits_cleanly) ... ok
+test_enabled_harbor_bind_failure_is_nonzero (test_process.PlaybackCase.test_enabled_harbor_bind_failure_is_nonzero) ... ok
+test_metadata_applies_during_track_body (test_process.PlaybackCase.test_metadata_applies_during_track_body) ... ok
+test_skip_is_applied_within_an_emission_boundary (test_process.PlaybackCase.test_skip_is_applied_within_an_emission_boundary) ... ok
+test_stalled_feedback_does_not_stop_pcm (test_process.PlaybackCase.test_stalled_feedback_does_not_stop_pcm) ... FAIL
+
+======================================================================
+FAIL: test_stalled_feedback_does_not_stop_pcm (test_process.PlaybackCase.test_stalled_feedback_does_not_stop_pcm)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/repos/azuracast-bsd/engine/tests/test_process.py", line 182, in test_stalled_feedback_does_not_stop_pcm
+    self.wait_pcm(0.5, timeout=1.2)
+  File "/repos/azuracast-bsd/engine/tests/test_process.py", line 152, in wait_pcm
+    self.fail("PCM did not advance")
+AssertionError: PCM did not advance
+
+----------------------------------------------------------------------
+Ran 9 tests in 4.527s
+
+FAILED (failures=1)

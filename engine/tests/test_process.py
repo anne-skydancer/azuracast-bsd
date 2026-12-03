@@ -214,3 +214,24 @@ port = {harbor_port}
                 if "live stream is producing decoded audio" in content and "skip requested; abandoning" in content: return
                 time.sleep(0.02)
             self.fail("live readiness did not interrupt the current body")
+
+    def test_stalled_feedback_does_not_stop_pcm(self):
+        self.setup_playback(feedback_delay=2)
+        self.wait_pcm(0.5, timeout=1.2)
+        self.assertTrue(self.feedback_events)
+
+    def test_feedback_order_and_dedup_are_preserved(self):
+        process, port, log = self.setup_playback(feedback_delay=0.25)
+        self.wait_pcm()
+        self.command(port, "/metadata", {"title":"First override"})
+        time.sleep(0.15)
+        self.command(port, "/metadata", {"title":"Second override"})
+        deadline = time.monotonic() + 2
+        while time.monotonic() < deadline:
+            if len(self.feedback_events) >= 3: break
+            time.sleep(0.02)
+        titles = [e.get("title") for e in self.feedback_events]
+        self.assertEqual(titles[:3], ["Song 1", "First override", "Second override"])
+        self.command(port, "/metadata", {"title":"Second override"})
+        time.sleep(0.4)
+        self.assertEqual(len(self.feedback_events), 3)

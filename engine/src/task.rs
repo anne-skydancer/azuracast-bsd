@@ -1,5 +1,6 @@
 //! Cancels an owned async child when its owner is cancelled or dropped.
 use std::{future::Future, pin::Pin, task::{Context, Poll}};
+#[derive(Debug)]
 pub struct OwnedTask<T>(pub tokio::task::JoinHandle<T>);
 impl<T> OwnedTask<T> { pub fn is_finished(&self) -> bool { self.0.is_finished() } }
 impl<T> Future for OwnedTask<T> {

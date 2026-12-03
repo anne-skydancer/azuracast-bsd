@@ -52,7 +52,7 @@ pub struct DjAuthResponse {
 
 /// Metadata subset sent to `feedback`, per C.6. All fields are optional and
 /// omitted from the JSON body when absent.
-#[derive(Debug, Serialize, Default)]
+#[derive(Debug, Clone, Serialize, Default)]
 pub struct FeedbackPayload {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub song_id: Option<String>,
@@ -106,6 +106,10 @@ impl CallbackClient {
     /// failure, and returns the raw response body on success (callers parse
     /// it themselves, matching that pattern of not pre-parsing).
     async fn post(&self, action: &str, body: String, timeout: Duration) -> Result<String, String> {
+        self.post_event(action, body, timeout, None).await
+    }
+
+    async fn post_event(&self, action: &str, body: String, timeout: Duration, event_id: Option<u64>) -> Result<String, String> {
         let url = self.endpoint(action);
         let resp = self
             .http
@@ -113,6 +117,7 @@ impl CallbackClient {
             .header("Content-Type", "application/json")
             .header("User-Agent", "AzuraCast Engine")
             .header("X-Engine-Api-Key", &self.api_key)
+            .header("X-Engine-Event-Id", event_id.map(|id| format!("{}-{}-{id}", self.station_id, std::process::id())).unwrap_or_default())
             .timeout(timeout)
             .body(body)
             .send()
@@ -172,9 +177,9 @@ impl CallbackClient {
     /// D.5 `feedback` — fire-and-forget from the `.liq` caller's
     /// perspective (it discards the result); this client still surfaces
     /// errors so the engine can log them.
-    pub async fn call_feedback(&self, payload: FeedbackPayload) -> Result<bool, String> {
+    pub async fn call_feedback(&self, payload: FeedbackPayload, event_id: u64) -> Result<bool, String> {
         let body = serde_json::to_string(&payload).map_err(|e| e.to_string())?;
-        let resp_body = self.post("feedback", body, DEFAULT_TIMEOUT).await?;
+        let resp_body = self.post_event("feedback", body, DEFAULT_TIMEOUT, Some(event_id)).await?;
         serde_json::from_str(&resp_body)
             .map_err(|e| format!("failed to parse feedback response: {e} (body: {resp_body})"))
     }
