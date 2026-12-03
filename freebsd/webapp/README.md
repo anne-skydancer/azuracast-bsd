@@ -39,7 +39,7 @@ This jail only needs to be able to *reach* MariaDB over TCP at
 | `centrifugo-config.toml` | Adapted Centrifugo config — install to `/var/azuracast/centrifugo/config.toml`. |
 | `sftpgo.json` | Adapted SFTPGo config — install to `/var/azuracast/sftpgo/sftpgo.json`. |
 | `valkey.conf` | Valkey config, scoped to IPv4 + IPv6 loopback + unix socket — install to `/usr/local/etc/valkey.conf` (or wherever the package's `valkey_config` rcvar points). |
-| `configure-db.sh` | Interactive first-install script: asks whether you have an existing DB server or want the default `mariadb` jail, then writes `MYSQL_*` into `azuracast.env`. |
+| `configure-db.sh` | Interactive first-install script: defaults to the local database; `--distributed` configures an optional external server or database jail, then writes `MYSQL_*` into `azuracast.env`. |
 | `build-engine.sh` | Builds `engine/` (the Rust streaming engine) from the deployed app checkout and installs the binary to `/usr/local/bin/azuracast-engine`. Re-run after any `git pull` that touches `engine/`. |
 
 ## Setup order
@@ -124,7 +124,7 @@ This jail only needs to be able to *reach* MariaDB over TCP at
 8. Configure the database connection (interactive, first-install only):
    ```sh
    export AZURACAST_PATH=/var/azuracast/www   # see INSTALL.md step 5: this path is NOT a free choice
-   sh freebsd/webapp/configure-db.sh
+   sh freebsd/webapp/configure-db.sh --distributed
    ```
    Asks whether you already have a MariaDB/MySQL-compatible server set
    up. If yes, it prompts for that server's host/port/database/user/

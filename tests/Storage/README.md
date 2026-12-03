@@ -53,7 +53,7 @@ backend/bin/console azuracast:media:sync <station-id-or-shortcode> --allow-empty
 
 The command operates on the station's selected media location and therefore affects every station sharing it. Use the override only after verifying that the empty result is intentional. The option applies to that invocation; it does not disable protection for scheduled syncs. Filesystem failures still skip cleanup even with this flag. Without the option, an unexpectedly empty populated library logs a warning and keeps its records/accounting. The command returns failure for a skipped sync.
 
-The CLI command is ported unchanged from the pinned release and registered in the existing command loader. Its full application bootstrap and database execution remain unqualified until the complete PHP/Doctrine/service environment is provisioned. The System Debugger override button is not ported in this milestone; warnings direct administrators to the available CLI mechanism.
+The CLI command is ported unchanged from the pinned release and registered in the existing command loader. Its real application command registration and disposable MariaDB execution are qualified by the integration harness below; host-level installation remains separate. The System Debugger override button is not ported in this milestone; warnings direct administrators to the available CLI mechanism.
 
 
 ## Real application and database integration
@@ -104,3 +104,17 @@ the runner accepts that specific reproduction, not arbitrary bootstrap or databa
 The ordinary run must pass all checks, including explicit CLI acceptance and real database
 relationship deletion. PHP/Vue HTTP authorization, audio decoding, recording delivery,
 broadcasting, ZFS/mount administration and host reboot are outside this harness.
+
+
+## Staged installation defaults
+
+```sh
+python3.12 tests/Storage/test_local_defaults.py
+```
+
+These five native tests execute the directory preparation script with `DESTDIR` pointing to
+an owned disposable tree and service-owner overrides pointing to the current user/group.
+They verify local state/database/temp roots, access modes, repeated execution without loss,
+preservation of an existing PostgreSQL directory and local database configuration with other
+environment keys retained. No actual host/jail creation, service account creation or reboot
+is performed; cross-account access and host service startup remain unqualified.

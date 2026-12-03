@@ -5,17 +5,19 @@ FreeBSD jails, sharing your host's `jail.conf` schema (VNET + `epairN`,
 static internal IPv4/IPv6, default routes via `DEFAULT_ROUTE_V4` in
 `env.conf`).
 
-Two topologies are supported — **distributed** (a `mariadb` jail + a
-`webapp` jail + one Icecast jail per station; the reference deployment,
-described throughout this directory) and **integrated** (everything in
-one jail; see `integrated/`). A guided installer drives either:
+The default is **integrated**: the application, local database, streaming engine and
+Icecast run inside one jail. Required state, database data, station media, recordings and
+temporary files remain in its filesystem tree. No NAS, cloud service or other storage server
+is needed. Separate ZFS datasets may back those ordinary paths; the application does not
+administer datasets. Remote adapters and the distributed layout remain optional.
 
 ```sh
-sh freebsd/install.sh            # prompts for the topology
+sh freebsd/install.sh                    # default integrated layout
+sh freebsd/install.sh --mode distributed # explicit distributed alternative
 ```
 
-See `INSTALL.md` at the repo root for the topology trade-offs and the
-full manual walkthrough the installer automates.
+Start with [the integrated procedure](integrated/README.md). The detailed distributed
+reference instructions below are retained for existing deployments.
 
 ## Before you do anything else
 
@@ -109,12 +111,12 @@ checked whether the application-layer configs under `mariadb/` and
 - **Centrifugo** and **SFTPGo** were already dual-stack by default
   (unset/empty bind address = listen on all interfaces, both families)
   — confirmed by reading each project's own docs, no changes needed.
-- `configure-db.sh`'s default DB host prompt intentionally still
-  defaults to IPv4 (`MARIADB_JAIL_IP`) — see `webapp/README.md` for why.
+- `configure-db.sh` defaults to jail-local loopback. `--distributed` retains the
+  optional separate database-jail configuration workflow.
 
-## Media mirror (NAS-independent playback)
+## Optional media mirror for existing NAS installations
 
-If the music library lives on a NAS, don't feed the NFS mount to
+The default stores media inside the jail and needs no mirror. If an optional library lives on a NAS, don't feed the NFS mount to
 AzuraCast directly — the reference deployment's NAS reboots far slower
 than the server after power cuts, which meant a cold boot played the
 error jingle until the NAS appeared (and the `soft` NFS mount was the

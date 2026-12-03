@@ -13,7 +13,9 @@
 # AzuraCastEnvFile::buildPathFromBase(), which resolves to
 # "<app base dir>/azuracast.env").
 #
-# Two paths, chosen interactively:
+# Default: --local uses the integrated jail database.
+# Optional --distributed retains the external database configuration workflow.
+# Distributed paths, chosen interactively:
 #   1. You already have a MariaDB/MySQL-compatible server somewhere
 #      (this host, another jail, a remote box) -- you supply its
 #      address, port, database name, user, and password directly.
@@ -32,14 +34,19 @@ set -e
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 
-if [ ! -f "${SCRIPT_DIR}/../env.conf" ]; then
-    echo "ERROR: freebsd/env.conf not found." >&2
-    echo "Copy freebsd/env.conf.example to freebsd/env.conf and edit it to" >&2
-    echo "match your own jail/network layout first (see freebsd/README.md)." >&2
+DB_MODE="${1:---local}"
+case "$DB_MODE" in
+    --local|--distributed) : ;;
+    *) echo "Usage: $0 [--local|--distributed]" >&2; exit 1 ;;
+esac
+if [ -f "${SCRIPT_DIR}/../env.conf" ]; then
+    . "${SCRIPT_DIR}/../env.conf"
+elif [ "$DB_MODE" = --distributed ]; then
+    echo "Distributed mode requires freebsd/env.conf" >&2
     exit 1
 fi
-
-. "${SCRIPT_DIR}/../env.conf"
+: "${AZURACAST_DB_NAME_DEFAULT:=azuracast}"
+: "${AZURACAST_DB_USER_DEFAULT:=azuracast}"
 
 : ${AZURACAST_PATH:="/var/azuracast/www"}
 
@@ -99,6 +106,18 @@ echo "=== AzuraCast database configuration ==="
 echo "Writing to: ${ENV_FILE}"
 echo
 
+if [ "$DB_MODE" = --local ]; then
+    echo "Using the database inside this jail (127.0.0.1:3306)."
+    _db_host=127.0.0.1
+    _db_port=3306
+    _db_name=$(prompt "Database name" "$AZURACAST_DB_NAME_DEFAULT")
+    _db_user=$(prompt "Database user" "$AZURACAST_DB_USER_DEFAULT")
+    _db_password=$(prompt_hidden "Database password")
+    while [ -z "$_db_password" ]; do
+        echo "Password is required." >&2
+        _db_password=$(prompt_hidden "Database password")
+    done
+else
 _has_existing=$(prompt "Do you already have a MariaDB/MySQL-compatible database server set up? [y/N]" "N")
 
 case "$_has_existing" in
@@ -144,6 +163,8 @@ case "$_has_existing" in
         ;;
 esac
 
+fi
+
 set_env_var "MYSQL_HOST" "$_db_host"
 set_env_var "MYSQL_PORT" "$_db_port"
 set_env_var "MYSQL_DATABASE" "$_db_name"
@@ -153,6 +174,14 @@ set_env_var "MYSQL_PASSWORD" "$_db_password"
 chown azuracast:azuracast "$ENV_FILE" 2>/dev/null || true
 chmod 600 "$ENV_FILE"
 
+# Keep the boot-time reachability check aligned with the selected database.
+# sysrc updates only these keys and preserves other administrator settings.
+if [ "$(id -u)" -eq 0 ]; then
+    mkdir -p /etc/rc.conf.d
+    sysrc -f /etc/rc.conf.d/azuracast \
+        azuracast_db_host="$_db_host" azuracast_db_port="$_db_port" >/dev/null
+fi
+
 echo
 echo "Done. Database settings written to ${ENV_FILE} (mode 600, owned by azuracast)."
 echo "MYSQL_HOST=${_db_host}"
@@ -161,9 +190,8 @@ echo "MYSQL_DATABASE=${_db_name}"
 echo "MYSQL_USER=${_db_user}"
 echo "MYSQL_PASSWORD=(hidden)"
 echo
-echo "If you chose the default 'mariadb' jail and haven't provisioned it yet, run"
-echo "  export AZURACAST_DB_NAME='${_db_name}'"
-echo "  export AZURACAST_DB_USER='${_db_user}'"
-echo "  export AZURACAST_DB_PASSWORD='<the same password you just entered>'"
-echo "  sh freebsd/mariadb/10-provision-db.sh"
-echo "on the mariadb jail now, using the exact same name/user/password."
+if [ "$DB_MODE" = --distributed ]; then
+    echo "Provision the selected database with matching name/user/password before starting AzuraCast."
+else
+    echo "Database remains inside this jail; no external storage configuration is required."
+fi

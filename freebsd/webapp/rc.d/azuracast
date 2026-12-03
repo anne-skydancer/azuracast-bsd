@@ -35,13 +35,12 @@
 #   azuracast_path="/var/azuracast/www"
 #   azuracast_db_host="<value of MARIADB_JAIL_IP in freebsd/env.conf>"
 #
-# azuracast_db_host has NO built-in default and MUST be set via
+# azuracast_db_host defaults to jail-local loopback. Distributed installs set it via
 # /etc/rc.conf.d/azuracast (or `sysrc azuracast_db_host=...`) — this rc.d
 # script runs standalone at jail boot, independent of the git checkout, so
 # it cannot source freebsd/env.conf itself. Set it to this deployment's
-# mariadb jail address (see MARIADB_JAIL_IP in freebsd/env.conf). Leaving
-# it unset causes the service to refuse to start rather than silently
-# falling back to someone else's IP.
+# mariadb jail address (see MARIADB_JAIL_IP in freebsd/env.conf).
+# No external database address is needed for the default integrated install.
 #   azuracast_db_port="3306"
 
 . /etc/rc.subr
@@ -58,7 +57,7 @@ load_rc_config "$name"
 # document root is /var/azuracast/www/web -- deploy anywhere else and
 # those all resolve into an unprepared tree. See INSTALL.md step 5.
 : ${azuracast_path:="/var/azuracast/www"}
-: ${azuracast_db_host:=""}
+: ${azuracast_db_host:="127.0.0.1"}
 : ${azuracast_db_port:="3306"}
 : ${azuracast_db_wait_timeout:="120"}
 

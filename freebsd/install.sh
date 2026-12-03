@@ -7,6 +7,7 @@
 # drives the per-component scripts in this tree in the right order,
 # pausing for confirmation at each stage so you can inspect or bail.
 #
+# Default: integrated, with required state and database inside one jail.
 # Two topologies:
 #
 #   --mode distributed   The reference deployment: a `mariadb` jail, a
@@ -41,7 +42,7 @@ set -eu
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 REPO_DIR=$(CDPATH= cd -- "${SCRIPT_DIR}/.." && pwd)
 
-MODE=""
+MODE="integrated"
 
 usage() {
     sed -n '2,40p' "$0" | sed 's/^# \{0,1\}//'
@@ -121,26 +122,17 @@ in_jail_sh() {
 
 # Refuse to run against the shipped IETF documentation placeholders --
 # they are guaranteed unroutable and mean env.conf was never edited.
-case "${WEBAPP_JAIL_IP}${INTEGRATED_JAIL_IP}" in
+case "$MODE" in
+    integrated) _install_ip="$INTEGRATED_JAIL_IP" ;;
+    distributed) _install_ip="${MARIADB_JAIL_IP}${WEBAPP_JAIL_IP}" ;;
+    *) die "--mode must be 'distributed' or 'integrated'." ;;
+esac
+case "$_install_ip" in
     *192.0.2.*)
-        die "freebsd/env.conf still contains its shipped placeholder addresses
-       (192.0.2.x / 2001:db8:: are IETF documentation ranges and will not
-       work on any real network). Edit env.conf to match YOUR jail/network
-       layout first -- see freebsd/README.md." ;;
+        die "freebsd/env.conf still has documentation addresses for the selected mode.
+       Edit that mode's jail/network settings before installing." ;;
 esac
 
-if [ -z "$MODE" ]; then
-    printf '\nChoose installation topology:\n'
-    printf '  1) distributed -- mariadb jail + webapp jail + per-station Icecast jails (reference deployment)\n'
-    printf '  2) integrated  -- everything in one jail\n'
-    printf 'Selection [1/2]: '
-    read -r _sel
-    case "$_sel" in
-        1) MODE=distributed ;;
-        2) MODE=integrated ;;
-        *) die "pick 1 or 2." ;;
-    esac
-fi
 case "$MODE" in distributed|integrated) : ;; *) die "--mode must be 'distributed' or 'integrated'." ;; esac
 
 msg "Mode: ${MODE}"
@@ -339,7 +331,7 @@ install_distributed() {
     deploy_app "${WEBAPP_JAIL_NAME}"
 
     msg "Database connection config (interactive -- when asked, the default topology answers are correct; use the password you set above)"
-    in_jail "${WEBAPP_JAIL_NAME}" /bin/sh -c "export AZURACAST_PATH=/var/azuracast/www; sh /var/azuracast/www/freebsd/webapp/configure-db.sh"
+    in_jail "${WEBAPP_JAIL_NAME}" /bin/sh -c "export AZURACAST_PATH=/var/azuracast/www; sh /var/azuracast/www/freebsd/webapp/configure-db.sh --distributed"
 
     build_engine "${WEBAPP_JAIL_NAME}"
 
@@ -374,9 +366,12 @@ install_integrated() {
     msg "[${_j}] installing MariaDB (local, loopback-only) + Icecast"
     in_jail_sh "$_j" "pkg install -y mariadb118-server icecast mime-support
         sysrc mysql_enable=YES
+        # Order the co-located database before AzuraCast at jail boot.
+        sed -i '' 's/^# REQUIRE: DAEMON NETWORKING valkey$/# REQUIRE: DAEMON NETWORKING valkey mysql/' /usr/local/etc/rc.d/azuracast
         mkdir -p /usr/local/etc/mysql/conf.d
         cp /tmp/azuracast-setup/integrated/my.cnf /usr/local/etc/mysql/conf.d/azuracast.cnf
         [ -e /etc/mime.types ] || ln -s /usr/local/etc/mime.types /etc/mime.types"
+    in_jail_sh "$_j" "sh /tmp/azuracast-setup/integrated/05-local-storage.sh"
 
     DB_PASS=$(ask_secret "Choose the AzuraCast database password (you will enter the SAME one again in the DB-config step)")
     in_jail_sh "$_j" "export AZURACAST_DB_PASSWORD='${DB_PASS}'; sh /tmp/azuracast-setup/integrated/10-provision-db-local.sh"
@@ -401,8 +396,8 @@ install_integrated() {
 
     deploy_app "$_j"
 
-    msg "Database connection config (interactive). Answer YES to 'existing server', host 127.0.0.1, port 3306, and the password you set above."
-    in_jail "$_j" /bin/sh -c "export AZURACAST_PATH=/var/azuracast/www; sh /var/azuracast/www/freebsd/webapp/configure-db.sh"
+    msg "Local database configuration (name/user/password only; use the password set above)."
+    in_jail "$_j" /bin/sh -c "export AZURACAST_PATH=/var/azuracast/www; sh /var/azuracast/www/freebsd/webapp/configure-db.sh --local"
 
     build_engine "$_j"
 

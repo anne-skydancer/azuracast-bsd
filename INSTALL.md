@@ -2,34 +2,36 @@
 
 This fork replaces AzuraCast's Docker Compose stack with native FreeBSD jails, and replaces its
 Liquidsoap (OCaml) streaming engine with a Rust engine (`engine/`). There is no Docker image,
-`docker-compose.yml`, or one-click installer for this fork — installation means bringing up a
-handful of FreeBSD jails by hand and deploying the application into them. This document is the
+`docker-compose.yml`, or Docker-based installer for this fork. The guided installer defaults to
+one self-contained FreeBSD jail; an optional distributed layout remains available. This document is the
 linear, start-to-finish path; the `freebsd/*/README.md` files it links to are the detailed
 per-component references.
 
-**Status:** this path has been exercised **end-to-end on a real FreeBSD 15.1 host** (2026-07): a
+**Historical distributed-deployment report:** this path was exercised **end-to-end on a real FreeBSD 15.1 host** (2026-07): a
 station built this way is live on air — engine → per-station Icecast jail → nginx `/listen` proxy,
 with HTTPS via a real Let's Encrypt certificate, in-stream song metadata, and automatic
 wedge-recovery. The hard-won fixes from that install (php-fpm pool configs, the rc.d
 `${name}_user` collision, the mandatory deploy path, Icecast 2.5-beta hardening, source-limit
 headroom, the combined TLS PEM) are all committed — following this document as written lands on
-the battle-tested configuration. Where a specific step was confirmed the hard way, the linked
-README says so.
+that earlier configuration. This report does not qualify subsequent code or the new integrated
+installation defaults. Current native storage qualification and its limits are recorded in
+`audit/2026-12-03/native-storage-integration/REVIEW.md`.
 
 ## Choosing a topology (and the guided installer)
 
 There are two supported layouts, and a guided installer that drives either one:
 
 ```sh
-sh freebsd/install.sh --mode distributed   # or --mode integrated, or no flag to be asked
+sh freebsd/install.sh                      # default: integrated, one jail
+sh freebsd/install.sh --mode distributed   # optional distributed layout
 ```
 
-- **Distributed** (the reference deployment, and what the rest of this document describes
+- **Distributed** (the optional historical reference deployment, and what the manual section below describes
   step-by-step): a `mariadb` jail, a `webapp` jail, and one Icecast jail per station. Best
   isolation and blast-radius control; per-station Icecast jails remain a manual template
   (`freebsd/icecast/README.md`) since they're typically pre-existing jails an installer shouldn't
   reshape.
-- **Integrated**: everything — MariaDB (loopback-only), the web stack, the streaming engine, and
+- **Integrated (default)**: everything — MariaDB (loopback-only), the web stack, the streaming engine, and
   Icecast — inside **one** jail. No cross-jail nullfs mounts, no remote supervisord, station
   frontends default to co-located `127.0.0.1`. Simpler; less isolation. *(For future reference:
   the planned Linux/Docker sister project will offer this topology only — one container, no
@@ -41,6 +43,13 @@ per-component scripts this document walks through by hand. Either way, **edit `f
 first** (step 1 below) — the installer refuses to run against the shipped placeholder addresses.
 The manual steps below remain the authoritative reference for what the installer does and for
 picking up mid-way when something environment-specific needs a human.
+
+The default requires no NAS, cloud storage or other storage server. Required state, local
+database data, station media/recordings and temporary files remain in the jail filesystem tree.
+Separate ZFS datasets are optional backing storage; remote adapters remain optional capabilities.
+See [the integrated installation procedure](freebsd/integrated/README.md).
+
+The manual steps below describe the **optional distributed layout**.
 
 ## Prerequisites
 
@@ -161,11 +170,11 @@ npm run build
 
 ```sh
 export AZURACAST_PATH=/var/azuracast/www
-sh freebsd/webapp/configure-db.sh
+sh freebsd/webapp/configure-db.sh --distributed
 ```
 
 Interactive, first-install only. Asks whether you already have a MariaDB/MySQL-compatible server
-(if you followed step 3 and are using the default topology, answer accordingly and it'll default
+(if you followed step 3 and are using the distributed topology, answer accordingly and it'll default
 to the `mariadb` jail's address) and writes the resulting `MYSQL_*` values into
 `azuracast.env` (mode 600, `azuracast`-owned — confirm this file never gets committed anywhere,
 since it now holds a real password).
