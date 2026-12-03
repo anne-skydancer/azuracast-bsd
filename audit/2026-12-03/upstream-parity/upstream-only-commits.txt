@@ -1,0 +1,153 @@
+f8b98eb07aa218ab240b9021b7d4fd56c785deea 2026-11-19 Merge commit '2a52da3cf3881a5bcfeb006b9573b0fe5677b99f' into stable
+2a52da3cf3881a5bcfeb006b9573b0fe5677b99f 2026-11-19 Version bump to 0.24.1.
+8ecdecb5640216a2cb6e7ea28369e5f7d879c2d6 2026-11-19 Update changelog.
+7dd5d1d56fb7781c348ea2a1ab5a57c800af0779 2026-11-19 Update PHP to 8.5.13.
+77118f74b1bb1ad8261ab466a15265d0320d7c20 2026-11-19 Install nginx from the official nginx.org repository (#8718)
+8c91b66e2b34b3456cb75fbd5b6d39ce11e95886 2026-11-19 Update to using official nginx mainline repo (and update nginx to version 1.31.9).
+68b9072baade131bd8f404de4fd2b754397a09fc 2026-11-16 Fix issue #8706 - Remove invalid inversedBy on Listener and StationQueue station associations (#8715)
+dcd23b4777c254a189cc5da51fb00eacaa0f566d 2026-11-16 Fix wrong user entities relay mappedBy string (#8714)
+b5341067d374a80922df0dd70964d98f928469e2 2026-11-15 Rewrite WebDJ to use updated Webcaster TypeScript library (#8707)
+8396367f5a562c3242ee4c34b738e7c9a096f2a7 2026-11-09 Bump crowdin/github-action from 3.5.0 to 3.6.0 (#8703)
+9b9e8a5f759d7d79d69ece0ad873bfd3bb24449c 2026-11-09 Update NPM deps.
+276b9d289dc4e0caf2ab575247527a6a81062a0f 2026-11-08 Further ensure that users with no Broadcasting permissions can't create AzuraRelays at all.
+85f63efa3cd30a508ccf92854996baa0424ad6ff 2026-11-08 Track the creator of each AzuraRelay instance to ensure only that user (and their API keys) can update it subsequently.
+77b02f0c393ef73345fb64ba49e65f28ba9dfb3c 2026-11-08 Ensure Codeception actors are built before PHPStan runs in `cleanup-and-test`.
+2095a84b41e7a3a200aabc4aecba6699da4e89e0 2026-11-08 Tighten permissions on the "anonymous" public station APIs.
+ed9191d5c2ed35a85137790c103191d635122d2d 2026-11-08 Update Centrifugo to 6.10.3.
+268a7ee01f37b072d19a1490f39f9e665732a73a 2026-11-05 Fixes #8538 -- Work around GuzzleHTTP stripping default port and explicitly specify it in relays.
+693e935ccfd143af22968c02ce8314a1aabb737d 2026-11-05 Minor NPM package updates.
+03af48974373886ff4b23e11a7bea995ef0aa539 2026-11-05 Update Composer dependencies.
+d37360eb5a34300a8a96291744d50fae85ed84fe 2026-11-05 Prevent users without the "Manage Broadcasting" permission from controlling broadcasting settings in the station profile.
+944b83d90a3f072889252e444a2ca92d7db25617 2026-11-05 Ensure users can only set playlists that belong to the station they're currently managing.
+6b19c710e9928bdb39ce867ff9bbd6b05667ad24 2026-11-05 Improve security of annotated values sent to Liquidsoap.
+888c4b00da3ccfeaee04805267b8d08fae2b2e7b 2026-11-05 Fixes #8699 - Limit "unassigned" speical query to only playlists on the given station.
+5b9352ca21278847f10b5fdf13f05dc7c93ced1a 2026-11-05 `docker.sh` changes to facilitate running AzuraCast on MacOS.
+0902013e0a4285499254705fa2e92f6fe7b320a0 2026-11-05 Update other NPM dependencies and apply Biome fixes.
+11dcbd8784c739ba534fb662a21ec140f76ce5e0 2026-11-05 Update `vue-tsc` and fix type errors.
+9461b0eb62ca4826be0f1fb872ffb4daa558423b 2026-11-02 Fix request playlist handling outside eligible windows (#8701)
+a683c9dbb09ddab3fd6eec6793e691dc0575ff57 2026-10-26 Update `codemirror-lang-liquidsoap` on NPM.
+5d4265ff73a16ff98fe6ff6bacf3571d8df6eea7 2026-10-26 Fix issue #4826 - Ensure failed storage locations don't wipe all station media & playlist folder links (#8692)
+9d4ee73f9766723090e12bc0d1495487f57fab2f 2026-10-26 Revert "Switch Rolling Release to Liquidsoap 2.5.0 RC1."
+aafac693c6b065432ebfb751c92d4bfe9ef3d770 2026-10-26 Update standard NPM dependencies.
+6c1865cca35016461ffe56f96fba310f4b4e575b 2026-10-26 Update `brick/math` to 1.0
+84a1604b0fbaaa76f73ad0de136e56199c81a7c2 2026-10-26 Bump crowdin/github-action from 3.4.0 to 3.5.0 (#8691)
+d92c3cf94b3dc73a16c597b1734d11c236608e5e 2026-10-25 Update NPM dependencies and modify `nextTick()` calls to match new Biome rules.
+dd5c42a80d3558bf5968248c6a440284dbb1e96a 2026-10-25 Update Composer dependencies.
+7019c7a114b67afe99de91894283cec578c15486 2026-10-25 Update Supercronic to 0.2.51.
+a7442fb3e61cd04f201057bb7a1a71a33c6d11ef 2026-10-25 Switch Rolling Release to Liquidsoap 2.5.0 RC1.
+10db1b9f47a4a0f9ecc1809e69b9d59de1d1993b 2026-10-25 Merge commit 'de6b36dab55a89c0de7847e3220b24255363d2e0' into stable
+de6b36dab55a89c0de7847e3220b24255363d2e0 2026-10-25 Tag stable release 0.24.0.
+a4878fc4573b615172ffbbb01459d4d5b7be6fdd 2026-10-24 Update Webhook dispatcher to always disable redirects on HTTP calls.
+51ef6d2fa2515b1cfdfcba2f8e1b286c4744f2f3 2026-10-24 Slightly change how LS installs (and also make it install the new 2.4.6).
+aab938247b599d940e32a2a507cccd3b57a9c57e 2026-10-24 Update Centrifugo to 6.10.2.
+f990849d02fb32434d26093c40ab4092fb5a5056 2026-10-24 Update changelog (#8686)
+affdc7972b5641e73690d32e540d62bd9b2aa635 2026-10-24 Fix issue #8657 - Rework computed autocue data handling (#8685)
+68d2e3d63d057030595cd275a16f3ab5314413e4 2026-10-23 #8586 partially: Fix ID3v2 writes being aborted by malformed TXXX tag data (#8610)
+19d68c47b1e4d569885ca7cf4c40609cbabefda7 2026-10-22 Correct link on AGENTS.md.
+a7e7526adf210bfac4228b78794c3d8a727e0ad9 2026-10-22 Add `AGENTS.md` to instruct agents of our limited policy on AI.
+66d8162252bdd1b309b10ffe17e55b10f4479272 2026-10-21 Update to PHP 8.5.12 to mitigate newly reported vulnerabilities.
+53e517da2a3f3a096289d420019bd9e02622d181 2026-10-21 Update to PHP 8.5.12 to mitigate newly reported vulnerabilities.
+ecf9f73caeec6a4f8ba3e7c6cfa8f87087527a90 2026-10-21 Update Stable release to 0.23.9.
+ee7cd59dad4971e66101f1075a8a7bdea8ac3765 2026-10-21 Update Stable release to 0.23.9.
+53de852d9b09de9d9c11fc9c1a53ca477f05856b 2026-10-20 Fix issue #8673 - Queue could reject upcoming tracks if schedule falls slightly outside of expected play time (#8675)
+2b266cc64e8c630de712aa58a70454805cebb366 2026-10-20 Biome fix.
+f6f11a1d3d6e9801563c0d0d3bf3536af1141859 2026-10-20 Update name of StereoTool download.
+8bf4f91a72068bf279e050054f50dfc259a59726 2026-10-20 Fixes #8674 -- Only escape config path when piping, not when using lib.
+bf6b0f96a58cb64d29871f1a875526b39cf0461b 2026-10-19 Rename the queues for "future-proofing".
+ed7ff37b0eb095410ef3275995a4b874cfcc5a48 2026-10-19 Bump crowdin/github-action from 3.3.0 to 3.4.0 (#8671)
+d60e9dbeff262c757a80375fda241f53be310a2b 2026-10-19 Fixes #8651 -- Split message queues into "fast" and "slow" and have dedicated handlers for both.
+7412427d9c55cc2f2071fe6cf5047f539702f27d 2026-10-18 Escape spreadsheet formulas in CSV exports (#8670)
+82c38c9c24214c6f3d4a8c347b6260721fb1e2f3 2026-10-18 Allow skipping slow AutoDJ integration tests (#8669)
+2bdced117e0865b6bb45d5a5844b96d6282fb00e 2026-10-18 Expand the list of restricted profile edit fields for users without "Manage Broadcasting" permissions.
+a3a3e5e127792dd95ecd3845ff9f70b44e8a72b8 2026-10-18 Improve station timezone validation and environment variable sanitization on Supervisor processes.
+4988db83d7683126ceb208b5a254925b9070f8b2 2026-10-18 Improve the security around Waveform API endpoints and ensure all media routes check the Media permission.
+4fc803c7064bd533199b4de4db826cc3ffb90285 2026-10-18 Expand the URL filtering security of additional webhooks.
+fdaa3aa1595a2fc30401247e62120196042589be 2026-10-18 Improve the security around the StereoTool process's invocation in LS.
+063dbf9759f5ebd824fe2d4740f23eaea7d2d3c4 2026-10-18 Filter display names for newlines at both the set and playlist export steps.
+2abe037597d662a9d2116e62a5296861150ff898 2026-10-18 Fix issue #8664 - Add option to exclude certain playlists and groups from being reset (#8668)
+ad47e1ad14251276f294b148f4301840cd95ac68 2026-10-18 Fix issue 8564 - Followup Bugfix for Podcast saving (#8667)
+5bcf3462f024b4877ce5a9d3f19e217590590f78 2026-10-17 Specify a PSR-20 clock interface for TOTP to avoid future deprecation.
+b48a5ac24ebc07fabd0cc45bb8effeef30aed9c5 2026-10-17 Update Composer dependencies.
+5849b88e72a670555e179f01f2c2be2b80f41444 2026-10-17 Update the Doctrine entity normalizer to ignore get-only virtual properties and apply an upstream Symfony fix.
+42d4442c80353e5b09f9c89eb2e65d900cd5ed26 2026-10-17 Fix issue #8582 - Fix date range presets (#8666)
+d0547a793f18e2459b5266954170b883c338ac0c 2026-10-17 Fix issue #8594 - Use file size in bytes for podcast feed enclosure length (#8665)
+85f986440d38e3173fa3b428298545a1d75b2f9a 2026-10-17 Fix issue #8589 - Validate GeoLite updates & fall back to DB-IP on an invalid database (#8663)
+d326789d4dd4052614200701347dc9225263a8a4 2026-10-17 Update NPM dependencies.
+81bda0fe0f43d685514065c7e4d92ca57596dce2 2026-10-17 Fix issue #8653 - Fix Schedule View styling after FullCalendar v7 upgrade (#8661)
+50afe87fad95b869a38241f7f57963d66516728a 2026-10-17 Update to Liquidsoap 2.4.6.
+69ffbc5808dbf8c8be6ebcb91853b67cce112a2c 2026-10-17 Update Supercronic to v0.2.50.
+a5c0f17758e28bdfaae3c44338c0c5449222d932 2026-10-16 Bugfix for issue from #8561 - Count global requests toward the group slot that permitted them (#8660)
+8a706fac5755722f22a8601cab09d7ad8777ade2 2026-10-15 Restrict playlist group member reordering to sequential groups (#8659)
+dc566cc2013c6c1de4650a8206994028fec4e7e7 2026-10-15 Fix Issue #8654 - Fix stale queue slot for disabled group members (#8658)
+ebf75a267fd2113c1c1b881c04a58babdf4356d3 2026-10-05 Apply the station's public API setting to the static Now Playing files (#8604)
+6750541e3875f04aeb3c8ca905e2914edd224d73 2026-10-05 Bump crowdin/github-action from 3.1.0 to 3.3.0 (#8646)
+fd96dda7919fba881fcb87b361ac47e1cfe1e6be 2026-10-04 Update to Centrifugo 6.9.7.
+c85c0b882dd488a418fbefe77635f5fc6a7d0159 2026-10-04 Update to FullCalendar V7.
+cb691448008be559ea3d39b946ab1c795e32e6f0 2026-10-04 Update additional NPM libraries.
+b8c239b409f62565717d7908528fe1dbf28e75e1 2026-10-04 Update several NPM dependencies.
+8021a39e6bc2895f05c38d62a0fcfa325d4c0bee 2026-10-04 Composer dependencies update and relevant fixes.
+5ca47e6701b953e5a679971aa67c4364498766ba 2026-10-03 Fix issue #8642 - Adjust how migrations for rollback are collected (#8644)
+1529437d1f46ff07c21e96240e3379215d565e15 2026-10-03 Drop some column defaults in groups that should have been dropped in initial migration after adding columns (#8645)
+9ecfecdb5d3050fd0bc75695d52c9562cb60632a 2026-10-01 Bump crowdin/github-action from 3.0.2 to 3.1.0 (#8633)
+c5f03c75e9bea8c603dad2651ed183e1331d3f47 2026-09-28 Issue #8597 - Add separate duplicate prevention time range setting for artists (#8640)
+66adc460e8883b899e2eb9430abdad29f4916894 2026-09-26 Reduce sync runner CPU load while waiting for tasks & fix broken child process timeout handling (#8639)
+a1e16a990c69edad3d9d8deeea99ea81837e319b 2026-09-19 Fix playlist group wrapping edge case (#8629)
+246e57f4f23f38a21f24ec08b2ca8b9487e0ff07 2026-09-17 Fix issue #8623 - Fix circular dependency in repositories (#8624)
+d5f1f2d52bf99728c5819ee6dd07df968348ae0d 2026-09-16 Fix issue 8523 - Implements adjustments to the playlists internal queue restting (#8613)
+e0ebb8822a27f0a79000a3bcfaa9926c84e1dcbc 2026-09-16 Fix issue #8620 - Add separate vertical scrollbars to "Playlist Grouping" tab for better UX when working with larger lists (#8621)
+b9465ddf3bf5e02a080474e3fd305ab2f8111142 2026-09-16 Fix issue #8607 - Add quick filters to the `Playlists` -> `All Playlists` tab for filtering (#8619)
+afc8320a7147f5b9d906c7a853373118b15c78f2 2026-09-16 Fix Once-per-X-Songs interval specifics for plays of nested playlist group members (#8618)
+29d08893bb06973fd4c3c3aabd4cc6b627479c9f 2026-09-09 Bump crowdin/github-action from 3.0.0 to 3.0.2 (#8606)
+ff2757dcfa5a8e5a0c978b3f8ba01bd574e410f5 2026-09-05 Fix issue #8584 - Add options for resetting playlist queue at schedule start (#8602)
+9fca80e151e71ccbc3c49d9505e38434a1bbeeef 2026-09-02 Fix issue 8579 - Relax scheduling restrictions on playlists that are members of playlist groups (#8595)
+029c3ddec1f8081fce784f4b0cdcef02b1e0d716 2026-08-31 Bump crowdin/github-action from 2.17.1 to 3.0.0 (#8591)
+85dce20bf13cbf9dc4c090c365d30f6d983da0c9 2026-08-30 Update Centrifugo to 6.9.3.
+aece27349964c82bca3764a5e6532004ef849407 2026-08-30 Fix issue 8578 - Add support for `Merge playlist to play as a single track` to playlist groups (#8587)
+ae6ec2172998bdc350d3e5e9c508a721136f4e7f 2026-08-30 Fix Issue #8581 - Switch from external leaflet to self hosted protomaps & pmtiles with maplibre-gl renderer (#8588)
+d1b1fd5b95f4702f1b71179a4cbe56a7e12f9d18 2026-08-27 Fix Issue #8572 - Add playlist members to supported content for duplicate playlist feature (#8583)
+e9c45988d4fb63f5c2c8d84e2a2d45dcedbbc9a2 2026-08-24 Bump crowdin/github-action from 2.17.0 to 2.17.1 (#8574)
+16e9e0a4faf826618789ef03817aa9453abea384 2026-08-23 Fix Issue #8563 - Add loading indicator to playlist import modals (#8573)
+2cb84e2f874d08ad9ff743ebda94fb30bc77041f 2026-08-19 Update Supercronic to 0.2.49.
+530e0c80dd231346b66d944c0ba12616eac426ee 2026-08-18 Update Centrifugo to 6.9.2.
+c4df661f4538fb838cf3e0746b8fe753da8edb2c 2026-08-18 Fix Issue #8565 - Fix accidental overwriting of resolved media in playlist config importer (#8566)
+d011383e359139ebc5ed49a32531ff7bcf9829e0 2026-08-15 Add playlist groups feature for grouping & nesting playlists (#8433)
+6951e0e1e2972081b0d9f3ebe9ba98b4cc5cf3c2 2026-08-10 Remove Zerodha's funding manifest.
+bd0cd178d9972689ed3188ef0b3c46b024e27401 2026-08-09 Remove redundant text.
+9cf00192d1de07c241ddd77479e0995e233879b9 2026-08-09 Several small Readme updates.
+62a30e5342ee8e571e02c832d7d2e9809bc81fae 2026-08-08 Merge commit '62581723e00b7d55c4e3a1daaa10ab74891ed131' into stable
+62581723e00b7d55c4e3a1daaa10ab74891ed131 2026-08-08 Prepare for stable release 0.23.8.
+98ab4bed83f17959535cfa53e6dffb299d9bdf3b 2026-08-08 #8466 - Recalculate NP elapsed/remaining at webhook dispatch time in case of long queue wait.
+10b1c3fef4e0ed948900d4a49cf29b9f7f1666e8 2026-08-08 Update Node version to 24 LTS.
+a13b2b10952cc69e2e98772484e1dce8c4cec342 2026-08-08 Update vueuse/core and make Vite forward-compatible.
+21a869259b9efed80c50fcd1fe134b8b24c89d6c 2026-08-08 Update to Vue-Datepicker 14.
+21dd1907892585d834f2a64b9de7bc74a802d950 2026-08-08 Update BiomeJS to 2.5.7.
+4923bde4e3570d8734ebe478f4f644102566515b 2026-08-08 Fixes #8553 - Fix change password modal on account page.
+d72aef5f648006488915d8684a6eccb6faa5f4ef 2026-08-08 Apply URL filtering to Matomo, and prevent redirect following on user-URL-based webhooks.
+82b09ce4be87268808491733bfd6534fd8e5cd5d 2026-08-07 Disable chunked transfer encoding for generated listener proxy locati… (#8545)
+a64b72351d8b25c89e39473895336ea96aed63b0 2026-08-07 Add covering index to song_history for the analytics stats query (#8552)
+60f69d914022acb35eeb73cdb51e7e8f4d24fb01 2026-08-07 Remove ability to modify Liquidsoap config sections via profile edit API for unauthorized users.
+0808860e8ce278dd2e83fda7bb58976bed20f39c 2026-08-07 Add User URL filtering to remote URL-based playlists.
+4fb559aebddef2a9f58df9e86a8aef7784028dc5 2026-08-07 Hide admin passwords in station profile API responses made by profile-view-only users.
+1a0cd97cbc9999ef0f5ef3bac9101ae332b72eb7 2026-08-07 Replace Liquidsoap process call with in-language move call.
+2f59fd9833ee678222d61e5b9a755be410113f60 2026-08-07 Explicitly specify valid Luxon date format outputs will be strings.
+8f0ac168bf2a9041489641148acc560ac71ea5c0 2026-08-07 Add a more expansive and powerful user-input URL filter for certain sensitive URLs (i.e. on Webhooks and Remote Relays).
+c0ae353a70c22db1d01828f90aef14cfdb9c2739 2026-08-07 Update Composer dependencies.
+16dc6a1f2aed78b1b806228486eab18da8673a57 2026-08-07 Update NPM dependencies.
+e4dbb66913d35a5545d78ebc87dc26265d979f92 2026-08-07 Ensure order-by parameter in searchable lists is a valid ENUM value.
+d88c850eb42dda3fcb9be713edf55e290844e926 2026-08-03 Bump actions/stale from 10 to 11 (#8549)
+bcf8754eef3a268ad82c3db4d81f7920c3c28b56 2026-07-30 Update Strings.php (#8546)
+ed030503849335869902ae26ec766599b8114c73 2026-07-29 Update Centrifugo to 6.9.1.
+e70dccd0d0b44a9923b685990e8e3311f1d073d5 2026-07-29 Update Supercronic to 0.2.48.
+140417fbed3ad21fa1e22c9c90a0cd323948d918 2026-07-27 Bump crowdin/github-action from 2.16.3 to 2.17.0 (#8541)
+b62d3179e78702e0ada7b0e517687f50f4c02c39 2026-07-21 Bump actions/setup-node from 6 to 7 (#8535)
+3f9d6ff626745d9aa20a7158eec7a8583ed635e0 2026-07-17 Update README.md
+4bf8a099944b0333164265f1634a4c8f6c7da050 2026-07-07 Merge commit 'e0b23d3beecd6199968b2905fc7aa5e61c6f1fc4' into stable
+52c8050e3524e0f9867cb319eb87c7e3f3dc11f8 2026-04-24 Merge commit 'f678143239e387e892c7c9fc65c6aba32f0c523d' into stable
+c120cd7962c365d7479b46c8476b7f38b20dcccb 2026-04-20 Merge commit '995d496f53a936df9ac500841cfc01710c03dd6b' into stable
+cf9e2409e26038e47486d413355b5703145c05c0 2026-03-07 Merge commit '45e99818de83dad5b8e98c68cdade430671cede6' into stable
+f92f9a12a0112df7dc888256d73762785b7a7406 2026-02-26 Merge commit '70dbcea09026609e1ff4488994db89a5fa95e883' into stable
+94b434f0b74a3a8b81630a28637ea11da63b7d5e 2025-12-13 #8245 - greater-than or equal.
+edc323139e542ab3c45190cb4724aa63f4a66098 2025-12-13 #8245 - Avoid our script trying to overwrite a newer Docker Compose that the actual Docker installer installs.
+8ae5b87c7eecd4d9a35bf6ca378c00cb8065f7a6 2025-12-13 #8245 - Update version of Docker Compose installed via `docker.sh`
+ee8a4ad47edc61639140d0c825f0268fc79467b0 2025-12-10 Merge commit '0d33587fcee4e1659b6f9716d95d6552c55f8ac7' into stable
+9c04f8d221b0a9638d6f8beb53f59939c7cce0c7 2025-09-30 Merge commit '8b002e329c905dedf843b2492c778e0102eb1c03' into stable
