@@ -66,7 +66,7 @@ fi
 
 # --- Build (release profile) ---------------------------------------------
 cd "$ENGINE_DIR"
-cargo build --release
+cargo build --release --locked
 
 # --- Install ---------------------------------------------------------------
 install -m 755 target/release/azuracast-engine /usr/local/bin/azuracast-engine
