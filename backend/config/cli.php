@@ -14,6 +14,7 @@ return function (App\Event\BuildConsoleCommands $event) {
         'azuracast:internal:on-ssl-renewal' => Command\Internal\OnSslRenewal::class,
         'azuracast:internal:ip' => Command\Internal\GetIpCommand::class,
         'azuracast:internal:uptime-wait' => Command\Internal\UptimeWaitCommand::class,
+        'azuracast:media:sync' => Command\Media\SyncCommand::class,
         'azuracast:media:reprocess' => Command\Media\ReprocessCommand::class,
         'azuracast:media:clear-extra' => Command\Media\ClearExtraMetadataCommand::class,
         'azuracast:queue:process' => Command\MessageQueue\ProcessCommand::class,
