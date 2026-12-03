@@ -1,0 +1,83 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "FreeBSD: Mirror Preview",
+            "type": "process",
+            "command": "wsl.exe",
+            "args": [
+                "--",
+                "rsync",
+                "--dry-run",
+                "-rltv",
+                "--partial",
+                "--info=progress2",
+                "--exclude=.git/",
+                "--exclude=.vscode/",
+                "--exclude=target/",
+                "--exclude=node_modules/",
+                "--exclude=vendor/",
+                "--exclude=__pycache__/",
+                "-e",
+                "/mnt/c/Windows/System32/OpenSSH/ssh.exe",
+                "bsdbuild:/repos/azuracast-bsd/",
+                "/mnt/c/Users/annes/source/repos/azuracast-bsd/"
+            ],
+            "problemMatcher": [],
+            "detail": "Preview authoritative FreeBSD changes before applying them to the Windows mirror."
+        },
+        {
+            "label": "FreeBSD: Mirror",
+            "type": "process",
+            "command": "wsl.exe",
+            "args": [
+                "--",
+                "rsync",
+                "-rltv",
+                "--partial",
+                "--info=progress2",
+                "--exclude=.git/",
+                "--exclude=.vscode/",
+                "--exclude=target/",
+                "--exclude=node_modules/",
+                "--exclude=vendor/",
+                "--exclude=__pycache__/",
+                "-e",
+                "/mnt/c/Windows/System32/OpenSSH/ssh.exe",
+                "bsdbuild:/repos/azuracast-bsd/",
+                "/mnt/c/Users/annes/source/repos/azuracast-bsd/"
+            ],
+            "problemMatcher": [],
+            "detail": "Apply the reviewed FreeBSD-to-Windows mirror preview; never sends Windows source to FreeBSD."
+        },
+        {
+            "label": "FreeBSD: Build",
+            "type": "process",
+            "command": "ssh",
+            "args": [
+                "bsdbuild",
+                "cd /repos/azuracast-bsd/engine && cargo build --locked"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$rustc"
+            ]
+        },
+        {
+            "label": "FreeBSD: Test",
+            "type": "process",
+            "command": "ssh",
+            "args": [
+                "bsdbuild",
+                "cd /repos/azuracast-bsd/engine && cargo test --locked"
+            ],
+            "group": "test",
+            "problemMatcher": [
+                "$rustc"
+            ]
+        }
+    ]
+}
