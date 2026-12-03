@@ -136,6 +136,7 @@ pub struct PreparedTrack {
     /// `pipeline.rs`'s live-vs-AutoDJ transition handling (crossfade
     /// dispatch, windowing) -- see its module doc.
     pub is_live: bool,
+    pub source_priority: u8,
 }
 
 /// Applies branch-1 autocue trim, per-track loudness leveling (if
@@ -245,6 +246,7 @@ pub fn prepare_track(
         fade_out_override,
         start_next,
         is_live: false,
+        source_priority: 0,
         decoded,
     }
 }
@@ -262,6 +264,7 @@ pub fn prepare_fallback_track(decoded: DecodedTrack) -> PreparedTrack {
         fade_out_override: None,
         start_next: None,
         is_live: false,
+        source_priority: 0,
     }
 }
 
@@ -285,6 +288,7 @@ pub fn prepare_live_chunk(decoded: DecodedTrack) -> PreparedTrack {
         fade_out_override: None,
         start_next: None,
         is_live: true,
+        source_priority: 2,
     }
 }
 

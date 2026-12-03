@@ -74,6 +74,7 @@ use crate::prepare::{PrepareConfig, PreparedTrack};
 use crate::queue::TrackQueues;
 
 pub struct Pipeline {
+    deferred_fetch: Option<crate::task::OwnedTask<PreparedTrack>>,
     client: Arc<CallbackClient>,
     queues: Arc<TrackQueues>,
     /// Shared `/skip` + `/metadata` control-API signal handle -- see
@@ -137,6 +138,7 @@ impl Pipeline {
         now_playing: watch::Sender<NowPlaying>,
     ) -> Self {
         Self {
+            deferred_fetch: None,
             client,
             queues,
             control,
@@ -299,14 +301,14 @@ impl Pipeline {
     /// decode + sinc resample over NFS, tens of seconds observed on a real
     /// install) preparation runs concurrently with minutes of playback, so
     /// by the crossfade point the result is almost always already waiting.
-    fn spawn_fetch_task(&self) -> tokio::task::JoinHandle<PreparedTrack> {
+    fn spawn_fetch_task(&self) -> crate::task::OwnedTask<PreparedTrack> {
         let client = Arc::clone(&self.client);
         let queues = Arc::clone(&self.queues);
         let live = Arc::clone(&self.live);
         let prepare_cfg = self.prepare_cfg;
         let fallback = self.fallback_file_path.clone();
 
-        tokio::spawn(async move {
+        crate::task::OwnedTask(tokio::spawn(async move {
             autodj::fetch_next_track(
                 &client,
                 &queues,
@@ -315,7 +317,7 @@ impl Pipeline {
                 fallback.as_deref(),
             )
             .await
-        })
+        }))
     }
 
     /// Awaits a previously-spawned fetch, pumping paced silence chunks
@@ -335,7 +337,7 @@ impl Pipeline {
         &mut self,
         output: &mut OutputSink,
         clock: &mut StreamClock,
-        mut handle: tokio::task::JoinHandle<PreparedTrack>,
+        mut handle: crate::task::OwnedTask<PreparedTrack>,
     ) -> PreparedTrack {
         let wait_started = tokio::time::Instant::now();
 
@@ -379,8 +381,24 @@ impl Pipeline {
         output: &mut OutputSink,
         clock: &mut StreamClock,
     ) -> PreparedTrack {
-        let handle = self.spawn_fetch_task();
+        let handle = if !self.live.is_ready() && !self.queues.has_interrupting() {
+            self.deferred_fetch.take().unwrap_or_else(|| self.spawn_fetch_task())
+        } else { self.spawn_fetch_task() };
         self.await_fetch_gapless(output, clock, handle).await
+    }
+
+    async fn emit_transition(&mut self, output: &mut OutputSink, clock: &mut StreamClock,
+        samples: &[f32], next: &mut PreparedTrack, process: bool) {
+        for chunk in samples.chunks(EMIT_CHUNK_FRAMES * PIPELINE_CHANNELS as usize) {
+            if let Some(overrides) = self.control.take_metadata_override() {
+                next.metadata.apply_overrides(&overrides);
+                self.feedback.maybe_send(&self.client, next).await;
+                self.publish_now_playing(next);
+            }
+            if !next.is_live && self.live.poll_transition() { self.control.request_skip(); }
+            if self.control.skip_pending() || (!next.is_live && self.queues.has_interrupting()) { break; }
+            paced_write_all(output, clock, &mut self.audio_processor, process, chunk).await;
+        }
     }
 
     /// One loop iteration when `current` is a live-DJ harbor chunk. Handles
@@ -407,7 +425,7 @@ impl Pipeline {
 
         let total_frames = current.decoded.frames();
 
-        let next = self.fetch_next_gapless(output, clock).await;
+        let mut next = self.fetch_next_gapless(output, clock).await;
         self.feedback.maybe_send(&self.client, &next).await;
         self.publish_now_playing(&next);
 
@@ -461,14 +479,7 @@ impl Pipeline {
         // This transition mix still originates from the live-ending branch
         // (its "old" half is live audio), so it's gated the same as this
         // whole function's other writes -- see `audio_include_live`'s doc.
-        paced_write_all(
-            output,
-            clock,
-            &mut self.audio_processor,
-            self.audio_include_live,
-            &mixed,
-        )
-        .await;
+        self.emit_transition(output, clock, &mixed, &mut next, self.audio_include_live).await;
 
         (next, head_frames)
     }
@@ -481,7 +492,7 @@ impl Pipeline {
         &mut self,
         output: &mut OutputSink,
         clock: &mut StreamClock,
-        current: PreparedTrack,
+        mut current: PreparedTrack,
         played_frames: usize,
     ) -> (PreparedTrack, usize) {
         // PREFETCH: start resolving/decoding the successor NOW, before
@@ -492,7 +503,7 @@ impl Pipeline {
         // install pre-prefetch: fetch-at-the-transition-point meant every
         // track boundary carried the full prep time (observed >60s on
         // large files over NFS) as on-air silence.
-        let mut fetch_handle = self.spawn_fetch_task();
+        let fetch_handle = self.deferred_fetch.take().unwrap_or_else(|| self.spawn_fetch_task());
 
         let window_frames = (self.cross_window_secs * PIPELINE_SAMPLE_RATE as f64).round() as usize;
 
@@ -532,16 +543,25 @@ impl Pipeline {
         // This branch's `current` is never live (see `run`'s dispatch), so
         // every write here is always processed -- no `audio_include_live`
         // gating needed, unlike `advance_from_live`.
-        paced_write_frame_range(
-            output,
-            clock,
-            &mut self.audio_processor,
-            true,
-            &current.decoded.samples,
-            played_frames,
-            body_end_frames,
-        )
-        .await;
+        let mut cursor = played_frames;
+        while cursor < body_end_frames {
+            if let Some(overrides) = self.control.take_metadata_override() {
+                current.metadata.apply_overrides(&overrides);
+                self.feedback.maybe_send(&self.client, &current).await;
+                self.publish_now_playing(&current);
+            }
+            let live_edge = self.live.poll_transition();
+            if self.control.take_skip() || live_edge || self.queues.has_interrupting() {
+                tracing::info!("skip requested; abandoning remainder of current track body");
+                body_end_frames = cursor;
+                tail_end_frames = (cursor + window_frames).min(total_frames);
+                break;
+            }
+            let end = (cursor + EMIT_CHUNK_FRAMES).min(body_end_frames);
+            paced_write_frame_range(output, clock, &mut self.audio_processor, true,
+                &current.decoded.samples, cursor, end).await;
+            cursor = end;
+        }
 
         // Collect the prefetched successor (spawned at the top of this
         // fn, likely long since finished). PRIORITY GUARD: the prefetch
@@ -551,11 +571,25 @@ impl Pipeline {
         // discarded and a fresh fetch (which will return the live chunk)
         // takes its place. Without this, the DJ's first audio would be
         // delayed behind one full prefetched AutoDJ track.
-        if self.live.is_ready() {
-            fetch_handle.abort();
-            fetch_handle = self.spawn_fetch_task();
-        }
-        let next = self.await_fetch_gapless(output, clock, fetch_handle).await;
+        // A superseded prefetch remains owned and will be played later. Do
+        // not abort a task that may already have consumed a PHP queue entry.
+        let urgent = self.live.is_ready() || self.queues.has_interrupting();
+        let mut next = if urgent {
+            if fetch_handle.is_finished() {
+                let prepared = self.await_fetch_gapless(output, clock, fetch_handle).await;
+                if prepared.source_priority == 3 {
+                    prepared
+                } else {
+                    self.deferred_fetch = Some(crate::task::OwnedTask(tokio::spawn(async move { prepared })));
+                    let fresh = self.spawn_fetch_task();
+                    self.await_fetch_gapless(output, clock, fresh).await
+                }
+            } else {
+                self.deferred_fetch = Some(fetch_handle);
+                let fresh = self.spawn_fetch_task();
+                self.await_fetch_gapless(output, clock, fresh).await
+            }
+        } else { self.await_fetch_gapless(output, clock, fetch_handle).await };
 
         // SPEC.md step 8: fire feedback at the point the new track's
         // audio starts becoming audible -- the start of the crossfade
@@ -592,7 +626,7 @@ impl Pipeline {
         };
 
         let mixed = crossfade::mix_transition(old_tail, new_head, PIPELINE_SAMPLE_RATE, &params);
-        paced_write_all(output, clock, &mut self.audio_processor, true, &mixed).await;
+        self.emit_transition(output, clock, &mixed, &mut next, true).await;
 
         (next, head_frames)
     }

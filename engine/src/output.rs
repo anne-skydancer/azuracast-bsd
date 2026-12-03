@@ -690,10 +690,10 @@ async fn run_output_once(
         // block the other (ffmpeg buffers between its stdin and stdout).
         // It owns the write half and hands it back on completion so the
         // next generation can reuse the same connection.
-        let mut copy_task = tokio::spawn(async move {
+        let mut copy_task = crate::task::OwnedTask(tokio::spawn(async move {
             let res = tokio::io::copy(&mut stdout, &mut write_half).await;
             (res, write_half)
-        });
+        }));
 
         let end = loop {
             tokio::select! {
@@ -758,7 +758,7 @@ async fn run_output_once(
             GenerationEnd::ConnectionOver(res) => {
                 // Whichever side ended first, tear down the rest before
                 // returning so the next retry starts from a clean slate.
-                copy_task.abort();
+                copy_task.0.abort();
                 let _ = child.kill().await;
                 return res;
             }

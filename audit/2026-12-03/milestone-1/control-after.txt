@@ -1,0 +1,15 @@
+test_control_bind_failure_is_nonzero (test_process.EngineCase.test_control_bind_failure_is_nonzero) ... ok
+test_disabled_harbor_stays_running_and_sigterm_exits_cleanly (test_process.EngineCase.test_disabled_harbor_stays_running_and_sigterm_exits_cleanly) ... ok
+test_enabled_harbor_bind_failure_is_nonzero (test_process.EngineCase.test_enabled_harbor_bind_failure_is_nonzero) ... ok
+test_control_bind_failure_is_nonzero (test_process.PlaybackCase.test_control_bind_failure_is_nonzero) ... ok
+test_disabled_harbor_stays_running_and_sigterm_exits_cleanly (test_process.PlaybackCase.test_disabled_harbor_stays_running_and_sigterm_exits_cleanly) ... ok
+test_enabled_harbor_bind_failure_is_nonzero (test_process.PlaybackCase.test_enabled_harbor_bind_failure_is_nonzero) ... ok
+test_live_readiness_interrupts_autodj_body (test_process.PlaybackCase.test_live_readiness_interrupts_autodj_body) ... ok
+test_metadata_applies_during_track_body (test_process.PlaybackCase.test_metadata_applies_during_track_body) ... ok
+test_skip_is_applied_within_an_emission_boundary (test_process.PlaybackCase.test_skip_is_applied_within_an_emission_boundary) ... ok
+test_skip_receipt_distinguishes_acceptance_from_application (test_process.PlaybackCase.test_skip_receipt_distinguishes_acceptance_from_application) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 4.693s
+
+OK

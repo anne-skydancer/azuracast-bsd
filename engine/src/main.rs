@@ -16,6 +16,7 @@ mod pipeline;
 mod prepare;
 mod queue;
 mod server;
+mod task;
 
 use std::io::Read;
 use std::sync::Arc;

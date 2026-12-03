@@ -55,6 +55,8 @@ impl TrackQueues {
         }
     }
 
+    pub fn has_interrupting(&self) -> bool { !self.interrupting_requests.lock().unwrap().is_empty() }
+
     /// Pops the next URI from `interrupting_requests` only (SPEC.md C.8's
     /// highest-priority queue, outranking even the live-DJ harbor).
     ///

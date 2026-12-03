@@ -50,6 +50,7 @@ pub struct AppState {
 pub fn build_router(state: AppState) -> Router {
     let protected = Router::new()
         .route("/skip", post(skip_handler))
+        .route("/commands/:id", get(command_status_handler))
         .route("/queue/:queue/push", post(queue_push_handler))
         .route("/queue/:queue/empty", get(queue_empty_handler))
         .route("/metadata", post(metadata_handler))
@@ -101,8 +102,12 @@ async fn health_handler() -> impl IntoResponse {
 /// on the pipeline's next loop check rather than instantaneously.
 async fn skip_handler(State(state): State<AppState>) -> impl IntoResponse {
     tracing::info!("skip requested");
+    let id = match state.control.register("skip") {
+        Ok(id) => id,
+        Err(error) => return (StatusCode::SERVICE_UNAVAILABLE, Json(json!({"ok":false,"error":error}))),
+    };
     state.control.request_skip();
-    (StatusCode::OK, Json(json!({"ok": true})))
+    (StatusCode::OK, Json(json!({"ok": true, "accepted":true, "request_id":id})))
 }
 
 #[derive(Debug, Deserialize)]
@@ -147,8 +152,12 @@ async fn metadata_handler(
     Json(meta): Json<HashMap<String, String>>,
 ) -> impl IntoResponse {
     tracing::info!("received metadata: {meta:?}");
+    let id = match state.control.register("metadata") {
+        Ok(id) => id,
+        Err(error) => return (StatusCode::SERVICE_UNAVAILABLE, Json(json!({"ok":false,"error":error}))),
+    };
     state.control.set_metadata_override(meta);
-    (StatusCode::OK, Json(json!({"ok": true})))
+    (StatusCode::OK, Json(json!({"ok": true, "accepted":true, "request_id":id})))
 }
 
 /// Real as of Phase 4: forcibly closes the currently-live harbor TCP
@@ -164,4 +173,11 @@ async fn streamer_disconnect_handler(State(state): State<AppState>) -> impl Into
     let disconnected = state.live.force_disconnect();
     tracing::info!("streamer disconnect requested (had active session: {disconnected})");
     (StatusCode::OK, Json(json!({"ok": true})))
+}
+
+async fn command_status_handler(State(state): State<AppState>, Path(id): Path<u64>) -> impl IntoResponse {
+    match state.control.command_status(id) {
+        Some(status) => (StatusCode::OK, Json(json!({"request_id":id,"status":status}))),
+        None => (StatusCode::NOT_FOUND, Json(json!({"error":"unknown or expired command"}))),
+    }
 }

@@ -100,3 +100,117 @@ port = {occupied.getsockname()[1]}
             occupied.listen()
             process, _, _ = self.start(control_port=occupied.getsockname()[1])
             self.assertNotEqual(process.wait(timeout=4), 0)
+
+class PlaybackCase(EngineCase):
+    def setup_playback(self, feedback_delay=0, extra=""):
+        import http.server
+        import threading
+        import wave
+        import struct
+        media = self.root / "fixture.wav"
+        with wave.open(str(media), "wb") as writer:
+            writer.setparams((2, 2, 44100, 0, "NONE", "not compressed"))
+            writer.writeframes(struct.pack("<hh", 3276, 3276) * (44100 * 12))
+        self.feedback_events = []
+        self.song_count = 0
+        owner = self
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *args): pass
+            def do_POST(self):
+                body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+                action = self.path.rsplit("/", 1)[-1]
+                if action == "nextsong":
+                    owner.song_count += 1
+                    result = {"uri": f'annotate:title="Song {owner.song_count}",artist="Test":media:fixture.wav'}
+                elif action == "cp": result = {"uri": str(media), "isTemp": False}
+                elif action == "auth": result = {"allow": True, "username": "test"}
+                else:
+                    if action == "feedback":
+                        owner.feedback_events.append(json.loads(body))
+                        time.sleep(feedback_delay)
+                    result = True
+                encoded = json.dumps(result).encode()
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(encoded)))
+                self.end_headers()
+                try: self.wfile.write(encoded)
+                except OSError: pass
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        process, port, log = self.start(callback_port=server.server_port, extra=extra)
+        self.healthy(port, process)
+        return process, port, log
+
+    def wait_pcm(self, seconds=0.5, timeout=4):
+        target = self.root / "audio.pcm"
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            if target.exists() and target.stat().st_size >= int(seconds * 352800): return
+            time.sleep(0.01)
+        self.fail("PCM did not advance")
+
+    def command(self, port, endpoint, body=None):
+        req = urllib.request.Request(f"http://127.0.0.1:{port}{endpoint}", data=json.dumps(body or {}).encode(), headers={"X-Engine-Api-Key":"regression-only","Content-Type":"application/json"}, method="POST")
+        with urllib.request.urlopen(req, timeout=2) as response: return json.load(response)
+
+    def test_skip_is_applied_within_an_emission_boundary(self):
+        process, port, log = self.setup_playback()
+        self.wait_pcm()
+        started = time.monotonic()
+        self.command(port, "/skip")
+        deadline = started + 0.8
+        while time.monotonic() < deadline:
+            log.seek(0)
+            if "skip requested; abandoning" in log.read(): return
+            time.sleep(0.01)
+        self.fail("accepted skip did not apply within 800ms")
+
+    def test_metadata_applies_during_track_body(self):
+        process, port, log = self.setup_playback()
+        self.wait_pcm()
+        self.command(port, "/metadata", {"title":"Override"})
+        deadline = time.monotonic() + 0.8
+        while time.monotonic() < deadline:
+            if any(e.get("title") == "Override" for e in self.feedback_events): return
+            time.sleep(0.01)
+        self.fail("metadata override starved during track body")
+
+
+    def test_skip_receipt_distinguishes_acceptance_from_application(self):
+        process, port, log = self.setup_playback()
+        self.wait_pcm()
+        response = self.command(port, "/skip")
+        self.assertTrue(response["accepted"])
+        deadline = time.monotonic() + 0.8
+        while time.monotonic() < deadline:
+            request = urllib.request.Request(f"http://127.0.0.1:{port}/commands/{response['request_id']}", headers={"X-Engine-Api-Key":"regression-only"})
+            with urllib.request.urlopen(request, timeout=1) as status:
+                if json.load(status)["status"] == "applied": return
+            time.sleep(0.01)
+        self.fail("skip receipt never applied")
+
+    def test_live_readiness_interrupts_autodj_body(self):
+        harbor_port = free_port()
+        process, port, log = self.setup_playback(extra=f'''[harbor]
+enabled = true
+bind_address = "127.0.0.1"
+port = {harbor_port}
+''')
+        self.wait_pcm()
+        import base64, struct
+        with socket.create_connection(("127.0.0.1", harbor_port), timeout=2) as live:
+            credentials = base64.b64encode(b"test:password").decode()
+            live.sendall(f"SOURCE / ICE/1.0\r\nAuthorization: Basic {credentials}\r\nContent-Type: audio/wav\r\n\r\n".encode())
+            self.assertIn(b"200", live.recv(1024))
+            size = 44100 * 4 * 120
+            header = b"RIFF"+struct.pack("<I",size+36)+b"WAVEfmt "+struct.pack("<IHHIIHH",16,1,2,44100,176400,4,16)+b"data"+struct.pack("<I",size)
+            live.sendall(header + struct.pack("<hh", 5000, 5000) * 44100)
+            deadline = time.monotonic() + 1.2
+            while time.monotonic() < deadline:
+                log.seek(0)
+                content = log.read()
+                if "live stream is producing decoded audio" in content and "skip requested; abandoning" in content: return
+                time.sleep(0.02)
+            self.fail("live readiness did not interrupt the current body")
