@@ -1,0 +1,88 @@
+FreeBSD 15.1-RELEASE-p7 amd64
+15.1-RELEASE-p7
+AMD Ryzen 7 9700X 8-Core Processor             
+16
+33360384000
+1
+rustc 1.98.1 (48a229cea 2026-09-01) (built from a source tarball)
+cargo 1.98.1 (797e8a9bc 2026-08-05) (built from a source tarball)
+rust-1.98.1_1
+Name           : rust
+Version        : 1.98.1_1
+Installed on   : Wed Dec  2 22:53:27 2026 UTC
+Origin         : lang/rust
+Architecture   : FreeBSD:15:amd64
+Prefix         : /usr/local
+Categories     : lang
+Licenses       : MIT, APACHE20
+Maintainer     : rust@FreeBSD.org
+WWW            : https://www.rust-lang.org/
+Comment        : Language with a focus on memory safety and concurrency
+Options        :
+	DOCS           : on
+	GDB            : off
+	LTO            : off
+	PORT_LLVM      : off
+	SOURCES        : on
+	WASM           : on
+Shared Libs required:
+	libc++.so.1
+	libc.so.7
+	libcrypto.so.35
+	libcurl.so.4
+	libcxxrt.so.1
+	libexecinfo.so.1
+	libgcc_s.so.1
+	libm.so.5
+	librt.so.1
+	libssl.so.35
+	libthr.so.3
+	libz.so.6
+Shared Libs provided:
+	librustc_driver-4e7d8105d618bc50.so
+Annotations    :
+	FreeBSD_version: 1501000
+	build_timestamp: 2026-11-28T02:23:00+0000
+	built_by       : poudriere-git-3.4.8-18-gc8f55cef
+	cpe            : cpe:2.3:a:rust-lang:rust:1.98.1:*:*:*:*:freebsd15:x64:1
+	port_checkout_unclean: no
+	port_git_hash  : 43a930d1935447a3b8fc24edbdf8d04b6f569682
+	ports_top_checkout_unclean: no
+	ports_top_git_hash: 9df6256f4f67035b1c1adadaafdb0e2e6493bc1e
+	repo_type      : binary
+	repository     : FreeBSD-ports
+Flat size      : 1.37GiB
+Description    :
+Rust is an open-source systems programming language that runs blazingly
+fast, prevents almost all crashes, and eliminates data races.
+Some of its features:
+
+  - Algebraic data types, type inference
+  - Pattern matching and closures
+  - Concurrency without data races
+  - Guaranteed memory safety
+  - Optional garbage collection
+  - Zero-cost abstractions
+  - Minimal runtime
+  - Efficient C bindings
+Filesystem          Type    1K-blocks   Used      Avail Capacity  Mounted on
+/storage/build-bsd  nullfs 3651026616 738764 3650287852     0%    [restricted]
+28e163ab035e4c41afcc371c2b29775ad760d02a
+SHA256 (engine/Cargo.lock) = 702aafed6bc9504bcd22e12adfb35073462add183d2b265b143dae8d13efc032
+Resource limits (current):
+  cputime              infinity secs
+  filesize             infinity kB
+  datasize             33554432 kB
+  stacksize              524288 kB
+  coredumpsize         infinity kB
+  memoryuse            infinity kB
+  memorylocked               64 kB
+  maxprocesses            33483
+  openfiles              916263
+  sbsize               infinity bytes
+  vmemoryuse           infinity kB
+  pseudo-terminals     infinity
+  swapuse              infinity kB
+  kqueues              infinity
+  umtxp                infinity
+  pipebuf              infinity kB

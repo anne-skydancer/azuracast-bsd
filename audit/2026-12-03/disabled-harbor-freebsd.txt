@@ -1,0 +1,9 @@
+[2m2026-12-03T11:03:46.666361Z[0m [32m INFO[0m azuracast-engine 0.1.0 starting for station 1 (Isolated audit)
+[2m2026-12-03T11:03:46.666381Z[0m [32m INFO[0m logging to stdout only in this phase; supervisord is expected to redirect stdout to unused.log
+[2m2026-12-03T11:03:46.666408Z[0m [32m INFO[0m control API listening on 127.0.0.1:0
+[2m2026-12-03T11:03:46.666679Z[0m [32m INFO[0m no Icecast/relay output targets configured; network output disabled
+[2m2026-12-03T11:03:46.666693Z[0m [32m INFO[0m harbor (live DJ) listener disabled (harbor.enabled=false); not binding
+[2m2026-12-03T11:03:46.666743Z[0m [33m WARN[0m harbor listener task exited unexpectedly
+[2m2026-12-03T11:03:46.666746Z[0m [32m INFO[0m shutting down
+engine_exit_code=0
+remote_exit_code=0
