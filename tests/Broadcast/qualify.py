@@ -389,6 +389,7 @@ source_password="{KEY}"
         def nonreading():
             count=sum(x["kind"]=="nonreading_receiver_connected" for x in self.events)
             if count<1 or not self.healthy(ctl) or not self.healthy(ctl2): raise AssertionError("nonreading receiver or engine liveness absent")
+            if not any(row["processes"] for row in self.samples): raise AssertionError("native resource sampler returned no processes")
             return dict(connections=count,exposure_seconds=round(time.monotonic()-self.started,2),limit="No claim that all sender/kernel buffers were exhausted")
         self.check("nonreading_output_does_not_stop_healthy_outputs",nonreading)
         return not any(x["status"]=="failed" for x in self.results)
@@ -412,6 +413,7 @@ def main():
     except Exception as e:
         run.results.append(dict(name="harness_execution",status="failed",error=repr(e)));print(repr(e),flush=True)
     finally: run.close()
+    ok = ok and not any(x["status"]=="failed" for x in run.results)
     print("RESULT", "PASS" if ok else "FAIL",flush=True)
     raise SystemExit(0 if ok else 1)
 
