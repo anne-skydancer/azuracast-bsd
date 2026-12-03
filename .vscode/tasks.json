@@ -8,6 +8,7 @@
             "args": [
                 "--",
                 "rsync",
+                "--blocking-io",
                 "--dry-run",
                 "-rltv",
                 "--partial",
@@ -33,6 +34,7 @@
             "args": [
                 "--",
                 "rsync",
+                "--blocking-io",
                 "-rltv",
                 "--partial",
                 "--info=progress2",
