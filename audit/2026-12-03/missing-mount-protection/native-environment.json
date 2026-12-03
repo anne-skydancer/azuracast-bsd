@@ -1,0 +1,45 @@
+{
+  "before": "b1b161d6881320a2624e0bbd43862ba6ecb17e12",
+  "upstream": "f8b98eb07aa218ab240b9021b7d4fd56c785deea",
+  "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+  "implementation_parent_or_head": "c7a719432469d30b6e6c571d93d6502a71ca581c",
+  "php": "PHP 8.5.13 (cli) (built: Dec  3 2026 14:02:28) (NTS)\nCopyright (c) The PHP Group\nZend Engine v4.5.13, Copyright (c) Zend Technologies\n    with Zend OPcache v8.5.13, Copyright (c), by Zend Technologies\n",
+  "composer_lock_sha256": "adb43768ffda5de4983ac39a6bdb0fe4e3ba27410259c0c86448a94463d134b5",
+  "cargo_lock_sha256": "702aafed6bc9504bcd22e12adfb35073462add183d2b265b143dae8d13efc032",
+  "tested_file_sha256": {
+    "backend/config/cli.php": "047cf0e9a023441bcab83fa58d5a31e02d255bbc4eea0f9e2d647cee3d65597f",
+    "backend/src/Console/Command/Media/SyncCommand.php": "6ce8f07980e81375945fd0508132548bcae3d39f904654ace895c31f5b512020",
+    "backend/src/Sync/Task/CheckMediaTask.php": "0b09e6a2226f8cdab0ef6b29aa9dbea2c3fef206b52aa6402c6ea045a3e15832",
+    "backend/src/Sync/Task/CheckFolderPlaylistsTask.php": "b2088d66d6a453d61d6e5fd0dbe855211b6f9a8a6add8f4f805af15da94148ec",
+    "backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php": "408feac2e82490a920d8a6da421514741a063fcb87e22e0a0c7ced751efbe16a",
+    "tests/Storage/run.php": "034f0e1233256131ba93b8ad458c6401ca2fa69ebc2f826a503be9b469159c0a",
+    "tests/Storage/fixtures.php": "39356c5e441ebc5988a3a98b09c3341ed89e4dfefc12c8ec715f2888385563be"
+  },
+  "test_dependencies": {
+    "brick/math": {
+      "version": "0.17.2",
+      "reference": "8189e751995f9e15729c1aa2f89fa8f166ffe818",
+      "archive_sha256": "82b3e989c1685f6fb2d971e32f89e3e338c31a67444708232c3bdfa06f99b346"
+    },
+    "league/flysystem": {
+      "version": "3.35.2",
+      "reference": "b277b5dc3d56650b68904117124e79c851e12376",
+      "archive_sha256": "cbde9320deddd665c97984534c08d250f8289e51a964a7ecadf573095d439d6e"
+    },
+    "league/flysystem-local": {
+      "version": "3.31.0",
+      "reference": "2f669db18a4c20c755c2bb7d3a7b0b2340488079",
+      "archive_sha256": "9f5fdc7dcf441d1274bef8e2c1f86264ce0379dd08450da6f32af581530ccf40"
+    },
+    "league/mime-type-detection": {
+      "version": "1.16.0",
+      "reference": "2d6702ff215bf922936ccc1ad31007edc76451b9",
+      "archive_sha256": "1ba8d6434a2f3bcc9bfce729faf1581c7039fb73afa7119770272c465d9d2f44"
+    },
+    "symfony/filesystem": {
+      "version": "v8.1.0",
+      "reference": "99aec13b82b4967ec5088222c4a3ecca955949c2",
+      "archive_sha256": "886971555ba1d7ae5f1f604ac968cbde1c39422002c8cae7db111fea50b60299"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+FAIL empty populated library requires explicit acceptance: RuntimeException: Catalog record was removed
+FAIL forced scheduled sync retains unexpectedly empty library: RuntimeException: Catalog record was removed
+FAIL missing root preserves catalog: RuntimeException: Catalog record was removed
+FAIL permission-denied root preserves catalog: League\Flysystem\UnableToListContents: Unable to list contents for '/', deep listing
+
+Reason: RecursiveDirectoryIterator::__construct(/tmp//azuracast-storage-f298a9ca2206-denied/): Failed to open directory: Permission denied
+FAIL unreadable file among readable files does not imply deletion: RuntimeException: Catalog record was removed
+FAIL unreadable subtree aborts whole scan: RuntimeException: Catalog record was removed
+FAIL midstream enumeration failure retains catalog and is reported: League\Flysystem\UnableToListContents: Unable to list contents for '/', deep listing
+
+Reason: simulated lazy enumeration failure
+FAIL metadata enumeration failure retains catalog and is reported: RuntimeException: Catalog record was removed
+FAIL covers enumeration failure retains catalog and is reported: League\Flysystem\UnableToListContents: Unable to list contents for '/', deep listing
+
+Reason: simulated lazy enumeration failure
+
+Warning: Trying to access array offset on null in /repos/azuracast-bsd/tests/Storage/run.php on line 134
+FAIL explicit acceptance permits empty catalog cleanup: RuntimeException: Explicit acceptance did not delete media
+FAIL explicit acceptance never overrides enumeration failure: League\Flysystem\UnableToListContents: Unable to list contents for '/', deep listing
+
+Reason: simulated lazy enumeration failure
+FAIL new empty library is allowed: RuntimeException: Empty new library was not synchronized
+FAIL independent libraries and shared assignments survive outage and recovery: RuntimeException: Outage lost relationships
+FAIL adapter failure does not stop unrelated locations or stations: League\Flysystem\UnableToListContents: Unable to list contents for '/', deep listing
+
+Reason: adapter unavailable
+FAIL folder links retained when media remains in catalog: RuntimeException: Folder or playlist relationship removed with catalog media still present
+FAIL empty root retains folder links even with no catalog rows: RuntimeException: Empty root removed folder association
+FAIL folder root lazy failure retains links and reports condition: RuntimeException: Partial root enumeration removed folder association
+PASS confirmed deleted folder in visible library can be removed
+
+Warning: Trying to access array offset on null in /repos/azuracast-bsd/tests/Storage/run.php on line 208
+FAIL normal deletion in nonempty library still works: RuntimeException: Normal nonempty-library cleanup no longer works
+19 tests; 18 failures
