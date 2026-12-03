@@ -393,7 +393,7 @@ fn is_success_status_line(line: &str) -> bool {
 /// failed.
 async fn connect_and_handshake(target: &IcecastTarget) -> Result<TcpStream, String> {
     let addr = format!("{}:{}", target.host, target.port);
-    let mut stream = TcpStream::connect(&addr)
+    let mut stream = TcpStream::connect((target.host.as_str(), target.port))
         .await
         .map_err(|e| format!("connect to {addr} failed: {e}"))?;
 
@@ -501,7 +501,7 @@ pub fn build_metadata_block_picture(mime: &str, data: &[u8]) -> String {
 /// block or break the audio path.
 async fn fetch_art_picture(http: &reqwest::Client, art_url: Option<&str>) -> Option<String> {
     let url = art_url?;
-    let resp = http
+    let mut resp = http
         .get(url)
         .timeout(ART_FETCH_TIMEOUT)
         .send()
@@ -523,8 +523,13 @@ async fn fetch_art_picture(http: &reqwest::Client, art_url: Option<&str>) -> Opt
     if !mime.starts_with("image/") {
         return None;
     }
-    let bytes = resp.bytes().await.ok()?;
-    if bytes.is_empty() || bytes.len() > ART_MAX_BYTES {
+    if resp.content_length().is_some_and(|n| n > ART_MAX_BYTES as u64) { return None; }
+    let mut bytes = Vec::new();
+    while let Some(chunk) = resp.chunk().await.ok()? {
+        if bytes.len() + chunk.len() > ART_MAX_BYTES { return None; }
+        bytes.extend_from_slice(&chunk);
+    }
+    if bytes.is_empty() {
         return None;
     }
     Some(build_metadata_block_picture(&mime, &bytes))
@@ -1251,6 +1256,7 @@ mod tests {
     /// `ffmpeg` isn't found -- see the task report for why this can't be
     /// guaranteed available in CI/dev environments.
     #[tokio::test]
+    #[ignore = "requires native FFmpeg; run explicitly after installing the qualified codec build"]
     async fn encodes_synthetic_pcm_via_real_ffmpeg_if_available() {
         let has_ffmpeg = Command::new("ffmpeg")
             .arg("-version")
@@ -1261,10 +1267,7 @@ mod tests {
             .map(|s| s.success())
             .unwrap_or(false);
 
-        if !has_ffmpeg {
-            eprintln!("ffmpeg not found on PATH; skipping real-encode integration check");
-            return;
-        }
+        assert!(has_ffmpeg, "explicit FFmpeg qualification requires FFmpeg on PATH");
 
         let mut child = build_ffmpeg_command(&test_target(OutputFormat::Mp3), &no_song(), 0, None)
             .spawn()

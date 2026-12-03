@@ -59,7 +59,7 @@ use symphonia::core::formats::FormatOptions;
 use symphonia::core::io::{MediaSourceStream, ReadOnlySource};
 use symphonia::core::meta::MetadataOptions;
 use symphonia::core::probe::Hint;
-use tokio::io::{AsyncBufReadExt, AsyncWriteExt};
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::sync::{mpsc, Mutex as TokioMutex};
 
 use crate::callbacks::CallbackClient;
@@ -119,7 +119,7 @@ pub fn parse_handshake<R: BufRead>(reader: &mut R) -> Result<HarborHandshake, St
 
     let parts: Vec<&str> = request_line.split_whitespace().collect();
     if parts.len() < 2 {
-        return Err(format!("malformed request line: '{request_line}'"));
+        return Err("malformed request line".to_string());
     }
     let method = parts[0];
     if method != "SOURCE" && method != "PUT" {
@@ -152,7 +152,7 @@ pub fn parse_handshake<R: BufRead>(reader: &mut R) -> Result<HarborHandshake, St
             Some((k, v)) => {
                 headers.insert(k.trim().to_ascii_lowercase(), v.trim().to_string());
             }
-            None => return Err(format!("malformed header line: '{trimmed}'")),
+            None => return Err("malformed header line".to_string()),
         }
     }
 
@@ -207,15 +207,17 @@ struct LiveSession {
 /// the to-live transition edge), `server.rs` (`/streamer/disconnect`), and
 /// this module's own connection-handling tasks (writes).
 pub struct LiveState {
+    admitting: AtomicBool,
     ready: AtomicBool,
     to_live: AtomicBool,
-    chunk_rx: TokioMutex<Option<mpsc::UnboundedReceiver<Vec<f32>>>>,
+    chunk_rx: TokioMutex<Option<mpsc::Receiver<Vec<f32>>>>,
     session: StdMutex<Option<LiveSession>>,
 }
 
 impl LiveState {
     pub fn new() -> Self {
         Self {
+            admitting: AtomicBool::new(false),
             ready: AtomicBool::new(false),
             to_live: AtomicBool::new(false),
             chunk_rx: TokioMutex::new(None),
@@ -252,8 +254,8 @@ impl LiveState {
             .map(|s| s.display_name.clone())
     }
 
-    fn has_session(&self) -> bool {
-        self.session.lock().unwrap().is_some()
+    pub async fn close_receiver(&self) {
+        if let Some(rx) = self.chunk_rx.lock().await.as_mut() { rx.close(); }
     }
 
     /// SPEC.md B.4 #3's `check_live()`, intended to be called once per
@@ -315,7 +317,7 @@ impl LiveState {
         }
     }
 
-    async fn install_receiver(&self, rx: mpsc::UnboundedReceiver<Vec<f32>>) {
+    async fn install_receiver(&self, rx: mpsc::Receiver<Vec<f32>>) {
         *self.chunk_rx.lock().await = Some(rx);
     }
 
@@ -340,6 +342,16 @@ impl LiveState {
 
     fn clear_session(&self) {
         *self.session.lock().unwrap() = None;
+    }
+}
+
+struct SessionReservation(Arc<LiveState>);
+impl Drop for SessionReservation {
+    fn drop(&mut self) {
+        self.0.force_disconnect();
+        self.0.mark_disconnected();
+        self.0.clear_session();
+        self.0.admitting.store(false, Ordering::SeqCst);
     }
 }
 
@@ -398,18 +410,26 @@ pub async fn run_harbor_listener(cfg: HarborConfig, client: Arc<CallbackClient>,
         );
     }
 
+    let admission = Arc::new(tokio::sync::Semaphore::new(8));
+    let mut connections = tokio::task::JoinSet::new();
     loop {
-        let (socket, peer) = match listener.accept().await {
+        let accepted = tokio::select! {
+            result = listener.accept() => result,
+            _ = connections.join_next(), if !connections.is_empty() => continue,
+        };
+        let (socket, peer) = match accepted {
             Ok(x) => x,
             Err(e) => {
                 tracing::warn!("harbor: accept error: {e}");
                 continue;
             }
         };
+        let permit = match admission.clone().try_acquire_owned() { Ok(p) => p, Err(_) => { drop(socket); continue; } };
         let cfg = cfg.clone();
         let client = client.clone();
         let live = live.clone();
-        tokio::spawn(async move {
+        connections.spawn(async move {
+            let _permit = permit;
             if let Err(e) = handle_connection(socket, peer, cfg, client, live).await {
                 tracing::info!("harbor: connection from {peer} ended: {e}");
             }
@@ -425,23 +445,13 @@ pub async fn run_harbor_listener(cfg: HarborConfig, client: Arc<CallbackClient>,
 async fn read_header_block(
     reader: &mut tokio::io::BufReader<tokio::net::TcpStream>,
 ) -> Result<String, String> {
-    let mut text = String::new();
+    let mut bytes = Vec::new();
     loop {
-        if text.len() > MAX_HEADER_BLOCK_BYTES {
-            return Err("header block exceeded maximum size".to_string());
-        }
-        let mut line = String::new();
-        let n = reader
-            .read_line(&mut line)
-            .await
-            .map_err(|e| format!("failed to read from socket: {e}"))?;
-        if n == 0 {
-            return Err("connection closed before headers completed".to_string());
-        }
-        let is_blank = line == "\r\n" || line == "\n";
-        text.push_str(&line);
-        if is_blank {
-            return Ok(text);
+        if bytes.len() == MAX_HEADER_BLOCK_BYTES { return Err("header block exceeded maximum size".into()); }
+        let byte = reader.read_u8().await.map_err(|_| "connection closed before headers completed")?;
+        bytes.push(byte);
+        if bytes.ends_with(b"\r\n\r\n") || bytes.ends_with(b"\n\n") {
+            return String::from_utf8(bytes).map_err(|_| "headers are not UTF-8".into());
         }
     }
 }
@@ -468,7 +478,7 @@ async fn handle_connection(
 ) -> Result<(), String> {
     let mut reader = tokio::io::BufReader::new(socket);
 
-    let header_text = read_header_block(&mut reader).await?;
+    let header_text = tokio::time::timeout(std::time::Duration::from_secs(5), read_header_block(&mut reader)).await.map_err(|_| "harbor handshake timed out")??;
     let handshake = parse_handshake(&mut Cursor::new(header_text.as_bytes()))?;
 
     if handshake.mount != cfg.mount_point {
@@ -479,11 +489,12 @@ async fn handle_connection(
         ));
     }
 
-    if live.has_session() {
+    if live.admitting.compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst).is_err() {
         write_response(reader.get_mut(), 403, "Mount In Use").await;
         return Err("rejected: a live session is already active on this mount".to_string());
     }
 
+    let _reservation = SessionReservation(live.clone());
     let auth_payload = json!({ "user": handshake.user, "password": handshake.password });
     let auth = match client.call_auth(auth_payload).await {
         Ok(a) if a.allow => a,
@@ -509,15 +520,11 @@ async fn handle_connection(
 
     // SPEC.md C.4: `djon` fires asynchronously (`thread.run(fast=false)`),
     // not blocking the start of live decode.
-    {
-        let client = client.clone();
-        let user_for_djon = user.clone();
-        tokio::spawn(async move {
-            if let Err(e) = client.call_djon(&user_for_djon).await {
-                tracing::warn!("harbor: djon callback failed: {e}");
-            }
-        });
-    }
+    let djon_client = client.clone();
+    let djon_user = user.clone();
+    let djon_task = crate::task::OwnedTask(tokio::spawn(async move {
+        if let Err(error) = djon_client.call_djon(&djon_user).await { tracing::warn!(%error, "djon failed"); }
+    }));
 
     // Recover whatever `reader`'s internal buffer already holds past the
     // header block (a source client that doesn't wait for our response
@@ -543,13 +550,13 @@ async fn handle_connection(
 
     live.set_session(user.clone(), display_name, closer);
 
-    let (tx, rx) = mpsc::unbounded_channel();
+    let (tx, rx) = mpsc::channel(64);
     live.install_receiver(rx).await;
 
     let content_type = handshake.content_type.clone();
     let live_for_decode = live.clone();
     let decode_result = tokio::task::spawn_blocking(move || {
-        let chained = Cursor::new(leftover).chain(std_socket);
+        let chained = std::io::Read::chain(Cursor::new(leftover), std_socket);
         run_live_decode(chained, content_type, tx, live_for_decode);
     })
     .await;
@@ -560,12 +567,9 @@ async fn handle_connection(
     live.mark_disconnected();
     tracing::info!("harbor: '{user}' disconnected from {peer}");
 
-    tokio::spawn(async move {
-        if let Err(e) = client.call_djoff(&user).await {
-            tracing::warn!("harbor: djoff callback failed: {e}");
-        }
-        live.clear_session();
-    });
+    let _ = djon_task.await;
+    if let Err(error) = client.call_djoff(&user).await { tracing::warn!(%error, "djoff failed"); }
+    live.clear_session();
 
     decode_result.map_err(|e| format!("live decode task panicked: {e}"))
 }
@@ -582,7 +586,7 @@ async fn handle_connection(
 fn run_live_decode<R: Read + Send + Sync + 'static>(
     reader: R,
     content_type: Option<String>,
-    tx: mpsc::UnboundedSender<Vec<f32>>,
+    tx: mpsc::Sender<Vec<f32>>,
     live: Arc<LiveState>,
 ) {
     let source = ReadOnlySource::new(reader);
@@ -645,7 +649,7 @@ fn run_live_decode<R: Read + Send + Sync + 'static>(
             Err(SymphoniaError::ResetRequired) => {
                 if let Some(r) = resampler.as_mut() {
                     if let Ok(tail) = r.flush() {
-                        if !tail[0].is_empty() { let _ = tx.send(interleave_stereo(&tail)); }
+                        if !tail[0].is_empty() { let _ = tx.blocking_send(interleave_stereo(&tail)); }
                     }
                 }
                 resampler = None;
@@ -693,7 +697,7 @@ fn run_live_decode<R: Read + Send + Sync + 'static>(
         if source_format != Some((source_rate, source_channels)) {
             if let Some(r) = resampler.as_mut() {
                 if let Ok(tail) = r.flush() {
-                    if !tail[0].is_empty() { let _ = tx.send(interleave_stereo(&tail)); }
+                    if !tail[0].is_empty() { let _ = tx.blocking_send(interleave_stereo(&tail)); }
                 }
             }
             source_format = Some((source_rate, source_channels));
@@ -729,14 +733,13 @@ fn run_live_decode<R: Read + Send + Sync + 'static>(
             tracing::info!("harbor: live stream is producing decoded audio");
         }
 
-        if tx.send(out).is_err() {
-            tracing::info!("harbor: pipeline receiver dropped; ending live decode");
-            break;
+        for chunk in out.chunks(PIPELINE_SAMPLE_RATE as usize / 10 * PIPELINE_CHANNELS as usize) {
+            if tx.blocking_send(chunk.to_vec()).is_err() { return; }
         }
     }
     if let Some(r) = resampler.as_mut() {
         if let Ok(tail) = r.flush() {
-            if !tail[0].is_empty() { let _ = tx.send(interleave_stereo(&tail)); }
+            if !tail[0].is_empty() { let _ = tx.blocking_send(interleave_stereo(&tail)); }
         }
     }
 }

@@ -14,7 +14,7 @@
 //! action independent of the pipeline's loop cadence.
 
 use axum::{
-    extract::{Path, Request, State},
+    extract::{DefaultBodyLimit, Path, Request, State},
     http::{HeaderMap, StatusCode},
     middleware::{self, Next},
     response::{IntoResponse, Response},
@@ -63,6 +63,7 @@ pub fn build_router(state: AppState) -> Router {
     Router::new()
         .route("/health", get(health_handler))
         .merge(protected)
+        .layer(DefaultBodyLimit::max(16384))
         .with_state(state)
 }
 
@@ -122,7 +123,7 @@ async fn queue_push_handler(
 ) -> impl IntoResponse {
     match state.queues.push(&queue, body.uri.clone()) {
         Ok(()) => {
-            tracing::info!("enqueued to {queue}: {}", body.uri);
+            tracing::info!("enqueued to {queue}");
             (StatusCode::OK, Json(json!({"ok": true}))).into_response()
         }
         Err(e) => {
@@ -151,7 +152,11 @@ async fn metadata_handler(
     State(state): State<AppState>,
     Json(meta): Json<HashMap<String, String>>,
 ) -> impl IntoResponse {
-    tracing::info!("received metadata: {meta:?}");
+    if meta.is_empty() || meta.len() > 6 || meta.iter().any(|(key,value)|
+        !matches!(key.as_str(), "title"|"artist"|"song_id"|"media_id"|"sq_id"|"playlist_id") || value.len() > 1024) {
+        return (StatusCode::BAD_REQUEST, Json(json!({"error":"invalid metadata fields/size"})));
+    }
+    tracing::info!("received metadata override");
     let id = match state.control.register("metadata") {
         Ok(id) => id,
         Err(error) => return (StatusCode::SERVICE_UNAVAILABLE, Json(json!({"ok":false,"error":error}))),
@@ -171,6 +176,7 @@ async fn metadata_handler(
 /// here since "nothing to disconnect" isn't an error condition).
 async fn streamer_disconnect_handler(State(state): State<AppState>) -> impl IntoResponse {
     let disconnected = state.live.force_disconnect();
+    state.live.close_receiver().await;
     tracing::info!("streamer disconnect requested (had active session: {disconnected})");
     (StatusCode::OK, Json(json!({"ok": true})))
 }

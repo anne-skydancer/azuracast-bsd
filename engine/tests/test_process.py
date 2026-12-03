@@ -12,7 +12,7 @@ import unittest
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BINARY = ROOT / "engine/target/debug/azuracast-engine"
+BINARY = pathlib.Path(os.environ.get("ENGINE_TEST_BINARY", str(ROOT / "engine/target/debug/azuracast-engine")))
 
 def free_port():
     with socket.socket() as sock:
@@ -75,6 +75,8 @@ pipeline_output_path = {json.dumps(str(self.root / "audio.pcm"))}
                 time.sleep(0.02)
         self.fail("engine did not become healthy")
 
+
+class LifecycleCase(EngineCase):
     def test_disabled_harbor_stays_running_and_sigterm_exits_cleanly(self):
         process, port, log = self.start()
         self.healthy(port, process)
@@ -102,7 +104,7 @@ port = {occupied.getsockname()[1]}
             self.assertNotEqual(process.wait(timeout=4), 0)
 
 class PlaybackCase(EngineCase):
-    def setup_playback(self, feedback_delay=0, extra=""):
+    def setup_playback(self, feedback_delay=0, extra="", auth_delay=0):
         import http.server
         import threading
         import wave
@@ -123,7 +125,9 @@ class PlaybackCase(EngineCase):
                     owner.song_count += 1
                     result = {"uri": f'annotate:title="Song {owner.song_count}",artist="Test":media:fixture.wav'}
                 elif action == "cp": result = {"uri": str(media), "isTemp": False}
-                elif action == "auth": result = {"allow": True, "username": "test"}
+                elif action == "auth":
+                    time.sleep(auth_delay)
+                    result = {"allow": True, "username": "test"}
                 else:
                     if action == "feedback":
                         owner.feedback_events.append(json.loads(body))
@@ -235,3 +239,122 @@ port = {harbor_port}
         self.command(port, "/metadata", {"title":"Second override"})
         time.sleep(0.4)
         self.assertEqual(len(self.feedback_events), 3)
+
+class SecurityCase(EngineCase):
+    def test_header_without_newline_is_bounded(self):
+        harbor_port = free_port()
+        process, port, _ = self.start(f'''[harbor]
+enabled = true
+bind_address = "127.0.0.1"
+port = {harbor_port}
+''')
+        self.healthy(port, process)
+        with socket.create_connection(("127.0.0.1", harbor_port), timeout=1) as client:
+            client.sendall(b"X" * 9000)
+            try:
+                self.assertEqual(client.recv(1), b"")
+            except ConnectionResetError: pass
+
+    def test_unfinished_handshake_has_deadline(self):
+        harbor_port = free_port()
+        process, port, _ = self.start(f'''[harbor]
+enabled = true
+bind_address = "127.0.0.1"
+port = {harbor_port}
+''')
+        self.healthy(port, process)
+        with socket.create_connection(("127.0.0.1", harbor_port), timeout=6.5) as client:
+            client.sendall(b"SOURCE / ICE/1.0\r\n")
+            try: self.assertEqual(client.recv(1), b"")
+            except ConnectionResetError: pass
+
+    def test_semantically_invalid_config_is_rejected_without_secret_echo(self):
+        config = '''[station]
+id=1
+name="test"
+[control_api]
+bind_address="127.0.0.1"
+port=0
+api_key="test"
+[callbacks]
+base_url="http://127.0.0.1:9"
+station_id=1
+api_key="test"
+[paths]
+log_file="unused"
+'''
+        variants = [config.replace('api_key="test"', 'api_key=""'), config+'[crossfade]\nfade_seconds=nan\n',
+            config+'[[remotes]]\nhost="localhost"\nport=8000\nmount="/"\npassword="DO-NOT-LOG-ME"\nformat="aac"\nbitrate=128\nis_public=false\nprotocol="https"\n']
+        for variant in variants:
+            result = subprocess.run([str(BINARY),"--check-config","-"],input=variant,text=True,capture_output=True,timeout=2)
+            self.assertNotEqual(result.returncode,0)
+            self.assertNotIn("DO-NOT-LOG-ME",result.stderr)
+
+    def test_callback_body_is_bounded_and_not_echoed_in_logs(self):
+        import http.server, threading, base64
+        secret = "CALLBACK-SECRET-MARKER"
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *args): pass
+            def do_POST(self):
+                self.rfile.read(int(self.headers.get("Content-Length",0)))
+                payload=(secret + "X"*70000).encode()
+                self.send_response(200)
+                self.send_header("Content-Length",str(len(payload)))
+                self.end_headers()
+                try: self.wfile.write(payload)
+                except OSError: pass
+        server=http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler)
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        harbor_port=free_port()
+        process,port,log=self.start(f'''[harbor]
+enabled=true
+bind_address="127.0.0.1"
+port={harbor_port}
+''',callback_port=server.server_port)
+        self.healthy(port,process)
+        with socket.create_connection(("127.0.0.1",harbor_port),timeout=2) as client:
+            credential=base64.b64encode(b"test:password").decode()
+            client.sendall(f"SOURCE / ICE/1.0\r\nAuthorization: Basic {credential}\r\n\r\n".encode())
+            self.assertIn(b"401",client.recv(1024))
+        time.sleep(0.1)
+        log.seek(0)
+        content=log.read()
+        self.assertNotIn(secret,content)
+        self.assertIn("exceeds 64KiB",content)
+
+    def test_connection_admission_is_bounded(self):
+        harbor_port=free_port()
+        process,port,_=self.start(f'''[harbor]
+enabled=true
+bind_address="127.0.0.1"
+port={harbor_port}
+''')
+        self.healthy(port,process)
+        with contextlib.ExitStack() as stack:
+            for _ in range(8):
+                client=stack.enter_context(socket.create_connection(("127.0.0.1",harbor_port),timeout=1))
+                client.sendall(b"SOURCE / ICE/1.0\r\n")
+            time.sleep(0.1)
+            excess=stack.enter_context(socket.create_connection(("127.0.0.1",harbor_port),timeout=1))
+            try: self.assertEqual(excess.recv(1),b"")
+            except ConnectionResetError: pass
+
+class SessionAdmissionCase(EngineCase):
+    setup_playback = PlaybackCase.setup_playback
+    def test_concurrent_authentication_reserves_one_live_session(self):
+        import base64
+        harbor_port = free_port()
+        process, port, _ = self.setup_playback(auth_delay=0.25, extra=f'''[harbor]
+enabled=true
+bind_address="127.0.0.1"
+port={harbor_port}
+''')
+        with contextlib.ExitStack() as stack:
+            clients=[stack.enter_context(socket.create_connection(("127.0.0.1",harbor_port),timeout=2)) for _ in range(2)]
+            credential=base64.b64encode(b"test:password").decode()
+            for client in clients:
+                client.sendall(f"SOURCE / ICE/1.0\r\nAuthorization: Basic {credential}\r\nContent-Type: audio/wav\r\n\r\n".encode())
+            statuses=[client.recv(1024).split()[1] for client in clients]
+            self.assertEqual(sorted(statuses),[b"200",b"403"])

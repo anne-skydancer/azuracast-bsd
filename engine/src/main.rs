@@ -73,7 +73,7 @@ fn main() {
         }
 
         let mut buf = String::new();
-        if let Err(e) = std::io::stdin().read_to_string(&mut buf) {
+        if let Err(e) = std::io::stdin().take(262145).read_to_string(&mut buf) {
             eprintln!("error: failed to read config from stdin: {e}");
             std::process::exit(1);
         }
@@ -312,6 +312,7 @@ async fn run(cfg: EngineConfig) -> i32 {
 
     // Close blocking live reads before aborting their async owners.
     live.force_disconnect();
+    live.close_receiver().await;
     server_task.abort();
     harbor_task.abort();
     pipeline_task.abort();

@@ -37,7 +37,7 @@
 ; keeps one: lets an operator run `supervisorctl` directly on this jail for
 ; debugging, independent of the [inet_http_server] below.
 file = /var/run/supervisor.sock
-chmod = 0666
+chmod = 0660
 chown = root:wheel
 
 [inet_http_server]

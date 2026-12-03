@@ -226,6 +226,10 @@ final class StreamEngine extends AbstractLocalAdapter implements BackendInterfac
         }
 
         foreach ($station->remotes as $remote) {
+            $remoteSource = $remote->getOutputtableSource();
+            if (null === $remoteSource) {
+                continue;
+            }
             $remoteUri = $remote->getUrlAsUri();
             $outputLines[] = '';
             $outputLines[] = '[[remotes]]';
@@ -244,7 +248,10 @@ final class StreamEngine extends AbstractLocalAdapter implements BackendInterfac
             // scope cut as Phase 4's harbor input, which also only implements Icecast2-style
             // framing) -- the engine logs and skips any `[[remotes]]` entry it doesn't recognize
             // rather than failing the whole config.
-            $outputLines[] = 'protocol = "icecast"';
+            // Preserve TLS/legacy transport intent. Unsupported transports fail
+            // engine validation rather than sending credentials over plaintext.
+            $protocol = $remoteSource->protocol?->value ?? 'http';
+            $outputLines[] = 'protocol = ' . self::tomlString('http' === $protocol ? 'icecast' : $protocol);
         }
 
         $lines = [

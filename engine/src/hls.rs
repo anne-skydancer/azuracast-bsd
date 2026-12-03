@@ -332,6 +332,7 @@ mod tests {
     /// actually produced on disk. Skips (rather than failing or fabricating
     /// success) if `ffmpeg` isn't found.
     #[tokio::test]
+    #[ignore = "requires native FFmpeg; run explicitly after installing the qualified codec build"]
     async fn segments_synthetic_pcm_via_real_ffmpeg_if_available() {
         let has_ffmpeg = Command::new("ffmpeg")
             .arg("-version")
@@ -342,10 +343,7 @@ mod tests {
             .map(|s| s.success())
             .unwrap_or(false);
 
-        if !has_ffmpeg {
-            eprintln!("ffmpeg not found on PATH; skipping real-segment integration check");
-            return;
-        }
+        assert!(has_ffmpeg, "explicit FFmpeg qualification requires FFmpeg on PATH");
 
         let dir = std::env::temp_dir().join(format!("hls-test-real-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();

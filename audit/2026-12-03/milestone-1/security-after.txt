@@ -1,0 +1,20 @@
+test_control_bind_failure_is_nonzero (test_process.LifecycleCase.test_control_bind_failure_is_nonzero) ... ok
+test_disabled_harbor_stays_running_and_sigterm_exits_cleanly (test_process.LifecycleCase.test_disabled_harbor_stays_running_and_sigterm_exits_cleanly) ... ok
+test_enabled_harbor_bind_failure_is_nonzero (test_process.LifecycleCase.test_enabled_harbor_bind_failure_is_nonzero) ... ok
+test_feedback_order_and_dedup_are_preserved (test_process.PlaybackCase.test_feedback_order_and_dedup_are_preserved) ... ok
+test_live_readiness_interrupts_autodj_body (test_process.PlaybackCase.test_live_readiness_interrupts_autodj_body) ... ok
+test_metadata_applies_during_track_body (test_process.PlaybackCase.test_metadata_applies_during_track_body) ... ok
+test_skip_is_applied_within_an_emission_boundary (test_process.PlaybackCase.test_skip_is_applied_within_an_emission_boundary) ... ok
+test_skip_receipt_distinguishes_acceptance_from_application (test_process.PlaybackCase.test_skip_receipt_distinguishes_acceptance_from_application) ... ok
+test_stalled_feedback_does_not_stop_pcm (test_process.PlaybackCase.test_stalled_feedback_does_not_stop_pcm) ... ok
+test_callback_body_is_bounded_and_not_echoed_in_logs (test_process.SecurityCase.test_callback_body_is_bounded_and_not_echoed_in_logs) ... ok
+test_connection_admission_is_bounded (test_process.SecurityCase.test_connection_admission_is_bounded) ... ok
+test_header_without_newline_is_bounded (test_process.SecurityCase.test_header_without_newline_is_bounded) ... ok
+test_semantically_invalid_config_is_rejected_without_secret_echo (test_process.SecurityCase.test_semantically_invalid_config_is_rejected_without_secret_echo) ... ok
+test_unfinished_handshake_has_deadline (test_process.SecurityCase.test_unfinished_handshake_has_deadline) ... ok
+test_concurrent_authentication_reserves_one_live_session (test_process.SessionAdmissionCase.test_concurrent_authentication_reserves_one_live_session) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 12.344s
+
+OK

@@ -39,7 +39,7 @@ abstract class AbstractCommand
                 sprintf('Running Internal Command %s', $className),
                 [
                     'asAutoDj' => $asAutoDj,
-                    'payload' => $payload,
+                    'payload_fields' => array_keys($payload),
                 ]
             );
 

@@ -68,7 +68,7 @@ final class EngineCallbackAction implements SingleActionInterface
                 ),
                 [
                     'station' => (string)$station,
-                    'payload' => $payload,
+                    'payload_fields' => array_keys($payload),
                     'as-autodj' => $asAutoDj,
                 ]
             );

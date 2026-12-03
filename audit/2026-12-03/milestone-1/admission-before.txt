@@ -1,0 +1,25 @@
+test_concurrent_authentication_reserves_one_live_session (test_process.SessionAdmissionCase.test_concurrent_authentication_reserves_one_live_session) ... FAIL
+
+======================================================================
+FAIL: test_concurrent_authentication_reserves_one_live_session (test_process.SessionAdmissionCase.test_concurrent_authentication_reserves_one_live_session)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/repos/azuracast-bsd/engine/tests/test_process.py", line 360, in test_concurrent_authentication_reserves_one_live_session
+    self.assertEqual(sorted(statuses),[b"200",b"403"])
+AssertionError: Lists differ: [b'200', b'200'] != [b'200', b'403']
+
+First differing element 1:
+b'200'
+b'403'
+
+- [b'200', b'200']
+?            ^ ^
+
++ [b'200', b'403']
+?            ^ ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.783s
+
+FAILED (failures=1)
