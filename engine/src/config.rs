@@ -417,5 +417,5 @@ fn valid_mount(path: &str) -> bool {
     path.starts_with('/') && path.len() <= 1024 && !path.chars().any(|c| c.is_control() || c.is_whitespace())
 }
 fn valid_encoding(format: &str, bitrate: u32) -> bool {
-    crate::output::OutputFormat::parse(format).is_some() && (8..=1536).contains(&bitrate)
+    crate::output::OutputFormat::parse(format).is_some() && (format.eq_ignore_ascii_case("flac") || (8..=1536).contains(&bitrate))
 }

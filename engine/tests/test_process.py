@@ -37,7 +37,7 @@ class EngineCase(unittest.TestCase):
                     process.kill()
                     process.wait(timeout=4)
 
-    def start(self, extra="", callback_port=9, control_port=None):
+    def start(self, extra="", callback_port=9, control_port=None, env_extra=None):
         port = free_port() if control_port is None else control_port
         config = self.root / (str(len(self.processes)) + ".toml")
         config.write_text(f'''[station]
@@ -58,7 +58,7 @@ pipeline_output_path = {json.dumps(str(self.root / "audio.pcm"))}
 ''')
         log = (self.root / (config.stem + ".log")).open("w+")
         self.addCleanup(log.close)
-        process = subprocess.Popen([str(BINARY), "--config", str(config)], stdout=log, stderr=subprocess.STDOUT, env=dict(os.environ, RUST_LOG="info"))
+        process = subprocess.Popen([str(BINARY), "--config", str(config)], stdout=log, stderr=subprocess.STDOUT, env=dict(os.environ, RUST_LOG="info", **(env_extra or {})))
         self.processes.append(process)
         return process, port, log
 
@@ -167,17 +167,22 @@ class PlaybackCase(EngineCase):
         deadline = started + 0.8
         while time.monotonic() < deadline:
             log.seek(0)
-            if "skip requested; abandoning" in log.read(): return
+            if "skip requested; abandoning" in log.read():
+                print(json.dumps({"metric":"skip_application_seconds","value":time.monotonic()-started}))
+                return
             time.sleep(0.01)
         self.fail("accepted skip did not apply within 800ms")
 
     def test_metadata_applies_during_track_body(self):
         process, port, log = self.setup_playback()
         self.wait_pcm()
+        started = time.monotonic()
         self.command(port, "/metadata", {"title":"Override"})
         deadline = time.monotonic() + 0.8
         while time.monotonic() < deadline:
-            if any(e.get("title") == "Override" for e in self.feedback_events): return
+            if any(e.get("title") == "Override" for e in self.feedback_events):
+                print(json.dumps({"metric":"metadata_callback_seconds","value":time.monotonic()-started}))
+                return
             time.sleep(0.01)
         self.fail("metadata override starved during track body")
 
@@ -358,3 +363,101 @@ port={harbor_port}
                 client.sendall(f"SOURCE / ICE/1.0\r\nAuthorization: Basic {credential}\r\nContent-Type: audio/wav\r\n\r\n".encode())
             statuses=[client.recv(1024).split()[1] for client in clients]
             self.assertEqual(sorted(statuses),[b"200",b"403"])
+
+class DecodeCase(EngineCase):
+    def test_native_decoder_counts_for_real_wav_and_truncated_prefix(self):
+        import wave, struct
+        for rate in [32000, 44100, 48000]:
+            for truncated in [False, True]:
+                media=self.root / f"input-{rate}-{truncated}.wav"
+                frames=4097
+                with wave.open(str(media),"wb") as writer:
+                    writer.setparams((1,2,rate,0,"NONE","not compressed"))
+                    writer.writeframes(struct.pack("<h",3000)*frames)
+                if truncated:
+                    raw=media.read_bytes()
+                    # Remove a whole number of valid PCM frames while retaining
+                    # the original RIFF/data length declaration.
+                    media.write_bytes(raw[:-1024])
+                    frames-=512
+                output=self.root / "joined.wav"
+                result=subprocess.run([str(BINARY),"--crossfade-test",str(media),str(media),"--duration","0","--mode","disabled","--output",str(output)],capture_output=True,timeout=4)
+                self.assertEqual(result.returncode,0,result.stderr.decode())
+                raw=output.read_bytes()
+                pos=12
+                while raw[pos:pos+4]!=b"data":
+                    size=struct.unpack_from("<I",raw,pos+4)[0]
+                    pos+=8+size+(size%2)
+                size=struct.unpack_from("<I",raw,pos+4)[0]
+                expected=(frames*44100+rate//2)//rate
+                self.assertEqual(size//8,expected*2)
+
+class ChildCleanupCase(EngineCase):
+    setup_playback = PlaybackCase.setup_playback
+    wait_pcm = PlaybackCase.wait_pcm
+
+    def assert_pid_gone(self,pid,timeout=2):
+        deadline=time.monotonic()+timeout
+        while time.monotonic()<deadline:
+            try: os.kill(pid,0)
+            except ProcessLookupError: return
+            time.sleep(0.02)
+        self.fail(f"child {pid} survived cancellation")
+
+    def test_stalled_external_processor_is_bypassed_and_reaped(self):
+        executable=self.root / "stalled-processor"
+        pid_file=self.root / "processor.pid"
+        executable.write_text(f"#!/bin/sh\necho $$ > {pid_file}\nexec /bin/sleep 300\n")
+        executable.chmod(0o755)
+        process,port,log=self.setup_playback(extra=f'''[audio_processing]
+method="stereo_tool"
+stereo_tool_binary={json.dumps(str(executable))}
+stereo_tool_preset_path="/dev/null"
+''')
+        self.wait_pcm(0.5,timeout=1.5)
+        log.seek(0)
+        self.assertIn("external processor deadline exceeded",log.read())
+        self.assert_pid_gone(int(pid_file.read_text()))
+        self.assertIsNone(process.poll())
+
+    def test_shutdown_terminates_stalled_encoder_child(self):
+        import threading
+        fake_bin=self.root / "bin"
+        fake_bin.mkdir()
+        pid_file=self.root / "encoder.pid"
+        encoder=fake_bin / "ffmpeg"
+        encoder.write_text(f"#!/bin/sh\necho $$ > {pid_file}\nexec /bin/sleep 300\n")
+        encoder.chmod(0o755)
+        listener=socket.socket()
+        listener.bind(("127.0.0.1",0))
+        listener.listen()
+        self.addCleanup(listener.close)
+        def accept_source():
+            with listener.accept()[0] as source:
+                source.settimeout(4)
+                data=b""
+                try:
+                    while not data.endswith(b"\r\n\r\n"):
+                        data+=source.recv(1)
+                    source.sendall(b"HTTP/1.0 200 OK\r\n\r\n")
+                    while source.recv(1024): pass
+                except OSError: pass
+        threading.Thread(target=accept_source,daemon=True).start()
+        process,port,_=self.start(extra=f'''[icecast_output]
+host="127.0.0.1"
+port={listener.getsockname()[1]}
+source_password="test"
+[[mounts]]
+path="/test.mp3"
+format="mp3"
+bitrate=128
+is_public=false
+''',env_extra={"PATH":str(fake_bin)+":"+os.environ.get("PATH","")})
+        self.healthy(port,process)
+        deadline=time.monotonic()+2
+        while not pid_file.exists() and time.monotonic()<deadline: time.sleep(0.01)
+        self.assertTrue(pid_file.exists())
+        pid=int(pid_file.read_text())
+        process.terminate()
+        self.assertEqual(process.wait(timeout=4),0)
+        self.assert_pid_gone(pid)

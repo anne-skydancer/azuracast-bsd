@@ -392,8 +392,9 @@ fn is_success_status_line(line: &str) -> bool {
 /// audio bytes written to it, or an `Err` describing why the handshake
 /// failed.
 async fn connect_and_handshake(target: &IcecastTarget) -> Result<TcpStream, String> {
-    let addr = format!("{}:{}", target.host, target.port);
-    let mut stream = TcpStream::connect((target.host.as_str(), target.port))
+    let host = target.host.strip_prefix('[').and_then(|h| h.strip_suffix(']')).unwrap_or(&target.host);
+    let addr = format!("{}:{}", host, target.port);
+    let mut stream = TcpStream::connect((host, target.port))
         .await
         .map_err(|e| format!("connect to {addr} failed: {e}"))?;
 

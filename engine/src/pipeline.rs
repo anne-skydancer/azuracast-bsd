@@ -503,6 +503,7 @@ impl Pipeline {
         // install pre-prefetch: fetch-at-the-transition-point meant every
         // track boundary carried the full prep time (observed >60s on
         // large files over NFS) as on-air silence.
+        let fetching_live = self.deferred_fetch.is_none() && self.live.is_ready() && !self.queues.has_interrupting();
         let fetch_handle = self.deferred_fetch.take().unwrap_or_else(|| self.spawn_fetch_task());
 
         let window_frames = (self.cross_window_secs * PIPELINE_SAMPLE_RATE as f64).round() as usize;
@@ -574,13 +575,15 @@ impl Pipeline {
         // A superseded prefetch remains owned and will be played later. Do
         // not abort a task that may already have consumed a PHP queue entry.
         let urgent = self.live.is_ready() || self.queues.has_interrupting();
-        let mut next = if urgent {
+        let mut next = if urgent && !fetching_live {
             if fetch_handle.is_finished() {
                 let prepared = self.await_fetch_gapless(output, clock, fetch_handle).await;
-                if prepared.source_priority == 3 {
+                if prepared.source_priority == 3 || (prepared.is_live && !self.queues.has_interrupting()) {
                     prepared
                 } else {
-                    self.deferred_fetch = Some(crate::task::OwnedTask(tokio::spawn(async move { prepared })));
+                    if !prepared.is_live {
+                        self.deferred_fetch = Some(crate::task::OwnedTask(tokio::spawn(async move { prepared })));
+                    }
                     let fresh = self.spawn_fetch_task();
                     self.await_fetch_gapless(output, clock, fresh).await
                 }
@@ -695,6 +698,17 @@ impl StreamClock {
 
     /// Commits `chunk_frames` as emitted, after the corresponding sleep (if
     /// any) has completed and the chunk has been written.
+    fn recover_stall(&mut self, now: tokio::time::Instant) {
+        let submitted = Duration::from_secs_f64(self.frames_emitted as f64 / PIPELINE_SAMPLE_RATE as f64);
+        let late = now.saturating_duration_since(self.start).saturating_sub(submitted);
+        if late > Duration::from_millis(250) {
+            // Retain audio, rebase execution time, and report the gap instead
+            // of dumping an arbitrarily large stale backlog into outputs.
+            self.start = now - submitted;
+            tracing::warn!(?late, "audio clock rebased after stall");
+        }
+    }
+
     fn advance(&mut self, chunk_frames: u64) {
         self.frames_emitted += chunk_frames;
     }
@@ -750,6 +764,7 @@ async fn paced_write_frame_range(
         } else {
             output.write_all(slice);
         }
+        clock.advance((chunk_end - chunk_start) as u64);
         chunk_start = chunk_end;
     }
 }
@@ -787,11 +802,12 @@ async fn paced_write_all(
 /// to the executor for the sleep duration instead of blocking a worker
 /// thread.
 async fn pace(clock: &mut StreamClock, chunk_frames: u64) {
-    let sleep_dur = clock.sleep_before_chunk(tokio::time::Instant::now(), chunk_frames, PIPELINE_SAMPLE_RATE);
+    let now = tokio::time::Instant::now();
+    clock.recover_stall(now);
+    let sleep_dur = clock.sleep_before_chunk(now, chunk_frames, PIPELINE_SAMPLE_RATE);
     if sleep_dur > Duration::ZERO {
         tokio::time::sleep(sleep_dur).await;
     }
-    clock.advance(chunk_frames);
 }
 
 /// Combines the Phase 3 local-file debug sink with the Phase 5 network
@@ -929,4 +945,15 @@ mod tests {
         let d = clock.sleep_before_chunk(now, 44_100, 44_100);
         assert_eq!(d, Duration::from_millis(1500));
     }
+    #[test]
+    fn long_stall_rebases_instead_of_emitting_unbounded_catchup() {
+        let start = tokio::time::Instant::now();
+        let mut clock = StreamClock::new(start);
+        clock.advance(44100);
+        let now = start + Duration::from_secs(30);
+        clock.recover_stall(now);
+        assert_eq!(clock.frames_emitted, 44100);
+        assert_eq!(clock.sleep_before_chunk(now, 4410, 44100), Duration::from_millis(100));
+    }
+
 }

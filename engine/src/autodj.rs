@@ -125,10 +125,11 @@ async fn resolve_and_prepare(
         );
     }
     let resolved = resolve_media(client, &annotations.path).await?;
-    let decode_result = decode_to_pcm(&resolved.local_path);
-    resolved.cleanup();
-    let decoded = decode_result?;
-    Ok(prepare_track(decoded, &annotations, prepare_cfg))
+    tokio::task::spawn_blocking(move || {
+        let decoded = decode_to_pcm(&resolved.local_path);
+        resolved.cleanup();
+        Ok(prepare_track(decoded?, &annotations, prepare_cfg))
+    }).await.map_err(|_| "media preparation worker failed".to_string())?
 }
 
 /// A silence-filled `PreparedTrack` of the given duration. Tagged

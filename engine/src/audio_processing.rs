@@ -96,7 +96,12 @@ impl AudioProcessor {
         match self {
             AudioProcessor::None => {}
             AudioProcessor::Nrj(p) => p.process(samples),
-            AudioProcessor::StereoTool(p) => p.process(samples).await,
+            AudioProcessor::StereoTool(p) => {
+                if tokio::time::timeout(std::time::Duration::from_millis(250), p.process(samples)).await.is_err() {
+                    tracing::error!("external processor deadline exceeded; bypassing processor");
+                    *self = AudioProcessor::None;
+                }
+            },
         }
     }
 }
