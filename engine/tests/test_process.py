@@ -282,6 +282,30 @@ port={harbor_port}
             time.sleep(0.02)
         self.fail(f"prefetched Song 2 was lost: {self.feedback_events}")
 
+    def test_metadata_is_serviced_while_live_input_is_stalled(self):
+        import base64,struct
+        harbor_port=free_port()
+        process,port,log=self.setup_playback(extra=f'''[harbor]
+enabled=true
+bind_address="127.0.0.1"
+port={harbor_port}
+''')
+        self.wait_pcm()
+        with socket.create_connection(("127.0.0.1",harbor_port),timeout=2) as live:
+            credential=base64.b64encode(b"test:password").decode()
+            live.sendall(f"SOURCE / ICE/1.0\r\nAuthorization: Basic {credential}\r\nContent-Type: audio/wav\r\n\r\n".encode())
+            self.assertIn(b"200",live.recv(1024))
+            size=44100*4*120
+            header=b"RIFF"+struct.pack("<I",size+36)+b"WAVEfmt "+struct.pack("<IHHIIHH",16,1,2,44100,176400,4,16)+b"data"+struct.pack("<I",size)
+            live.sendall(header+struct.pack("<hh",5000,5000)*44100)
+            time.sleep(5)
+            self.command(port,"/metadata",{"title":"Live override"})
+            deadline=time.monotonic()+0.8
+            while time.monotonic()<deadline:
+                if any(e.get("title")=="Live override" for e in self.feedback_events): return
+                time.sleep(0.01)
+            self.fail("metadata starved while live source had no next packet")
+
 class SecurityCase(EngineCase):
     def test_header_without_newline_is_bounded(self):
         harbor_port = free_port()

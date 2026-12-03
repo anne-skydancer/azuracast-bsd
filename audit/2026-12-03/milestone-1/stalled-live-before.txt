@@ -1,0 +1,14 @@
+test_metadata_is_serviced_while_live_input_is_stalled (test_process.PlaybackCase.test_metadata_is_serviced_while_live_input_is_stalled) ... FAIL
+
+======================================================================
+FAIL: test_metadata_is_serviced_while_live_input_is_stalled (test_process.PlaybackCase.test_metadata_is_serviced_while_live_input_is_stalled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/repos/azuracast-bsd/engine/tests/test_process.py", line 307, in test_metadata_is_serviced_while_live_input_is_stalled
+    self.fail("metadata starved while live source had no next packet")
+AssertionError: metadata starved while live source had no next packet
+
+----------------------------------------------------------------------
+Ran 1 test in 6.328s
+
+FAILED (failures=1)

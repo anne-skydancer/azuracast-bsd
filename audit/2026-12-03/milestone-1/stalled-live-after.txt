@@ -1,0 +1,6 @@
+test_metadata_is_serviced_while_live_input_is_stalled (test_process.PlaybackCase.test_metadata_is_serviced_while_live_input_is_stalled) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 5.586s
+
+OK

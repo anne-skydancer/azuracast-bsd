@@ -74,6 +74,7 @@ use crate::prepare::{PrepareConfig, PreparedTrack};
 use crate::queue::TrackQueues;
 
 pub struct Pipeline {
+    metadata_context: Option<PreparedTrack>,
     deferred_fetch: Option<crate::task::OwnedTask<PreparedTrack>>,
     client: Arc<CallbackClient>,
     queues: Arc<TrackQueues>,
@@ -138,6 +139,7 @@ impl Pipeline {
         now_playing: watch::Sender<NowPlaying>,
     ) -> Self {
         Self {
+            metadata_context: None,
             deferred_fetch: None,
             client,
             queues,
@@ -180,7 +182,19 @@ impl Pipeline {
     /// error/fallback file play audibly but never retitle the stream.
     /// Dedup is inherent (`send_if_modified` only wakes watchers when the
     /// value actually changed), so calling this redundantly is harmless.
-    fn publish_now_playing(&self, track: &PreparedTrack) {
+    fn publish_now_playing(&mut self, track: &PreparedTrack) {
+        // Metadata-only context: never clone the track-sized PCM vector.
+        let mut context = crate::prepare::prepare_live_chunk(crate::decode::DecodedTrack {
+            samples: Vec::new(),
+            sample_rate: PIPELINE_SAMPLE_RATE,
+            channels: PIPELINE_CHANNELS,
+            replaygain_track_gain_db: None,
+        });
+        context.metadata = track.metadata.clone();
+        context.is_error_file = track.is_error_file;
+        context.jingle_mode = track.jingle_mode;
+        context.is_live = track.is_live;
+        self.metadata_context = Some(context);
         if track.is_error_file || track.jingle_mode {
             return;
         }
@@ -339,6 +353,7 @@ impl Pipeline {
         output: &mut OutputSink,
         clock: &mut StreamClock,
         mut handle: crate::task::OwnedTask<PreparedTrack>,
+        mut resolving_live: bool,
     ) -> PreparedTrack {
         let wait_started = tokio::time::Instant::now();
 
@@ -348,6 +363,23 @@ impl Pipeline {
             vec![0.0f32; (PIPELINE_SAMPLE_RATE as usize / 10) * PIPELINE_CHANNELS as usize];
 
         loop {
+            if self.metadata_context.is_some() {
+                if let Some(overrides) = self.control.take_metadata_override() {
+                    let mut context = self.metadata_context.take().unwrap();
+                    context.metadata.apply_overrides(&overrides);
+                    self.feedback.maybe_send(&self.client, &context).await;
+                    self.publish_now_playing(&context);
+                }
+            }
+            if !resolving_live
+                && self.live.is_ready()
+                && !self.queues.has_interrupting()
+                && self.deferred_fetch.is_none()
+            {
+                self.deferred_fetch = Some(handle);
+                handle = self.spawn_fetch_task();
+                resolving_live = true;
+            }
             tokio::select! {
                 res = &mut handle => match res {
                     Ok(track) => {
@@ -382,6 +414,7 @@ impl Pipeline {
         output: &mut OutputSink,
         clock: &mut StreamClock,
     ) -> PreparedTrack {
+        let resolving_live = self.live.is_ready() && !self.queues.has_interrupting();
         let handle = if !self.live.is_ready() && !self.queues.has_interrupting() {
             self.deferred_fetch
                 .take()
@@ -389,7 +422,8 @@ impl Pipeline {
         } else {
             self.spawn_fetch_task()
         };
-        self.await_fetch_gapless(output, clock, handle).await
+        self.await_fetch_gapless(output, clock, handle, resolving_live)
+            .await
     }
 
     async fn emit_transition(
@@ -610,7 +644,9 @@ impl Pipeline {
         let urgent = self.live.is_ready() || self.queues.has_interrupting();
         let mut next = if urgent && !fetching_live {
             if fetch_handle.is_finished() {
-                let prepared = self.await_fetch_gapless(output, clock, fetch_handle).await;
+                let prepared = self
+                    .await_fetch_gapless(output, clock, fetch_handle, fetching_live)
+                    .await;
                 if prepared.source_priority == 3
                     || (prepared.is_live && !self.queues.has_interrupting())
                 {
@@ -622,15 +658,18 @@ impl Pipeline {
                         )));
                     }
                     let fresh = self.spawn_fetch_task();
-                    self.await_fetch_gapless(output, clock, fresh).await
+                    self.await_fetch_gapless(output, clock, fresh, self.live.is_ready())
+                        .await
                 }
             } else {
                 self.deferred_fetch = Some(fetch_handle);
                 let fresh = self.spawn_fetch_task();
-                self.await_fetch_gapless(output, clock, fresh).await
+                self.await_fetch_gapless(output, clock, fresh, self.live.is_ready())
+                    .await
             }
         } else {
-            self.await_fetch_gapless(output, clock, fetch_handle).await
+            self.await_fetch_gapless(output, clock, fetch_handle, fetching_live)
+                .await
         };
 
         // SPEC.md step 8: fire feedback at the point the new track's
