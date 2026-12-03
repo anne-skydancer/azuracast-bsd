@@ -684,7 +684,9 @@ fn run_live_decode<R: Read + Send + Sync + 'static>(
                 if let Some(r) = resampler.as_mut() {
                     if let Ok(tail) = r.flush() {
                         if !tail[0].is_empty() {
-                            let _ = tx.blocking_send(interleave_stereo(&tail));
+                            if send_live_pcm(&tx, &interleave_stereo(&tail)).is_err() {
+                                return;
+                            }
                         }
                     }
                 }
@@ -742,7 +744,9 @@ fn run_live_decode<R: Read + Send + Sync + 'static>(
             if let Some(r) = resampler.as_mut() {
                 if let Ok(tail) = r.flush() {
                     if !tail[0].is_empty() {
-                        let _ = tx.blocking_send(interleave_stereo(&tail));
+                        if send_live_pcm(&tx, &interleave_stereo(&tail)).is_err() {
+                            return;
+                        }
                     }
                 }
             }
@@ -779,19 +783,27 @@ fn run_live_decode<R: Read + Send + Sync + 'static>(
             tracing::info!("harbor: live stream is producing decoded audio");
         }
 
-        for chunk in out.chunks(PIPELINE_SAMPLE_RATE as usize / 10 * PIPELINE_CHANNELS as usize) {
-            if tx.blocking_send(chunk.to_vec()).is_err() {
-                return;
-            }
+        if send_live_pcm(&tx, &out).is_err() {
+            return;
         }
     }
     if let Some(r) = resampler.as_mut() {
         if let Ok(tail) = r.flush() {
             if !tail[0].is_empty() {
-                let _ = tx.blocking_send(interleave_stereo(&tail));
+                if send_live_pcm(&tx, &interleave_stereo(&tail)).is_err() {
+                    return;
+                }
             }
         }
     }
+}
+
+/// All normal and flushed PCM uses the same bounded stereo message geometry.
+fn send_live_pcm(tx: &mpsc::Sender<Vec<f32>>, samples: &[f32]) -> Result<(), ()> {
+    for chunk in samples.chunks(PIPELINE_SAMPLE_RATE as usize / 10 * PIPELINE_CHANNELS as usize) {
+        tx.blocking_send(chunk.to_vec()).map_err(|_| ())?;
+    }
+    Ok(())
 }
 
 #[cfg(test)]
@@ -906,5 +918,18 @@ mod tests {
             live.poll_transition(),
             "becoming ready again after a disconnect should re-fire the edge"
         );
+    }
+    #[test]
+    fn live_message_geometry_is_bounded_even_for_large_flushes() {
+        let (tx, mut rx) = mpsc::channel(64);
+        let pcm = vec![0.25; 50000];
+        send_live_pcm(&tx, &pcm).unwrap();
+        let mut received = Vec::new();
+        while let Ok(chunk) = rx.try_recv() {
+            assert!(chunk.len() <= 8820);
+            assert_eq!(chunk.len() % 2, 0);
+            received.extend(chunk);
+        }
+        assert_eq!(received, pcm);
     }
 }
