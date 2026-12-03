@@ -1,0 +1,861 @@
+[
+  {
+    "seconds": 0.08,
+    "kind": "process_started",
+    "name": "icecast-a",
+    "pid": 11093
+  },
+  {
+    "seconds": 0.181,
+    "kind": "process_started",
+    "name": "icecast-b",
+    "pid": 11707
+  },
+  {
+    "seconds": 0.283,
+    "kind": "process_started",
+    "name": "engine-1",
+    "pid": 12121
+  },
+  {
+    "seconds": 0.285,
+    "kind": "nonreading_receiver_connected"
+  },
+  {
+    "seconds": 0.288,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-1",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 1"
+    }
+  },
+  {
+    "seconds": 0.289,
+    "kind": "process_started",
+    "name": "engine-2",
+    "pid": 14359
+  },
+  {
+    "seconds": 0.293,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-1",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 1"
+    }
+  },
+  {
+    "seconds": 1.52,
+    "kind": "process_started",
+    "name": "listen-mp3",
+    "pid": 16939
+  },
+  {
+    "seconds": 1.521,
+    "kind": "process_started",
+    "name": "listen-aac",
+    "pid": 17079
+  },
+  {
+    "seconds": 1.522,
+    "kind": "process_started",
+    "name": "listen-ogg",
+    "pid": 17875
+  },
+  {
+    "seconds": 1.523,
+    "kind": "process_started",
+    "name": "listen-hls",
+    "pid": 18377
+  },
+  {
+    "seconds": 1.524,
+    "kind": "process_started",
+    "name": "listen-station2",
+    "pid": 18393
+  },
+  {
+    "seconds": 3.286,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-2",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 2"
+    }
+  },
+  {
+    "seconds": 3.292,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-2",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 2"
+    }
+  },
+  {
+    "seconds": 5.587,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-2",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Milestone4 Override"
+    }
+  },
+  {
+    "seconds": 6.287,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-3",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 3"
+    }
+  },
+  {
+    "seconds": 6.293,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-3",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 3"
+    }
+  },
+  {
+    "seconds": 9.288,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-4",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 4"
+    }
+  },
+  {
+    "seconds": 9.293,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-4",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 4"
+    }
+  },
+  {
+    "seconds": 9.577,
+    "kind": "process_started",
+    "name": "live-source",
+    "pid": 22222
+  },
+  {
+    "seconds": 9.609,
+    "kind": "callback",
+    "station": 1,
+    "action": "djon",
+    "body": {
+      "user": "fixture"
+    }
+  },
+  {
+    "seconds": 12.294,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-5",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 5"
+    }
+  },
+  {
+    "seconds": 15.295,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-6",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 6"
+    }
+  },
+  {
+    "seconds": 17.142,
+    "kind": "live_source_finished",
+    "returncode": 0
+  },
+  {
+    "seconds": 18.295,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-7",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 7"
+    }
+  },
+  {
+    "seconds": 19.006,
+    "kind": "callback",
+    "station": 1,
+    "action": "djoff",
+    "body": {
+      "user": "fixture"
+    }
+  },
+  {
+    "seconds": 19.037,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-5",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 5"
+    }
+  },
+  {
+    "seconds": 21.294,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-8",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 8"
+    }
+  },
+  {
+    "seconds": 22.036,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-6",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 6"
+    }
+  },
+  {
+    "seconds": 24.292,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-9",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 9"
+    }
+  },
+  {
+    "seconds": 25.036,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-7",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 7"
+    }
+  },
+  {
+    "seconds": 27.294,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-10",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 10"
+    }
+  },
+  {
+    "seconds": 28.035,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-8",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 8"
+    }
+  },
+  {
+    "seconds": 30.294,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-11",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 11"
+    }
+  },
+  {
+    "seconds": 31.035,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-9",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 9"
+    }
+  },
+  {
+    "seconds": 31.184,
+    "kind": "process_started",
+    "name": "fault-independent",
+    "pid": 35188
+  },
+  {
+    "seconds": 31.185,
+    "kind": "process_started",
+    "name": "fault-hls",
+    "pid": 35383
+  },
+  {
+    "seconds": 31.185,
+    "kind": "icecast_a_stop"
+  },
+  {
+    "seconds": 33.294,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-12",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 12"
+    }
+  },
+  {
+    "seconds": 34.038,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-10",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 10"
+    }
+  },
+  {
+    "seconds": 35.5,
+    "kind": "process_started",
+    "name": "icecast-a-restarted",
+    "pid": 37667
+  },
+  {
+    "seconds": 36.294,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-13",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 13"
+    }
+  },
+  {
+    "seconds": 36.668,
+    "kind": "process_started",
+    "name": "recovered-mp3",
+    "pid": 39885
+  },
+  {
+    "seconds": 37.035,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-11",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 11"
+    }
+  },
+  {
+    "seconds": 39.294,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-14",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 14"
+    }
+  },
+  {
+    "seconds": 40.036,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-12",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 12"
+    }
+  },
+  {
+    "seconds": 42.294,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-15",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 15"
+    }
+  },
+  {
+    "seconds": 43.036,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-13",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 13"
+    }
+  },
+  {
+    "seconds": 45.294,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-16",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 16"
+    }
+  },
+  {
+    "seconds": 45.61,
+    "kind": "process_started",
+    "name": "hls-fault-mp3",
+    "pid": 47505
+  },
+  {
+    "seconds": 45.611,
+    "kind": "hls_storage_fault"
+  },
+  {
+    "seconds": 46.036,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-14",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 14"
+    }
+  },
+  {
+    "seconds": 48.292,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-17",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 17"
+    }
+  },
+  {
+    "seconds": 49.035,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-15",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 15"
+    }
+  },
+  {
+    "seconds": 51.294,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-18",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 18"
+    }
+  },
+  {
+    "seconds": 51.611,
+    "kind": "hls_storage_restored"
+  },
+  {
+    "seconds": 52.035,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-16",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 16"
+    }
+  },
+  {
+    "seconds": 52.813,
+    "kind": "process_started",
+    "name": "hls-recovered",
+    "pid": 51170
+  },
+  {
+    "seconds": 54.294,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-19",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 19"
+    }
+  },
+  {
+    "seconds": 55.035,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-17",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 17"
+    }
+  },
+  {
+    "seconds": 57.294,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-20",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 20"
+    }
+  },
+  {
+    "seconds": 58.036,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-18",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 18"
+    }
+  },
+  {
+    "seconds": 60.131,
+    "kind": "process_started",
+    "name": "encoder-stall-healthy",
+    "pid": 58571
+  },
+  {
+    "seconds": 60.133,
+    "kind": "process_started",
+    "name": "encoder-stall-same-station",
+    "pid": 59031
+  },
+  {
+    "seconds": 60.133,
+    "kind": "encoder_frozen",
+    "pid": 14065
+  },
+  {
+    "seconds": 60.294,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-21",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 21"
+    }
+  },
+  {
+    "seconds": 61.035,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-19",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 19"
+    }
+  },
+  {
+    "seconds": 63.294,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-22",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 22"
+    }
+  },
+  {
+    "seconds": 64.036,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-20",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 20"
+    }
+  },
+  {
+    "seconds": 66.234,
+    "kind": "encoder_resumed",
+    "pid": 14065
+  },
+  {
+    "seconds": 66.234,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-20",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "During encoder stall"
+    }
+  },
+  {
+    "seconds": 66.293,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-23",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 23"
+    }
+  },
+  {
+    "seconds": 67.036,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-21",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 21"
+    }
+  },
+  {
+    "seconds": 69.293,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "song_id": "2-24",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 24"
+    }
+  },
+  {
+    "seconds": 70.036,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "song_id": "1-22",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 22"
+    }
+  },
+  {
+    "seconds": 70.688,
+    "kind": "process_stopped",
+    "name": "encoder-stall-same-station",
+    "pid": 59031,
+    "returncode": 0
+  },
+  {
+    "seconds": 70.688,
+    "kind": "process_stopped",
+    "name": "encoder-stall-healthy",
+    "pid": 58571,
+    "returncode": 0
+  },
+  {
+    "seconds": 70.688,
+    "kind": "process_stopped",
+    "name": "hls-recovered",
+    "pid": 51170,
+    "returncode": 0
+  },
+  {
+    "seconds": 70.688,
+    "kind": "process_stopped",
+    "name": "hls-fault-mp3",
+    "pid": 47505,
+    "returncode": 0
+  },
+  {
+    "seconds": 70.688,
+    "kind": "process_stopped",
+    "name": "recovered-mp3",
+    "pid": 39885,
+    "returncode": 0
+  },
+  {
+    "seconds": 71.852,
+    "kind": "process_stopped",
+    "name": "icecast-a-restarted",
+    "pid": 37667,
+    "returncode": 0
+  },
+  {
+    "seconds": 71.852,
+    "kind": "process_stopped",
+    "name": "fault-hls",
+    "pid": 35383,
+    "returncode": 0
+  },
+  {
+    "seconds": 71.852,
+    "kind": "process_stopped",
+    "name": "fault-independent",
+    "pid": 35188,
+    "returncode": 0
+  },
+  {
+    "seconds": 71.852,
+    "kind": "process_stopped",
+    "name": "live-source",
+    "pid": 22222,
+    "returncode": 0
+  },
+  {
+    "seconds": 71.852,
+    "kind": "process_stopped",
+    "name": "listen-station2",
+    "pid": 18393,
+    "returncode": 0
+  },
+  {
+    "seconds": 71.852,
+    "kind": "process_stopped",
+    "name": "listen-hls",
+    "pid": 18377,
+    "returncode": 0
+  },
+  {
+    "seconds": 71.852,
+    "kind": "process_stopped",
+    "name": "listen-ogg",
+    "pid": 17875,
+    "returncode": 0
+  },
+  {
+    "seconds": 71.852,
+    "kind": "process_stopped",
+    "name": "listen-aac",
+    "pid": 17079,
+    "returncode": 0
+  },
+  {
+    "seconds": 71.852,
+    "kind": "process_stopped",
+    "name": "listen-mp3",
+    "pid": 16939,
+    "returncode": 0
+  },
+  {
+    "seconds": 71.855,
+    "kind": "process_stopped",
+    "name": "engine-2",
+    "pid": 14359,
+    "returncode": 0
+  },
+  {
+    "seconds": 71.858,
+    "kind": "process_stopped",
+    "name": "engine-1",
+    "pid": 12121,
+    "returncode": 0
+  },
+  {
+    "seconds": 72.821,
+    "kind": "process_stopped",
+    "name": "icecast-b",
+    "pid": 11707,
+    "returncode": 0
+  },
+  {
+    "seconds": 72.821,
+    "kind": "process_stopped",
+    "name": "icecast-a",
+    "pid": 11093,
+    "returncode": 0
+  }
+]

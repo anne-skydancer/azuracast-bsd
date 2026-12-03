@@ -1,0 +1,7 @@
+{
+  "tests/Broadcast/qualify.py": "eb6f987e7184f8647dc4c62fa5f4f540aff1abb324880b8781cbdd8488072e90",
+  "tests/Broadcast/provision_native.py": "d8afe06cd34d83492b24e885e114a1b43397b4d1500e36981e8021750cbfc3e6",
+  "tests/Broadcast/diagnose_ogg.py": "65d4a8011e53cb6736691cde5d9b10d5103374206603cd19799fcd2795bfde58",
+  ".vscode/tasks.json": "c8ef88cd33c498bef6ce2ff3d99834ba66e5ba8a5229749455049ee29562d3a1",
+  "audit/2026-12-03/PROJECT-DIRECTIVE.md": "b0bdf33e457f757d81e6628fc8e123066709c9bc542a8188cdf9614dfc24da35"
+}

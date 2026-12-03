@@ -1,0 +1,19 @@
+{
+  "engine-1": {
+    "peak_engine_rss_kib": 42836,
+    "maximum_ps_reported_cpu_percent": 15.2,
+    "peak_engine_and_encoder_rss_kib": 282260,
+    "maximum_encoder_processes": 5
+  },
+  "engine-2": {
+    "peak_engine_rss_kib": 32632,
+    "maximum_ps_reported_cpu_percent": 15.8,
+    "peak_engine_and_encoder_rss_kib": 80352,
+    "maximum_encoder_processes": 1
+  },
+  "process_cleanup": {
+    "observed_owned_engine_and_child_pids": 31,
+    "remaining_visible_owned_engine_or_encoder_processes": []
+  },
+  "measurement_limits": "One-second ps snapshots during short synthetic fixtures. CPU is ps-reported decayed usage, not interval utilization. RSS sums do not remove shared pages. Clients and Icecast excluded from per-engine aggregates. Not a capacity benchmark or leak soak."
+}

@@ -1,0 +1,2 @@
+[aist#0:0/vorbis @ 0xe022605c480] timestamp discontinuity (stream id=0): -6000000, new offset= 6000000
+[f32le @ 0xe022603ba00] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 47984 >= 47984

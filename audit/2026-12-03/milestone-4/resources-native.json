@@ -1,0 +1,6659 @@
+[
+  {
+    "seconds": 1.018,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19544,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18744,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 25716,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47356,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 46776,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 46828,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 25024,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 46820,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 15633,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47708,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47308,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 2.021,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 11.5,
+        "rss_kib": 19596,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 10.0,
+        "rss_kib": 18764,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 15.2,
+        "rss_kib": 25800,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 21.9,
+        "rss_kib": 47632,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 20.3,
+        "rss_kib": 46988,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 20.3,
+        "rss_kib": 47068,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 15.8,
+        "rss_kib": 25024,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 20.4,
+        "rss_kib": 47032,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 15633,
+        "ppid": 12121,
+        "cpu_percent": 20.4,
+        "rss_kib": 47868,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 20.5,
+        "rss_kib": 47428,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 46904,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47892,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 44584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48268,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 46876,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 3.023,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 10.1,
+        "rss_kib": 19620,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 8.5,
+        "rss_kib": 18772,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 12.6,
+        "rss_kib": 25800,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 18.5,
+        "rss_kib": 47700,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 16.8,
+        "rss_kib": 47012,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 16.8,
+        "rss_kib": 47100,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 12.4,
+        "rss_kib": 25024,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 16.8,
+        "rss_kib": 47056,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 15633,
+        "ppid": 12121,
+        "cpu_percent": 16.8,
+        "rss_kib": 47988,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 17.1,
+        "rss_kib": 47500,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 18.6,
+        "rss_kib": 46992,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 18.6,
+        "rss_kib": 47964,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 18.5,
+        "rss_kib": 46932,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 20.1,
+        "rss_kib": 48480,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 20.5,
+        "rss_kib": 46984,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 4.026,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 9.0,
+        "rss_kib": 19648,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 7.6,
+        "rss_kib": 18784,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 11.6,
+        "rss_kib": 27140,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 15.2,
+        "rss_kib": 47776,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 14.8,
+        "rss_kib": 47052,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 14.8,
+        "rss_kib": 47140,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 11.5,
+        "rss_kib": 26180,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 14.7,
+        "rss_kib": 47096,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 15.1,
+        "rss_kib": 47536,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 15.1,
+        "rss_kib": 47056,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 15.0,
+        "rss_kib": 47992,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 14.7,
+        "rss_kib": 47076,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 16.6,
+        "rss_kib": 48568,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 16.7,
+        "rss_kib": 47036,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 19901,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47664,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 5.028,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 7.7,
+        "rss_kib": 19648,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 6.4,
+        "rss_kib": 18784,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 9.8,
+        "rss_kib": 27144,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 14.1,
+        "rss_kib": 47876,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 13.6,
+        "rss_kib": 47108,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 13.7,
+        "rss_kib": 47192,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 9.7,
+        "rss_kib": 26224,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 13.4,
+        "rss_kib": 47152,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 14.0,
+        "rss_kib": 47604,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 14.0,
+        "rss_kib": 47144,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 13.7,
+        "rss_kib": 48024,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 13.4,
+        "rss_kib": 47076,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 14.6,
+        "rss_kib": 48600,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 14.6,
+        "rss_kib": 47116,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 19901,
+        "ppid": 12121,
+        "cpu_percent": 14.6,
+        "rss_kib": 47880,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 6.031,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 6.3,
+        "rss_kib": 19692,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 5.3,
+        "rss_kib": 18784,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 8.2,
+        "rss_kib": 27332,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 12.0,
+        "rss_kib": 47912,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 11.6,
+        "rss_kib": 47116,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 11.6,
+        "rss_kib": 47200,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 8.0,
+        "rss_kib": 26224,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 11.4,
+        "rss_kib": 47160,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 12.0,
+        "rss_kib": 47648,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 11.9,
+        "rss_kib": 47208,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 11.6,
+        "rss_kib": 48032,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 11.4,
+        "rss_kib": 47188,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 13.3,
+        "rss_kib": 48636,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 13.6,
+        "rss_kib": 47188,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 20537,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47624,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 7.033,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 4.9,
+        "rss_kib": 19756,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 4.2,
+        "rss_kib": 18788,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 6.3,
+        "rss_kib": 28660,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 10.0,
+        "rss_kib": 47972,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 9.6,
+        "rss_kib": 47116,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 9.6,
+        "rss_kib": 47236,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 6.2,
+        "rss_kib": 27412,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 9.6,
+        "rss_kib": 47196,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 10.0,
+        "rss_kib": 47648,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 9.9,
+        "rss_kib": 47264,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 9.6,
+        "rss_kib": 48052,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 9.1,
+        "rss_kib": 47208,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 11.4,
+        "rss_kib": 48672,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 11.5,
+        "rss_kib": 47232,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 21187,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47648,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 8.035,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 3.6,
+        "rss_kib": 19756,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 3.0,
+        "rss_kib": 18788,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 4.5,
+        "rss_kib": 28740,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 8.0,
+        "rss_kib": 47996,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 7.6,
+        "rss_kib": 47116,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 7.6,
+        "rss_kib": 47236,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 4.4,
+        "rss_kib": 27412,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 7.5,
+        "rss_kib": 47196,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 8.1,
+        "rss_kib": 47648,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 7.8,
+        "rss_kib": 47304,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 7.5,
+        "rss_kib": 48064,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 7.1,
+        "rss_kib": 47208,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 9.4,
+        "rss_kib": 48680,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 9.5,
+        "rss_kib": 47272,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 21187,
+        "ppid": 12121,
+        "cpu_percent": 9.6,
+        "rss_kib": 47864,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 9.038,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 2.4,
+        "rss_kib": 19764,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 2.1,
+        "rss_kib": 18788,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 3.4,
+        "rss_kib": 28744,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 6.1,
+        "rss_kib": 48084,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 5.7,
+        "rss_kib": 47156,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 5.7,
+        "rss_kib": 47280,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 3.5,
+        "rss_kib": 27412,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 5.6,
+        "rss_kib": 47236,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 6.1,
+        "rss_kib": 47732,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 5.8,
+        "rss_kib": 47340,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 5.5,
+        "rss_kib": 48080,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 5.2,
+        "rss_kib": 47220,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 7.4,
+        "rss_kib": 48700,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 7.4,
+        "rss_kib": 47308,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 21187,
+        "ppid": 12121,
+        "cpu_percent": 7.6,
+        "rss_kib": 47960,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 10.04,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 1.1,
+        "rss_kib": 19796,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 1.1,
+        "rss_kib": 18796,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 1.7,
+        "rss_kib": 31504,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 4.9,
+        "rss_kib": 48144,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 4.4,
+        "rss_kib": 47196,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 4.3,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 1.8,
+        "rss_kib": 28520,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 4.3,
+        "rss_kib": 47272,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 4.9,
+        "rss_kib": 47768,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 4.5,
+        "rss_kib": 47356,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 4.2,
+        "rss_kib": 48104,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 3.9,
+        "rss_kib": 47232,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 5.3,
+        "rss_kib": 48704,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 5.4,
+        "rss_kib": 47324,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 22045,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47636,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 22222,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48116,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 11.042,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.1,
+        "rss_kib": 19800,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18796,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.1,
+        "rss_kib": 31912,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 2.9,
+        "rss_kib": 48176,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 2.4,
+        "rss_kib": 47196,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 2.3,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 28520,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 2.3,
+        "rss_kib": 47280,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 2.9,
+        "rss_kib": 47776,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 2.4,
+        "rss_kib": 47356,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 2.1,
+        "rss_kib": 48104,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 1.9,
+        "rss_kib": 47232,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 4.0,
+        "rss_kib": 48704,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 4.1,
+        "rss_kib": 47324,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 22045,
+        "ppid": 12121,
+        "cpu_percent": 2.1,
+        "rss_kib": 47836,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 22222,
+        "ppid": 8287,
+        "cpu_percent": 5.5,
+        "rss_kib": 48156,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 12.044,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19800,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18796,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32056,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 48232,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 47232,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 28552,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.3,
+        "rss_kib": 47316,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 47776,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 0.4,
+        "rss_kib": 47372,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 0.1,
+        "rss_kib": 48116,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47252,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 2.0,
+        "rss_kib": 48732,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 2.1,
+        "rss_kib": 47340,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 22045,
+        "ppid": 12121,
+        "cpu_percent": 0.3,
+        "rss_kib": 47924,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 22222,
+        "ppid": 8287,
+        "cpu_percent": 4.3,
+        "rss_kib": 48156,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 13.046,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19800,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18804,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32384,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 48288,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 47280,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 28832,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.3,
+        "rss_kib": 47360,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 47820,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47376,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48132,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47256,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48732,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47348,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 22045,
+        "ppid": 12121,
+        "cpu_percent": 0.3,
+        "rss_kib": 47956,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 22222,
+        "ppid": 8287,
+        "cpu_percent": 2.3,
+        "rss_kib": 48164,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 14.048,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19804,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18804,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32824,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 48288,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 47280,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.1,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 28832,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.3,
+        "rss_kib": 47368,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 47824,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47396,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48160,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47268,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48732,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47368,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 22045,
+        "ppid": 12121,
+        "cpu_percent": 0.3,
+        "rss_kib": 48012,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 22222,
+        "ppid": 8287,
+        "cpu_percent": 0.4,
+        "rss_kib": 48272,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 15.051,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19804,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18804,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 33228,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 48288,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 47280,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 28832,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.3,
+        "rss_kib": 47368,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 47824,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47396,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48164,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47272,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48744,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47368,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 22045,
+        "ppid": 12121,
+        "cpu_percent": 0.3,
+        "rss_kib": 48020,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 22222,
+        "ppid": 8287,
+        "cpu_percent": 0.3,
+        "rss_kib": 48476,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 16.053,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19812,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18808,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 33680,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 48328,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 47320,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 29896,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.3,
+        "rss_kib": 47408,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 47860,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47416,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48164,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47300,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48744,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47388,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 22045,
+        "ppid": 12121,
+        "cpu_percent": 0.3,
+        "rss_kib": 48020,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 22222,
+        "ppid": 8287,
+        "cpu_percent": 0.3,
+        "rss_kib": 48632,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 17.055,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19812,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18808,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 33952,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 48340,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 47332,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 29896,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.3,
+        "rss_kib": 47416,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 47868,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47424,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48188,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47316,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48752,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47396,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 22045,
+        "ppid": 12121,
+        "cpu_percent": 0.3,
+        "rss_kib": 48024,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 22222,
+        "ppid": 8287,
+        "cpu_percent": 0.3,
+        "rss_kib": 48640,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 18.057,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19812,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18808,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 34016,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 48364,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 47332,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 29896,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.3,
+        "rss_kib": 47452,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 47868,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47424,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48192,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47316,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48772,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47396,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 22045,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 48068,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 19.06,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19828,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18824,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 34248,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 48372,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 47332,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 29948,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.3,
+        "rss_kib": 47460,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 47868,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47424,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48200,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47352,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48776,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47396,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 26278,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 45256,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 20.062,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19832,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18824,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 34300,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 48464,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.3,
+        "rss_kib": 47396,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 29948,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.3,
+        "rss_kib": 47496,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 47948,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47424,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48200,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47352,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48780,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47396,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 26278,
+        "ppid": 12121,
+        "cpu_percent": 2.0,
+        "rss_kib": 47708,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 21.064,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19832,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18824,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 34428,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 48508,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.3,
+        "rss_kib": 47456,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 29948,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.3,
+        "rss_kib": 47496,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 47992,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47424,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48204,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47352,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48780,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47400,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 26278,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47912,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 22.067,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19840,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18832,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 35704,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 48508,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47456,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 29964,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.2,
+        "rss_kib": 47496,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 47992,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47456,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48208,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47356,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48780,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47428,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 28894,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 45268,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 23.069,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19848,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18832,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 35764,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 48508,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47456,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 29964,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.2,
+        "rss_kib": 47496,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 47992,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47460,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48216,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47360,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48788,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47432,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 28894,
+        "ppid": 12121,
+        "cpu_percent": 0.3,
+        "rss_kib": 47716,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 24.071,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19848,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18832,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 35764,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 48540,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47484,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 29964,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.1,
+        "rss_kib": 47500,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 48000,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47460,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48248,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47360,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48788,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47436,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 28894,
+        "ppid": 12121,
+        "cpu_percent": 0.3,
+        "rss_kib": 47904,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 25.074,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19856,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18840,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 36936,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 48584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47536,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 30168,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.1,
+        "rss_kib": 47508,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 48036,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47464,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48248,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47372,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48792,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47440,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 30660,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 45240,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 26.076,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19856,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18840,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 36984,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 48588,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47544,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 30168,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.1,
+        "rss_kib": 47544,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 1.0,
+        "rss_kib": 48044,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47468,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48248,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47372,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48792,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47440,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 30660,
+        "ppid": 12121,
+        "cpu_percent": 0.3,
+        "rss_kib": 47684,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 27.078,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19856,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18840,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 37200,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.9,
+        "rss_kib": 48588,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47544,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 30168,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.1,
+        "rss_kib": 47544,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 0.9,
+        "rss_kib": 48044,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47468,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48272,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47372,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48792,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47440,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 30660,
+        "ppid": 12121,
+        "cpu_percent": 0.1,
+        "rss_kib": 47872,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 28.081,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19872,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18844,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 38308,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.9,
+        "rss_kib": 48592,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47552,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 30180,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.1,
+        "rss_kib": 47544,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 0.9,
+        "rss_kib": 48048,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16939,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47468,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17079,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48280,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47384,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48808,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18393,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47444,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 32161,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 45212,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 29.083,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19876,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18844,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 38460,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.9,
+        "rss_kib": 48604,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47564,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 30180,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.1,
+        "rss_kib": 47560,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 0.9,
+        "rss_kib": 48056,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47384,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 18377,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48808,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 32161,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47660,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 30.086,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19876,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18844,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 38552,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.9,
+        "rss_kib": 48604,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47580,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 30180,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47580,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 0.9,
+        "rss_kib": 48056,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 17875,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47384,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 32161,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47848,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 31.099,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19884,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18852,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 38820,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.9,
+        "rss_kib": 48604,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 13336,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 30272,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 16139,
+        "ppid": 12121,
+        "cpu_percent": 0.9,
+        "rss_kib": 48056,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 34597,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 45232,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 32.101,
+    "processes": [
+      {
+        "pid": 11093,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19788,
+        "command": "icecast"
+      },
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18856,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 38960,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.9,
+        "rss_kib": 48604,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 30272,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47588,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 34597,
+        "ppid": 12121,
+        "cpu_percent": 0.3,
+        "rss_kib": 47684,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35188,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47024,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35383,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48500,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 33.103,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18856,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 39096,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.9,
+        "rss_kib": 48604,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 30272,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47588,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 34597,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47888,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35188,
+        "ppid": 8287,
+        "cpu_percent": 32.1,
+        "rss_kib": 47076,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35383,
+        "ppid": 8287,
+        "cpu_percent": 32.0,
+        "rss_kib": 48592,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 34.106,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18868,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 39432,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.9,
+        "rss_kib": 48604,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 31336,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47588,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35188,
+        "ppid": 8287,
+        "cpu_percent": 28.0,
+        "rss_kib": 47156,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35383,
+        "ppid": 8287,
+        "cpu_percent": 28.1,
+        "rss_kib": 48628,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 35.108,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18868,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 39652,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.9,
+        "rss_kib": 48604,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 31336,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47588,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35188,
+        "ppid": 8287,
+        "cpu_percent": 23.9,
+        "rss_kib": 47212,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35383,
+        "ppid": 8287,
+        "cpu_percent": 24.0,
+        "rss_kib": 48676,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 36.11,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18868,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 40020,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.9,
+        "rss_kib": 48604,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 31336,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47588,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35188,
+        "ppid": 8287,
+        "cpu_percent": 20.5,
+        "rss_kib": 47248,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35383,
+        "ppid": 8287,
+        "cpu_percent": 20.7,
+        "rss_kib": 48696,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18392,
+        "command": "icecast"
+      }
+    ]
+  },
+  {
+    "seconds": 37.112,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18876,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 41164,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.9,
+        "rss_kib": 48604,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 31676,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47592,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35188,
+        "ppid": 8287,
+        "cpu_percent": 17.0,
+        "rss_kib": 47292,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35383,
+        "ppid": 8287,
+        "cpu_percent": 16.8,
+        "rss_kib": 48708,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 10.8,
+        "rss_kib": 19144,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47320,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 46828,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39885,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 44956,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 38.115,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18876,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 41236,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.9,
+        "rss_kib": 48604,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 31676,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47592,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35188,
+        "ppid": 8287,
+        "cpu_percent": 14.9,
+        "rss_kib": 47340,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35383,
+        "ppid": 8287,
+        "cpu_percent": 14.8,
+        "rss_kib": 48708,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 9.3,
+        "rss_kib": 19180,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.3,
+        "rss_kib": 47432,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.1,
+        "rss_kib": 46988,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39885,
+        "ppid": 8287,
+        "cpu_percent": 17.7,
+        "rss_kib": 46928,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 39.117,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18876,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 41236,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.9,
+        "rss_kib": 48612,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 31676,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47592,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35188,
+        "ppid": 8287,
+        "cpu_percent": 13.6,
+        "rss_kib": 47356,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35383,
+        "ppid": 8287,
+        "cpu_percent": 13.5,
+        "rss_kib": 48708,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 8.0,
+        "rss_kib": 19196,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 47504,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.1,
+        "rss_kib": 47036,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39885,
+        "ppid": 8287,
+        "cpu_percent": 14.9,
+        "rss_kib": 47020,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 40.119,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18884,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 41508,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.9,
+        "rss_kib": 48612,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 31940,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47592,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35188,
+        "ppid": 8287,
+        "cpu_percent": 11.6,
+        "rss_kib": 47356,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35383,
+        "ppid": 8287,
+        "cpu_percent": 11.5,
+        "rss_kib": 48712,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 7.3,
+        "rss_kib": 19620,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47528,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.1,
+        "rss_kib": 47064,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39885,
+        "ppid": 8287,
+        "cpu_percent": 13.6,
+        "rss_kib": 47072,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 43998,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 45264,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 41.121,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18884,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 41512,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.8,
+        "rss_kib": 48612,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 31940,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47592,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35188,
+        "ppid": 8287,
+        "cpu_percent": 9.5,
+        "rss_kib": 47376,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35383,
+        "ppid": 8287,
+        "cpu_percent": 9.4,
+        "rss_kib": 48716,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 5.7,
+        "rss_kib": 19628,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47592,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.1,
+        "rss_kib": 47108,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39885,
+        "ppid": 8287,
+        "cpu_percent": 11.5,
+        "rss_kib": 47156,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 43998,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47708,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 42.123,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18884,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 41580,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.8,
+        "rss_kib": 48612,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 31940,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47592,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35188,
+        "ppid": 8287,
+        "cpu_percent": 7.5,
+        "rss_kib": 47376,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35383,
+        "ppid": 8287,
+        "cpu_percent": 7.4,
+        "rss_kib": 48716,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 4.5,
+        "rss_kib": 19628,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47640,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.1,
+        "rss_kib": 47144,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39885,
+        "ppid": 8287,
+        "cpu_percent": 9.5,
+        "rss_kib": 47212,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 43998,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47896,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 43.126,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18892,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42140,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.8,
+        "rss_kib": 48612,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 31960,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47596,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35188,
+        "ppid": 8287,
+        "cpu_percent": 5.4,
+        "rss_kib": 47400,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35383,
+        "ppid": 8287,
+        "cpu_percent": 5.5,
+        "rss_kib": 48720,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 3.2,
+        "rss_kib": 19652,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47644,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.1,
+        "rss_kib": 47152,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39885,
+        "ppid": 8287,
+        "cpu_percent": 7.5,
+        "rss_kib": 47256,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 46023,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 45236,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 44.128,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18892,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42232,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.8,
+        "rss_kib": 48612,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 31960,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47596,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35188,
+        "ppid": 8287,
+        "cpu_percent": 4.1,
+        "rss_kib": 47400,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35383,
+        "ppid": 8287,
+        "cpu_percent": 4.2,
+        "rss_kib": 48720,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 2.0,
+        "rss_kib": 19656,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47684,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.1,
+        "rss_kib": 47152,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39885,
+        "ppid": 8287,
+        "cpu_percent": 5.4,
+        "rss_kib": 47300,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 46023,
+        "ppid": 12121,
+        "cpu_percent": 1.5,
+        "rss_kib": 47680,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 45.131,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18892,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42300,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.8,
+        "rss_kib": 48612,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 31960,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47596,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35188,
+        "ppid": 8287,
+        "cpu_percent": 2.1,
+        "rss_kib": 47428,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 35383,
+        "ppid": 8287,
+        "cpu_percent": 2.1,
+        "rss_kib": 48724,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.9,
+        "rss_kib": 19656,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47692,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.1,
+        "rss_kib": 47200,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 46023,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47868,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 46.133,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18908,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42384,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 12920,
+        "ppid": 12121,
+        "cpu_percent": 0.8,
+        "rss_kib": 48612,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 31976,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47596,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19688,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47732,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.1,
+        "rss_kib": 47236,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 47505,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 46952,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 47896,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 45232,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 47.135,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18908,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42388,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 31976,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47604,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19700,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47732,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.1,
+        "rss_kib": 47236,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 47505,
+        "ppid": 8287,
+        "cpu_percent": 13.6,
+        "rss_kib": 47040,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 47896,
+        "ppid": 12121,
+        "cpu_percent": 1.5,
+        "rss_kib": 47680,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 48.137,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18908,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42388,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 31976,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47604,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19700,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47808,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.1,
+        "rss_kib": 47308,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 47505,
+        "ppid": 8287,
+        "cpu_percent": 11.6,
+        "rss_kib": 47100,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 47896,
+        "ppid": 12121,
+        "cpu_percent": 0.3,
+        "rss_kib": 47872,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 49.139,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18920,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42404,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 31984,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47612,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19732,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47812,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47316,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 47505,
+        "ppid": 8287,
+        "cpu_percent": 9.5,
+        "rss_kib": 47164,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 48967,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47520,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 50.141,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18920,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42432,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 31984,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47612,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19732,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47820,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47324,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 47505,
+        "ppid": 8287,
+        "cpu_percent": 7.5,
+        "rss_kib": 47236,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 48967,
+        "ppid": 12121,
+        "cpu_percent": 0.3,
+        "rss_kib": 47676,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 51.143,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18920,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42436,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 31984,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47612,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19736,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47820,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47324,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 47505,
+        "ppid": 8287,
+        "cpu_percent": 5.4,
+        "rss_kib": 47280,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 48967,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47876,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 52.146,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18932,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42712,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32104,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47612,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19764,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47864,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47372,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 47505,
+        "ppid": 8287,
+        "cpu_percent": 4.1,
+        "rss_kib": 47324,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50278,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47340,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50598,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47516,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 53.148,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18932,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42716,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32104,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47612,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19764,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47872,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47372,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 47505,
+        "ppid": 8287,
+        "cpu_percent": 2.1,
+        "rss_kib": 47340,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50278,
+        "ppid": 12121,
+        "cpu_percent": 0.3,
+        "rss_kib": 47608,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50598,
+        "ppid": 12121,
+        "cpu_percent": 0.3,
+        "rss_kib": 47676,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 51170,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48264,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 54.15,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18932,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42716,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32104,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47612,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19764,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47900,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47408,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 47505,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47340,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50278,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 47672,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50598,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47868,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 51170,
+        "ppid": 8287,
+        "cpu_percent": 0.4,
+        "rss_kib": 48468,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 55.153,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18936,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42736,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32116,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47632,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19784,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47908,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47416,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 47505,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47356,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50278,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 47756,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 51170,
+        "ppid": 8287,
+        "cpu_percent": 0.2,
+        "rss_kib": 48564,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 52323,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47532,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 56.155,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18936,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42736,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32116,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47632,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19784,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47944,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47452,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 47505,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47360,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50278,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 47844,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 51170,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48592,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 52323,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 47688,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 57.157,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18936,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42740,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32116,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47632,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19784,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47952,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47472,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 47505,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47376,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50278,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 47904,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 51170,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48628,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 52323,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47868,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 58.159,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18944,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42772,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32144,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47652,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19796,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47952,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47472,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 47505,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47380,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50278,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 47936,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 51170,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48664,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 56772,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47508,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 59.162,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18944,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42780,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32144,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47652,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19796,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47952,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47472,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 47505,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47396,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50278,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 47988,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 51170,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 48676,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 56772,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47668,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 60.164,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18956,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42784,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32144,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47652,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19804,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47960,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47472,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50278,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 48076,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 56772,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47860,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 58571,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 44608,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 59031,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 44576,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 61.167,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18960,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42788,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32168,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47672,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19808,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47996,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47508,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50278,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 48144,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 58571,
+        "ppid": 8287,
+        "cpu_percent": 7.5,
+        "rss_kib": 47032,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 59031,
+        "ppid": 8287,
+        "cpu_percent": 7.5,
+        "rss_kib": 47004,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 59621,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47504,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 62.169,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18960,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42796,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32168,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47696,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19808,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 47996,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47508,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50278,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 48204,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 58571,
+        "ppid": 8287,
+        "cpu_percent": 5.4,
+        "rss_kib": 47096,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 59031,
+        "ppid": 8287,
+        "cpu_percent": 5.4,
+        "rss_kib": 47052,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 59621,
+        "ppid": 12121,
+        "cpu_percent": 0.1,
+        "rss_kib": 47660,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 63.17,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18960,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42796,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32168,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47700,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19808,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 48000,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47508,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50278,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 48224,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 58571,
+        "ppid": 8287,
+        "cpu_percent": 4.1,
+        "rss_kib": 47172,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 59031,
+        "ppid": 8287,
+        "cpu_percent": 4.1,
+        "rss_kib": 47128,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 59621,
+        "ppid": 12121,
+        "cpu_percent": 0.1,
+        "rss_kib": 47864,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 64.173,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18968,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42800,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32592,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47704,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19820,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 48004,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47512,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50278,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 48272,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 58571,
+        "ppid": 8287,
+        "cpu_percent": 2.1,
+        "rss_kib": 47228,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 59031,
+        "ppid": 8287,
+        "cpu_percent": 2.1,
+        "rss_kib": 47180,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 60452,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47532,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 65.175,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18968,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42800,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32616,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47704,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19820,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 48008,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47512,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50278,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 48284,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 58571,
+        "ppid": 8287,
+        "cpu_percent": 0.2,
+        "rss_kib": 47280,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 59031,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47248,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 60452,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47688,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 66.177,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18968,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42804,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32624,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47712,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19820,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 48008,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47532,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50278,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 48284,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 58571,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47324,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 59031,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47284,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 60452,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47896,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 67.18,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18972,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42820,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32628,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47712,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19848,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 48008,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47532,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50278,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 48288,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 58571,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47352,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 59031,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47304,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 62565,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47528,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 68.182,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18972,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42824,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32628,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47720,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19852,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 48008,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47536,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50278,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 48332,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 58571,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47356,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 59031,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47320,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 62565,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47688,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 69.184,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18972,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42824,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32628,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47720,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19852,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 48008,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47560,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50278,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 48392,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 58571,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47368,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 59031,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47340,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 62565,
+        "ppid": 12121,
+        "cpu_percent": 0.2,
+        "rss_kib": 47892,
+        "command": "ffmpeg"
+      }
+    ]
+  },
+  {
+    "seconds": 70.187,
+    "processes": [
+      {
+        "pid": 11707,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 18976,
+        "command": "icecast"
+      },
+      {
+        "pid": 12121,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 42836,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14065,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47584,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 14359,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 32632,
+        "command": "azuracast-engine"
+      },
+      {
+        "pid": 14988,
+        "ppid": 14359,
+        "cpu_percent": 0.0,
+        "rss_kib": 47720,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 37667,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 19856,
+        "command": "icecast"
+      },
+      {
+        "pid": 38903,
+        "ppid": 12121,
+        "cpu_percent": 0.5,
+        "rss_kib": 48036,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 39475,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47564,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 50278,
+        "ppid": 12121,
+        "cpu_percent": 0.4,
+        "rss_kib": 48408,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 58571,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47376,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 59031,
+        "ppid": 8287,
+        "cpu_percent": 0.0,
+        "rss_kib": 47348,
+        "command": "ffmpeg"
+      },
+      {
+        "pid": 64277,
+        "ppid": 12121,
+        "cpu_percent": 0.0,
+        "rss_kib": 47516,
+        "command": "ffmpeg"
+      }
+    ]
+  }
+]

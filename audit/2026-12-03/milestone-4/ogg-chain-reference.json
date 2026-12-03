@@ -1,0 +1,7 @@
+{
+  "decoder_exit": 0,
+  "decoded_seconds": 12.013,
+  "nonmonotonic_messages": 1,
+  "discontinuity_messages": 1,
+  "scope": "Two independent FFmpeg Vorbis encodes concatenated with unique serial offsets; no Rust engine"
+}

@@ -1,0 +1,24 @@
+{
+  "run-20261203-224535": [
+    {
+      "name": "recovered_listener_audio",
+      "status": "failed",
+      "seconds": 8.076,
+      "error": "AssertionError(\"expected fixture tones absent: {'440': 3, '660': 69}\")"
+    },
+    {
+      "name": "frozen_encoder_isolation_and_control",
+      "status": "failed",
+      "seconds": 0.002,
+      "error": "AssertionError('distinct nonreading-output encoder not found')"
+    }
+  ],
+  "run-20261203-224719": [
+    {
+      "name": "frozen_encoder_isolation_and_control",
+      "status": "failed",
+      "seconds": 0.002,
+      "error": "AssertionError('distinct nonreading-output encoder not found')"
+    }
+  ]
+}
