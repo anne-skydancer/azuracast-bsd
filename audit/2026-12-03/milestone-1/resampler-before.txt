@@ -1,0 +1,24 @@
+   Compiling azuracast-engine v0.1.0 (/repos/azuracast-bsd/engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.77s
+     Running unittests src/main.rs (target/debug/deps/azuracast_engine-168f49e84190de0a)
+
+running 1 test
+test decode::streaming_tests::packetization_does_not_change_live_duration ... FAILED
+
+failures:
+
+---- decode::streaming_tests::packetization_does_not_change_live_duration stdout ----
+
+thread 'decode::streaming_tests::packetization_does_not_change_live_duration' (107226) panicked at src/decode.rs:399:9:
+assertion `left == right` failed
+  left: 90197
+ right: 22459
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    decode::streaming_tests::packetization_does_not_change_live_duration
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 102 filtered out; finished in 0.33s
+
+error: test failed, to rerun pass `--bin azuracast-engine`

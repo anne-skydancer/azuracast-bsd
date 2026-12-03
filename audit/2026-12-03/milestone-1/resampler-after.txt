@@ -1,0 +1,12 @@
+   Compiling azuracast-engine v0.1.0 (/repos/azuracast-bsd/engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.82s
+     Running unittests src/main.rs (target/debug/deps/azuracast_engine-168f49e84190de0a)
+
+running 4 tests
+test decode::streaming_tests::invalid_formats_are_rejected_without_panics ... ok
+test decode::streaming_tests::streaming_matches_direct_rubato_batch_reference ... ok
+test decode::streaming_tests::packetization_does_not_change_live_duration ... ok
+test decode::streaming_tests::rates_channels_short_and_partial_streams_have_exact_counts ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 102 filtered out; finished in 4.30s
+

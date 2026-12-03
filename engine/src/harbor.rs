@@ -618,7 +618,7 @@ fn run_live_decode<R: Read + Send + Sync + 'static>(
             return;
         }
     };
-    let track_id = track.id;
+    let mut track_id = track.id;
 
     let mut decoder = match symphonia::default::get_codecs()
         .make(&track.codec_params, &DecoderOptions::default())
@@ -632,6 +632,7 @@ fn run_live_decode<R: Read + Send + Sync + 'static>(
 
     let mut resampler: Option<StreamResampler> = None;
     let mut announced_ready = false;
+    let mut source_format = None;
 
     loop {
         let packet = match format.next_packet() {
@@ -641,7 +642,22 @@ fn run_live_decode<R: Read + Send + Sync + 'static>(
             {
                 break
             }
-            Err(SymphoniaError::ResetRequired) => break,
+            Err(SymphoniaError::ResetRequired) => {
+                if let Some(r) = resampler.as_mut() {
+                    if let Ok(tail) = r.flush() {
+                        if !tail[0].is_empty() { let _ = tx.send(interleave_stereo(&tail)); }
+                    }
+                }
+                resampler = None;
+                source_format = None;
+                let Some(track) = format.tracks().iter().find(|t| t.codec_params.codec != CODEC_TYPE_NULL) else { break; };
+                track_id = track.id;
+                match symphonia::default::get_codecs().make(&track.codec_params, &DecoderOptions::default()) {
+                    Ok(next) => decoder = next,
+                    Err(_) => break,
+                }
+                continue;
+            },
             Err(e) => {
                 tracing::info!("harbor: live stream ended: {e}");
                 break;
@@ -674,7 +690,13 @@ fn run_live_decode<R: Read + Send + Sync + 'static>(
         append_interleaved(&decoded, &mut interleaved);
         let planes = to_stereo_channel_planes(&interleaved, source_channels);
 
-        if resampler.is_none() {
+        if source_format != Some((source_rate, source_channels)) {
+            if let Some(r) = resampler.as_mut() {
+                if let Ok(tail) = r.flush() {
+                    if !tail[0].is_empty() { let _ = tx.send(interleave_stereo(&tail)); }
+                }
+            }
+            source_format = Some((source_rate, source_channels));
             resampler = match StreamResampler::new(
                 source_rate,
                 PIPELINE_SAMPLE_RATE,
@@ -710,6 +732,11 @@ fn run_live_decode<R: Read + Send + Sync + 'static>(
         if tx.send(out).is_err() {
             tracing::info!("harbor: pipeline receiver dropped; ending live decode");
             break;
+        }
+    }
+    if let Some(r) = resampler.as_mut() {
+        if let Ok(tail) = r.flush() {
+            if !tail[0].is_empty() { let _ = tx.send(interleave_stereo(&tail)); }
         }
     }
 }
