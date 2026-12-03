@@ -54,3 +54,53 @@ backend/bin/console azuracast:media:sync <station-id-or-shortcode> --allow-empty
 The command operates on the station's selected media location and therefore affects every station sharing it. Use the override only after verifying that the empty result is intentional. The option applies to that invocation; it does not disable protection for scheduled syncs. Filesystem failures still skip cleanup even with this flag. Without the option, an unexpectedly empty populated library logs a warning and keeps its records/accounting. The command returns failure for a skipped sync.
 
 The CLI command is ported unchanged from the pinned release and registered in the existing command loader. Its full application bootstrap and database execution remain unqualified until the complete PHP/Doctrine/service environment is provisioned. The System Debugger override button is not ported in this milestone; warnings direct administrators to the available CLI mechanism.
+
+
+## Real application and database integration
+
+The next-stage harness uses the real application container, current entity mappings,
+repositories, synchronization tasks, command registration and a private MariaDB instance.
+It does not load `fixtures.php` or substitute catalog/entity-manager doubles.
+
+Provision as the unprivileged build user, with artifacts outside the repository:
+
+```sh
+python3.12 tests/Storage/provision_native.py /home/anne/.cache/azuracast-qualification/native
+cd /repos/azuracast-bsd
+env COMPOSER_VENDOR_DIR=/home/anne/.cache/azuracast-qualification/native/vendor \
+    COMPOSER_HOME=/home/anne/.cache/azuracast-qualification/native/composer-home \
+    COMPOSER_CACHE_DIR=/home/anne/.cache/azuracast-qualification/native/composer-cache \
+    /home/anne/.cache/azuracast-qualification/native/bin/php \
+    /home/anne/.cache/azuracast-qualification/native/runtime/usr/local/bin/composer \
+    install --no-interaction --no-scripts --no-plugins --prefer-dist
+python3.12 tests/Storage/run_integration.py \
+    /home/anne/.cache/azuracast-qualification/native \
+    --evidence /home/anne/.cache/azuracast-qualification/native/results
+python3.12 tests/Storage/run_integration.py \
+    /home/anne/.cache/azuracast-qualification/native --baseline \
+    --evidence /home/anne/.cache/azuracast-qualification/native/baseline-results
+```
+
+Provisioning uses FreeBSD pkg's `INSTALL_AS_USER` with a private catalog/cache, fetches
+verified official packages and extracts them without executing installation scripts or
+registering system services. It creates a private PHP wrapper/library path. Package identities
+and archive hashes are recorded; subsequent runs verify/reuse that package set. Use a new
+cache directory for a deliberate package refresh. Composer uses the unchanged application
+lockfile, including development packages; no platform requirements are ignored. Package
+installation scripts, Composer plugins and project scripts are disabled in this test setup.
+
+The integration runner refuses to bootstrap a checkout containing a deployment `azuracast.env`.
+Every run initializes a fresh schema named `storage_qualification` in a new MariaDB data
+directory under the private cache, starts only that server with `--skip-networking`, connects
+over its private Unix socket, and terminates the owned server afterward. It never uses the
+normal application database or rc services. Logs and closed disposable data directories are
+retained outside the repository for inspection. Current entity mappings create the schema;
+this does not exercise the historical migration chain.
+
+`--baseline` uses exactly the pre-repair media task, folder task and local adapter from
+`b1b161d6881320a2624e0bbd43862ba6ecb17e12` in the same otherwise-current application/test
+environment. Its expected catalog-loss exception is saved as failed baseline evidence;
+the runner accepts that specific reproduction, not arbitrary bootstrap or database failures.
+The ordinary run must pass all checks, including explicit CLI acceptance and real database
+relationship deletion. PHP/Vue HTTP authorization, audio decoding, recording delivery,
+broadcasting, ZFS/mount administration and host reboot are outside this harness.
