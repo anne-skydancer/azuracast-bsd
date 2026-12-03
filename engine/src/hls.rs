@@ -110,6 +110,7 @@ pub fn hls_ffmpeg_args(
 
 fn build_ffmpeg_command(stream: &HlsStreamConfig, hls: &HlsConfig) -> Command {
     let mut cmd = Command::new("ffmpeg");
+    cmd.kill_on_drop(true);
     cmd.args(hls_ffmpeg_args(
         &stream.name,
         stream.bitrate,

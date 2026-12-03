@@ -1,0 +1,26 @@
+test_control_bind_failure_is_nonzero (test_process.EngineCase.test_control_bind_failure_is_nonzero) ... ok
+test_disabled_harbor_stays_running_and_sigterm_exits_cleanly (test_process.EngineCase.test_disabled_harbor_stays_running_and_sigterm_exits_cleanly) ... FAIL
+test_enabled_harbor_bind_failure_is_nonzero (test_process.EngineCase.test_enabled_harbor_bind_failure_is_nonzero) ... FAIL
+
+======================================================================
+FAIL: test_disabled_harbor_stays_running_and_sigterm_exits_cleanly (test_process.EngineCase.test_disabled_harbor_stays_running_and_sigterm_exits_cleanly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/repos/azuracast-bsd/engine/tests/test_process.py", line 80, in test_disabled_harbor_stays_running_and_sigterm_exits_cleanly
+    self.healthy(port, process)
+  File "/repos/azuracast-bsd/engine/tests/test_process.py", line 69, in healthy
+    self.fail(f"engine exited unexpectedly: {process.returncode}")
+AssertionError: engine exited unexpectedly: 0
+
+======================================================================
+FAIL: test_enabled_harbor_bind_failure_is_nonzero (test_process.EngineCase.test_enabled_harbor_bind_failure_is_nonzero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/repos/azuracast-bsd/engine/tests/test_process.py", line 95, in test_enabled_harbor_bind_failure_is_nonzero
+    self.assertNotEqual(process.wait(timeout=4), 0)
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.034s
+
+FAILED (failures=2)

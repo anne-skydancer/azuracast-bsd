@@ -458,6 +458,7 @@ fn build_ffmpeg_command(
     }
 
     let mut cmd = Command::new("ffmpeg");
+    cmd.kill_on_drop(true);
     cmd.args(ffmpeg_args(
         target.format,
         target.bitrate,

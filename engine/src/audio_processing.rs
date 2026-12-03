@@ -341,6 +341,7 @@ pub struct StereoToolProcessor {
 impl StereoToolProcessor {
     pub fn spawn(binary: &str, preset_path: &str, license_key: Option<&str>) -> Result<Self, String> {
         let mut cmd = Command::new(binary);
+        cmd.kill_on_drop(true);
         cmd.arg("--silent").arg("-").arg("-").arg("-s").arg(preset_path);
 
         if let Some(key) = license_key {

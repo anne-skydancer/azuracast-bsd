@@ -121,7 +121,9 @@ fn main() {
         }
     };
 
-    rt.block_on(run(cfg));
+    let exit_code = rt.block_on(run(cfg));
+    rt.shutdown_timeout(std::time::Duration::from_secs(3));
+    std::process::exit(exit_code);
 }
 
 fn init_logging() {
@@ -134,7 +136,7 @@ fn init_logging() {
         .init();
 }
 
-async fn run(cfg: EngineConfig) {
+async fn run(cfg: EngineConfig) -> i32 {
     init_logging();
 
     tracing::info!(
@@ -197,15 +199,22 @@ async fn run(cfg: EngineConfig) {
     let app = server::build_router(state);
     let callback_client = Arc::new(callbacks::CallbackClient::new(&cfg.callbacks));
 
-    let server_task = tokio::spawn(async move { axum::serve(listener, app).await });
+    let mut server_task = tokio::spawn(async move { axum::serve(listener, app).await });
 
     // Phase 4: the live-DJ harbor TCP listener (no-op/doesn't bind at all
     // if `harbor.enabled = false` -- see `harbor.rs`'s module doc).
-    let harbor_task = tokio::spawn(harbor::run_harbor_listener(
-        cfg.harbor.clone(),
-        callback_client.clone(),
-        live.clone(),
-    ));
+    let harbor_cfg = cfg.harbor.clone();
+    let harbor_client = callback_client.clone();
+    let harbor_live = live.clone();
+    let mut harbor_task = tokio::spawn(async move {
+        if harbor_cfg.enabled {
+            harbor::run_harbor_listener(harbor_cfg, harbor_client, harbor_live).await;
+        } else {
+            // Disabled optional components do not participate in failure supervision.
+            std::future::pending::<()>().await;
+        }
+    });
+    let mut output_tasks = tokio::task::JoinSet::new();
 
     // Phase 5: fan-out tap the pipeline broadcasts every produced PCM chunk
     // to (see `pipeline.rs`'s `OutputSink`), independent of its local file
@@ -236,7 +245,7 @@ async fn run(cfg: EngineConfig) {
     for target in output_targets {
         let tap_rx_source = audio_tap_tx.clone();
         let np_rx = now_playing_rx.clone();
-        tokio::spawn(async move {
+        output_tasks.spawn(async move {
             output::run_output_target(target, tap_rx_source, np_rx).await;
         });
     }
@@ -258,7 +267,7 @@ async fn run(cfg: EngineConfig) {
             for stream in cfg.hls_streams.clone() {
                 let hls_cfg = hls_cfg.clone();
                 let tap_rx_source = audio_tap_tx.clone();
-                tokio::spawn(async move {
+                output_tasks.spawn(async move {
                     hls::run_hls_rendition(stream, hls_cfg, tap_rx_source).await;
                 });
             }
@@ -279,34 +288,39 @@ async fn run(cfg: EngineConfig) {
         audio_tap_tx,
         now_playing_tx,
     );
-    let pipeline_task = tokio::spawn(async move { pipeline.run().await });
+    let mut pipeline_task = tokio::spawn(async move { pipeline.run().await });
 
-    tokio::select! {
-        res = server_task => {
-            match res {
-                Ok(Ok(())) => tracing::warn!("control API server exited"),
-                Ok(Err(e)) => tracing::error!("control API server error: {e}"),
-                Err(e) => tracing::error!("control API server task panicked: {e}"),
-            }
+    let exit_code = tokio::select! {
+        result = &mut server_task => {
+            tracing::error!(?result, "essential control API task exited");
+            1
         }
-        res = harbor_task => {
-            match res {
-                Ok(()) => tracing::warn!("harbor listener task exited unexpectedly"),
-                Err(e) => tracing::error!("harbor listener task panicked: {e}"),
-            }
+        result = &mut harbor_task => {
+            tracing::error!(?result, "configured harbor task exited");
+            1
         }
-        res = pipeline_task => {
-            match res {
-                Ok(()) => tracing::warn!("playback pipeline exited unexpectedly"),
-                Err(e) => tracing::error!("playback pipeline task panicked: {e}"),
-            }
+        result = &mut pipeline_task => {
+            tracing::error!(?result, "essential playback task exited");
+            1
         }
         () = shutdown_signal() => {
             tracing::info!("shutdown signal received");
+            0
         }
-    }
+    };
 
-    tracing::info!("shutting down");
+    // Close blocking live reads before aborting their async owners.
+    live.force_disconnect();
+    server_task.abort();
+    harbor_task.abort();
+    pipeline_task.abort();
+    // Aborting pending tasks drops their owned resources. Finished handles
+    // may already have been consumed by select, so do not poll them again.
+    tokio::task::yield_now().await;
+    output_tasks.abort_all();
+    while output_tasks.join_next().await.is_some() {}
+    tracing::info!(exit_code, "shutting down");
+    exit_code
 }
 
 /// Returns the value immediately following `flag` in `args`, if present
