@@ -84,7 +84,10 @@ impl FeedbackDedup {
                                 if attempt == 3 {
                                     tracing::error!(event_id, "feedback delivery exhausted; history requires reconciliation");
                                 } else {
-                                    tokio::time::sleep(std::time::Duration::from_millis(250 * attempt)).await;
+                                    tokio::time::sleep(std::time::Duration::from_millis(
+                                        250 * attempt,
+                                    ))
+                                    .await;
                                 }
                             }
                         }
@@ -99,8 +102,14 @@ impl FeedbackDedup {
         self.next_id += 1;
         let event_id = self.next_id;
         match self.pending.as_ref().unwrap().try_send((event_id, payload)) {
-            Ok(()) => { self.last_title = title; self.last_artist = artist; }
-            Err(_) => tracing::error!(event_id, "feedback queue full/closed; event not admitted; history requires reconciliation"),
+            Ok(()) => {
+                self.last_title = title;
+                self.last_artist = artist;
+            }
+            Err(_) => tracing::error!(
+                event_id,
+                "feedback queue full/closed; event not admitted; history requires reconciliation"
+            ),
         }
     }
 }
@@ -113,9 +122,7 @@ mod tests {
     use crate::prepare::prepare_track;
 
     fn track_with(title: &str, artist: &str) -> PreparedTrack {
-        let uri = format!(
-            r#"annotate:title="{title}",artist="{artist}":media:x.mp3"#,
-        );
+        let uri = format!(r#"annotate:title="{title}",artist="{artist}":media:x.mp3"#,);
         let annotations = parse_annotated_uri(&uri);
         let decoded = DecodedTrack {
             samples: vec![0.0; 4],
@@ -153,13 +160,18 @@ mod tests {
     #[tokio::test]
     async fn feedback_admission_is_bounded_and_dedup_only_advances_on_admission() {
         let client = CallbackClient::new(&crate::config::CallbacksConfig {
-            base_url: "http://127.0.0.1:9".into(), api_key: "test".into(), station_id: 1,
+            base_url: "http://127.0.0.1:9".into(),
+            api_key: "test".into(),
+            station_id: 1,
         });
         let mut dedup = FeedbackDedup::new();
-        for i in 0..1000 { dedup.maybe_send(&client, &track_with(&format!("Track {i}"), "Artist")).await; }
+        for i in 0..1000 {
+            dedup
+                .maybe_send(&client, &track_with(&format!("Track {i}"), "Artist"))
+                .await;
+        }
         assert_eq!(dedup.pending.as_ref().unwrap().capacity(), 0);
         assert_eq!(dedup.last_title.as_deref(), Some("Track 63"));
         assert_eq!(dedup.next_id, 1000);
     }
-
 }

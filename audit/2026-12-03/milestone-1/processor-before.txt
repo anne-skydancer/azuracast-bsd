@@ -1,0 +1,16 @@
+test_stalled_external_processor_is_bypassed_and_reaped (test_process.ChildCleanupCase.test_stalled_external_processor_is_bypassed_and_reaped) ... FAIL
+
+======================================================================
+FAIL: test_stalled_external_processor_is_bypassed_and_reaped (test_process.ChildCleanupCase.test_stalled_external_processor_is_bypassed_and_reaped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/repos/azuracast-bsd/engine/tests/test_process.py", line 417, in test_stalled_external_processor_is_bypassed_and_reaped
+    self.wait_pcm(0.5,timeout=1.5)
+  File "/repos/azuracast-bsd/engine/tests/test_process.py", line 156, in wait_pcm
+    self.fail("PCM did not advance")
+AssertionError: PCM did not advance
+
+----------------------------------------------------------------------
+Ran 1 test in 1.636s
+
+FAILED (failures=1)

@@ -40,9 +40,14 @@ pub async fn fetch_next_track(
     loop {
         if let Some(uri) = queues.pop_interrupting() {
             match resolve_and_prepare(client, &uri, prepare_cfg).await {
-                Ok(mut track) => { track.source_priority = 3; return track; },
+                Ok(mut track) => {
+                    track.source_priority = 3;
+                    return track;
+                }
                 Err(e) => {
-                    tracing::warn!("failed to prepare interrupting-queue track '{uri}' (skipping): {e}");
+                    tracing::warn!(
+                        "failed to prepare interrupting-queue track '{uri}' (skipping): {e}"
+                    );
                     continue;
                 }
             }
@@ -60,7 +65,10 @@ pub async fn fetch_next_track(
 
         if let Some(uri) = queues.pop_requests() {
             match resolve_and_prepare(client, &uri, prepare_cfg).await {
-                Ok(mut track) => { track.source_priority = 1; return track; },
+                Ok(mut track) => {
+                    track.source_priority = 1;
+                    return track;
+                }
                 Err(e) => {
                     tracing::warn!("failed to prepare queued track '{uri}' (skipping): {e}");
                     continue;
@@ -129,7 +137,9 @@ async fn resolve_and_prepare(
         let decoded = decode_to_pcm(&resolved.local_path);
         resolved.cleanup();
         Ok(prepare_track(decoded?, &annotations, prepare_cfg))
-    }).await.map_err(|_| "media preparation worker failed".to_string())?
+    })
+    .await
+    .map_err(|_| "media preparation worker failed".to_string())?
 }
 
 /// A silence-filled `PreparedTrack` of the given duration. Tagged

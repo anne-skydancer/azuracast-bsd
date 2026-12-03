@@ -11,7 +11,9 @@
 use std::fs::File;
 use std::path::Path;
 
-use rubato::{Resampler, SincFixedIn, SincInterpolationParameters, SincInterpolationType, WindowFunction};
+use rubato::{
+    Resampler, SincFixedIn, SincInterpolationParameters, SincInterpolationType, WindowFunction,
+};
 use symphonia::core::audio::{AudioBufferRef, SampleBuffer};
 use symphonia::core::codecs::{DecoderOptions, CODEC_TYPE_NULL};
 use symphonia::core::errors::Error as SymphoniaError;
@@ -119,7 +121,10 @@ pub fn decode_to_pcm(path: &Path) -> Result<DecodedTrack, String> {
             // A single bad packet shouldn't kill the whole decode; skip it
             // and keep going, matching how most consumer decoders behave.
             Err(SymphoniaError::DecodeError(msg)) => {
-                tracing::warn!("decode error in {} (skipping packet): {msg}", path.display());
+                tracing::warn!(
+                    "decode error in {} (skipping packet): {msg}",
+                    path.display()
+                );
                 continue;
             }
             Err(e) => return Err(format!("fatal decode error in {}: {e}", path.display())),
@@ -283,7 +288,9 @@ fn resample_channels(
     let mut resampler = StreamResampler::new(source_rate, target_rate, channels_data.len())?;
     let mut output = resampler.process(channels_data)?;
     let tail = resampler.flush()?;
-    for (out, tail) in output.iter_mut().zip(tail) { out.extend(tail); }
+    for (out, tail) in output.iter_mut().zip(tail) {
+        out.extend(tail);
+    }
     Ok(output)
 }
 
@@ -308,17 +315,38 @@ impl StreamResampler {
         if source_rate == 0 || target_rate == 0 || channels == 0 || channels > 32 {
             return Err("invalid resampler format".into());
         }
-        let resampler = if source_rate == target_rate { None } else {
-            Some(SincFixedIn::<f32>::new(target_rate as f64 / source_rate as f64, 2.0,
-                SincInterpolationParameters { sinc_len: 256, f_cutoff: 0.95,
-                    interpolation: SincInterpolationType::Linear, oversampling_factor: 256,
-                    window: WindowFunction::BlackmanHarris2 }, 1024, channels)
-                .map_err(|e| format!("failed to create resampler: {e}"))?)
+        let resampler = if source_rate == target_rate {
+            None
+        } else {
+            Some(
+                SincFixedIn::<f32>::new(
+                    target_rate as f64 / source_rate as f64,
+                    2.0,
+                    SincInterpolationParameters {
+                        sinc_len: 256,
+                        f_cutoff: 0.95,
+                        interpolation: SincInterpolationType::Linear,
+                        oversampling_factor: 256,
+                        window: WindowFunction::BlackmanHarris2,
+                    },
+                    1024,
+                    channels,
+                )
+                .map_err(|e| format!("failed to create resampler: {e}"))?,
+            )
         };
         let delay = resampler.as_ref().map_or(0, |r| r.output_delay());
-        Ok(Self { resampler, pending: vec![Vec::with_capacity(1024); channels],
-            channels, source_rate, target_rate, input_frames: 0, output_frames: 0,
-            delay, finished: false })
+        Ok(Self {
+            resampler,
+            pending: vec![Vec::with_capacity(1024); channels],
+            channels,
+            source_rate,
+            target_rate,
+            input_frames: 0,
+            output_frames: 0,
+            delay,
+            finished: false,
+        })
     }
 
     fn expected_frames(&self) -> u64 {
@@ -329,18 +357,26 @@ impl StreamResampler {
     fn append_output(&mut self, data: Vec<Vec<f32>>, output: &mut [Vec<f32>]) {
         let skip = self.delay.min(data[0].len());
         self.delay -= skip;
-        let count = (data[0].len() - skip).min(self.expected_frames().saturating_sub(self.output_frames) as usize);
-        for (out, channel) in output.iter_mut().zip(data) { out.extend_from_slice(&channel[skip..skip+count]); }
+        let count = (data[0].len() - skip)
+            .min(self.expected_frames().saturating_sub(self.output_frames) as usize);
+        for (out, channel) in output.iter_mut().zip(data) {
+            out.extend_from_slice(&channel[skip..skip + count]);
+        }
         self.output_frames += count as u64;
     }
 
     pub fn process(&mut self, planes: Vec<Vec<f32>>) -> Result<Vec<Vec<f32>>, String> {
-        if self.finished { return Err("resampler already flushed".into()); }
+        if self.finished {
+            return Err("resampler already flushed".into());
+        }
         if planes.len() != self.channels || planes.iter().any(|p| p.len() != planes[0].len()) {
             return Err("resampler channel/frame mismatch".into());
         }
         let frames = planes[0].len();
-        self.input_frames = self.input_frames.checked_add(frames as u64).ok_or("resampler frame overflow")?;
+        self.input_frames = self
+            .input_frames
+            .checked_add(frames as u64)
+            .ok_or("resampler frame overflow")?;
         if self.resampler.is_none() {
             self.output_frames += frames as u64;
             return Ok(planes);
@@ -350,12 +386,21 @@ impl StreamResampler {
         while pos < frames {
             let needed = self.resampler.as_ref().unwrap().input_frames_next();
             let count = (needed - self.pending[0].len()).min(frames - pos);
-            for (pending, plane) in self.pending.iter_mut().zip(&planes) { pending.extend_from_slice(&plane[pos..pos+count]); }
+            for (pending, plane) in self.pending.iter_mut().zip(&planes) {
+                pending.extend_from_slice(&plane[pos..pos + count]);
+            }
             pos += count;
             if self.pending[0].len() == needed {
-                let data = self.resampler.as_mut().unwrap().process(&self.pending, None).map_err(|e| e.to_string())?;
+                let data = self
+                    .resampler
+                    .as_mut()
+                    .unwrap()
+                    .process(&self.pending, None)
+                    .map_err(|e| e.to_string())?;
                 self.append_output(data, &mut output);
-                for pending in &mut self.pending { pending.clear(); }
+                for pending in &mut self.pending {
+                    pending.clear();
+                }
             }
         }
         Ok(output)
@@ -363,14 +408,29 @@ impl StreamResampler {
 
     pub fn flush(&mut self) -> Result<Vec<Vec<f32>>, String> {
         let mut output = vec![Vec::new(); self.channels];
-        if self.finished { return Ok(output); }
+        if self.finished {
+            return Ok(output);
+        }
         self.finished = true;
-        if self.resampler.is_none() { return Ok(output); }
+        if self.resampler.is_none() {
+            return Ok(output);
+        }
         let expected = self.expected_frames();
         while self.output_frames < expected {
-            let input = if self.pending[0].is_empty() { None } else { Some(self.pending.as_slice()) };
-            let data = self.resampler.as_mut().unwrap().process_partial(input, None).map_err(|e| e.to_string())?;
-            for pending in &mut self.pending { pending.clear(); }
+            let input = if self.pending[0].is_empty() {
+                None
+            } else {
+                Some(self.pending.as_slice())
+            };
+            let data = self
+                .resampler
+                .as_mut()
+                .unwrap()
+                .process_partial(input, None)
+                .map_err(|e| e.to_string())?;
+            for pending in &mut self.pending {
+                pending.clear();
+            }
             self.append_output(data, &mut output);
         }
         Ok(output)
@@ -385,12 +445,22 @@ mod streaming_tests {
         let mut output = vec![Vec::new(); channels];
         for start in (0..frames).step_by(packet) {
             let end = (start + packet).min(frames);
-            let planes = (0..channels).map(|ch| (start..end).map(|i| (i as f32 * 0.017 + ch as f32).sin() * 0.2).collect()).collect();
+            let planes = (0..channels)
+                .map(|ch| {
+                    (start..end)
+                        .map(|i| (i as f32 * 0.017 + ch as f32).sin() * 0.2)
+                        .collect()
+                })
+                .collect();
             let data = r.process(planes).unwrap();
-            for (out, data) in output.iter_mut().zip(data) { out.extend(data); }
+            for (out, data) in output.iter_mut().zip(data) {
+                out.extend(data);
+            }
             assert!(r.pending.iter().all(|p| p.len() < 1024));
         }
-        for (out, tail) in output.iter_mut().zip(r.flush().unwrap()) { out.extend(tail); }
+        for (out, tail) in output.iter_mut().zip(r.flush().unwrap()) {
+            out.extend(tail);
+        }
         assert!(r.flush().unwrap().iter().all(Vec::is_empty));
         assert!(r.process(vec![Vec::new(); channels]).is_err());
         output
@@ -412,7 +482,10 @@ mod streaming_tests {
                     let a = convert(337, rate, channels, frames);
                     let b = convert(2048, rate, channels, frames);
                     assert_eq!(a, b);
-                    assert_eq!(a[0].len(), ((frames as u64 * 44100 + rate as u64 / 2) / rate as u64) as usize);
+                    assert_eq!(
+                        a[0].len(),
+                        ((frames as u64 * 44100 + rate as u64 / 2) / rate as u64) as usize
+                    );
                 }
             }
         }
@@ -420,19 +493,39 @@ mod streaming_tests {
     #[test]
     fn streaming_matches_direct_rubato_batch_reference() {
         let frames = 49152;
-        let signal: Vec<f32> = (0..frames).map(|i| (i as f32 * 0.017).sin() * 0.2).collect();
-        let mut reference = SincFixedIn::<f32>::new(44100.0 / 48000.0, 2.0,
-            SincInterpolationParameters { sinc_len: 256, f_cutoff: 0.95,
-                interpolation: SincInterpolationType::Linear, oversampling_factor: 256,
-                window: WindowFunction::BlackmanHarris2 }, 1024, 1).unwrap();
+        let signal: Vec<f32> = (0..frames)
+            .map(|i| (i as f32 * 0.017).sin() * 0.2)
+            .collect();
+        let mut reference = SincFixedIn::<f32>::new(
+            44100.0 / 48000.0,
+            2.0,
+            SincInterpolationParameters {
+                sinc_len: 256,
+                f_cutoff: 0.95,
+                interpolation: SincInterpolationType::Linear,
+                oversampling_factor: 256,
+                window: WindowFunction::BlackmanHarris2,
+            },
+            1024,
+            1,
+        )
+        .unwrap();
         let delay = reference.output_delay();
         let mut expected = Vec::new();
         for chunk in signal.chunks(1024) {
-            expected.extend(reference.process(&[chunk], None).unwrap()[0].iter().copied());
+            expected.extend(
+                reference.process(&[chunk], None).unwrap()[0]
+                    .iter()
+                    .copied(),
+            );
         }
-        expected.extend(reference.process_partial::<Vec<f32>>(None, None).unwrap()[0].iter().copied());
+        expected.extend(
+            reference.process_partial::<Vec<f32>>(None, None).unwrap()[0]
+                .iter()
+                .copied(),
+        );
         let actual = convert(337, 48000, 1, frames);
-        assert_eq!(actual[0], expected[delay..delay+45158]);
+        assert_eq!(actual[0], expected[delay..delay + 45158]);
     }
     #[test]
     fn invalid_formats_are_rejected_without_panics() {

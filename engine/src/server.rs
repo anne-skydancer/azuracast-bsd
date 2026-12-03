@@ -105,10 +105,18 @@ async fn skip_handler(State(state): State<AppState>) -> impl IntoResponse {
     tracing::info!("skip requested");
     let id = match state.control.register("skip") {
         Ok(id) => id,
-        Err(error) => return (StatusCode::SERVICE_UNAVAILABLE, Json(json!({"ok":false,"error":error}))),
+        Err(error) => {
+            return (
+                StatusCode::SERVICE_UNAVAILABLE,
+                Json(json!({"ok":false,"error":error})),
+            )
+        }
     };
     state.control.request_skip();
-    (StatusCode::OK, Json(json!({"ok": true, "accepted":true, "request_id":id})))
+    (
+        StatusCode::OK,
+        Json(json!({"ok": true, "accepted":true, "request_id":id})),
+    )
 }
 
 #[derive(Debug, Deserialize)]
@@ -128,7 +136,11 @@ async fn queue_push_handler(
         }
         Err(e) => {
             tracing::warn!("rejected enqueue to {queue}: {e}");
-            (StatusCode::BAD_REQUEST, Json(json!({"ok": false, "error": e}))).into_response()
+            (
+                StatusCode::BAD_REQUEST,
+                Json(json!({"ok": false, "error": e})),
+            )
+                .into_response()
         }
     }
 }
@@ -152,17 +164,35 @@ async fn metadata_handler(
     State(state): State<AppState>,
     Json(meta): Json<HashMap<String, String>>,
 ) -> impl IntoResponse {
-    if meta.is_empty() || meta.len() > 6 || meta.iter().any(|(key,value)|
-        !matches!(key.as_str(), "title"|"artist"|"song_id"|"media_id"|"sq_id"|"playlist_id") || value.len() > 1024) {
-        return (StatusCode::BAD_REQUEST, Json(json!({"error":"invalid metadata fields/size"})));
+    if meta.is_empty()
+        || meta.len() > 6
+        || meta.iter().any(|(key, value)| {
+            !matches!(
+                key.as_str(),
+                "title" | "artist" | "song_id" | "media_id" | "sq_id" | "playlist_id"
+            ) || value.len() > 1024
+        })
+    {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"invalid metadata fields/size"})),
+        );
     }
     tracing::info!("received metadata override");
     let id = match state.control.register("metadata") {
         Ok(id) => id,
-        Err(error) => return (StatusCode::SERVICE_UNAVAILABLE, Json(json!({"ok":false,"error":error}))),
+        Err(error) => {
+            return (
+                StatusCode::SERVICE_UNAVAILABLE,
+                Json(json!({"ok":false,"error":error})),
+            )
+        }
     };
     state.control.set_metadata_override(meta);
-    (StatusCode::OK, Json(json!({"ok": true, "accepted":true, "request_id":id})))
+    (
+        StatusCode::OK,
+        Json(json!({"ok": true, "accepted":true, "request_id":id})),
+    )
 }
 
 /// Real as of Phase 4: forcibly closes the currently-live harbor TCP
@@ -181,9 +211,18 @@ async fn streamer_disconnect_handler(State(state): State<AppState>) -> impl Into
     (StatusCode::OK, Json(json!({"ok": true})))
 }
 
-async fn command_status_handler(State(state): State<AppState>, Path(id): Path<u64>) -> impl IntoResponse {
+async fn command_status_handler(
+    State(state): State<AppState>,
+    Path(id): Path<u64>,
+) -> impl IntoResponse {
     match state.control.command_status(id) {
-        Some(status) => (StatusCode::OK, Json(json!({"request_id":id,"status":status}))),
-        None => (StatusCode::NOT_FOUND, Json(json!({"error":"unknown or expired command"}))),
+        Some(status) => (
+            StatusCode::OK,
+            Json(json!({"request_id":id,"status":status})),
+        ),
+        None => (
+            StatusCode::NOT_FOUND,
+            Json(json!({"error":"unknown or expired command"})),
+        ),
     }
 }

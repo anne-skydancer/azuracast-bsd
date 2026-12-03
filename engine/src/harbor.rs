@@ -65,8 +65,8 @@ use tokio::sync::{mpsc, Mutex as TokioMutex};
 use crate::callbacks::CallbackClient;
 use crate::config::HarborConfig;
 use crate::decode::{
-    append_interleaved, interleave_stereo, to_stereo_channel_planes, DecodedTrack,
-    StreamResampler, PIPELINE_CHANNELS, PIPELINE_SAMPLE_RATE,
+    append_interleaved, interleave_stereo, to_stereo_channel_planes, DecodedTrack, StreamResampler,
+    PIPELINE_CHANNELS, PIPELINE_SAMPLE_RATE,
 };
 use crate::prepare::{prepare_live_chunk, PreparedTrack};
 
@@ -241,7 +241,11 @@ impl LiveState {
     /// `live_dj_name` below.
     #[allow(dead_code)]
     pub fn live_dj(&self) -> Option<String> {
-        self.session.lock().unwrap().as_ref().map(|s| s.user.clone())
+        self.session
+            .lock()
+            .unwrap()
+            .as_ref()
+            .map(|s| s.user.clone())
     }
 
     /// SPEC.md C.4's `live_dj_name()`.
@@ -255,7 +259,9 @@ impl LiveState {
     }
 
     pub async fn close_receiver(&self) {
-        if let Some(rx) = self.chunk_rx.lock().await.as_mut() { rx.close(); }
+        if let Some(rx) = self.chunk_rx.lock().await.as_mut() {
+            rx.close();
+        }
     }
 
     /// SPEC.md B.4 #3's `check_live()`, intended to be called once per
@@ -369,7 +375,11 @@ impl Default for LiveState {
 /// the lifecycle of `pipeline.rs`'s loop. No-op (returns immediately,
 /// without binding anything) if `cfg.enabled` is `false` -- SPEC.md B.4's
 /// `!station->enable_streamers` no-op check.
-pub async fn run_harbor_listener(cfg: HarborConfig, client: Arc<CallbackClient>, live: Arc<LiveState>) {
+pub async fn run_harbor_listener(
+    cfg: HarborConfig,
+    client: Arc<CallbackClient>,
+    live: Arc<LiveState>,
+) {
     if !cfg.enabled {
         tracing::info!("harbor (live DJ) listener disabled (harbor.enabled=false); not binding");
         return;
@@ -424,7 +434,13 @@ pub async fn run_harbor_listener(cfg: HarborConfig, client: Arc<CallbackClient>,
                 continue;
             }
         };
-        let permit = match admission.clone().try_acquire_owned() { Ok(p) => p, Err(_) => { drop(socket); continue; } };
+        let permit = match admission.clone().try_acquire_owned() {
+            Ok(p) => p,
+            Err(_) => {
+                drop(socket);
+                continue;
+            }
+        };
         let cfg = cfg.clone();
         let client = client.clone();
         let live = live.clone();
@@ -447,8 +463,13 @@ async fn read_header_block(
 ) -> Result<String, String> {
     let mut bytes = Vec::new();
     loop {
-        if bytes.len() == MAX_HEADER_BLOCK_BYTES { return Err("header block exceeded maximum size".into()); }
-        let byte = reader.read_u8().await.map_err(|_| "connection closed before headers completed")?;
+        if bytes.len() == MAX_HEADER_BLOCK_BYTES {
+            return Err("header block exceeded maximum size".into());
+        }
+        let byte = reader
+            .read_u8()
+            .await
+            .map_err(|_| "connection closed before headers completed")?;
         bytes.push(byte);
         if bytes.ends_with(b"\r\n\r\n") || bytes.ends_with(b"\n\n") {
             return String::from_utf8(bytes).map_err(|_| "headers are not UTF-8".into());
@@ -478,7 +499,12 @@ async fn handle_connection(
 ) -> Result<(), String> {
     let mut reader = tokio::io::BufReader::new(socket);
 
-    let header_text = tokio::time::timeout(std::time::Duration::from_secs(5), read_header_block(&mut reader)).await.map_err(|_| "harbor handshake timed out")??;
+    let header_text = tokio::time::timeout(
+        std::time::Duration::from_secs(5),
+        read_header_block(&mut reader),
+    )
+    .await
+    .map_err(|_| "harbor handshake timed out")??;
     let handshake = parse_handshake(&mut Cursor::new(header_text.as_bytes()))?;
 
     if handshake.mount != cfg.mount_point {
@@ -489,7 +515,11 @@ async fn handle_connection(
         ));
     }
 
-    if live.admitting.compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst).is_err() {
+    if live
+        .admitting
+        .compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst)
+        .is_err()
+    {
         write_response(reader.get_mut(), 403, "Mount In Use").await;
         return Err("rejected: a live session is already active on this mount".to_string());
     }
@@ -523,7 +553,9 @@ async fn handle_connection(
     let djon_client = client.clone();
     let djon_user = user.clone();
     let djon_task = crate::task::OwnedTask(tokio::spawn(async move {
-        if let Err(error) = djon_client.call_djon(&djon_user).await { tracing::warn!(%error, "djon failed"); }
+        if let Err(error) = djon_client.call_djon(&djon_user).await {
+            tracing::warn!(%error, "djon failed");
+        }
     }));
 
     // Recover whatever `reader`'s internal buffer already holds past the
@@ -568,7 +600,9 @@ async fn handle_connection(
     tracing::info!("harbor: '{user}' disconnected from {peer}");
 
     let _ = djon_task.await;
-    if let Err(error) = client.call_djoff(&user).await { tracing::warn!(%error, "djoff failed"); }
+    if let Err(error) = client.call_djoff(&user).await {
+        tracing::warn!(%error, "djoff failed");
+    }
     live.clear_session();
 
     decode_result.map_err(|e| format!("live decode task panicked: {e}"))
@@ -649,19 +683,29 @@ fn run_live_decode<R: Read + Send + Sync + 'static>(
             Err(SymphoniaError::ResetRequired) => {
                 if let Some(r) = resampler.as_mut() {
                     if let Ok(tail) = r.flush() {
-                        if !tail[0].is_empty() { let _ = tx.blocking_send(interleave_stereo(&tail)); }
+                        if !tail[0].is_empty() {
+                            let _ = tx.blocking_send(interleave_stereo(&tail));
+                        }
                     }
                 }
                 resampler = None;
                 source_format = None;
-                let Some(track) = format.tracks().iter().find(|t| t.codec_params.codec != CODEC_TYPE_NULL) else { break; };
+                let Some(track) = format
+                    .tracks()
+                    .iter()
+                    .find(|t| t.codec_params.codec != CODEC_TYPE_NULL)
+                else {
+                    break;
+                };
                 track_id = track.id;
-                match symphonia::default::get_codecs().make(&track.codec_params, &DecoderOptions::default()) {
+                match symphonia::default::get_codecs()
+                    .make(&track.codec_params, &DecoderOptions::default())
+                {
                     Ok(next) => decoder = next,
                     Err(_) => break,
                 }
                 continue;
-            },
+            }
             Err(e) => {
                 tracing::info!("harbor: live stream ended: {e}");
                 break;
@@ -697,7 +741,9 @@ fn run_live_decode<R: Read + Send + Sync + 'static>(
         if source_format != Some((source_rate, source_channels)) {
             if let Some(r) = resampler.as_mut() {
                 if let Ok(tail) = r.flush() {
-                    if !tail[0].is_empty() { let _ = tx.blocking_send(interleave_stereo(&tail)); }
+                    if !tail[0].is_empty() {
+                        let _ = tx.blocking_send(interleave_stereo(&tail));
+                    }
                 }
             }
             source_format = Some((source_rate, source_channels));
@@ -734,12 +780,16 @@ fn run_live_decode<R: Read + Send + Sync + 'static>(
         }
 
         for chunk in out.chunks(PIPELINE_SAMPLE_RATE as usize / 10 * PIPELINE_CHANNELS as usize) {
-            if tx.blocking_send(chunk.to_vec()).is_err() { return; }
+            if tx.blocking_send(chunk.to_vec()).is_err() {
+                return;
+            }
         }
     }
     if let Some(r) = resampler.as_mut() {
         if let Ok(tail) = r.flush() {
-            if !tail[0].is_empty() { let _ = tx.blocking_send(interleave_stereo(&tail)); }
+            if !tail[0].is_empty() {
+                let _ = tx.blocking_send(interleave_stereo(&tail));
+            }
         }
     }
 }
@@ -841,8 +891,14 @@ mod tests {
         let live = LiveState::new();
         assert!(!live.poll_transition());
         live.mark_ready();
-        assert!(live.poll_transition(), "first ready poll should be the edge");
-        assert!(!live.poll_transition(), "subsequent polls while ready should not re-fire");
+        assert!(
+            live.poll_transition(),
+            "first ready poll should be the edge"
+        );
+        assert!(
+            !live.poll_transition(),
+            "subsequent polls while ready should not re-fire"
+        );
         live.mark_disconnected();
         assert!(!live.poll_transition());
         live.mark_ready();

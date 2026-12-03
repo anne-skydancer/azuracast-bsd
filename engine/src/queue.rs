@@ -33,13 +33,17 @@ impl TrackQueues {
         match queue {
             QUEUE_REQUESTS => {
                 let mut queue = self.requests.lock().unwrap();
-                if queue.len() == 256 || uri.len() > 4096 { return Err("request queue full or URI too long".into()); }
+                if queue.len() == 256 || uri.len() > 4096 {
+                    return Err("request queue full or URI too long".into());
+                }
                 queue.push_back(uri);
                 Ok(())
             }
             QUEUE_INTERRUPTING => {
                 let mut queue = self.interrupting_requests.lock().unwrap();
-                if queue.len() == 256 || uri.len() > 4096 { return Err("interrupting queue full or URI too long".into()); }
+                if queue.len() == 256 || uri.len() > 4096 {
+                    return Err("interrupting queue full or URI too long".into());
+                }
                 queue.push_back(uri);
                 Ok(())
             }
@@ -59,7 +63,9 @@ impl TrackQueues {
         }
     }
 
-    pub fn has_interrupting(&self) -> bool { !self.interrupting_requests.lock().unwrap().is_empty() }
+    pub fn has_interrupting(&self) -> bool {
+        !self.interrupting_requests.lock().unwrap().is_empty()
+    }
 
     /// Pops the next URI from `interrupting_requests` only (SPEC.md C.8's
     /// highest-priority queue, outranking even the live-DJ harbor).
@@ -108,10 +114,13 @@ mod tests {
     #[test]
     fn full_queue_rejects_without_losing_accepted_requests() {
         let queues = TrackQueues::new();
-        for i in 0..256 { queues.push(QUEUE_REQUESTS, format!("track-{i}")).unwrap(); }
+        for i in 0..256 {
+            queues.push(QUEUE_REQUESTS, format!("track-{i}")).unwrap();
+        }
         assert!(queues.push(QUEUE_REQUESTS, "overflow".into()).is_err());
-        for i in 0..256 { assert_eq!(queues.pop_requests(), Some(format!("track-{i}"))); }
+        for i in 0..256 {
+            assert_eq!(queues.pop_requests(), Some(format!("track-{i}")));
+        }
         assert!(queues.is_empty(QUEUE_REQUESTS));
     }
-
 }

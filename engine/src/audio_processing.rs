@@ -50,17 +50,17 @@ impl AudioProcessor {
                 AudioProcessor::Nrj(NrjProcessor::new(PIPELINE_SAMPLE_RATE))
             }
             "stereo_tool" => {
-                let (binary, preset) =
-                    match (&cfg.stereo_tool_binary, &cfg.stereo_tool_preset_path) {
-                        (Some(b), Some(p)) => (b, p),
-                        _ => {
-                            tracing::warn!(
-                                "audio_processing.method = \"stereo_tool\" but binary/preset path \
+                let (binary, preset) = match (&cfg.stereo_tool_binary, &cfg.stereo_tool_preset_path)
+                {
+                    (Some(b), Some(p)) => (b, p),
+                    _ => {
+                        tracing::warn!(
+                            "audio_processing.method = \"stereo_tool\" but binary/preset path \
                                  missing from config; disabling post-processing"
-                            );
-                            return AudioProcessor::None;
-                        }
-                    };
+                        );
+                        return AudioProcessor::None;
+                    }
+                };
 
                 match StereoToolProcessor::spawn(
                     binary,
@@ -97,11 +97,14 @@ impl AudioProcessor {
             AudioProcessor::None => {}
             AudioProcessor::Nrj(p) => p.process(samples),
             AudioProcessor::StereoTool(p) => {
-                if tokio::time::timeout(std::time::Duration::from_millis(250), p.process(samples)).await.is_err() {
+                if tokio::time::timeout(std::time::Duration::from_millis(250), p.process(samples))
+                    .await
+                    .is_err()
+                {
                     tracing::error!("external processor deadline exceeded; bypassing processor");
                     *self = AudioProcessor::None;
                 }
-            },
+            }
         }
     }
 }
@@ -294,7 +297,9 @@ impl NrjProcessor {
         let rms = if self.window.is_empty() {
             0.0
         } else {
-            (self.window_sum_sq / self.window.len() as f64).max(0.0).sqrt()
+            (self.window_sum_sq / self.window.len() as f64)
+                .max(0.0)
+                .sqrt()
         };
 
         let dt_secs = frames as f64 / self.sample_rate as f64;
@@ -344,10 +349,18 @@ pub struct StereoToolProcessor {
 }
 
 impl StereoToolProcessor {
-    pub fn spawn(binary: &str, preset_path: &str, license_key: Option<&str>) -> Result<Self, String> {
+    pub fn spawn(
+        binary: &str,
+        preset_path: &str,
+        license_key: Option<&str>,
+    ) -> Result<Self, String> {
         let mut cmd = Command::new(binary);
         cmd.kill_on_drop(true);
-        cmd.arg("--silent").arg("-").arg("-").arg("-s").arg(preset_path);
+        cmd.arg("--silent")
+            .arg("-")
+            .arg("-")
+            .arg("-s")
+            .arg(preset_path);
 
         if let Some(key) = license_key {
             if !key.is_empty() {
@@ -377,7 +390,11 @@ impl StereoToolProcessor {
             child.id().unwrap_or(0)
         );
 
-        Ok(Self { child, stdin, stdout })
+        Ok(Self {
+            child,
+            stdin,
+            stdout,
+        })
     }
 
     /// Writes `samples` to the subprocess's stdin as raw `f32` LE bytes,

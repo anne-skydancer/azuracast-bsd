@@ -56,13 +56,18 @@ impl ControlSignals {
 
     /// Consumes and resets the skip flag. One-shot: "was a skip requested
     /// since I last checked". Only `pipeline.rs`'s loop should call this.
-    pub fn skip_pending(&self) -> bool { self.skip_requested.load(Ordering::SeqCst) }
+    pub fn skip_pending(&self) -> bool {
+        self.skip_requested.load(Ordering::SeqCst)
+    }
 
     pub fn register(&self, kind: &'static str) -> Result<u64, &'static str> {
         let mut receipts = self.receipts.lock().unwrap();
         if receipts.len() == 256 {
-            if receipts.front().is_some_and(|r| r.2) { receipts.pop_front(); }
-            else { return Err("command receipts full"); }
+            if receipts.front().is_some_and(|r| r.2) {
+                receipts.pop_front();
+            } else {
+                return Err("command receipts full");
+            }
         }
         let id = self.next_id.fetch_add(1, Ordering::SeqCst) + 1;
         receipts.push_back((id, kind, false));
@@ -71,18 +76,26 @@ impl ControlSignals {
 
     fn applied(&self, kind: &str) {
         for receipt in self.receipts.lock().unwrap().iter_mut() {
-            if receipt.1 == kind { receipt.2 = true; }
+            if receipt.1 == kind {
+                receipt.2 = true;
+            }
         }
     }
 
     pub fn command_status(&self, id: u64) -> Option<&'static str> {
-        self.receipts.lock().unwrap().iter().find(|r| r.0 == id)
+        self.receipts
+            .lock()
+            .unwrap()
+            .iter()
+            .find(|r| r.0 == id)
             .map(|r| if r.2 { "applied" } else { "accepted" })
     }
 
     pub fn take_skip(&self) -> bool {
         let requested = self.skip_requested.swap(false, Ordering::SeqCst);
-        if requested { self.applied("skip"); }
+        if requested {
+            self.applied("skip");
+        }
         requested
     }
 

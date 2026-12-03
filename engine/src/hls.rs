@@ -160,7 +160,11 @@ pub fn write_master_playlist(hls: &HlsConfig, streams: &[HlsStreamConfig]) -> st
 /// `tokio::spawn` task per HLS rendition (see `main.rs`), so one
 /// rendition's failure never affects any other rendition, any Icecast/relay
 /// output, or the AutoDJ/harbor pipeline.
-pub async fn run_hls_rendition(stream: HlsStreamConfig, hls: HlsConfig, tap: broadcast::Sender<Arc<Vec<f32>>>) {
+pub async fn run_hls_rendition(
+    stream: HlsStreamConfig,
+    hls: HlsConfig,
+    tap: broadcast::Sender<Arc<Vec<f32>>>,
+) {
     loop {
         match run_hls_once(&stream, &hls, &tap).await {
             Ok(()) => tracing::warn!(
@@ -343,7 +347,10 @@ mod tests {
             .map(|s| s.success())
             .unwrap_or(false);
 
-        assert!(has_ffmpeg, "explicit FFmpeg qualification requires FFmpeg on PATH");
+        assert!(
+            has_ffmpeg,
+            "explicit FFmpeg qualification requires FFmpeg on PATH"
+        );
 
         let dir = std::env::temp_dir().join(format!("hls-test-real-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
@@ -371,19 +378,28 @@ mod tests {
         for s in &pcm {
             bytes.extend_from_slice(&s.to_le_bytes());
         }
-        stdin.write_all(&bytes).await.expect("should write pcm to ffmpeg stdin");
+        stdin
+            .write_all(&bytes)
+            .await
+            .expect("should write pcm to ffmpeg stdin");
         drop(stdin);
 
         let _ = child.wait().await;
 
         let playlist_path = dir.join("test_stream.m3u8");
-        assert!(playlist_path.exists(), "ffmpeg should have written a playlist file");
+        assert!(
+            playlist_path.exists(),
+            "ffmpeg should have written a playlist file"
+        );
 
         let has_segment = std::fs::read_dir(&dir)
             .unwrap()
             .filter_map(|e| e.ok())
             .any(|e| e.path().extension().is_some_and(|ext| ext == "ts"));
-        assert!(has_segment, "ffmpeg should have written at least one .ts segment");
+        assert!(
+            has_segment,
+            "ffmpeg should have written at least one .ts segment"
+        );
 
         std::fs::remove_dir_all(&dir).ok();
     }

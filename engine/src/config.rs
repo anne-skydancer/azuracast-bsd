@@ -8,7 +8,9 @@
 use serde::Deserialize;
 use std::io::Read;
 
-use crate::crossfade::{CrossfadeMode, CrossfadeThresholds, DEFAULT_HIGH, DEFAULT_MARGIN, DEFAULT_MEDIUM};
+use crate::crossfade::{
+    CrossfadeMode, CrossfadeThresholds, DEFAULT_HIGH, DEFAULT_MARGIN, DEFAULT_MEDIUM,
+};
 
 #[derive(Debug, Deserialize, Clone)]
 pub struct EngineConfig {
@@ -351,7 +353,8 @@ pub struct HlsStreamConfig {
 /// valid TOML matching the expected shape.
 pub fn load_config(path: &str) -> Result<EngineConfig, String> {
     let mut contents = String::new();
-    std::fs::File::open(path).and_then(|f| f.take(262145).read_to_string(&mut contents))
+    std::fs::File::open(path)
+        .and_then(|f| f.take(262145).read_to_string(&mut contents))
         .map_err(|_| "failed to read configuration file".to_string())?;
     parse_config(&contents)
 }
@@ -360,8 +363,11 @@ pub fn load_config(path: &str) -> Result<EngineConfig, String> {
 /// `--check-config -`, which reads the document from stdin instead of a
 /// file).
 pub fn parse_config(contents: &str) -> Result<EngineConfig, String> {
-    if contents.len() > 262144 { return Err("config exceeds 256KiB".into()); }
-    let cfg = toml::from_str::<EngineConfig>(contents).map_err(|_| "invalid configuration structure".to_string())?;
+    if contents.len() > 262144 {
+        return Err("config exceeds 256KiB".into());
+    }
+    let cfg = toml::from_str::<EngineConfig>(contents)
+        .map_err(|_| "invalid configuration structure".to_string())?;
     cfg.validate()?;
     Ok(cfg)
 }
@@ -369,53 +375,125 @@ pub fn parse_config(contents: &str) -> Result<EngineConfig, String> {
 impl EngineConfig {
     pub fn validate(&self) -> Result<(), String> {
         let fail = |message: &str| Err(message.to_string());
-        if self.station.id <= 0 || self.callbacks.station_id != self.station.id { return fail("invalid station identity"); }
-        if self.control_api.api_key.is_empty() || self.callbacks.api_key.is_empty() { return fail("API keys must not be empty"); }
-        if self.control_api.bind_address.parse::<std::net::IpAddr>().is_err()
-            || self.harbor.bind_address.parse::<std::net::IpAddr>().is_err() { return fail("bind addresses must be IP literals"); }
-        let url = reqwest::Url::parse(&self.callbacks.base_url).map_err(|_| "invalid callback URL")?;
-        if !matches!(url.scheme(), "http"|"https") || !url.username().is_empty() || url.password().is_some()
-            || url.query().is_some() || url.fragment().is_some() { return fail("invalid callback URL authority/options"); }
-        if !self.crossfade.fade_seconds.is_finite() || !(0.0..=30.0).contains(&self.crossfade.fade_seconds)
-            || !self.crossfade.high.is_finite() || !self.crossfade.medium.is_finite()
-            || !self.crossfade.margin.is_finite() || !(0.0..=60.0).contains(&self.crossfade.margin)
-            || !self.audio_processing.track_loudness_target_lufs.is_finite()
-            || !(-70.0..=0.0).contains(&self.audio_processing.track_loudness_target_lufs) { return fail("invalid fade/loudness bounds"); }
-        for duration in [self.harbor.buffer_secs, self.harbor.max_buffer_secs].into_iter().flatten() {
-            if !duration.is_finite() || !(0.0..=60.0).contains(&duration) { return fail("invalid live buffer bounds"); }
+        if self.station.id <= 0 || self.callbacks.station_id != self.station.id {
+            return fail("invalid station identity");
         }
-        if !valid_mount(&self.harbor.mount_point) { return fail("invalid harbor mount"); }
-        if self.mounts.len() + self.remotes.len() + self.hls_streams.len() > 64 { return fail("too many outputs"); }
-        if let Some(local) = &self.icecast_output { if !valid_host(&local.host) || local.port == 0 { return fail("invalid Icecast target"); } }
+        if self.control_api.api_key.is_empty() || self.callbacks.api_key.is_empty() {
+            return fail("API keys must not be empty");
+        }
+        if self
+            .control_api
+            .bind_address
+            .parse::<std::net::IpAddr>()
+            .is_err()
+            || self
+                .harbor
+                .bind_address
+                .parse::<std::net::IpAddr>()
+                .is_err()
+        {
+            return fail("bind addresses must be IP literals");
+        }
+        let url =
+            reqwest::Url::parse(&self.callbacks.base_url).map_err(|_| "invalid callback URL")?;
+        if !matches!(url.scheme(), "http" | "https")
+            || !url.username().is_empty()
+            || url.password().is_some()
+            || url.query().is_some()
+            || url.fragment().is_some()
+        {
+            return fail("invalid callback URL authority/options");
+        }
+        if !self.crossfade.fade_seconds.is_finite()
+            || !(0.0..=30.0).contains(&self.crossfade.fade_seconds)
+            || !self.crossfade.high.is_finite()
+            || !self.crossfade.medium.is_finite()
+            || !self.crossfade.margin.is_finite()
+            || !(0.0..=60.0).contains(&self.crossfade.margin)
+            || !self.audio_processing.track_loudness_target_lufs.is_finite()
+            || !(-70.0..=0.0).contains(&self.audio_processing.track_loudness_target_lufs)
+        {
+            return fail("invalid fade/loudness bounds");
+        }
+        for duration in [self.harbor.buffer_secs, self.harbor.max_buffer_secs]
+            .into_iter()
+            .flatten()
+        {
+            if !duration.is_finite() || !(0.0..=60.0).contains(&duration) {
+                return fail("invalid live buffer bounds");
+            }
+        }
+        if !valid_mount(&self.harbor.mount_point) {
+            return fail("invalid harbor mount");
+        }
+        if self.mounts.len() + self.remotes.len() + self.hls_streams.len() > 64 {
+            return fail("too many outputs");
+        }
+        if let Some(local) = &self.icecast_output {
+            if !valid_host(&local.host) || local.port == 0 {
+                return fail("invalid Icecast target");
+            }
+        }
         for mount in &self.mounts {
-            if !valid_mount(&mount.path) || !valid_encoding(&mount.format, mount.bitrate) { return fail("invalid mount encoding/path"); }
+            if !valid_mount(&mount.path) || !valid_encoding(&mount.format, mount.bitrate) {
+                return fail("invalid mount encoding/path");
+            }
         }
         for remote in &self.remotes {
-            if !remote.protocol.eq_ignore_ascii_case("icecast") { return fail("unsupported relay transport; TLS/legacy intent cannot be downgraded"); }
-            if !valid_host(&remote.host) || remote.port == 0 || !valid_mount(&remote.mount)
-                || !valid_encoding(&remote.format, remote.bitrate) { return fail("invalid relay configuration"); }
+            if !remote.protocol.eq_ignore_ascii_case("icecast") {
+                return fail("unsupported relay transport; TLS/legacy intent cannot be downgraded");
+            }
+            if !valid_host(&remote.host)
+                || remote.port == 0
+                || !valid_mount(&remote.mount)
+                || !valid_encoding(&remote.format, remote.bitrate)
+            {
+                return fail("invalid relay configuration");
+            }
         }
         if let Some(hls) = &self.hls {
-            if !hls.segment_secs.is_finite() || !(0.25..=60.0).contains(&hls.segment_secs)
-                || !(1..=120).contains(&hls.segments_in_playlist) || !(1..=120).contains(&hls.segments_overhead)
+            if !hls.segment_secs.is_finite()
+                || !(0.25..=60.0).contains(&hls.segment_secs)
+                || !(1..=120).contains(&hls.segments_in_playlist)
+                || !(1..=120).contains(&hls.segments_overhead)
                 || !std::path::Path::new(&hls.base_dir).is_absolute()
-                || std::path::Path::new(&hls.base_dir).components().any(|c| matches!(c, std::path::Component::ParentDir)) { return fail("invalid HLS path/window bounds"); }
+                || std::path::Path::new(&hls.base_dir)
+                    .components()
+                    .any(|c| matches!(c, std::path::Component::ParentDir))
+            {
+                return fail("invalid HLS path/window bounds");
+            }
         }
         let mut names = std::collections::HashSet::new();
         for stream in &self.hls_streams {
-            if stream.name.is_empty() || stream.name.len() > 128
-                || !stream.name.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_' || c == b'-')
-                || !names.insert(&stream.name) || !(8..=1536).contains(&stream.bitrate) { return fail("invalid HLS rendition name/bitrate"); }
+            if stream.name.is_empty()
+                || stream.name.len() > 128
+                || !stream
+                    .name
+                    .bytes()
+                    .all(|c| c.is_ascii_alphanumeric() || c == b'_' || c == b'-')
+                || !names.insert(&stream.name)
+                || !(8..=1536).contains(&stream.bitrate)
+            {
+                return fail("invalid HLS rendition name/bitrate");
+            }
         }
         Ok(())
     }
 }
 fn valid_host(host: &str) -> bool {
-    !host.is_empty() && host.len() <= 253 && !host.chars().any(|c| c.is_control() || c.is_whitespace() || matches!(c, '/'|'@'|'?'|'#'))
+    !host.is_empty()
+        && host.len() <= 253
+        && !host
+            .chars()
+            .any(|c| c.is_control() || c.is_whitespace() || matches!(c, '/' | '@' | '?' | '#'))
 }
 fn valid_mount(path: &str) -> bool {
-    path.starts_with('/') && path.len() <= 1024 && !path.chars().any(|c| c.is_control() || c.is_whitespace())
+    path.starts_with('/')
+        && path.len() <= 1024
+        && !path.chars().any(|c| c.is_control() || c.is_whitespace())
 }
 fn valid_encoding(format: &str, bitrate: u32) -> bool {
-    crate::output::OutputFormat::parse(format).is_some() && (format.eq_ignore_ascii_case("flac") || (8..=1536).contains(&bitrate))
+    crate::output::OutputFormat::parse(format).is_some()
+        && (format.eq_ignore_ascii_case("flac") || (8..=1536).contains(&bitrate))
 }

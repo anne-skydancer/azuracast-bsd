@@ -392,7 +392,11 @@ fn is_success_status_line(line: &str) -> bool {
 /// audio bytes written to it, or an `Err` describing why the handshake
 /// failed.
 async fn connect_and_handshake(target: &IcecastTarget) -> Result<TcpStream, String> {
-    let host = target.host.strip_prefix('[').and_then(|h| h.strip_suffix(']')).unwrap_or(&target.host);
+    let host = target
+        .host
+        .strip_prefix('[')
+        .and_then(|h| h.strip_suffix(']'))
+        .unwrap_or(&target.host);
     let addr = format!("{}:{}", host, target.port);
     let mut stream = TcpStream::connect((host, target.port))
         .await
@@ -502,12 +506,7 @@ pub fn build_metadata_block_picture(mime: &str, data: &[u8]) -> String {
 /// block or break the audio path.
 async fn fetch_art_picture(http: &reqwest::Client, art_url: Option<&str>) -> Option<String> {
     let url = art_url?;
-    let mut resp = http
-        .get(url)
-        .timeout(ART_FETCH_TIMEOUT)
-        .send()
-        .await
-        .ok()?;
+    let mut resp = http.get(url).timeout(ART_FETCH_TIMEOUT).send().await.ok()?;
     if !resp.status().is_success() {
         return None;
     }
@@ -524,10 +523,17 @@ async fn fetch_art_picture(http: &reqwest::Client, art_url: Option<&str>) -> Opt
     if !mime.starts_with("image/") {
         return None;
     }
-    if resp.content_length().is_some_and(|n| n > ART_MAX_BYTES as u64) { return None; }
+    if resp
+        .content_length()
+        .is_some_and(|n| n > ART_MAX_BYTES as u64)
+    {
+        return None;
+    }
     let mut bytes = Vec::new();
     while let Some(chunk) = resp.chunk().await.ok()? {
-        if bytes.len() + chunk.len() > ART_MAX_BYTES { return None; }
+        if bytes.len() + chunk.len() > ART_MAX_BYTES {
+            return None;
+        }
         bytes.extend_from_slice(&chunk);
     }
     if bytes.is_empty() {
@@ -1081,7 +1087,9 @@ mod tests {
             ..Default::default()
         };
         let args = ffmpeg_args(OutputFormat::Ogg, 320, 44100, 2, &song, 3, None);
-        assert!(args.windows(2).any(|w| w == ["-metadata", "title=Thunderstruck"]));
+        assert!(args
+            .windows(2)
+            .any(|w| w == ["-metadata", "title=Thunderstruck"]));
         assert!(args.windows(2).any(|w| w == ["-metadata", "artist=AC/DC"]));
         // Chained-Ogg links need distinct serial numbers.
         assert!(args.windows(2).any(|w| w == ["-serial_offset", "3"]));
@@ -1268,7 +1276,10 @@ mod tests {
             .map(|s| s.success())
             .unwrap_or(false);
 
-        assert!(has_ffmpeg, "explicit FFmpeg qualification requires FFmpeg on PATH");
+        assert!(
+            has_ffmpeg,
+            "explicit FFmpeg qualification requires FFmpeg on PATH"
+        );
 
         let mut child = build_ffmpeg_command(&test_target(OutputFormat::Mp3), &no_song(), 0, None)
             .spawn()
@@ -1300,7 +1311,10 @@ mod tests {
         write_task.await.unwrap();
         let _ = child.wait().await;
 
-        assert!(!encoded.is_empty(), "ffmpeg should have produced encoded MP3 bytes");
+        assert!(
+            !encoded.is_empty(),
+            "ffmpeg should have produced encoded MP3 bytes"
+        );
         // A real MP3 stream either starts with an ID3 tag ("ID3") or an
         // MPEG frame sync (0xFFE... top 11 bits set).
         let looks_like_mp3 = encoded.starts_with(b"ID3")

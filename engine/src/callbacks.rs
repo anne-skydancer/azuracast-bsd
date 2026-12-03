@@ -87,7 +87,10 @@ pub struct CallbackClient {
 impl CallbackClient {
     pub fn new(cfg: &CallbacksConfig) -> Self {
         Self {
-            http: reqwest::Client::builder().redirect(reqwest::redirect::Policy::none()).build().expect("HTTP client"),
+            http: reqwest::Client::builder()
+                .redirect(reqwest::redirect::Policy::none())
+                .build()
+                .expect("HTTP client"),
             base_url: cfg.base_url.trim_end_matches('/').to_string(),
             station_id: cfg.station_id,
             api_key: cfg.api_key.clone(),
@@ -109,7 +112,13 @@ impl CallbackClient {
         self.post_event(action, body, timeout, None).await
     }
 
-    async fn post_event(&self, action: &str, body: String, timeout: Duration, event_id: Option<u64>) -> Result<String, String> {
+    async fn post_event(
+        &self,
+        action: &str,
+        body: String,
+        timeout: Duration,
+        event_id: Option<u64>,
+    ) -> Result<String, String> {
         let url = self.endpoint(action);
         let mut resp = self
             .http
@@ -117,7 +126,12 @@ impl CallbackClient {
             .header("Content-Type", "application/json")
             .header("User-Agent", "AzuraCast Engine")
             .header("X-Engine-Api-Key", &self.api_key)
-            .header("X-Engine-Event-Id", event_id.map(|id| format!("{}-{}-{id}", self.station_id, std::process::id())).unwrap_or_default())
+            .header(
+                "X-Engine-Event-Id",
+                event_id
+                    .map(|id| format!("{}-{}-{id}", self.station_id, std::process::id()))
+                    .unwrap_or_default(),
+            )
             .timeout(timeout)
             .body(body)
             .send()
@@ -130,12 +144,21 @@ impl CallbackClient {
         }
 
         const MAX_RESPONSE_BYTES: usize = 65536;
-        if resp.content_length().is_some_and(|n| n > MAX_RESPONSE_BYTES as u64) {
+        if resp
+            .content_length()
+            .is_some_and(|n| n > MAX_RESPONSE_BYTES as u64)
+        {
             return Err(format!("{action} response exceeds 64KiB"));
         }
         let mut bytes = Vec::new();
-        while let Some(chunk) = resp.chunk().await.map_err(|_| format!("{action} response read failed"))? {
-            if bytes.len() + chunk.len() > MAX_RESPONSE_BYTES { return Err(format!("{action} response exceeds 64KiB")); }
+        while let Some(chunk) = resp
+            .chunk()
+            .await
+            .map_err(|_| format!("{action} response read failed"))?
+        {
+            if bytes.len() + chunk.len() > MAX_RESPONSE_BYTES {
+                return Err(format!("{action} response exceeds 64KiB"));
+            }
             bytes.extend_from_slice(&chunk);
         }
         String::from_utf8(bytes).map_err(|_| format!("{action} response is not UTF-8"))
@@ -146,9 +169,10 @@ impl CallbackClient {
     /// `main.rs`); the other six callbacks below are spec-correct but not
     /// yet triggered by a real event source.
     pub async fn call_nextsong(&self) -> Result<NextSongResponse, String> {
-        let body = self.post("nextsong", String::new(), DEFAULT_TIMEOUT).await?;
-        serde_json::from_str(&body)
-            .map_err(|_| "invalid nextsong response schema".to_string())
+        let body = self
+            .post("nextsong", String::new(), DEFAULT_TIMEOUT)
+            .await?;
+        serde_json::from_str(&body).map_err(|_| "invalid nextsong response schema".to_string())
     }
 
     /// D.2 `auth` — `auth_info` is whatever fields the source-client's
@@ -158,8 +182,7 @@ impl CallbackClient {
     pub async fn call_auth(&self, auth_info: serde_json::Value) -> Result<DjAuthResponse, String> {
         let body = serde_json::to_string(&auth_info).map_err(|e| e.to_string())?;
         let resp_body = self.post("auth", body, AUTH_TIMEOUT).await?;
-        serde_json::from_str(&resp_body)
-            .map_err(|_| "invalid auth response schema".to_string())
+        serde_json::from_str(&resp_body).map_err(|_| "invalid auth response schema".to_string())
     }
 
     /// D.3 `djon` — payload `{"user": ...}`. Response is ignored by the
@@ -167,8 +190,7 @@ impl CallbackClient {
     pub async fn call_djon(&self, user: &str) -> Result<bool, String> {
         let body = serde_json::to_string(&json!({ "user": user })).map_err(|e| e.to_string())?;
         let resp_body = self.post("djon", body, DEFAULT_TIMEOUT).await?;
-        serde_json::from_str(&resp_body)
-            .map_err(|_| "invalid djon response schema".to_string())
+        serde_json::from_str(&resp_body).map_err(|_| "invalid djon response schema".to_string())
     }
 
     /// D.4 `djoff` — payload `{"user": ...}` (the PHP side does not
@@ -177,18 +199,22 @@ impl CallbackClient {
     pub async fn call_djoff(&self, user: &str) -> Result<bool, String> {
         let body = serde_json::to_string(&json!({ "user": user })).map_err(|e| e.to_string())?;
         let resp_body = self.post("djoff", body, DEFAULT_TIMEOUT).await?;
-        serde_json::from_str(&resp_body)
-            .map_err(|_| "invalid djoff response schema".to_string())
+        serde_json::from_str(&resp_body).map_err(|_| "invalid djoff response schema".to_string())
     }
 
     /// D.5 `feedback` — fire-and-forget from the `.liq` caller's
     /// perspective (it discards the result); this client still surfaces
     /// errors so the engine can log them.
-    pub async fn call_feedback(&self, payload: FeedbackPayload, event_id: u64) -> Result<bool, String> {
+    pub async fn call_feedback(
+        &self,
+        payload: FeedbackPayload,
+        event_id: u64,
+    ) -> Result<bool, String> {
         let body = serde_json::to_string(&payload).map_err(|e| e.to_string())?;
-        let resp_body = self.post_event("feedback", body, DEFAULT_TIMEOUT, Some(event_id)).await?;
-        serde_json::from_str(&resp_body)
-            .map_err(|_| "invalid feedback response schema".to_string())
+        let resp_body = self
+            .post_event("feedback", body, DEFAULT_TIMEOUT, Some(event_id))
+            .await?;
+        serde_json::from_str(&resp_body).map_err(|_| "invalid feedback response schema".to_string())
     }
 
     /// D.6 `cp` — payload `{"uri": ...}`. The real caller computes a
@@ -197,8 +223,7 @@ impl CallbackClient {
     pub async fn call_cp(&self, uri: &str, timeout: Duration) -> Result<CpResponse, String> {
         let body = serde_json::to_string(&json!({ "uri": uri })).map_err(|e| e.to_string())?;
         let resp_body = self.post("cp", body, timeout).await?;
-        serde_json::from_str(&resp_body)
-            .map_err(|_| "invalid cp response schema".to_string())
+        serde_json::from_str(&resp_body).map_err(|_| "invalid cp response schema".to_string())
     }
 
     // D.7 `savecache` (payload `{"cache_key": ..., "data": {...}}`, fixed

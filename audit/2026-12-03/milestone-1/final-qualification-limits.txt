@@ -1,0 +1,3 @@
+SKIPPED: two FFmpeg integration tests; native FFmpeg is unavailable.
+UNQUALIFIED: native PHP lint/runtime and application tests; PHP is unavailable.
+UNQUALIFIED: actual Icecast/HLS listener decoding, production workload capacity, and long native soaks.

@@ -104,7 +104,7 @@ port = {occupied.getsockname()[1]}
             self.assertNotEqual(process.wait(timeout=4), 0)
 
 class PlaybackCase(EngineCase):
-    def setup_playback(self, feedback_delay=0, extra="", auth_delay=0):
+    def setup_playback(self, feedback_delay=0, extra="", auth_delay=0, feedback_failures=0):
         import http.server
         import threading
         import wave
@@ -114,6 +114,7 @@ class PlaybackCase(EngineCase):
             writer.setparams((2, 2, 44100, 0, "NONE", "not compressed"))
             writer.writeframes(struct.pack("<hh", 3276, 3276) * (44100 * 12))
         self.feedback_events = []
+        self.feedback_ids = []
         self.song_count = 0
         owner = self
         class Handler(http.server.BaseHTTPRequestHandler):
@@ -121,6 +122,7 @@ class PlaybackCase(EngineCase):
             def do_POST(self):
                 body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
                 action = self.path.rsplit("/", 1)[-1]
+                status = 200
                 if action == "nextsong":
                     owner.song_count += 1
                     result = {"uri": f'annotate:title="Song {owner.song_count}",artist="Test":media:fixture.wav'}
@@ -131,10 +133,12 @@ class PlaybackCase(EngineCase):
                 else:
                     if action == "feedback":
                         owner.feedback_events.append(json.loads(body))
+                        owner.feedback_ids.append(self.headers.get("X-Engine-Event-Id"))
+                        if len(owner.feedback_events) <= feedback_failures: status = 503
                         time.sleep(feedback_delay)
                     result = True
                 encoded = json.dumps(result).encode()
-                self.send_response(200)
+                self.send_response(status)
                 self.send_header("Content-Length", str(len(encoded)))
                 self.end_headers()
                 try: self.wfile.write(encoded)
@@ -244,6 +248,39 @@ port = {harbor_port}
         self.command(port, "/metadata", {"title":"Second override"})
         time.sleep(0.4)
         self.assertEqual(len(self.feedback_events), 3)
+
+    def test_feedback_retry_preserves_event_identity(self):
+        self.setup_playback(feedback_failures=1)
+        deadline=time.monotonic()+2
+        while len(self.feedback_events)<2 and time.monotonic()<deadline: time.sleep(0.01)
+        self.assertEqual(len(self.feedback_events),2)
+        self.assertEqual(self.feedback_events[0],self.feedback_events[1])
+        self.assertTrue(self.feedback_ids[0])
+        self.assertEqual(self.feedback_ids[0],self.feedback_ids[1])
+
+    def test_prefetched_song_is_retained_across_live_takeover(self):
+        import base64,struct
+        harbor_port=free_port()
+        process,port,log=self.setup_playback(extra=f'''[harbor]
+enabled=true
+bind_address="127.0.0.1"
+port={harbor_port}
+''')
+        self.wait_pcm()
+        self.assertGreaterEqual(self.song_count,2)
+        with socket.create_connection(("127.0.0.1",harbor_port),timeout=2) as live:
+            credential=base64.b64encode(b"test:password").decode()
+            live.sendall(f"SOURCE / ICE/1.0\r\nAuthorization: Basic {credential}\r\nContent-Type: audio/wav\r\n\r\n".encode())
+            self.assertIn(b"200",live.recv(1024))
+            size=44100*4*120
+            header=b"RIFF"+struct.pack("<I",size+36)+b"WAVEfmt "+struct.pack("<IHHIIHH",16,1,2,44100,176400,4,16)+b"data"+struct.pack("<I",size)
+            live.sendall(header+struct.pack("<hh",5000,5000)*44100)
+            time.sleep(0.5)
+        deadline=time.monotonic()+6
+        while time.monotonic()<deadline:
+            if any(e.get("title")=="Song 2" for e in self.feedback_events): return
+            time.sleep(0.02)
+        self.fail(f"prefetched Song 2 was lost: {self.feedback_events}")
 
 class SecurityCase(EngineCase):
     def test_header_without_newline_is_bounded(self):
@@ -445,6 +482,51 @@ stereo_tool_preset_path="/dev/null"
         threading.Thread(target=accept_source,daemon=True).start()
         process,port,_=self.start(extra=f'''[icecast_output]
 host="127.0.0.1"
+port={listener.getsockname()[1]}
+source_password="test"
+[[mounts]]
+path="/test.mp3"
+format="mp3"
+bitrate=128
+is_public=false
+''',env_extra={"PATH":str(fake_bin)+":"+os.environ.get("PATH","")})
+        self.healthy(port,process)
+        deadline=time.monotonic()+2
+        while not pid_file.exists() and time.monotonic()<deadline: time.sleep(0.01)
+        self.assertTrue(pid_file.exists())
+        pid=int(pid_file.read_text())
+        process.terminate()
+        self.assertEqual(process.wait(timeout=4),0)
+        self.assert_pid_gone(pid)
+
+    def test_ipv6_encoder_connection_and_cleanup(self):
+        import threading
+        fake_bin=self.root / "bin"
+        fake_bin.mkdir()
+        pid_file=self.root / "encoder.pid"
+        encoder=fake_bin / "ffmpeg"
+        encoder.write_text(f"#!/bin/sh\necho $$ > {pid_file}\nexec /bin/sleep 300\n")
+        encoder.chmod(0o755)
+        listener=socket.socket(socket.AF_INET6)
+        try: listener.bind(("::1",0))
+        except OSError as error:
+            listener.close()
+            self.skipTest(f"IPv6 loopback unavailable: {error}")
+        listener.listen()
+        self.addCleanup(listener.close)
+        def accept_source():
+            with listener.accept()[0] as source:
+                source.settimeout(4)
+                data=b""
+                try:
+                    while not data.endswith(b"\r\n\r\n"):
+                        data+=source.recv(1)
+                    source.sendall(b"HTTP/1.0 200 OK\r\n\r\n")
+                    while source.recv(1024): pass
+                except OSError: pass
+        threading.Thread(target=accept_source,daemon=True).start()
+        process,port,_=self.start(extra=f'''[icecast_output]
+host="::1"
 port={listener.getsockname()[1]}
 source_password="test"
 [[mounts]]

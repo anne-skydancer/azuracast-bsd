@@ -1,0 +1,3 @@
+SHA256 (Cargo.lock) = 702aafed6bc9504bcd22e12adfb35073462add183d2b265b143dae8d13efc032
+rustc 1.98.1 (48a229cea 2026-09-01) (built from a source tarball)
+cargo 1.98.1 (797e8a9bc 2026-08-05) (built from a source tarball)

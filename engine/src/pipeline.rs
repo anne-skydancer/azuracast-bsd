@@ -155,7 +155,10 @@ impl Pipeline {
             crossfade_mode: cfg.crossfade.mode(),
             thresholds: cfg.crossfade.thresholds(),
             default_fade_secs: cfg.crossfade.fade_seconds,
-            cross_window_secs: cfg.crossfade.fade_seconds.max(crossfade::DEFAULT_CROSS_SECONDS),
+            cross_window_secs: cfg
+                .crossfade
+                .fade_seconds
+                .max(crossfade::DEFAULT_CROSS_SECONDS),
             output_path: cfg.paths.pipeline_output_path.clone(),
             feedback: FeedbackDedup::new(),
             audio_tap,
@@ -208,9 +211,7 @@ impl Pipeline {
     pub async fn run(mut self) {
         let file = self.output_path.as_deref().and_then(open_output_sink);
         if self.output_path.is_some() && file.is_none() {
-            tracing::error!(
-                "failed to open pipeline output sink; continuing without file output"
-            );
+            tracing::error!("failed to open pipeline output sink; continuing without file output");
         }
         let mut output = OutputSink {
             file,
@@ -382,21 +383,35 @@ impl Pipeline {
         clock: &mut StreamClock,
     ) -> PreparedTrack {
         let handle = if !self.live.is_ready() && !self.queues.has_interrupting() {
-            self.deferred_fetch.take().unwrap_or_else(|| self.spawn_fetch_task())
-        } else { self.spawn_fetch_task() };
+            self.deferred_fetch
+                .take()
+                .unwrap_or_else(|| self.spawn_fetch_task())
+        } else {
+            self.spawn_fetch_task()
+        };
         self.await_fetch_gapless(output, clock, handle).await
     }
 
-    async fn emit_transition(&mut self, output: &mut OutputSink, clock: &mut StreamClock,
-        samples: &[f32], next: &mut PreparedTrack, process: bool) {
+    async fn emit_transition(
+        &mut self,
+        output: &mut OutputSink,
+        clock: &mut StreamClock,
+        samples: &[f32],
+        next: &mut PreparedTrack,
+        process: bool,
+    ) {
         for chunk in samples.chunks(EMIT_CHUNK_FRAMES * PIPELINE_CHANNELS as usize) {
             if let Some(overrides) = self.control.take_metadata_override() {
                 next.metadata.apply_overrides(&overrides);
                 self.feedback.maybe_send(&self.client, next).await;
                 self.publish_now_playing(next);
             }
-            if !next.is_live && self.live.poll_transition() { self.control.request_skip(); }
-            if self.control.skip_pending() || (!next.is_live && self.queues.has_interrupting()) { break; }
+            if !next.is_live && self.live.poll_transition() {
+                self.control.request_skip();
+            }
+            if self.control.skip_pending() || (!next.is_live && self.queues.has_interrupting()) {
+                break;
+            }
             paced_write_all(output, clock, &mut self.audio_processor, process, chunk).await;
         }
     }
@@ -451,7 +466,9 @@ impl Pipeline {
         // explicitly notes there is no special "returning from live"
         // branch, only "going to live" is special.
         let window_frames = (self.cross_window_secs * PIPELINE_SAMPLE_RATE as f64).round() as usize;
-        let tail_start_frames = total_frames.saturating_sub(window_frames).max(played_frames);
+        let tail_start_frames = total_frames
+            .saturating_sub(window_frames)
+            .max(played_frames);
         paced_write_frame_range(
             output,
             clock,
@@ -479,7 +496,8 @@ impl Pipeline {
         // This transition mix still originates from the live-ending branch
         // (its "old" half is live audio), so it's gated the same as this
         // whole function's other writes -- see `audio_include_live`'s doc.
-        self.emit_transition(output, clock, &mixed, &mut next, self.audio_include_live).await;
+        self.emit_transition(output, clock, &mixed, &mut next, self.audio_include_live)
+            .await;
 
         (next, head_frames)
     }
@@ -503,13 +521,20 @@ impl Pipeline {
         // install pre-prefetch: fetch-at-the-transition-point meant every
         // track boundary carried the full prep time (observed >60s on
         // large files over NFS) as on-air silence.
-        let fetching_live = self.deferred_fetch.is_none() && self.live.is_ready() && !self.queues.has_interrupting();
-        let fetch_handle = self.deferred_fetch.take().unwrap_or_else(|| self.spawn_fetch_task());
+        let fetching_live = self.deferred_fetch.is_none()
+            && self.live.is_ready()
+            && !self.queues.has_interrupting();
+        let fetch_handle = self
+            .deferred_fetch
+            .take()
+            .unwrap_or_else(|| self.spawn_fetch_task());
 
         let window_frames = (self.cross_window_secs * PIPELINE_SAMPLE_RATE as f64).round() as usize;
 
         let total_frames = current.decoded.frames();
-        let mut body_end_frames = total_frames.saturating_sub(window_frames).max(played_frames);
+        let mut body_end_frames = total_frames
+            .saturating_sub(window_frames)
+            .max(played_frames);
         // Upper bound for the crossfade "old tail" slice below. Normally
         // this is just `total_frames` (the tail runs to the track's
         // natural end); a skip narrows it -- see below.
@@ -559,8 +584,16 @@ impl Pipeline {
                 break;
             }
             let end = (cursor + EMIT_CHUNK_FRAMES).min(body_end_frames);
-            paced_write_frame_range(output, clock, &mut self.audio_processor, true,
-                &current.decoded.samples, cursor, end).await;
+            paced_write_frame_range(
+                output,
+                clock,
+                &mut self.audio_processor,
+                true,
+                &current.decoded.samples,
+                cursor,
+                end,
+            )
+            .await;
             cursor = end;
         }
 
@@ -578,11 +611,15 @@ impl Pipeline {
         let mut next = if urgent && !fetching_live {
             if fetch_handle.is_finished() {
                 let prepared = self.await_fetch_gapless(output, clock, fetch_handle).await;
-                if prepared.source_priority == 3 || (prepared.is_live && !self.queues.has_interrupting()) {
+                if prepared.source_priority == 3
+                    || (prepared.is_live && !self.queues.has_interrupting())
+                {
                     prepared
                 } else {
                     if !prepared.is_live {
-                        self.deferred_fetch = Some(crate::task::OwnedTask(tokio::spawn(async move { prepared })));
+                        self.deferred_fetch = Some(crate::task::OwnedTask(tokio::spawn(
+                            async move { prepared },
+                        )));
                     }
                     let fresh = self.spawn_fetch_task();
                     self.await_fetch_gapless(output, clock, fresh).await
@@ -592,7 +629,9 @@ impl Pipeline {
                 let fresh = self.spawn_fetch_task();
                 self.await_fetch_gapless(output, clock, fresh).await
             }
-        } else { self.await_fetch_gapless(output, clock, fetch_handle).await };
+        } else {
+            self.await_fetch_gapless(output, clock, fetch_handle).await
+        };
 
         // SPEC.md step 8: fire feedback at the point the new track's
         // audio starts becoming audible -- the start of the crossfade
@@ -629,7 +668,8 @@ impl Pipeline {
         };
 
         let mixed = crossfade::mix_transition(old_tail, new_head, PIPELINE_SAMPLE_RATE, &params);
-        self.emit_transition(output, clock, &mixed, &mut next, true).await;
+        self.emit_transition(output, clock, &mixed, &mut next, true)
+            .await;
 
         (next, head_frames)
     }
@@ -699,8 +739,11 @@ impl StreamClock {
     /// Commits `chunk_frames` as emitted, after the corresponding sleep (if
     /// any) has completed and the chunk has been written.
     fn recover_stall(&mut self, now: tokio::time::Instant) {
-        let submitted = Duration::from_secs_f64(self.frames_emitted as f64 / PIPELINE_SAMPLE_RATE as f64);
-        let late = now.saturating_duration_since(self.start).saturating_sub(submitted);
+        let submitted =
+            Duration::from_secs_f64(self.frames_emitted as f64 / PIPELINE_SAMPLE_RATE as f64);
+        let late = now
+            .saturating_duration_since(self.start)
+            .saturating_sub(submitted);
         if late > Duration::from_millis(250) {
             // Retain audio, rebase execution time, and report the gap instead
             // of dumping an arbitrarily large stale backlog into outputs.
@@ -953,7 +996,9 @@ mod tests {
         let now = start + Duration::from_secs(30);
         clock.recover_stall(now);
         assert_eq!(clock.frames_emitted, 44100);
-        assert_eq!(clock.sleep_before_chunk(now, 4410, 44100), Duration::from_millis(100));
+        assert_eq!(
+            clock.sleep_before_chunk(now, 4410, 44100),
+            Duration::from_millis(100)
+        );
     }
-
 }

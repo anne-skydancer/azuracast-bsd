@@ -49,8 +49,8 @@ fn main() {
             .and_then(|s| s.parse().ok())
             .unwrap_or(crossfade::DEFAULT_FADE_SECONDS);
         let mode_str = flag_value(&args, "--mode").unwrap_or_else(|| "smart".to_string());
-        let output_path =
-            flag_value(&args, "--output").unwrap_or_else(|| "crossfade-test-output.wav".to_string());
+        let output_path = flag_value(&args, "--output")
+            .unwrap_or_else(|| "crossfade-test-output.wav".to_string());
 
         init_logging();
         match run_crossfade_test(&file1, &file2, duration, &mode_str, &output_path) {
@@ -259,7 +259,9 @@ async fn run(cfg: EngineConfig) -> i32 {
     // entries configured.
     if let Some(hls_cfg) = &cfg.hls {
         if cfg.hls_streams.is_empty() {
-            tracing::warn!("[hls] section present but no [[hls_streams]] configured; HLS output disabled");
+            tracing::warn!(
+                "[hls] section present but no [[hls_streams]] configured; HLS output disabled"
+            );
         } else {
             if let Err(e) = hls::write_master_playlist(hls_cfg, &cfg.hls_streams) {
                 tracing::error!("failed to write HLS master playlist: {e}");
@@ -381,12 +383,8 @@ fn run_crossfade_test(
     };
 
     tracing::info!("mixing transition (mode={mode_str}, duration={duration}s)");
-    let mixed = crossfade::mix_transition(
-        old_tail,
-        new_head,
-        decode::PIPELINE_SAMPLE_RATE,
-        &params,
-    );
+    let mixed =
+        crossfade::mix_transition(old_tail, new_head, decode::PIPELINE_SAMPLE_RATE, &params);
 
     // Full output: track A's un-touched body, the mixed transition, then
     // whatever remains of track B after its consumed head.
