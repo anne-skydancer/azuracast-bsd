@@ -1,1 +1,2 @@
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
+   Compiling azuracast-engine v0.1.0 (/repos/azuracast-bsd/engine)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.98s

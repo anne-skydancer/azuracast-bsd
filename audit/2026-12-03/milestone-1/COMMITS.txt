@@ -1,0 +1,11 @@
+c9079220117908315d9e0dabeb08dfe6b5edc3ab docs: establish authoritative FreeBSD milestone baseline
+3de42f71ae03dc76547c2cf10f4af0c07962dde1 fix(engine): supervise optional services and return failure status
+52ddd9dfd5421572acfcf6596e0f6dce3f853f0b fix(audio): account for packet boundaries and resampler delay
+16d99aa64446940cf77e9187816edfd6b45b614c fix(engine): service controls between emission blocks and retain prefetch
+485bcfef9c45e14b453b0c8a521b6a432d87b18d fix(engine): isolate feedback in a bounded ordered dispatcher
+87d68c8fa766979f0089ec5836f073ed4ad45b43 fix(security): bound ingress and reject unsafe configuration and transport
+e122edf38e887af47130b764f8a2ec59077cb7a9 fix(engine): bound stalled processing and rebase overdue emission
+635748b0844bc40fff63ac4fd48ad25f39b844ee build(freebsd): preserve locked dependency selection during installation
+e51cfbc2adca64032b9c82a68628d1de19c1fcb6 test(engine): qualify phase-zero repairs on native FreeBSD
+f5f944117b2a03918c62311cb57d22697aeb19cc fix(engine): service metadata and live readiness during source waits
+c1b47855ba91adc239c321716fdc0f46255460c7 fix(harbor): bound message geometry for decoder flush output

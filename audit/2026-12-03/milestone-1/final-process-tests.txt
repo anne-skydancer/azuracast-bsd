@@ -9,6 +9,7 @@ test_feedback_order_and_dedup_are_preserved (test_process.PlaybackCase.test_feed
 test_feedback_retry_preserves_event_identity (test_process.PlaybackCase.test_feedback_retry_preserves_event_identity) ... ok
 test_live_readiness_interrupts_autodj_body (test_process.PlaybackCase.test_live_readiness_interrupts_autodj_body) ... ok
 test_metadata_applies_during_track_body (test_process.PlaybackCase.test_metadata_applies_during_track_body) ... ok
+test_metadata_is_serviced_while_live_input_is_stalled (test_process.PlaybackCase.test_metadata_is_serviced_while_live_input_is_stalled) ... ok
 test_prefetched_song_is_retained_across_live_takeover (test_process.PlaybackCase.test_prefetched_song_is_retained_across_live_takeover) ... ok
 test_skip_is_applied_within_an_emission_boundary (test_process.PlaybackCase.test_skip_is_applied_within_an_emission_boundary) ... ok
 test_skip_receipt_distinguishes_acceptance_from_application (test_process.PlaybackCase.test_skip_receipt_distinguishes_acceptance_from_application) ... ok
@@ -21,8 +22,8 @@ test_unfinished_handshake_has_deadline (test_process.SecurityCase.test_unfinishe
 test_concurrent_authentication_reserves_one_live_session (test_process.SessionAdmissionCase.test_concurrent_authentication_reserves_one_live_session) ... ok
 
 ----------------------------------------------------------------------
-Ran 21 tests in 18.658s
+Ran 22 tests in 24.225s
 
 OK
-{"metric": "metadata_callback_seconds", "value": 0.10059804999036714}
-{"metric": "skip_application_seconds", "value": 0.10070809000171721}
+{"metric": "metadata_callback_seconds", "value": 0.10063962900312617}
+{"metric": "skip_application_seconds", "value": 0.10068534701713361}
