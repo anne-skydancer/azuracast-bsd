@@ -1,0 +1,7 @@
+after-native.txt: exit=0
+19 tests; 0 failures
+before-native.txt: exit=1
+19 tests; 18 failures
+upstream-native.txt: exit=1
+19 tests; 5 failures
+QUALIFIED: targeted native task/filesystem regressions; full application/database integration excluded

@@ -1,0 +1,15 @@
+PASS complete application container and schema: 35 entity mappings
+MariaDB: 11.8.10-MariaDB
+PASS default station base path resolves inside the jail station tree
+PASS automatic independent local locations and explicit shared assignment
+PASS real database contains two independent media records and three station playlist relationships
+PASS healthy media and folder sync preserves persisted IDs and relationships
+Mount-loss catalog counts before/after: [{"station_media":2,"station_playlist_folders":3,"station_playlist_media":3},{"station_media":1,"station_playlist_folders":1,"station_playlist_media":1}]
+
+Fatal error: Uncaught RuntimeException: Mount loss removed real catalog or playlist relationships in /repos/azuracast-bsd/tests/Storage/integration.php:57
+Stack trace:
+#0 /repos/azuracast-bsd/tests/Storage/integration.php(166): expect(false, 'Mount loss remo...')
+#1 /repos/azuracast-bsd/tests/Storage/integration.php(51): {closure:/repos/azuracast-bsd/tests/Storage/integration.php:156}()
+#2 /repos/azuracast-bsd/tests/Storage/integration.php(156): verify('unavailable mou...', Object(Closure))
+#3 {main}
+  thrown in /repos/azuracast-bsd/tests/Storage/integration.php on line 57

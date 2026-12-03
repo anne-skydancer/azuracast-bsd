@@ -1,0 +1,4 @@
+PASS sh -n freebsd/install.sh
+PASS sh -n freebsd/integrated/05-local-storage.sh
+PASS sh -n freebsd/webapp/configure-db.sh
+PASS sh -n freebsd/webapp/rc.d/azuracast

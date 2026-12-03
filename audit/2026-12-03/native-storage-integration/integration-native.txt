@@ -1,0 +1,15 @@
+PASS complete application container and schema: 35 entity mappings
+MariaDB: 11.8.10-MariaDB
+PASS default station base path resolves inside the jail station tree
+PASS automatic independent local locations and explicit shared assignment
+PASS real database contains two independent media records and three station playlist relationships
+PASS healthy media and folder sync preserves persisted IDs and relationships
+Mount-loss catalog counts before/after: [{"station_media":2,"station_playlist_folders":3,"station_playlist_media":3},{"station_media":2,"station_playlist_folders":3,"station_playlist_media":3}]
+PASS unavailable mount exposing an empty directory preserves shared and independent catalogs
+PASS recovery after mount loss retains original persisted relationships
+PASS intentionally empty directory remains protected without override
+PASS real permission failure and recovery: root
+PASS real permission failure and recovery: file
+PASS real permission failure and recovery: subtree
+PASS explicit CLI acceptance removes shared-library records only
+Integration qualification complete: real application/Doctrine/MariaDB; no broadcast qualification

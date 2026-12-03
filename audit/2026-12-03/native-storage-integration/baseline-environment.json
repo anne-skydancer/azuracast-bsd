@@ -1,0 +1,18 @@
+{
+  "run_directory": "/home/anne/.cache/azuracast-qualification/native/runs/storage-zfk_4gh5",
+  "baseline_components": true,
+  "component_source_revision": "b1b161d6881320a2624e0bbd43862ba6ecb17e12",
+  "networking": false,
+  "server_exit": 0,
+  "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+  "php": "PHP 8.5.13 (cli) (built: Nov 28 2026 02:44:44) (NTS)\nCopyright (c) The PHP Group\nZend Engine v4.5.13, Copyright (c) Zend Technologies\n    with Zend OPcache v8.5.13, Copyright (c), by Zend Technologies\n",
+  "composer_lock_sha256": "adb43768ffda5de4983ac39a6bdb0fe4e3ba27410259c0c86448a94463d134b5",
+  "tested_file_sha256": {
+    "tests/Storage/integration.php": "acd92cf921c8242b20c362caa5ea5f1b00ad496fad3e084d17d10a08e5c46059",
+    "tests/Storage/run_integration.py": "f5c4963865af671ec8a13876aa6ae519d5ed76439fd71158e1b3f3588deabaef",
+    "backend/src/Sync/Task/CheckMediaTask.php": "24d1f4920a1865f77b17de33b750745e823d4e5347a43d4b0808b1c17ede8a5b",
+    "backend/src/Sync/Task/CheckFolderPlaylistsTask.php": "40a10722ff3701b9edfad1dd391c62dbb20a8a94c40a632aaf04b4d6d236d89b",
+    "backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php": "3e5870bea1e544072735cd7f3c19e72157832cda25809664b3f14d03310f015e"
+  },
+  "implementation_head": "39d4166f1b85448f097e5ab6eac2d675f7002f61"
+}
