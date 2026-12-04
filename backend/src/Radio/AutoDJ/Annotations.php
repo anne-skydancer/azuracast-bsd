@@ -56,16 +56,17 @@ final class Annotations implements EventSubscriberInterface
         Station $station,
         bool $asAutoDj = false,
     ): string {
-        $queueRow = $this->queueRepo->getNextToSendToAutoDj($station);
+        $annotate = function () use ($station, $asAutoDj): string {
+            $queueRow = $this->queueRepo->getNextToSendToAutoDj($station, $asAutoDj);
+            if (null === $queueRow) {
+                throw new RuntimeException('Queue is empty!');
+            }
+            $event = AnnotateNextSong::fromStationQueue($queueRow, $asAutoDj);
+            $this->eventDispatcher->dispatch($event);
+            return $event->buildAnnotations();
+        };
 
-        if (null === $queueRow) {
-            throw new RuntimeException('Queue is empty!');
-        }
-
-        $event = AnnotateNextSong::fromStationQueue($queueRow, $asAutoDj);
-        $this->eventDispatcher->dispatch($event);
-
-        return $event->buildAnnotations();
+        return $asAutoDj ? $this->em->wrapInTransaction($annotate) : $annotate();
     }
 
     public function annotateSongPath(AnnotateNextSong $event): void
@@ -145,6 +146,7 @@ final class Annotations implements EventSubscriberInterface
 
     /**
      * @param null|array<string, mixed> $metadata
+     * @return array<string, mixed>
      */
     private function processAutocueAnnotations(
         Station $station,

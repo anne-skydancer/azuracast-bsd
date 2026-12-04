@@ -6,6 +6,7 @@ namespace App\Radio\Backend\Command;
 
 use App\Cache\NowPlayingCache;
 use App\Container\EntityManagerAwareTrait;
+use App\Entity\EngineFeedbackReceipt;
 use App\Entity\Repository\SongHistoryRepository;
 use App\Entity\Repository\StationQueueRepository;
 use App\Entity\Song;
@@ -28,6 +29,22 @@ final class FeedbackCommand extends AbstractCommand
     ) {
     }
 
+    /**
+     * Only the authenticated HTTP boundary supplies the acknowledgement identity.
+     * @param array<string, mixed> $payload
+     */
+    public function runWithEventId(Station $station, bool $asAutoDj, array $payload, string $eventId): bool
+    {
+        if ($asAutoDj && !preg_match('/^[A-Za-z0-9._:-]{1,200}$/D', $eventId)) {
+            throw new RuntimeException('A valid engine feedback event ID is required.');
+        }
+        // Never allow request JSON to forge the reserved internal field.
+        unset($payload['_engine_event_id']);
+        $payload['_engine_event_id'] = $eventId;
+        return $this->run($station, $asAutoDj, $payload);
+    }
+
+    /** @param array<string, mixed> $payload */
     protected function doRun(
         Station $station,
         bool $asAutoDj = false,
@@ -37,35 +54,76 @@ final class FeedbackCommand extends AbstractCommand
             return false;
         }
 
-        // Normalize the engine's stringly-typed key/value payload into proper JSON types.
-        $payload = array_map(
-            fn($dataVal) => match (true) {
-                'true' === $dataVal || 'false' === $dataVal => Types::bool(
-                    $dataVal,
-                    false,
-                    true
-                ),
-                is_numeric($dataVal) => Types::float($dataVal),
-                default => $dataVal
-            },
-            $payload
-        );
+        $eventId = (string)($payload['_engine_event_id'] ?? '');
+        unset($payload['_engine_event_id']);
+        ksort($payload);
+        $hash = hash('sha256', json_encode($payload, JSON_THROW_ON_ERROR));
 
-        // Process extra metadata sent by the streaming engine (if it exists).
-        $historyRow = $this->getSongHistory($station, $payload);
-        $this->em->persist($historyRow);
+        $this->em->wrapInTransaction(function () use ($station, $payload, $eventId, $hash): void {
+            // Serialize current-song/history changes per station, including retries.
+            $this->em->getConnection()->fetchOne('SELECT id FROM station WHERE id = ? FOR UPDATE', [$station->id]);
+            $this->em->refresh($station);
+            if ($eventId !== '') {
+                $receipt = $this->em->find(EngineFeedbackReceipt::class, [
+                    'station' => $station->id,
+                    'event_key' => $eventId,
+                ]);
+                if (null !== $receipt) {
+                    if (!hash_equals($receipt->payload_hash, $hash)) {
+                        throw new RuntimeException('Feedback event ID was reused with a different payload.');
+                    }
+                    return;
+                }
+            }
+            // Normalize the engine's stringly-typed key/value payload into proper JSON types.
+            $payload = array_map(
+                fn($dataVal) => match (true) {
+                    'true' === $dataVal || 'false' === $dataVal => Types::bool(
+                        $dataVal,
+                        false,
+                        true
+                    ),
+                    is_numeric($dataVal) => Types::float($dataVal),
+                    default => $dataVal
+                },
+                $payload
+            );
 
-        $this->historyRepo->changeCurrentSong($station, $historyRow);
-        $this->em->flush();
+            $historyRow = $this->getSongHistory($station, $payload);
+            $this->em->persist($historyRow);
+            $this->historyRepo->changeCurrentSong($station, $historyRow);
+            if ($eventId !== '') {
+                $this->em->persist(new EngineFeedbackReceipt($station, $eventId, $hash, $historyRow));
+            }
+        });
 
+        // A retry after commit also retries this disposable cache invalidation.
         $this->nowPlayingCache->forceUpdate($station);
         return true;
     }
 
+    /** @param array<string, mixed> $payload */
     private function getSongHistory(
         Station $station,
         array $payload
     ): SongHistory {
+        if (!empty($payload['playlist_id'])) {
+            $playlist = $this->em->find(StationPlaylist::class, $payload['playlist_id']);
+            if (!$playlist instanceof StationPlaylist || $playlist->station->id !== $station->id) {
+                throw new RuntimeException('Playlist does not belong to station.');
+            }
+        }
+        if (!empty($payload['sq_id'])) {
+            $queue = $this->em->find(StationQueue::class, $payload['sq_id']);
+            if (
+                !$queue instanceof StationQueue || $queue->station->id !== $station->id
+                || ($queue->playlist !== null && $queue->playlist->station->id !== $station->id)
+                || $queue->media?->id !== (int)($payload['media_id'] ?? 0)
+                || (!empty($payload['playlist_id']) && $queue->playlist?->id !== (int)$payload['playlist_id'])
+            ) {
+                throw new RuntimeException('Queue identifiers do not belong to station/media/playlist.');
+            }
+        }
         if (empty($payload['media_id'])) {
             if (empty($payload['artist']) && empty($payload['title'])) {
                 throw new RuntimeException('No payload provided.');
@@ -87,7 +145,10 @@ final class FeedbackCommand extends AbstractCommand
         }
 
         $media = $this->em->find(StationMedia::class, $payload['media_id']);
-        if (!$media instanceof StationMedia) {
+        if (
+            !$media instanceof StationMedia
+            || $media->storage_location_id !== $station->media_storage_location->id
+        ) {
             throw new RuntimeException('Media ID does not exist for station.');
         }
 

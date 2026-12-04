@@ -11,6 +11,7 @@ use App\Enums\StationPermissions;
 use App\Http\Response;
 use App\Http\ServerRequest;
 use App\Radio\Backend\Command\AbstractCommand;
+use App\Radio\Backend\Command\FeedbackCommand;
 use App\Radio\Enums\EngineCommands;
 use App\Utilities\Types;
 use InvalidArgumentException;
@@ -56,9 +57,15 @@ final class EngineCallbackAction implements SingleActionInterface
             /** @var AbstractCommand $commandObj */
             $commandObj = $this->di->get($command->getClass());
 
-            return $response->withJson(
-                $commandObj->run($station, $asAutoDj, $payload)
-            );
+            $result = $commandObj instanceof FeedbackCommand
+                ? $commandObj->runWithEventId(
+                    $station,
+                    $asAutoDj,
+                    $payload,
+                    $request->getHeaderLine('X-Engine-Event-Id')
+                )
+                : $commandObj->run($station, $asAutoDj, $payload);
+            return $response->withJson($result);
         } catch (Throwable $e) {
             $this->logger->error(
                 sprintf(

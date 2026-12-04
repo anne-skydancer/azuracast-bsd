@@ -13,6 +13,7 @@ use App\Utilities\Time;
 use Carbon\CarbonImmutable;
 use DateTimeImmutable;
 use Doctrine\ORM\QueryBuilder;
+use LogicException;
 
 /**
  * @extends AbstractStationBasedRepository<StationQueue>
@@ -156,14 +157,28 @@ final class StationQueueRepository extends AbstractStationBasedRepository
             ->execute();
     }
 
-    public function getNextToSendToAutoDj(Station $station): ?StationQueue
+    public function getNextToSendToAutoDj(Station $station, bool $claim = false): ?StationQueue
     {
-        return $this->getBaseQuery($station)
+        if ($claim) {
+            $connection = $this->em->getConnection();
+            if (!$connection->isTransactionActive()) {
+                throw new LogicException('Queue claiming requires an active transaction.');
+            }
+            // Lock only the queue row: ORM eager outer joins cannot use FOR UPDATE on PostgreSQL.
+            $id = $connection->fetchOne(
+                'SELECT id FROM station_queue WHERE station_id = ? AND sent_to_autodj = false'
+                . ' ORDER BY timestamp_cued ASC, id ASC LIMIT 1 FOR UPDATE',
+                [$station->id]
+            );
+            return $id === false ? null : $this->em->find(StationQueue::class, (int)$id);
+        }
+        $query = $this->getBaseQuery($station)
             ->andWhere('sq.sent_to_autodj = false')
             ->orderBy('sq.timestamp_cued', 'ASC')
+            ->addOrderBy('sq.id', 'ASC')
             ->getQuery()
-            ->setMaxResults(1)
-            ->getOneOrNullResult();
+            ->setMaxResults(1);
+        return $query->getOneOrNullResult();
     }
 
     public function findRecentlyCuedSong(
