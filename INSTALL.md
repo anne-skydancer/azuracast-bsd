@@ -1,3 +1,6 @@
+> **Milestone 5A update:** PostgreSQL is the sole supported production database.
+> Follow [the native PostgreSQL contract](freebsd/POSTGRESQL.md). The older MariaDB/distributed recipes below are historical and are not an active installation path.
+
 # Installing azuracast-bsd
 
 This fork replaces AzuraCast's Docker Compose stack with native FreeBSD jails, and replaces its

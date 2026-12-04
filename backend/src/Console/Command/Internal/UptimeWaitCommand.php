@@ -8,7 +8,7 @@ use App\Console\Command\CommandAbstract;
 use App\Container\EnvironmentAwareTrait;
 use App\Utilities\Spinner;
 use App\Utilities\Types;
-use Doctrine\DBAL\Driver\PDO\MySQL\Driver;
+use Doctrine\DBAL\Driver\PDO\PgSQL\Driver;
 use GuzzleHttp\Client;
 use GuzzleHttp\RequestOptions;
 use InvalidArgumentException;
@@ -70,7 +70,7 @@ final class UptimeWaitCommand extends CommandAbstract
 
         $title = match ($service) {
             'redis' => 'cache service (Redis)',
-            'db' => 'database (MariaDB)',
+            'db' => 'database (PostgreSQL)',
             'nginx' => 'web server (nginx)',
             default => throw new InvalidArgumentException('Invalid service name!')
         };

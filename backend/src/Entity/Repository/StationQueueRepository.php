@@ -30,7 +30,7 @@ final class StationQueueRepository extends AbstractStationBasedRepository
                 DELETE FROM App\Entity\StationQueue sq
                 WHERE sq.media = :media 
                 AND sq.playlist = :playlist
-                AND sq.is_played = 0
+                AND sq.is_played = false
             DQL
         )->setParameter('media', $media)
             ->setParameter('playlist', $playlist)
@@ -44,7 +44,7 @@ final class StationQueueRepository extends AbstractStationBasedRepository
             <<<'DQL'
                 DELETE FROM App\Entity\StationQueue sq
                 WHERE sq.playlist = :playlist
-                AND sq.is_played = 0
+                AND sq.is_played = false
             DQL
         )->setParameter('playlist', $playlist)
             ->execute();
@@ -53,7 +53,7 @@ final class StationQueueRepository extends AbstractStationBasedRepository
     public function getNextVisible(Station $station): ?StationQueue
     {
         return $this->getUnplayedBaseQuery($station)
-            ->andWhere('sq.is_visible = 1')
+            ->andWhere('sq.is_visible = true')
             ->getQuery()
             ->setMaxResults(1)
             ->getOneOrNullResult();
@@ -78,9 +78,9 @@ final class StationQueueRepository extends AbstractStationBasedRepository
         $this->em->createQuery(
             <<<'DQL'
             UPDATE App\Entity\StationQueue sq
-            SET sq.is_played=1, sq.sent_to_autodj=1
+            SET sq.is_played=true, sq.sent_to_autodj=true
             WHERE sq.station = :station 
-            AND sq.is_played = 0 
+            AND sq.is_played = false
             AND (sq.id = :id OR sq.timestamp_cued < :cued)
         DQL
         )->setParameter('station', $station)
@@ -100,7 +100,7 @@ final class StationQueueRepository extends AbstractStationBasedRepository
                 SELECT IDENTITY(sq.playlist) AS playlist_id
                 FROM App\Entity\StationQueue sq
                 WHERE sq.station = :station
-                AND (sq.playlist = :playlist OR sq.is_visible = 1)
+                AND (sq.playlist = :playlist OR sq.is_visible = true)
                 ORDER BY sq.id DESC
             DQL
         )->setParameters([
@@ -127,7 +127,7 @@ final class StationQueueRepository extends AbstractStationBasedRepository
                 SELECT sq.song_id, sq.timestamp_played, sq.title, sq.artist
                 FROM App\Entity\StationQueue sq
                 WHERE sq.station = :station
-                AND (sq.is_played = 0 OR sq.timestamp_played >= :threshold)
+                AND (sq.is_played = false OR sq.timestamp_played >= :threshold)
                 ORDER BY sq.timestamp_played DESC
             DQL
         )->setParameter('station', $station)
@@ -150,7 +150,7 @@ final class StationQueueRepository extends AbstractStationBasedRepository
             <<<'DQL'
                 DELETE FROM App\Entity\StationQueue sq
                 WHERE sq.station = :station
-                AND sq.sent_to_autodj = 0
+                AND sq.sent_to_autodj = false
             DQL
         )->setParameter('station', $station)
             ->execute();
@@ -159,7 +159,7 @@ final class StationQueueRepository extends AbstractStationBasedRepository
     public function getNextToSendToAutoDj(Station $station): ?StationQueue
     {
         return $this->getBaseQuery($station)
-            ->andWhere('sq.sent_to_autodj = 0')
+            ->andWhere('sq.sent_to_autodj = false')
             ->orderBy('sq.timestamp_cued', 'ASC')
             ->getQuery()
             ->setMaxResults(1)
@@ -171,7 +171,7 @@ final class StationQueueRepository extends AbstractStationBasedRepository
         SongInterface $song
     ): ?StationQueue {
         return $this->getUnplayedBaseQuery($station)
-            ->andWhere('sq.sent_to_autodj = 1')
+            ->andWhere('sq.sent_to_autodj = true')
             ->andWhere('sq.song_id = :song_id')
             ->setParameter('song_id', $song->song_id)
             ->getQuery()
@@ -196,7 +196,7 @@ final class StationQueueRepository extends AbstractStationBasedRepository
     public function getUnplayedBaseQuery(Station $station): QueryBuilder
     {
         return $this->getBaseQuery($station)
-            ->andWhere('sq.is_played = 0')
+            ->andWhere('sq.is_played = false')
             ->orderBy('sq.sent_to_autodj', 'DESC')
             ->addOrderBy('sq.timestamp_cued', 'ASC');
     }
@@ -216,7 +216,7 @@ final class StationQueueRepository extends AbstractStationBasedRepository
     {
         $qb = $this->em->createQueryBuilder()
             ->delete(StationQueue::class, 'sq')
-            ->where('sq.is_played = 0');
+            ->where('sq.is_played = false');
 
         if (null !== $station) {
             $qb->andWhere('sq.station = :station')

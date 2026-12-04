@@ -36,7 +36,7 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
     OA\Schema(schema: "Station", type: "object"),
     ORM\Entity,
     ORM\Table(name: 'station'),
-    ORM\Index(name: 'idx_short_name', columns: ['short_name']),
+    ORM\Index(name: 'station_idx_short_name', columns: ['short_name']),
     ORM\HasLifecycleCallbacks,
     Attributes\Auditable,
     AppAssert\StationPortChecker,

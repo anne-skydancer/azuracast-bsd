@@ -2,6 +2,11 @@
     host.hostname = "@@INTEGRATED_JAIL_HOSTNAME@@";
     path = "@@INTEGRATED_JAIL_PATH@@";
 
+    # Private IPC namespace required by native PostgreSQL.
+    sysvshm = new;
+    sysvsem = new;
+    sysvmsg = new;
+
     vnet;
     vnet.interface = "@@INTEGRATED_JAIL_EPAIR@@b";
 

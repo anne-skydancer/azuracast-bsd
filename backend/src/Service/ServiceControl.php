@@ -78,7 +78,7 @@ final class ServiceControl
     {
         $services = [
             'cron' => __('Runs routine synchronized tasks'),
-            'mariadb' => __('Database'),
+            'postgresql' => __('Database'),
             'nginx' => __('Web server'),
             'php-fpm' => __('PHP FastCGI Process Manager'),
             'php-nowplaying' => __('Now Playing manager service'),
@@ -94,7 +94,7 @@ final class ServiceControl
         }
 
         if (!$this->environment->useLocalDatabase()) {
-            unset($services['mariadb']);
+            unset($services['postgresql']);
         }
 
         if (!$this->environment->useLocalRedis()) {
@@ -108,7 +108,7 @@ final class ServiceControl
         // Listing them here would permanently flag healthy services as
         // "Not Running" on the admin dashboard.
         if (!$this->environment->isDocker()) {
-            unset($services['cron'], $services['redis']);
+            unset($services['cron'], $services['redis'], $services['postgresql']);
         }
 
         if (!$this->environment->isDevelopment()) {

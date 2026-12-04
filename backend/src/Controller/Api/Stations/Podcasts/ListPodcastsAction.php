@@ -67,7 +67,7 @@ final class ListPodcastsAction implements SingleActionInterface
             ->from(Podcast::class, 'p')
             ->leftJoin('p.categories', 'pc')
             ->where('p.storage_location = :storageLocation')
-            ->andWhere('p.is_enabled = 1')
+            ->andWhere('p.is_enabled = true')
             ->setParameter('storageLocation', $station->podcasts_storage_location)
             ->andWhere('p.id IN (:podcastIds)')
             ->setParameter('podcastIds', $this->podcastRepo->getPodcastIdsWithPublishedEpisodes($station))

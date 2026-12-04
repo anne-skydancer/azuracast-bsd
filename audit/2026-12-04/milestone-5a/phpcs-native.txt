@@ -1,0 +1,11 @@
+
+FILE: backend/src/Radio/Backend/StreamEngine.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 3 WARNINGS AFFECTING 3 LINES
+----------------------------------------------------------------------
+ 127 | WARNING | Line exceeds 120 characters; contains 123 characters
+ 196 | WARNING | Line exceeds 120 characters; contains 124 characters
+ 243 | WARNING | Line exceeds 120 characters; contains 121 characters
+----------------------------------------------------------------------
+
+Time: 244ms; Memory: 16MB

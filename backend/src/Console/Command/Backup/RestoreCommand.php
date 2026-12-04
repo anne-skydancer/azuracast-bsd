@@ -136,7 +136,7 @@ final class RestoreCommand extends AbstractDatabaseCommand
         $io->section('Importing database...');
 
         $pathDbDump = self::DB_BACKUP_PATH;
-        $tmpDirMariadb = dirname($pathDbDump);
+        $tmpDirPostgres = dirname($pathDbDump);
 
         try {
             $this->restoreDatabaseDump($io, $pathDbDump);
@@ -144,7 +144,7 @@ final class RestoreCommand extends AbstractDatabaseCommand
             $io->getErrorStyle()->error($e->getMessage());
             return 1;
         } finally {
-            new Filesystem()->remove($tmpDirMariadb);
+            new Filesystem()->remove($tmpDirPostgres);
         }
 
         $io->newLine();

@@ -20,85 +20,38 @@ abstract class AbstractDatabaseCommand extends CommandAbstract
     use EntityManagerAwareTrait;
     use EnvironmentAwareTrait;
 
-    public const string DB_BACKUP_PATH = '/tmp/azuracast_backup_mariadb/db.sql';
+    public const string DB_BACKUP_PATH = '/tmp/azuracast_backup_postgres/db.sql';
 
     protected function getDatabaseSettingsAsCliFlags(): array
     {
-        $connSettings = $this->environment->getDatabaseSettings();
-
-        $commandEnvVars = [
-            'DB_DATABASE' => $connSettings['dbname'],
-            'DB_USERNAME' => $connSettings['user'],
-            'DB_PASSWORD' => $connSettings['password'],
+        $settings = $this->environment->getDatabaseSettings();
+        return [
+            ['--host=' . $settings['host'], '--port=' . $settings['port'], '--username=' . $settings['user']],
+            ['PGPASSWORD' => $settings['password']],
         ];
-
-        $commandFlags = [
-            '--user=$DB_USERNAME',
-            '--password=$DB_PASSWORD',
-        ];
-
-        if (isset($connSettings['unix_socket'])) {
-            $commandFlags[] = '--socket=$DB_SOCKET';
-            $commandEnvVars['DB_SOCKET'] = $connSettings['unix_socket'];
-        } else {
-            $commandFlags[] = '--host=$DB_HOST';
-            $commandFlags[] = '--port=$DB_PORT';
-            $commandEnvVars['DB_HOST'] = $connSettings['host'];
-            $commandEnvVars['DB_PORT'] = $connSettings['port'];
-        }
-
-        return [$commandFlags, $commandEnvVars];
     }
 
-    protected function dumpDatabase(
-        OutputInterface $output,
-        string $path
-    ): void {
-        [$commandFlags, $commandEnvVars] = $this->getDatabaseSettingsAsCliFlags();
-
-        $commandFlags[] = '--add-drop-table';
-        $commandFlags[] = '--default-character-set=UTF8MB4';
-
-        $commandEnvVars['DB_DEST'] = $path;
-
-        $this->passThruProcess(
-            $output,
-            'mariadb-dump ' . implode(' ', $commandFlags) . ' $DB_DATABASE > $DB_DEST',
-            dirname($path),
-            $commandEnvVars
-        );
+    protected function dumpDatabase(OutputInterface $output, string $path): void
+    {
+        [$flags, $env] = $this->getDatabaseSettingsAsCliFlags();
+        $this->passThruProcess($output, [
+            'pg_dump', ...$flags, '--no-owner', '--no-acl', '--clean', '--if-exists',
+            '--file=' . $path, $this->environment->getDatabaseSettings()['dbname'],
+        ], dirname($path), $env);
     }
 
-    protected function restoreDatabaseDump(
-        SymfonyStyle $io,
-        string $path
-    ): void {
-        if (!file_exists($path)) {
-            throw new RuntimeException('Database backup file not found!');
+    protected function restoreDatabaseDump(SymfonyStyle $io, string $path): void
+    {
+        if (!is_file($path)) {
+            throw new RuntimeException('Database backup file not found.');
         }
-
-        $conn = $this->em->getConnection();
-
-        // Drop all preloaded tables prior to running a DB dump backup.
-        $conn->executeQuery('SET FOREIGN_KEY_CHECKS = 0');
-
-        /** @var string $table */
-        foreach ($conn->fetchFirstColumn('SHOW TABLES') as $table) {
-            $conn->executeQuery('DROP TABLE IF EXISTS ' . $conn->quoteSingleIdentifier($table));
-        }
-
-        $conn->executeQuery('SET FOREIGN_KEY_CHECKS = 1');
-
-        [$commandFlags, $commandEnvVars] = $this->getDatabaseSettingsAsCliFlags();
-
-        $commandEnvVars['DB_DUMP'] = $path;
-
-        $this->passThruProcess(
-            $io,
-            'mariadb ' . implode(' ', $commandFlags) . ' $DB_DATABASE < $DB_DUMP',
-            dirname($path),
-            $commandEnvVars
-        );
+        [$flags, $env] = $this->getDatabaseSettingsAsCliFlags();
+        $this->em->clear();
+        $this->em->getConnection()->close();
+        $this->passThruProcess($io, [
+            'psql', ...$flags, '--no-psqlrc', '--set=ON_ERROR_STOP=1', '--single-transaction',
+            '--dbname=' . $this->environment->getDatabaseSettings()['dbname'], '--file=' . $path,
+        ], dirname($path), $env);
     }
 
     protected function saveOrRestoreDatabase(

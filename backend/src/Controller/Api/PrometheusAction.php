@@ -153,7 +153,7 @@ final class PrometheusAction implements SingleActionInterface
                 LEFT JOIN s.mounts m
                 LEFT JOIN s.remotes r
                 LEFT JOIN s.hls_streams h
-                WHERE s.is_enabled = 1
+                WHERE s.is_enabled = true
             DQL
         )->getArrayResult();
 

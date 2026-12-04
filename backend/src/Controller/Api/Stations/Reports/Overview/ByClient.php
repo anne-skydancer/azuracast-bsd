@@ -53,9 +53,9 @@ final class ByClient extends AbstractReportAction
                 FROM (
                     SELECT
                     CASE
-                        WHEN device_is_bot = 1 THEN 'bot'
-                        WHEN device_is_mobile = 1 THEN 'mobile'
-                        WHEN device_is_browser = 1 THEN 'desktop'
+                        WHEN device_is_bot = true THEN 'bot'
+                        WHEN device_is_mobile = true THEN 'mobile'
+                        WHEN device_is_browser = true THEN 'desktop'
                         ELSE 'non_browser'
                     END AS client_raw,
                         SUM(timestamp_end - timestamp_start) AS connected_seconds,

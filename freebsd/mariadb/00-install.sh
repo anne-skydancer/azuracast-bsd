@@ -25,6 +25,8 @@
 #   quarterly branch) — this is the closest available match to the 11.8.3
 #   pinned upstream, so that's what we install below.
 
+echo "Retired: MariaDB is not a supported production backend; use integrated PostgreSQL." >&2
+exit 1
 set -e
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)

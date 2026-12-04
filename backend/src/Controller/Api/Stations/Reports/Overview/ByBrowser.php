@@ -59,7 +59,7 @@ final class ByBrowser extends AbstractReportAction
                     AND device_browser_family IS NOT NULL
                     AND timestamp_end >= :start
                     AND timestamp_start <= :end
-                    AND device_is_browser = 1
+                    AND device_is_browser = true
                     GROUP BY listener_hash
                 ) AS l
                 GROUP BY l.device_browser_family

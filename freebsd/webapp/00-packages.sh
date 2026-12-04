@@ -92,7 +92,7 @@ pkg install -y \
     php85-xml \
     php85-zip \
     php85-gmp \
-    php85-pdo_mysql \
+    php85-pdo_pgsql postgresql18-client \
     php85-mbstring \
     php85-intl \
     php85-pecl-redis \

@@ -19,7 +19,7 @@ final class ReactivateStreamerTask extends AbstractTask
             <<<DQL
             SELECT sst
             FROM App\Entity\StationStreamer sst
-            WHERE sst.is_active = 0
+            WHERE sst.is_active = false
             AND sst.reactivate_at <= :reactivate_at
             DQL
         )->setParameter('reactivate_at', time())

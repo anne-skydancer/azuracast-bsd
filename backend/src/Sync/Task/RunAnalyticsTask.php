@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace App\Sync\Task;
 
 use App\Container\SettingsAwareTrait;
-use App\Doctrine\Platform\MariaDbPlatform;
+use App\Doctrine\Platform\PostgresPlatform;
+use App\Doctrine\PostgresIngest;
 use App\Entity\Analytics;
 use App\Entity\Enums\AnalyticsIntervals;
 use App\Entity\Enums\AnalyticsLevel;
@@ -83,8 +84,8 @@ final class RunAnalyticsTask extends AbstractTask
         );
 
         // Write all new analytics as a single giant CSV.
-        $tempCsvPath = File::generateTempPath('mariadb_analytics.csv');
-        new Filesystem()->chmod($tempCsvPath, 0o777);
+        $tempCsvPath = File::generateTempPath('postgres_analytics.csv');
+        new Filesystem()->chmod($tempCsvPath, 0o600);
 
         $csv = Writer::from($tempCsvPath);
         $csv->setEscape('');
@@ -132,7 +133,7 @@ final class RunAnalyticsTask extends AbstractTask
         try {
             $this->em->wrapInTransaction(
                 function () use ($tempCsvPath, $startingDay) {
-                    // MariaDB doesn't enforce unique constraints on null values.
+                    // Replace this period atomically, including aggregate rows with no station.
                     $this->em->createQuery(
                         <<<'DQL'
                         DELETE FROM App\Entity\Analytics a
@@ -142,39 +143,26 @@ final class RunAnalyticsTask extends AbstractTask
                         'moment' => $startingDay,
                     ]);
 
-                    // Use LOAD DATA INFILE for bulk analytics dumps.
                     $tableName = $this->em->getClassMetadata(Analytics::class)->getTableName();
                     $conn = $this->em->getConnection();
-
-                    $csvLoadQuery = sprintf(
-                        <<<'SQL'
-                            LOAD DATA LOCAL INFILE %s REPLACE
-                            INTO TABLE %s 
-                            FIELDS TERMINATED BY ','
-                            OPTIONALLY ENCLOSED BY '"'
-                            LINES TERMINATED BY '\n'
-                            (%s)
-                        SQL,
-                        $conn->quote($tempCsvPath),
-                        $conn->quoteSingleIdentifier($tableName),
-                        implode(
-                            ',',
-                            array_map(
-                                fn($col) => $conn->quoteSingleIdentifier($col),
+                    $handle = fopen($tempCsvPath, 'rb');
+                    try {
+                        while (($values = fgetcsv($handle, escape: '')) !== false) {
+                            $row = array_combine(
                                 [
-                                    'moment',
-                                    'station_id',
-                                    'type',
-                                    'number_min',
-                                    'number_max',
-                                    'number_avg',
-                                    'number_unique',
-                                ]
-                            )
-                        )
-                    );
-
-                    $conn->executeQuery($csvLoadQuery);
+                                    'moment', 'station_id', 'type', 'number_min',
+                                    'number_max', 'number_avg', 'number_unique',
+                                ],
+                                array_map(
+                                    static fn($v) => $v === '\\N' ? null : $v,
+                                    $values
+                                )
+                            );
+                            PostgresIngest::insert($conn, $tableName, $row);
+                        }
+                    } finally {
+                        fclose($handle);
+                    }
                 }
             );
         } finally {
@@ -240,7 +228,7 @@ final class RunAnalyticsTask extends AbstractTask
 
                 $csv->insertOne([
                     Time::toUtcCarbonImmutable($hourUtc)
-                        ->format(MariaDbPlatform::DB_DATETIME_FORMAT),
+                        ->format(PostgresPlatform::DB_DATETIME_FORMAT),
                     $station->id,
                     AnalyticsIntervals::Hourly->value,
                     $min,
@@ -267,7 +255,7 @@ final class RunAnalyticsTask extends AbstractTask
             // Post the all-stations hourly totals.
             $csv->insertOne([
                 Time::toUtcCarbonImmutable($hourUtc)
-                    ->format(MariaDbPlatform::DB_DATETIME_FORMAT),
+                    ->format(PostgresPlatform::DB_DATETIME_FORMAT),
                 null,
                 AnalyticsIntervals::Hourly->value,
                 $hourlyMin ?? 0,
@@ -322,7 +310,7 @@ final class RunAnalyticsTask extends AbstractTask
 
             $csv->insertOne([
                 Time::toUtcCarbonImmutable($day)
-                    ->format(MariaDbPlatform::DB_DATETIME_FORMAT),
+                    ->format(PostgresPlatform::DB_DATETIME_FORMAT),
                 $station->id,
                 AnalyticsIntervals::Daily->value,
                 $dailyStationMin,
@@ -335,7 +323,7 @@ final class RunAnalyticsTask extends AbstractTask
         // Post the all-stations daily total.
         $csv->insertOne([
             Time::toUtcCarbonImmutable($day)
-                ->format(MariaDbPlatform::DB_DATETIME_FORMAT),
+                ->format(PostgresPlatform::DB_DATETIME_FORMAT),
             null,
             AnalyticsIntervals::Daily->value,
             $dailyMin ?? 0,

@@ -1,0 +1,61 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/runs/app-1831vmtd
+CREATE ROLE
+CREATE DATABASE
+PLATFORM App\Doctrine\Platform\PostgresPlatform
+MAPPINGS 35
+PASS database password preserves whitespace
+PASS database password zero survives environment loading
+PASS baseline refuses an existing database
+PASS legacy database configuration rejected
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+Running database migrations...
+------------------------------
+
+
+ [OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000100                        
+
+
+
+ [OK] Database migration completed!
+PASS application migration first
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+ [OK] Database is already up to date!
+PASS application migration repeat
+PASS mapping validation
+PASS frozen baseline matches current mappings
+PASS non-superuser application connection
+PASS user persisted
+PASS application pg_dump/psql restore
+PASS failed restore rolls back atomically
+PASS bound ingestion boolean/null/Unicode/microseconds
+PASS ingestion conflict handling
+{"concern":"queue_claim_window","first":1,"second":1,"same_unclaimed_row":true,"limit":"Two real repository reads before postAnnotation; demonstrates claim window, not a simultaneous HTTP race"}
+{"concern":"feedback_retry","first":true,"repeat":"Song is not different from current song.","history_count":1,"limit":"Actual command\/repositories on PostgreSQL; HTTP event-id handling remains a source observation"}
+{"concern":"foreign_feedback_identifiers","result":true,"station_a_current_history_station":2,"station_a_id":1,"station_b_id":2,"limit":"Authenticated command boundary; not an HTTP exploit demonstration"}
+{"concern":"persisted_cross_station_link","row":{"id":1,"current_song_id":2,"history_station_id":2}}
+PASS playlist repository random
+PASS playlist repository shuffle
+PASS playlist repository sequential
+PASS schedule boolean join query
+PASS listener ingestion update does not duplicate active client
+PASS listener end update
+PASS ORM UTC microsecond round trip
+PASS PostgreSQL station foreign key enforced
+PASS actual analytics task PostgreSQL ingestion
+PASS PHP-generated engine configuration passes accepted native binary verifier
+
+nginx: the configuration file /home/anne/.cache/azuracast-qualification/application/runs/app-1831vmtd/nginx.conf syntax is ok
+nginx: configuration file /home/anne/.cache/azuracast-qualification/application/runs/app-1831vmtd/nginx.conf test is successful
+[04-Dec-2026 01:07:40] NOTICE: configuration file /home/anne/.cache/azuracast-qualification/application/runs/app-1831vmtd/fpm.conf test is successful
+PASS native nginx/PHP-FPM application HTTP, adapter authorization, private Valkey and temporary Supervisor

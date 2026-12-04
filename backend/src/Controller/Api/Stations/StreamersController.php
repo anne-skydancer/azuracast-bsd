@@ -224,7 +224,7 @@ final class StreamersController extends AbstractScheduledEntityController
                 SELECT ssc, sst
                 FROM App\Entity\StationSchedule ssc
                 LEFT JOIN ssc.streamer sst
-                WHERE sst.station = :station AND sst.is_active = 1
+                WHERE sst.station = :station AND sst.is_active = true
             DQL
         )->setParameter('station', $station)
             ->execute();

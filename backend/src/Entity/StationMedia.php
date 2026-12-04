@@ -20,8 +20,8 @@ use Symfony\Component\Serializer\Attribute as Serializer;
 #[
     ORM\Entity,
     ORM\Table(name: 'station_media'),
-    ORM\Index(name: 'search_idx', columns: ['title', 'artist', 'album']),
-    ORM\UniqueConstraint(name: 'path_unique_idx', columns: ['path', 'storage_location_id'])
+    ORM\Index(name: 'station_media_search_idx', columns: ['title', 'artist', 'album']),
+    ORM\UniqueConstraint(name: 'station_media_path_unique_idx', columns: ['path', 'storage_location_id'])
 ]
 final class StationMedia implements
     SongInterface,

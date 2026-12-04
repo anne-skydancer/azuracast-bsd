@@ -23,6 +23,7 @@
     "ext-libxml": "*",
     "ext-maxminddb": "*",
     "ext-mbstring": "*",
+    "ext-pdo_pgsql": "*",
     "ext-redis": "*",
     "ext-simplexml": "*",
     "ext-xml": "*",

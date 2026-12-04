@@ -19,7 +19,7 @@ use const PASSWORD_ARGON2ID;
     OA\Schema(type: "object"),
     ORM\Entity,
     ORM\Table(name: 'sftp_user'),
-    ORM\UniqueConstraint(name: 'username_idx', columns: ['username']),
+    ORM\UniqueConstraint(name: 'sftp_user_username_idx', columns: ['username']),
     UniqueEntity(fields: ['username']),
     Auditable
 ]

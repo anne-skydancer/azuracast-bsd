@@ -1,0 +1,103 @@
+No syntax errors detected in /repos/azuracast-bsd/backend/config/services.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/AppFactory.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Console/Command/AbstractDatabaseCommand.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Console/Command/Backup/BackupCommand.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Console/Command/Backup/RestoreCommand.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Console/Command/Debug/OptimizeTablesCommand.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Console/Command/Dev/GenerateDbFixtureCommand.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Console/Command/Internal/UptimeWaitCommand.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Console/Command/MigrateDbCommand.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Console/Command/RollbackDbCommand.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Controller/Api/Internal/RelaysController.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Controller/Api/PrometheusAction.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Controller/Api/Stations/OnDemand/ListAction.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Controller/Api/Stations/PlaylistsController.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Controller/Api/Stations/Podcasts/ListPodcastsAction.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Controller/Api/Stations/Reports/Overview/BestAndWorstAction.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Controller/Api/Stations/Reports/Overview/ByBrowser.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Controller/Api/Stations/Reports/Overview/ByClient.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Controller/Api/Stations/Requests/ListAction.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Controller/Api/Stations/StreamersController.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Doctrine/Functions/Random.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Doctrine/Platform/PostgresPlatform.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Doctrine/PostgresIngest.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/Analytics.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/AuditLog.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/Listener.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/PostgresMigration/Version20261204000100.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/Repository/ListenerRepository.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/Repository/SongHistoryRepository.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/Repository/StationPlaylistMediaRepository.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/Repository/StationQueueRepository.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/Repository/StationRepository.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/Repository/StationScheduleRepository.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/Repository/StationStreamerRepository.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/RolePermission.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/SftpUser.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/SongHistory.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/Station.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/StationMedia.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/StationQueue.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/StationStreamer.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/UnprocessableMedia.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/User.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Environment.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Installer/Command/InstallCommand.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Installer/EnvFiles/AzuraCastEnvFile.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Radio/Backend/StreamEngine.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Radio/Configuration.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Service/ServiceControl.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Sync/Task/ReactivateStreamerTask.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Sync/Task/RunAnalyticsTask.php
+No syntax errors detected in /repos/azuracast-bsd/freebsd/webapp/write-db-env.php
+No syntax errors detected in /repos/azuracast-bsd/tests/Application/bootstrap.php
+No syntax errors detected in /repos/azuracast-bsd/tests/Application/diagnose_accepted.php
+No syntax errors detected in /repos/azuracast-bsd/tests/Application/health.php
+No syntax errors detected in /repos/azuracast-bsd/tests/Application/repository_checks.php
+./composer.json is valid, but with a few warnings
+See https://getcomposer.org/doc/04-schema.md for details on the schema
+# General warnings
+- require.james-heinrich/getid3 : exact version constraints (v2.0.0-beta6) should be avoided if the package follows semantic versioning
+Checking non-dev platform requirements using the lock file
+composer-plugin-api  2.9.0    success 
+composer-runtime-api 2.2.2    success 
+ext-ctype            8.5.13   success 
+ext-curl             8.5.13   success 
+ext-ffi              8.5.13   success 
+ext-fileinfo         8.5.13   success 
+ext-filter           8.5.13   success 
+ext-gd               8.5.13   success 
+ext-gmp              8.5.13   success 
+ext-iconv            8.5.13   success 
+ext-intl             8.5.13   success 
+ext-json             8.5.13   success 
+ext-libxml           8.5.13   success 
+ext-maxminddb        1.14.0   success 
+ext-mbstring         8.5.13   success 
+ext-openssl          8.5.13   success 
+ext-pcre             8.5.13   success 
+ext-pdo              8.5.13   success 
+ext-pdo_pgsql        8.5.13   success 
+ext-redis            6.3.0    success 
+ext-simplexml        8.5.13   success 
+ext-tokenizer        8.5.13   success 
+ext-xml              8.5.13   success 
+ext-xmlreader        8.5.13   success 
+ext-xmlwriter        8.5.13   success 
+php                  8.5.13   success 
+Prepared jail-local state, station and temporary roots; remote storage remains optional.
+PostgreSQL settings saved. Align azuracast_db_host/azuracast_db_port in rc.conf before startup.
+test_database_configuration_defaults_to_local_and_preserves_other_keys (test_local_defaults.LocalDefaults.test_database_configuration_defaults_to_local_and_preserves_other_keys) ... ok
+test_existing_postgresql_directory_is_not_reowned_or_chmodded (test_local_defaults.LocalDefaults.test_existing_postgresql_directory_is_not_reowned_or_chmodded) ... ok
+test_local_directories_and_permissions (test_local_defaults.LocalDefaults.test_local_directories_and_permissions) ... ok
+test_relative_staging_destination_is_rejected (test_local_defaults.LocalDefaults.test_relative_staging_destination_is_rejected) ... ok
+test_repeat_preserves_existing_state (test_local_defaults.LocalDefaults.test_repeat_preserves_existing_state) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.072s
+
+OK
+PASS staged jail-local PostgreSQL storage, no MariaDB directory
+PASS configuration preserves unrelated keys, quotes credentials and restricts permissions
+PASS unsupported MariaDB/distributed setup fails before mutation
+PASS accepted engine source and Milestone 4 evidence unchanged

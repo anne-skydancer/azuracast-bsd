@@ -1,0 +1,10 @@
+{
+  "accepted_m4": "2024cbdb76e3384643787cc6a7169e6407883983",
+  "engine_source_and_prior_audit_diff": "",
+  "release_binary_sha256": "f458d3941b76fd083dd568992b807afd3c85962ff006dc35f37715ef6832b224",
+  "matches_m4_binary": true,
+  "supervisor_retention": "temporary integration qualification",
+  "production_changes": false,
+  "root_escalation": false,
+  "owned_service_processes_remain": false
+}

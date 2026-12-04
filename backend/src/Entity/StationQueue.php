@@ -11,10 +11,10 @@ use Doctrine\ORM\Mapping as ORM;
 #[
     ORM\Entity,
     ORM\Table(name: 'station_queue'),
-    ORM\Index(name: 'idx_is_played', columns: ['is_played']),
-    ORM\Index(name: 'idx_timestamp_played', columns: ['timestamp_played']),
-    ORM\Index(name: 'idx_sent_to_autodj', columns: ['sent_to_autodj']),
-    ORM\Index(name: 'idx_timestamp_cued', columns: ['timestamp_cued'])
+    ORM\Index(name: 'station_queue_idx_is_played', columns: ['is_played']),
+    ORM\Index(name: 'station_queue_idx_timestamp_played', columns: ['timestamp_played']),
+    ORM\Index(name: 'station_queue_idx_sent_to_autodj', columns: ['sent_to_autodj']),
+    ORM\Index(name: 'station_queue_idx_timestamp_cued', columns: ['timestamp_cued'])
 ]
 final class StationQueue implements
     Interfaces\SongInterface,

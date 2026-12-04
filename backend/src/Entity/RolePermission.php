@@ -11,7 +11,7 @@ use JsonSerializable;
 #[
     ORM\Entity(readOnly: true),
     ORM\Table(name: 'role_permissions'),
-    ORM\UniqueConstraint(name: 'role_permission_unique_idx', columns: ['role_id', 'action_name', 'station_id'])
+    ORM\UniqueConstraint(name: 'role_permissions_role_permission_unique_idx', columns: ['role_id', 'action_name', 'station_id'])
 ]
 final class RolePermission implements
     JsonSerializable,

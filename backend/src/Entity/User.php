@@ -27,7 +27,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     ORM\Entity,
     ORM\Table(name: 'users'),
     ORM\HasLifecycleCallbacks,
-    ORM\UniqueConstraint(name: 'email_idx', columns: ['email']),
+    ORM\UniqueConstraint(name: 'users_email_idx', columns: ['email']),
     Attributes\Auditable,
     UniqueEntity(fields: ['email'])
 ]

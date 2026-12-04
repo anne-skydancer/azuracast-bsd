@@ -285,7 +285,7 @@ final class StationPlaylistMediaRepository extends Repository
             $this->em->createQuery(
                 <<<'DQL'
                     UPDATE App\Entity\StationPlaylistMedia spm
-                    SET spm.is_queued = 1
+                    SET spm.is_queued = true
                     WHERE spm.playlist = :playlist
                 DQL
             )->setParameter('playlist', $playlist)
@@ -305,7 +305,7 @@ final class StationPlaylistMediaRepository extends Repository
                     $updateSpmWeightQuery = $this->em->createQuery(
                         <<<'DQL'
                             UPDATE App\Entity\StationPlaylistMedia spm
-                            SET spm.weight=:weight, spm.is_queued=1
+                            SET spm.weight=:weight, spm.is_queued=true
                             WHERE spm.id = :id
                         DQL
                     );
@@ -370,7 +370,7 @@ final class StationPlaylistMediaRepository extends Repository
         if (PlaylistOrders::Random === $playlist->order) {
             $queuedMediaQuery = $queuedMediaQuery->orderBy('RAND()');
         } else {
-            $queuedMediaQuery = $queuedMediaQuery->andWhere('spm.is_queued = 1')
+            $queuedMediaQuery = $queuedMediaQuery->andWhere('spm.is_queued = true')
                 ->orderBy('spm.weight', 'ASC');
         }
 
@@ -403,7 +403,7 @@ final class StationPlaylistMediaRepository extends Repository
         }
 
         $notQueuedMediaCount = $this->getCountPlaylistMediaBaseQuery($playlist)
-            ->andWhere('spm.is_queued = 0')
+            ->andWhere('spm.is_queued = false')
             ->getQuery()
             ->getSingleScalarResult();
 
@@ -425,7 +425,7 @@ final class StationPlaylistMediaRepository extends Repository
             ->getSingleScalarResult();
 
         $notQueuedMediaCount = $this->getCountPlaylistMediaBaseQuery($playlist)
-            ->andWhere('spm.is_queued = 0')
+            ->andWhere('spm.is_queued = false')
             ->getQuery()
             ->getSingleScalarResult();
 

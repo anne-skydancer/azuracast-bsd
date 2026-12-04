@@ -102,7 +102,7 @@ final class RelaysController
                 SELECT s, sm
                 FROM App\Entity\Station s
                 JOIN s.mounts sm
-                WHERE s.is_enabled = 1
+                WHERE s.is_enabled = true
                 AND s.frontend_type != :remote_frontend
             DQL
         )->setParameter('remote_frontend', FrontendAdapters::Remote->value)

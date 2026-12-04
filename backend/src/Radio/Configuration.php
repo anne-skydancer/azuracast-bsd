@@ -37,7 +37,7 @@ final class Configuration
     public const string LEGACY_SUPERVISOR_CONF = 'supervisord.conf';
 
     public const array PROTECTED_PORTS = [
-        3306, // MariaDB
+        5432, // PostgreSQL
         6010, // Nginx internal
         6379, // Redis
         8080, // Common debug port
@@ -205,7 +205,7 @@ final class Configuration
         $programName = $adapter->getSupervisorProgramName($station);
 
         $configLines = [
-            'user' => 'azuracast',
+            'user' => $this->environment->getServiceUser(),
             'priority' => 950,
             'startsecs' => 10,
             'startretries' => 5,

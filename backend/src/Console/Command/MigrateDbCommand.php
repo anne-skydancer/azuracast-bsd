@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Console\Command;
 
 use Exception;
+use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\NullOutput;
@@ -24,6 +25,8 @@ final class MigrateDbCommand extends AbstractDatabaseCommand
 
         $io->title(__('Database Migrations'));
 
+        $fresh = $this->em->getConnection()->createSchemaManager()->listTableNames() === [];
+        $dbDumpPath = null;
         $this->runCommand(
             $output,
             'migrations:sync-metadata-storage'
@@ -41,7 +44,9 @@ final class MigrateDbCommand extends AbstractDatabaseCommand
 
         // Back up current DB state.
         try {
-            $dbDumpPath = $this->saveOrRestoreDatabase($io);
+            if (!$fresh) {
+                $dbDumpPath = $this->saveOrRestoreDatabase($io);
+            }
         } catch (Exception $e) {
             $io->error($e->getMessage());
             return 1;
@@ -58,10 +63,9 @@ final class MigrateDbCommand extends AbstractDatabaseCommand
 
             set_time_limit(0);
 
-            $this->runCommand(
-                $output,
-                'migrations:migrate --allow-no-migration'
-            );
+            if ($this->runCommand($output, 'migrations:migrate --allow-no-migration') !== 0) {
+                throw new RuntimeException('PostgreSQL migration failed.');
+            }
 
             $output->setVerbosity($originalVerbosity);
         } catch (Exception $e) {
@@ -73,8 +77,13 @@ final class MigrateDbCommand extends AbstractDatabaseCommand
                 )
             );
 
-            return $this->tryEmergencyRestore($io, $dbDumpPath);
-        } finally {
+            if ($dbDumpPath !== null) {
+                $this->tryEmergencyRestore($io, $dbDumpPath);
+            }
+            return 1;
+        }
+
+        if ($dbDumpPath !== null) {
             new Filesystem()->remove($dbDumpPath);
         }
 

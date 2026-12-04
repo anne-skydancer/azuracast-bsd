@@ -1,0 +1,128 @@
+[
+  {
+    "run": "app-1831vmtd",
+    "scope": "accepted_readiness_run",
+    "application_log": true,
+    "http_results": true,
+    "runner_failure": null
+  },
+  {
+    "run": "app-1mrs3zk6",
+    "scope": "development_attempt_not_qualification",
+    "application_log": true,
+    "http_results": false,
+    "runner_failure": "CalledProcessError(255, [PosixPath('/home/anne/.cache/azuracast-qualification/application/bin/php'), PosixPath('/repos/azuracast-bsd/tests/Application/health.php'), PosixPath('/home/anne/.cache/azuracast-qualification/native/vendor/autoload.php')])"
+  },
+  {
+    "run": "app-4h3w6ejg",
+    "scope": "development_attempt_not_qualification",
+    "application_log": true,
+    "http_results": false,
+    "runner_failure": null
+  },
+  {
+    "run": "app-7lqe4_gx",
+    "scope": "development_attempt_not_qualification",
+    "application_log": true,
+    "http_results": false,
+    "runner_failure": null
+  },
+  {
+    "run": "app-8mj1i4xp",
+    "scope": "development_attempt_not_qualification",
+    "application_log": true,
+    "http_results": false,
+    "runner_failure": null
+  },
+  {
+    "run": "app-_e4azzik",
+    "scope": "development_attempt_not_qualification",
+    "application_log": true,
+    "http_results": false,
+    "runner_failure": null
+  },
+  {
+    "run": "app-co0s47sn",
+    "scope": "development_attempt_not_qualification",
+    "application_log": true,
+    "http_results": false,
+    "runner_failure": null
+  },
+  {
+    "run": "app-g6tqwyw3",
+    "scope": "development_attempt_not_qualification",
+    "application_log": true,
+    "http_results": false,
+    "runner_failure": null
+  },
+  {
+    "run": "app-hhwpm8v8",
+    "scope": "development_attempt_not_qualification",
+    "application_log": true,
+    "http_results": true,
+    "runner_failure": null
+  },
+  {
+    "run": "app-hztmwp59",
+    "scope": "development_attempt_not_qualification",
+    "application_log": true,
+    "http_results": false,
+    "runner_failure": null
+  },
+  {
+    "run": "app-i0r6iz04",
+    "scope": "development_attempt_not_qualification",
+    "application_log": true,
+    "http_results": false,
+    "runner_failure": null
+  },
+  {
+    "run": "app-k3a9o6d7",
+    "scope": "development_attempt_not_qualification",
+    "application_log": true,
+    "http_results": false,
+    "runner_failure": null
+  },
+  {
+    "run": "app-ke5ew26n",
+    "scope": "development_attempt_not_qualification",
+    "application_log": false,
+    "http_results": false,
+    "runner_failure": null
+  },
+  {
+    "run": "app-ohjgats_",
+    "scope": "development_attempt_not_qualification",
+    "application_log": false,
+    "http_results": false,
+    "runner_failure": null
+  },
+  {
+    "run": "app-oi7ig0hw",
+    "scope": "development_attempt_not_qualification",
+    "application_log": true,
+    "http_results": true,
+    "runner_failure": null
+  },
+  {
+    "run": "app-rmjqy_oi",
+    "scope": "development_attempt_not_qualification",
+    "application_log": false,
+    "http_results": false,
+    "runner_failure": null
+  },
+  {
+    "run": "app-vr0c163a",
+    "scope": "development_attempt_not_qualification",
+    "application_log": true,
+    "http_results": true,
+    "runner_failure": null
+  },
+  {
+    "run": "app-xfaur2ac",
+    "scope": "development_attempt_not_qualification",
+    "application_log": true,
+    "http_results": true,
+    "runner_failure": null
+  }
+]

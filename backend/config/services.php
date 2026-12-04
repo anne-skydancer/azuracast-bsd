@@ -64,35 +64,8 @@ return [
         Environment $environment,
         Psr\Cache\CacheItemPoolInterface $psr6Cache,
     ) {
-        $dbSettings = $environment->getDatabaseSettings();
-        if (isset($dbSettings['unix_socket'])) {
-            unset($dbSettings['host'], $dbSettings['port']);
-        }
-
-        $connectionOptions = [
-            ...$dbSettings,
-            'driver' => 'pdo_mysql',
-            'charset' => 'utf8mb4',
-            'defaultTableOptions' => [
-                'charset' => 'utf8mb4',
-                'collate' => 'utf8mb4_general_ci',
-            ],
-            'driverOptions' => [
-                PDO::MYSQL_ATTR_INIT_COMMAND => 'SET NAMES utf8mb4 COLLATE utf8mb4_general_ci; '
-                    . 'SET sql_mode=(SELECT REPLACE(@@sql_mode, "ONLY_FULL_GROUP_BY", ""))',
-                PDO::MYSQL_ATTR_LOCAL_INFILE => true,
-            ],
-        ];
-
-        // Specify MariaDB version for local Docker installs. Let non-local ones auto-detect via Doctrine.
-        if (isset($connectionOptions['unix_socket']) || $environment->isTesting()) {
-            $connectionOptions['serverVersion'] = '11.8.2-MariaDB-1';
-        }
-
         $config = new Doctrine\DBAL\Configuration();
         $config->setResultCache($psr6Cache);
-
-        // Add middleware that forces a custom platform, for high-precision DATETIMEs.
         $config->setMiddlewares([
             new class implements Doctrine\DBAL\Driver\Middleware {
                 public function wrap(Doctrine\DBAL\Driver $driver): Doctrine\DBAL\Driver
@@ -101,15 +74,16 @@ return [
                         public function getDatabasePlatform(
                             Doctrine\DBAL\ServerVersionProvider $versionProvider
                         ): Doctrine\DBAL\Platforms\AbstractPlatform {
-                            return new App\Doctrine\Platform\MariaDbPlatform();
+                            return new App\Doctrine\Platform\PostgresPlatform();
                         }
                     };
                 }
             },
         ]);
-
-        /** @phpstan-ignore-next-line */
-        return Doctrine\DBAL\DriverManager::getConnection($connectionOptions, $config);
+        return Doctrine\DBAL\DriverManager::getConnection(
+            [...$environment->getDatabaseSettings(), 'driver' => 'pdo_pgsql', 'charset' => 'UTF8'],
+            $config
+        );
     },
 
     // Doctrine Entity Manager
@@ -150,8 +124,7 @@ return [
         // Debug mode:
         // $config->setSQLLogger(new Doctrine\DBAL\Logging\EchoSQLLogger);
 
-        $config->addCustomNumericFunction('RAND', DoctrineExtensions\Query\Mysql\Rand::class);
-        $config->addCustomStringFunction('FIELD', DoctrineExtensions\Query\Mysql\Field::class);
+        $config->addCustomNumericFunction('RAND', App\Doctrine\Functions\Random::class);
 
         Doctrine\DBAL\Types\Type::overrideType(
             'datetime_immutable',
@@ -225,7 +198,7 @@ return [
     ) {
         $migrationConfigurations = [
             'migrations_paths' => [
-                'App\Entity\Migration' => $environment->getBackendDirectory() . '/src/Entity/Migration',
+                'App\Entity\PostgresMigration' => $environment->getBackendDirectory() . '/src/Entity/PostgresMigration',
             ],
             'table_storage' => [
                 'table_name' => 'app_migrations',
@@ -542,7 +515,7 @@ return [
                 new GuzzleHttp\Psr7\HttpFactory(),
                 new GuzzleHttp\Client([
                     'curl' => [
-                        CURLOPT_UNIX_SOCKET_PATH => '/var/run/supervisor.sock',
+                        CURLOPT_UNIX_SOCKET_PATH => $environment->getSupervisorSocket(),
                     ],
                 ])
             )

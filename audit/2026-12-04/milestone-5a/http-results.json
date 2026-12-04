@@ -1,0 +1,37 @@
+[
+  {
+    "check": "real PHP API status",
+    "status": 200,
+    "body": "{\"online\":true,\"timestamp\":1796346461}"
+  },
+  {
+    "check": "missing key",
+    "status": 400,
+    "body": "{\"message\":\"Invalid API key.\",\"file\":\"EngineCallbackAction.php\",\"line\":43}"
+  },
+  {
+    "check": "invalid key",
+    "status": 400,
+    "body": "{\"message\":\"Invalid API key.\",\"file\":\"EngineCallbackAction.php\",\"line\":43}"
+  },
+  {
+    "check": "valid key",
+    "status": 200,
+    "body": "{\"allow\":false}"
+  },
+  {
+    "check": "private Valkey",
+    "response": "PONG"
+  },
+  {
+    "check": "actual application Supervisor and cache DI",
+    "result": {
+      "supervisor": {
+        "nginx": 20,
+        "php-fpm": 20,
+        "valkey": 20
+      },
+      "application_cache": "private Redis adapter"
+    }
+  }
+]

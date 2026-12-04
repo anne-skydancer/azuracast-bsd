@@ -15,7 +15,7 @@ use OpenApi\Attributes as OA;
 #[
     ORM\Entity(readOnly: true),
     ORM\Table(name: 'audit_log'),
-    ORM\Index(name: 'idx_search', columns: ['class', 'user', 'identifier']),
+    ORM\Index(name: 'audit_log_idx_search', columns: ['class', 'user', 'identifier']),
     OA\Schema(
         required: ['*'],
         properties: [
@@ -83,7 +83,7 @@ final class AuditLog implements IdentifiableEntityInterface, \JsonSerializable
     public readonly array $changes;
 
     #[
-        ORM\Column(length: 255, nullable: true),
+        ORM\Column(name: '`user`', length: 255, nullable: true),
         OA\Property
     ]
     public readonly ?string $user;

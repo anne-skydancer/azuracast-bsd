@@ -1,0 +1,36 @@
+{
+  "default_initdb": "failed shmget/Function not implemented",
+  "explicit_mmap_initdb_exit": 1,
+  "sysvipc_allowed": "0",
+  "platform": "FreeBSD 15.1-RELEASE-p7 amd64 amd64",
+  "native_tools": [
+    [
+      "nginx",
+      "1.30.8_1,3"
+    ],
+    [
+      "php85",
+      "8.5.13_1"
+    ],
+    [
+      "php85-pdo_pgsql",
+      "8.5.13_1"
+    ],
+    [
+      "postgresql18-client",
+      "18.7"
+    ],
+    [
+      "postgresql18-server",
+      "18.7"
+    ],
+    [
+      "py312-supervisor",
+      "4.3.0_1,1"
+    ],
+    [
+      "valkey",
+      "9.1.3_1"
+    ]
+  ]
+}

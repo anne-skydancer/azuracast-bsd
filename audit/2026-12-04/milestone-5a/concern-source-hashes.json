@@ -1,0 +1,8 @@
+{
+  "accepted_revision": "2024cbdb76e3384643787cc6a7169e6407883983",
+  "files": {
+    "backend/src/Entity/Repository/StationQueueRepository.php": "3341e7c2e132abdb9e8d5bab738d66dc4a116abf0750c33e7f89372ba712a924",
+    "backend/src/Radio/AutoDJ/Annotations.php": "d62e032755193a2ed1d38be1e73e7f3fdeb19d1f9d4faf745f7543e9ff8e0aca",
+    "backend/src/Radio/Backend/Command/FeedbackCommand.php": "aff125419271f92c1075aefbf6a54bb9909adec48664bdcb29db2cf9f6141416"
+  }
+}

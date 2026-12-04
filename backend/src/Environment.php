@@ -15,6 +15,7 @@ use Exception;
 use GuzzleHttp\Psr7\Uri;
 use Psr\Http\Message\UriInterface;
 use Psr\Log\LogLevel;
+use RuntimeException;
 
 final class Environment
 {
@@ -66,11 +67,11 @@ final class Environment
     public const string ENABLE_WEB_UPDATER = 'ENABLE_WEB_UPDATER';
 
     // Database and Cache Configuration Variables
-    public const string DB_HOST = 'MYSQL_HOST';
-    public const string DB_PORT = 'MYSQL_PORT';
-    public const string DB_NAME = 'MYSQL_DATABASE';
-    public const string DB_USER = 'MYSQL_USER';
-    public const string DB_PASSWORD = 'MYSQL_PASSWORD';
+    public const string DB_HOST = 'POSTGRES_HOST';
+    public const string DB_PORT = 'POSTGRES_PORT';
+    public const string DB_NAME = 'POSTGRES_DB';
+    public const string DB_USER = 'POSTGRES_USER';
+    public const string DB_PASSWORD = 'POSTGRES_PASSWORD';
 
     public const string ENABLE_REDIS = 'ENABLE_REDIS';
     public const string REDIS_HOST = 'REDIS_HOST';
@@ -225,9 +226,24 @@ final class Environment
         return $this->getParentDirectory() . '/stations';
     }
 
+    public function getEngineBinary(): string
+    {
+        return Types::string($this->data['ENGINE_BINARY'] ?? null, '/usr/local/bin/azuracast-engine', true);
+    }
+
+    public function getSupervisorSocket(): string
+    {
+        return Types::string($this->data['SUPERVISOR_SOCKET'] ?? null, '/var/run/supervisor.sock', true);
+    }
+
+    public function getServiceUser(): string
+    {
+        return Types::string($this->data['SERVICE_USER'] ?? null, 'azuracast', true);
+    }
+
     public function getInternalUri(): UriInterface
     {
-        return new Uri('http://127.0.0.1:6010');
+        return new Uri(Types::string($this->data['INTERNAL_API_URL'] ?? null, 'http://127.0.0.1:6010', true));
     }
 
     public function getLocalUri(): UriInterface
@@ -337,6 +353,11 @@ final class Environment
      */
     public function getDatabaseSettings(): array
     {
+        foreach (array_keys($this->data) as $key) {
+            if (str_starts_with($key, 'MYSQL_')) {
+                throw new RuntimeException('MySQL/MariaDB settings are unsupported; configure POSTGRES_* settings.');
+            }
+        }
         $dbSettings = [
             'host' => Types::string(
                 $this->data[self::DB_HOST] ?? null,
@@ -345,7 +366,7 @@ final class Environment
             ),
             'port' => Types::int(
                 $this->data[self::DB_PORT] ?? null,
-                3306
+                5432
             ),
             'dbname' => Types::string(
                 $this->data[self::DB_NAME] ?? null,
@@ -358,15 +379,9 @@ final class Environment
                 true
             ),
             'password' => Types::string(
-                $this->data[self::DB_PASSWORD] ?? null,
-                'azur4c457',
-                true
+                $this->data[self::DB_PASSWORD] ?? null
             ),
         ];
-
-        if ('localhost' === $dbSettings['host'] && $this->isDocker()) {
-            $dbSettings['unix_socket'] = '/run/mysqld/mysqld.sock';
-        }
 
         return $dbSettings;
     }

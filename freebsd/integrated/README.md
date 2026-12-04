@@ -1,3 +1,6 @@
+> **Milestone 5A update:** PostgreSQL is the sole supported production database.
+> Follow [the native PostgreSQL contract](../POSTGRESQL.md). The older MariaDB/distributed recipes below are historical and are not an active installation path.
+
 # Default self-contained jail installation
 
 The guided installer defaults to the integrated layout:

@@ -140,7 +140,11 @@ final class AppFactory
     public static function buildEnvironment(array $rawEnvironment = []): Environment
     {
         $_ENV = getenv();
-        $rawEnvironment = array_merge(array_filter($_ENV), $rawEnvironment);
+        $rawEnvironment = array_merge(
+            array_filter($_ENV),
+            array_intersect_key($_ENV, [Environment::DB_PASSWORD => true]),
+            $rawEnvironment
+        );
         $environment = new Environment($rawEnvironment);
 
         // Try to load from .env file
@@ -152,8 +156,12 @@ final class AppFactory
 
                 if (!empty($fileContents)) {
                     try {
-                        $envFileContents = array_filter(Dotenv::parse($fileContents));
-                        $rawEnvironment = array_merge($rawEnvironment, $envFileContents);
+                        $envFileContents = Dotenv::parse($fileContents);
+                        $rawEnvironment = array_merge(
+                            $rawEnvironment,
+                            array_filter($envFileContents),
+                            array_intersect_key($envFileContents, [Environment::DB_PASSWORD => true])
+                        );
 
                         $environment = new Environment($rawEnvironment);
                     } catch (Throwable) {

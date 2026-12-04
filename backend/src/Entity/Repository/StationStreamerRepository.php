@@ -71,7 +71,7 @@ final class StationStreamerRepository extends AbstractStationBasedRepository
         ];
 
         if ($activeOnly) {
-            $criteria['is_active'] = 1;
+            $criteria['is_active'] = true;
         }
 
         /** @var StationStreamer|null $streamer */

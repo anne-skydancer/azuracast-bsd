@@ -1,3 +1,6 @@
+> **Milestone 5A update:** PostgreSQL is the sole supported production database.
+> Follow [the native PostgreSQL contract](../POSTGRESQL.md). The older MariaDB/distributed recipes below are historical and are not an active installation path.
+
 # mariadb jail (FreeBSD, native)
 
 This directory replaces AzuraCast's Dockerized MariaDB with a native

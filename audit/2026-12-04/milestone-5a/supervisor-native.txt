@@ -1,0 +1,14 @@
+2026-12-04 01:07:40,380 INFO RPC interface 'supervisor' initialized
+2026-12-04 01:07:40,380 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-12-04 01:07:40,380 INFO supervisord started with pid 78160
+2026-12-04 01:07:41,441 INFO spawned: 'nginx' with pid 78414
+2026-12-04 01:07:41,442 INFO spawned: 'php-fpm' with pid 78974
+2026-12-04 01:07:41,443 INFO spawned: 'valkey' with pid 79202
+2026-12-04 01:07:42,515 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-12-04 01:07:42,515 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-12-04 01:07:42,515 INFO success: valkey entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-12-04 01:07:43,857 WARN received SIGTERM indicating exit request
+2026-12-04 01:07:43,857 INFO waiting for nginx, php-fpm, valkey to die
+2026-12-04 01:07:44,896 INFO stopped: valkey (exit status 0)
+2026-12-04 01:07:45,963 INFO stopped: php-fpm (exit status 0)
+2026-12-04 01:07:47,027 INFO stopped: nginx (exit status 0)

@@ -98,7 +98,7 @@ class ListAction extends AbstractSearchableListAction
                 <<<'DQL'
                 SELECT sp.id FROM App\Entity\StationPlaylist sp
                 WHERE sp.station = :station
-                AND sp.is_enabled = 1 AND sp.include_in_on_demand = 1
+                AND sp.is_enabled = true AND sp.include_in_on_demand = 1
                 DQL
             )->setParameter('station', $station)
                 ->getSingleColumnResult();

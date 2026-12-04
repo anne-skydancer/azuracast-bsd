@@ -35,7 +35,7 @@ final class StationRepository extends Repository
     {
         return (int)$this->em->createQuery(
             <<<'DQL'
-            SELECT COUNT(s.id) FROM App\Entity\Station s WHERE s.is_enabled = 1
+            SELECT COUNT(s.id) FROM App\Entity\Station s WHERE s.is_enabled = true
             DQL
         )->getSingleScalarResult();
     }
@@ -85,7 +85,7 @@ final class StationRepository extends Repository
     {
         return $this->em->createQuery(
             <<<DQL
-            SELECT s FROM App\Entity\Station s WHERE s.is_enabled = 1
+            SELECT s FROM App\Entity\Station s WHERE s.is_enabled = true
             DQL
         )->toIterable();
     }

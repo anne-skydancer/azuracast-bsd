@@ -27,7 +27,7 @@ use const PASSWORD_ARGON2ID;
     ),
     ORM\Entity,
     ORM\Table(name: 'station_streamers'),
-    ORM\UniqueConstraint(name: 'username_unique_idx', columns: ['station_id', 'streamer_username']),
+    ORM\UniqueConstraint(name: 'station_streamers_username_unique_idx', columns: ['station_id', 'streamer_username']),
     ORM\HasLifecycleCallbacks,
     UniqueEntity(fields: ['station', 'streamer_username']),
     Attributes\Auditable

@@ -1,42 +1,7 @@
 #!/bin/sh
-#
-# freebsd/install.sh
-#
-# Guided installer for azuracast-bsd on a FreeBSD host. Run AS ROOT on
-# the HOST (not inside a jail); it creates/provisions the jail(s) and
-# drives the per-component scripts in this tree in the right order,
-# pausing for confirmation at each stage so you can inspect or bail.
-#
-# Default: integrated, with required state and database inside one jail.
-# Two topologies:
-#
-#   --mode distributed   The reference deployment: a `mariadb` jail, a
-#                        `webapp` jail (nginx/php/engine/etc.), and one
-#                        Icecast jail per station (those remain a
-#                        manual, per-station template -- see
-#                        freebsd/icecast/README.md -- because they are
-#                        typically pre-existing jails this installer
-#                        must not reshape). Battle-tested layout.
-#
-#   --mode integrated    Everything -- MariaDB, the web stack, the
-#                        streaming engine, AND Icecast -- inside ONE
-#                        jail. Simpler to run, no cross-jail mounts or
-#                        remote supervisord; the trade is no
-#                        per-component blast-radius isolation. (For
-#                        future reference: the planned Linux/Docker
-#                        sister project maps to this topology only.)
-#
-# Prerequisites either way:
-#   - Edit freebsd/env.conf FIRST (every IP/path/hostname; shipped
-#     values are IETF documentation placeholders and will not work).
-#   - A vm-public style bridge for jail VNET interfaces (see env.conf).
-#
-# What this script does NOT do:
-#   - Touch per-station Icecast jails (distributed mode) beyond printing
-#     the pointer to freebsd/icecast/README.md.
-#   - Configure your router/firewall, DNS, or ACME certificates.
-#   - Anything without asking first.
-
+# Guided HOST administrator installer for one self-contained FreeBSD jail.
+# PostgreSQL is the only supported database; required state is jail-local.
+# This privileged installer is not run by the qualification harness.
 set -eu
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
@@ -45,7 +10,7 @@ REPO_DIR=$(CDPATH= cd -- "${SCRIPT_DIR}/.." && pwd)
 MODE="integrated"
 
 usage() {
-    sed -n '2,40p' "$0" | sed 's/^# \{0,1\}//'
+    echo "Usage: $0 [--mode integrated]"
     exit "${1:-0}"
 }
 
@@ -57,6 +22,8 @@ while [ $# -gt 0 ]; do
         *) echo "Unknown argument: $1" >&2; usage 1 ;;
     esac
 done
+
+[ "$MODE" = integrated ] || { echo "Only the integrated PostgreSQL topology is supported." >&2; exit 1; }
 
 # --- helpers ---------------------------------------------------------------
 
@@ -124,8 +91,7 @@ in_jail_sh() {
 # they are guaranteed unroutable and mean env.conf was never edited.
 case "$MODE" in
     integrated) _install_ip="$INTEGRATED_JAIL_IP" ;;
-    distributed) _install_ip="${MARIADB_JAIL_IP}${WEBAPP_JAIL_IP}" ;;
-    *) die "--mode must be 'distributed' or 'integrated'." ;;
+    *) die "--mode must be 'integrated'." ;;
 esac
 case "$_install_ip" in
     *192.0.2.*)
@@ -133,7 +99,7 @@ case "$_install_ip" in
        Edit that mode's jail/network settings before installing." ;;
 esac
 
-case "$MODE" in distributed|integrated) : ;; *) die "--mode must be 'distributed' or 'integrated'." ;; esac
+case "$MODE" in integrated) : ;; *) die "--mode must be 'integrated'." ;; esac
 
 msg "Mode: ${MODE}"
 
@@ -226,7 +192,7 @@ provision_webapp_stack() {
     # provision_webapp_stack <jail-name> -- freebsd/webapp/README.md's
     # setup order, steps 1-7, executed instead of narrated. Works for
     # both topologies (in integrated mode the same jail also gets
-    # MariaDB/Icecast via provision_integrated_extras).
+    # PostgreSQL/Icecast via provision_integrated_extras).
     _j="$1"
     _setup="/tmp/azuracast-setup"
 
@@ -306,46 +272,6 @@ build_engine() {
 
 # --- distributed mode --------------------------------------------------------
 
-install_distributed() {
-    msg "Rendering jail stanzas from env.conf"
-    sh "${SCRIPT_DIR}/generate-jail-conf.sh"
-    install_stanza mariadb
-    install_stanza webapp
-
-    ensure_rootfs "${MARIADB_JAIL_PATH}" "${MARIADB_JAIL_NAME}"
-    ensure_rootfs "${WEBAPP_JAIL_PATH}" "${WEBAPP_JAIL_NAME}"
-
-    confirm "Start jails '${MARIADB_JAIL_NAME}' and '${WEBAPP_JAIL_NAME}' now?"
-    start_jail "${MARIADB_JAIL_NAME}"
-    start_jail "${WEBAPP_JAIL_NAME}"
-
-    msg "Provisioning the ${MARIADB_JAIL_NAME} jail"
-    copy_setup_tree "${MARIADB_JAIL_PATH}"
-    in_jail_sh "${MARIADB_JAIL_NAME}" "sh /tmp/azuracast-setup/mariadb/00-install.sh"
-    DB_PASS=$(ask_secret "Choose the AzuraCast database password (you will enter the SAME one again in the DB-config step)")
-    in_jail_sh "${MARIADB_JAIL_NAME}" "export AZURACAST_DB_PASSWORD='${DB_PASS}'; sh /tmp/azuracast-setup/mariadb/10-provision-db.sh"
-
-    msg "Provisioning the ${WEBAPP_JAIL_NAME} jail"
-    copy_setup_tree "${WEBAPP_JAIL_PATH}"
-    provision_webapp_stack "${WEBAPP_JAIL_NAME}"
-    deploy_app "${WEBAPP_JAIL_NAME}"
-
-    msg "Database connection config (interactive -- when asked, the default topology answers are correct; use the password you set above)"
-    in_jail "${WEBAPP_JAIL_NAME}" /bin/sh -c "export AZURACAST_PATH=/var/azuracast/www; sh /var/azuracast/www/freebsd/webapp/configure-db.sh --distributed"
-
-    build_engine "${WEBAPP_JAIL_NAME}"
-
-    confirm "Start AzuraCast (service azuracast start in ${WEBAPP_JAIL_NAME})?"
-    in_jail "${WEBAPP_JAIL_NAME}" service azuracast start
-
-    msg "Distributed install complete."
-    note "Web UI: http://${WEBAPP_JAIL_IP}/ (create your admin account there)."
-    note ""
-    note "Per-station Icecast jails are deliberately NOT touched by this installer:"
-    note "follow freebsd/icecast/README.md (steps 1-10, including the watchdog,"
-    note "the ACME cert nullfs mount, and the station fallback file) for each one."
-}
-
 # --- integrated mode ----------------------------------------------------------
 
 install_integrated() {
@@ -363,18 +289,16 @@ install_integrated() {
 
     provision_webapp_stack "$_j"
 
-    msg "[${_j}] installing MariaDB (local, loopback-only) + Icecast"
-    in_jail_sh "$_j" "pkg install -y mariadb118-server icecast mime-support
-        sysrc mysql_enable=YES
+    msg "[${_j}] installing PostgreSQL (local, loopback-only) + Icecast"
+    in_jail_sh "$_j" "pkg install -y postgresql18-server postgresql18-client icecast mime-support
+        sysrc postgresql_enable=YES
         # Order the co-located database before AzuraCast at jail boot.
-        sed -i '' 's/^# REQUIRE: DAEMON NETWORKING valkey$/# REQUIRE: DAEMON NETWORKING valkey mysql/' /usr/local/etc/rc.d/azuracast
-        mkdir -p /usr/local/etc/mysql/conf.d
-        cp /tmp/azuracast-setup/integrated/my.cnf /usr/local/etc/mysql/conf.d/azuracast.cnf
+        sed -i '' 's/^# REQUIRE: DAEMON NETWORKING valkey$/# REQUIRE: DAEMON NETWORKING valkey postgresql/' /usr/local/etc/rc.d/azuracast
         [ -e /etc/mime.types ] || ln -s /usr/local/etc/mime.types /etc/mime.types"
     in_jail_sh "$_j" "sh /tmp/azuracast-setup/integrated/05-local-storage.sh"
 
     DB_PASS=$(ask_secret "Choose the AzuraCast database password (you will enter the SAME one again in the DB-config step)")
-    in_jail_sh "$_j" "export AZURACAST_DB_PASSWORD='${DB_PASS}'; sh /tmp/azuracast-setup/integrated/10-provision-db-local.sh"
+    printf '%s\n' "$DB_PASS" | in_jail "$_j" /bin/sh -c 'IFS= read -r AZURACAST_DB_PASSWORD; export AZURACAST_DB_PASSWORD; exec sh /tmp/azuracast-setup/integrated/10-provision-db-local.sh'
 
     # In this topology the SAME supervisord runs the station frontend
     # (Icecast) programs too, so widen the include glob that the
@@ -419,8 +343,4 @@ install_integrated() {
 
 # --- go ------------------------------------------------------------------------
 
-if [ "$MODE" = "distributed" ]; then
-    install_distributed
-else
-    install_integrated
-fi
+install_integrated

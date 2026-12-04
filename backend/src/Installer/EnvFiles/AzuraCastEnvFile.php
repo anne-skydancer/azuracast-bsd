@@ -87,7 +87,7 @@ final class AzuraCastEnvFile extends AbstractEnvFile
                     'default' => false,
                 ],
                 Environment::DB_HOST => [
-                    'name' => __('MariaDB Host'),
+                    'name' => __('PostgreSQL Host'),
                     'description' => __(
                         'Do not modify this after installation.',
                     ),
@@ -95,7 +95,7 @@ final class AzuraCastEnvFile extends AbstractEnvFile
                     'required' => true,
                 ],
                 Environment::DB_PORT => [
-                    'name' => __('MariaDB Port'),
+                    'name' => __('PostgreSQL Port'),
                     'description' => __(
                         'Do not modify this after installation.',
                     ),
@@ -103,7 +103,7 @@ final class AzuraCastEnvFile extends AbstractEnvFile
                     'required' => true,
                 ],
                 Environment::DB_USER => [
-                    'name' => __('MariaDB Username'),
+                    'name' => __('PostgreSQL Username'),
                     'description' => __(
                         'Do not modify this after installation.',
                     ),
@@ -111,7 +111,7 @@ final class AzuraCastEnvFile extends AbstractEnvFile
                     'required' => true,
                 ],
                 Environment::DB_PASSWORD => [
-                    'name' => __('MariaDB Password'),
+                    'name' => __('PostgreSQL Password'),
                     'description' => __(
                         'Do not modify this after installation.',
                     ),
@@ -119,52 +119,12 @@ final class AzuraCastEnvFile extends AbstractEnvFile
                     'required' => true,
                 ],
                 Environment::DB_NAME => [
-                    'name' => __('MariaDB Database Name'),
+                    'name' => __('PostgreSQL Database Name'),
                     'description' => __(
                         'Do not modify this after installation.',
                     ),
                     'default' => $dbSettings['dbname'],
                     'required' => true,
-                ],
-                'MYSQL_RANDOM_ROOT_PASSWORD' => [
-                    'name' => __('Auto-generate Random MariaDB Root Password'),
-                    'description' => __(
-                        'Do not modify this after installation.',
-                    ),
-                ],
-                'MYSQL_ROOT_PASSWORD' => [
-                    'name' => __('MariaDB Root Password'),
-                    'description' => __(
-                        'Do not modify this after installation.',
-                    ),
-                ],
-                'MYSQL_SLOW_QUERY_LOG' => [
-                    'name' => __('Enable MariaDB Slow Query Log'),
-                    'description' => __(
-                        'Log slower queries to diagnose possible database issues. Only turn this on if needed.',
-                    ),
-                    'default' => 0,
-                ],
-                'MYSQL_MAX_CONNECTIONS' => [
-                    'name' => __('MariaDB Maximum Connections'),
-                    'description' => __(
-                        'Set the amount of allowed connections to the database. This value should be increased if you are seeing the "Too many connections" error in the logs.',
-                    ),
-                    'default' => 100,
-                ],
-                'MYSQL_INNODB_BUFFER_POOL_SIZE' => [
-                    'name' => __('MariaDB InnoDB Buffer Pool Size'),
-                    'description' => __(
-                        'The InnoDB buffer pool size controls how much data & indexes are kept in memory. Making sure that this value is as large as possible reduces the amount of disk IO.',
-                    ),
-                    'default' => '128M',
-                ],
-                'MYSQL_INNODB_LOG_FILE_SIZE' => [
-                    'name' => __('MariaDB InnoDB Log File Size'),
-                    'description' => __(
-                        'The InnoDB log file is used to achieve data durability in case of crashes or unexpected shutoffs and to allow the DB to better optimize IO for write operations.',
-                    ),
-                    'default' => '16M',
                 ],
                 Environment::ENABLE_REDIS => [
                     'name' => __('Enable Redis'),

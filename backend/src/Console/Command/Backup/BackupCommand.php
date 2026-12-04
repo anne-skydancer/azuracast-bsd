@@ -129,19 +129,20 @@ final class BackupCommand extends AbstractDatabaseCommand
         }
 
         try {
-            // Back up MariaDB
-            $io->section(__('Backing up MariaDB...'));
+            // Back up PostgreSQL
+            $io->section(__('Backing up PostgreSQL...'));
 
             $pathDbDump = self::DB_BACKUP_PATH;
-            $tmpDirMariadb = dirname($pathDbDump);
+            $tmpDirPostgres = dirname($pathDbDump);
 
-            $fsUtils->mkdir($tmpDirMariadb);
+            $fsUtils->mkdir($tmpDirPostgres, 0o700);
+            $fsUtils->chmod($tmpDirPostgres, 0o700);
             $this->dumpDatabase($io, $pathDbDump);
 
             $filesToBackup[] = $pathDbDump;
 
             $tempFilesToCleanup[] = $pathDbDump;
-            $tempFilesToCleanup[] = $tmpDirMariadb;
+            $tempFilesToCleanup[] = $tmpDirPostgres;
 
             $io->newLine();
 

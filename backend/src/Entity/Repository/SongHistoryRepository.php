@@ -44,7 +44,7 @@ final class SongHistoryRepository extends AbstractStationBasedRepository
                 SELECT sh FROM App\Entity\SongHistory sh
                 LEFT JOIN sh.media sm
                 WHERE sh.station = :station
-                AND sh.is_visible = 1
+                AND sh.is_visible = true
                 ORDER BY sh.id DESC
             DQL
         )->setParameter('station', $station)

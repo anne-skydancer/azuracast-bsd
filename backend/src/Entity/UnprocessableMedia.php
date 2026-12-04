@@ -11,7 +11,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[
     ORM\Entity,
     ORM\Table(name: 'unprocessable_media'),
-    ORM\UniqueConstraint(name: 'path_unique_idx', columns: ['path', 'storage_location_id'])
+    ORM\UniqueConstraint(name: 'unprocessable_media_path_unique_idx', columns: ['path', 'storage_location_id'])
 ]
 final class UnprocessableMedia implements PathAwareInterface, IdentifiableEntityInterface
 {

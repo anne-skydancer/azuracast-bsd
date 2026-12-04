@@ -192,7 +192,7 @@ final class PlaylistsController extends AbstractScheduledEntityController
                 SELECT ssc, sp
                 FROM App\Entity\StationSchedule ssc
                 JOIN ssc.playlist sp
-                WHERE sp.station = :station AND sp.is_jingle = 0 AND sp.is_enabled = 1
+                WHERE sp.station = :station AND sp.is_jingle = false AND sp.is_enabled = true
             DQL
         )->setParameter('station', $station)
             ->execute();

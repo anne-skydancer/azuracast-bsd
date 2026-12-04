@@ -3,7 +3,7 @@
 # freebsd/webapp/rc.d/azuracast
 #
 # PROVIDE: azuracast
-# REQUIRE: DAEMON NETWORKING valkey
+# REQUIRE: DAEMON NETWORKING valkey postgresql
 # KEYWORD: shutdown
 #
 # Install to /usr/local/etc/rc.d/azuracast (mode 0555) and enable with:
@@ -19,8 +19,7 @@
 # already (see the ordering note at the top of that file) — so this
 # script only needs to replicate the two steps that MUST happen before
 # supervisord starts anything at all:
-#   1. Wait for MariaDB (MARIADB_JAIL_IP:MARIADB_PORT in freebsd/env.conf,
-#      separate jail) to accept TCP connections — same purpose as Docker's
+#   1. Wait for PostgreSQL (configured local host/port) to accept TCP connections — same purpose as Docker's
 #      `uptime_wait db`.
 #   2. Run one-time setup / schema migrations — same purpose as
 #      Docker's `azuracast_cli azuracast:setup --init`.
@@ -33,15 +32,15 @@
 # so set this to wherever `backend/bin/console` actually lives on this
 # jail before enabling the service, e.g. via /etc/rc.conf.d/azuracast:
 #   azuracast_path="/var/azuracast/www"
-#   azuracast_db_host="<value of MARIADB_JAIL_IP in freebsd/env.conf>"
+#   azuracast_db_host="<value of POSTGRES_HOST in freebsd/env.conf>"
 #
 # azuracast_db_host defaults to jail-local loopback. Distributed installs set it via
 # /etc/rc.conf.d/azuracast (or `sysrc azuracast_db_host=...`) — this rc.d
 # script runs standalone at jail boot, independent of the git checkout, so
 # it cannot source freebsd/env.conf itself. Set it to this deployment's
-# mariadb jail address (see MARIADB_JAIL_IP in freebsd/env.conf).
+# local PostgreSQL address (see POSTGRES_HOST in freebsd/env.conf).
 # No external database address is needed for the default integrated install.
-#   azuracast_db_port="3306"
+#   azuracast_db_port="5432"
 
 . /etc/rc.subr
 
@@ -58,7 +57,7 @@ load_rc_config "$name"
 # those all resolve into an unprepared tree. See INSTALL.md step 5.
 : ${azuracast_path:="/var/azuracast/www"}
 : ${azuracast_db_host:="127.0.0.1"}
-: ${azuracast_db_port:="3306"}
+: ${azuracast_db_port:="5432"}
 : ${azuracast_db_wait_timeout:="120"}
 
 # NOT named azuracast_user: rc.subr(8) reserves every "${name}_user" as
@@ -105,7 +104,7 @@ status_cmd="azuracast_status"
 azuracast_wait_for_db()
 {
     if [ -z "${azuracast_db_host}" ]; then
-        err 1 "azuracast_db_host must be set via sysrc (e.g. sysrc azuracast_db_host=<mariadb jail IP>)"
+        err 1 "azuracast_db_host must be set via sysrc (e.g. sysrc azuracast_db_host=<local PostgreSQL IP>)"
     fi
 
     echo "Waiting for MariaDB at ${azuracast_db_host}:${azuracast_db_port}..."

@@ -72,7 +72,7 @@ final class BestAndWorstAction extends AbstractReportAction
             ->andWhere('sh.timestamp_start <= :end AND sh.timestamp_end >= :start')
             ->setParameter('start', $dateRange->start)
             ->setParameter('end', $dateRange->end)
-            ->andWhere('sh.is_visible = 1')
+            ->andWhere('sh.is_visible = true')
             ->andWhere('sh.listeners_start IS NOT NULL')
             ->andWhere('sh.timestamp_end IS NOT NULL')
             ->setMaxResults(5);
@@ -116,7 +116,7 @@ final class BestAndWorstAction extends AbstractReportAction
                 SELECT sh.song_id, sh.text, sh.artist, sh.title, COUNT(sh.id) AS records
                 FROM App\Entity\SongHistory sh
                 WHERE sh.station = :station 
-                AND sh.is_visible = 1
+                AND sh.is_visible = true
                 AND sh.timestamp_start <= :end
                 AND sh.timestamp_end >= :start
                 GROUP BY sh.song_id

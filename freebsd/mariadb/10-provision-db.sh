@@ -52,6 +52,8 @@
 # Whatever you pick here MUST match MYSQL_DATABASE/MYSQL_USER in the webapp
 # jail's .env/azuracast.env exactly.
 
+echo "Retired: MariaDB is not a supported production backend; use integrated PostgreSQL." >&2
+exit 1
 set -e
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)

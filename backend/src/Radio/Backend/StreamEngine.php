@@ -392,7 +392,7 @@ final class StreamEngine extends AbstractLocalAdapter implements BackendInterfac
      */
     public function getBinary(): string
     {
-        return '/usr/local/bin/azuracast-engine';
+        return $this->environment->getEngineBinary();
     }
 
     public function getVersion(): ?string

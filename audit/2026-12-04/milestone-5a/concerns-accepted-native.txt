@@ -1,0 +1,4 @@
+{"concern":"queue_claim_window","first":1,"second":1,"same_unclaimed_row":true,"limit":"Two real repository reads before postAnnotation; demonstrates claim window, not a simultaneous HTTP race"}
+{"concern":"feedback_retry","first":true,"repeat":"Song is not different from current song.","history_count":1,"limit":"Actual command\/repositories on unchanged accepted source; HTTP event-id handling remains a source observation"}
+{"concern":"foreign_feedback_identifiers","result":true,"station_a_current_history_station":2,"station_a_id":1,"station_b_id":2,"limit":"Authenticated command boundary; not an HTTP exploit demonstration"}
+{"concern":"persisted_cross_station_link","row":{"id":1,"current_song_id":2,"history_station_id":2}}

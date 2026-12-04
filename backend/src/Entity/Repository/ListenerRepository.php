@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace App\Entity\Repository;
 
 use App\Container\LoggerAwareTrait;
-use App\Doctrine\Platform\MariaDbPlatform;
+use App\Doctrine\Platform\PostgresPlatform;
+use App\Doctrine\PostgresIngest;
 use App\Doctrine\ReloadableEntityManagerInterface;
 use App\Doctrine\Repository;
 use App\Entity\Listener;
@@ -13,14 +14,11 @@ use App\Entity\Station;
 use App\Entity\Traits\TruncateStrings;
 use App\Service\DeviceDetector;
 use App\Service\IpGeolocation;
-use App\Utilities\File;
 use App\Utilities\Time;
 use DateTimeImmutable;
 use DI\Attribute\Inject;
 use Doctrine\DBAL\Connection;
-use League\Csv\Writer;
 use NowPlaying\Result\Client;
-use Symfony\Component\Filesystem\Filesystem;
 use Throwable;
 
 /**
@@ -159,74 +157,15 @@ final class ListenerRepository extends Repository
         array &$clients,
         array &$existingClients
     ): void {
-        $tempCsvPath = File::generateTempPath('mariadb_listeners.csv');
-        new Filesystem()->chmod($tempCsvPath, 0o777);
-
-        $csv = Writer::from($tempCsvPath);
-        $csv->setEscape('');
-        $csv->addFormatter(function ($row) {
-            return array_map(function ($col) {
-                if (null === $col) {
-                    return '\N';
-                }
-
-                return is_string($col)
-                    ? str_replace('"', '""', $col)
-                    : $col;
-            }, $row);
-        });
-
-        $csvColumns = null;
-        $now = Time::nowUtc()->format(MariaDbPlatform::DB_DATETIME_FORMAT);
-
+        $now = Time::nowUtc()->format(PostgresPlatform::DB_DATETIME_FORMAT);
         foreach ($clients as $client) {
             $identifier = Listener::calculateListenerHash($client);
-
-            // Check for an existing record for this client.
             if (isset($existingClients[$identifier])) {
                 unset($existingClients[$identifier]);
-            } else {
-                // Create a new record.
-                $record = $this->batchAddRow($station, $client, $now);
-
-                if (null === $csvColumns) {
-                    $csvColumns = array_keys($record);
-                }
-
-                $csv->insertOne($record);
+                continue;
             }
-        }
-
-        if (null === $csvColumns) {
-            @unlink($tempCsvPath);
-            return;
-        }
-
-        // Use LOAD DATA INFILE for listener dumps
-        $csvLoadQuery = sprintf(
-            <<<'SQL'
-                LOAD DATA LOCAL INFILE %s IGNORE
-                INTO TABLE %s
-                FIELDS TERMINATED BY ','
-                OPTIONALLY ENCLOSED BY '"'
-                LINES TERMINATED BY '\n'
-                (%s)
-            SQL,
-            $this->conn->quote($tempCsvPath),
-            $this->conn->quoteSingleIdentifier($this->tableName),
-            implode(
-                ',',
-                array_map(
-                    fn($col) => $this->conn->quoteSingleIdentifier($col),
-                    $csvColumns
-                )
-            )
-        );
-
-        try {
-            $this->conn->executeQuery($csvLoadQuery);
-        } finally {
-            @unlink($tempCsvPath);
+            $record = $this->batchAddRow($station, $client, $now);
+            PostgresIngest::insert($this->conn, $this->tableName, $record, true);
         }
 
         $this->deviceDetector->saveCache();

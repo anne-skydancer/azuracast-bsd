@@ -1,86 +1,45 @@
 #!/bin/sh
-#
-# freebsd/integrated/10-provision-db-local.sh
-#
-# One-time database provisioning for the INTEGRATED (all-in-one-jail)
-# topology -- the local counterpart of freebsd/mariadb/10-provision-db.sh
-# (which is for the distributed topology and scopes its grants to the
-# separate webapp jail's addresses). Run INSIDE the integrated jail, after
-# MariaDB is installed and freebsd/integrated/my.cnf is in place
-# (freebsd/install.sh drives all of this for you).
-#
-# Grants are scoped to localhost/loopback ONLY -- matching my.cnf's
-# loopback-only bind-address. No network-scoped or '%' grant exists in
-# this topology at all.
-#
-# Set the password via environment (never hardcoded):
-#   export AZURACAST_DB_PASSWORD='something-strong-and-unique'
-#   sh freebsd/integrated/10-provision-db-local.sh
-#
-# Optional overrides (must then match MYSQL_DATABASE/MYSQL_USER in
-# azuracast.env exactly):
-#   export AZURACAST_DB_NAME='...'   # default: azuracast
-#   export AZURACAST_DB_USER='...'   # default: azuracast
-
-set -e
-
-DB_NAME="${AZURACAST_DB_NAME:-azuracast}"
-DB_USER="${AZURACAST_DB_USER:-azuracast}"
-DB_PASSWORD="${AZURACAST_DB_PASSWORD:-CHANGE_ME_SET_VIA_ENV}"
-
-if [ "$DB_PASSWORD" = "CHANGE_ME_SET_VIA_ENV" ]; then
-    echo "ERROR: AZURACAST_DB_PASSWORD is not set." >&2
-    echo "Set it before running this script, e.g.:" >&2
-    echo "  export AZURACAST_DB_PASSWORD='your-strong-password-here'" >&2
+# Administrator-only, first-time integrated PostgreSQL provisioning.
+# Never run by the unprivileged qualification suite. Existing databases are not migrated.
+set -eu
+[ "$(id -u)" = 0 ] || { echo "Administrator setup is required." >&2; exit 1; }
+: "${AZURACAST_DB_NAME:=azuracast}"
+: "${AZURACAST_DB_USER:=azuracast}"
+: "${AZURACAST_DB_PASSWORD:?Set a database password through the environment}"
+: "${POSTGRES_PORT:=5432}"
+case "$POSTGRES_PORT" in *[!0-9]*|'') echo "Invalid PostgreSQL port" >&2; exit 1;; esac
+[ "$POSTGRES_PORT" -ge 1 ] && [ "$POSTGRES_PORT" -le 65535 ] || exit 1
+export AZURACAST_DB_NAME AZURACAST_DB_USER AZURACAST_DB_PASSWORD
+# FreeBSD postgresql18-server's native rc defaults. No external pool is required.
+: "${POSTGRES_DATA:=/var/db/postgres/data18}"
+case "$POSTGRES_DATA" in /*) :;; *) echo "POSTGRES_DATA must be absolute" >&2; exit 1;; esac
+[ ! -e "$POSTGRES_DATA/PG_VERSION" ] || {
+    echo "Existing PostgreSQL cluster: provision explicitly after reviewing its configuration; refusing automatic changes." >&2
     exit 1
-fi
-
-# --- Initialize data directory if needed -----------------------------------
-if [ ! -d /var/db/mysql/mysql ]; then
-    echo "Initializing MariaDB data directory..."
-    /usr/local/bin/mariadb-install-db \
-        --user=mysql \
-        --datadir=/var/db/mysql
-fi
-
-# --- Start MariaDB and wait for it to accept connections -------------------
-service mysql-server start || true
-
-echo "Waiting for MariaDB to become available..."
-i=0
-while ! mysqladmin ping --silent >/dev/null 2>&1; do
-    i=$((i + 1))
-    if [ "$i" -ge 60 ]; then
-        echo "ERROR: MariaDB did not come up within 60 seconds." >&2
-        exit 1
-    fi
-    sleep 1
-done
-
-# --- Create database, user, and loopback-scoped grants ---------------------
-# Three host forms for one logical local user: 'localhost' (unix socket /
-# name resolution), '127.0.0.1' (explicit IPv4 loopback -- what
-# azuracast.env's MYSQL_HOST uses in this topology), and '::1' (IPv6
-# loopback, since my.cnf binds it too).
-mysql -u root <<SQL
-CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\`
-    DEFAULT CHARACTER SET utf8mb4
-    DEFAULT COLLATE utf8mb4_general_ci;
-
-CREATE USER IF NOT EXISTS '${DB_USER}'@'localhost' IDENTIFIED BY '${DB_PASSWORD}';
-ALTER USER '${DB_USER}'@'localhost' IDENTIFIED BY '${DB_PASSWORD}';
-GRANT ALL PRIVILEGES ON \`${DB_NAME}\`.* TO '${DB_USER}'@'localhost';
-
-CREATE USER IF NOT EXISTS '${DB_USER}'@'127.0.0.1' IDENTIFIED BY '${DB_PASSWORD}';
-ALTER USER '${DB_USER}'@'127.0.0.1' IDENTIFIED BY '${DB_PASSWORD}';
-GRANT ALL PRIVILEGES ON \`${DB_NAME}\`.* TO '${DB_USER}'@'127.0.0.1';
-
-CREATE USER IF NOT EXISTS '${DB_USER}'@'::1' IDENTIFIED BY '${DB_PASSWORD}';
-ALTER USER '${DB_USER}'@'::1' IDENTIFIED BY '${DB_PASSWORD}';
-GRANT ALL PRIVILEGES ON \`${DB_NAME}\`.* TO '${DB_USER}'@'::1';
-
-FLUSH PRIVILEGES;
+}
+sysrc postgresql_enable=YES postgresql_data="$POSTGRES_DATA"
+service postgresql initdb
+cat >> "$POSTGRES_DATA/postgresql.conf" <<EOF
+# AzuraCast integrated jail: local connections only.
+listen_addresses = '127.0.0.1'
+port = $POSTGRES_PORT
+password_encryption = 'scram-sha-256'
+EOF
+cat > "$POSTGRES_DATA/pg_hba.conf" <<'EOF'
+local all all peer
+host all all 127.0.0.1/32 scram-sha-256
+EOF
+chown postgres:postgres "$POSTGRES_DATA/pg_hba.conf"
+chmod 600 "$POSTGRES_DATA/pg_hba.conf"
+service postgresql start
+export PGHOST=/tmp PGPORT="$POSTGRES_PORT"
+# psql obtains secret values from the inherited environment. format quotes literals
+# and identifiers; no password is interpolated into shell commands or SQL text.
+su -m postgres -c '/usr/local/bin/psql -X --set=ON_ERROR_STOP=1 --username=postgres --dbname=postgres' <<'SQL'
+\getenv db_name AZURACAST_DB_NAME
+\getenv db_user AZURACAST_DB_USER
+\getenv db_password AZURACAST_DB_PASSWORD
+SELECT format('CREATE ROLE %I LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD %L', :'db_user', :'db_password') \gexec
+SELECT format('CREATE DATABASE %I OWNER %I ENCODING %L TEMPLATE template0', :'db_name', :'db_user', 'UTF8') \gexec
 SQL
-
-echo "Done. '${DB_USER}' can reach database '${DB_NAME}' from localhost,"
-echo "127.0.0.1, and ::1 only -- no network-scoped grant exists."
+echo 'PostgreSQL application role and empty database created; run application migrations before startup.'
