@@ -23,6 +23,7 @@ use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Http\Message\UriInterface;
 use Supervisor\SupervisorInterface;
 use Symfony\Component\Process\Process;
+use Throwable;
 
 /**
  * Adapter for the new Rust-based AzuraCast Engine, which replaces Liquidsoap's telnet API
@@ -283,6 +284,7 @@ final class StreamEngine extends AbstractLocalAdapter implements BackendInterfac
             'base_url = ' . self::tomlString($callbackBaseUrl),
             'api_key = ' . self::tomlString($apiKey),
             'station_id = ' . $station->id,
+            'feedback_spool_dir = ' . self::tomlString($station->getRadioTempDir() . '/feedback'),
             '',
             '[paths]',
             'log_file = ' . self::tomlString($logPath),
@@ -517,6 +519,24 @@ final class StreamEngine extends AbstractLocalAdapter implements BackendInterfac
             ->withPath($baseUrl->getPath() . CustomUrls::getWebDjUrl($station) . $djMount);
     }
 
+    /** Process liveness and control readiness are separate from audible output. */
+    public function isReady(Station $station): bool
+    {
+        try {
+            $uri = $this->environment->getLocalUri()->withPort($this->getHttpApiPort($station))
+                ->withPath('/queue/requests/empty');
+            $response = $this->httpClient->request('GET', $uri, [
+                'headers' => [self::AUTH_HEADER => $station->adapter_api_key],
+                'connect_timeout' => 1,
+                'timeout' => 1,
+            ]);
+            $body = json_decode((string)$response->getBody(), true);
+            return is_array($body) && isset($body['empty']);
+        } catch (Throwable) {
+            return false;
+        }
+    }
+
     public function verifyConfig(string $config): void
     {
         $binary = $this->getBinary();
@@ -531,7 +551,7 @@ final class StreamEngine extends AbstractLocalAdapter implements BackendInterfac
         $process->run();
 
         if (0 !== $process->getExitCode()) {
-            throw new LogicException($process->getOutput());
+            throw new LogicException(trim($process->getErrorOutput() . PHP_EOL . $process->getOutput()));
         }
     }
 

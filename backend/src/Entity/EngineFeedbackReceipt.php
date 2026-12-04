@@ -7,6 +7,8 @@ namespace App\Entity;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity, ORM\Table(name: 'engine_feedback_receipt'), ORM\Index(name: 'idx_feedback_history', columns: ['history_id'])]
+#[ORM\Index(name: 'idx_feedback_expiry', columns: ['station_id', 'expires_at_ms'])]
+#[ORM\UniqueConstraint(name: 'uniq_feedback_queue', columns: ['queue_id'])]
 final class EngineFeedbackReceipt
 {
     #[ORM\Id, ORM\ManyToOne, ORM\JoinColumn(name: 'station_id', nullable: false, onDelete: 'CASCADE')]
@@ -20,6 +22,12 @@ final class EngineFeedbackReceipt
 
     #[ORM\ManyToOne, ORM\JoinColumn(name: 'history_id', nullable: true, onDelete: 'SET NULL')]
     public ?SongHistory $history;
+
+    #[ORM\ManyToOne, ORM\JoinColumn(name: 'queue_id', nullable: true, onDelete: 'SET NULL')]
+    public ?StationQueue $queue = null;
+
+    #[ORM\Column(type: 'bigint', nullable: true)]
+    public ?int $expires_at_ms = null;
 
     #[ORM\Column(type: 'datetime_immutable')]
     public \DateTimeImmutable $acknowledged_at;

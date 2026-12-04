@@ -48,6 +48,12 @@ final class Station implements Stringable, IdentifiableEntityInterface
     use Traits\TruncateStrings;
     use Traits\ValidateMaxBitrate;
 
+    #[ORM\Column(length: 96, nullable: true), Serializer\Ignore]
+    public ?string $engine_instance = null;
+
+    #[ORM\Column(type: 'bigint', options: ['default' => 0]), Serializer\Ignore]
+    public int $engine_feedback_cutoff_ms = 0;
+
     public const string PLAYLISTS_DIR = 'playlists';
     public const string CONFIG_DIR = 'config';
     public const string TEMP_DIR = 'temp';

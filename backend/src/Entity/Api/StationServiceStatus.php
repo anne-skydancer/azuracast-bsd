@@ -17,7 +17,9 @@ final readonly class StationServiceStatus
         #[OA\Property(example: true)]
         public bool $backendRunning,
         #[OA\Property(example: true)]
-        public bool $frontendRunning
+        public bool $frontendRunning,
+        #[OA\Property(example: true)]
+        public ?bool $backendReady = null
     ) {
     }
 }

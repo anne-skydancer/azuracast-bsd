@@ -85,6 +85,8 @@ pub struct ControlApiConfig {
 
 #[derive(Debug, Deserialize, Clone)]
 pub struct CallbacksConfig {
+    #[serde(default)]
+    pub feedback_spool_dir: Option<String>,
     pub base_url: String,
     pub api_key: String,
     pub station_id: i64,

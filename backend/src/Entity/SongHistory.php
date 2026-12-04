@@ -121,11 +121,12 @@ final class SongHistory implements
 
     public function __construct(
         Station $station,
-        SongInterface $song
+        SongInterface $song,
+        ?DateTimeImmutable $started = null
     ) {
         $this->setSong($song);
         $this->station = $station;
-        $this->timestamp_start = Time::nowUtc();
+        $this->timestamp_start = $started ?? Time::nowUtc();
     }
 
     public function addDeltaPoint(int $deltaPoint): void
@@ -215,9 +216,9 @@ final class SongHistory implements
         return (string)(new Song($this));
     }
 
-    public static function fromQueue(StationQueue $queue): self
+    public static function fromQueue(StationQueue $queue, ?DateTimeImmutable $started = null): self
     {
-        $sh = new self($queue->station, $queue);
+        $sh = new self($queue->station, $queue, $started);
         $sh->media = $queue->media;
         $sh->request = $queue->request;
         $sh->playlist = $queue->playlist;

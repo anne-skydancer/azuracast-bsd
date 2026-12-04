@@ -137,6 +137,9 @@ final class Configuration
             throw new RuntimeException('Station is disabled.');
         }
 
+        // Validate before replacing any working adapter/supporting configuration.
+        $backend?->verifyConfig($backend->getCurrentConfiguration($station));
+
         // Build and write each adapter's own supervisord config (or remove any stale file for
         // it, if it no longer has a command to run).
         $backendConfigContent = $this->buildAdapterSupervisorConfig($station, $backend);

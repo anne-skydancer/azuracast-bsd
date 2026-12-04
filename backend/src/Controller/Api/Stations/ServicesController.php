@@ -14,6 +14,7 @@ use App\Http\ServerRequest;
 use App\Nginx\Nginx;
 use App\OpenApi;
 use App\Radio\Adapters;
+use App\Radio\Backend\StreamEngine;
 use App\Radio\Configuration;
 use OpenApi\Attributes as OA;
 use Psr\Http\Message\ResponseInterface;
@@ -142,6 +143,7 @@ final class ServicesController
             new StationServiceStatus(
                 backendRunning: null !== $backend && $backend->isRunning($station),
                 frontendRunning: null !== $frontend && $frontend->isRunning($station),
+                backendReady: $backend instanceof StreamEngine ? $backend->isReady($station) : null,
             )
         );
     }
@@ -263,6 +265,7 @@ final class ServicesController
 
             case 'restart':
             default:
+                $backend->verifyConfig($backend->getCurrentConfiguration($station));
                 try {
                     $backend->stop($station);
                 } catch (NotRunningException) {

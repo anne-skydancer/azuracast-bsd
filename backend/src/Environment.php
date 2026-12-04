@@ -226,6 +226,11 @@ final class Environment
         return $this->getParentDirectory() . '/stations';
     }
 
+    public function getIcecastBinary(): string
+    {
+        return Types::string($this->data['ICECAST_BINARY'] ?? null, '/usr/local/bin/icecast', true);
+    }
+
     public function getEngineBinary(): string
     {
         return Types::string($this->data['ENGINE_BINARY'] ?? null, '/usr/local/bin/azuracast-engine', true);

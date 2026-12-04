@@ -19,6 +19,7 @@ use App\Entity\Station;
 use App\Entity\StationQueue;
 use App\Http\Router;
 use App\Radio\Adapters;
+use App\Radio\Enums\BackendAdapters;
 use Exception;
 use GuzzleHttp\Psr7\Uri;
 use NowPlaying\Result\Result;
@@ -62,7 +63,9 @@ final class NowPlayingApiGenerator
         if ($updateSongFromNowPlaying) {
             $np->is_online = $npResult->meta->online;
         } else {
-            $np->is_online = $this->adapters->getBackendAdapter($station)?->isRunning($station) ?? false;
+            $np->is_online = $station->backend_type === BackendAdapters::StreamEngine
+                ? $npResult->meta->online
+                : ($this->adapters->getBackendAdapter($station)?->isRunning($station) ?? false);
         }
 
         $np->station = $this->stationApiGenerator->__invoke($station, $baseUri);

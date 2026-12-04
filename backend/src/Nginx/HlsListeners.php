@@ -7,6 +7,7 @@ namespace App\Nginx;
 use App\Container\EntityManagerAwareTrait;
 use App\Container\LoggerAwareTrait;
 use App\Entity\Station;
+use App\Radio\Enums\BackendAdapters;
 use JsonException;
 use NowPlaying\Result\Client;
 use NowPlaying\Result\Result;
@@ -33,6 +34,17 @@ final class HlsListeners
 
         $thresholdSecs = $station->backend_config->hls_segment_length * 2;
         $timestamp = time() - $thresholdSecs;
+
+        // Native HLS output can be live before the first nginx listener log.
+        if ($station->backend_type === BackendAdapters::StreamEngine) {
+            foreach ($hlsStreams as $stream) {
+                $playlist = $station->getRadioHlsDir() . '/' . $stream->name . '.m3u8';
+                if (is_file($playlist) && filemtime($playlist) >= $timestamp) {
+                    $np->meta->online = true;
+                    break;
+                }
+            }
+        }
 
         $hlsLogFile = ConfigWriter::getHlsLogFile($station);
         $hlsLogBackup = $hlsLogFile . '.1';

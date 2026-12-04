@@ -20,7 +20,12 @@ final class NextSongCommand extends AbstractCommand
         array $payload = []
     ): array {
         return [
-            'uri' => $this->annotations->annotateNextSong($station, $asAutoDj),
+            'uri' => $this->annotations->annotateNextSong(
+                $station,
+                $asAutoDj,
+                (string)($payload['_engine_instance'] ?? ''),
+                (string)($payload['_engine_claim_id'] ?? '')
+            ),
         ];
     }
 }

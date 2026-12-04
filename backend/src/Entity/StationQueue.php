@@ -11,6 +11,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[
     ORM\Entity,
     ORM\Table(name: 'station_queue'),
+    ORM\UniqueConstraint(name: 'station_queue_engine_claim_unique', columns: ['station_id', 'engine_claim_key']),
     ORM\UniqueConstraint(name: 'station_queue_request_unique', columns: ['request_id']),
     ORM\Index(name: 'station_queue_idx_is_played', columns: ['is_played']),
     ORM\Index(name: 'station_queue_idx_timestamp_played', columns: ['timestamp_played']),
@@ -25,6 +26,12 @@ final class StationQueue implements
     use Traits\HasAutoIncrementId;
     use Traits\TruncateInts;
     use Traits\HasSongFields;
+
+    #[ORM\Column(length: 128, nullable: true)]
+    public ?string $engine_claim_key = null;
+
+    #[ORM\Column(length: 200, nullable: true)]
+    public ?string $engine_feedback_key = null;
 
     public const int DAYS_TO_KEEP = 7;
 

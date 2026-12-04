@@ -7,6 +7,7 @@ mod control;
 mod crossfade;
 mod decode;
 mod feedback;
+mod feedback_store;
 mod harbor;
 mod hls;
 mod loudness;
@@ -199,6 +200,16 @@ async fn run(cfg: EngineConfig) -> i32 {
 
     let app = server::build_router(state);
     let callback_client = Arc::new(callbacks::CallbackClient::new(&cfg.callbacks));
+    tokio::select! {
+        biased;
+        () = shutdown_signal() => return 0,
+        result = callback_client.recover_feedback() => {
+            if let Err(error) = result {
+                tracing::error!(%error, "pending feedback recovery failed; refusing a new queue epoch");
+                return 1;
+            }
+        }
+    }
 
     let mut server_task = tokio::spawn(async move { axum::serve(listener, app).await });
 

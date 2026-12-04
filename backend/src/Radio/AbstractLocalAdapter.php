@@ -13,10 +13,12 @@ use App\Exception\Supervisor\AlreadyRunningException;
 use App\Exception\Supervisor\NotRunningException;
 use App\Exception\SupervisorException;
 use App\Http\Router;
+use App\Radio\Backend\BackendInterface;
 use GuzzleHttp\Client;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Supervisor\Exception\Fault;
 use Supervisor\Exception\SupervisorException as SupervisorLibException;
+use Supervisor\ProcessStates;
 use Supervisor\SupervisorInterface;
 use Symfony\Component\Filesystem\Filesystem;
 use Throwable;
@@ -58,6 +60,9 @@ abstract class AbstractLocalAdapter
         }
 
         $newConfig = $this->getCurrentConfiguration($station) ?? '';
+        if ($this instanceof BackendInterface) {
+            $this->verifyConfig($newConfig);
+        }
 
         $fsUtils->dumpFile(
             $configPath,
@@ -145,7 +150,10 @@ abstract class AbstractLocalAdapter
         $programName = $this->getSupervisorFullName($station);
 
         try {
-            return $this->getSupervisor($station)->getProcess($programName)->isRunning();
+            $process = $this->getSupervisor($station)->getProcess($programName);
+            return $process->isRunning()
+                || ($process->getState() === ProcessStates::Starting
+                    && ($process->getPayload()['pid'] ?? 0) > 0);
         } catch (Fault\BadNameException) {
             return false;
         }

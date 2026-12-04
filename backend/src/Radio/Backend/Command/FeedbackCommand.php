@@ -15,7 +15,11 @@ use App\Entity\Station;
 use App\Entity\StationMedia;
 use App\Entity\StationPlaylist;
 use App\Entity\StationQueue;
+use App\Radio\EngineProtocol;
 use App\Utilities\Types;
+use Carbon\CarbonImmutable;
+use DateTimeImmutable;
+use DateTimeZone;
 use RuntimeException;
 
 final class FeedbackCommand extends AbstractCommand
@@ -55,14 +59,20 @@ final class FeedbackCommand extends AbstractCommand
         }
 
         $eventId = (string)($payload['_engine_event_id'] ?? '');
-        unset($payload['_engine_event_id']);
+        $instance = (string)($payload['_engine_instance'] ?? '');
+        unset($payload['_engine_event_id'], $payload['_engine_instance'], $payload['_engine_claim_id']);
         ksort($payload);
         $hash = hash('sha256', json_encode($payload, JSON_THROW_ON_ERROR));
 
-        $this->em->wrapInTransaction(function () use ($station, $payload, $eventId, $hash): void {
+        $this->em->wrapInTransaction(function () use ($station, $payload, $eventId, $hash, $instance): void {
             // Serialize current-song/history changes per station, including retries.
             $this->em->getConnection()->fetchOne('SELECT id FROM station WHERE id = ? FOR UPDATE', [$station->id]);
             $this->em->refresh($station);
+            $issued = EngineProtocol::issuedAt($eventId);
+            $now = EngineProtocol::advanceWindow($station, $this->em->getConnection());
+            if ($issued !== null) {
+                EngineProtocol::validateTime($issued, $station, $now);
+            }
             if ($eventId !== '') {
                 $receipt = $this->em->find(EngineFeedbackReceipt::class, [
                     'station' => $station->id,
@@ -73,6 +83,21 @@ final class FeedbackCommand extends AbstractCommand
                         throw new RuntimeException('Feedback event ID was reused with a different payload.');
                     }
                     return;
+                }
+            }
+            if ($issued === null && $station->engine_instance !== null) {
+                throw new RuntimeException('Unversioned feedback cannot create new receipts for a versioned engine.');
+            }
+            if ($issued !== null) {
+                [, $nonce] = EngineProtocol::instance($instance);
+                if (explode('.', $eventId)[2] !== $nonce) {
+                    throw new RuntimeException('Feedback identity does not match engine instance.');
+                }
+                if (
+                    $station->engine_instance !== null && $station->engine_instance !== $instance
+                    && $issued >= EngineProtocol::instance($station->engine_instance)[0]
+                ) {
+                    throw new RuntimeException('Feedback engine instance has been superseded.');
                 }
             }
             // Normalize the engine's stringly-typed key/value payload into proper JSON types.
@@ -89,11 +114,52 @@ final class FeedbackCommand extends AbstractCommand
                 $payload
             );
 
-            $historyRow = $this->getSongHistory($station, $payload);
+            $queue = !empty($payload['sq_id']) ? $this->em->find(StationQueue::class, (int)$payload['sq_id']) : null;
+            if ($queue !== null && $queue->station->id !== $station->id) {
+                throw new RuntimeException('Queue does not belong to station.');
+            }
+            if (
+                $issued !== null && $queue?->engine_feedback_key !== null
+                && $queue->engine_feedback_key !== $eventId
+            ) {
+                throw new RuntimeException('Queue playback already has a feedback identity.');
+            }
+            if (
+                $issued !== null && $queue !== null
+                && $this->em->getRepository(EngineFeedbackReceipt::class)->findOneBy(['queue' => $queue]) !== null
+            ) {
+                throw new RuntimeException('Queue playback already has a different feedback identity.');
+            }
+            $started = $issued !== null
+                ? CarbonImmutable::createFromTimestampMs(min($issued, $now), 'UTC')
+                : null;
+            $historyRow = $this->getSongHistory($station, $payload, $started, $issued !== null);
             $this->em->persist($historyRow);
-            $this->historyRepo->changeCurrentSong($station, $historyRow);
+            if (
+                $station->current_song === null
+                || $historyRow->timestamp_start >= $station->current_song->timestamp_start
+            ) {
+                $this->historyRepo->changeCurrentSong($station, $historyRow);
+            } else {
+                // A late, previously unseen event is historical evidence, not a rewind.
+                $nextStart = $this->em->getConnection()->fetchOne(
+                    'SELECT MIN(timestamp_start) FROM song_history WHERE station_id = ? AND timestamp_start > ?',
+                    [$station->id, $historyRow->timestamp_start->format('Y-m-d H:i:s.u')]
+                );
+                $historyRow->timestamp_end = $nextStart ? new DateTimeImmutable($nextStart, new DateTimeZone('UTC'))
+                    : $station->current_song->timestamp_start;
+            }
             if ($eventId !== '') {
-                $this->em->persist(new EngineFeedbackReceipt($station, $eventId, $hash, $historyRow));
+                $receipt = new EngineFeedbackReceipt($station, $eventId, $hash, $historyRow);
+                if ($issued !== null) {
+                    $receipt->expires_at_ms = $issued + EngineProtocol::RETRY_LIFETIME_MS;
+                    $receipt->queue = $queue;
+                    if ($queue !== null) {
+                        $queue->engine_feedback_key = $eventId;
+                        $this->em->persist($queue);
+                    }
+                }
+                $this->em->persist($receipt);
             }
         });
 
@@ -105,7 +171,9 @@ final class FeedbackCommand extends AbstractCommand
     /** @param array<string, mixed> $payload */
     private function getSongHistory(
         Station $station,
-        array $payload
+        array $payload,
+        ?DateTimeImmutable $started = null,
+        bool $versioned = false
     ): SongHistory {
         if (isset($payload['request_id']) && (empty($payload['sq_id']) || (int)$payload['request_id'] < 1)) {
             throw new RuntimeException('Request identifier requires a matching queue identifier.');
@@ -139,13 +207,14 @@ final class FeedbackCommand extends AbstractCommand
                 'title' => $payload['title'] ?? '',
             ]);
 
-            if (!$this->historyRepo->isDifferentFromCurrentSong($station, $newSong)) {
+            if (!$versioned && !$this->historyRepo->isDifferentFromCurrentSong($station, $newSong)) {
                 throw new RuntimeException('Song is not different from current song.');
             }
 
             return new SongHistory(
                 $station,
-                $newSong
+                $newSong,
+                $started
             );
         }
 
@@ -157,7 +226,7 @@ final class FeedbackCommand extends AbstractCommand
             throw new RuntimeException('Media ID does not exist for station.');
         }
 
-        if (!$this->historyRepo->isDifferentFromCurrentSong($station, $media)) {
+        if (!$versioned && !$this->historyRepo->isDifferentFromCurrentSong($station, $media)) {
             throw new RuntimeException('Song is not different from current song.');
         }
 
@@ -186,10 +255,10 @@ final class FeedbackCommand extends AbstractCommand
 
         if (null !== $sq) {
             $this->queueRepo->trackPlayed($station, $sq);
-            return SongHistory::fromQueue($sq);
+            return SongHistory::fromQueue($sq, $started);
         }
 
-        $history = new SongHistory($station, $media);
+        $history = new SongHistory($station, $media, $started);
         $history->media = $media;
 
         if (!empty($payload['playlist_id'])) {

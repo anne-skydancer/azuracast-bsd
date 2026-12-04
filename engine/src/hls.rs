@@ -101,7 +101,9 @@ pub fn hls_ffmpeg_args(
         "-hls_delete_threshold".to_string(),
         hls.segments_overhead.to_string(),
         "-hls_flags".to_string(),
-        "delete_segments".to_string(),
+        "delete_segments+append_list+discont_start".to_string(),
+        "-hls_start_number_source".to_string(),
+        "epoch_us".to_string(),
         "-hls_segment_filename".to_string(),
         format!("{}/{}_%d.ts", hls.base_dir, name),
         format!("{}/{}.m3u8", hls.base_dir, name),
@@ -270,7 +272,12 @@ mod tests {
         assert!(args.windows(2).any(|w| w == ["-hls_time", "4"]));
         assert!(args.windows(2).any(|w| w == ["-hls_list_size", "5"]));
         assert!(args.windows(2).any(|w| w == ["-hls_delete_threshold", "2"]));
-        assert!(args.iter().any(|a| a == "delete_segments"));
+        assert!(args
+            .iter()
+            .any(|a| a == "delete_segments+append_list+discont_start"));
+        assert!(args
+            .windows(2)
+            .any(|a| a == ["-hls_start_number_source", "epoch_us"]));
     }
 
     #[test]

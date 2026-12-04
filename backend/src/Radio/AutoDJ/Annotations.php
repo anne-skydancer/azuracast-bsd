@@ -14,6 +14,7 @@ use App\Entity\StationMediaMetadata as Meta;
 use App\Entity\StationQueue;
 use App\Entity\StationRequest;
 use App\Event\Radio\AnnotateNextSong;
+use App\Radio\EngineProtocol;
 use App\Utilities\Time;
 use App\Utilities\Types;
 use Psr\EventDispatcher\EventDispatcherInterface;
@@ -55,13 +56,38 @@ final class Annotations implements EventSubscriberInterface
     public function annotateNextSong(
         Station $station,
         bool $asAutoDj = false,
+        string $instance = '',
+        string $claim = ''
     ): string {
-        $annotate = function () use ($station, $asAutoDj): string {
-            $queueRow = $this->queueRepo->getNextToSendToAutoDj($station, $asAutoDj);
+        $annotate = function () use ($station, $asAutoDj, $instance, $claim): string {
+            $replayed = false;
+            $queueRow = null;
+            $claimKey = null;
+            if ($asAutoDj) {
+                $this->em->getConnection()->fetchOne('SELECT id FROM station WHERE id = ? FOR UPDATE', [$station->id]);
+                $this->em->refresh($station);
+                EngineProtocol::registerInstance($station, $instance, $this->em);
+                if ($instance !== '') {
+                    if (!preg_match('/^[1-9][0-9]{0,19}$/D', $claim)) {
+                        throw new RuntimeException('An engine claim identity is required.');
+                    }
+                    $claimKey = $instance . '.' . $claim;
+                    $queueRow = $this->em->getRepository(StationQueue::class)->findOneBy([
+                        'station' => $station,
+                        'engine_claim_key' => $claimKey,
+                    ]);
+                    $replayed = $queueRow !== null;
+                }
+            }
+            $queueRow ??= $this->queueRepo->getNextToSendToAutoDj($station, $asAutoDj);
             if (null === $queueRow) {
                 throw new RuntimeException('Queue is empty!');
             }
-            $event = AnnotateNextSong::fromStationQueue($queueRow, $asAutoDj);
+            if ($asAutoDj && !$replayed) {
+                $queueRow->engine_claim_key = $claimKey;
+                $this->em->persist($queueRow);
+            }
+            $event = AnnotateNextSong::fromStationQueue($queueRow, $asAutoDj && !$replayed);
             $this->eventDispatcher->dispatch($event);
             return $event->buildAnnotations();
         };

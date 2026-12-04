@@ -57,6 +57,10 @@ final class EngineCallbackAction implements SingleActionInterface
             /** @var AbstractCommand $commandObj */
             $commandObj = $this->di->get($command->getClass());
 
+            // Reserved handoff fields come only from authenticated transport headers.
+            $payload['_engine_instance'] = $request->getHeaderLine('X-Engine-Instance');
+            $payload['_engine_claim_id'] = $request->getHeaderLine('X-Engine-Claim-Id');
+
             $result = $commandObj instanceof FeedbackCommand
                 ? $commandObj->runWithEventId(
                     $station,

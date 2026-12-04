@@ -4,15 +4,19 @@ declare(strict_types=1);
 
 namespace App\Sync\Task;
 
+use App\Container\EntityManagerAwareTrait;
 use App\Container\SettingsAwareTrait;
 use App\Entity\Repository\ListenerRepository;
 use App\Entity\Repository\SongHistoryRepository;
 use App\Entity\Repository\StationQueueRepository;
+use App\Entity\Station;
 use App\Entity\StationQueue;
+use App\Radio\EngineProtocol;
 
 final class CleanupHistoryTask extends AbstractTask
 {
     use SettingsAwareTrait;
+    use EntityManagerAwareTrait;
 
     public function __construct(
         private readonly SongHistoryRepository $historyRepo,
@@ -28,6 +32,17 @@ final class CleanupHistoryTask extends AbstractTask
 
     public function run(bool $force = false): void
     {
+        // Offline stations also advance their persistent rejection watermark before pruning.
+        $em = $this->em;
+        foreach ($em->getRepository(Station::class)->findBy([], ['id' => 'ASC']) as $station) {
+            $em->wrapInTransaction(function () use ($em, $station): void {
+                $em->getConnection()->fetchOne('SELECT id FROM station WHERE id = ? FOR UPDATE', [$station->id]);
+                $em->refresh($station);
+                EngineProtocol::advanceWindow($station, $em->getConnection());
+                $em->persist($station);
+            });
+        }
+
         // Clear station queue independent of history settings.
         $this->queueRepo->cleanup(StationQueue::DAYS_TO_KEEP);
 

@@ -3,13 +3,14 @@
 //! (`azuracast.handle_jingle_mode`'s effect on feedback specifically).
 
 use crate::callbacks::{CallbackClient, FeedbackPayload};
+use crate::feedback_store::{PendingFeedback, MAX_PENDING};
 use crate::prepare::PreparedTrack;
 
 /// Tracks `last_title`/`last_artist` (SPEC.md C.1's global refs) so
 /// `feedback` is only called when metadata actually changes.
 #[derive(Debug, Default)]
 pub struct FeedbackDedup {
-    pending: Option<tokio::sync::mpsc::Sender<(u64, FeedbackPayload)>>,
+    pending: Option<tokio::sync::mpsc::Sender<PendingFeedback>>,
     worker: Option<crate::task::OwnedTask<()>>,
     next_id: u64,
     last_title: Option<String>,
@@ -72,24 +73,13 @@ impl FeedbackDedup {
             return;
         }
         if self.pending.is_none() {
-            let (tx, mut rx) = tokio::sync::mpsc::channel::<(u64, FeedbackPayload)>(64);
+            let (tx, mut rx) = tokio::sync::mpsc::channel::<PendingFeedback>(MAX_PENDING);
             let callback = client.clone();
             self.worker = Some(crate::task::OwnedTask(tokio::spawn(async move {
-                while let Some((event_id, payload)) = rx.recv().await {
-                    for attempt in 1..=3 {
-                        match callback.call_feedback(payload.clone(), event_id).await {
-                            Ok(_) => break,
-                            Err(error) => {
-                                tracing::warn!(event_id, attempt, %error, "feedback delivery failed");
-                                if attempt == 3 {
-                                    tracing::error!(event_id, "feedback delivery exhausted; history requires reconciliation");
-                                } else {
-                                    tokio::time::sleep(std::time::Duration::from_millis(
-                                        250 * attempt,
-                                    ))
-                                    .await;
-                                }
-                            }
+                while let Some(record) = rx.recv().await {
+                    if callback.deliver_feedback(&record).await.is_ok() {
+                        if let Err(error) = callback.acknowledge_feedback(&record.event_id) {
+                            tracing::error!(%error, "feedback acknowledgement cleanup failed; restart replay remains safe");
                         }
                     }
                 }
@@ -100,15 +90,19 @@ impl FeedbackDedup {
         // Preserve dedup state only after admission. Exhaustion is explicit,
         // never an unbounded spawn or silent history-event drop.
         self.next_id += 1;
-        let event_id = self.next_id;
-        match self.pending.as_ref().unwrap().try_send((event_id, payload)) {
-            Ok(()) => {
+        let record = client.feedback_event(self.next_id, payload);
+        match self.pending.as_ref().unwrap().try_reserve() {
+            Ok(permit) => {
+                if let Err(error) = client.persist_feedback(&record) {
+                    tracing::error!(%error, "feedback not durably admitted; reconciliation required");
+                    return;
+                }
+                permit.send(record);
                 self.last_title = title;
                 self.last_artist = artist;
             }
             Err(_) => tracing::error!(
-                event_id,
-                "feedback queue full/closed; event not admitted; history requires reconciliation"
+                "feedback queue full/closed; event not admitted; reconciliation required"
             ),
         }
     }
@@ -163,6 +157,7 @@ mod tests {
             base_url: "http://127.0.0.1:9".into(),
             api_key: "test".into(),
             station_id: 1,
+            feedback_spool_dir: None,
         });
         let mut dedup = FeedbackDedup::new();
         for i in 0..1000 {

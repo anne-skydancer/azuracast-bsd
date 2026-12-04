@@ -25,8 +25,11 @@
 //!   which folded both transport errors and non-200 responses into a single
 //!   `null` result and never inspected the error body).
 
+use crate::feedback_store::{FeedbackStore, PendingFeedback, RETRY_LIFETIME_MS};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
+use std::io::Read;
+use std::sync::Arc;
 use std::time::Duration;
 
 use crate::config::CallbacksConfig;
@@ -52,7 +55,7 @@ pub struct DjAuthResponse {
 
 /// Metadata subset sent to `feedback`, per C.6. All fields are optional and
 /// omitted from the JSON body when absent.
-#[derive(Debug, Clone, Serialize, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct FeedbackPayload {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub song_id: Option<String>,
@@ -78,6 +81,9 @@ pub struct CpResponse {
 /// Client for the seven reverse callbacks documented in `engine/SPEC.md` section D.
 #[derive(Debug, Clone)]
 pub struct CallbackClient {
+    instance: String,
+    next_claim: Arc<tokio::sync::Mutex<u64>>,
+    store: FeedbackStore,
     http: reqwest::Client,
     base_url: String,
     station_id: i64,
@@ -86,7 +92,20 @@ pub struct CallbackClient {
 
 impl CallbackClient {
     pub fn new(cfg: &CallbacksConfig) -> Self {
+        let mut random = [0u8; 16];
+        std::fs::File::open("/dev/urandom")
+            .and_then(|mut f| f.read_exact(&mut random))
+            .expect("native random source");
+        let nonce: String = random.iter().map(|b| format!("{b:02x}")).collect();
+        let instance = format!("v1.{}.{nonce}", crate::feedback_store::now_ms());
         Self {
+            instance,
+            next_claim: Arc::new(tokio::sync::Mutex::new(1)),
+            store: FeedbackStore(
+                cfg.feedback_spool_dir
+                    .as_ref()
+                    .map(std::path::PathBuf::from),
+            ),
             http: reqwest::Client::builder()
                 .redirect(reqwest::redirect::Policy::none())
                 .build()
@@ -109,7 +128,8 @@ impl CallbackClient {
     /// failure, and returns the raw response body on success (callers parse
     /// it themselves, matching that pattern of not pre-parsing).
     async fn post(&self, action: &str, body: String, timeout: Duration) -> Result<String, String> {
-        self.post_event(action, body, timeout, None).await
+        self.post_event(action, body, timeout, None, None, None)
+            .await
     }
 
     async fn post_event(
@@ -117,7 +137,9 @@ impl CallbackClient {
         action: &str,
         body: String,
         timeout: Duration,
-        event_id: Option<u64>,
+        event_id: Option<&str>,
+        claim_id: Option<u64>,
+        instance: Option<&str>,
     ) -> Result<String, String> {
         let url = self.endpoint(action);
         let mut resp = self
@@ -126,11 +148,11 @@ impl CallbackClient {
             .header("Content-Type", "application/json")
             .header("User-Agent", "AzuraCast Engine")
             .header("X-Engine-Api-Key", &self.api_key)
+            .header("X-Engine-Event-Id", event_id.unwrap_or_default())
+            .header("X-Engine-Instance", instance.unwrap_or(&self.instance))
             .header(
-                "X-Engine-Event-Id",
-                event_id
-                    .map(|id| format!("{}-{}-{id}", self.station_id, std::process::id()))
-                    .unwrap_or_default(),
+                "X-Engine-Claim-Id",
+                claim_id.map(|n| n.to_string()).unwrap_or_default(),
             )
             .timeout(timeout)
             .body(body)
@@ -139,7 +161,7 @@ impl CallbackClient {
             .map_err(|e| format!("{action} request failed: {}", e.without_url()))?;
 
         let status = resp.status();
-        if !status.is_success() {
+        if status != reqwest::StatusCode::OK {
             return Err(format!("{action} returned unsuccessful status: {status}"));
         }
 
@@ -169,10 +191,35 @@ impl CallbackClient {
     /// `main.rs`); the other six callbacks below are spec-correct but not
     /// yet triggered by a real event source.
     pub async fn call_nextsong(&self) -> Result<NextSongResponse, String> {
-        let body = self
-            .post("nextsong", String::new(), DEFAULT_TIMEOUT)
-            .await?;
-        serde_json::from_str(&body).map_err(|_| "invalid nextsong response schema".to_string())
+        // Retain the logical claim ID until its actual response is received and parsed.
+        let mut claim = self.next_claim.lock().await;
+        let mut last_error = String::new();
+        for attempt in 1..=3 {
+            match self
+                .post_event(
+                    "nextsong",
+                    String::new(),
+                    DEFAULT_TIMEOUT,
+                    None,
+                    Some(*claim),
+                    None,
+                )
+                .await
+            {
+                Ok(body) => match serde_json::from_str(&body) {
+                    Ok(parsed) => {
+                        *claim += 1;
+                        return Ok(parsed);
+                    }
+                    Err(_) => last_error = "invalid nextsong response schema".into(),
+                },
+                Err(error) => last_error = error,
+            }
+            if attempt < 3 {
+                tokio::time::sleep(Duration::from_millis(250 * attempt)).await;
+            }
+        }
+        Err(last_error)
     }
 
     /// D.2 `auth` — `auth_info` is whatever fields the source-client's
@@ -205,16 +252,70 @@ impl CallbackClient {
     /// D.5 `feedback` — fire-and-forget from the `.liq` caller's
     /// perspective (it discards the result); this client still surfaces
     /// errors so the engine can log them.
-    pub async fn call_feedback(
-        &self,
-        payload: FeedbackPayload,
-        event_id: u64,
-    ) -> Result<bool, String> {
-        let body = serde_json::to_string(&payload).map_err(|e| e.to_string())?;
+    pub fn feedback_event(&self, sequence: u64, payload: FeedbackPayload) -> PendingFeedback {
+        let nonce = self.instance.rsplit('.').next().unwrap();
+        PendingFeedback {
+            event_id: format!("v1.{}.{nonce}.{sequence}", crate::feedback_store::now_ms()),
+            instance: self.instance.clone(),
+            payload,
+        }
+    }
+
+    pub fn persist_feedback(&self, record: &PendingFeedback) -> Result<(), String> {
+        self.store.persist(record)
+    }
+
+    pub fn acknowledge_feedback(&self, event: &str) -> Result<(), String> {
+        self.store.remove(event)
+    }
+
+    /// Drain the previous boot's durable outbox before resetting prepared queue claims.
+    pub async fn recover_feedback(&self) -> Result<(), String> {
+        for record in self.store.load()? {
+            self.deliver_feedback(&record).await?;
+            self.store.remove(&record.event_id)?;
+        }
+        Ok(())
+    }
+
+    pub async fn deliver_feedback(&self, record: &PendingFeedback) -> Result<(), String> {
+        for attempt in 1u64.. {
+            if record.expired() {
+                tracing::error!(event_id=%record.event_id, "feedback retry deadline expired; reconciliation required");
+                return self.store.remove(&record.event_id);
+            }
+            match self.call_feedback(record).await {
+                Ok(true) => return Ok(()),
+                result => {
+                    tracing::warn!(event_id=%record.event_id, attempt, ?result, "feedback delivery not acknowledged");
+                    tokio::time::sleep(Duration::from_millis((250 * attempt).min(5000))).await;
+                }
+            }
+        }
+        unreachable!("bounded retry loop exits at acknowledgement or deadline")
+    }
+
+    pub async fn call_feedback(&self, record: &PendingFeedback) -> Result<bool, String> {
+        let body = serde_json::to_string(&record.payload).map_err(|e| e.to_string())?;
+        let remaining = RETRY_LIFETIME_MS
+            .saturating_sub(crate::feedback_store::now_ms().saturating_sub(record.issued_ms()));
+        if remaining == 0 {
+            return Err("feedback retry deadline expired".into());
+        }
         let resp_body = self
-            .post_event("feedback", body, DEFAULT_TIMEOUT, Some(event_id))
+            .post_event(
+                "feedback",
+                body,
+                DEFAULT_TIMEOUT.min(Duration::from_millis(remaining)),
+                Some(&record.event_id),
+                None,
+                Some(&record.instance),
+            )
             .await?;
-        serde_json::from_str(&resp_body).map_err(|_| "invalid feedback response schema".to_string())
+        match serde_json::from_str::<bool>(&resp_body) {
+            Ok(true) => Ok(true),
+            _ => Err("feedback response did not acknowledge a committed transaction".into()),
+        }
     }
 
     /// D.6 `cp` — payload `{"uri": ...}`. The real caller computes a
@@ -234,4 +335,51 @@ impl CallbackClient {
     // re-add a `call_savecache` client method alongside the autocue
     // implementation when that feature lands, rather than carrying dead
     // code (and its compiler warnings) in the meantime.
+}
+
+#[cfg(test)]
+mod recovery_probe {
+    use super::*;
+    use std::io::{Read, Write};
+    #[test]
+    fn boot_ids_do_not_repeat_when_a_client_is_recreated_in_one_process() {
+        let config = CallbacksConfig {
+            base_url: "http://127.0.0.1:9".into(),
+            api_key: "private-probe".into(),
+            station_id: 1,
+            feedback_spool_dir: None,
+        };
+        let a = CallbackClient::new(&config);
+        let b = CallbackClient::new(&config);
+        assert_ne!(a.instance, b.instance);
+        assert_ne!(
+            a.feedback_event(1, FeedbackPayload::default()).event_id,
+            b.feedback_event(1, FeedbackPayload::default()).event_id
+        );
+    }
+    #[tokio::test]
+    async fn false_is_not_acknowledged() {
+        let server = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = server.local_addr().unwrap().port();
+        let thread = std::thread::spawn(move || {
+            let (mut stream, _) = server.accept().unwrap();
+            let mut request = [0; 8192];
+            let _ = stream.read(&mut request);
+            stream.write_all(b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 5\r\nConnection: close\r\n\r\nfalse").unwrap();
+        });
+        let client = CallbackClient::new(&CallbacksConfig {
+            base_url: format!("http://127.0.0.1:{port}"),
+            api_key: "private-probe".into(),
+            station_id: 1,
+            feedback_spool_dir: None,
+        });
+        let result = client
+            .call_feedback(&client.feedback_event(1, FeedbackPayload::default()))
+            .await;
+        thread.join().unwrap();
+        assert!(
+            result.is_err(),
+            "false acknowledgement was accepted: {result:?}"
+        );
+    }
 }

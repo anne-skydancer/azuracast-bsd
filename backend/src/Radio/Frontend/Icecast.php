@@ -17,6 +17,7 @@ use App\Xml\Writer;
 use GuzzleHttp\Client;
 use GuzzleHttp\Promise\Utils;
 use GuzzleHttp\Psr7\Uri;
+use InvalidArgumentException;
 use NowPlaying\AdapterFactory;
 use NowPlaying\Result\Result;
 use Psr\EventDispatcher\EventDispatcherInterface;
@@ -199,7 +200,15 @@ class Icecast extends AbstractFrontend
         // when no certificate exists yet: same warn-and-continue Icecast
         // behavior as a missing combined file, just with an honest path in
         // the config.
-        $certPath = Acme::writeCombinedPem() ?? Acme::getCertificatePaths()[0];
+        $certPath = null;
+        try {
+            $acmeDir = Acme::getAcmeDirectory();
+        } catch (InvalidArgumentException) {
+            // Plain HTTP stations do not require an ACME directory.
+        }
+        if (isset($acmeDir)) {
+            $certPath = Acme::writeCombinedPem();
+        }
 
         $config = [
             'location' => 'AzuraCast',
@@ -282,7 +291,7 @@ class Icecast extends AbstractFrontend
                 // obsolete in favor of <tls-context>, but still honors
                 // them; the tls-context migration is deferred until its
                 // schema is verified against the running port.
-                'ssl-certificate' => $certPath,
+                ...($certPath !== null ? ['ssl-certificate' => $certPath] : []),
                 // phpcs:disable Generic.Files.LineLength
                 'ssl-allowed-ciphers' => 'ECDH+AESGCM:DH+AESGCM:ECDH+AES256:DH+AES256:ECDH+AES128:DH+AES:RSA+AESGCM:RSA+AES:!aNULL:!MD5:!DSS',
                 // phpcs:enable
@@ -461,7 +470,7 @@ class Icecast extends AbstractFrontend
         if (null !== $station->frontend_config->host) {
             return sprintf(
                 '%s -c %s',
-                escapeshellcmd('/usr/local/bin/icecast'),
+                escapeshellcmd($this->environment->getIcecastBinary()),
                 escapeshellarg($this->getConfigurationPath($station))
             );
         }
@@ -483,7 +492,7 @@ class Icecast extends AbstractFrontend
      */
     public function getBinary(): ?string
     {
-        $newPath = '/usr/local/bin/icecast';
+        $newPath = $this->environment->getIcecastBinary();
         $legacyPath = '/usr/bin/icecast2';
 
         if ($this->environment->isDocker() || file_exists($newPath)) {
