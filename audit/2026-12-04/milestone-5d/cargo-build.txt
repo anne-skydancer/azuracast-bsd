@@ -1,0 +1,2 @@
+   Compiling azuracast-engine v0.1.0 (/repos/azuracast-bsd/engine)
+    Finished `release` profile [optimized] target(s) in 4.65s

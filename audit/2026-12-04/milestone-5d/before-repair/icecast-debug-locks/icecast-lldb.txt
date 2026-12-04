@@ -1,0 +1,150 @@
+(lldb) process attach --pid 26823
+Process 26823 stopped
+* thread #1, name = 'icecast', stop reason = signal SIGSTOP
+    frame #0: 0x00000008319ea4ec libsys.so.7`_umtx_op_err + 12
+libsys.so.7`_umtx_op_err:
+->  0x8319ea4ec <+12>: retq   
+    0x8319ea4ed:       int3   
+    0x8319ea4ee:       int3   
+    0x8319ea4ef:       int3   
+  thread #2, name = 'Ping Thread', stop reason = signal SIGSTOP
+    frame #0: 0x00000008319ea4ec libsys.so.7`_umtx_op_err + 12
+libsys.so.7`_umtx_op_err:
+->  0x8319ea4ec <+12>: retq   
+    0x8319ea4ed:       int3   
+    0x8319ea4ee:       int3   
+    0x8319ea4ef:       int3   
+  thread #3, name = 'Stats Thread', stop reason = signal SIGSTOP
+    frame #0: 0x00000008319ea16a libsys.so.7`__sys_nanosleep + 10
+libsys.so.7`__sys_nanosleep:
+->  0x8319ea16a <+10>: jb     0x8319e6e08
+    0x8319ea170 <+16>: retq   
+    0x8319ea171:       int3   
+    0x8319ea172:       int3   
+  thread #4, name = 'YP Touch Thread', stop reason = signal SIGSTOP
+    frame #0: 0x00000008319ea16a libsys.so.7`__sys_nanosleep + 10
+libsys.so.7`__sys_nanosleep:
+->  0x8319ea16a <+10>: jb     0x8319e6e08
+    0x8319ea170 <+16>: retq   
+    0x8319ea171:       int3   
+    0x8319ea172:       int3   
+  thread #5, name = 'Slave Thread', stop reason = signal SIGSTOP
+    frame #0: 0x00000008319ea16a libsys.so.7`__sys_nanosleep + 10
+libsys.so.7`__sys_nanosleep:
+->  0x8319ea16a <+10>: jb     0x8319e6e08
+    0x8319ea170 <+16>: retq   
+    0x8319ea171:       int3   
+    0x8319ea172:       int3   
+  thread #6, name = 'Request Queue', stop reason = signal SIGSTOP
+    frame #0: 0x00000008319ea4ec libsys.so.7`_umtx_op_err + 12
+libsys.so.7`_umtx_op_err:
+->  0x8319ea4ec <+12>: retq   
+    0x8319ea4ed:       int3   
+    0x8319ea4ee:       int3   
+    0x8319ea4ef:       int3   
+  thread #7, name = 'Con Queue', stop reason = signal SIGSTOP
+    frame #0: 0x00000008319ea4ec libsys.so.7`_umtx_op_err + 12
+libsys.so.7`_umtx_op_err:
+->  0x8319ea4ec <+12>: retq   
+    0x8319ea4ed:       int3   
+    0x8319ea4ee:       int3   
+    0x8319ea4ef:       int3   
+  thread #8, name = 'Body Queue', stop reason = signal SIGSTOP
+    frame #0: 0x00000008319ea4ec libsys.so.7`_umtx_op_err + 12
+libsys.so.7`_umtx_op_err:
+->  0x8319ea4ec <+12>: retq   
+    0x8319ea4ed:       int3   
+    0x8319ea4ee:       int3   
+    0x8319ea4ef:       int3   
+  thread #9, name = 'Client Handler', stop reason = signal SIGSTOP
+    frame #0: 0x00000008319ea4ec libsys.so.7`_umtx_op_err + 12
+libsys.so.7`_umtx_op_err:
+->  0x8319ea4ec <+12>: retq   
+    0x8319ea4ed:       int3   
+    0x8319ea4ee:       int3   
+    0x8319ea4ef:       int3
+Executable module set to "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast".
+Architecture set to: x86_64-unknown-freebsd15.1.
+(lldb) thread backtrace all
+* thread #1, name = 'icecast', stop reason = signal SIGSTOP
+  * frame #0: 0x00000008319ea4ec libsys.so.7`_umtx_op_err + 12
+    frame #1: 0x000000082bae1d00 libthr.so.3`___lldb_unnamed_symbol772 + 64
+    frame #2: 0x000000082badcb75 libthr.so.3`___lldb_unnamed_symbol670 + 117
+    frame #3: 0x0000000000250bb7 icecast`__listensocket_free(self=refobject_t @ r14, userdata=<unavailable>) at listensocket.c:597:5
+    frame #4: 0x00000000002489fa icecast`refobject_unref(self=refobject_t @ rbx) at refobject.c:130:9
+    frame #5: 0x0000000000231ce0 icecast`connection_close(con=0x00000ec5c4181e60) at connection.c:1301:5
+    frame #6: 0x000000000023e0d0 icecast`client_destroy(client=0x00000ec5c40cb600) at client.c:344:9
+    frame #7: 0x0000000000240f19 icecast`fserve_shutdown [inlined] fserve_client_destroy(fclient=0x00000ec5c62010e0) at fserve.c:395:17
+    frame #8: 0x0000000000240ef5 icecast`fserve_shutdown at fserve.c:123:9
+    frame #9: 0x00000000002272b5 icecast`shutdown_subsystems at main.c:193:5
+    frame #10: 0x00000000002270a9 icecast`main(argc=<unavailable>, argv=0x0000000820a98330) at main.c:802:5
+    frame #11: 0x000000082c74928f libc.so.7`__libc_start1 + 303
+    frame #12: 0x0000000000226244 icecast`_start at crt1_s.S:80
+  thread #2, name = 'Ping Thread', stop reason = signal SIGSTOP
+    frame #0: 0x00000008319ea4ec libsys.so.7`_umtx_op_err + 12
+    frame #1: 0x000000082bae1b32 libthr.so.3`___lldb_unnamed_symbol765 + 82
+    frame #2: 0x000000082bad3c91 libthr.so.3`___lldb_unnamed_symbol575 + 577
+    frame #3: 0x0000000000264b2a icecast`thread_cond_wait_c(cond=0x000000000026efe8, line=75, file=<unavailable>) at thread.c:562:5
+    frame #4: 0x000000000025ed4d icecast`ping_thread(arg=<unavailable>) at ping.c:75:13
+    frame #5: 0x0000000000264981 icecast`_start_routine(arg=0x00000ec5c40cd340) at thread.c:689:5
+    frame #6: 0x000000082bad4e41 libthr.so.3`___lldb_unnamed_symbol578 + 337
+  thread #3, name = 'Stats Thread', stop reason = signal SIGSTOP
+    frame #0: 0x00000008319ea16a libsys.so.7`__sys_nanosleep + 10
+    frame #1: 0x000000082bae03cc libthr.so.3`___lldb_unnamed_symbol731 + 44
+    frame #2: 0x0000000000264cc5 icecast`thread_sleep(len=300000) at thread.c:646:11
+    frame #3: 0x000000000023ba7e icecast`_stats_thread(arg=<unavailable>) at stats.c:746:9
+    frame #4: 0x0000000000264981 icecast`_start_routine(arg=0x00000ec5c40cd400) at thread.c:689:5
+    frame #5: 0x000000082bad4e41 libthr.so.3`___lldb_unnamed_symbol578 + 337
+  thread #4, name = 'YP Touch Thread', stop reason = signal SIGSTOP
+    frame #0: 0x00000008319ea16a libsys.so.7`__sys_nanosleep + 10
+    frame #1: 0x000000082bae03cc libthr.so.3`___lldb_unnamed_symbol731 + 44
+    frame #2: 0x0000000000264cc5 icecast`thread_sleep(len=200000) at thread.c:646:11
+    frame #3: 0x0000000000260be7 icecast`yp_update_thread(arg=<unavailable>) at yp.c:761:9
+    frame #4: 0x0000000000264981 icecast`_start_routine(arg=0x00000ec5c40cd380) at thread.c:689:5
+    frame #5: 0x000000082bad4e41 libthr.so.3`___lldb_unnamed_symbol578 + 337
+  thread #5, name = 'Slave Thread', stop reason = signal SIGSTOP
+    frame #0: 0x00000008319ea16a libsys.so.7`__sys_nanosleep + 10
+    frame #1: 0x000000082bae03cc libthr.so.3`___lldb_unnamed_symbol731 + 44
+    frame #2: 0x0000000000264cc5 icecast`thread_sleep(len=1000000) at thread.c:646:11
+    frame #3: 0x0000000000236d20 icecast`_slave_thread(arg=<unavailable>) at slave.c:901:9
+    frame #4: 0x0000000000264981 icecast`_start_routine(arg=0x00000ec5c40cd360) at thread.c:689:5
+    frame #5: 0x000000082bad4e41 libthr.so.3`___lldb_unnamed_symbol578 + 337
+  thread #6, name = 'Request Queue', stop reason = signal SIGSTOP
+    frame #0: 0x00000008319ea4ec libsys.so.7`_umtx_op_err + 12
+    frame #1: 0x000000082bae1b32 libthr.so.3`___lldb_unnamed_symbol765 + 82
+    frame #2: 0x000000082bad3c91 libthr.so.3`___lldb_unnamed_symbol575 + 577
+    frame #3: 0x0000000000264b2a icecast`thread_cond_wait_c(cond=0x000000000026eb08, line=280, file=<unavailable>) at thread.c:562:5
+    frame #4: 0x0000000000231db3 icecast`client_queue_check_ready_wait(queue=0x000000000026eaf0, timeout=50, connection_timeout=15) at connection.c:280:13
+    frame #5: 0x0000000000230ab7 icecast`process_request_queue(queue=0x000000000026eaf0) at connection.c:725:9
+    frame #6: 0x0000000000264981 icecast`_start_routine(arg=0x00000ec5c40cd620) at thread.c:689:5
+    frame #7: 0x000000082bad4e41 libthr.so.3`___lldb_unnamed_symbol578 + 337
+  thread #7, name = 'Con Queue', stop reason = signal SIGSTOP
+    frame #0: 0x00000008319ea4ec libsys.so.7`_umtx_op_err + 12
+    frame #1: 0x000000082bae1b32 libthr.so.3`___lldb_unnamed_symbol765 + 82
+    frame #2: 0x000000082bad3c91 libthr.so.3`___lldb_unnamed_symbol575 + 577
+    frame #3: 0x0000000000264b2a icecast`thread_cond_wait_c(cond=0x000000000026eb50, line=181, file=<unavailable>) at thread.c:562:5
+    frame #4: 0x0000000000230ea7 icecast`_handle_connection [inlined] client_queue_wait(queue=0x000000000026eb38) at connection.c:181:5
+    frame #5: 0x0000000000230e94 icecast`_handle_connection(queue=0x000000000026eb38) at connection.c:1214:13
+    frame #6: 0x0000000000264981 icecast`_start_routine(arg=0x00000ec5c40cd640) at thread.c:689:5
+    frame #7: 0x000000082bad4e41 libthr.so.3`___lldb_unnamed_symbol578 + 337
+  thread #8, name = 'Body Queue', stop reason = signal SIGSTOP
+    frame #0: 0x00000008319ea4ec libsys.so.7`_umtx_op_err + 12
+    frame #1: 0x000000082bae1b32 libthr.so.3`___lldb_unnamed_symbol765 + 82
+    frame #2: 0x000000082bad3c91 libthr.so.3`___lldb_unnamed_symbol575 + 577
+    frame #3: 0x0000000000264b2a icecast`thread_cond_wait_c(cond=0x000000000026eb98, line=280, file=<unavailable>) at thread.c:562:5
+    frame #4: 0x0000000000231db3 icecast`client_queue_check_ready_wait(queue=0x000000000026eb80, timeout=50, connection_timeout=25) at connection.c:280:13
+    frame #5: 0x0000000000231571 icecast`process_request_body_queue(queue=0x000000000026eb80) at connection.c:797:9
+    frame #6: 0x0000000000264981 icecast`_start_routine(arg=0x00000ec5c40cd660) at thread.c:689:5
+    frame #7: 0x000000082bad4e41 libthr.so.3`___lldb_unnamed_symbol578 + 337
+  thread #9, name = 'Client Handler', stop reason = signal SIGSTOP
+    frame #0: 0x00000008319ea4ec libsys.so.7`_umtx_op_err + 12
+    frame #1: 0x000000082bae1b32 libthr.so.3`___lldb_unnamed_symbol765 + 82
+    frame #2: 0x000000082bad3c91 libthr.so.3`___lldb_unnamed_symbol575 + 577
+    frame #3: 0x0000000000264b2a icecast`thread_cond_wait_c(cond=0x000000000026ebe0, line=181, file=<unavailable>) at thread.c:562:5
+    frame #4: 0x0000000000231804 icecast`handle_client_worker [inlined] client_queue_wait(queue=0x000000000026ebc8) at connection.c:181:5
+    frame #5: 0x00000000002317f2 icecast`handle_client_worker(queue=0x000000000026ebc8) at connection.c:1231:13
+    frame #6: 0x0000000000264981 icecast`_start_routine(arg=0x00000ec5c40cd680) at thread.c:689:5
+    frame #7: 0x000000082bad4e41 libthr.so.3`___lldb_unnamed_symbol578 + 337
+(lldb) process detach
+Process 26823 detached
+(lldb) quit

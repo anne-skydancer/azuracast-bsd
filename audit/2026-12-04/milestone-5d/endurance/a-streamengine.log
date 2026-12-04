@@ -1,0 +1,9 @@
+[2m2026-12-04T14:07:11.308203Z[0m [32m INFO[0m azuracast-engine 0.1.0 starting for station 1 (Lifecycle a)
+[2m2026-12-04T14:07:11.308211Z[0m [32m INFO[0m logging to stdout only in this phase; supervisord is expected to redirect stdout to /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-p886ktmd/stations/a/config/engine.log
+[2m2026-12-04T14:07:11.308223Z[0m [32m INFO[0m control API listening on 127.0.0.1:24008
+[2m2026-12-04T14:07:11.308406Z[0m [32m INFO[0m output[local mount #1 /a.mp3]: connecting to 127.0.0.1:43835/a.mp3
+[2m2026-12-04T14:07:11.308434Z[0m [32m INFO[0m hls[aac]: starting ffmpeg segmenter -> /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-p886ktmd/stations/a/hls/aac.m3u8
+[2m2026-12-04T14:07:11.308776Z[0m [32m INFO[0m output[local mount #1 /a.mp3]: connected, streaming
+[2m2026-12-04T14:07:25.411838Z[0m [32m INFO[0m queue empty check for requests: true
+[2m2026-12-04T14:22:27.210776Z[0m [32m INFO[0m shutdown signal received
+[2m2026-12-04T14:22:27.210846Z[0m [32m INFO[0m shutting down [3mexit_code[0m[2m=[0m0

@@ -1,0 +1,9 @@
+[http @ 0x3c37de65a4c0] Will reconnect at 256 in 0 second(s), error=End of file.
+[http @ 0x3c37de65a4c0] Will reconnect at 256 in 1 second(s), error=End of file.
+[http @ 0x3c37de65a4c0] Will reconnect at 256 in 0 second(s), error=End of file.
+[http @ 0x3c37de65a4c0] Will reconnect at 256 in 1 second(s), error=End of file.
+[http @ 0x3c37de65a4c0] Will reconnect at 256 in 0 second(s), error=End of file.
+[http @ 0x3c37de65a4c0] Will reconnect at 256 in 1 second(s), error=End of file.
+[http @ 0x3c37e0246000] Error reading HTTP response: End of file
+[http @ 0x3c37de65a640] Error reading HTTP response: End of file
+[http @ 0x3c37de65a580] Error reading HTTP response: End of file

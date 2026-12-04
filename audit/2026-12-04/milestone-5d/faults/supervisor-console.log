@@ -1,0 +1,48 @@
+2026-12-04 13:51:37,277 INFO Included extra file "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-fg568txz/stations/a/config/supervisord.backend.conf" during parsing
+2026-12-04 13:51:37,277 INFO Included extra file "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-fg568txz/stations/a/config/supervisord.frontend.conf" during parsing
+2026-12-04 13:51:37,277 INFO Included extra file "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-fg568txz/stations/b/config/supervisord.backend.conf" during parsing
+2026-12-04 13:51:37,277 INFO Included extra file "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-fg568txz/stations/b/config/supervisord.frontend.conf" during parsing
+2026-12-04 13:51:37,278 INFO RPC interface 'supervisor' initialized
+2026-12-04 13:51:37,278 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-12-04 13:51:37,278 INFO supervisord started with pid 60923
+2026-12-04 13:51:38,338 INFO spawned: 'nginx' with pid 60931
+2026-12-04 13:51:38,338 INFO spawned: 'php-fpm' with pid 60941
+2026-12-04 13:51:38,566 INFO spawned: 'station_1_frontend' with pid 65845
+2026-12-04 13:51:39,635 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-12-04 13:51:39,635 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-12-04 13:51:49,043 INFO success: station_1_frontend entered RUNNING state, process has stayed up for > than 10 seconds (startsecs)
+2026-12-04 13:51:49,058 INFO spawned: 'station_2_frontend' with pid 71306
+2026-12-04 13:51:59,572 INFO success: station_2_frontend entered RUNNING state, process has stayed up for > than 10 seconds (startsecs)
+2026-12-04 13:51:59,587 INFO spawned: 'station_1_backend' with pid 73919
+2026-12-04 13:51:59,588 INFO spawned: 'station_2_backend' with pid 74718
+2026-12-04 13:52:09,771 INFO success: station_1_backend entered RUNNING state, process has stayed up for > than 10 seconds (startsecs)
+2026-12-04 13:52:09,771 INFO success: station_2_backend entered RUNNING state, process has stayed up for > than 10 seconds (startsecs)
+2026-12-04 13:52:18,076 WARN exited: station_1_backend (terminated by SIGKILL; not expected)
+2026-12-04 13:52:18,078 INFO spawned: 'station_1_backend' with pid 65528
+2026-12-04 13:52:28,392 INFO success: station_1_backend entered RUNNING state, process has stayed up for > than 10 seconds (startsecs)
+2026-12-04 13:53:20,025 WARN exited: station_1_backend (terminated by SIGKILL; not expected)
+2026-12-04 13:53:21,036 INFO spawned: 'station_1_backend' with pid 96457
+2026-12-04 13:53:22,153 INFO waiting for station_1_backend to stop
+2026-12-04 13:53:23,217 INFO stopped: station_1_backend (exit status 0)
+2026-12-04 13:53:23,219 INFO spawned: 'station_1_backend' with pid 6766
+2026-12-04 13:53:23,220 INFO waiting for station_1_frontend to stop
+2026-12-04 13:53:24,891 INFO stopped: station_1_frontend (exit status 0)
+2026-12-04 13:53:24,892 INFO spawned: 'station_1_frontend' with pid 11226
+2026-12-04 13:53:24,896 INFO waiting for station_1_frontend to stop
+2026-12-04 13:53:25,936 WARN stopped: station_1_frontend (terminated by SIGTERM)
+2026-12-04 13:53:25,937 INFO spawned: 'station_1_frontend' with pid 12030
+2026-12-04 13:53:33,466 INFO success: station_1_backend entered RUNNING state, process has stayed up for > than 10 seconds (startsecs)
+2026-12-04 13:53:36,553 INFO success: station_1_frontend entered RUNNING state, process has stayed up for > than 10 seconds (startsecs)
+2026-12-04 13:54:27,880 INFO waiting for station_1_backend to stop
+2026-12-04 13:54:27,884 INFO stopped: station_1_backend (exit status 0)
+2026-12-04 13:54:27,893 INFO waiting for station_2_backend to stop
+2026-12-04 13:54:27,896 INFO stopped: station_2_backend (exit status 0)
+2026-12-04 13:54:27,905 INFO waiting for station_1_frontend to stop
+2026-12-04 13:54:28,346 INFO stopped: station_1_frontend (exit status 0)
+2026-12-04 13:54:28,356 INFO waiting for station_2_frontend to stop
+2026-12-04 13:54:29,569 INFO stopped: station_2_frontend (exit status 0)
+2026-12-04 13:54:44,136 WARN received SIGTERM indicating exit request
+2026-12-04 13:54:44,136 INFO waiting for nginx, php-fpm to die
+2026-12-04 13:54:47,299 INFO waiting for nginx, php-fpm to die
+2026-12-04 13:54:49,309 INFO stopped: php-fpm (exit status 0)
+2026-12-04 13:54:50,342 INFO stopped: nginx (exit status 0)

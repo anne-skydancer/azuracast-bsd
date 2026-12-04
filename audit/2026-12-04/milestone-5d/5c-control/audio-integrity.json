@@ -1,0 +1,10 @@
+[
+  {
+    "file": "listener-decoded.flac",
+    "format": "mono 8000 Hz s16le decoded listener PCM",
+    "pcm_sha256": "b6349eae7d12305d9ea059f055888f11bc1d236c08569c3bf9a070fbceb42764",
+    "flac_sha256": "55767317d2f8668f7ae6e64ff46df977e217976f3345c62e9d8a2cb4f90387a2",
+    "samples": 592000,
+    "decode_back_matches_original": true
+  }
+]

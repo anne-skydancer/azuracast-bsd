@@ -1,0 +1,293 @@
+{
+  "frontend_start_a": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "success": true,
+        "message": "Service started.",
+        "formatted_message": "Service started."
+      }
+    ]
+  },
+  "frontend_start_b": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "success": true,
+        "message": "Service started.",
+        "formatted_message": "Service started."
+      }
+    ]
+  },
+  "two_actual_listener_streams": {
+    "passed": true,
+    "detail": [
+      29,
+      29
+    ]
+  },
+  "application_backend_start": {
+    "passed": true,
+    "detail": null
+  },
+  "two_actual_hls_streams": {
+    "passed": true,
+    "detail": [
+      137,
+      137,
+      59,
+      59
+    ]
+  },
+  "native_process_payloads": {
+    "passed": true,
+    "detail": {
+      "backend": {
+        "name": "station_1_backend",
+        "group": "station_1_backend",
+        "start": 1796376834,
+        "stop": 0,
+        "now": 1796376848,
+        "state": 20,
+        "statename": "RUNNING",
+        "spawnerr": "",
+        "exitstatus": 0,
+        "logfile": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-ozebljlu/stations/a/config/streamengine.log",
+        "stdout_logfile": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-ozebljlu/stations/a/config/streamengine.log",
+        "stderr_logfile": "",
+        "pid": 74197,
+        "description": "pid 74197, uptime 0:00:14"
+      },
+      "frontend": {
+        "name": "station_1_frontend",
+        "group": "station_1_frontend",
+        "start": 1796376813,
+        "stop": 0,
+        "now": 1796376848,
+        "state": 20,
+        "statename": "RUNNING",
+        "spawnerr": "",
+        "exitstatus": 0,
+        "logfile": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-ozebljlu/stations/a/config/icecast.log",
+        "stdout_logfile": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-ozebljlu/stations/a/config/icecast.log",
+        "stderr_logfile": "",
+        "pid": 71021,
+        "description": "pid 71021, uptime 0:00:35"
+      }
+    }
+  },
+  "startup_status_matches_audio": {
+    "passed": true,
+    "detail": {
+      "first_audio": 1796376836.2104914,
+      "first_online": 1796376835.042624,
+      "delta": -1.1678674221038818
+    }
+  },
+  "empty_storage_preserves_catalog": {
+    "passed": true,
+    "detail": {
+      "stats": null,
+      "catalog": [
+        {
+          "id": 1,
+          "path": "Native - Tone 330.wav"
+        },
+        {
+          "id": 2,
+          "path": "Native - Tone 440.wav"
+        },
+        {
+          "id": 3,
+          "path": "Native - Tone 550.wav"
+        },
+        {
+          "id": 4,
+          "path": "Native - Tone 660.wav"
+        }
+      ],
+      "memberships": [
+        {
+          "id": 1,
+          "playlist_id": 1,
+          "media_id": 1
+        },
+        {
+          "id": 2,
+          "playlist_id": 1,
+          "media_id": 2
+        },
+        {
+          "id": 3,
+          "playlist_id": 1,
+          "media_id": 3
+        },
+        {
+          "id": 4,
+          "playlist_id": 1,
+          "media_id": 4
+        }
+      ]
+    }
+  },
+  "restored_storage_inventory": {
+    "passed": true,
+    "detail": {
+      "total_size": "2822576 (2.6 MB)",
+      "total_files": 4,
+      "unchanged": 4,
+      "updated": 0,
+      "created": 0,
+      "deleted": 0,
+      "cover_art": 0,
+      "not_processable": 0
+    }
+  },
+  "lost_feedback_ack_observed": {
+    "passed": true,
+    "detail": null
+  },
+  "lost_ack_deduplicated": {
+    "passed": true,
+    "detail": [
+      {
+        "start": 1796376849.6108227,
+        "path": "/api/internal/1/engine/feedback",
+        "event_id": "1-74197-4",
+        "instance": "",
+        "claim_id": "",
+        "fault": "drop-after",
+        "body": {
+          "song_id": "9b15d8ee6dae1e6156620284dca64aec",
+          "media_id": "4",
+          "playlist_id": "1",
+          "sq_id": "4",
+          "artist": "Native",
+          "title": "Tone 660"
+        },
+        "response": true,
+        "app_completed": 1796376849.6225593,
+        "status": 200,
+        "end": 1796376849.6225696
+      },
+      {
+        "start": 1796376849.8757923,
+        "path": "/api/internal/1/engine/feedback",
+        "event_id": "1-74197-4",
+        "instance": "",
+        "claim_id": "",
+        "fault": null,
+        "body": {
+          "song_id": "9b15d8ee6dae1e6156620284dca64aec",
+          "media_id": "4",
+          "playlist_id": "1",
+          "sq_id": "4",
+          "artist": "Native",
+          "title": "Tone 660"
+        },
+        "response": true,
+        "app_completed": 1796376849.8846974,
+        "status": 200,
+        "end": 1796376849.8847542
+      }
+    ]
+  },
+  "engine_automatically_restarted": {
+    "passed": true,
+    "detail": null
+  },
+  "listener_resumes_after_engine_kill": {
+    "passed": true,
+    "detail": null
+  },
+  "unplayed_claim_recovered_after_restart": {
+    "passed": false,
+    "detail": {
+      "before": [],
+      "first_new_claim": 5
+    }
+  },
+  "feedback_replay_after_engine_restart": {
+    "passed": true,
+    "detail": [
+      200,
+      true
+    ]
+  },
+  "hls_failure_isolates_icecast_and_station_b": {
+    "passed": true,
+    "detail": null
+  },
+  "hls_output_recovers": {
+    "passed": true,
+    "detail": null
+  },
+  "database_outage_reported": {
+    "passed": true,
+    "detail": [
+      500,
+      {
+        "non_json": ""
+      }
+    ]
+  },
+  "database_recovers": {
+    "passed": true,
+    "detail": null
+  },
+  "broadcast_recovers_after_database": {
+    "passed": true,
+    "detail": null
+  },
+  "cache_outage_reported": {
+    "passed": true,
+    "detail": [
+      500,
+      {
+        "non_json": ""
+      }
+    ]
+  },
+  "cache_recovers": {
+    "passed": true,
+    "detail": null
+  },
+  "backend_stop_a": {
+    "passed": true,
+    "detail": null
+  },
+  "backend_stop_b": {
+    "passed": true,
+    "detail": null
+  },
+  "graceful_icecast_stop_a": {
+    "passed": false,
+    "detail": {
+      "response": [
+        200,
+        {
+          "success": true,
+          "message": "Service stopped.",
+          "formatted_message": "Service stopped."
+        }
+      ],
+      "seconds": 40.009286880493164
+    }
+  },
+  "graceful_icecast_stop_b": {
+    "passed": false,
+    "detail": {
+      "response": [
+        200,
+        {
+          "success": true,
+          "message": "Service stopped.",
+          "formatted_message": "Service stopped."
+        }
+      ],
+      "seconds": 40.01258826255798
+    }
+  }
+}

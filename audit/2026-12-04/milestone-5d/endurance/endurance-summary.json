@@ -1,0 +1,67 @@
+{
+  "started": 1796393246.157574,
+  "ended": 1796394146.5502934,
+  "duration_seconds": 900.3927195072174,
+  "requested_duration_seconds": 900,
+  "samples": 170,
+  "audio": [
+    {
+      "listener": "a-mp3",
+      "observed_decoded_seconds": 900.4,
+      "unexpected_silent_seconds": 0,
+      "maximum_arrival_gap_seconds": 0.20368313789367676,
+      "decoder_restarts": []
+    },
+    {
+      "listener": "b-mp3",
+      "observed_decoded_seconds": 900.4,
+      "unexpected_silent_seconds": 0,
+      "maximum_arrival_gap_seconds": 0.20490503311157227,
+      "decoder_restarts": []
+    },
+    {
+      "listener": "a-hls",
+      "observed_decoded_seconds": 904.0,
+      "unexpected_silent_seconds": 0,
+      "maximum_arrival_gap_seconds": 2.999667167663574,
+      "decoder_restarts": []
+    },
+    {
+      "listener": "b-hls",
+      "observed_decoded_seconds": 902.0,
+      "unexpected_silent_seconds": 0,
+      "maximum_arrival_gap_seconds": 3.0004091262817383,
+      "decoder_restarts": []
+    }
+  ],
+  "engine_trends": [
+    {
+      "pid": 22625,
+      "early_rss_median_kib": 36840.0,
+      "late_rss_median_kib": 47452,
+      "rss_growth_kib": 10612.0,
+      "early_fd_median": 14.0,
+      "late_fd_median": 14,
+      "maximum_sampled_pcpu": 0.0,
+      "cpu_seconds_delta": 1.13
+    },
+    {
+      "pid": 22908,
+      "early_rss_median_kib": 40460.0,
+      "late_rss_median_kib": 50396,
+      "rss_growth_kib": 9936.0,
+      "early_fd_median": 14.0,
+      "late_fd_median": 14,
+      "maximum_sampled_pcpu": 0.0,
+      "cpu_seconds_delta": 1.0
+    }
+  ],
+  "stack_rss_min_kib": 1180068,
+  "stack_rss_max_kib": 1241808,
+  "stack_fd_min": 487,
+  "stack_fd_max": 902,
+  "stack_process_min": 26,
+  "stack_process_max": 26,
+  "request_submissions": 15,
+  "scope": "Intermediate functional endurance with short local files, two MP3/HLS stations; not production soak or comparative performance benchmark. Qualifier/listener processes are not included in production component RSS/CPU."
+}

@@ -1,0 +1,66 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-p886ktmd
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000400
+
+PASS frontend_start_a
+PASS frontend_start_b
+PASS two_actual_listener_streams
+PASS application_backend_start
+PASS two_actual_hls_streams
+PASS native_process_payloads
+PASS authenticated_control_readiness
+PASS startup_status_matches_audio
+PASS legacy_receipt_created_before_upgrade
+PASS concurrent_identical_claim_is_idempotent
+PASS repeated_claim_does_not_mutate_cue
+PASS concurrent_distinct_claims_are_distinct
+PASS versioned_feedback_commits_and_acknowledges
+PASS versioned_feedback_replay_is_idempotent
+PASS conflicting_feedback_identity_rejected
+PASS different_identity_cannot_repeat_queue_history
+PASS late_feedback_is_historical_without_rewind
+PASS feedback_expired_rejected
+PASS feedback_future_rejected
+PASS foreign_queue_and_media_rejected
+PASS foreign_station_key_rejected
+PASS legacy_receipt_growth_fenced_after_upgrade
+PASS existing_legacy_receipt_still_acknowledges
+PASS concurrent_request_admission_remains_unique
+PASS concurrent_scheduler_request_consumption_remains_unique
+ENDURANCE beginning 900s, two stations, four decoded listeners
+ENDURANCE elapsed 0s
+ENDURANCE elapsed 60s
+ENDURANCE elapsed 120s
+ENDURANCE elapsed 180s
+ENDURANCE elapsed 240s
+ENDURANCE elapsed 300s
+PASS expired_receipt_is_pruned
+PASS expired_replay_cannot_recreate_history
+PASS queue_identity_survives_receipt_expiration
+PASS persistent_watermark_prevents_clock_rollback_resurrection
+PASS legacy_receipt_is_not_arbitrarily_expired
+ENDURANCE elapsed 360s
+ENDURANCE elapsed 420s
+ENDURANCE elapsed 480s
+ENDURANCE elapsed 540s
+ENDURANCE elapsed 600s
+ENDURANCE elapsed 660s
+ENDURANCE elapsed 720s
+ENDURANCE elapsed 780s
+ENDURANCE elapsed 840s
+PASS endurance_selected_duration_completed
+PASS endurance_receipt_expiration_exercised
+PASS endurance_request_activity
+PASS endurance_database_has_no_deadlocks
+PASS endurance_prepared_queue_bounded
+PASS endurance_versioned_receipt_growth_bounded
+PASS endurance_audio_continuity_a-mp3
+PASS endurance_audio_continuity_b-mp3
+PASS endurance_audio_continuity_a-hls
+PASS endurance_audio_continuity_b-hls
+PASS endurance_engine_instances_stable
+PASS endurance_engine_descriptors_stable
+ENDURANCE completed

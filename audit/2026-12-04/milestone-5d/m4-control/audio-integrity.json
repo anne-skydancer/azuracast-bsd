@@ -1,0 +1,86 @@
+[
+  {
+    "file": "encoder-stall-healthy.pcm.gz",
+    "format": "mono 8000 Hz f32le decoded listener PCM",
+    "pcm_sha256": "24b548c3a035ea0f332419c5475cb0d502012a188218c12800bbcc0dd042f49b",
+    "samples": 96000,
+    "lossless_decompression_matches_original": true
+  },
+  {
+    "file": "encoder-stall-same-station.pcm.gz",
+    "format": "mono 8000 Hz f32le decoded listener PCM",
+    "pcm_sha256": "bc4f575672129813fa05a2abe94606e68766030aa4ad9de430baf6e5208db7cc",
+    "samples": 96000,
+    "lossless_decompression_matches_original": true
+  },
+  {
+    "file": "fault-hls.pcm.gz",
+    "format": "mono 8000 Hz f32le decoded listener PCM",
+    "pcm_sha256": "7ab2f7cbca2ea43023c965e143f2a9cf7df67a8e4eb99837b23b966bf867587f",
+    "samples": 128000,
+    "lossless_decompression_matches_original": true
+  },
+  {
+    "file": "fault-independent.pcm.gz",
+    "format": "mono 8000 Hz f32le decoded listener PCM",
+    "pcm_sha256": "d60e9b6e42aac14c5f03ce509fa1f1323dd62c6650db70599e4a5adee303ee77",
+    "samples": 128000,
+    "lossless_decompression_matches_original": true
+  },
+  {
+    "file": "hls-fault-mp3.pcm.gz",
+    "format": "mono 8000 Hz f32le decoded listener PCM",
+    "pcm_sha256": "ef15c02b01dc74c82880b7ea4e6b07d0a9058bd7b24f9e5a3ffd1fe77ae29c0c",
+    "samples": 128000,
+    "lossless_decompression_matches_original": true
+  },
+  {
+    "file": "hls-recovered.pcm.gz",
+    "format": "mono 8000 Hz f32le decoded listener PCM",
+    "pcm_sha256": "333a48c1be0a465f7bdd1ec9497f8bef601d95e77fa12bfebb310c3471dba89a",
+    "samples": 56000,
+    "lossless_decompression_matches_original": true
+  },
+  {
+    "file": "listen-aac.pcm.gz",
+    "format": "mono 8000 Hz f32le decoded listener PCM",
+    "pcm_sha256": "b58d1c6c08690266b7f489b2233699fe3438e3b64bd38a6ee738a79aaecf4b3b",
+    "samples": 224000,
+    "lossless_decompression_matches_original": true
+  },
+  {
+    "file": "listen-hls.pcm.gz",
+    "format": "mono 8000 Hz f32le decoded listener PCM",
+    "pcm_sha256": "b58d1c6c08690266b7f489b2233699fe3438e3b64bd38a6ee738a79aaecf4b3b",
+    "samples": 224000,
+    "lossless_decompression_matches_original": true
+  },
+  {
+    "file": "listen-mp3.pcm.gz",
+    "format": "mono 8000 Hz f32le decoded listener PCM",
+    "pcm_sha256": "a90bdaac2c9b67f5db0840e9f83975ccfbe8b1803752df80ca2d261d71ac0fab",
+    "samples": 224000,
+    "lossless_decompression_matches_original": true
+  },
+  {
+    "file": "listen-ogg.pcm.gz",
+    "format": "mono 8000 Hz f32le decoded listener PCM",
+    "pcm_sha256": "90b365353d2b14aa4565584331dc6172b486bce8bafc29292e10101edfaf35a4",
+    "samples": 224836,
+    "lossless_decompression_matches_original": true
+  },
+  {
+    "file": "listen-station2.pcm.gz",
+    "format": "mono 8000 Hz f32le decoded listener PCM",
+    "pcm_sha256": "079c4771dc93b933689d1a20a96afbdc091c4f586afd62967f38459de0631994",
+    "samples": 224000,
+    "lossless_decompression_matches_original": true
+  },
+  {
+    "file": "recovered-mp3.pcm.gz",
+    "format": "mono 8000 Hz f32le decoded listener PCM",
+    "pcm_sha256": "822e19b5c6c61e5e65b8427108710a7d4fc1d36aebd57964eea825d45399b6bb",
+    "samples": 64000,
+    "lossless_decompression_matches_original": true
+  }
+]

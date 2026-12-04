@@ -1,0 +1,27 @@
+{
+  "source_url": "https://downloads.xiph.org/releases/icecast/icecast-2.5.0.tar.gz",
+  "source_sha256": "d9aa07c7429aec19d950ff6fd425c371f77158cd34ff220fc191b2c186c67c7a",
+  "patch_sha256": "eed565360dc368b948d8b1852080d89fb1b860a8812588d76f2e7afcfcc41c48",
+  "patched_admin_sha256": "5b3070fd4ecae2b6742e8763be7383b0aa9ffd0499f307ef061de3ab14dcc878",
+  "binary": "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast",
+  "binary_sha256": "837f99375c667d84c056250fcc0bbcd90190433de1ad70238d123bd497e81336",
+  "commands": [
+    [
+      "./configure",
+      "--prefix=/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/debug-install"
+    ],
+    [
+      "gmake",
+      "-j4"
+    ]
+  ],
+  "build_environment": {
+    "PKG_CONFIG_SYSROOT_DIR": "/home/anne/.cache/azuracast-qualification/broadcast/runtime",
+    "PKG_CONFIG_PATH": "/home/anne/.cache/azuracast-qualification/broadcast/runtime/usr/local/libdata/pkgconfig",
+    "CFLAGS": "-O2 -g -I/home/anne/.cache/azuracast-qualification/broadcast/runtime/usr/local/include",
+    "LDFLAGS": "-L/home/anne/.cache/azuracast-qualification/broadcast/runtime/usr/local/lib -Wl,-rpath,/home/anne/.cache/azuracast-qualification/broadcast/runtime/usr/local/lib",
+    "LD_LIBRARY_PATH": "/home/anne/.cache/azuracast-qualification/broadcast/runtime/usr/local/lib"
+  },
+  "uid": 1001,
+  "installed_system_packages": false
+}

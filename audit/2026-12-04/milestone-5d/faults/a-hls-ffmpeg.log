@@ -1,0 +1,136 @@
+[http @ 0x9fa9cc5a4c0] Will reconnect at 256 in 0 second(s), error=End of file.
+[http @ 0x9fa9cc5a4c0] Will reconnect at 256 in 1 second(s), error=End of file.
+[http @ 0x9fa9cc5a4c0] Will reconnect at 256 in 0 second(s), error=End of file.
+[http @ 0x9fa9cc5a4c0] Will reconnect at 256 in 1 second(s), error=End of file.
+[http @ 0x9fa9cc5a4c0] Will reconnect at 256 in 0 second(s), error=End of file.
+[http @ 0x9fa9cc5a4c0] Will reconnect at 256 in 1 second(s), error=End of file.
+[in#0/hls @ 0x9fa9ccb3000] Error during demuxing: Input/output error
+[http @ 0x219c2fc5a4c0] Will reconnect at 271 in 0 second(s), error=End of file.
+[http @ 0x219c2fc5a4c0] Will reconnect at 271 in 1 second(s), error=End of file.
+[http @ 0x219c2fc5a4c0] Will reconnect at 271 in 0 second(s), error=End of file.
+[http @ 0x219c2fc5a4c0] Will reconnect at 271 in 1 second(s), error=End of file.
+[http @ 0x219c2fc5a4c0] Will reconnect at 271 in 0 second(s), error=End of file.
+[http @ 0x219c2fc5a4c0] Will reconnect at 271 in 1 second(s), error=End of file.
+[http @ 0x219c2fc5a580] HTTP error 403 Forbidden
+[in#0 @ 0x219c2fc3b280] Failed to open segment 1796392319693227 of playlist 0
+[in#0 @ 0x219c2fc3b280] Segment 1796392319693227 of playlist 0 failed too many times, skipping
+[http @ 0x219c2fc5a580] HTTP error 403 Forbidden
+[in#0 @ 0x219c2fc3b280] Failed to open segment 1796392319693228 of playlist 0
+[in#0 @ 0x219c2fc3b280] Segment 1796392319693228 of playlist 0 failed too many times, skipping
+[http @ 0x219c2fc5a580] HTTP error 403 Forbidden
+[in#0 @ 0x219c2fc3b280] Failed to open segment 1796392319693229 of playlist 0
+[in#0 @ 0x219c2fc3b280] Segment 1796392319693229 of playlist 0 failed too many times, skipping
+[http @ 0x219c2fc5a580] HTTP error 403 Forbidden
+[in#0 @ 0x219c2fc3b280] Failed to open segment 1796392319693230 of playlist 0
+[in#0 @ 0x219c2fc3b280] Segment 1796392319693230 of playlist 0 failed too many times, skipping
+[in#0 @ 0x219c2fc3b280] Error when loading first segment 'http://127.0.0.1:50085/hls/a/aac_1796392319693227.ts'
+[in#0 @ 0x219c2fcb3000] Error opening input: Invalid data found when processing input
+Error opening input file http://127.0.0.1:50085/hls/a/aac.m3u8.
+Error opening input files: Invalid data found when processing input
+[http @ 0x2d1dc1a5a4c0] HTTP error 403 Forbidden
+[in#0 @ 0x2d1dc1ab3000] Error opening input: Server returned 403 Forbidden (access denied)
+Error opening input file http://127.0.0.1:50085/hls/a/aac.m3u8.
+Error opening input files: Server returned 403 Forbidden (access denied)
+[http @ 0x1aedbb25a4c0] HTTP error 403 Forbidden
+[in#0 @ 0x1aedbb2b3000] Error opening input: Server returned 403 Forbidden (access denied)
+Error opening input file http://127.0.0.1:50085/hls/a/aac.m3u8.
+Error opening input files: Server returned 403 Forbidden (access denied)
+[http @ 0x1c9b7605a4c0] HTTP error 403 Forbidden
+[in#0 @ 0x1c9b760b3000] Error opening input: Server returned 403 Forbidden (access denied)
+Error opening input file http://127.0.0.1:50085/hls/a/aac.m3u8.
+Error opening input files: Server returned 403 Forbidden (access denied)
+[http @ 0x23a96785a4c0] HTTP error 403 Forbidden
+[in#0 @ 0x23a9678b3000] Error opening input: Server returned 403 Forbidden (access denied)
+Error opening input file http://127.0.0.1:50085/hls/a/aac.m3u8.
+Error opening input files: Server returned 403 Forbidden (access denied)
+[http @ 0x171c44a5a4c0] HTTP error 403 Forbidden
+[in#0 @ 0x171c44ab3000] Error opening input: Server returned 403 Forbidden (access denied)
+Error opening input file http://127.0.0.1:50085/hls/a/aac.m3u8.
+Error opening input files: Server returned 403 Forbidden (access denied)
+[http @ 0x1c1cbd65a4c0] HTTP error 403 Forbidden
+[in#0 @ 0x1c1cbd6b3000] Error opening input: Server returned 403 Forbidden (access denied)
+Error opening input file http://127.0.0.1:50085/hls/a/aac.m3u8.
+Error opening input files: Server returned 403 Forbidden (access denied)
+[http @ 0x35b71fe5a4c0] HTTP error 403 Forbidden
+[in#0 @ 0x35b71feb3000] Error opening input: Server returned 403 Forbidden (access denied)
+Error opening input file http://127.0.0.1:50085/hls/a/aac.m3u8.
+Error opening input files: Server returned 403 Forbidden (access denied)
+[http @ 0x3563d8c5a4c0] HTTP error 403 Forbidden
+[in#0 @ 0x3563d8cb3000] Error opening input: Server returned 403 Forbidden (access denied)
+Error opening input file http://127.0.0.1:50085/hls/a/aac.m3u8.
+Error opening input files: Server returned 403 Forbidden (access denied)
+[http @ 0x9582065a4c0] HTTP error 403 Forbidden
+[in#0 @ 0x958206b3000] Error opening input: Server returned 403 Forbidden (access denied)
+Error opening input file http://127.0.0.1:50085/hls/a/aac.m3u8.
+Error opening input files: Server returned 403 Forbidden (access denied)
+[http @ 0x16ef1a5a4c0] HTTP error 403 Forbidden
+[in#0 @ 0x16ef1ab3000] Error opening input: Server returned 403 Forbidden (access denied)
+Error opening input file http://127.0.0.1:50085/hls/a/aac.m3u8.
+Error opening input files: Server returned 403 Forbidden (access denied)
+[http @ 0xb98afa5a4c0] HTTP error 403 Forbidden
+[in#0 @ 0xb98afab3000] Error opening input: Server returned 403 Forbidden (access denied)
+Error opening input file http://127.0.0.1:50085/hls/a/aac.m3u8.
+Error opening input files: Server returned 403 Forbidden (access denied)
+[http @ 0xc18d5c5a4c0] HTTP error 403 Forbidden
+[in#0 @ 0xc18d5cb3000] Error opening input: Server returned 403 Forbidden (access denied)
+Error opening input file http://127.0.0.1:50085/hls/a/aac.m3u8.
+Error opening input files: Server returned 403 Forbidden (access denied)
+[http @ 0x1f584105a4c0] HTTP error 403 Forbidden
+[in#0 @ 0x1f58410b3000] Error opening input: Server returned 403 Forbidden (access denied)
+Error opening input file http://127.0.0.1:50085/hls/a/aac.m3u8.
+Error opening input files: Server returned 403 Forbidden (access denied)
+[http @ 0x1ea39aa5a4c0] HTTP error 403 Forbidden
+[in#0 @ 0x1ea39aab3000] Error opening input: Server returned 403 Forbidden (access denied)
+Error opening input file http://127.0.0.1:50085/hls/a/aac.m3u8.
+Error opening input files: Server returned 403 Forbidden (access denied)
+[http @ 0x6a46845a4c0] HTTP error 403 Forbidden
+[in#0 @ 0x6a4684b3000] Error opening input: Server returned 403 Forbidden (access denied)
+Error opening input file http://127.0.0.1:50085/hls/a/aac.m3u8.
+Error opening input files: Server returned 403 Forbidden (access denied)
+[http @ 0x2eb8e6c5a4c0] HTTP error 403 Forbidden
+[in#0 @ 0x2eb8e6cb3000] Error opening input: Server returned 403 Forbidden (access denied)
+Error opening input file http://127.0.0.1:50085/hls/a/aac.m3u8.
+Error opening input files: Server returned 403 Forbidden (access denied)
+[http @ 0x14284e65a4c0] HTTP error 403 Forbidden
+[in#0 @ 0x14284e6b3000] Error opening input: Server returned 403 Forbidden (access denied)
+Error opening input file http://127.0.0.1:50085/hls/a/aac.m3u8.
+Error opening input files: Server returned 403 Forbidden (access denied)
+[http @ 0x21678d65a4c0] HTTP error 403 Forbidden
+[in#0 @ 0x21678d6b3000] Error opening input: Server returned 403 Forbidden (access denied)
+Error opening input file http://127.0.0.1:50085/hls/a/aac.m3u8.
+Error opening input files: Server returned 403 Forbidden (access denied)
+[http @ 0x118661e5a4c0] Will reconnect at 277 in 0 second(s), error=End of file.
+[http @ 0x118661e5a4c0] Will reconnect at 277 in 1 second(s), error=End of file.
+[http @ 0x118661e5a4c0] Will reconnect at 277 in 0 second(s), error=End of file.
+[http @ 0x118661e5a4c0] Will reconnect at 277 in 1 second(s), error=End of file.
+[http @ 0x118661e5a4c0] Will reconnect at 277 in 0 second(s), error=End of file.
+[http @ 0x118661e5a4c0] Will reconnect at 277 in 1 second(s), error=End of file.
+[aist#0:0/aac @ 0x118661e5c480] timestamp discontinuity (stream id=0): -18041908, new offset= 18041908
+[in#0/hls @ 0x118661e3b280] skipping 16600133 segments ahead, expired from playlists
+[aist#0:0/aac @ 0x118661e5c480] timestamp discontinuity (stream id=0): 14001636, new offset= 4040272
+[aist#0:0/aac @ 0x118661e5c480] timestamp discontinuity (stream id=0): -18041908, new offset= 22082180
+[aist#0:0/aac @ 0x118661e5c480] timestamp discontinuity (stream id=0): -2020130, new offset= 24102310
+[in#0/hls @ 0x118661eb3000] Error during demuxing: Input/output error
+[http @ 0x2432b805a4c0] Will reconnect at 271 in 0 second(s), error=End of file.
+[http @ 0x2432b805a4c0] Will reconnect at 271 in 1 second(s), error=End of file.
+[http @ 0x2432b805a4c0] Will reconnect at 271 in 0 second(s), error=End of file.
+[http @ 0x2432b805a4c0] Will reconnect at 271 in 1 second(s), error=End of file.
+[http @ 0x2432b805a4c0] Will reconnect at 271 in 0 second(s), error=End of file.
+[http @ 0x2432b805a4c0] Will reconnect at 271 in 1 second(s), error=End of file.
+[in#0/hls @ 0x2432b80b3000] Error during demuxing: Input/output error
+[http @ 0x41f8ea5a4c0] Will reconnect at 271 in 0 second(s), error=End of file.
+[http @ 0x41f8ea5a4c0] Will reconnect at 271 in 1 second(s), error=End of file.
+[http @ 0x41f8ea5a4c0] Will reconnect at 271 in 0 second(s), error=End of file.
+[http @ 0x41f8ea5a4c0] Will reconnect at 271 in 1 second(s), error=End of file.
+[http @ 0x41f8ea5a4c0] Will reconnect at 271 in 0 second(s), error=End of file.
+[http @ 0x41f8ea5a4c0] Will reconnect at 271 in 1 second(s), error=End of file.
+[in#0/hls @ 0x41f8eab3000] Error during demuxing: Input/output error
+[http @ 0x345776a5a4c0] Will reconnect at 277 in 0 second(s), error=End of file.
+[http @ 0x345776a5a4c0] Will reconnect at 277 in 1 second(s), error=End of file.
+[http @ 0x345776a5a4c0] Will reconnect at 277 in 0 second(s), error=End of file.
+[http @ 0x345776a5a4c0] Will reconnect at 277 in 1 second(s), error=End of file.
+[http @ 0x345776a5a4c0] Will reconnect at 277 in 0 second(s), error=End of file.
+[http @ 0x345776a5a4c0] Will reconnect at 277 in 1 second(s), error=End of file.
+[aist#0:0/aac @ 0x345776a5c480] timestamp discontinuity (stream id=0): -44326886, new offset= 44326886
+[http @ 0x345778643000] Error reading HTTP response: End of file
+[http @ 0x345776a5a640] Error reading HTTP response: End of file

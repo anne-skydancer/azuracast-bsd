@@ -1,0 +1,7 @@
+{
+  "tests/ApplicationLifecycle/.gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+  "tests/ApplicationLifecycle/broadcast.py": "b22687b71b5c3844aad9907a46bf6d623643cce101335cc1962e370bf328331a",
+  "tests/ApplicationLifecycle/common.php": "529a8e41f33b937662914a159895c8a5921808ef270a57a5638983feedfe5c7b",
+  "tests/ApplicationLifecycle/run.py": "ee378b29aba9bf912b33001e9c4c722d9dd08e843fe4c7dc8b96a7ec41fb4dee",
+  "tests/ApplicationLifecycle/setup.php": "e038de0abfc1f50e5f5ffcdbae4fb6305e871bbacc68366b38b0367e4d927a3d"
+}

@@ -1,0 +1,15 @@
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000300
+
+Fatal error: Uncaught InvalidArgumentException: No existing directories found. in /repos/azuracast-bsd/backend/src/Utilities/File.php:208
+Stack trace:
+#0 /repos/azuracast-bsd/backend/src/Service/Acme.php(237): App\Utilities\File::getFirstExistingDirectory(Array)
+#1 /repos/azuracast-bsd/backend/src/Service/Acme.php(245): App\Service\Acme::getAcmeDirectory()
+#2 /repos/azuracast-bsd/backend/src/Service/Acme.php(271): App\Service\Acme::getCertificatePaths()
+#3 /repos/azuracast-bsd/backend/src/Radio/Frontend/Icecast.php(202): App\Service\Acme::writeCombinedPem()
+#4 /repos/azuracast-bsd/backend/src/Radio/Frontend/Icecast.php(164): App\Radio\Frontend\Icecast->getConfigurationArray(Object(App\Entity\Station))
+#5 /repos/azuracast-bsd/backend/src/Radio/AbstractLocalAdapter.php(60): App\Radio\Frontend\Icecast->getCurrentConfiguration(Object(App\Entity\Station))
+#6 /repos/azuracast-bsd/tests/ApplicationLifecycle/setup.php(21): App\Radio\AbstractLocalAdapter->write(Object(App\Entity\Station))
+#7 {main}
+  thrown in /repos/azuracast-bsd/backend/src/Utilities/File.php on line 208

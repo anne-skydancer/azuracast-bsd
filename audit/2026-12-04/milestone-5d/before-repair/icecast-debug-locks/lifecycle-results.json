@@ -1,0 +1,81 @@
+{
+  "frontend_start_a": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "success": true,
+        "message": "Service started.",
+        "formatted_message": "Service started."
+      }
+    ]
+  },
+  "frontend_start_b": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "success": true,
+        "message": "Service started.",
+        "formatted_message": "Service started."
+      }
+    ]
+  },
+  "two_actual_listener_streams": {
+    "passed": true,
+    "detail": [
+      26,
+      26
+    ]
+  },
+  "application_backend_start": {
+    "passed": true,
+    "detail": null
+  },
+  "two_actual_hls_streams": {
+    "passed": true,
+    "detail": [
+      134,
+      134,
+      59,
+      59
+    ]
+  },
+  "native_process_payloads": {
+    "passed": true,
+    "detail": {
+      "backend": {
+        "name": "station_1_backend",
+        "group": "station_1_backend",
+        "start": 1796377210,
+        "stop": 0,
+        "now": 1796377224,
+        "state": 20,
+        "statename": "RUNNING",
+        "spawnerr": "",
+        "exitstatus": 0,
+        "logfile": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-jqh4mtx5/stations/a/config/streamengine.log",
+        "stdout_logfile": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-jqh4mtx5/stations/a/config/streamengine.log",
+        "stderr_logfile": "",
+        "pid": 33474,
+        "description": "pid 33474, uptime 0:00:14"
+      },
+      "frontend": {
+        "name": "station_1_frontend",
+        "group": "station_1_frontend",
+        "start": 1796377189,
+        "stop": 0,
+        "now": 1796377224,
+        "state": 20,
+        "statename": "RUNNING",
+        "spawnerr": "",
+        "exitstatus": 0,
+        "logfile": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-jqh4mtx5/stations/a/config/icecast.log",
+        "stdout_logfile": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-jqh4mtx5/stations/a/config/icecast.log",
+        "stderr_logfile": "",
+        "pid": 26823,
+        "description": "pid 26823, uptime 0:00:35"
+      }
+    }
+  }
+}

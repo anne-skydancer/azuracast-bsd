@@ -1,0 +1,19 @@
+   Compiling azuracast-engine v0.1.0 (/repos/azuracast-bsd/engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.80s
+     Running unittests src/main.rs (/home/anne/.cache/azuracast-qualification/application/milestone5d/engine-target/debug/deps/azuracast_engine-168f49e84190de0a)
+
+running 1 test
+
+thread 'callbacks::recovery_probe::false_is_not_acknowledged' (139655) panicked at src/callbacks.rs:255:9:
+false acknowledgement was accepted: Ok(false)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test callbacks::recovery_probe::false_is_not_acknowledged ... FAILED
+
+failures:
+
+failures:
+    callbacks::recovery_probe::false_is_not_acknowledged
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin azuracast-engine`

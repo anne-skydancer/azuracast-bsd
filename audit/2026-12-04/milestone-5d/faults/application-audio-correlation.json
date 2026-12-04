@@ -1,0 +1,2334 @@
+{
+  "notes": [
+    "Decoded arrival is an external consumer clock, not the engine sample clock.",
+    "Frequency windows are bounded supporting observations, not proof of exactly-once playback.",
+    "Raw snapshot time is polling start; publication times here use actual HTTP response completion.",
+    "Queue timestamp_played is predicted while is_played is false."
+  ],
+  "occurrences": [
+    {
+      "station_id": 1,
+      "media_id": 1,
+      "frequency": 330,
+      "playlist_id": 1,
+      "queue_id": 1,
+      "history_id": 1,
+      "claim_instance": "v1.1796392319590.c53d3e589361571b48a07ccd0f1b02d0",
+      "logical_claim_id": "1",
+      "claim_response_completed": 1796392319.6261272,
+      "queue_cue_timestamp": "2026-12-04T13:51:59.622739",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:51:59.665756",
+      "feedback_event_id": "v1.1796392319640.c53d3e589361571b48a07ccd0f1b02d0.1",
+      "feedback_issued_at": 1796392319.64,
+      "feedback_application_completed": 1796392319.669819,
+      "feedback_transport_completed": 1796392319.6699076,
+      "history_started": "2026-12-04T13:51:59.64",
+      "first_completed_publication": 1796392320.8591,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392321.1923087,
+            "offset_samples": 0,
+            "frequency": 330
+          },
+          {
+            "arrival": 1796392321.192803,
+            "offset_samples": 8000,
+            "frequency": 330
+          },
+          {
+            "arrival": 1796392322.035704,
+            "offset_samples": 16000,
+            "frequency": 330
+          },
+          {
+            "arrival": 1796392322.9356723,
+            "offset_samples": 24000,
+            "frequency": 330
+          },
+          {
+            "arrival": 1796392323.9924295,
+            "offset_samples": 32000,
+            "frequency": 330
+          }
+        ],
+        "hls": []
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 2,
+      "frequency": 440,
+      "playlist_id": 1,
+      "queue_id": 2,
+      "history_id": 4,
+      "claim_instance": "v1.1796392319590.c53d3e589361571b48a07ccd0f1b02d0",
+      "logical_claim_id": "2",
+      "claim_response_completed": 1796392319.6523628,
+      "queue_cue_timestamp": "2026-12-04T13:51:59.651294",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:04.602703",
+      "feedback_event_id": "v1.1796392324592.c53d3e589361571b48a07ccd0f1b02d0.2",
+      "feedback_issued_at": 1796392324.592,
+      "feedback_application_completed": 1796392324.6065938,
+      "feedback_transport_completed": 1796392324.6066253,
+      "history_started": "2026-12-04T13:52:04.592",
+      "first_completed_publication": null,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392328.9343157,
+            "offset_samples": 72000,
+            "frequency": 440
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392332.8394985,
+            "offset_samples": 32000,
+            "frequency": 440
+          },
+          {
+            "arrival": 1796392332.8404083,
+            "offset_samples": 40000,
+            "frequency": 440
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 3,
+      "frequency": 550,
+      "playlist_id": 1,
+      "queue_id": 3,
+      "history_id": 6,
+      "claim_instance": "v1.1796392319590.c53d3e589361571b48a07ccd0f1b02d0",
+      "logical_claim_id": "3",
+      "claim_response_completed": 1796392327.604136,
+      "queue_cue_timestamp": "2026-12-04T13:52:07.602904",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:09.60322",
+      "feedback_event_id": "v1.1796392329592.c53d3e589361571b48a07ccd0f1b02d0.3",
+      "feedback_issued_at": 1796392329.592,
+      "feedback_application_completed": 1796392329.6065278,
+      "feedback_transport_completed": 1796392329.6067548,
+      "history_started": "2026-12-04T13:52:09.592",
+      "first_completed_publication": 1796392329.90949,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392334.03344,
+            "offset_samples": 112000,
+            "frequency": 550
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392334.8421872,
+            "offset_samples": 72000,
+            "frequency": 550
+          },
+          {
+            "arrival": 1796392336.8420465,
+            "offset_samples": 80000,
+            "frequency": 550
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 4,
+      "frequency": 660,
+      "playlist_id": 1,
+      "queue_id": 4,
+      "history_id": 11,
+      "claim_instance": "v1.1796392319590.c53d3e589361571b48a07ccd0f1b02d0",
+      "logical_claim_id": "4",
+      "claim_response_completed": 1796392332.6039028,
+      "queue_cue_timestamp": "2026-12-04T13:52:12.602687",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:14.604255",
+      "feedback_event_id": "v1.1796392334593.c53d3e589361571b48a07ccd0f1b02d0.4",
+      "feedback_issued_at": 1796392334.593,
+      "feedback_application_completed": 1796392334.8710446,
+      "feedback_transport_completed": 1796392334.871126,
+      "history_started": "2026-12-04T13:52:14.593",
+      "first_completed_publication": 1796392334.684036,
+      "listener_frequency_windows": {
+        "mp3": [],
+        "hls": []
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 1,
+      "frequency": 330,
+      "playlist_id": 1,
+      "queue_id": 5,
+      "history_id": 12,
+      "claim_instance": "v1.1796392319590.c53d3e589361571b48a07ccd0f1b02d0",
+      "logical_claim_id": "5",
+      "claim_response_completed": 1796392337.6038194,
+      "queue_cue_timestamp": "2026-12-04T13:52:18.091378",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:18.114251",
+      "feedback_event_id": "v1.1796392338102.181f762d6d5fdd303e97b3a34c40a60a.1",
+      "feedback_issued_at": 1796392338.102,
+      "feedback_application_completed": 1796392338.117269,
+      "feedback_transport_completed": 1796392338.1173,
+      "history_started": "2026-12-04T13:52:18.102",
+      "first_completed_publication": 1796392338.869272,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392339.2842631,
+            "offset_samples": 144000,
+            "frequency": 330
+          },
+          {
+            "arrival": 1796392339.6824071,
+            "offset_samples": 152000,
+            "frequency": 330
+          },
+          {
+            "arrival": 1796392340.7833433,
+            "offset_samples": 160000,
+            "frequency": 330
+          },
+          {
+            "arrival": 1796392341.7253854,
+            "offset_samples": 168000,
+            "frequency": 330
+          },
+          {
+            "arrival": 1796392342.7263048,
+            "offset_samples": 176000,
+            "frequency": 330
+          }
+        ],
+        "hls": []
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 2,
+      "frequency": 440,
+      "playlist_id": 1,
+      "queue_id": 6,
+      "history_id": 14,
+      "claim_instance": "v1.1796392338081.181f762d6d5fdd303e97b3a34c40a60a",
+      "logical_claim_id": "2",
+      "claim_response_completed": 1796392338.1127677,
+      "queue_cue_timestamp": "2026-12-04T13:52:18.111911",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:23.094353",
+      "feedback_event_id": "v1.1796392343083.181f762d6d5fdd303e97b3a34c40a60a.2",
+      "feedback_issued_at": 1796392343.083,
+      "feedback_application_completed": 1796392343.0975747,
+      "feedback_transport_completed": 1796392343.097653,
+      "history_started": "2026-12-04T13:52:23.083",
+      "first_completed_publication": 1796392343.243693,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392346.7834563,
+            "offset_samples": 208000,
+            "frequency": 440
+          },
+          {
+            "arrival": 1796392347.7241163,
+            "offset_samples": 216000,
+            "frequency": 440
+          }
+        ],
+        "hls": []
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 3,
+      "frequency": 550,
+      "playlist_id": 1,
+      "queue_id": 20,
+      "history_id": 16,
+      "claim_instance": "v1.1796392338081.181f762d6d5fdd303e97b3a34c40a60a",
+      "logical_claim_id": "3",
+      "claim_response_completed": 1796392346.0936978,
+      "queue_cue_timestamp": "2026-12-04T13:52:26.092761",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:28.094607",
+      "feedback_event_id": "v1.1796392348083.181f762d6d5fdd303e97b3a34c40a60a.3",
+      "feedback_issued_at": 1796392348.083,
+      "feedback_application_completed": 1796392348.0976722,
+      "feedback_transport_completed": 1796392348.097722,
+      "history_started": "2026-12-04T13:52:28.083",
+      "first_completed_publication": 1796392348.682252,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392351.7263021,
+            "offset_samples": 248000,
+            "frequency": 550
+          },
+          {
+            "arrival": 1796392352.7253277,
+            "offset_samples": 256000,
+            "frequency": 550
+          }
+        ],
+        "hls": []
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 4,
+      "frequency": 660,
+      "playlist_id": 1,
+      "queue_id": 21,
+      "history_id": 18,
+      "claim_instance": "v1.1796392338081.181f762d6d5fdd303e97b3a34c40a60a",
+      "logical_claim_id": "4",
+      "claim_response_completed": 1796392351.0960906,
+      "queue_cue_timestamp": "2026-12-04T13:52:31.09497",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:33.094056",
+      "feedback_event_id": "v1.1796392353083.181f762d6d5fdd303e97b3a34c40a60a.4",
+      "feedback_issued_at": 1796392353.083,
+      "feedback_application_completed": 1796392353.0973523,
+      "feedback_transport_completed": 1796392353.097435,
+      "history_started": "2026-12-04T13:52:33.083",
+      "first_completed_publication": 1796392353.731895,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392356.725313,
+            "offset_samples": 288000,
+            "frequency": 660
+          },
+          {
+            "arrival": 1796392357.7253351,
+            "offset_samples": 296000,
+            "frequency": 660
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392359.6380107,
+            "offset_samples": 192199,
+            "frequency": 660
+          },
+          {
+            "arrival": 1796392359.6387458,
+            "offset_samples": 200199,
+            "frequency": 660
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 1,
+      "frequency": 330,
+      "playlist_id": 1,
+      "queue_id": 22,
+      "history_id": 21,
+      "claim_instance": "v1.1796392338081.181f762d6d5fdd303e97b3a34c40a60a",
+      "logical_claim_id": "5",
+      "claim_response_completed": 1796392356.0947378,
+      "queue_cue_timestamp": "2026-12-04T13:52:36.093791",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:40.618113",
+      "feedback_event_id": "v1.1796392358083.181f762d6d5fdd303e97b3a34c40a60a.5",
+      "feedback_issued_at": 1796392358.083,
+      "feedback_application_completed": 1796392360.62113,
+      "feedback_transport_completed": 1796392360.6211848,
+      "history_started": "2026-12-04T13:52:38.083",
+      "first_completed_publication": 1796392361.251609,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392361.7263227,
+            "offset_samples": 328000,
+            "frequency": 330
+          },
+          {
+            "arrival": 1796392362.7253547,
+            "offset_samples": 336000,
+            "frequency": 330
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392363.6408231,
+            "offset_samples": 232199,
+            "frequency": 330
+          },
+          {
+            "arrival": 1796392365.6411781,
+            "offset_samples": 240199,
+            "frequency": 330
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 2,
+      "frequency": 440,
+      "playlist_id": 1,
+      "queue_id": 31,
+      "history_id": 22,
+      "claim_instance": "v1.1796392338081.181f762d6d5fdd303e97b3a34c40a60a",
+      "logical_claim_id": "6",
+      "claim_response_completed": 1796392361.0932806,
+      "queue_cue_timestamp": "2026-12-04T13:52:41.092426",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:43.095194",
+      "feedback_event_id": "v1.1796392363083.181f762d6d5fdd303e97b3a34c40a60a.6",
+      "feedback_issued_at": 1796392363.083,
+      "feedback_application_completed": 1796392363.0982316,
+      "feedback_transport_completed": 1796392363.0982873,
+      "history_started": "2026-12-04T13:52:43.083",
+      "first_completed_publication": 1796392363.737898,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392366.7832704,
+            "offset_samples": 368000,
+            "frequency": 440
+          },
+          {
+            "arrival": 1796392367.8230042,
+            "offset_samples": 376000,
+            "frequency": 440
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392369.6431892,
+            "offset_samples": 272199,
+            "frequency": 440
+          },
+          {
+            "arrival": 1796392369.6441803,
+            "offset_samples": 280199,
+            "frequency": 440
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 3,
+      "frequency": 550,
+      "playlist_id": 1,
+      "queue_id": 32,
+      "history_id": 24,
+      "claim_instance": "v1.1796392338081.181f762d6d5fdd303e97b3a34c40a60a",
+      "logical_claim_id": "7",
+      "claim_response_completed": 1796392366.095575,
+      "queue_cue_timestamp": "2026-12-04T13:52:46.09453",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:48.852933",
+      "feedback_event_id": "v1.1796392368083.181f762d6d5fdd303e97b3a34c40a60a.7",
+      "feedback_issued_at": 1796392368.083,
+      "feedback_application_completed": 1796392368.856676,
+      "feedback_transport_completed": 1796392368.8567533,
+      "history_started": "2026-12-04T13:52:48.083",
+      "first_completed_publication": 1796392369.188183,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392371.721953,
+            "offset_samples": 408000,
+            "frequency": 550
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392373.7457905,
+            "offset_samples": 312199,
+            "frequency": 550
+          },
+          {
+            "arrival": 1796392375.7464094,
+            "offset_samples": 320199,
+            "frequency": 550
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 4,
+      "frequency": 660,
+      "playlist_id": 1,
+      "queue_id": 34,
+      "history_id": 25,
+      "claim_instance": "v1.1796392338081.181f762d6d5fdd303e97b3a34c40a60a",
+      "logical_claim_id": "8",
+      "claim_response_completed": 1796392371.0952902,
+      "queue_cue_timestamp": "2026-12-04T13:52:51.094386",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:53.095398",
+      "feedback_event_id": "v1.1796392373084.181f762d6d5fdd303e97b3a34c40a60a.8",
+      "feedback_issued_at": 1796392373.084,
+      "feedback_application_completed": 1796392373.0985117,
+      "feedback_transport_completed": 1796392373.0985644,
+      "history_started": "2026-12-04T13:52:53.084",
+      "first_completed_publication": 1796392373.371372,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392378.7856882,
+            "offset_samples": 416353,
+            "frequency": 660
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392379.7485259,
+            "offset_samples": 352199,
+            "frequency": 660
+          },
+          {
+            "arrival": 1796392379.7492726,
+            "offset_samples": 360199,
+            "frequency": 660
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 1,
+      "frequency": 330,
+      "playlist_id": 1,
+      "queue_id": 36,
+      "history_id": 26,
+      "claim_instance": "v1.1796392338081.181f762d6d5fdd303e97b3a34c40a60a",
+      "logical_claim_id": "9",
+      "claim_response_completed": 1796392376.0969903,
+      "queue_cue_timestamp": "2026-12-04T13:52:56.095996",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:58.093804",
+      "feedback_event_id": "v1.1796392378083.181f762d6d5fdd303e97b3a34c40a60a.9",
+      "feedback_issued_at": 1796392378.083,
+      "feedback_application_completed": 1796392378.0968258,
+      "feedback_transport_completed": 1796392378.0968754,
+      "history_started": "2026-12-04T13:52:58.083",
+      "first_completed_publication": 1796392378.426318,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392381.925327,
+            "offset_samples": 448353,
+            "frequency": 330
+          },
+          {
+            "arrival": 1796392383.0273283,
+            "offset_samples": 456353,
+            "frequency": 330
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392383.7511003,
+            "offset_samples": 392199,
+            "frequency": 330
+          },
+          {
+            "arrival": 1796392385.7514517,
+            "offset_samples": 400199,
+            "frequency": 330
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 2,
+      "frequency": 440,
+      "playlist_id": 1,
+      "queue_id": 38,
+      "history_id": 27,
+      "claim_instance": "v1.1796392338081.181f762d6d5fdd303e97b3a34c40a60a",
+      "logical_claim_id": "10",
+      "claim_response_completed": 1796392381.0953872,
+      "queue_cue_timestamp": "2026-12-04T13:53:01.09445",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:13.34423",
+      "feedback_event_id": "v1.1796392383083.181f762d6d5fdd303e97b3a34c40a60a.10",
+      "feedback_issued_at": 1796392383.083,
+      "feedback_application_completed": 1796392395.091936,
+      "feedback_transport_completed": 1796392395.0919974,
+      "history_started": "2026-12-04T13:53:03.083",
+      "first_completed_publication": null,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392387.0243113,
+            "offset_samples": 488353,
+            "frequency": 440
+          },
+          {
+            "arrival": 1796392387.9835627,
+            "offset_samples": 496353,
+            "frequency": 440
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392389.8535647,
+            "offset_samples": 432199,
+            "frequency": 440
+          },
+          {
+            "arrival": 1796392389.854185,
+            "offset_samples": 440199,
+            "frequency": 440
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 3,
+      "frequency": 550,
+      "playlist_id": 1,
+      "queue_id": 41,
+      "history_id": 28,
+      "claim_instance": "v1.1796392338081.181f762d6d5fdd303e97b3a34c40a60a",
+      "logical_claim_id": "11",
+      "claim_response_completed": 1796392386.0935948,
+      "queue_cue_timestamp": "2026-12-04T13:53:06.092633",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:13.355395",
+      "feedback_event_id": "v1.1796392388083.181f762d6d5fdd303e97b3a34c40a60a.11",
+      "feedback_issued_at": 1796392388.083,
+      "feedback_application_completed": 1796392393.3580434,
+      "feedback_transport_completed": 1796392393.3580863,
+      "history_started": "2026-12-04T13:53:08.083",
+      "first_completed_publication": null,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392392.0253236,
+            "offset_samples": 528353,
+            "frequency": 550
+          },
+          {
+            "arrival": 1796392392.9253416,
+            "offset_samples": 536353,
+            "frequency": 550
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392393.8562224,
+            "offset_samples": 472199,
+            "frequency": 550
+          },
+          {
+            "arrival": 1796392395.856617,
+            "offset_samples": 480199,
+            "frequency": 550
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 4,
+      "frequency": 660,
+      "playlist_id": 1,
+      "queue_id": 42,
+      "history_id": 29,
+      "claim_instance": "v1.1796392338081.181f762d6d5fdd303e97b3a34c40a60a",
+      "logical_claim_id": "12",
+      "claim_response_completed": 1796392391.0936098,
+      "queue_cue_timestamp": "2026-12-04T13:53:11.092455",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:13.365945",
+      "feedback_event_id": "v1.1796392393083.181f762d6d5fdd303e97b3a34c40a60a.12",
+      "feedback_issued_at": 1796392393.083,
+      "feedback_application_completed": 1796392393.3689399,
+      "feedback_transport_completed": 1796392393.3689678,
+      "history_started": "2026-12-04T13:53:13.083",
+      "first_completed_publication": 1796392393.908281,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392396.9834855,
+            "offset_samples": 568353,
+            "frequency": 660
+          },
+          {
+            "arrival": 1796392397.9835086,
+            "offset_samples": 576353,
+            "frequency": 660
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392399.858817,
+            "offset_samples": 512199,
+            "frequency": 660
+          },
+          {
+            "arrival": 1796392399.8595283,
+            "offset_samples": 520199,
+            "frequency": 660
+          },
+          {
+            "arrival": 1796392403.4291892,
+            "offset_samples": 560259,
+            "frequency": 660
+          },
+          {
+            "arrival": 1796392403.4296558,
+            "offset_samples": 568259,
+            "frequency": 660
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 1,
+      "frequency": 330,
+      "playlist_id": 1,
+      "queue_id": 44,
+      "history_id": 32,
+      "claim_instance": "v1.1796392338081.181f762d6d5fdd303e97b3a34c40a60a",
+      "logical_claim_id": "13",
+      "claim_response_completed": 1796392396.0957577,
+      "queue_cue_timestamp": "2026-12-04T13:53:16.09469",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:21.048603",
+      "feedback_event_id": "v1.1796392398083.181f762d6d5fdd303e97b3a34c40a60a.13",
+      "feedback_issued_at": 1796392398.083,
+      "feedback_application_completed": 1796392401.0516977,
+      "feedback_transport_completed": 1796392401.0517457,
+      "history_started": "2026-12-04T13:53:18.083",
+      "first_completed_publication": null,
+      "listener_frequency_windows": {
+        "mp3": [],
+        "hls": []
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 2,
+      "frequency": 440,
+      "playlist_id": 1,
+      "queue_id": 45,
+      "history_id": 33,
+      "claim_instance": "v1.1796392401039.148f0bf4694532f91d0ee2c94b4acd3f",
+      "logical_claim_id": "1",
+      "claim_response_completed": 1796392401.0618637,
+      "queue_cue_timestamp": "2026-12-04T13:53:21.060553",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:21.082889",
+      "feedback_event_id": "v1.1796392401071.148f0bf4694532f91d0ee2c94b4acd3f.1",
+      "feedback_issued_at": 1796392401.071,
+      "feedback_application_completed": 1796392401.085844,
+      "feedback_transport_completed": 1796392401.0858755,
+      "history_started": "2026-12-04T13:53:21.071",
+      "first_completed_publication": 1796392401.42349,
+      "listener_frequency_windows": {
+        "mp3": [],
+        "hls": []
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 3,
+      "frequency": 550,
+      "playlist_id": 1,
+      "queue_id": 46,
+      "history_id": 34,
+      "claim_instance": "v1.1796392401039.148f0bf4694532f91d0ee2c94b4acd3f",
+      "logical_claim_id": "2",
+      "claim_response_completed": 1796392401.0813851,
+      "queue_cue_timestamp": "2026-12-04T13:53:23.23246",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:23.255567",
+      "feedback_event_id": "v1.1796392403243.4a0be65e5f371c6defe8720e0a30b8e8.1",
+      "feedback_issued_at": 1796392403.243,
+      "feedback_application_completed": 1796392403.2578013,
+      "feedback_transport_completed": 1796392403.2578268,
+      "history_started": "2026-12-04T13:53:23.243",
+      "first_completed_publication": null,
+      "listener_frequency_windows": {
+        "mp3": [],
+        "hls": [
+          {
+            "arrival": 1796392406.9583166,
+            "offset_samples": 584386,
+            "frequency": 550
+          },
+          {
+            "arrival": 1796392410.4886374,
+            "offset_samples": 640513,
+            "frequency": 550
+          },
+          {
+            "arrival": 1796392410.4891052,
+            "offset_samples": 648513,
+            "frequency": 550
+          },
+          {
+            "arrival": 1796392410.4895709,
+            "offset_samples": 656513,
+            "frequency": 550
+          },
+          {
+            "arrival": 1796392410.4900365,
+            "offset_samples": 664513,
+            "frequency": 550
+          },
+          {
+            "arrival": 1796392412.490004,
+            "offset_samples": 672513,
+            "frequency": 550
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 4,
+      "frequency": 660,
+      "playlist_id": 1,
+      "queue_id": 47,
+      "history_id": 36,
+      "claim_instance": "v1.1796392403222.4a0be65e5f371c6defe8720e0a30b8e8",
+      "logical_claim_id": "2",
+      "claim_response_completed": 1796392403.253945,
+      "queue_cue_timestamp": "2026-12-04T13:53:23.253079",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:28.235018",
+      "feedback_event_id": "v1.1796392408223.4a0be65e5f371c6defe8720e0a30b8e8.2",
+      "feedback_issued_at": 1796392408.223,
+      "feedback_application_completed": 1796392408.2382276,
+      "feedback_transport_completed": 1796392408.2383056,
+      "history_started": "2026-12-04T13:53:28.223",
+      "first_completed_publication": null,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392411.7682934,
+            "offset_samples": 616631,
+            "frequency": 660
+          },
+          {
+            "arrival": 1796392412.6673236,
+            "offset_samples": 624631,
+            "frequency": 660
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392414.4914975,
+            "offset_samples": 704513,
+            "frequency": 660
+          },
+          {
+            "arrival": 1796392414.492158,
+            "offset_samples": 712513,
+            "frequency": 660
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 1,
+      "frequency": 330,
+      "playlist_id": 1,
+      "queue_id": 48,
+      "history_id": 38,
+      "claim_instance": "v1.1796392403222.4a0be65e5f371c6defe8720e0a30b8e8",
+      "logical_claim_id": "3",
+      "claim_response_completed": 1796392411.2363448,
+      "queue_cue_timestamp": "2026-12-04T13:53:31.235407",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:33.235492",
+      "feedback_event_id": "v1.1796392413225.4a0be65e5f371c6defe8720e0a30b8e8.3",
+      "feedback_issued_at": 1796392413.225,
+      "feedback_application_completed": 1796392413.2385926,
+      "feedback_transport_completed": 1796392413.2386444,
+      "history_started": "2026-12-04T13:53:33.225",
+      "first_completed_publication": 1796392416.735915,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392416.7664592,
+            "offset_samples": 656631,
+            "frequency": 330
+          },
+          {
+            "arrival": 1796392417.767329,
+            "offset_samples": 664631,
+            "frequency": 330
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392418.4943075,
+            "offset_samples": 744513,
+            "frequency": 330
+          },
+          {
+            "arrival": 1796392420.4949322,
+            "offset_samples": 752513,
+            "frequency": 330
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 2,
+      "frequency": 440,
+      "playlist_id": 1,
+      "queue_id": 49,
+      "history_id": 40,
+      "claim_instance": "v1.1796392403222.4a0be65e5f371c6defe8720e0a30b8e8",
+      "logical_claim_id": "4",
+      "claim_response_completed": 1796392416.2352636,
+      "queue_cue_timestamp": "2026-12-04T13:53:36.234303",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:38.235129",
+      "feedback_event_id": "v1.1796392418225.4a0be65e5f371c6defe8720e0a30b8e8.4",
+      "feedback_issued_at": 1796392418.225,
+      "feedback_application_completed": 1796392418.2381766,
+      "feedback_transport_completed": 1796392418.2382536,
+      "history_started": "2026-12-04T13:53:38.225",
+      "first_completed_publication": 1796392418.843563,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392421.6662958,
+            "offset_samples": 696631,
+            "frequency": 440
+          },
+          {
+            "arrival": 1796392422.768359,
+            "offset_samples": 704631,
+            "frequency": 440
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392424.596543,
+            "offset_samples": 784513,
+            "frequency": 440
+          },
+          {
+            "arrival": 1796392424.5970469,
+            "offset_samples": 792513,
+            "frequency": 440
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 1,
+      "media_id": 3,
+      "frequency": 550,
+      "playlist_id": 1,
+      "queue_id": 52,
+      "history_id": 42,
+      "claim_instance": "v1.1796392403222.4a0be65e5f371c6defe8720e0a30b8e8",
+      "logical_claim_id": "5",
+      "claim_response_completed": 1796392421.2350795,
+      "queue_cue_timestamp": "2026-12-04T13:53:41.234179",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:43.235698",
+      "feedback_event_id": "v1.1796392423225.4a0be65e5f371c6defe8720e0a30b8e8.5",
+      "feedback_issued_at": 1796392423.225,
+      "feedback_application_completed": 1796392423.2388139,
+      "feedback_transport_completed": 1796392423.2388952,
+      "history_started": "2026-12-04T13:53:43.225",
+      "first_completed_publication": 1796392423.697429,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392426.6683147,
+            "offset_samples": 736631,
+            "frequency": 550
+          },
+          {
+            "arrival": 1796392427.8256192,
+            "offset_samples": 744631,
+            "frequency": 550
+          },
+          {
+            "arrival": 1796392428.76732,
+            "offset_samples": 752631,
+            "frequency": 550
+          },
+          {
+            "arrival": 1796392429.6673331,
+            "offset_samples": 760631,
+            "frequency": 550
+          },
+          {
+            "arrival": 1796392430.624489,
+            "offset_samples": 768631,
+            "frequency": 550
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392428.599475,
+            "offset_samples": 824513,
+            "frequency": 550
+          },
+          {
+            "arrival": 1796392430.5995753,
+            "offset_samples": 832513,
+            "frequency": 550
+          },
+          {
+            "arrival": 1796392430.6000636,
+            "offset_samples": 840513,
+            "frequency": 550
+          },
+          {
+            "arrival": 1796392432.6006658,
+            "offset_samples": 848513,
+            "frequency": 550
+          },
+          {
+            "arrival": 1796392432.6014206,
+            "offset_samples": 856513,
+            "frequency": 550
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 5,
+      "frequency": 770,
+      "playlist_id": 2,
+      "queue_id": 7,
+      "history_id": 2,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "1",
+      "claim_response_completed": 1796392319.626013,
+      "queue_cue_timestamp": "2026-12-04T13:51:59.622739",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:51:59.665751",
+      "feedback_event_id": "v1.1796392319640.e7fa3c0407797621fe126e309be96bed.1",
+      "feedback_issued_at": 1796392319.64,
+      "feedback_application_completed": 1796392319.669871,
+      "feedback_transport_completed": 1796392319.6699634,
+      "history_started": "2026-12-04T13:51:59.64",
+      "first_completed_publication": 1796392320.226646,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392321.1935725,
+            "offset_samples": 0,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392321.1940463,
+            "offset_samples": 8000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392322.0353413,
+            "offset_samples": 16000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392322.9353294,
+            "offset_samples": 24000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392323.994487,
+            "offset_samples": 32000,
+            "frequency": 770
+          }
+        ],
+        "hls": []
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 6,
+      "frequency": 880,
+      "playlist_id": 2,
+      "queue_id": 8,
+      "history_id": 3,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "2",
+      "claim_response_completed": 1796392319.6524692,
+      "queue_cue_timestamp": "2026-12-04T13:51:59.651294",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:04.602703",
+      "feedback_event_id": "v1.1796392324592.e7fa3c0407797621fe126e309be96bed.2",
+      "feedback_issued_at": 1796392324.592,
+      "feedback_application_completed": 1796392324.6063993,
+      "feedback_transport_completed": 1796392324.6064599,
+      "history_started": "2026-12-04T13:52:04.592",
+      "first_completed_publication": null,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392328.9346626,
+            "offset_samples": 72000,
+            "frequency": 880
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392332.803415,
+            "offset_samples": 32000,
+            "frequency": 880
+          },
+          {
+            "arrival": 1796392332.8038836,
+            "offset_samples": 40000,
+            "frequency": 880
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 7,
+      "frequency": 990,
+      "playlist_id": 2,
+      "queue_id": 9,
+      "history_id": 5,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "3",
+      "claim_response_completed": 1796392327.6038492,
+      "queue_cue_timestamp": "2026-12-04T13:52:07.602904",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:09.60322",
+      "feedback_event_id": "v1.1796392329594.e7fa3c0407797621fe126e309be96bed.3",
+      "feedback_issued_at": 1796392329.594,
+      "feedback_application_completed": 1796392329.6068275,
+      "feedback_transport_completed": 1796392329.6068769,
+      "history_started": "2026-12-04T13:52:09.594",
+      "first_completed_publication": 1796392330.099473,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392334.0338151,
+            "offset_samples": 112000,
+            "frequency": 990
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392334.8034515,
+            "offset_samples": 72000,
+            "frequency": 990
+          },
+          {
+            "arrival": 1796392336.8032982,
+            "offset_samples": 80000,
+            "frequency": 990
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 5,
+      "frequency": 770,
+      "playlist_id": 2,
+      "queue_id": 10,
+      "history_id": 10,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "4",
+      "claim_response_completed": 1796392332.6036577,
+      "queue_cue_timestamp": "2026-12-04T13:52:12.602666",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:14.604264",
+      "feedback_event_id": "v1.1796392334593.e7fa3c0407797621fe126e309be96bed.4",
+      "feedback_issued_at": 1796392334.593,
+      "feedback_application_completed": 1796392334.6073084,
+      "feedback_transport_completed": 1796392334.6073627,
+      "history_started": "2026-12-04T13:52:14.593",
+      "first_completed_publication": 1796392334.879276,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392338.9935176,
+            "offset_samples": 152000,
+            "frequency": 770
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392340.905722,
+            "offset_samples": 112000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392340.906405,
+            "offset_samples": 120000,
+            "frequency": 770
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 6,
+      "frequency": 880,
+      "playlist_id": 2,
+      "queue_id": 11,
+      "history_id": 13,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "5",
+      "claim_response_completed": 1796392337.6036954,
+      "queue_cue_timestamp": "2026-12-04T13:52:17.602463",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:19.602523",
+      "feedback_event_id": "v1.1796392339593.e7fa3c0407797621fe126e309be96bed.5",
+      "feedback_issued_at": 1796392339.593,
+      "feedback_application_completed": 1796392339.6054897,
+      "feedback_transport_completed": 1796392339.6055386,
+      "history_started": "2026-12-04T13:52:19.593",
+      "first_completed_publication": 1796392340.311504,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392343.9353673,
+            "offset_samples": 192000,
+            "frequency": 880
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392344.9083076,
+            "offset_samples": 152000,
+            "frequency": 880
+          },
+          {
+            "arrival": 1796392346.9089277,
+            "offset_samples": 160000,
+            "frequency": 880
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 7,
+      "frequency": 990,
+      "playlist_id": 2,
+      "queue_id": 12,
+      "history_id": 15,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "6",
+      "claim_response_completed": 1796392342.6033928,
+      "queue_cue_timestamp": "2026-12-04T13:52:22.602512",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:24.604537",
+      "feedback_event_id": "v1.1796392344594.e7fa3c0407797621fe126e309be96bed.6",
+      "feedback_issued_at": 1796392344.594,
+      "feedback_application_completed": 1796392344.6076312,
+      "feedback_transport_completed": 1796392344.6077092,
+      "history_started": "2026-12-04T13:52:24.594",
+      "first_completed_publication": 1796392345.563035,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392349.036309,
+            "offset_samples": 232000,
+            "frequency": 990
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392350.9110467,
+            "offset_samples": 192000,
+            "frequency": 990
+          },
+          {
+            "arrival": 1796392350.9118161,
+            "offset_samples": 200000,
+            "frequency": 990
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 5,
+      "frequency": 770,
+      "playlist_id": 2,
+      "queue_id": 19,
+      "history_id": 17,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "7",
+      "claim_response_completed": 1796392347.6042833,
+      "queue_cue_timestamp": "2026-12-04T13:52:27.603282",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:29.60351",
+      "feedback_event_id": "v1.1796392349593.e7fa3c0407797621fe126e309be96bed.7",
+      "feedback_issued_at": 1796392349.593,
+      "feedback_application_completed": 1796392349.6065743,
+      "feedback_transport_completed": 1796392349.6066253,
+      "history_started": "2026-12-04T13:52:29.593",
+      "first_completed_publication": 1796392350.185021,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392353.994618,
+            "offset_samples": 272000,
+            "frequency": 770
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392355.0139618,
+            "offset_samples": 232000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392357.014508,
+            "offset_samples": 240000,
+            "frequency": 770
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 6,
+      "frequency": 880,
+      "playlist_id": 2,
+      "queue_id": 23,
+      "history_id": 19,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "8",
+      "claim_response_completed": 1796392352.6052854,
+      "queue_cue_timestamp": "2026-12-04T13:52:32.604286",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:34.604096",
+      "feedback_event_id": "v1.1796392354593.e7fa3c0407797621fe126e309be96bed.8",
+      "feedback_issued_at": 1796392354.593,
+      "feedback_application_completed": 1796392354.6072152,
+      "feedback_transport_completed": 1796392354.6072695,
+      "history_started": "2026-12-04T13:52:34.593",
+      "first_completed_publication": 1796392354.780936,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392358.9353716,
+            "offset_samples": 312000,
+            "frequency": 880
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392361.0166433,
+            "offset_samples": 272000,
+            "frequency": 880
+          },
+          {
+            "arrival": 1796392361.0173697,
+            "offset_samples": 280000,
+            "frequency": 880
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 7,
+      "frequency": 990,
+      "playlist_id": 2,
+      "queue_id": 24,
+      "history_id": 20,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "9",
+      "claim_response_completed": 1796392357.604697,
+      "queue_cue_timestamp": "2026-12-04T13:52:37.603696",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:39.858743",
+      "feedback_event_id": "v1.1796392359592.e7fa3c0407797621fe126e309be96bed.9",
+      "feedback_issued_at": 1796392359.592,
+      "feedback_application_completed": 1796392359.8622684,
+      "feedback_transport_completed": 1796392359.8623195,
+      "history_started": "2026-12-04T13:52:39.592",
+      "first_completed_publication": 1796392360.225811,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392364.0363493,
+            "offset_samples": 352000,
+            "frequency": 990
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392365.0194187,
+            "offset_samples": 312000,
+            "frequency": 990
+          },
+          {
+            "arrival": 1796392367.0197732,
+            "offset_samples": 320000,
+            "frequency": 990
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 5,
+      "frequency": 770,
+      "playlist_id": 2,
+      "queue_id": 30,
+      "history_id": 23,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "10",
+      "claim_response_completed": 1796392362.604559,
+      "queue_cue_timestamp": "2026-12-04T13:52:42.603581",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:52:44.603642",
+      "feedback_event_id": "v1.1796392364593.e7fa3c0407797621fe126e309be96bed.10",
+      "feedback_issued_at": 1796392364.593,
+      "feedback_application_completed": 1796392364.6067438,
+      "feedback_transport_completed": 1796392364.6068196,
+      "history_started": "2026-12-04T13:52:44.593",
+      "first_completed_publication": 1796392364.768279,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392369.0364335,
+            "offset_samples": 392000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392369.9353926,
+            "offset_samples": 400000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392370.9934459,
+            "offset_samples": 408000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392372.035356,
+            "offset_samples": 416000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392373.035351,
+            "offset_samples": 424000,
+            "frequency": 770
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392371.1220207,
+            "offset_samples": 352000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392371.1229699,
+            "offset_samples": 360000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392373.1230624,
+            "offset_samples": 368000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392373.1239617,
+            "offset_samples": 376000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392375.1241436,
+            "offset_samples": 384000,
+            "frequency": 770
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 6,
+      "frequency": 880,
+      "playlist_id": 2,
+      "queue_id": 33,
+      "history_id": 30,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "11",
+      "claim_response_completed": 1796392372.6027925,
+      "queue_cue_timestamp": "2026-12-04T13:52:52.601849",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:14.162959",
+      "feedback_event_id": "v1.1796392394153.e7fa3c0407797621fe126e309be96bed.11",
+      "feedback_issued_at": 1796392394.153,
+      "feedback_application_completed": 1796392394.1659486,
+      "feedback_transport_completed": 1796392394.1660237,
+      "history_started": "2026-12-04T13:53:14.153",
+      "first_completed_publication": 1796392394.9452,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392394.9533355,
+            "offset_samples": 600000,
+            "frequency": 880
+          },
+          {
+            "arrival": 1796392395.9944053,
+            "offset_samples": 608000,
+            "frequency": 880
+          },
+          {
+            "arrival": 1796392396.9953384,
+            "offset_samples": 616000,
+            "frequency": 880
+          },
+          {
+            "arrival": 1796392398.052508,
+            "offset_samples": 624000,
+            "frequency": 880
+          },
+          {
+            "arrival": 1796392398.9944065,
+            "offset_samples": 632000,
+            "frequency": 880
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392397.2371027,
+            "offset_samples": 568000,
+            "frequency": 880
+          },
+          {
+            "arrival": 1796392399.3373797,
+            "offset_samples": 576000,
+            "frequency": 880
+          },
+          {
+            "arrival": 1796392399.3379023,
+            "offset_samples": 584000,
+            "frequency": 880
+          },
+          {
+            "arrival": 1796392401.33869,
+            "offset_samples": 592000,
+            "frequency": 880
+          },
+          {
+            "arrival": 1796392401.3393946,
+            "offset_samples": 600000,
+            "frequency": 880
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 7,
+      "frequency": 990,
+      "playlist_id": 2,
+      "queue_id": 35,
+      "history_id": 31,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "12",
+      "claim_response_completed": 1796392397.1621296,
+      "queue_cue_timestamp": "2026-12-04T13:53:17.161162",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:19.164052",
+      "feedback_event_id": "v1.1796392399152.e7fa3c0407797621fe126e309be96bed.12",
+      "feedback_issued_at": 1796392399.152,
+      "feedback_application_completed": 1796392399.167074,
+      "feedback_transport_completed": 1796392399.1671228,
+      "history_started": "2026-12-04T13:53:19.152",
+      "first_completed_publication": 1796392399.567489,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392402.9942954,
+            "offset_samples": 664000,
+            "frequency": 990
+          },
+          {
+            "arrival": 1796392403.994358,
+            "offset_samples": 672000,
+            "frequency": 990
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392405.341393,
+            "offset_samples": 632000,
+            "frequency": 990
+          },
+          {
+            "arrival": 1796392407.3417208,
+            "offset_samples": 640000,
+            "frequency": 990
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 5,
+      "frequency": 770,
+      "playlist_id": 2,
+      "queue_id": 37,
+      "history_id": 35,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "13",
+      "claim_response_completed": 1796392402.162946,
+      "queue_cue_timestamp": "2026-12-04T13:53:22.161879",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:24.16293",
+      "feedback_event_id": "v1.1796392404152.e7fa3c0407797621fe126e309be96bed.13",
+      "feedback_issued_at": 1796392404.152,
+      "feedback_application_completed": 1796392404.1660454,
+      "feedback_transport_completed": 1796392404.1660974,
+      "history_started": "2026-12-04T13:53:24.152",
+      "first_completed_publication": null,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392407.9953022,
+            "offset_samples": 704000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392408.9521923,
+            "offset_samples": 712000,
+            "frequency": 770
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392411.3439634,
+            "offset_samples": 672000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392411.3447032,
+            "offset_samples": 680000,
+            "frequency": 770
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 6,
+      "frequency": 880,
+      "playlist_id": 2,
+      "queue_id": 39,
+      "history_id": 37,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "14",
+      "claim_response_completed": 1796392407.164546,
+      "queue_cue_timestamp": "2026-12-04T13:53:27.163418",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:29.162669",
+      "feedback_event_id": "v1.1796392409152.e7fa3c0407797621fe126e309be96bed.14",
+      "feedback_issued_at": 1796392409.152,
+      "feedback_application_completed": 1796392409.1657472,
+      "feedback_transport_completed": 1796392409.1658025,
+      "history_started": "2026-12-04T13:53:29.152",
+      "first_completed_publication": null,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392413.0523918,
+            "offset_samples": 744000,
+            "frequency": 880
+          },
+          {
+            "arrival": 1796392413.9926188,
+            "offset_samples": 752000,
+            "frequency": 880
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392415.446879,
+            "offset_samples": 712000,
+            "frequency": 880
+          },
+          {
+            "arrival": 1796392417.4473615,
+            "offset_samples": 720000,
+            "frequency": 880
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 7,
+      "frequency": 990,
+      "playlist_id": 2,
+      "queue_id": 40,
+      "history_id": 39,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "15",
+      "claim_response_completed": 1796392412.1624444,
+      "queue_cue_timestamp": "2026-12-04T13:53:32.161488",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:34.162675",
+      "feedback_event_id": "v1.1796392414152.e7fa3c0407797621fe126e309be96bed.15",
+      "feedback_issued_at": 1796392414.152,
+      "feedback_application_completed": 1796392414.165617,
+      "feedback_transport_completed": 1796392414.1656492,
+      "history_started": "2026-12-04T13:53:34.152",
+      "first_completed_publication": 1796392417.03453,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392418.0953405,
+            "offset_samples": 784000,
+            "frequency": 990
+          },
+          {
+            "arrival": 1796392419.0933113,
+            "offset_samples": 792000,
+            "frequency": 990
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392421.449352,
+            "offset_samples": 752000,
+            "frequency": 990
+          },
+          {
+            "arrival": 1796392421.4502294,
+            "offset_samples": 760000,
+            "frequency": 990
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 5,
+      "frequency": 770,
+      "playlist_id": 2,
+      "queue_id": 43,
+      "history_id": 41,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "16",
+      "claim_response_completed": 1796392417.1622167,
+      "queue_cue_timestamp": "2026-12-04T13:53:37.161291",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:39.162751",
+      "feedback_event_id": "v1.1796392419153.e7fa3c0407797621fe126e309be96bed.16",
+      "feedback_issued_at": 1796392419.153,
+      "feedback_application_completed": 1796392419.165848,
+      "feedback_transport_completed": 1796392419.1659298,
+      "history_started": "2026-12-04T13:53:39.153",
+      "first_completed_publication": 1796392420.170623,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392423.0943031,
+            "offset_samples": 824000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392424.0524457,
+            "offset_samples": 832000,
+            "frequency": 770
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392425.4522288,
+            "offset_samples": 792000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392427.4526134,
+            "offset_samples": 800000,
+            "frequency": 770
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 6,
+      "frequency": 880,
+      "playlist_id": 2,
+      "queue_id": 50,
+      "history_id": 43,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "17",
+      "claim_response_completed": 1796392422.1630793,
+      "queue_cue_timestamp": "2026-12-04T13:53:42.162137",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:44.163537",
+      "feedback_event_id": "v1.1796392424152.e7fa3c0407797621fe126e309be96bed.17",
+      "feedback_issued_at": 1796392424.152,
+      "feedback_application_completed": 1796392424.1667442,
+      "feedback_transport_completed": 1796392424.1667953,
+      "history_started": "2026-12-04T13:53:44.152",
+      "first_completed_publication": 1796392424.957488,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392428.0953336,
+            "offset_samples": 864000,
+            "frequency": 880
+          },
+          {
+            "arrival": 1796392428.9954696,
+            "offset_samples": 872000,
+            "frequency": 880
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392431.5543172,
+            "offset_samples": 832000,
+            "frequency": 880
+          },
+          {
+            "arrival": 1796392431.5548072,
+            "offset_samples": 840000,
+            "frequency": 880
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 7,
+      "frequency": 990,
+      "playlist_id": 2,
+      "queue_id": 51,
+      "history_id": 44,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "18",
+      "claim_response_completed": 1796392427.1628103,
+      "queue_cue_timestamp": "2026-12-04T13:53:47.161928",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:49.163991",
+      "feedback_event_id": "v1.1796392429152.e7fa3c0407797621fe126e309be96bed.18",
+      "feedback_issued_at": 1796392429.152,
+      "feedback_application_completed": 1796392429.1672995,
+      "feedback_transport_completed": 1796392429.1673567,
+      "history_started": "2026-12-04T13:53:49.152",
+      "first_completed_publication": 1796392430.211791,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392433.0530443,
+            "offset_samples": 904000,
+            "frequency": 990
+          },
+          {
+            "arrival": 1796392433.9943109,
+            "offset_samples": 912000,
+            "frequency": 990
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392435.557052,
+            "offset_samples": 872000,
+            "frequency": 990
+          },
+          {
+            "arrival": 1796392437.5577264,
+            "offset_samples": 880000,
+            "frequency": 990
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 5,
+      "frequency": 770,
+      "playlist_id": 2,
+      "queue_id": 57,
+      "history_id": 45,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "19",
+      "claim_response_completed": 1796392432.1661665,
+      "queue_cue_timestamp": "2026-12-04T13:53:52.165152",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:54.164662",
+      "feedback_event_id": "v1.1796392434153.e7fa3c0407797621fe126e309be96bed.19",
+      "feedback_issued_at": 1796392434.153,
+      "feedback_application_completed": 1796392434.1679492,
+      "feedback_transport_completed": 1796392434.1680312,
+      "history_started": "2026-12-04T13:53:54.153",
+      "first_completed_publication": 1796392434.38589,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392437.9943259,
+            "offset_samples": 944000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392438.952266,
+            "offset_samples": 952000,
+            "frequency": 770
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392441.5597312,
+            "offset_samples": 912000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392441.5606277,
+            "offset_samples": 920000,
+            "frequency": 770
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 6,
+      "frequency": 880,
+      "playlist_id": 2,
+      "queue_id": 58,
+      "history_id": 46,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "20",
+      "claim_response_completed": 1796392437.1624954,
+      "queue_cue_timestamp": "2026-12-04T13:53:57.161537",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:53:59.162042",
+      "feedback_event_id": "v1.1796392439152.e7fa3c0407797621fe126e309be96bed.20",
+      "feedback_issued_at": 1796392439.152,
+      "feedback_application_completed": 1796392439.16513,
+      "feedback_transport_completed": 1796392439.165178,
+      "history_started": "2026-12-04T13:53:59.152",
+      "first_completed_publication": 1796392439.640927,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392442.9943438,
+            "offset_samples": 984000,
+            "frequency": 880
+          },
+          {
+            "arrival": 1796392444.094296,
+            "offset_samples": 992000,
+            "frequency": 880
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392445.6624436,
+            "offset_samples": 952000,
+            "frequency": 880
+          },
+          {
+            "arrival": 1796392447.6625667,
+            "offset_samples": 960000,
+            "frequency": 880
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 7,
+      "frequency": 990,
+      "playlist_id": 2,
+      "queue_id": 59,
+      "history_id": 47,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "21",
+      "claim_response_completed": 1796392442.16298,
+      "queue_cue_timestamp": "2026-12-04T13:54:02.162062",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:54:04.162981",
+      "feedback_event_id": "v1.1796392444152.e7fa3c0407797621fe126e309be96bed.21",
+      "feedback_issued_at": 1796392444.152,
+      "feedback_application_completed": 1796392444.1661692,
+      "feedback_transport_completed": 1796392444.1662457,
+      "history_started": "2026-12-04T13:54:04.152",
+      "first_completed_publication": 1796392444.639294,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392448.052502,
+            "offset_samples": 1024000,
+            "frequency": 990
+          },
+          {
+            "arrival": 1796392449.095299,
+            "offset_samples": 1032000,
+            "frequency": 990
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392451.6644948,
+            "offset_samples": 992000,
+            "frequency": 990
+          },
+          {
+            "arrival": 1796392451.6654608,
+            "offset_samples": 1000000,
+            "frequency": 990
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 5,
+      "frequency": 770,
+      "playlist_id": 2,
+      "queue_id": 61,
+      "history_id": 48,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "22",
+      "claim_response_completed": 1796392447.164611,
+      "queue_cue_timestamp": "2026-12-04T13:54:07.163608",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:54:09.161666",
+      "feedback_event_id": "v1.1796392449152.e7fa3c0407797621fe126e309be96bed.22",
+      "feedback_issued_at": 1796392449.152,
+      "feedback_application_completed": 1796392449.1648717,
+      "feedback_transport_completed": 1796392449.1649215,
+      "history_started": "2026-12-04T13:54:09.152",
+      "first_completed_publication": 1796392449.67142,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392452.994316,
+            "offset_samples": 1064000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392454.0523396,
+            "offset_samples": 1072000,
+            "frequency": 770
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392455.6675134,
+            "offset_samples": 1032000,
+            "frequency": 770
+          },
+          {
+            "arrival": 1796392457.6678534,
+            "offset_samples": 1040000,
+            "frequency": 770
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 6,
+      "frequency": 880,
+      "playlist_id": 2,
+      "queue_id": 63,
+      "history_id": 49,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "23",
+      "claim_response_completed": 1796392452.163369,
+      "queue_cue_timestamp": "2026-12-04T13:54:12.162309",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:54:14.161947",
+      "feedback_event_id": "v1.1796392454152.e7fa3c0407797621fe126e309be96bed.23",
+      "feedback_issued_at": 1796392454.152,
+      "feedback_application_completed": 1796392454.165107,
+      "feedback_transport_completed": 1796392454.1651638,
+      "history_started": "2026-12-04T13:54:14.152",
+      "first_completed_publication": 1796392454.715459,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392457.9943056,
+            "offset_samples": 1104000,
+            "frequency": 880
+          },
+          {
+            "arrival": 1796392458.9943,
+            "offset_samples": 1112000,
+            "frequency": 880
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392459.7701437,
+            "offset_samples": 1072000,
+            "frequency": 880
+          },
+          {
+            "arrival": 1796392459.7706127,
+            "offset_samples": 1080000,
+            "frequency": 880
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 7,
+      "frequency": 990,
+      "playlist_id": 2,
+      "queue_id": 64,
+      "history_id": 50,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "24",
+      "claim_response_completed": 1796392457.1633344,
+      "queue_cue_timestamp": "2026-12-04T13:54:17.162403",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:54:19.16546",
+      "feedback_event_id": "v1.1796392459152.e7fa3c0407797621fe126e309be96bed.24",
+      "feedback_issued_at": 1796392459.152,
+      "feedback_application_completed": 1796392459.168564,
+      "feedback_transport_completed": 1796392459.168615,
+      "history_started": "2026-12-04T13:54:19.152",
+      "first_completed_publication": 1796392459.356196,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392463.0524688,
+            "offset_samples": 1144000,
+            "frequency": 990
+          },
+          {
+            "arrival": 1796392463.995305,
+            "offset_samples": 1152000,
+            "frequency": 990
+          }
+        ],
+        "hls": [
+          {
+            "arrival": 1796392463.812545,
+            "offset_samples": 1112000,
+            "frequency": 990
+          },
+          {
+            "arrival": 1796392465.8129182,
+            "offset_samples": 1120000,
+            "frequency": 990
+          }
+        ]
+      }
+    },
+    {
+      "station_id": 2,
+      "media_id": 5,
+      "frequency": 770,
+      "playlist_id": 2,
+      "queue_id": 66,
+      "history_id": 51,
+      "claim_instance": "v1.1796392319591.e7fa3c0407797621fe126e309be96bed",
+      "logical_claim_id": "25",
+      "claim_response_completed": 1796392462.1647463,
+      "queue_cue_timestamp": "2026-12-04T13:54:22.163719",
+      "queue_played_flag": true,
+      "queue_played_or_predicted_timestamp": "2026-12-04T13:54:24.163138",
+      "feedback_event_id": "v1.1796392464152.e7fa3c0407797621fe126e309be96bed.25",
+      "feedback_issued_at": 1796392464.152,
+      "feedback_application_completed": 1796392464.166368,
+      "feedback_transport_completed": 1796392464.1664436,
+      "history_started": "2026-12-04T13:54:24.152",
+      "first_completed_publication": 1796392464.597583,
+      "listener_frequency_windows": {
+        "mp3": [
+          {
+            "arrival": 1796392470.1525908,
+            "offset_samples": 1184000,
+            "frequency": 770
+          }
+        ],
+        "hls": []
+      }
+    }
+  ],
+  "audio": [
+    {
+      "listener": "a-mp3",
+      "classified_frequency_counts": {
+        "330": 17,
+        "440": 9,
+        "550": 12,
+        "660": 7
+      },
+      "station_frequencies": [
+        330,
+        440,
+        550,
+        660
+      ],
+      "foreign_classified_frequencies": [],
+      "arrival_gaps_above_threshold": [
+        {
+          "previous_arrival": 1796392337.592943,
+          "next_arrival": 1796392339.284173,
+          "gap_seconds": 1.691230058670044,
+          "next_offset_samples": 141600
+        },
+        {
+          "previous_arrival": 1796392372.1255052,
+          "next_arrival": 1796392375.888855,
+          "gap_seconds": 3.763349771499634,
+          "next_offset_samples": 412000
+        },
+        {
+          "previous_arrival": 1796392375.88966,
+          "next_arrival": 1796392378.785569,
+          "gap_seconds": 2.895909070968628,
+          "next_offset_samples": 413153
+        },
+        {
+          "previous_arrival": 1796392398.9997673,
+          "next_arrival": 1796392401.6960907,
+          "gap_seconds": 2.6963233947753906,
+          "next_offset_samples": 585153
+        },
+        {
+          "previous_arrival": 1796392401.9957087,
+          "next_arrival": 1796392404.4659274,
+          "gap_seconds": 2.4702186584472656,
+          "next_offset_samples": 590753
+        },
+        {
+          "previous_arrival": 1796392404.466627,
+          "next_arrival": 1796392409.8252704,
+          "gap_seconds": 5.358643531799316,
+          "next_offset_samples": 591831
+        },
+        {
+          "previous_arrival": 1796392467.8249192,
+          "next_arrival": 1796392468.9064372,
+          "gap_seconds": 1.0815179347991943,
+          "next_offset_samples": 1066231
+        }
+      ]
+    },
+    {
+      "listener": "a-hls",
+      "classified_frequency_counts": {
+        "330": 13,
+        "440": 8,
+        "550": 17,
+        "660": 12
+      },
+      "station_frequencies": [
+        330,
+        440,
+        550,
+        660
+      ],
+      "foreign_classified_frequencies": [],
+      "arrival_gaps_above_threshold": [
+        {
+          "previous_arrival": 1796392338.9447782,
+          "next_arrival": 1796392355.434679,
+          "gap_seconds": 16.489900827407837,
+          "next_offset_samples": 112199
+        },
+        {
+          "previous_arrival": 1796392399.8604276,
+          "next_arrival": 1796392403.3886325,
+          "gap_seconds": 3.528204917907715,
+          "next_offset_samples": 531459
+        },
+        {
+          "previous_arrival": 1796392403.430492,
+          "next_arrival": 1796392406.958224,
+          "gap_seconds": 3.5277321338653564,
+          "next_offset_samples": 581986
+        },
+        {
+          "previous_arrival": 1796392406.961188,
+          "next_arrival": 1796392410.4881606,
+          "gap_seconds": 3.526972532272339,
+          "next_offset_samples": 632513
+        },
+        {
+          "previous_arrival": 1796392468.9218194,
+          "next_arrival": 1796392478.2806914,
+          "gap_seconds": 9.358871936798096,
+          "next_offset_samples": 1146913
+        }
+      ]
+    },
+    {
+      "listener": "b-mp3",
+      "classified_frequency_counts": {
+        "770": 21,
+        "880": 16,
+        "990": 13,
+        "330": 1,
+        "440": 1
+      },
+      "station_frequencies": [
+        770,
+        880,
+        990
+      ],
+      "foreign_classified_frequencies": [
+        330,
+        440
+      ],
+      "arrival_gaps_above_threshold": [
+        {
+          "previous_arrival": 1796392467.7919166,
+          "next_arrival": 1796392470.1525908,
+          "gap_seconds": 2.3606741428375244,
+          "next_offset_samples": 1184000
+        }
+      ]
+    },
+    {
+      "listener": "b-hls",
+      "classified_frequency_counts": {
+        "770": 18,
+        "880": 19,
+        "990": 16
+      },
+      "station_frequencies": [
+        770,
+        880,
+        990
+      ],
+      "foreign_classified_frequencies": [],
+      "arrival_gaps_above_threshold": [
+        {
+          "previous_arrival": 1796392467.8150165,
+          "next_arrival": 1796392483.2864494,
+          "gap_seconds": 15.47143292427063,
+          "next_offset_samples": 1151200
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+    "invalid_candidate_rejected_by_verifier": true,
+    "write_rejected": false,
+    "functioning_config_preserved": false,
+    "frontend_command": null,
+    "private_icecast_binary_exists": true
+}

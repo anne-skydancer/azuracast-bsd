@@ -1,0 +1,33 @@
+{
+  "implementation_commit": "86eeb884a4f54bdaf27e365307e395bb5e037e4c",
+  "qualified_harness_commit": "ba70559c488042b9eabee1c4e75cba9bbd9a809b",
+  "qualified_tree": "7875232b78d7b4efbb791306e4d0226d4d519376",
+  "accepted_ancestors": {
+    "2024cbdb7": "2024cbdb76e3384643787cc6a7169e6407883983",
+    "21f0b5d9b": "21f0b5d9b15745fc21c711a244dade9f5f34c57a",
+    "7fa44c479": "7fa44c479142360d8ae073c4745459a07c4df254",
+    "7f10194d4": "7f10194d435078a83592d84a805c512fb6ccd9ac",
+    "da81d7d89": "da81d7d89745d4a51f04f8ab821ac8fde3f40504",
+    "b9761c231": "b9761c231c9f1138597ac9ea2a8d3fe1d3b305ad",
+    "e1b0db8bf": "e1b0db8bfe16e1a0d84e643cc5eb4983c975b453"
+  },
+  "protected_paths_unchanged": [
+    "audit/2026-12-03",
+    "audit/2026-12-04/milestone-5a",
+    "audit/2026-12-04/milestone-5b",
+    "audit/2026-12-04/milestone-5c",
+    "tests/ApplicationBroadcast",
+    "tests/ApplicationWorkflows",
+    "composer.lock",
+    "engine/Cargo.lock",
+    "engine/Cargo.toml"
+  ],
+  "preexisting_native_change": "tests/Broadcast/.gitignore line endings only; unstaged and excluded",
+  "accepted_engine_sha256": "f458d3941b76fd083dd568992b807afd3c85962ff006dc35f37715ef6832b224",
+  "candidate_engine_sha256": "4c0f3d0066cd660845f4f090047305ddcd8fb6c54c494b80a845c53eecb49970",
+  "no_owned_qualification_services_remain": true,
+  "production_changes": false,
+  "root_escalation": false,
+  "permanent_supervisor_decision": false,
+  "milestone_5e_started": false
+}

@@ -1,0 +1,238 @@
+[
+  {
+    "time": 1796393276.9977918,
+    "media_id": 1,
+    "response": [
+      200,
+      {
+        "success": true,
+        "message": "Your request has been submitted and will be played soon.",
+        "formatted_message": "Your request has been submitted and will be played soon."
+      }
+    ]
+  },
+  {
+    "time": 1796393337.1273637,
+    "media_id": 2,
+    "response": [
+      200,
+      {
+        "success": true,
+        "message": "Your request has been submitted and will be played soon.",
+        "formatted_message": "Your request has been submitted and will be played soon."
+      }
+    ]
+  },
+  {
+    "time": 1796393397.8913348,
+    "media_id": 3,
+    "response": [
+      200,
+      {
+        "success": true,
+        "message": "Your request has been submitted and will be played soon.",
+        "formatted_message": "Your request has been submitted and will be played soon."
+      }
+    ]
+  },
+  {
+    "time": 1796393458.4442537,
+    "media_id": 4,
+    "response": [
+      200,
+      {
+        "success": true,
+        "message": "Your request has been submitted and will be played soon.",
+        "formatted_message": "Your request has been submitted and will be played soon."
+      }
+    ]
+  },
+  {
+    "time": 1796393519.0416048,
+    "media_id": 1,
+    "response": [
+      400,
+      {
+        "code": 400,
+        "type": "CannotCompleteActionException",
+        "message": "Cannot submit request: This song was already requested and will play soon.",
+        "formatted_message": "Cannot submit request: This song was already requested and will play soon.",
+        "extra_data": {
+          "class": "CannotCompleteActionException",
+          "file": "/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php",
+          "line": 26
+        },
+        "success": false
+      }
+    ]
+  },
+  {
+    "time": 1796393579.1282036,
+    "media_id": 2,
+    "response": [
+      400,
+      {
+        "code": 400,
+        "type": "CannotCompleteActionException",
+        "message": "Cannot submit request: This song was already requested and will play soon.",
+        "formatted_message": "Cannot submit request: This song was already requested and will play soon.",
+        "extra_data": {
+          "class": "CannotCompleteActionException",
+          "file": "/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php",
+          "line": 26
+        },
+        "success": false
+      }
+    ]
+  },
+  {
+    "time": 1796393639.9832704,
+    "media_id": 3,
+    "response": [
+      400,
+      {
+        "code": 400,
+        "type": "CannotCompleteActionException",
+        "message": "Cannot submit request: This song was already requested and will play soon.",
+        "formatted_message": "Cannot submit request: This song was already requested and will play soon.",
+        "extra_data": {
+          "class": "CannotCompleteActionException",
+          "file": "/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php",
+          "line": 26
+        },
+        "success": false
+      }
+    ]
+  },
+  {
+    "time": 1796393700.528156,
+    "media_id": 4,
+    "response": [
+      400,
+      {
+        "code": 400,
+        "type": "CannotCompleteActionException",
+        "message": "Cannot submit request: This song was already requested and will play soon.",
+        "formatted_message": "Cannot submit request: This song was already requested and will play soon.",
+        "extra_data": {
+          "class": "CannotCompleteActionException",
+          "file": "/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php",
+          "line": 26
+        },
+        "success": false
+      }
+    ]
+  },
+  {
+    "time": 1796393761.311547,
+    "media_id": 1,
+    "response": [
+      400,
+      {
+        "code": 400,
+        "type": "CannotCompleteActionException",
+        "message": "Cannot submit request: This song was already requested and will play soon.",
+        "formatted_message": "Cannot submit request: This song was already requested and will play soon.",
+        "extra_data": {
+          "class": "CannotCompleteActionException",
+          "file": "/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php",
+          "line": 26
+        },
+        "success": false
+      }
+    ]
+  },
+  {
+    "time": 1796393821.3184447,
+    "media_id": 2,
+    "response": [
+      400,
+      {
+        "code": 400,
+        "type": "CannotCompleteActionException",
+        "message": "Cannot submit request: This song was already requested and will play soon.",
+        "formatted_message": "Cannot submit request: This song was already requested and will play soon.",
+        "extra_data": {
+          "class": "CannotCompleteActionException",
+          "file": "/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php",
+          "line": 26
+        },
+        "success": false
+      }
+    ]
+  },
+  {
+    "time": 1796393882.2248263,
+    "media_id": 3,
+    "response": [
+      400,
+      {
+        "code": 400,
+        "type": "CannotCompleteActionException",
+        "message": "Cannot submit request: This song was already requested and will play soon.",
+        "formatted_message": "Cannot submit request: This song was already requested and will play soon.",
+        "extra_data": {
+          "class": "CannotCompleteActionException",
+          "file": "/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php",
+          "line": 26
+        },
+        "success": false
+      }
+    ]
+  },
+  {
+    "time": 1796393943.2024217,
+    "media_id": 4,
+    "response": [
+      400,
+      {
+        "code": 400,
+        "type": "CannotCompleteActionException",
+        "message": "Cannot submit request: This song was already requested and will play soon.",
+        "formatted_message": "Cannot submit request: This song was already requested and will play soon.",
+        "extra_data": {
+          "class": "CannotCompleteActionException",
+          "file": "/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php",
+          "line": 26
+        },
+        "success": false
+      }
+    ]
+  },
+  {
+    "time": 1796394003.4283726,
+    "media_id": 1,
+    "response": [
+      200,
+      {
+        "success": true,
+        "message": "Your request has been submitted and will be played soon.",
+        "formatted_message": "Your request has been submitted and will be played soon."
+      }
+    ]
+  },
+  {
+    "time": 1796394064.1122608,
+    "media_id": 2,
+    "response": [
+      200,
+      {
+        "success": true,
+        "message": "Your request has been submitted and will be played soon.",
+        "formatted_message": "Your request has been submitted and will be played soon."
+      }
+    ]
+  },
+  {
+    "time": 1796394125.212918,
+    "media_id": 3,
+    "response": [
+      200,
+      {
+        "success": true,
+        "message": "Your request has been submitted and will be played soon.",
+        "formatted_message": "Your request has been submitted and will be played soon."
+      }
+    ]
+  }
+]

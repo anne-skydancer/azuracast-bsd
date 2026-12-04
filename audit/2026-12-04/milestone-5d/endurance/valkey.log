@@ -1,0 +1,13 @@
+5285:M 04 Dec 2026 14:06:48.815 * oO0OoO0OoO0Oo Valkey is starting oO0OoO0OoO0Oo
+5285:M 04 Dec 2026 14:06:48.815 * Valkey version=9.1.3, bits=64, commit=00000000, modified=0, pid=5285, just started
+5285:M 04 Dec 2026 14:06:48.815 * Configuration loaded
+5285:M 04 Dec 2026 14:06:48.815 * monotonic clock: POSIX clock_gettime
+5285:M 04 Dec 2026 14:06:48.815 * Running mode=standalone, port=12370.
+5285:M 04 Dec 2026 14:06:48.815 # WARNING: The TCP backlog setting of 511 cannot be enforced because kern.ipc.somaxconn is set to the lower value of 128.
+5285:M 04 Dec 2026 14:06:48.815 * Static Module 'lua' successfully loaded
+5285:M 04 Dec 2026 14:06:48.816 * Server initialized
+5285:M 04 Dec 2026 14:06:48.816 * Ready to accept connections tcp
+5285:signal-handler (1796394167) Received SIGTERM scheduling shutdown...
+5285:M 04 Dec 2026 14:22:47.215 * User requested shutdown...
+5285:M 04 Dec 2026 14:22:47.215 * Module lua unloaded
+5285:M 04 Dec 2026 14:22:47.215 # Valkey is now ready to exit, bye bye...

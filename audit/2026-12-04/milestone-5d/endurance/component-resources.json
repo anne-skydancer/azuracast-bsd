@@ -1,0 +1,227 @@
+{
+  "components": {
+    "azuracast-engine": {
+      "initial": {
+        "rss_kib": 68076,
+        "fd": 28,
+        "pcpu": 0.0,
+        "cpu_seconds": 0.05
+      },
+      "final": {
+        "rss_kib": 97868,
+        "fd": 28,
+        "pcpu": 0.0,
+        "cpu_seconds": 2.1799999999999997
+      },
+      "rss_min_kib": 68076,
+      "rss_max_kib": 97868,
+      "fd_min": 28,
+      "fd_max": 29,
+      "max_sampled_pcpu": 0.0
+    },
+    "ffmpeg": {
+      "initial": {
+        "rss_kib": 213236,
+        "fd": 18,
+        "pcpu": 1.2,
+        "cpu_seconds": 0.61
+      },
+      "final": {
+        "rss_kib": 214716,
+        "fd": 18,
+        "pcpu": 1.1,
+        "cpu_seconds": 29.09
+      },
+      "rss_min_kib": 213236,
+      "rss_max_kib": 214716,
+      "fd_min": 18,
+      "fd_max": 18,
+      "max_sampled_pcpu": 1.2
+    },
+    "icecast": {
+      "initial": {
+        "rss_kib": 54688,
+        "fd": 22,
+        "pcpu": 0.0,
+        "cpu_seconds": 0.03
+      },
+      "final": {
+        "rss_kib": 56040,
+        "fd": 22,
+        "pcpu": 0.0,
+        "cpu_seconds": 0.81
+      },
+      "rss_min_kib": 54688,
+      "rss_max_kib": 56040,
+      "fd_min": 22,
+      "fd_max": 23,
+      "max_sampled_pcpu": 0.0
+    },
+    "nginx": {
+      "initial": {
+        "rss_kib": 33548,
+        "fd": 20,
+        "pcpu": 0.0,
+        "cpu_seconds": 0.01
+      },
+      "final": {
+        "rss_kib": 33576,
+        "fd": 20,
+        "pcpu": 0.0,
+        "cpu_seconds": 0.3
+      },
+      "rss_min_kib": 33548,
+      "rss_max_kib": 33576,
+      "fd_min": 20,
+      "fd_max": 22,
+      "max_sampled_pcpu": 0.0
+    },
+    "php-fpm": {
+      "initial": {
+        "rss_kib": 377044,
+        "fd": 46,
+        "pcpu": 4.8,
+        "cpu_seconds": 0.9
+      },
+      "final": {
+        "rss_kib": 370756,
+        "fd": 46,
+        "pcpu": 0.9,
+        "cpu_seconds": 15.98
+      },
+      "rss_min_kib": 368784,
+      "rss_max_kib": 379064,
+      "fd_min": 46,
+      "fd_max": 46,
+      "max_sampled_pcpu": 4.8
+    },
+    "postgres": {
+      "initial": {
+        "rss_kib": 377708,
+        "fd": 318,
+        "pcpu": 0.1,
+        "cpu_seconds": 0.05
+      },
+      "final": {
+        "rss_kib": 393932,
+        "fd": 320,
+        "pcpu": 0.0,
+        "cpu_seconds": 2.23
+      },
+      "rss_min_kib": 377708,
+      "rss_max_kib": 393932,
+      "fd_min": 318,
+      "fd_max": 731,
+      "max_sampled_pcpu": 0.1
+    },
+    "python3.12": {
+      "initial": {
+        "rss_kib": 36552,
+        "fd": 28,
+        "pcpu": 0.0,
+        "cpu_seconds": 0.07
+      },
+      "final": {
+        "rss_kib": 36552,
+        "fd": 28,
+        "pcpu": 0.0,
+        "cpu_seconds": 0.18
+      },
+      "rss_min_kib": 36552,
+      "rss_max_kib": 36552,
+      "fd_min": 28,
+      "fd_max": 28,
+      "max_sampled_pcpu": 0.0
+    },
+    "valkey-server": {
+      "initial": {
+        "rss_kib": 19216,
+        "fd": 7,
+        "pcpu": 0.0,
+        "cpu_seconds": 0.02
+      },
+      "final": {
+        "rss_kib": 36584,
+        "fd": 7,
+        "pcpu": 0.0,
+        "cpu_seconds": 0.74
+      },
+      "rss_min_kib": 19216,
+      "rss_max_kib": 36584,
+      "fd_min": 7,
+      "fd_max": 7,
+      "max_sampled_pcpu": 0.0
+    }
+  },
+  "cache_initial_used_memory": "2333544",
+  "cache_final_used_memory": "19866024",
+  "first_receipts": [
+    {
+      "station_id": 1,
+      "count": 4,
+      "legacy": 0
+    },
+    {
+      "station_id": 2,
+      "count": 4,
+      "legacy": 0
+    },
+    {
+      "station_id": 3,
+      "count": 3,
+      "legacy": 1
+    }
+  ],
+  "final_receipts": [
+    {
+      "station_id": 1,
+      "count": 60,
+      "legacy": 0
+    },
+    {
+      "station_id": 2,
+      "count": 60,
+      "legacy": 0
+    },
+    {
+      "station_id": 3,
+      "count": 1,
+      "legacy": 1
+    }
+  ],
+  "initial_relation_sizes": [
+    {
+      "receipts_bytes": 81920,
+      "queue_bytes": 180224
+    }
+  ],
+  "final_relation_sizes": [
+    {
+      "receipts_bytes": 196608,
+      "queue_bytes": 524288
+    }
+  ],
+  "database_initial": [
+    {
+      "numbackends": 1,
+      "xact_commit": 955,
+      "xact_rollback": 7,
+      "blks_read": 124,
+      "blks_hit": 236115,
+      "temp_files": 0,
+      "deadlocks": 0
+    }
+  ],
+  "database_final": [
+    {
+      "numbackends": 1,
+      "xact_commit": 55281,
+      "xact_rollback": 18,
+      "blks_read": 124,
+      "blks_hit": 8433795,
+      "temp_files": 0,
+      "deadlocks": 0
+    }
+  ],
+  "rss_is_sum_of_process_resident_sets_shared_pages_may_be_counted_more_than_once": true
+}

@@ -1,0 +1,9 @@
+{
+  "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+  "uid": 1001,
+  "port": 30896,
+  "head": "86eeb884a4f54bdaf27e365307e395bb5e037e4c",
+  "dirty": " M tests/ApplicationLifecycle/faults.py\n M tests/Broadcast/.gitignore\n",
+  "server_exit": 0,
+  "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+}

@@ -1,0 +1,20 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/broadcast-runs/slice-sp9qxq3p
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000100
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000400
+PASS upgrade from accepted 5A schema preserves existing user
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+ [OK] Database is already up to date!
+SCHEDULER QUEUE 18
+
+PASS targeted concurrent HTTP claims, feedback replay/conflict and station ownership
+PASS complete application broadcasting slice; decoded tones [330, 440, 550, 660, 770, 880, 330, 440]

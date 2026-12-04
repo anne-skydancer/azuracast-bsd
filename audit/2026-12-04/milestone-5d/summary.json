@@ -1,0 +1,202 @@
+{
+  "source_revision": "ba70559c488042b9eabee1c4e75cba9bbd9a809b",
+  "runs": {
+    "faults": {
+      "private_run": "lifecycle-fg568txz",
+      "passed_checks": 67,
+      "audio": [
+        {
+          "listener": "a-hls",
+          "pcm_sha256": "e6c29c782f5b53b8eb8b23dca64d1ff74d6752d52fe4727f10210a49ae73de74",
+          "lossless_file": "a-hls-decoded.flac",
+          "flac_sha256": "d5e9e63fc9bcf75a42dc3d3f98a88c6878f38a550fdc05ca930867284a68a820",
+          "samples": 1147237,
+          "sample_rate": 8000,
+          "channels": 1,
+          "format": "s16le",
+          "decoded_seconds": 143.404625,
+          "decode_back_matches_original": true
+        },
+        {
+          "listener": "a-mp3",
+          "pcm_sha256": "a3b7dfa8b36f0cdf0eb75ddba08f11b00b57f180840f8d686e50dae2b50a61d4",
+          "lossless_file": "a-mp3-decoded.flac",
+          "flac_sha256": "65c14bdb75e2beeed0816552de29b5d06c20a7abbe40bc53e810798d85629cfb",
+          "samples": 1067260,
+          "sample_rate": 8000,
+          "channels": 1,
+          "format": "s16le",
+          "decoded_seconds": 133.4075,
+          "decode_back_matches_original": true
+        },
+        {
+          "listener": "b-hls",
+          "pcm_sha256": "1eba23c2612d237ee375718e06a694d5b4e0f4b5d6185012d12e8d5b6f62abd6",
+          "lossless_file": "b-hls-decoded.flac",
+          "flac_sha256": "cbbd48534548257250005a126f84936dee04b49cb7793061c0fd09830bb779ab",
+          "samples": 1151880,
+          "sample_rate": 8000,
+          "channels": 1,
+          "format": "s16le",
+          "decoded_seconds": 143.985,
+          "decode_back_matches_original": true
+        },
+        {
+          "listener": "b-mp3",
+          "pcm_sha256": "590ba546bb5def8932b8b809541d174f1397eb87978971414b124c250e06a2bf",
+          "lossless_file": "b-mp3-decoded.flac",
+          "flac_sha256": "7218811785674f635e7fc7c8e9e1db22165af98b7d8091c63c198fb550ee32da",
+          "samples": 1185124,
+          "sample_rate": 8000,
+          "channels": 1,
+          "format": "s16le",
+          "decoded_seconds": 148.1405,
+          "decode_back_matches_original": true
+        }
+      ],
+      "public_observations": 291,
+      "public_history_mismatches": 0
+    },
+    "endurance": {
+      "private_run": "lifecycle-p886ktmd",
+      "passed_checks": 42,
+      "audio": [
+        {
+          "listener": "a-hls",
+          "pcm_sha256": "a99c438c41ec5da5f220875db11c049718a44e2bb84288a1b08371c552ae08a7",
+          "lossless_file": "a-hls-decoded.flac",
+          "flac_sha256": "c67430cb21659ab04dcf77b1f76a547cdcab52fc49b3baaed8f832856d84e089",
+          "samples": 7279904,
+          "sample_rate": 8000,
+          "channels": 1,
+          "format": "s16le",
+          "decoded_seconds": 909.988,
+          "decode_back_matches_original": true
+        },
+        {
+          "listener": "a-mp3",
+          "pcm_sha256": "6bc7f275205370cb705c9ffff96114be03956f633ba1e8982a973716ae7d5373",
+          "lossless_file": "a-mp3-decoded.flac",
+          "flac_sha256": "b8ec15dc119c835cee868e3a7bfdab1b7273195e2417b437619985c80a437ee0",
+          "samples": 7325571,
+          "sample_rate": 8000,
+          "channels": 1,
+          "format": "s16le",
+          "decoded_seconds": 915.696375,
+          "decode_back_matches_original": true
+        },
+        {
+          "listener": "b-hls",
+          "pcm_sha256": "9de626621abe95909d09b00d5cffac0e11978e6c3ab8ee1e009c55b5866b6aea",
+          "lossless_file": "b-hls-decoded.flac",
+          "flac_sha256": "50f9f374ba7fb0666de50e2e9605d118da41f3eba9ab4da430d13855668b4913",
+          "samples": 7295880,
+          "sample_rate": 8000,
+          "channels": 1,
+          "format": "s16le",
+          "decoded_seconds": 911.985,
+          "decode_back_matches_original": true
+        },
+        {
+          "listener": "b-mp3",
+          "pcm_sha256": "4bcf03de6d90b32f4060c70a6f7d2811ffbe3b5be40747c5d0f9d3e5311f4058",
+          "lossless_file": "b-mp3-decoded.flac",
+          "flac_sha256": "020d6f71cea7baa1581f7ac68f3243d282a9da49b2148c09e23faab5322f97c8",
+          "samples": 7331840,
+          "sample_rate": 8000,
+          "channels": 1,
+          "format": "s16le",
+          "decoded_seconds": 916.48,
+          "decode_back_matches_original": true
+        }
+      ],
+      "public_observations": 1667,
+      "public_history_mismatches": 0,
+      "endurance": {
+        "started": 1796393246.157574,
+        "ended": 1796394146.5502934,
+        "duration_seconds": 900.3927195072174,
+        "requested_duration_seconds": 900,
+        "samples": 170,
+        "audio": [
+          {
+            "listener": "a-mp3",
+            "observed_decoded_seconds": 900.4,
+            "unexpected_silent_seconds": 0,
+            "maximum_arrival_gap_seconds": 0.20368313789367676,
+            "decoder_restarts": []
+          },
+          {
+            "listener": "b-mp3",
+            "observed_decoded_seconds": 900.4,
+            "unexpected_silent_seconds": 0,
+            "maximum_arrival_gap_seconds": 0.20490503311157227,
+            "decoder_restarts": []
+          },
+          {
+            "listener": "a-hls",
+            "observed_decoded_seconds": 904.0,
+            "unexpected_silent_seconds": 0,
+            "maximum_arrival_gap_seconds": 2.999667167663574,
+            "decoder_restarts": []
+          },
+          {
+            "listener": "b-hls",
+            "observed_decoded_seconds": 902.0,
+            "unexpected_silent_seconds": 0,
+            "maximum_arrival_gap_seconds": 3.0004091262817383,
+            "decoder_restarts": []
+          }
+        ],
+        "engine_trends": [
+          {
+            "pid": 22625,
+            "early_rss_median_kib": 36840.0,
+            "late_rss_median_kib": 47452,
+            "rss_growth_kib": 10612.0,
+            "early_fd_median": 14.0,
+            "late_fd_median": 14,
+            "maximum_sampled_pcpu": 0.0,
+            "cpu_seconds_delta": 1.13
+          },
+          {
+            "pid": 22908,
+            "early_rss_median_kib": 40460.0,
+            "late_rss_median_kib": 50396,
+            "rss_growth_kib": 9936.0,
+            "early_fd_median": 14.0,
+            "late_fd_median": 14,
+            "maximum_sampled_pcpu": 0.0,
+            "cpu_seconds_delta": 1.0
+          }
+        ],
+        "stack_rss_min_kib": 1180068,
+        "stack_rss_max_kib": 1241808,
+        "stack_fd_min": 487,
+        "stack_fd_max": 902,
+        "stack_process_min": 26,
+        "stack_process_max": 26,
+        "request_submissions": 15,
+        "scope": "Intermediate functional endurance with short local files, two MP3/HLS stations; not production soak or comparative performance benchmark. Qualifier/listener processes are not included in production component RSS/CPU."
+      }
+    }
+  },
+  "m4_control": {
+    "passed": true,
+    "native_log": "m4-control-native.txt",
+    "candidate_engine_sha256": "4c0f3d0066cd660845f4f090047305ddcd8fb6c54c494b80a845c53eecb49970",
+    "listener_audio_files": 12
+  },
+  "5b_control": {
+    "passed": true,
+    "native_log": "5b-control-native.txt",
+    "candidate_engine_sha256": "4c0f3d0066cd660845f4f090047305ddcd8fb6c54c494b80a845c53eecb49970",
+    "listener_audio_files": 1
+  },
+  "5c_control": {
+    "passed": true,
+    "native_log": "5c-control-native.txt",
+    "candidate_engine_sha256": "4c0f3d0066cd660845f4f090047305ddcd8fb6c54c494b80a845c53eecb49970",
+    "listener_audio_files": 1
+  }
+}

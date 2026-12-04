@@ -1,0 +1,220 @@
+checking for gcc... no
+checking for cc... cc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether cc accepts -g... yes
+checking for cc option to enable C11 features... none needed
+checking whether cc understands -c and -o together... yes
+checking whether C compiler accepts -std=c99... yes
+checking whether C compiler accepts -Werror=unknown-warning-option... yes
+checking whether C compiler accepts -Werror=invalid-command-line-argument... yes
+checking whether C compiler accepts -Wall... yes
+checking whether C compiler accepts -Wextra... yes
+checking whether C compiler accepts -Wno-unused-parameter... yes
+checking for special C compiler options needed for large files... no
+checking for _FILE_OFFSET_BITS value needed for large files... no
+checking build system type... x86_64-unknown-freebsd15.1
+checking host system type... x86_64-unknown-freebsd15.1
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a race-free mkdir -p... ./build-aux/install-sh -c -d
+checking for gawk... no
+checking for mawk... no
+checking for nawk... nawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports the include directive... yes (GNU style)
+checking whether make supports nested variables... yes
+checking whether UID '1001' is supported by ustar format... yes
+checking whether GID '1001' is supported by ustar format... yes
+checking how to create a ustar tar archive... gnutar
+checking dependency style of cc... gcc3
+checking whether make supports nested variables... (cached) yes
+checking whether to enable maintainer-specific portions of Makefiles... yes
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by cc... /usr/bin/ld
+checking if the linker (/usr/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/nm -B
+checking the name lister (/usr/bin/nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 393216
+checking how to convert x86_64-unknown-freebsd15.1 file names to x86_64-unknown-freebsd15.1 format... func_convert_file_noop
+checking how to convert x86_64-unknown-freebsd15.1 file names to toolchain format... func_convert_file_noop
+checking for /usr/bin/ld option to reload object files... -r
+checking for file... file
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for ar... ar
+checking for archiver @FILE support... @
+checking for strip... strip
+checking for ranlib... ranlib
+checking command to parse /usr/bin/nm -B output from cc object... ok
+checking for sysroot... no
+checking for a working dd... /bin/dd
+checking how to truncate binary pipes... /bin/dd bs=4096 count=1
+checking for mt... mt
+checking if mt is a manifest tool... no
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for sys/time.h... yes
+checking for vfork.h... no
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if cc supports -fno-rtti -fno-exceptions... yes
+checking for cc option to produce PIC... -fPIC -DPIC
+checking if cc PIC flag -fPIC -DPIC works... yes
+checking if cc static flag -static works... yes
+checking if cc supports -c -o file.o... yes
+checking if cc supports -c -o file.o... (cached) yes
+checking whether the cc linker (/usr/bin/ld) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... freebsd15.1 ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking for __attribute__((transparent_union))... yes
+checking whether to enable assertions... yes
+checking for egrep... (cached) /usr/bin/grep -E
+checking for stdint.h... (cached) yes
+checking for sys/types.h... (cached) yes
+checking for sys/timeb.h... yes
+checking for sys/socket.h... yes
+checking for pwd.h... yes
+checking for grp.h... yes
+checking for sys/resource.h... yes
+checking for crypt.h... no
+checking for spawn.h... yes
+checking whether byte ordering is bigendian... no
+checking for sys/socket.h... (cached) yes
+checking for socklen_t... yes
+checking for va_copy... va_copy
+checking for cc options needed to detect all undeclared functions... -fno-builtin
+checking for sys/select.h... yes
+checking for sys/uio.h... yes
+checking for winsock2.h... no
+checking for ws2tcpip.h... no
+checking for library containing sethostent... none required
+checking for library containing getnameinfo... none required
+checking for endhostent... yes
+checking for getaddrinfo... yes
+checking for inet_aton... yes
+checking for writev... yes
+checking whether getaddrinfo is declared... no
+checking for struct sockaddr_storage.ss_family... yes
+checking for inet_pton... yes
+checking for pid_t... yes
+checking for fork... yes
+checking for vfork... yes
+checking for working fork... yes
+checking for working vfork... (cached) yes
+checking how to run the C preprocessor... cc -E
+checking for uid_t in sys/types.h... yes
+checking for working chown... yes
+checking for setuid... yes
+checking for chroot... yes
+checking for strcasestr... yes
+checking for gethostname... yes
+checking for uname... yes
+checking for setenv... yes
+checking for setresuid... yes
+checking for setresgid... yes
+checking for localtime_r... yes
+checking for gettimeofday... yes
+checking for ftime... no
+checking for getrlimit... yes
+checking for pipe... yes
+checking for pipe2... yes
+checking for socketpair... yes
+checking for posix_spawn... yes
+checking for posix_spawnp... yes
+checking for posix_fadvise... yes
+checking for posix_fallocate... yes
+checking for posix_madvise... yes
+checking for fallocate... no
+checking for ftruncate... yes
+checking for library containing crypt_r... -lcrypt
+checking for poll... yes
+checking for library containing nanosleep... none required
+checking for off_t... yes
+checking for pid_t... (cached) yes
+checking for size_t... yes
+checking for ssize_t... yes
+checking for uid_t in sys/types.h... (cached) yes
+checking for sig_atomic_t... yes
+checking for pkg-config... /usr/local/bin/pkg-config
+checking pkg-config is at least version 0.9.0... yes
+checking for igloo >= 0.9.4... yes
+checking for libxml-2.0... yes
+checking for libxslt... yes
+checking for vorbis >= 1.0... yes
+checking for ogg... yes
+checking for theora... yes
+checking for speex... yes
+checking for libcurl... yes
+checking for openssl >= 1.1.0... yes
+checking for libmaxminddb >= 1.3.2... no
+checking for librhash... yes
+checking for xsltSaveResultToString... yes
+checking for the pthreads library -lpthreads... no
+checking whether pthreads work without any flags... yes
+checking for joinable pthread attribute... PTHREAD_CREATE_JOINABLE
+checking if more special flags are required for pthreads... -D_THREAD_SAFE
+checking for pthread_spin_lock... yes
+checking for pthread_setname_np... yes
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating conf/Makefile
+config.status: creating src/Makefile
+config.status: creating src/common/avl/Makefile
+config.status: creating src/common/httpp/Makefile
+config.status: creating src/common/thread/Makefile
+config.status: creating src/common/log/Makefile
+config.status: creating src/common/net/Makefile
+config.status: creating src/common/timing/Makefile
+config.status: creating doc/Makefile
+config.status: creating web/Makefile
+config.status: creating admin/Makefile
+config.status: creating win32/Makefile
+config.status: creating examples/Makefile
+config.status: creating tests/Makefile
+config.status: creating config.h
+config.status: config.h is unchanged
+config.status: executing depfiles commands
+config.status: executing libtool commands
+
+Icecast configuration
+---------------------
+Version        : 2.5.0
+cURL           : yes
+TLS (openSSL)  : yes
+
+Format/Codec support:
+  Ogg          : yes
+  Theora       : yes
+  Speex        : yes
+
+Features:
+  YP support   : yes
+  Client tests : no
+  IPv6         : yes
+
+Development logging: no

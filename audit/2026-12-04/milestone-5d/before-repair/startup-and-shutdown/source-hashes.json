@@ -1,0 +1,14 @@
+{
+  "backend/src/Controller/Api/Stations/ServicesController.php": "09b862e073574069707a62245a42c6807f50548980253ed0dbe8d82f7d416260",
+  "backend/src/Environment.php": "8008b1d6e44f40d92be025ac69cbd4f73d593ccde98ee2ccce19b32ec2a43092",
+  "backend/src/Radio/AbstractLocalAdapter.php": "ba8bb6a09405fdc725e562d5b590a5a495758affd0ef7a96606c7c605481975f",
+  "backend/src/Radio/Configuration.php": "a96dd66485384d95b475a4c90dc19e2b631a802b68348437121949fd7f76a3b3",
+  "backend/src/Radio/Frontend/Icecast.php": "9cec76f81689c8bcea5f855ad4aa61fa5742667dbb4584c8082f13774ad722b9",
+  "tests/ApplicationLifecycle/.gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+  "tests/ApplicationLifecycle/broadcast.py": "90424b215118d4f159d89b3d47f0d4df2a47db630007b8afdeb5733c1ee49d00",
+  "tests/ApplicationLifecycle/common.php": "529a8e41f33b937662914a159895c8a5921808ef270a57a5638983feedfe5c7b",
+  "tests/ApplicationLifecycle/faults.py": "f69005fa2f01ac7e3b6cbf141567e9163f5bcc3b801f28eb0118097ea388e71b",
+  "tests/ApplicationLifecycle/ops.php": "4d480a07aa917450277c0f6f25d741c77a0639d075e5f42334c713d6f8e3ebb1",
+  "tests/ApplicationLifecycle/run.py": "448a040c7d91dff794d134c0f2c434a98bff66d9c5cf3c124d4ad83a6b1cec04",
+  "tests/ApplicationLifecycle/setup.php": "e038de0abfc1f50e5f5ffcdbae4fb6305e871bbacc68366b38b0367e4d927a3d"
+}

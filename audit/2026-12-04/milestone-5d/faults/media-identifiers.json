@@ -1,0 +1,119 @@
+{
+  "a": {
+    "station_id": 1,
+    "playlist_id": 1,
+    "media": [
+      {
+        "media_id": 1,
+        "unique_id": "04f880eb70087f909d1736ae",
+        "song_id": "43022afca01ade1ac6f7202fdea182a0",
+        "frequency": 330,
+        "duration": 8,
+        "sha256": "33cf39d0d0a15e0e8d902acf124b4bf679193075f6bb2f141e9b245d62349af7",
+        "path": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-fg568txz/stations/a/media/Native - Tone 330.wav"
+      },
+      {
+        "media_id": 2,
+        "unique_id": "054ff819d27c4525ca4d9551",
+        "song_id": "0fb6b1735f23fcea1746a81f96dd9c9d",
+        "frequency": 440,
+        "duration": 8,
+        "sha256": "532251b8a699ef09f60eb505dd6894dd6a18776235dd690f8c6ef77d2dad7caa",
+        "path": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-fg568txz/stations/a/media/Native - Tone 440.wav"
+      },
+      {
+        "media_id": 3,
+        "unique_id": "f452747956d866548a1d6e0c",
+        "song_id": "66b1b3cc713ad7acd24512c0ca53b581",
+        "frequency": 550,
+        "duration": 8,
+        "sha256": "50611605425b41b62cad769e13d80d78963d2ee88c21750a60f4b5744037e3d7",
+        "path": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-fg568txz/stations/a/media/Native - Tone 550.wav"
+      },
+      {
+        "media_id": 4,
+        "unique_id": "b65c35745cb78bf8ce8e04f2",
+        "song_id": "9b15d8ee6dae1e6156620284dca64aec",
+        "frequency": 660,
+        "duration": 8,
+        "sha256": "e4c75f50a203923406379dbe729d815fef2179eb1b8ee5fb44a57c298c1000d5",
+        "path": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-fg568txz/stations/a/media/Native - Tone 660.wav"
+      }
+    ]
+  },
+  "b": {
+    "station_id": 2,
+    "playlist_id": 2,
+    "media": [
+      {
+        "media_id": 5,
+        "unique_id": "42f11012760c5be74a23c801",
+        "song_id": "fe8296a9ac5f82d8127be4bbbb693ceb",
+        "frequency": 770,
+        "duration": 8,
+        "sha256": "26b04efe718c35dc6b151ffa3ea264d7b5485dd0af1ff45c83e2aebfb15ca82f",
+        "path": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-fg568txz/stations/b/media/Native - Tone 770.wav"
+      },
+      {
+        "media_id": 6,
+        "unique_id": "eaf7c7d4f8ac53a8f42258e6",
+        "song_id": "c1337d666d1ca67b1ac428747ef0d0ce",
+        "frequency": 880,
+        "duration": 8,
+        "sha256": "542d915e7703551375d202a349c88a2d8939c44c9a5f3cce2948d7eab6ea1835",
+        "path": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-fg568txz/stations/b/media/Native - Tone 880.wav"
+      },
+      {
+        "media_id": 7,
+        "unique_id": "09778190cab0326e5787f7d4",
+        "song_id": "edfb70a5293685814cc613d959fbf915",
+        "frequency": 990,
+        "duration": 8,
+        "sha256": "f4d441d5c5452f4ea2015200f0b1d4d542a0fb0dca192a38cf07241ffb4d2591",
+        "path": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-fg568txz/stations/b/media/Native - Tone 990.wav"
+      }
+    ]
+  },
+  "c": {
+    "station_id": 3,
+    "playlist_id": 3,
+    "media": [
+      {
+        "media_id": 1,
+        "unique_id": "04f880eb70087f909d1736ae",
+        "song_id": "43022afca01ade1ac6f7202fdea182a0",
+        "frequency": 330,
+        "duration": 8,
+        "sha256": "33cf39d0d0a15e0e8d902acf124b4bf679193075f6bb2f141e9b245d62349af7",
+        "path": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-fg568txz/stations/a/media/Native - Tone 330.wav"
+      },
+      {
+        "media_id": 2,
+        "unique_id": "054ff819d27c4525ca4d9551",
+        "song_id": "0fb6b1735f23fcea1746a81f96dd9c9d",
+        "frequency": 440,
+        "duration": 8,
+        "sha256": "532251b8a699ef09f60eb505dd6894dd6a18776235dd690f8c6ef77d2dad7caa",
+        "path": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-fg568txz/stations/a/media/Native - Tone 440.wav"
+      },
+      {
+        "media_id": 3,
+        "unique_id": "f452747956d866548a1d6e0c",
+        "song_id": "66b1b3cc713ad7acd24512c0ca53b581",
+        "frequency": 550,
+        "duration": 8,
+        "sha256": "50611605425b41b62cad769e13d80d78963d2ee88c21750a60f4b5744037e3d7",
+        "path": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-fg568txz/stations/a/media/Native - Tone 550.wav"
+      },
+      {
+        "media_id": 4,
+        "unique_id": "b65c35745cb78bf8ce8e04f2",
+        "song_id": "9b15d8ee6dae1e6156620284dca64aec",
+        "frequency": 660,
+        "duration": 8,
+        "sha256": "e4c75f50a203923406379dbe729d815fef2179eb1b8ee5fb44a57c298c1000d5",
+        "path": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-fg568txz/stations/a/media/Native - Tone 660.wav"
+      }
+    ]
+  }
+}

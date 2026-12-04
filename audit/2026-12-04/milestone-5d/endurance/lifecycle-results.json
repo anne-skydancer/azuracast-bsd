@@ -1,0 +1,729 @@
+{
+  "frontend_start_a": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "success": true,
+        "message": "Service started.",
+        "formatted_message": "Service started."
+      }
+    ]
+  },
+  "frontend_start_b": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "success": true,
+        "message": "Service started.",
+        "formatted_message": "Service started."
+      }
+    ]
+  },
+  "two_actual_listener_streams": {
+    "passed": true,
+    "detail": [
+      29,
+      29
+    ]
+  },
+  "application_backend_start": {
+    "passed": true,
+    "detail": null
+  },
+  "two_actual_hls_streams": {
+    "passed": true,
+    "detail": [
+      136,
+      136,
+      59,
+      59
+    ]
+  },
+  "native_process_payloads": {
+    "passed": true,
+    "detail": {
+      "backend": {
+        "name": "station_1_backend",
+        "group": "station_1_backend",
+        "start": 1796393231,
+        "stop": 0,
+        "now": 1796393245,
+        "state": 20,
+        "statename": "RUNNING",
+        "spawnerr": "",
+        "exitstatus": 0,
+        "logfile": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-p886ktmd/stations/a/config/streamengine.log",
+        "stdout_logfile": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-p886ktmd/stations/a/config/streamengine.log",
+        "stderr_logfile": "",
+        "pid": 22908,
+        "description": "pid 22908, uptime 0:00:14"
+      },
+      "frontend": {
+        "name": "station_1_frontend",
+        "group": "station_1_frontend",
+        "start": 1796393210,
+        "stop": 0,
+        "now": 1796393245,
+        "state": 20,
+        "statename": "RUNNING",
+        "spawnerr": "",
+        "exitstatus": 0,
+        "logfile": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-p886ktmd/stations/a/config/icecast.log",
+        "stdout_logfile": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-p886ktmd/stations/a/config/icecast.log",
+        "stderr_logfile": "",
+        "pid": 14667,
+        "description": "pid 14667, uptime 0:00:35"
+      }
+    }
+  },
+  "authenticated_control_readiness": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "backendRunning": true,
+        "frontendRunning": true,
+        "backendReady": true
+      }
+    ]
+  },
+  "startup_status_matches_audio": {
+    "passed": true,
+    "detail": {
+      "first_audio": 1796393232.9095318,
+      "first_online": 1796393231.719007,
+      "delta": -1.1905248165130615
+    }
+  },
+  "legacy_receipt_created_before_upgrade": {
+    "passed": true,
+    "detail": null
+  },
+  "concurrent_identical_claim_is_idempotent": {
+    "passed": true,
+    "detail": {
+      "responses": [
+        [
+          200,
+          {
+            "uri": "annotate:title=\"Tone 440\",artist=\"Native\",duration=\"8.00\",song_id=\"0fb6b1735f23fcea1746a81f96dd9c9d\",media_id=\"2\",sq_id=\"14\",azuracast_cache_key=\"51a418a4d86f1628c058822d_1796393209\",playlist_id=\"3\":media:Native - Tone 440.wav"
+          }
+        ],
+        [
+          200,
+          {
+            "uri": "annotate:title=\"Tone 440\",artist=\"Native\",duration=\"8.00\",song_id=\"0fb6b1735f23fcea1746a81f96dd9c9d\",media_id=\"2\",sq_id=\"14\",azuracast_cache_key=\"51a418a4d86f1628c058822d_1796393209\",playlist_id=\"3\":media:Native - Tone 440.wav"
+          }
+        ]
+      ],
+      "waiting": [
+        {
+          "wait_event_type": "Lock",
+          "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+        },
+        {
+          "wait_event_type": "Lock",
+          "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+        }
+      ]
+    }
+  },
+  "repeated_claim_does_not_mutate_cue": {
+    "passed": true,
+    "detail": null
+  },
+  "concurrent_distinct_claims_are_distinct": {
+    "passed": true,
+    "detail": {
+      "responses": [
+        [
+          200,
+          {
+            "uri": "annotate:title=\"Tone 550\",artist=\"Native\",duration=\"8.00\",song_id=\"66b1b3cc713ad7acd24512c0ca53b581\",media_id=\"3\",sq_id=\"15\",azuracast_cache_key=\"27d4975688352439c655fea7_1796393209\",playlist_id=\"3\":media:Native - Tone 550.wav"
+          }
+        ],
+        [
+          200,
+          {
+            "uri": "annotate:title=\"Tone 660\",artist=\"Native\",duration=\"8.00\",song_id=\"9b15d8ee6dae1e6156620284dca64aec\",media_id=\"4\",sq_id=\"16\",azuracast_cache_key=\"5655a5988a20337bace569de_1796393209\",playlist_id=\"3\":media:Native - Tone 660.wav"
+          }
+        ]
+      ],
+      "waiting": [
+        {
+          "wait_event_type": "Lock",
+          "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+        },
+        {
+          "wait_event_type": "Lock",
+          "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+        }
+      ]
+    }
+  },
+  "versioned_feedback_commits_and_acknowledges": {
+    "passed": true,
+    "detail": [
+      200,
+      true
+    ]
+  },
+  "versioned_feedback_replay_is_idempotent": {
+    "passed": true,
+    "detail": null
+  },
+  "conflicting_feedback_identity_rejected": {
+    "passed": true,
+    "detail": [
+      400,
+      {
+        "message": "Feedback event ID was reused with a different payload.",
+        "file": "FeedbackCommand.php",
+        "line": 83
+      }
+    ]
+  },
+  "different_identity_cannot_repeat_queue_history": {
+    "passed": true,
+    "detail": [
+      400,
+      {
+        "message": "Queue playback already has a feedback identity.",
+        "file": "FeedbackCommand.php",
+        "line": 125
+      }
+    ]
+  },
+  "late_feedback_is_historical_without_rewind": {
+    "passed": true,
+    "detail": [
+      200,
+      true
+    ]
+  },
+  "feedback_expired_rejected": {
+    "passed": true,
+    "detail": [
+      400,
+      {
+        "message": "Feedback is expired or outside the allowed clock window.",
+        "file": "EngineProtocol.php",
+        "line": 58
+      }
+    ]
+  },
+  "feedback_future_rejected": {
+    "passed": true,
+    "detail": [
+      400,
+      {
+        "message": "Feedback is expired or outside the allowed clock window.",
+        "file": "EngineProtocol.php",
+        "line": 58
+      }
+    ]
+  },
+  "foreign_queue_and_media_rejected": {
+    "passed": true,
+    "detail": [
+      400,
+      {
+        "message": "Queue does not belong to station.",
+        "file": "FeedbackCommand.php",
+        "line": 119
+      }
+    ]
+  },
+  "foreign_station_key_rejected": {
+    "passed": true,
+    "detail": [
+      400,
+      {
+        "message": "Invalid API key.",
+        "file": "EngineCallbackAction.php",
+        "line": 44
+      }
+    ]
+  },
+  "legacy_receipt_growth_fenced_after_upgrade": {
+    "passed": true,
+    "detail": [
+      400,
+      {
+        "message": "Unversioned feedback cannot create new receipts for a versioned engine.",
+        "file": "FeedbackCommand.php",
+        "line": 89
+      }
+    ]
+  },
+  "existing_legacy_receipt_still_acknowledges": {
+    "passed": true,
+    "detail": null
+  },
+  "concurrent_request_admission_remains_unique": {
+    "passed": true,
+    "detail": {
+      "responses": [
+        [
+          200,
+          {
+            "success": true,
+            "message": "Your request has been submitted and will be played soon.",
+            "formatted_message": "Your request has been submitted and will be played soon."
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "type": "CannotCompleteActionException",
+            "message": "Cannot submit request: This song was already requested and will play soon.",
+            "formatted_message": "Cannot submit request: This song was already requested and will play soon.",
+            "extra_data": {
+              "class": "CannotCompleteActionException",
+              "file": "/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php",
+              "line": 26
+            },
+            "success": false
+          }
+        ]
+      ],
+      "waiting": [
+        {
+          "wait_event_type": "Lock",
+          "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+        },
+        {
+          "wait_event_type": "Lock",
+          "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+        }
+      ],
+      "pending": [
+        {
+          "id": 1
+        }
+      ]
+    }
+  },
+  "concurrent_scheduler_request_consumption_remains_unique": {
+    "passed": true,
+    "detail": {
+      "linked": [
+        {
+          "id": 25,
+          "request_id": 1
+        }
+      ],
+      "waiting": [
+        {
+          "wait_event_type": "Lock",
+          "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+        },
+        {
+          "wait_event_type": "Lock",
+          "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+        }
+      ]
+    }
+  },
+  "expired_receipt_is_pruned": {
+    "passed": true,
+    "detail": []
+  },
+  "expired_replay_cannot_recreate_history": {
+    "passed": true,
+    "detail": [
+      400,
+      {
+        "message": "Feedback is expired or outside the allowed clock window.",
+        "file": "EngineProtocol.php",
+        "line": 58
+      }
+    ]
+  },
+  "queue_identity_survives_receipt_expiration": {
+    "passed": true,
+    "detail": [
+      400,
+      {
+        "message": "Queue playback already has a feedback identity.",
+        "file": "FeedbackCommand.php",
+        "line": 125
+      }
+    ]
+  },
+  "persistent_watermark_prevents_clock_rollback_resurrection": {
+    "passed": true,
+    "detail": {
+      "response": [
+        400,
+        {
+          "message": "Feedback is expired or outside the allowed clock window.",
+          "file": "EngineProtocol.php",
+          "line": 58
+        }
+      ],
+      "watermark": {
+        "cutoff": 1796393616658
+      }
+    }
+  },
+  "legacy_receipt_is_not_arbitrarily_expired": {
+    "passed": true,
+    "detail": null
+  },
+  "endurance_selected_duration_completed": {
+    "passed": true,
+    "detail": {
+      "requested_seconds": 900,
+      "actual_seconds": 900.3927195072174
+    }
+  },
+  "endurance_receipt_expiration_exercised": {
+    "passed": true,
+    "detail": null
+  },
+  "endurance_request_activity": {
+    "passed": true,
+    "detail": [
+      {
+        "time": 1796393276.9977918,
+        "media_id": 1,
+        "response": [
+          200,
+          {
+            "success": true,
+            "message": "Your request has been submitted and will be played soon.",
+            "formatted_message": "Your request has been submitted and will be played soon."
+          }
+        ]
+      },
+      {
+        "time": 1796393337.1273637,
+        "media_id": 2,
+        "response": [
+          200,
+          {
+            "success": true,
+            "message": "Your request has been submitted and will be played soon.",
+            "formatted_message": "Your request has been submitted and will be played soon."
+          }
+        ]
+      },
+      {
+        "time": 1796393397.8913348,
+        "media_id": 3,
+        "response": [
+          200,
+          {
+            "success": true,
+            "message": "Your request has been submitted and will be played soon.",
+            "formatted_message": "Your request has been submitted and will be played soon."
+          }
+        ]
+      },
+      {
+        "time": 1796393458.4442537,
+        "media_id": 4,
+        "response": [
+          200,
+          {
+            "success": true,
+            "message": "Your request has been submitted and will be played soon.",
+            "formatted_message": "Your request has been submitted and will be played soon."
+          }
+        ]
+      },
+      {
+        "time": 1796393519.0416048,
+        "media_id": 1,
+        "response": [
+          400,
+          {
+            "code": 400,
+            "type": "CannotCompleteActionException",
+            "message": "Cannot submit request: This song was already requested and will play soon.",
+            "formatted_message": "Cannot submit request: This song was already requested and will play soon.",
+            "extra_data": {
+              "class": "CannotCompleteActionException",
+              "file": "/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php",
+              "line": 26
+            },
+            "success": false
+          }
+        ]
+      },
+      {
+        "time": 1796393579.1282036,
+        "media_id": 2,
+        "response": [
+          400,
+          {
+            "code": 400,
+            "type": "CannotCompleteActionException",
+            "message": "Cannot submit request: This song was already requested and will play soon.",
+            "formatted_message": "Cannot submit request: This song was already requested and will play soon.",
+            "extra_data": {
+              "class": "CannotCompleteActionException",
+              "file": "/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php",
+              "line": 26
+            },
+            "success": false
+          }
+        ]
+      },
+      {
+        "time": 1796393639.9832704,
+        "media_id": 3,
+        "response": [
+          400,
+          {
+            "code": 400,
+            "type": "CannotCompleteActionException",
+            "message": "Cannot submit request: This song was already requested and will play soon.",
+            "formatted_message": "Cannot submit request: This song was already requested and will play soon.",
+            "extra_data": {
+              "class": "CannotCompleteActionException",
+              "file": "/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php",
+              "line": 26
+            },
+            "success": false
+          }
+        ]
+      },
+      {
+        "time": 1796393700.528156,
+        "media_id": 4,
+        "response": [
+          400,
+          {
+            "code": 400,
+            "type": "CannotCompleteActionException",
+            "message": "Cannot submit request: This song was already requested and will play soon.",
+            "formatted_message": "Cannot submit request: This song was already requested and will play soon.",
+            "extra_data": {
+              "class": "CannotCompleteActionException",
+              "file": "/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php",
+              "line": 26
+            },
+            "success": false
+          }
+        ]
+      },
+      {
+        "time": 1796393761.311547,
+        "media_id": 1,
+        "response": [
+          400,
+          {
+            "code": 400,
+            "type": "CannotCompleteActionException",
+            "message": "Cannot submit request: This song was already requested and will play soon.",
+            "formatted_message": "Cannot submit request: This song was already requested and will play soon.",
+            "extra_data": {
+              "class": "CannotCompleteActionException",
+              "file": "/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php",
+              "line": 26
+            },
+            "success": false
+          }
+        ]
+      },
+      {
+        "time": 1796393821.3184447,
+        "media_id": 2,
+        "response": [
+          400,
+          {
+            "code": 400,
+            "type": "CannotCompleteActionException",
+            "message": "Cannot submit request: This song was already requested and will play soon.",
+            "formatted_message": "Cannot submit request: This song was already requested and will play soon.",
+            "extra_data": {
+              "class": "CannotCompleteActionException",
+              "file": "/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php",
+              "line": 26
+            },
+            "success": false
+          }
+        ]
+      },
+      {
+        "time": 1796393882.2248263,
+        "media_id": 3,
+        "response": [
+          400,
+          {
+            "code": 400,
+            "type": "CannotCompleteActionException",
+            "message": "Cannot submit request: This song was already requested and will play soon.",
+            "formatted_message": "Cannot submit request: This song was already requested and will play soon.",
+            "extra_data": {
+              "class": "CannotCompleteActionException",
+              "file": "/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php",
+              "line": 26
+            },
+            "success": false
+          }
+        ]
+      },
+      {
+        "time": 1796393943.2024217,
+        "media_id": 4,
+        "response": [
+          400,
+          {
+            "code": 400,
+            "type": "CannotCompleteActionException",
+            "message": "Cannot submit request: This song was already requested and will play soon.",
+            "formatted_message": "Cannot submit request: This song was already requested and will play soon.",
+            "extra_data": {
+              "class": "CannotCompleteActionException",
+              "file": "/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php",
+              "line": 26
+            },
+            "success": false
+          }
+        ]
+      },
+      {
+        "time": 1796394003.4283726,
+        "media_id": 1,
+        "response": [
+          200,
+          {
+            "success": true,
+            "message": "Your request has been submitted and will be played soon.",
+            "formatted_message": "Your request has been submitted and will be played soon."
+          }
+        ]
+      },
+      {
+        "time": 1796394064.1122608,
+        "media_id": 2,
+        "response": [
+          200,
+          {
+            "success": true,
+            "message": "Your request has been submitted and will be played soon.",
+            "formatted_message": "Your request has been submitted and will be played soon."
+          }
+        ]
+      },
+      {
+        "time": 1796394125.212918,
+        "media_id": 3,
+        "response": [
+          200,
+          {
+            "success": true,
+            "message": "Your request has been submitted and will be played soon.",
+            "formatted_message": "Your request has been submitted and will be played soon."
+          }
+        ]
+      }
+    ]
+  },
+  "endurance_database_has_no_deadlocks": {
+    "passed": true,
+    "detail": null
+  },
+  "endurance_prepared_queue_bounded": {
+    "passed": true,
+    "detail": null
+  },
+  "endurance_versioned_receipt_growth_bounded": {
+    "passed": true,
+    "detail": [
+      {
+        "station_id": 1,
+        "count": 60,
+        "legacy": 0
+      },
+      {
+        "station_id": 2,
+        "count": 60,
+        "legacy": 0
+      },
+      {
+        "station_id": 3,
+        "count": 1,
+        "legacy": 1
+      }
+    ]
+  },
+  "endurance_audio_continuity_a-mp3": {
+    "passed": true,
+    "detail": {
+      "listener": "a-mp3",
+      "observed_decoded_seconds": 900.4,
+      "unexpected_silent_seconds": 0,
+      "maximum_arrival_gap_seconds": 0.20368313789367676,
+      "decoder_restarts": []
+    }
+  },
+  "endurance_audio_continuity_b-mp3": {
+    "passed": true,
+    "detail": {
+      "listener": "b-mp3",
+      "observed_decoded_seconds": 900.4,
+      "unexpected_silent_seconds": 0,
+      "maximum_arrival_gap_seconds": 0.20490503311157227,
+      "decoder_restarts": []
+    }
+  },
+  "endurance_audio_continuity_a-hls": {
+    "passed": true,
+    "detail": {
+      "listener": "a-hls",
+      "observed_decoded_seconds": 904.0,
+      "unexpected_silent_seconds": 0,
+      "maximum_arrival_gap_seconds": 2.999667167663574,
+      "decoder_restarts": []
+    }
+  },
+  "endurance_audio_continuity_b-hls": {
+    "passed": true,
+    "detail": {
+      "listener": "b-hls",
+      "observed_decoded_seconds": 902.0,
+      "unexpected_silent_seconds": 0,
+      "maximum_arrival_gap_seconds": 3.0004091262817383,
+      "decoder_restarts": []
+    }
+  },
+  "endurance_engine_instances_stable": {
+    "passed": true,
+    "detail": [
+      22625,
+      22908
+    ]
+  },
+  "endurance_engine_descriptors_stable": {
+    "passed": true,
+    "detail": [
+      {
+        "pid": 22625,
+        "early_rss_median_kib": 36840.0,
+        "late_rss_median_kib": 47452,
+        "rss_growth_kib": 10612.0,
+        "early_fd_median": 14.0,
+        "late_fd_median": 14,
+        "maximum_sampled_pcpu": 0.0,
+        "cpu_seconds_delta": 1.13
+      },
+      {
+        "pid": 22908,
+        "early_rss_median_kib": 40460.0,
+        "late_rss_median_kib": 50396,
+        "rss_growth_kib": 9936.0,
+        "early_fd_median": 14.0,
+        "late_fd_median": 14,
+        "maximum_sampled_pcpu": 0.0,
+        "cpu_seconds_delta": 1.0
+      }
+    ]
+  }
+}

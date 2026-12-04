@@ -1,0 +1,8 @@
+{
+  "pcm_sha256": "aa7cc70721778654cea4296eb4ccbec60c2edae8be87b08bc0cb28957b94277f",
+  "flac_sha256": "60d955b476081e160bddb31f7226c1faa67115fc4a874b4a289d1b20850372ef",
+  "sample_rate": 8000,
+  "channels": 1,
+  "format": "s16le",
+  "decode_back_matches_original": true
+}

@@ -1,0 +1,9 @@
+{
+  "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+  "uid": 1001,
+  "port": 48591,
+  "head": "e1b0db8bfe16e1a0d84e643cc5eb4983c975b453",
+  "dirty": " M backend/src/Controller/Api/Internal/EngineCallbackAction.php\n M backend/src/Controller/Api/Stations/ServicesController.php\n M backend/src/Entity/Api/StationServiceStatus.php\n M backend/src/Entity/ApiGenerator/NowPlayingApiGenerator.php\n M backend/src/Entity/EngineFeedbackReceipt.php\n M backend/src/Entity/SongHistory.php\n M backend/src/Entity/Station.php\n M backend/src/Entity/StationQueue.php\n M backend/src/Environment.php\n M backend/src/Nginx/HlsListeners.php\n M backend/src/Radio/AbstractLocalAdapter.php\n M backend/src/Radio/AutoDJ/Annotations.php\n M backend/src/Radio/Backend/Command/FeedbackCommand.php\n M backend/src/Radio/Backend/Command/NextSongCommand.php\n M backend/src/Radio/Backend/StreamEngine.php\n M backend/src/Radio/Configuration.php\n M backend/src/Radio/Frontend/Icecast.php\n M backend/src/Sync/Task/CleanupHistoryTask.php\n M engine/src/callbacks.rs\n M engine/src/config.rs\n M engine/src/feedback.rs\n M engine/src/main.rs\n M tests/Broadcast/.gitignore\n?? backend/src/Entity/PostgresMigration/Version20261204000400.php\n?? backend/src/Radio/EngineProtocol.php\n?? build/\n?? engine/src/feedback_store.rs\n?? tests/ApplicationLifecycle/\n",
+  "server_exit": 0,
+  "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+}

@@ -1,0 +1,816 @@
+{
+    "checks": [
+        {
+            "name": "daily 2026-12-07T08:59:59Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "daily 2026-12-07T09:00:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "daily 2026-12-07T09:59:59Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "daily 2026-12-07T10:00:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "daily 2026-12-07T10:00:01Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "overnight 2026-12-07T22:59:59Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "overnight 2026-12-07T23:00:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "overnight 2026-12-08T00:30:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "overnight 2026-12-08T01:00:01Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "overnight 2026-12-08T23:30:00Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-03-29T00:29:59Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-03-29T00:30:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-03-29T01:00:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-03-29T01:30:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-03-29T01:30:01Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-10-24T23:29:59Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-10-24T23:30:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-10-25T00:15:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-10-25T01:15:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-10-25T02:30:01Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "DST elapsed durations",
+            "actual": {
+                "2026-03-29": 3600,
+                "2026-10-25": 10800
+            },
+            "expected": {
+                "2026-03-29": 3600,
+                "2026-10-25": 10800
+            },
+            "passed": true
+        },
+        {
+            "name": "once-per-hour station local minute",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "minute cooldown inside",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "minute cooldown outside",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "advanced not scheduled",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "disabled ineligible",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "empty ineligible",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "hour edge 2026-12-04T10:14:59Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "hour edge 2026-12-04T10:15:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "hour edge 2026-12-04T10:30:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "hour edge 2026-12-04T10:31:00Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "hour repeated cooldown",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "song rotation absent",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "song rotation recent application queue",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "single track already selected",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "single track queued validity excludes special",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "loop once first traversal",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "loop once second traversal blocked",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "membership random 0",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership random 1",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership random 2",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership random 3",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership random 4",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership random 5",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership shuffle 0",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership shuffle 1",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership shuffle 2",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership shuffle 3",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership shuffle 4",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership shuffle 5",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership sequential 0",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership sequential 1",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership sequential 2",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership sequential 3",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership sequential 4",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership sequential 5",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "rejected playlist selection queue delta",
+            "actual": 0,
+            "expected": 0,
+            "passed": true
+        },
+        {
+            "name": "rejected playlist selection played_at",
+            "actual": null,
+            "expected": null,
+            "passed": true
+        }
+    ],
+    "order_samples": {
+        "random": [
+            [
+                14,
+                10,
+                13,
+                9,
+                11,
+                8,
+                12
+            ],
+            [
+                11,
+                13,
+                12,
+                14,
+                8,
+                9,
+                10
+            ],
+            [
+                11,
+                9,
+                8,
+                12,
+                14,
+                10,
+                13
+            ],
+            [
+                12,
+                9,
+                11,
+                10,
+                13,
+                8,
+                14
+            ],
+            [
+                13,
+                10,
+                12,
+                8,
+                14,
+                9,
+                11
+            ],
+            [
+                8,
+                11,
+                13,
+                10,
+                9,
+                14,
+                12
+            ]
+        ],
+        "shuffle": [
+            [
+                9,
+                14,
+                12,
+                10,
+                8,
+                13,
+                11
+            ],
+            [
+                9,
+                14,
+                8,
+                13,
+                12,
+                11,
+                10
+            ],
+            [
+                12,
+                14,
+                11,
+                9,
+                8,
+                13,
+                10
+            ],
+            [
+                14,
+                10,
+                8,
+                12,
+                11,
+                9,
+                13
+            ],
+            [
+                11,
+                14,
+                8,
+                10,
+                12,
+                13,
+                9
+            ],
+            [
+                9,
+                11,
+                14,
+                10,
+                13,
+                8,
+                12
+            ]
+        ],
+        "sequential": [
+            [
+                11,
+                10,
+                13,
+                14,
+                12,
+                9,
+                8
+            ],
+            [
+                11,
+                10,
+                13,
+                14,
+                12,
+                9,
+                8
+            ],
+            [
+                11,
+                10,
+                13,
+                14,
+                12,
+                9,
+                8
+            ],
+            [
+                11,
+                10,
+                13,
+                14,
+                12,
+                9,
+                8
+            ],
+            [
+                11,
+                10,
+                13,
+                14,
+                12,
+                9,
+                8
+            ],
+            [
+                11,
+                10,
+                13,
+                14,
+                12,
+                9,
+                8
+            ]
+        ]
+    }
+}

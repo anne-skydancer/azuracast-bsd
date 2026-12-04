@@ -1,0 +1,9 @@
+{
+  "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+  "uid": 1001,
+  "port": 33022,
+  "head": "e1b0db8bfe16e1a0d84e643cc5eb4983c975b453",
+  "dirty": " M backend/src/Controller/Api/Stations/ServicesController.php\n M backend/src/Entity/ApiGenerator/NowPlayingApiGenerator.php\n M backend/src/Environment.php\n M backend/src/Nginx/HlsListeners.php\n M backend/src/Radio/AbstractLocalAdapter.php\n M backend/src/Radio/Configuration.php\n M backend/src/Radio/Frontend/Icecast.php\n M tests/Broadcast/.gitignore\n?? tests/ApplicationLifecycle/\n",
+  "server_exit": 0,
+  "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+}

@@ -1,0 +1,18 @@
+[http @ 0x331f6549b280] Stream ends prematurely at 14660747, should be 18446744073709551615
+[http @ 0x331f6549b280] Will reconnect at 14660747 in 0 second(s), error=Input/output error.
+[http @ 0x331f6549b280] HTTP error 404 File Not Found
+[http @ 0x331f6549b280] Will reconnect at 0 in 0 second(s).
+[http @ 0x331f6549b280] Error reading HTTP response: End of file
+[http @ 0x331f6549b280] Stream ends prematurely at 14660747, should be 18446744073709551615
+[http @ 0x331f6549b280] Will reconnect at 14660747 in 1 second(s), error=Input/output error.
+[tcp @ 0x331f66212580] Connection to tcp://127.0.0.1:43835 failed: Connection refused
+[http @ 0x331f6549b280] Stream ends prematurely at 14660747, should be 18446744073709551615
+[in#0/mp3 @ 0x331f654b3000] Error during demuxing: Input/output error
+[tcp @ 0xdbb01e9b300] Connection to tcp://127.0.0.1:43835 failed: Connection refused
+[in#0 @ 0xdbb01eb3000] Error opening input: Connection refused
+Error opening input file http://127.0.0.1:43835/a.mp3.
+Error opening input files: Connection refused
+[tcp @ 0x2fc3d4e9b300] Connection to tcp://127.0.0.1:43835 failed: Connection refused
+[in#0 @ 0x2fc3d4eb3000] Error opening input: Connection refused
+Error opening input file http://127.0.0.1:43835/a.mp3.
+Error opening input files: Connection refused

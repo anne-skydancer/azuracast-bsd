@@ -1,0 +1,63 @@
+gmake  all-recursive
+gmake[1]: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0'
+Making all in src
+gmake[2]: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src'
+Making all in common/avl
+gmake[3]: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/common/avl'
+gmake[3]: Nothing to be done for 'all'.
+gmake[3]: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/common/avl'
+Making all in common/net
+gmake[3]: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/common/net'
+gmake[3]: Nothing to be done for 'all'.
+gmake[3]: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/common/net'
+Making all in common/thread
+gmake[3]: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/common/thread'
+gmake[3]: Nothing to be done for 'all'.
+gmake[3]: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/common/thread'
+Making all in common/httpp
+gmake[3]: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/common/httpp'
+gmake[3]: Nothing to be done for 'all'.
+gmake[3]: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/common/httpp'
+Making all in common/log
+gmake[3]: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/common/log'
+gmake[3]: Nothing to be done for 'all'.
+gmake[3]: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/common/log'
+Making all in common/timing
+gmake[3]: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/common/timing'
+gmake[3]: Nothing to be done for 'all'.
+gmake[3]: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/common/timing'
+gmake[3]: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src'
+gmake[3]: Nothing to be done for 'all-am'.
+gmake[3]: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src'
+gmake[2]: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src'
+Making all in conf
+gmake[2]: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/conf'
+gmake[2]: Nothing to be done for 'all'.
+gmake[2]: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/conf'
+Making all in doc
+gmake[2]: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/doc'
+gmake[2]: Nothing to be done for 'all'.
+gmake[2]: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/doc'
+Making all in web
+gmake[2]: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/web'
+gmake[2]: Nothing to be done for 'all'.
+gmake[2]: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/web'
+Making all in admin
+gmake[2]: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/admin'
+gmake[2]: Nothing to be done for 'all'.
+gmake[2]: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/admin'
+Making all in win32
+gmake[2]: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/win32'
+gmake[2]: Nothing to be done for 'all'.
+gmake[2]: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/win32'
+Making all in examples
+gmake[2]: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/examples'
+gmake[2]: Nothing to be done for 'all'.
+gmake[2]: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/examples'
+Making all in tests
+gmake[2]: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/tests'
+gmake[2]: Nothing to be done for 'all'.
+gmake[2]: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/tests'
+gmake[2]: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0'
+gmake[2]: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0'
+gmake[1]: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0'

@@ -1,0 +1,10 @@
+[2m2026-12-04T13:51:59.590933Z[0m [32m INFO[0m azuracast-engine 0.1.0 starting for station 2 (Lifecycle b)
+[2m2026-12-04T13:51:59.590941Z[0m [32m INFO[0m logging to stdout only in this phase; supervisord is expected to redirect stdout to /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-fg568txz/stations/b/config/engine.log
+[2m2026-12-04T13:51:59.590952Z[0m [32m INFO[0m control API listening on 127.0.0.1:25110
+[2m2026-12-04T13:51:59.591127Z[0m [32m INFO[0m output[local mount #1 /b.mp3]: connecting to 127.0.0.1:54008/b.mp3
+[2m2026-12-04T13:51:59.591152Z[0m [32m INFO[0m hls[aac]: starting ffmpeg segmenter -> /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-fg568txz/stations/b/hls/aac.m3u8
+[2m2026-12-04T13:51:59.591519Z[0m [32m INFO[0m output[local mount #1 /b.mp3]: connected, streaming
+[2m2026-12-04T13:52:39.596050Z[0m [33m WARN[0m feedback delivery not acknowledged [3mevent_id[0m[2m=[0mv1.1796392359592.e7fa3c0407797621fe126e309be96bed.9 [3mattempt[0m[2m=[0m1 [3mresult[0m[2m=[0mErr("feedback request failed: error sending request")
+[2m2026-12-04T13:52:48.353364Z[0m [33m WARN[0m nextsong callback failed: nextsong request failed: error sending request
+[2m2026-12-04T13:54:27.893446Z[0m [32m INFO[0m shutdown signal received
+[2m2026-12-04T13:54:27.893532Z[0m [32m INFO[0m shutting down [3mexit_code[0m[2m=[0m0
