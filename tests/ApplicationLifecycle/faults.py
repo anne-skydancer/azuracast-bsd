@@ -106,6 +106,7 @@ def execute(root,cache,run,env,vendor,f,php,request,rows,sql,listeners,restarted
   for name in ['a','b']:listeners.append(Listener(name+'-hls',f'http://127.0.0.1:{env["SLICE_HTTP_PORT"]}/hls/{name}/aac.m3u8',cache,run,env))
   check('two_actual_hls_streams',wait(lambda:all(len(x.events)>10 for x in listeners),30),[len(x.events) for x in listeners])
   initial=php('inspect','a');check('native_process_payloads',all(initial[x].get('pid',0)>0 for x in ['backend','frontend']),initial)
+  service_status=request(f'/api/station/{f["a"]["station_id"]}/status',bearer=admin);status_body=service_status[1];check('authenticated_control_readiness',service_status[0]==200 and status_body.get('backendReady',status_body.get('backend_ready')) is True,service_status)
   if env['LIFECYCLE_SCENARIO']=='shutdown-probe':
    for name in ['a','b']:api(name,'backend/stop')
    pid=php('inspect','a')['frontend']['pid'];job=pool.submit(api,'a','frontend/stop');time.sleep(2)
@@ -211,11 +212,29 @@ def execute(root,cache,run,env,vendor,f,php,request,rows,sql,listeners,restarted
    while time.time()<until:tick();time.sleep(.7)
    check('missing_root_preserves_catalog_and_other_station',absent['stats'] is None and absent['catalog']==inventory['catalog'] and absent['memberships']==inventory['memberships'] and listeners[1].events[-1]['time']>began+9,absent['stats'])
   finally:hidden.rename(media)
-  restored_at=time.time();check('restored_media_resumes_audible_output',wait(lambda:heard(0,restored_at,count=2),40),{'seconds':time.time()-restored_at})
+  # Existing lookahead can admit two complete 27.5-second fallback files.
+  # Availability restoration does not interrupt already admitted audio.
+  ffprobe=Path.home()/'.cache/azuracast-qualification/broadcast/bin/ffprobe'
+  fallback_seconds=float(subprocess.check_output([ffprobe,'-v','error','-show_entries','format=duration','-of','default=nw=1:nk=1',root/'resources/error.mp3'],text=True))
+  recovery_budget=2*fallback_seconds+2*8+5
+  restored_at=time.time();check('restored_media_resumes_audible_output',wait(lambda:heard(0,restored_at,count=2),recovery_budget),{'seconds':time.time()-restored_at,'fallback_file_seconds':fallback_seconds,'budget_seconds':recovery_budget,'budget_basis':'two admitted fallback files plus two normal eight-second tracks and five seconds listener margin'})
   # Service stop uses the application's default SIGTERM, not the old harness's INT override.
+  stopped_pids=[]
+  for name in ['a','b']:
+   payload=php('inspect',name)
+   for category in ['backend','frontend']:
+    pid=payload[category].get('pid',0)
+    if pid:
+     stopped_pids.append(pid);stopped_pids.extend(int(x) for x in subprocess.run(['pgrep','-P',str(pid)],capture_output=True,text=True).stdout.split())
   for name in ['a','b']:check('backend_stop_'+name,api(name,'backend/stop')[0]==200)
   for name in ['a','b']:
    began=time.time();result=api(name,'frontend/stop');elapsed=time.time()-began;check('graceful_icecast_stop_'+name,result[0]==200 and elapsed<10,{'response':result,'seconds':elapsed})
+  check('shutdown_publication_reports_offline',wait(lambda:all(request(f'/api/nowplaying/{f[name]["station_id"]}')[1].get('is_online') is False for name in ['a','b']),15))
+  for name in ['a','b']:
+   status=request(f'/api/station/{f[name]["station_id"]}/status',bearer=admin);body=status[1]
+   check('shutdown_readiness_'+name,status[0]==200 and body.get('backendReady',body.get('backend_ready')) is False and body.get('backendRunning',body.get('backend_running')) is False and body.get('frontendRunning',body.get('frontend_running')) is False,status)
+  remaining=subprocess.run(['ps','-p',','.join(map(str,stopped_pids)),'-o','pid=','-o','stat=','-o','comm='],capture_output=True,text=True).stdout
+  check('shutdown_engine_encoder_frontend_cleanup',not any(line.split()[1][0]!='Z' for line in remaining.splitlines() if len(line.split())>=3),{'observed_pids':stopped_pids,'remaining':remaining})
  finally:
   (run/'lifecycle-snapshots.json').write_text(json.dumps(snapshots,indent=2)+'\n')
   for name in ['a','b']:
