@@ -84,3 +84,17 @@ qualified by 5A. The installer recipes are administrator-facing implementation,
 not evidence that a production deployment occurred. Development package relocation
 helpers are described only in the test documentation and are not production
 requirements.
+
+## Milestone 5B integration addition
+
+`Version20261204000200.php` adds the station-scoped engine feedback receipt table
+and its PostgreSQL primary/foreign-key constraints. The frozen 5A baseline is
+unchanged. Authenticated engine feedback now requires `X-Engine-Event-Id`;
+identical acknowledged retries succeed without adding history. Queue claiming uses
+PostgreSQL transactions and row locks. Station media authorization follows the
+station's media storage location, preserving explicit sharing.
+
+The one-station sequential local MP3 slice is qualified in
+`audit/2026-12-04/milestone-5b/REVIEW.md`. This adds no production deployment or
+broader lifecycle qualification; the earlier installation/backup limits still
+apply. The accepted engine and standalone M4 control remain unchanged.

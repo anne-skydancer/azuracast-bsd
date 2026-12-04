@@ -1,0 +1,175 @@
+[
+  {
+    "media_id": 1,
+    "frequency": 330,
+    "playlist_id": 1,
+    "queue_id": 1,
+    "history_id": 3,
+    "event_id": "1-83365-1",
+    "claim_response_time": 1796348850.049562,
+    "queue_cue_time": "2026-12-04T01:47:30.049004",
+    "feedback_request_time": 1796348850.064154,
+    "feedback_ack_time": 1796348850.071714,
+    "history_started": "2026-12-04T01:47:30.07049",
+    "first_observed_publication": 1796348850.5867732,
+    "classified_audio_windows": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0
+    ]
+  },
+  {
+    "media_id": 2,
+    "frequency": 440,
+    "playlist_id": 1,
+    "queue_id": 2,
+    "history_id": 4,
+    "event_id": "1-83365-2",
+    "claim_response_time": 1796348850.070537,
+    "queue_cue_time": "2026-12-04T01:47:30.069963",
+    "feedback_request_time": 1796348855.045267,
+    "feedback_ack_time": 1796348855.055835,
+    "history_started": "2026-12-04T01:47:35.053253",
+    "first_observed_publication": 1796348854.941531,
+    "classified_audio_windows": [
+      8.0,
+      8.5,
+      9.0
+    ]
+  },
+  {
+    "media_id": 3,
+    "frequency": 550,
+    "playlist_id": 1,
+    "queue_id": 3,
+    "history_id": 5,
+    "event_id": "1-83365-3",
+    "claim_response_time": 1796348858.050107,
+    "queue_cue_time": "2026-12-04T01:47:38.049542",
+    "feedback_request_time": 1796348860.044809,
+    "feedback_ack_time": 1796348860.054333,
+    "history_started": "2026-12-04T01:47:40.052631",
+    "first_observed_publication": 1796348859.976023,
+    "classified_audio_windows": [
+      13.0,
+      13.5,
+      14.0
+    ]
+  },
+  {
+    "media_id": 4,
+    "frequency": 660,
+    "playlist_id": 1,
+    "queue_id": 4,
+    "history_id": 6,
+    "event_id": "1-83365-4",
+    "claim_response_time": 1796348863.050458,
+    "queue_cue_time": "2026-12-04T01:47:43.049907",
+    "feedback_request_time": 1796348865.044314,
+    "feedback_ack_time": 1796348865.05285,
+    "history_started": "2026-12-04T01:47:45.051238",
+    "first_observed_publication": 1796348865.0790315,
+    "classified_audio_windows": [
+      18.0,
+      18.5,
+      19.0
+    ]
+  },
+  {
+    "media_id": 5,
+    "frequency": 770,
+    "playlist_id": 1,
+    "queue_id": 5,
+    "history_id": 7,
+    "event_id": "1-83365-5",
+    "claim_response_time": 1796348868.050366,
+    "queue_cue_time": "2026-12-04T01:47:48.049812",
+    "feedback_request_time": 1796348870.044869,
+    "feedback_ack_time": 1796348870.053599,
+    "history_started": "2026-12-04T01:47:50.051964",
+    "first_observed_publication": 1796348870.1227129,
+    "classified_audio_windows": [
+      23.0,
+      23.5,
+      24.0
+    ]
+  },
+  {
+    "media_id": 6,
+    "frequency": 880,
+    "playlist_id": 1,
+    "queue_id": 6,
+    "history_id": 8,
+    "event_id": "1-83365-6",
+    "claim_response_time": 1796348873.051196,
+    "queue_cue_time": "2026-12-04T01:47:53.050636",
+    "feedback_request_time": 1796348875.044792,
+    "feedback_ack_time": 1796348875.053337,
+    "history_started": "2026-12-04T01:47:55.05172",
+    "first_observed_publication": 1796348875.1883883,
+    "classified_audio_windows": [
+      28.0,
+      28.5,
+      29.0
+    ]
+  },
+  {
+    "media_id": 1,
+    "frequency": 330,
+    "playlist_id": 1,
+    "queue_id": 19,
+    "history_id": 9,
+    "event_id": "1-83365-7",
+    "claim_response_time": 1796348878.050462,
+    "queue_cue_time": "2026-12-04T01:47:58.049891",
+    "feedback_request_time": 1796348880.044372,
+    "feedback_ack_time": 1796348880.05315,
+    "history_started": "2026-12-04T01:48:00.051498",
+    "first_observed_publication": 1796348880.2857494,
+    "classified_audio_windows": [
+      33.0,
+      33.5,
+      34.0
+    ]
+  },
+  {
+    "media_id": 2,
+    "frequency": 440,
+    "playlist_id": 1,
+    "queue_id": 20,
+    "history_id": 10,
+    "event_id": "1-83365-8",
+    "claim_response_time": 1796348883.050854,
+    "queue_cue_time": "2026-12-04T01:48:03.050302",
+    "feedback_request_time": 1796348885.044798,
+    "feedback_ack_time": 1796348885.053748,
+    "history_started": "2026-12-04T01:48:05.052139",
+    "first_observed_publication": 1796348885.325791,
+    "classified_audio_windows": [
+      38.0,
+      38.5,
+      39.0
+    ]
+  },
+  {
+    "media_id": 3,
+    "frequency": 550,
+    "playlist_id": 1,
+    "queue_id": 21,
+    "history_id": 11,
+    "event_id": "1-83365-9",
+    "claim_response_time": 1796348888.051029,
+    "queue_cue_time": "2026-12-04T01:48:08.050463",
+    "feedback_request_time": 1796348890.043111,
+    "feedback_ack_time": 1796348890.05154,
+    "history_started": "2026-12-04T01:48:10.049896",
+    "first_observed_publication": 1796348890.3816528,
+    "classified_audio_windows": []
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "source_revision": "7fa44c479142360d8ae073c4745459a07c4df254",
+  "run": "slice-1r3chrl0",
+  "before_repair_run": "slice-wf5uh3fc",
+  "m4_control_run": "run-20261204-014828",
+  "m4_checks_passed": 16,
+  "audio": {
+    "pcm_sha256": "80b2e1d6ae9849b55478f726aef8021e79b655b7777903e21dfb41cae06bdb11",
+    "wav_sha256": "1342bae7d4dfd1624113244385be90da71461f2d09dd15d329384827cf25e917",
+    "frames": 336000,
+    "sample_rate": 8000,
+    "channels": 1,
+    "format": "signed 16-bit little endian PCM",
+    "decoded_seconds": 42.0
+  },
+  "observed_frequencies": [
+    330,
+    440,
+    550,
+    660,
+    770,
+    880,
+    330,
+    440
+  ],
+  "main_history_count": 9,
+  "main_receipt_count": 9,
+  "main_history_ids": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "public_history_ids": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "analysis_windows": 83,
+  "classified_seconds": 41.5,
+  "feedback_history_start_intervals_seconds": [
+    4.982763,
+    4.999378,
+    4.998607,
+    5.000726,
+    4.999756,
+    4.999778,
+    5.000641,
+    4.997757
+  ],
+  "first_online_seconds_after_first_public_snapshot": 9.389249801635742,
+  "callback_status_counts": {
+    "/api/internal/1/engine/nextsong 200": 9,
+    "/api/internal/1/engine/cp 200": 9,
+    "/api/internal/1/engine/feedback 200": 11
+  },
+  "retained_composer_lock_sha256": "37e1ab7bdab7d72b7408c12cbb44d3a3a48b6b9cd46dc62e443ddaec00f57bb9"
+}

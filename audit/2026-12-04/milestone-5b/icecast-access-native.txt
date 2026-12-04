@@ -1,0 +1,112 @@
+127.0.0.1 - - [04/Dec/2026:01:47:29 +0000] "GET /slice.mp3 HTTP/1.1" 404 734 "-" "Python-urllib/3.12" 0
+127.0.0.1 - - [04/Dec/2026:01:47:30 +0000] "GET /slice.mp3 HTTP/1.1" 200 7304 "-" "Python-urllib/3.12" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:30 +0000] "GET /admin/stats HTTP/1.1" 200 2699 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:30 +0000] "GET /admin/listclients HTTP/1.1" 200 784 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:31 +0000] "GET /admin/stats HTTP/1.1" 200 2699 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:31 +0000] "GET /admin/listclients HTTP/1.1" 200 779 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:32 +0000] "GET /admin/stats HTTP/1.1" 200 2699 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:32 +0000] "GET /admin/listclients HTTP/1.1" 200 779 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:33 +0000] "GET /admin/stats HTTP/1.1" 200 2700 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:33 +0000] "GET /admin/listclients HTTP/1.1" 200 779 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:34 +0000] "GET /admin/stats HTTP/1.1" 200 2701 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:34 +0000] "GET /admin/listclients HTTP/1.1" 200 779 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:35 +0000] "GET /admin/stats HTTP/1.1" 200 2701 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:35 +0000] "GET /admin/listclients HTTP/1.1" 200 779 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - source [04/Dec/2026:01:47:35 +0000] "GET /admin/metadata HTTP/1.1" 200 433 "-" "-" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:35 +0000] "GET /admin/stats HTTP/1.1" 200 2901 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:35 +0000] "GET /admin/listclients HTTP/1.1" 200 779 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:36 +0000] "GET /admin/stats HTTP/1.1" 200 2901 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:36 +0000] "GET /admin/listclients HTTP/1.1" 200 779 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:37 +0000] "GET /admin/stats HTTP/1.1" 200 2901 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:37 +0000] "GET /admin/listclients HTTP/1.1" 200 779 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:38 +0000] "GET /admin/stats HTTP/1.1" 200 2901 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:38 +0000] "GET /admin/listclients HTTP/1.1" 200 779 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:39 +0000] "GET /admin/stats HTTP/1.1" 200 2901 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:39 +0000] "GET /admin/listclients HTTP/1.1" 200 779 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - source [04/Dec/2026:01:47:40 +0000] "GET /admin/metadata HTTP/1.1" 200 433 "-" "-" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:40 +0000] "GET /admin/stats HTTP/1.1" 200 2901 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:40 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:40 +0000] "GET /admin/stats HTTP/1.1" 200 2950 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:40 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:41 +0000] "GET /admin/stats HTTP/1.1" 200 2950 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:41 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:42 +0000] "GET /admin/stats HTTP/1.1" 200 2950 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:42 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:43 +0000] "GET /admin/stats HTTP/1.1" 200 2950 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:43 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:44 +0000] "GET /admin/stats HTTP/1.1" 200 2950 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:44 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - source [04/Dec/2026:01:47:45 +0000] "GET /admin/metadata HTTP/1.1" 200 433 "-" "-" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:45 +0000] "GET /admin/stats HTTP/1.1" 200 2997 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:45 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:46 +0000] "GET /admin/stats HTTP/1.1" 200 2997 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:46 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:46 +0000] "GET /admin/stats HTTP/1.1" 200 2997 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:46 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:47 +0000] "GET /admin/stats HTTP/1.1" 200 2997 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:47 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:48 +0000] "GET /admin/stats HTTP/1.1" 200 2997 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:48 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:49 +0000] "GET /admin/stats HTTP/1.1" 200 2997 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:49 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - source [04/Dec/2026:01:47:50 +0000] "GET /admin/metadata HTTP/1.1" 200 433 "-" "-" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:50 +0000] "GET /admin/stats HTTP/1.1" 200 3044 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:50 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:51 +0000] "GET /admin/stats HTTP/1.1" 200 3044 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:51 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:51 +0000] "GET /admin/stats HTTP/1.1" 200 3044 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:51 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:52 +0000] "GET /admin/stats HTTP/1.1" 200 3044 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:52 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:53 +0000] "GET /admin/stats HTTP/1.1" 200 3044 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:53 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:54 +0000] "GET /admin/stats HTTP/1.1" 200 3044 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:54 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - source [04/Dec/2026:01:47:55 +0000] "GET /admin/metadata HTTP/1.1" 200 433 "-" "-" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:55 +0000] "GET /admin/stats HTTP/1.1" 200 3091 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:55 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:56 +0000] "GET /admin/stats HTTP/1.1" 200 3091 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:56 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:57 +0000] "GET /admin/stats HTTP/1.1" 200 3091 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 1
+127.0.0.1 - admin [04/Dec/2026:01:47:57 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 1
+127.0.0.1 - admin [04/Dec/2026:01:47:57 +0000] "GET /admin/stats HTTP/1.1" 200 3091 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:57 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:58 +0000] "GET /admin/stats HTTP/1.1" 200 3091 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:58 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:59 +0000] "GET /admin/stats HTTP/1.1" 200 3091 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:47:59 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - source [04/Dec/2026:01:48:00 +0000] "GET /admin/metadata HTTP/1.1" 200 433 "-" "-" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:00 +0000] "GET /admin/stats HTTP/1.1" 200 3138 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:00 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:01 +0000] "GET /admin/stats HTTP/1.1" 200 3138 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:01 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:02 +0000] "GET /admin/stats HTTP/1.1" 200 3138 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:02 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:02 +0000] "GET /admin/stats HTTP/1.1" 200 3138 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:02 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:03 +0000] "GET /admin/stats HTTP/1.1" 200 3138 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:03 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:04 +0000] "GET /admin/stats HTTP/1.1" 200 3138 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:04 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - source [04/Dec/2026:01:48:05 +0000] "GET /admin/metadata HTTP/1.1" 200 433 "-" "-" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:05 +0000] "GET /admin/stats HTTP/1.1" 200 3185 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:05 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:06 +0000] "GET /admin/stats HTTP/1.1" 200 3185 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:06 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:07 +0000] "GET /admin/stats HTTP/1.1" 200 3185 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:07 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:07 +0000] "GET /admin/stats HTTP/1.1" 200 3185 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:07 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:08 +0000] "GET /admin/stats HTTP/1.1" 200 3187 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:08 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:09 +0000] "GET /admin/stats HTTP/1.1" 200 3187 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:09 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - source [04/Dec/2026:01:48:10 +0000] "GET /admin/metadata HTTP/1.1" 200 433 "-" "-" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:10 +0000] "GET /admin/stats HTTP/1.1" 200 3234 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:10 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:11 +0000] "GET /admin/stats HTTP/1.1" 200 3234 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:11 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:12 +0000] "GET /admin/stats HTTP/1.1" 200 3234 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - admin [04/Dec/2026:01:48:12 +0000] "GET /admin/listclients HTTP/1.1" 200 780 "-" "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.2) Gecko/20070219 Firefox/2.0.0.2" 0
+127.0.0.1 - - [04/Dec/2026:01:48:12 +0000] "GET /slice.mp3 HTTP/1.1" 200 676965 "-" "Lavf/63.1.102" 42
+127.0.0.1 - source [04/Dec/2026:01:48:12 +0000] "SOURCE /slice.mp3 ICE/1.0" 200 271 "-" "azuracast-engine" 42

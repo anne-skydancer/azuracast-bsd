@@ -1,0 +1,7 @@
+[2m2026-12-04T01:47:30.039846Z[0m [32m INFO[0m azuracast-engine 0.1.0 starting for station 1 (M5B slice)
+[2m2026-12-04T01:47:30.039857Z[0m [32m INFO[0m logging to stdout only in this phase; supervisord is expected to redirect stdout to /home/anne/.cache/azuracast-qualification/application/broadcast-runs/slice-1r3chrl0/stations/slice/config/engine.log
+[2m2026-12-04T01:47:30.039869Z[0m [32m INFO[0m control API listening on 127.0.0.1:40417
+[2m2026-12-04T01:47:30.039960Z[0m [32m INFO[0m output[local mount #1 /slice.mp3]: connecting to 127.0.0.1:27025/slice.mp3
+[2m2026-12-04T01:47:30.196218Z[0m [32m INFO[0m output[local mount #1 /slice.mp3]: connected, streaming
+[2m2026-12-04T01:48:12.969302Z[0m [32m INFO[0m shutdown signal received
+[2m2026-12-04T01:48:12.969402Z[0m [32m INFO[0m shutting down [3mexit_code[0m[2m=[0m0

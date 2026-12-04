@@ -1,0 +1,135 @@
+[2026-12-04  01:47:29] WARN fserve/fserve_recheck_mime_types Cannot open mime types file /etc/mime.types
+[2026-12-04  01:47:29] INFO fserve/fserve_initialize file serving started
+[2026-12-04  01:47:29] INFO main/main Icecast 2.5.0 server started
+[2026-12-04  01:47:29] INFO main/main Server's PID is 64054
+[2026-12-04  01:47:29] INFO main/__log_system_name Running on bsdbuild.skydancerfamily.net; OS: FreeBSD 15.1-RELEASE-p7, bsdbuild.skydancerfamily.net, FreeBSD 15.1-RELEASE-p7 releng/15.1-n283696-bb03631fe3b7 GENERIC, amd64; Address Bits: 64
+[2026-12-04  01:47:29] WARN main/__log_system_name Hostname is not set to anything useful in <hostname>, Consider setting it to the system's name "bsdbuild.skydancerfamily.net".
+[2026-12-04  01:47:29] INFO main/__log_system_name From configuration: Our hostname is "127.0.0.1", located "Private M5B", with admin contact "qualification@example.invalid"
+[2026-12-04  01:47:29] INFO stats/_stats_thread stats thread started
+[2026-12-04  01:47:29] INFO yp/yp_update_thread YP update thread started
+[2026-12-04  01:47:29] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:29] INFO connection/get_tls_certificate No TLS capability on any configured ports
+[2026-12-04  01:47:29] INFO fserve/fserve_client_create checking for file /slice.mp3 (/home/anne/.cache/azuracast-qualification/broadcast/runtime/usr/local/share/icecast/web/slice.mp3)
+[2026-12-04  01:47:29] WARN fserve/fserve_client_create req for file "/home/anne/.cache/azuracast-qualification/broadcast/runtime/usr/local/share/icecast/web/slice.mp3" No such file or directory
+[2026-12-04  01:47:29] EROR util/util_http_select_best Input string does not parse as KVA. Selecting first option.
+[2026-12-04  01:47:30] INFO connection-handle/_handle_source_request Source logging in at mountpoint "/slice.mp3" using "SOURCE" from 127.0.0.1 as role legacy-global-source with acl legacy-global-source
+[2026-12-04  01:47:30] WARN format/format_get_type Unsupported or legacy stream type: "audio/mpeg". Falling back to generic minimal handler for best effort.
+[2026-12-04  01:47:30] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:30] INFO format-mp3/format_mp3_apply_settings No charset given for mount - with source client 1, assuming ISO8859-1
+[2026-12-04  01:47:30] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:30] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:30] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:30] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:30] INFO source/source_main listener count on /slice.mp3 now 1
+[2026-12-04  01:47:30] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:30] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:30] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:30] INFO source/source_main listener count on /slice.mp3 now 2
+[2026-12-04  01:47:30] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:30] INFO source/source_main listener count on /slice.mp3 now 1
+[2026-12-04  01:47:30] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:31] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:32] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:33] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:34] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:35] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:35] INFO admin/admin_handle_request Received admin command metadata on mount '/slice.mp3'
+[2026-12-04  01:47:35] WARN admin/admin_enforce_unsafe Client 0x51faa0cad40 (role=legacy-global-source, acl=legacy-global-source, username=source) uses safe method GET on /admin/metadata
+[2026-12-04  01:47:35] INFO admin/command_metadata Metadata on mountpoint /slice.mp3 changed to "Native\x20-\x20Tone\x20440"
+[2026-12-04  01:47:35] INFO util/util_conv_string converting metadata from "UTF-8" to "ISO8859-1"
+[2026-12-04  01:47:35] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:35] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:35] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:36] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:37] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:38] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:39] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:40] INFO admin/admin_handle_request Received admin command metadata on mount '/slice.mp3'
+[2026-12-04  01:47:40] WARN admin/admin_enforce_unsafe Client 0x51faa0cbb00 (role=legacy-global-source, acl=legacy-global-source, username=source) uses safe method GET on /admin/metadata
+[2026-12-04  01:47:40] INFO admin/command_metadata Metadata on mountpoint /slice.mp3 changed to "Native\x20-\x20Tone\x20550"
+[2026-12-04  01:47:40] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:40] INFO util/util_conv_string converting metadata from "UTF-8" to "ISO8859-1"
+[2026-12-04  01:47:40] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:40] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:40] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:41] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:42] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:43] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:44] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:45] INFO admin/admin_handle_request Received admin command metadata on mount '/slice.mp3'
+[2026-12-04  01:47:45] WARN admin/admin_enforce_unsafe Client 0x51faa1acb40 (role=legacy-global-source, acl=legacy-global-source, username=source) uses safe method GET on /admin/metadata
+[2026-12-04  01:47:45] INFO admin/command_metadata Metadata on mountpoint /slice.mp3 changed to "Native\x20-\x20Tone\x20660"
+[2026-12-04  01:47:45] INFO util/util_conv_string converting metadata from "UTF-8" to "ISO8859-1"
+[2026-12-04  01:47:45] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:45] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:45] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:46] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:46] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:47] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:48] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:49] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:50] INFO admin/admin_handle_request Received admin command metadata on mount '/slice.mp3'
+[2026-12-04  01:47:50] WARN admin/admin_enforce_unsafe Client 0x51faa1adb80 (role=legacy-global-source, acl=legacy-global-source, username=source) uses safe method GET on /admin/metadata
+[2026-12-04  01:47:50] INFO admin/command_metadata Metadata on mountpoint /slice.mp3 changed to "Native\x20-\x20Tone\x20770"
+[2026-12-04  01:47:50] INFO util/util_conv_string converting metadata from "UTF-8" to "ISO8859-1"
+[2026-12-04  01:47:50] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:50] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:50] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:51] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:51] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:52] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:53] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:54] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:55] INFO admin/admin_handle_request Received admin command metadata on mount '/slice.mp3'
+[2026-12-04  01:47:55] WARN admin/admin_enforce_unsafe Client 0x51faa1aebc0 (role=legacy-global-source, acl=legacy-global-source, username=source) uses safe method GET on /admin/metadata
+[2026-12-04  01:47:55] INFO admin/command_metadata Metadata on mountpoint /slice.mp3 changed to "Native\x20-\x20Tone\x20880"
+[2026-12-04  01:47:55] INFO util/util_conv_string converting metadata from "UTF-8" to "ISO8859-1"
+[2026-12-04  01:47:55] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:55] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:47:55] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:56] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:56] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:57] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:58] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:47:59] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:48:00] INFO admin/admin_handle_request Received admin command metadata on mount '/slice.mp3'
+[2026-12-04  01:48:00] WARN admin/admin_enforce_unsafe Client 0x51faa1afc00 (role=legacy-global-source, acl=legacy-global-source, username=source) uses safe method GET on /admin/metadata
+[2026-12-04  01:48:00] INFO admin/command_metadata Metadata on mountpoint /slice.mp3 changed to "Native\x20-\x20Tone\x20330"
+[2026-12-04  01:48:00] INFO util/util_conv_string converting metadata from "UTF-8" to "ISO8859-1"
+[2026-12-04  01:48:00] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:48:00] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:48:00] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:48:01] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:48:02] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:48:02] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:48:03] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:48:04] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:48:05] INFO admin/admin_handle_request Received admin command metadata on mount '/slice.mp3'
+[2026-12-04  01:48:05] WARN admin/admin_enforce_unsafe Client 0x51faa1b0c40 (role=legacy-global-source, acl=legacy-global-source, username=source) uses safe method GET on /admin/metadata
+[2026-12-04  01:48:05] INFO admin/command_metadata Metadata on mountpoint /slice.mp3 changed to "Native\x20-\x20Tone\x20440"
+[2026-12-04  01:48:05] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:48:05] INFO util/util_conv_string converting metadata from "UTF-8" to "ISO8859-1"
+[2026-12-04  01:48:05] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:48:05] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:48:05] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:48:06] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:48:07] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:48:07] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:48:08] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:48:09] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:48:10] INFO admin/admin_handle_request Received admin command metadata on mount '/slice.mp3'
+[2026-12-04  01:48:10] WARN admin/admin_enforce_unsafe Client 0x51faa1b2c80 (role=legacy-global-source, acl=legacy-global-source, username=source) uses safe method GET on /admin/metadata
+[2026-12-04  01:48:10] INFO admin/command_metadata Metadata on mountpoint /slice.mp3 changed to "Native\x20-\x20Tone\x20550"
+[2026-12-04  01:48:10] INFO util/util_conv_string converting metadata from "UTF-8" to "ISO8859-1"
+[2026-12-04  01:48:10] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:48:10] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:48:10] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:48:11] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:48:12] INFO admin/admin_handle_request Received admin command listclients on mount '/slice.mp3'
+[2026-12-04  01:48:12] INFO source/source_main listener count on /slice.mp3 now 0
+[2026-12-04  01:48:12] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:48:12] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:48:12] INFO source/get_next_buffer End of Stream /slice.mp3
+[2026-12-04  01:48:12] INFO source/source_shutdown Source from 127.0.0.1 at "/slice.mp3" exiting
+[2026-12-04  01:48:12] INFO event-stream/event_stream_queue event queued
+[2026-12-04  01:48:17] INFO connection/connection_accept_loop No longer running. Shutting down...

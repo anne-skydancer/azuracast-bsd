@@ -1,3 +1,5 @@
+> The [Milestone 5B review](audit/2026-12-04/milestone-5b/REVIEW.md) records the qualified one-station application-to-engine MP3 slice and its remaining limits. Broader qualification remains pending.
+
 > Native database status: [PostgreSQL is the sole production backend](freebsd/POSTGRESQL.md).
 > Milestone 5A qualifies isolated application readiness; full application-to-engine qualification remains pending.
 

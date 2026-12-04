@@ -1,0 +1,2 @@
+2026-12-04 01:47:27.909 UTC [51758] LOG:  ending log output to stderr
+2026-12-04 01:47:27.909 UTC [51758] HINT:  Future log output will go to log destination "syslog".

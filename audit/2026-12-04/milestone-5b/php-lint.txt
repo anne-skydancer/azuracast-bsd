@@ -1,0 +1,9 @@
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Controller/Api/Internal/EngineCallbackAction.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/EngineFeedbackReceipt.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/PostgresMigration/Version20261204000200.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Entity/Repository/StationQueueRepository.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Radio/AutoDJ/Annotations.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Radio/Backend/Command/FeedbackCommand.php
+No syntax errors detected in /repos/azuracast-bsd/tests/ApplicationBroadcast/common.php
+No syntax errors detected in /repos/azuracast-bsd/tests/ApplicationBroadcast/setup.php
+No syntax errors detected in /repos/azuracast-bsd/tests/ApplicationBroadcast/tick.php

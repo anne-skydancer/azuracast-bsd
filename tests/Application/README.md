@@ -1,3 +1,5 @@
+> This documents the accepted 5A readiness scope. Current 5B integration and correctness repairs are documented in [ApplicationBroadcast](../ApplicationBroadcast/README.md) and its [review](../../audit/2026-12-04/milestone-5b/REVIEW.md). The historical 5A findings below are retained for context.
+
 # Milestone 5A native application readiness
 
 The accepted Milestone 4 broadcast baseline remains

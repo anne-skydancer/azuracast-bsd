@@ -1,0 +1,16 @@
+{
+  "backend/src/Controller/Api/Internal/EngineCallbackAction.php": "6a67e49d4ef8b2919209d954130b4a324828e1931a691c425cd072fdc95da63d",
+  "backend/src/Entity/EngineFeedbackReceipt.php": "07a1360098e074e89852bfa3ce959042c18c8ba53a9c8d621ad933a7a935a36f",
+  "backend/src/Entity/PostgresMigration/Version20261204000200.php": "c80a3137f02958e192470b8b70ecdac4c5ef39cc65f8b248fd7fa3d316242490",
+  "backend/src/Entity/Repository/StationQueueRepository.php": "8a3d04d6d85ada72caba52476c757c3e0e578be1c161eacef6f9162e5b7ebf84",
+  "backend/src/Radio/AutoDJ/Annotations.php": "62efaf45e0f14f44ebf3c8ef6787984f79f16e756a6f0bb4c0a2fa7b70d7f490",
+  "backend/src/Radio/Backend/Command/FeedbackCommand.php": "b953e27ca0bf3f6e1685535a312d7c8a350f7a93064f5ea10a7153ea1e93b090",
+  "tests/ApplicationBroadcast/.gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+  "tests/ApplicationBroadcast/README.md": "78c5dfe76cf70bb31b80802d0948aea1f34ce65e4070ecf123bf16c95c748959",
+  "tests/ApplicationBroadcast/broadcast.py": "d0a4df9ff224e30b4c8a2260bcbf6debee3425443e50738c4a951a1685b3a38c",
+  "tests/ApplicationBroadcast/common.php": "529a8e41f33b937662914a159895c8a5921808ef270a57a5638983feedfe5c7b",
+  "tests/ApplicationBroadcast/run.py": "fb6c6ea862e7e9897b5b5b4d492133cacc1dff691bcaa5ca6a37798ea8fc8447",
+  "tests/ApplicationBroadcast/setup.php": "9b34d937984619ec4b314c0ca17dbd5e216ce9ae073181dc1c1a601ded2bec86",
+  "tests/ApplicationBroadcast/tick.php": "1ab5ba71d0ea55c16c271d765369328461144643bc7c1b29be970b69a9773d60",
+  "tests/ApplicationBroadcast/verify_native.py": "dc3e24b6ff0b1b012015f9bf970dcb58ec30dd41c0c7d1e841780e4f48a46276"
+}
