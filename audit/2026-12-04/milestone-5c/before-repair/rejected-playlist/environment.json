@@ -1,0 +1,9 @@
+{
+  "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+  "uid": 1001,
+  "port": 32114,
+  "head": "7f10194d435078a83592d84a805c512fb6ccd9ac",
+  "dirty": " M backend/src/Controller/Api/Stations/Requests/ListAction.php\n M backend/src/Controller/Api/Stations/Requests/SubmitAction.php\n M backend/src/Entity/Repository/StationQueueRepository.php\n M backend/src/Entity/Repository/StationRequestRepository.php\n M backend/src/Entity/StationQueue.php\n M backend/src/Entity/StationRequest.php\n M backend/src/Exception/Http/CannotCompleteActionException.php\n M backend/src/Radio/AutoDJ/Queue.php\n M backend/src/Radio/AutoDJ/QueueBuilder.php\n M backend/src/Radio/AutoDJ/Scheduler.php\n M backend/src/Radio/Backend/Command/FeedbackCommand.php\n M backend/src/Radio/Backend/StreamEngine.php\n M tests/Broadcast/.gitignore\n?? backend/src/Entity/PostgresMigration/Version20261204000300.php\n?? tests/ApplicationWorkflows/\n",
+  "server_exit": 0,
+  "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+}

@@ -1,0 +1,78 @@
+{
+  "submitted": [
+    {
+      "id": 6,
+      "station_id": 1,
+      "track_id": 6,
+      "timestamp": "2026-12-04T03:53:42.732741",
+      "played_at": null,
+      "skip_delay": false
+    }
+  ],
+  "audible_requests": [
+    {
+      "media_id": 6,
+      "frequency": 880,
+      "playlist_id": null,
+      "request_id": 6,
+      "queue_id": 23,
+      "history_id": 11,
+      "event_id": "1-1081-8",
+      "selection_first_observed_at": 1796356428.617349,
+      "selected_expected_cue_time": "2026-12-04 03:54:13.604502",
+      "selected_expected_play_time": "2026-12-04 03:54:17.863202",
+      "claim_response_time": 1796356455.864241,
+      "queue_cue_time": "2026-12-04T03:54:15.863646",
+      "queue_actual_feedback_time": "2026-12-04T03:54:17.864259",
+      "feedback_request_time": 1796356457.857184,
+      "feedback_ack_time": 1796356457.866463,
+      "history_started": "2026-12-04T03:54:17.864848",
+      "first_observed_publication": 1796356458.0354598,
+      "classified_audio_windows": [
+        38.0,
+        38.5,
+        39.0
+      ]
+    }
+  ],
+  "schedule": {
+    "playlist_id": 3,
+    "start": "2026-12-04T03:54:00+00:00",
+    "end": "2026-12-04T03:55:00+00:00"
+  },
+  "audible_scheduled": [
+    {
+      "media_id": 7,
+      "frequency": 990,
+      "playlist_id": 3,
+      "request_id": null,
+      "queue_id": 22,
+      "history_id": 10,
+      "event_id": "1-1081-7",
+      "selection_first_observed_at": 1796356423.461975,
+      "selected_expected_cue_time": "2026-12-04 03:54:07.87748",
+      "selected_expected_play_time": "2026-12-04 03:54:12.878148",
+      "claim_response_time": 1796356450.864921,
+      "queue_cue_time": "2026-12-04T03:54:10.864331",
+      "queue_actual_feedback_time": "2026-12-04T03:54:12.865099",
+      "feedback_request_time": 1796356452.857813,
+      "feedback_ack_time": 1796356452.867524,
+      "history_started": "2026-12-04T03:54:12.865755",
+      "first_observed_publication": 1796356453.0235121,
+      "classified_audio_windows": [
+        33.0,
+        33.5,
+        34.0
+      ]
+    }
+  ],
+  "state_after": [
+    {
+      "id": 6,
+      "station_id": 1,
+      "track_id": 6,
+      "timestamp": "2026-12-04T03:53:42.732741",
+      "played_at": "2026-12-04T03:54:17.863202"
+    }
+  ]
+}

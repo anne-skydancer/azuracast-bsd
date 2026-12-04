@@ -1,0 +1,82 @@
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000100
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000300
+PASS upgrade from accepted 5A schema preserves existing user
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+ [OK] Database is already up to date!
+SCHEDULER QUEUE 18
+
+Fatal error: Uncaught PDOException: SQLSTATE[42803]: Grouping error: 7 ERROR:  column "s0_.sent_to_autodj" must appear in the GROUP BY clause or be used in an aggregate function
+LINE 1: ..._played = false AND s0_.playlist_id = $2 ORDER BY s0_.sent_t...
+                                                             ^ in /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/dbal/src/Driver/PDO/Statement.php:55
+Stack trace:
+#0 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/dbal/src/Driver/PDO/Statement.php(55): PDOStatement->execute()
+#1 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/dbal/src/Connection.php(802): Doctrine\DBAL\Driver\PDO\Statement->execute()
+#2 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/orm/src/Query/Exec/FinalizedSelectExecutor.php(27): Doctrine\DBAL\Connection->executeQuery('SELECT count(s0...', Array, Array, NULL)
+#3 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/orm/src/Query.php(296): Doctrine\ORM\Query\Exec\FinalizedSelectExecutor->execute(Object(Doctrine\DBAL\Connection), Array, Array)
+#4 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/orm/src/AbstractQuery.php(930): Doctrine\ORM\Query->_doExecute()
+#5 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/orm/src/AbstractQuery.php(886): Doctrine\ORM\AbstractQuery->executeIgnoreQueryCache(NULL, 4)
+#6 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/orm/src/AbstractQuery.php(772): Doctrine\ORM\AbstractQuery->execute(NULL, 4)
+#7 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/orm/src/AbstractQuery.php(801): Doctrine\ORM\AbstractQuery->getSingleResult(4)
+#8 /repos/azuracast-bsd/backend/src/Entity/Repository/StationQueueRepository.php(207): Doctrine\ORM\AbstractQuery->getSingleScalarResult()
+#9 /repos/azuracast-bsd/backend/src/Radio/AutoDJ/Scheduler.php(376): App\Entity\Repository\StationQueueRepository->hasCuedPlaylistMedia(Object(App\Entity\StationPlaylist))
+#10 /repos/azuracast-bsd/backend/src/Radio/AutoDJ/Scheduler.php(352): App\Radio\AutoDJ\Scheduler->shouldPlaylistLoopNow(Object(App\Entity\StationSchedule), Object(App\Utilities\DateRange))
+#11 /repos/azuracast-bsd/backend/src/Radio/AutoDJ/Scheduler.php(309): App\Radio\AutoDJ\Scheduler->shouldPlayInSchedulePeriod(Object(App\Entity\StationSchedule), Object(App\Utilities\DateRange), Object(DateTimeImmutable), false)
+#12 [internal function]: App\Radio\AutoDJ\Scheduler->{closure:App\Radio\AutoDJ\Scheduler::shouldSchedulePlayNow():309}(Object(App\Utilities\DateRange), 0)
+#13 /repos/azuracast-bsd/backend/src/Radio/AutoDJ/Scheduler.php(307): array_any(Array, Object(Closure))
+#14 /repos/azuracast-bsd/tests/ApplicationWorkflows/matrix.php(65): App\Radio\AutoDJ\Scheduler->shouldSchedulePlayNow(Object(App\Entity\StationSchedule), Object(DateTimeZone), Object(DateTimeImmutable))
+#15 /repos/azuracast-bsd/tests/ApplicationWorkflows/setup.php(88): require('/repos/azuracas...')
+#16 {main}
+
+Next Doctrine\DBAL\Driver\PDO\Exception: SQLSTATE[42803]: Grouping error: 7 ERROR:  column "s0_.sent_to_autodj" must appear in the GROUP BY clause or be used in an aggregate function
+LINE 1: ..._played = false AND s0_.playlist_id = $2 ORDER BY s0_.sent_t...
+                                                             ^ in /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/dbal/src/Driver/PDO/Exception.php:24
+Stack trace:
+#0 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/dbal/src/Driver/PDO/Statement.php(57): Doctrine\DBAL\Driver\PDO\Exception::new(Object(PDOException))
+#1 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/dbal/src/Connection.php(802): Doctrine\DBAL\Driver\PDO\Statement->execute()
+#2 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/orm/src/Query/Exec/FinalizedSelectExecutor.php(27): Doctrine\DBAL\Connection->executeQuery('SELECT count(s0...', Array, Array, NULL)
+#3 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/orm/src/Query.php(296): Doctrine\ORM\Query\Exec\FinalizedSelectExecutor->execute(Object(Doctrine\DBAL\Connection), Array, Array)
+#4 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/orm/src/AbstractQuery.php(930): Doctrine\ORM\Query->_doExecute()
+#5 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/orm/src/AbstractQuery.php(886): Doctrine\ORM\AbstractQuery->executeIgnoreQueryCache(NULL, 4)
+#6 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/orm/src/AbstractQuery.php(772): Doctrine\ORM\AbstractQuery->execute(NULL, 4)
+#7 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/orm/src/AbstractQuery.php(801): Doctrine\ORM\AbstractQuery->getSingleResult(4)
+#8 /repos/azuracast-bsd/backend/src/Entity/Repository/StationQueueRepository.php(207): Doctrine\ORM\AbstractQuery->getSingleScalarResult()
+#9 /repos/azuracast-bsd/backend/src/Radio/AutoDJ/Scheduler.php(376): App\Entity\Repository\StationQueueRepository->hasCuedPlaylistMedia(Object(App\Entity\StationPlaylist))
+#10 /repos/azuracast-bsd/backend/src/Radio/AutoDJ/Scheduler.php(352): App\Radio\AutoDJ\Scheduler->shouldPlaylistLoopNow(Object(App\Entity\StationSchedule), Object(App\Utilities\DateRange))
+#11 /repos/azuracast-bsd/backend/src/Radio/AutoDJ/Scheduler.php(309): App\Radio\AutoDJ\Scheduler->shouldPlayInSchedulePeriod(Object(App\Entity\StationSchedule), Object(App\Utilities\DateRange), Object(DateTimeImmutable), false)
+#12 [internal function]: App\Radio\AutoDJ\Scheduler->{closure:App\Radio\AutoDJ\Scheduler::shouldSchedulePlayNow():309}(Object(App\Utilities\DateRange), 0)
+#13 /repos/azuracast-bsd/backend/src/Radio/AutoDJ/Scheduler.php(307): array_any(Array, Object(Closure))
+#14 /repos/azuracast-bsd/tests/ApplicationWorkflows/matrix.php(65): App\Radio\AutoDJ\Scheduler->shouldSchedulePlayNow(Object(App\Entity\StationSchedule), Object(DateTimeZone), Object(DateTimeImmutable))
+#15 /repos/azuracast-bsd/tests/ApplicationWorkflows/setup.php(88): require('/repos/azuracas...')
+#16 {main}
+
+Next Doctrine\DBAL\Exception\DriverException: An exception occurred while executing a query: SQLSTATE[42803]: Grouping error: 7 ERROR:  column "s0_.sent_to_autodj" must appear in the GROUP BY clause or be used in an aggregate function
+LINE 1: ..._played = false AND s0_.playlist_id = $2 ORDER BY s0_.sent_t...
+                                                             ^ in /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/dbal/src/Driver/API/PostgreSQL/ExceptionConverter.php:85
+Stack trace:
+#0 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/dbal/src/Connection.php(1460): Doctrine\DBAL\Driver\API\PostgreSQL\ExceptionConverter->convert(Object(Doctrine\DBAL\Driver\PDO\Exception), Object(Doctrine\DBAL\Query))
+#1 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/dbal/src/Connection.php(1396): Doctrine\DBAL\Connection->handleDriverException(Object(Doctrine\DBAL\Driver\PDO\Exception), Object(Doctrine\DBAL\Query))
+#2 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/dbal/src/Connection.php(809): Doctrine\DBAL\Connection->convertExceptionDuringQuery(Object(Doctrine\DBAL\Driver\PDO\Exception), 'SELECT count(s0...', Array, Array)
+#3 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/orm/src/Query/Exec/FinalizedSelectExecutor.php(27): Doctrine\DBAL\Connection->executeQuery('SELECT count(s0...', Array, Array, NULL)
+#4 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/orm/src/Query.php(296): Doctrine\ORM\Query\Exec\FinalizedSelectExecutor->execute(Object(Doctrine\DBAL\Connection), Array, Array)
+#5 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/orm/src/AbstractQuery.php(930): Doctrine\ORM\Query->_doExecute()
+#6 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/orm/src/AbstractQuery.php(886): Doctrine\ORM\AbstractQuery->executeIgnoreQueryCache(NULL, 4)
+#7 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/orm/src/AbstractQuery.php(772): Doctrine\ORM\AbstractQuery->execute(NULL, 4)
+#8 /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/orm/src/AbstractQuery.php(801): Doctrine\ORM\AbstractQuery->getSingleResult(4)
+#9 /repos/azuracast-bsd/backend/src/Entity/Repository/StationQueueRepository.php(207): Doctrine\ORM\AbstractQuery->getSingleScalarResult()
+#10 /repos/azuracast-bsd/backend/src/Radio/AutoDJ/Scheduler.php(376): App\Entity\Repository\StationQueueRepository->hasCuedPlaylistMedia(Object(App\Entity\StationPlaylist))
+#11 /repos/azuracast-bsd/backend/src/Radio/AutoDJ/Scheduler.php(352): App\Radio\AutoDJ\Scheduler->shouldPlaylistLoopNow(Object(App\Entity\StationSchedule), Object(App\Utilities\DateRange))
+#12 /repos/azuracast-bsd/backend/src/Radio/AutoDJ/Scheduler.php(309): App\Radio\AutoDJ\Scheduler->shouldPlayInSchedulePeriod(Object(App\Entity\StationSchedule), Object(App\Utilities\DateRange), Object(DateTimeImmutable), false)
+#13 [internal function]: App\Radio\AutoDJ\Scheduler->{closure:App\Radio\AutoDJ\Scheduler::shouldSchedulePlayNow():309}(Object(App\Utilities\DateRange), 0)
+#14 /repos/azuracast-bsd/backend/src/Radio/AutoDJ/Scheduler.php(307): array_any(Array, Object(Closure))
+#15 /repos/azuracast-bsd/tests/ApplicationWorkflows/matrix.php(65): App\Radio\AutoDJ\Scheduler->shouldSchedulePlayNow(Object(App\Entity\StationSchedule), Object(DateTimeZone), Object(DateTimeImmutable))
+#16 /repos/azuracast-bsd/tests/ApplicationWorkflows/setup.php(88): require('/repos/azuracas...')
+#17 {main}
+  thrown in /home/anne/.cache/azuracast-qualification/native/vendor/doctrine/dbal/src/Driver/API/PostgreSQL/ExceptionConverter.php on line 85

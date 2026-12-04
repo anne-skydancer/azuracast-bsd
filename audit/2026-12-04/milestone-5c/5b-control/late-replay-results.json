@@ -1,0 +1,36 @@
+{
+  "event_id": "1-15529-1",
+  "requests": [
+    [
+      200,
+      true
+    ],
+    [
+      200,
+      true
+    ]
+  ],
+  "blocked_queries": [
+    {
+      "wait_event_type": "Lock",
+      "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+    },
+    {
+      "wait_event_type": "Lock",
+      "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+    }
+  ],
+  "current_song_before": [
+    {
+      "current_song_id": 11
+    }
+  ],
+  "current_song_after": [
+    {
+      "current_song_id": 11
+    }
+  ],
+  "history_count": 9,
+  "receipt_count": 9,
+  "public_history_id": 11
+}

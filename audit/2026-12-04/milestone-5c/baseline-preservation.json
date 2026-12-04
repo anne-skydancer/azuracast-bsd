@@ -1,0 +1,15 @@
+{
+  "accepted_commits": [
+    "2024cbdb76e3384643787cc6a7169e6407883983",
+    "21f0b5d9b15745fc21c711a244dade9f5f34c57a",
+    "7fa44c479142360d8ae073c4745459a07c4df254",
+    "7f10194d435078a83592d84a805c512fb6ccd9ac"
+  ],
+  "qualified_source": "b9761c231c9f1138597ac9ea2a8d3fe1d3b305ad",
+  "accepted_engine_harness_and_audit_diff": "",
+  "preexisting_unstaged_difference": "tests/Broadcast/.gitignore line endings only",
+  "no_owned_qualification_services_remain": true,
+  "production_changes": false,
+  "root_escalation": false,
+  "composer_lock_sha256": "37e1ab7bdab7d72b7408c12cbb44d3a3a48b6b9cd46dc62e443ddaec00f57bb9"
+}

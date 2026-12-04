@@ -1,0 +1,9 @@
+{
+  "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+  "uid": 1001,
+  "revision": "da81d7d89745d4a51f04f8ab821ac8fde3f40504",
+  "dirty": " M tests/Broadcast/.gitignore\n",
+  "binary_sha256": "f458d3941b76fd083dd568992b807afd3c85962ff006dc35f37715ef6832b224",
+  "cargo_lock_sha256": "6e80d35629c511b81652b82d0f74d64022ba9fb82223480c69c56256bd2e0590",
+  "scope": "Real native Rust/FFmpeg/Icecast/HLS clients; fixture HTTP callbacks, not PHP scheduler/authentication"
+}

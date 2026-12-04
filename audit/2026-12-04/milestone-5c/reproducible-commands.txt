@@ -1,0 +1,11 @@
+Qualified application/harness revision: b9761c231c9f1138597ac9ea2a8d3fe1d3b305ad
+
+python3.12 tests/ApplicationWorkflows/run.py "$HOME/.cache/azuracast-qualification/application" --order sequential
+python3.12 tests/ApplicationWorkflows/run.py "$HOME/.cache/azuracast-qualification/application" --order shuffle
+python3.12 tests/ApplicationWorkflows/run.py "$HOME/.cache/azuracast-qualification/application" --order random
+python3.12 tests/ApplicationWorkflows/verify_native.py "$HOME/.cache/azuracast-qualification/application"
+python3.12 tests/ApplicationBroadcast/run.py "$HOME/.cache/azuracast-qualification/application"
+python3.12 tests/Broadcast/qualify.py "$HOME/.cache/azuracast-qualification/broadcast"
+
+The two unchanged controls ran at da81d7d89745d4a51f04f8ab821ac8fde3f40504. Their backend/engine/control harness files are identical at final revision.
+The final three 5C instances ran concurrently with separate data/socket/service ports.

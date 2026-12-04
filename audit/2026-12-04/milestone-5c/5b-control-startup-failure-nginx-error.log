@@ -1,0 +1,1 @@
+2026/12/04 03:46:10 [crit] 10271#101545: *1 connect() to unix:/tmp/az-pg-k586lyei/fpm.sock failed (2: No such file or directory) while connecting to upstream, client: 127.0.0.1, server: , request: "GET /api/status HTTP/1.1", upstream: "fastcgi://unix:/tmp/az-pg-k586lyei/fpm.sock:", host: "127.0.0.1:10893"

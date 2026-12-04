@@ -1,0 +1,9 @@
+{
+  "pcm_sha256": "3b32e3640141236751746bd2ef959c1b0d4604d0af9f5aa6da81e8378adef511",
+  "wav_sha256": "361a56f3808ad1a9f3ba52f240c5963a00f75b097da49e2d17cef72e11f20838",
+  "frames": 592000,
+  "sample_rate": 8000,
+  "channels": 1,
+  "format": "signed 16-bit little endian PCM",
+  "decoded_seconds": 74.0
+}

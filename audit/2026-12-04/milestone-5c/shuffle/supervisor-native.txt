@@ -1,0 +1,24 @@
+2026-12-04 03:53:24,542 INFO Included extra file "/home/anne/.cache/azuracast-qualification/application/workflow-runs/workflow-eq4_flo5/engine-supervisor.conf" during parsing
+2026-12-04 03:53:24,543 INFO RPC interface 'supervisor' initialized
+2026-12-04 03:53:24,543 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-12-04 03:53:24,543 INFO supervisord started with pid 37656
+2026-12-04 03:53:25,598 INFO spawned: 'icecast' with pid 37800
+2026-12-04 03:53:25,599 INFO spawned: 'nginx' with pid 39211
+2026-12-04 03:53:25,599 INFO spawned: 'php-fpm' with pid 40753
+2026-12-04 03:53:26,611 INFO success: icecast entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-12-04 03:53:26,611 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-12-04 03:53:26,612 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-12-04 03:53:42,801 INFO spawned: 'station_1_backend' with pid 98355
+2026-12-04 03:53:52,828 INFO success: station_1_backend entered RUNNING state, process has stayed up for > than 10 seconds (startsecs)
+2026-12-04 03:54:57,873 INFO waiting for station_1_backend to stop
+2026-12-04 03:54:57,874 INFO stopped: station_1_backend (exit status 0)
+2026-12-04 03:54:58,919 WARN received SIGTERM indicating exit request
+2026-12-04 03:54:58,919 INFO waiting for icecast, nginx, php-fpm to die
+2026-12-04 03:55:00,974 INFO stopped: php-fpm (exit status 0)
+2026-12-04 03:55:01,995 INFO stopped: nginx (exit status 0)
+2026-12-04 03:55:01,995 INFO waiting for icecast to die
+2026-12-04 03:55:05,050 INFO waiting for icecast to die
+2026-12-04 03:55:08,144 INFO waiting for icecast to die
+2026-12-04 03:55:11,215 INFO waiting for icecast to die
+2026-12-04 03:55:12,248 WARN killing 'icecast' (37800) with SIGKILL
+2026-12-04 03:55:13,256 WARN stopped: icecast (terminated by SIGKILL)

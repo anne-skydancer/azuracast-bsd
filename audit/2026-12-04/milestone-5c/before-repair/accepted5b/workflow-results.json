@@ -1,0 +1,789 @@
+{
+  "postgres_request_list": {
+    "passed": false,
+    "detail": [
+      500,
+      {
+        "code": 7,
+        "type": "DriverException",
+        "message": "An exception occurred while executing a query: SQLSTATE[42883]: Undefined function: 7 ERROR:  operator does not exist: boolean = integer\nLINE 1: ...$1 AND s0_.is_enabled = true AND s0_.include_in_requests = 1\n                                                                    ^\nHINT:  No operator matches the given name and argument types. You might need to add explicit type casts.",
+        "formatted_message": "An exception occurred while executing a query: SQLSTATE[42883]: Undefined function: 7 ERROR:  operator does not exist: boolean = integer\nLINE 1: ...$1 AND s0_.is_enabled = true AND s0_.include_in_requests = 1\n                                                                    ^\nHINT:  No operator matches the given name and argument types. You might need to add explicit type casts.",
+        "extra_data": {
+          "class": "DriverException",
+          "file": "/home/anne/.cache/azuracast-qualification/native/vendor/doctrine/dbal/src/Driver/API/PostgreSQL/ExceptionConverter.php",
+          "line": 85
+        },
+        "success": false
+      }
+    ]
+  },
+  "concurrent_submission": {
+    "passed": false,
+    "detail": {
+      "responses": [
+        [
+          200,
+          {
+            "success": true,
+            "message": "Your request has been submitted and will be played soon.",
+            "formatted_message": "Your request has been submitted and will be played soon."
+          }
+        ],
+        [
+          200,
+          {
+            "success": true,
+            "message": "Your request has been submitted and will be played soon.",
+            "formatted_message": "Your request has been submitted and will be played soon."
+          }
+        ]
+      ],
+      "rows": 2,
+      "blocked": [
+        {
+          "wait_event_type": "Lock",
+          "query": "INSERT INTO station_requests (timestamp, skip_delay, ip, played_at, station_id, track_id) VALUES ($1, $2, $3, $4, $5, $6)"
+        },
+        {
+          "wait_event_type": "Lock",
+          "query": "INSERT INTO station_requests (timestamp, skip_delay, ip, played_at, station_id, track_id) VALUES ($1, $2, $3, $4, $5, $6)"
+        }
+      ]
+    }
+  },
+  "cross_station_ip_cooldown": {
+    "passed": false,
+    "detail": [
+      500,
+      {
+        "code": 500,
+        "type": "CannotCompleteActionException",
+        "message": "Cannot submit request: You have submitted a request too recently! Please wait 0 minutes before submitting another one.",
+        "formatted_message": "Cannot submit request: You have submitted a request too recently! Please wait 0 minutes before submitting another one.",
+        "extra_data": {
+          "class": "CannotCompleteActionException",
+          "file": "/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php",
+          "line": 26
+        },
+        "success": false
+      }
+    ]
+  },
+  "station_local_request_eligibility": {
+    "passed": false,
+    "detail": [
+      200,
+      {
+        "success": true,
+        "message": "Your request has been submitted and will be played soon.",
+        "formatted_message": "Your request has been submitted and will be played soon."
+      }
+    ]
+  },
+  "foreign_media_request": {
+    "passed": true,
+    "detail": [
+      404,
+      {
+        "code": 404,
+        "type": "NotFoundException",
+        "message": "Record not found.",
+        "formatted_message": "Record not found.",
+        "extra_data": {
+          "class": "NotFoundException",
+          "file": "/repos/azuracast-bsd/backend/src/Exception/NotFoundException.php",
+          "line": 24
+        },
+        "success": false
+      }
+    ]
+  },
+  "anonymous_storage": {
+    "passed": true,
+    "detail": [
+      403,
+      {
+        "code": 403,
+        "type": "NotLoggedInException",
+        "message": "You must be logged in to access this page.",
+        "formatted_message": "You must be logged in to access this page.",
+        "extra_data": {
+          "class": "NotLoggedInException",
+          "file": "/repos/azuracast-bsd/backend/src/Exception/Http/NotLoggedInException.php",
+          "line": 24
+        },
+        "success": false
+      }
+    ]
+  },
+  "operator_storage": {
+    "passed": true,
+    "detail": [
+      403,
+      {
+        "code": 403,
+        "type": "PermissionDeniedException",
+        "message": "You do not have permission to access this portion of the site.",
+        "formatted_message": "You do not have permission to access this portion of the site.",
+        "extra_data": {
+          "class": "PermissionDeniedException",
+          "file": "/repos/azuracast-bsd/backend/src/Exception/Http/PermissionDeniedException.php",
+          "line": 24
+        },
+        "success": false
+      }
+    ]
+  },
+  "operator_own_media": {
+    "passed": true,
+    "detail": [
+      200,
+      [
+        {
+          "id": 1,
+          "unique_id": "da52c1f67a6b8d422946b78a",
+          "song_id": "43022afca01ade1ac6f7202fdea182a0",
+          "art": "http://127.0.0.1:59281/api/station/1/art/da52c1f67a6b8d422946b78a",
+          "path": "Native - Tone 330.wav",
+          "mtime": 1796354067,
+          "uploaded_at": 1796354067,
+          "art_updated_at": 0,
+          "length": 8,
+          "length_text": "0:08",
+          "custom_fields": {},
+          "extra_metadata": {
+            "amplify": null,
+            "cross_start_next": null,
+            "cue_in": null,
+            "cue_out": null,
+            "fade_in": null,
+            "fade_out": null
+          },
+          "playlists": [
+            {
+              "id": 1,
+              "name": "Sequential native tones",
+              "short_name": "sequential_native_tones",
+              "folder": null,
+              "count": 1
+            }
+          ],
+          "text": "Native - Tone 330",
+          "artist": "Native",
+          "title": "Tone 330",
+          "album": "",
+          "genre": null,
+          "isrc": null,
+          "lyrics": null,
+          "links": {
+            "self": "http://127.0.0.1:59281/api/station/1/file/1",
+            "play": "http://127.0.0.1:59281/api/station/1/file/1/play",
+            "art": "http://127.0.0.1:59281/api/station/1/art/1",
+            "waveform": "http://127.0.0.1:59281/api/station/1/waveform/da52c1f67a6b8d422946b78a-0.json",
+            "waveform_cache": "http://127.0.0.1:59281/api/station/1/waveform/da52c1f67a6b8d422946b78a"
+          }
+        },
+        {
+          "id": 2,
+          "unique_id": "20e23f650111c128f5a8c068",
+          "song_id": "0fb6b1735f23fcea1746a81f96dd9c9d",
+          "art": "http://127.0.0.1:59281/api/station/1/art/20e23f650111c128f5a8c068",
+          "path": "Native - Tone 440.wav",
+          "mtime": 1796354067,
+          "uploaded_at": 1796354067,
+          "art_updated_at": 0,
+          "length": 8,
+          "length_text": "0:08",
+          "custom_fields": {},
+          "extra_metadata": {
+            "amplify": null,
+            "cross_start_next": null,
+            "cue_in": null,
+            "cue_out": null,
+            "fade_in": null,
+            "fade_out": null
+          },
+          "playlists": [
+            {
+              "id": 1,
+              "name": "Sequential native tones",
+              "short_name": "sequential_native_tones",
+              "folder": null,
+              "count": 1
+            }
+          ],
+          "text": "Native - Tone 440",
+          "artist": "Native",
+          "title": "Tone 440",
+          "album": "",
+          "genre": null,
+          "isrc": null,
+          "lyrics": null,
+          "links": {
+            "self": "http://127.0.0.1:59281/api/station/1/file/2",
+            "play": "http://127.0.0.1:59281/api/station/1/file/2/play",
+            "art": "http://127.0.0.1:59281/api/station/1/art/2",
+            "waveform": "http://127.0.0.1:59281/api/station/1/waveform/20e23f650111c128f5a8c068-0.json",
+            "waveform_cache": "http://127.0.0.1:59281/api/station/1/waveform/20e23f650111c128f5a8c068"
+          }
+        },
+        {
+          "id": 3,
+          "unique_id": "b03cccb558a55147a14a7060",
+          "song_id": "66b1b3cc713ad7acd24512c0ca53b581",
+          "art": "http://127.0.0.1:59281/api/station/1/art/b03cccb558a55147a14a7060",
+          "path": "Native - Tone 550.wav",
+          "mtime": 1796354067,
+          "uploaded_at": 1796354067,
+          "art_updated_at": 0,
+          "length": 8,
+          "length_text": "0:08",
+          "custom_fields": {},
+          "extra_metadata": {
+            "amplify": null,
+            "cross_start_next": null,
+            "cue_in": null,
+            "cue_out": null,
+            "fade_in": null,
+            "fade_out": null
+          },
+          "playlists": [
+            {
+              "id": 1,
+              "name": "Sequential native tones",
+              "short_name": "sequential_native_tones",
+              "folder": null,
+              "count": 1
+            }
+          ],
+          "text": "Native - Tone 550",
+          "artist": "Native",
+          "title": "Tone 550",
+          "album": "",
+          "genre": null,
+          "isrc": null,
+          "lyrics": null,
+          "links": {
+            "self": "http://127.0.0.1:59281/api/station/1/file/3",
+            "play": "http://127.0.0.1:59281/api/station/1/file/3/play",
+            "art": "http://127.0.0.1:59281/api/station/1/art/3",
+            "waveform": "http://127.0.0.1:59281/api/station/1/waveform/b03cccb558a55147a14a7060-0.json",
+            "waveform_cache": "http://127.0.0.1:59281/api/station/1/waveform/b03cccb558a55147a14a7060"
+          }
+        },
+        {
+          "id": 4,
+          "unique_id": "e99653a7e18cbd779a4483c6",
+          "song_id": "9b15d8ee6dae1e6156620284dca64aec",
+          "art": "http://127.0.0.1:59281/api/station/1/art/e99653a7e18cbd779a4483c6",
+          "path": "Native - Tone 660.wav",
+          "mtime": 1796354067,
+          "uploaded_at": 1796354067,
+          "art_updated_at": 0,
+          "length": 8,
+          "length_text": "0:08",
+          "custom_fields": {},
+          "extra_metadata": {
+            "amplify": null,
+            "cross_start_next": null,
+            "cue_in": null,
+            "cue_out": null,
+            "fade_in": null,
+            "fade_out": null
+          },
+          "playlists": [
+            {
+              "id": 1,
+              "name": "Sequential native tones",
+              "short_name": "sequential_native_tones",
+              "folder": null,
+              "count": 1
+            }
+          ],
+          "text": "Native - Tone 660",
+          "artist": "Native",
+          "title": "Tone 660",
+          "album": "",
+          "genre": null,
+          "isrc": null,
+          "lyrics": null,
+          "links": {
+            "self": "http://127.0.0.1:59281/api/station/1/file/4",
+            "play": "http://127.0.0.1:59281/api/station/1/file/4/play",
+            "art": "http://127.0.0.1:59281/api/station/1/art/4",
+            "waveform": "http://127.0.0.1:59281/api/station/1/waveform/e99653a7e18cbd779a4483c6-0.json",
+            "waveform_cache": "http://127.0.0.1:59281/api/station/1/waveform/e99653a7e18cbd779a4483c6"
+          }
+        },
+        {
+          "id": 5,
+          "unique_id": "7b2442e57a722303318ce832",
+          "song_id": "fe8296a9ac5f82d8127be4bbbb693ceb",
+          "art": "http://127.0.0.1:59281/api/station/1/art/7b2442e57a722303318ce832",
+          "path": "Native - Tone 770.wav",
+          "mtime": 1796354067,
+          "uploaded_at": 1796354067,
+          "art_updated_at": 0,
+          "length": 8,
+          "length_text": "0:08",
+          "custom_fields": {},
+          "extra_metadata": {
+            "amplify": null,
+            "cross_start_next": null,
+            "cue_in": null,
+            "cue_out": null,
+            "fade_in": null,
+            "fade_out": null
+          },
+          "playlists": [
+            {
+              "id": 1,
+              "name": "Sequential native tones",
+              "short_name": "sequential_native_tones",
+              "folder": null,
+              "count": 1
+            }
+          ],
+          "text": "Native - Tone 770",
+          "artist": "Native",
+          "title": "Tone 770",
+          "album": "",
+          "genre": null,
+          "isrc": null,
+          "lyrics": null,
+          "links": {
+            "self": "http://127.0.0.1:59281/api/station/1/file/5",
+            "play": "http://127.0.0.1:59281/api/station/1/file/5/play",
+            "art": "http://127.0.0.1:59281/api/station/1/art/5",
+            "waveform": "http://127.0.0.1:59281/api/station/1/waveform/7b2442e57a722303318ce832-0.json",
+            "waveform_cache": "http://127.0.0.1:59281/api/station/1/waveform/7b2442e57a722303318ce832"
+          }
+        },
+        {
+          "id": 6,
+          "unique_id": "5dda73a2a0739a30bef45ee7",
+          "song_id": "c1337d666d1ca67b1ac428747ef0d0ce",
+          "art": "http://127.0.0.1:59281/api/station/1/art/5dda73a2a0739a30bef45ee7",
+          "path": "Native - Tone 880.wav",
+          "mtime": 1796354067,
+          "uploaded_at": 1796354067,
+          "art_updated_at": 0,
+          "length": 8,
+          "length_text": "0:08",
+          "custom_fields": {},
+          "extra_metadata": {
+            "amplify": null,
+            "cross_start_next": null,
+            "cue_in": null,
+            "cue_out": null,
+            "fade_in": null,
+            "fade_out": null
+          },
+          "playlists": [
+            {
+              "id": 2,
+              "name": "Request-only tone",
+              "short_name": "request-only_tone",
+              "folder": null,
+              "count": 1
+            }
+          ],
+          "text": "Native - Tone 880",
+          "artist": "Native",
+          "title": "Tone 880",
+          "album": "",
+          "genre": null,
+          "isrc": null,
+          "lyrics": null,
+          "links": {
+            "self": "http://127.0.0.1:59281/api/station/1/file/6",
+            "play": "http://127.0.0.1:59281/api/station/1/file/6/play",
+            "art": "http://127.0.0.1:59281/api/station/1/art/6",
+            "waveform": "http://127.0.0.1:59281/api/station/1/waveform/5dda73a2a0739a30bef45ee7-0.json",
+            "waveform_cache": "http://127.0.0.1:59281/api/station/1/waveform/5dda73a2a0739a30bef45ee7"
+          }
+        }
+      ]
+    ]
+  },
+  "operator_foreign_media": {
+    "passed": true,
+    "detail": [
+      403,
+      {
+        "code": 403,
+        "type": "PermissionDeniedException",
+        "message": "You do not have permission to access this portion of the site.",
+        "formatted_message": "You do not have permission to access this portion of the site.",
+        "extra_data": {
+          "class": "PermissionDeniedException",
+          "file": "/repos/azuracast-bsd/backend/src/Exception/Http/PermissionDeniedException.php",
+          "line": 24
+        },
+        "success": false
+      }
+    ]
+  },
+  "anonymous_foreign_playlist": {
+    "passed": true,
+    "detail": [
+      403,
+      {
+        "code": 403,
+        "type": "NotLoggedInException",
+        "message": "You must be logged in to access this page.",
+        "formatted_message": "You must be logged in to access this page.",
+        "extra_data": {
+          "class": "NotLoggedInException",
+          "file": "/repos/azuracast-bsd/backend/src/Exception/Http/NotLoggedInException.php",
+          "line": 24
+        },
+        "success": false
+      }
+    ]
+  },
+  "operator_foreign_playlist_id": {
+    "passed": true,
+    "detail": [
+      404,
+      {
+        "code": 404,
+        "type": "Error",
+        "message": "Record not found",
+        "formatted_message": "Record not found",
+        "extra_data": [],
+        "success": false
+      }
+    ]
+  },
+  "dj_allowed": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "allow": true,
+        "username": "allowed",
+        "display_name": "allowed"
+      }
+    ]
+  },
+  "dj_blocked": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "allow": false,
+        "username": "blocked",
+        "display_name": "blocked"
+      }
+    ]
+  },
+  "dj_inactive": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "allow": false
+      }
+    ]
+  },
+  "dj_foreign": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "allow": false
+      }
+    ]
+  },
+  "dj_bad_password": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "allow": false,
+        "username": "allowed",
+        "display_name": "allowed"
+      }
+    ]
+  },
+  "storage_create_admin": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "type": "station_media",
+        "adapter": "local",
+        "path": "/home/anne/.cache/azuracast-qualification/application/workflow-runs/workflow-765knpaw/unused-local",
+        "s3CredentialKey": null,
+        "s3CredentialSecret": null,
+        "s3Region": null,
+        "s3Version": "latest",
+        "s3Bucket": null,
+        "s3Endpoint": null,
+        "s3UsePathStyle": false,
+        "dropboxAppKey": null,
+        "dropboxAppSecret": null,
+        "dropboxAuthToken": null,
+        "dropboxRefreshToken": null,
+        "sftpHost": null,
+        "sftpUsername": null,
+        "sftpPassword": null,
+        "sftpPort": null,
+        "sftpPrivateKey": null,
+        "sftpPrivateKeyPassPhrase": null,
+        "storageQuotaBytes": null,
+        "storageQuota": null,
+        "storageUsedBytes": "0",
+        "storageUsed": "0.0 B",
+        "storageAvailableBytes": "3739641372672",
+        "storageAvailable": "3.4 TB",
+        "id": 19,
+        "links": {
+          "self": "http://127.0.0.1:59281/api/admin/storage_location/19"
+        },
+        "storageUsedPercent": 0,
+        "isFull": false,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/workflow-runs/workflow-765knpaw/unused-local",
+        "stations": []
+      }
+    ]
+  },
+  "configured_shared_storage": {
+    "passed": true,
+    "detail": {
+      "update": [
+        200,
+        {
+          "success": true,
+          "message": "Record updated successfully.",
+          "formatted_message": "Record updated successfully."
+        }
+      ],
+      "paths": {
+        "slice": {
+          "storage_id": 1,
+          "local": true,
+          "path": "/home/anne/.cache/azuracast-qualification/application/workflow-runs/workflow-765knpaw/stations/slice/media/Native - Tone 440.wav"
+        },
+        "probe": {
+          "storage_id": 4,
+          "local": true,
+          "path": "/home/anne/.cache/azuracast-qualification/application/workflow-runs/workflow-765knpaw/stations/probe/media/Native - Tone 440.wav"
+        },
+        "foreign": {
+          "storage_id": 7,
+          "local": true,
+          "path": "/home/anne/.cache/azuracast-qualification/application/workflow-runs/workflow-765knpaw/configured-local/Native - Tone 440.wav"
+        },
+        "shared": {
+          "storage_id": 7,
+          "local": true,
+          "path": "/home/anne/.cache/azuracast-qualification/application/workflow-runs/workflow-765knpaw/configured-local/Native - Tone 440.wav"
+        },
+        "adapter_catalog": [
+          {
+            "name": "local",
+            "class": "App\\Entity\\StorageLocationAdapter\\LocalStorageLocationAdapter",
+            "available": true
+          },
+          {
+            "name": "s3",
+            "class": "App\\Entity\\StorageLocationAdapter\\S3StorageLocationAdapter",
+            "available": true
+          },
+          {
+            "name": "dropbox",
+            "class": "App\\Entity\\StorageLocationAdapter\\DropboxStorageLocationAdapter",
+            "available": true
+          },
+          {
+            "name": "sftp",
+            "class": "App\\Entity\\StorageLocationAdapter\\SftpStorageLocationAdapter",
+            "available": true
+          }
+        ]
+      }
+    }
+  },
+  "copy_foreign": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "uri": "/home/anne/.cache/azuracast-qualification/application/workflow-runs/workflow-765knpaw/configured-local/Native - Tone 440.wav",
+        "isTemp": false
+      }
+    ]
+  },
+  "copy_shared": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "uri": "/home/anne/.cache/azuracast-qualification/application/workflow-runs/workflow-765knpaw/configured-local/Native - Tone 440.wav",
+        "isTemp": false
+      }
+    ]
+  },
+  "copy_traversal": {
+    "passed": true,
+    "detail": [
+      400,
+      {
+        "message": "Path traversal detected: ../../foreign/media/Native - Tone 440.wav",
+        "file": "PathTraversalDetected.php",
+        "line": 20
+      }
+    ]
+  },
+  "explicit_shared_request": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "success": true,
+        "message": "Your request has been submitted and will be played soon.",
+        "formatted_message": "Your request has been submitted and will be played soon."
+      }
+    ]
+  },
+  "builder_request_submitted": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "success": true,
+        "message": "Your request has been submitted and will be played soon.",
+        "formatted_message": "Your request has been submitted and will be played soon."
+      }
+    ]
+  },
+  "concurrent_request_consumption": {
+    "passed": false,
+    "detail": {
+      "queues": [
+        {
+          "id": 19,
+          "request_id": 5
+        },
+        {
+          "id": 20,
+          "request_id": 5
+        },
+        {
+          "id": 21,
+          "request_id": null
+        },
+        {
+          "id": 22,
+          "request_id": null
+        },
+        {
+          "id": 23,
+          "request_id": null
+        },
+        {
+          "id": 24,
+          "request_id": null
+        }
+      ],
+      "blocked": [
+        {
+          "wait_event_type": "Lock",
+          "query": "INSERT INTO station_queue (sent_to_autodj, is_played, is_visible, autodj_custom_uri, timestamp_cued, timestamp_played, duration, song_id, text, artist, title, album, station_id, playlist_id, media_id, request_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)"
+        },
+        {
+          "wait_event_type": "Lock",
+          "query": "INSERT INTO station_queue (sent_to_autodj, is_played, is_visible, autodj_custom_uri, timestamp_cued, timestamp_played, duration, song_id, text, artist, title, album, station_id, playlist_id, media_id, request_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)"
+        }
+      ]
+    }
+  },
+  "normal_delayed_request": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "success": true,
+        "message": "Your request has been submitted and will be played soon.",
+        "formatted_message": "Your request has been submitted and will be played soon."
+      }
+    ]
+  },
+  "operator_priority_request": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "success": true,
+        "errors": [],
+        "files": [
+          "Native - Tone 440.wav"
+        ],
+        "directories": [],
+        "record": null
+      }
+    ]
+  },
+  "priority_and_delay": {
+    "passed": true,
+    "detail": {
+      "priority_selected": 7,
+      "normal_id": 6,
+      "urgent_id": 7,
+      "delay_lower": false,
+      "delay_upper": true,
+      "playlist_suppresses_request": true,
+      "rejected_event_selected": 0,
+      "rejected_event_queue_delta": 1,
+      "rejected_event_marked_queued": true,
+      "pending_lookup": null
+    }
+  },
+  "rejected_request_no_mutation": {
+    "passed": false,
+    "detail": {
+      "priority_selected": 7,
+      "normal_id": 6,
+      "urgent_id": 7,
+      "delay_lower": false,
+      "delay_upper": true,
+      "playlist_suppresses_request": true,
+      "rejected_event_selected": 0,
+      "rejected_event_queue_delta": 1,
+      "rejected_event_marked_queued": true,
+      "pending_lookup": null
+    }
+  },
+  "pending_request_lookup": {
+    "passed": false,
+    "detail": {
+      "priority_selected": 7,
+      "normal_id": 6,
+      "urgent_id": 7,
+      "delay_lower": false,
+      "delay_upper": true,
+      "playlist_suppresses_request": true,
+      "rejected_event_selected": 0,
+      "rejected_event_queue_delta": 1,
+      "rejected_event_marked_queued": true,
+      "pending_lookup": null
+    }
+  },
+  "recent_track_cooldown": {
+    "passed": true,
+    "detail": null
+  },
+  "calendar_rotation_matrix": {
+    "passed": false,
+    "detail": [
+      {
+        "name": "once-per-hour station local minute",
+        "actual": false,
+        "expected": true,
+        "passed": false
+      }
+    ]
+  }
+}

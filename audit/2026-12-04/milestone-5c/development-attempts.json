@@ -1,0 +1,169 @@
+[
+  {
+    "run": "workflow-2_i7tjnb",
+    "source_revision": "7f10194d435078a83592d84a805c512fb6ccd9ac",
+    "server_exit": 0,
+    "result": "failed",
+    "failure": "AssertionError(['concurrent_request_consumption'])",
+    "failed_workflow_checks": [
+      "concurrent_request_consumption"
+    ]
+  },
+  {
+    "run": "workflow-2a8h5_4x",
+    "source_revision": "da81d7d89745d4a51f04f8ab821ac8fde3f40504",
+    "server_exit": 0,
+    "result": "listener-pass",
+    "failed_workflow_checks": []
+  },
+  {
+    "run": "workflow-5t_s_23x",
+    "source_revision": "7f10194d435078a83592d84a805c512fb6ccd9ac",
+    "server_exit": 0,
+    "result": "failed",
+    "failure": "AssertionError(['future_request_rejected', 'schedule_catalog_refresh'])",
+    "failed_workflow_checks": [
+      "future_request_rejected",
+      "schedule_catalog_refresh"
+    ]
+  },
+  {
+    "run": "workflow-65supu2e",
+    "source_revision": "7f10194d435078a83592d84a805c512fb6ccd9ac",
+    "server_exit": 0,
+    "result": "failed",
+    "failure": "AssertionError(['foreign_playlist_assignment'])",
+    "failed_workflow_checks": [
+      "foreign_playlist_assignment"
+    ]
+  },
+  {
+    "run": "workflow-72hnoo01",
+    "source_revision": "7f10194d435078a83592d84a805c512fb6ccd9ac",
+    "server_exit": 0,
+    "result": "diagnostics/no-listener"
+  },
+  {
+    "run": "workflow-765knpaw",
+    "source_revision": "7f10194d435078a83592d84a805c512fb6ccd9ac",
+    "server_exit": 0,
+    "result": "diagnostics/no-listener",
+    "failed_workflow_checks": [
+      "postgres_request_list",
+      "concurrent_submission",
+      "cross_station_ip_cooldown",
+      "station_local_request_eligibility",
+      "concurrent_request_consumption",
+      "rejected_request_no_mutation",
+      "pending_request_lookup",
+      "calendar_rotation_matrix"
+    ]
+  },
+  {
+    "run": "workflow-cxxva9m2",
+    "source_revision": "7f10194d435078a83592d84a805c512fb6ccd9ac",
+    "server_exit": 0,
+    "result": "failed",
+    "failure": "AssertionError(['foreign_playlist_assignment', 'unbound_request_feedback'])",
+    "failed_workflow_checks": [
+      "foreign_playlist_assignment",
+      "unbound_request_feedback"
+    ]
+  },
+  {
+    "run": "workflow-ecouuyht",
+    "source_revision": "7f10194d435078a83592d84a805c512fb6ccd9ac",
+    "server_exit": 0,
+    "result": "failed",
+    "failure": "AssertionError((400, {'code': 400, 'type': 'CannotCompleteActionException', 'message': 'Cannot submit request: You have submitted a request too recently! Please wait 0 minutes before submitting another one.', 'formatted_message': 'Cannot submit request: You have submitted a request too recently! Please wait 0 minutes before submitting another one.', 'extra_data': {'class': 'CannotCompleteActionException', 'file': '/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php', 'line': 26}, 'success': False}))",
+    "failed_workflow_checks": []
+  },
+  {
+    "run": "workflow-eq4_flo5",
+    "source_revision": "b9761c231c9f1138597ac9ea2a8d3fe1d3b305ad",
+    "server_exit": 0,
+    "result": "listener-pass",
+    "failed_workflow_checks": []
+  },
+  {
+    "run": "workflow-fex13uoq",
+    "source_revision": "7f10194d435078a83592d84a805c512fb6ccd9ac",
+    "server_exit": 0,
+    "result": "failed",
+    "failure": "AssertionError([330, 440, 550, 660, 770, 330, 330, 440, 550, 660, 770, 330, 440])",
+    "failed_workflow_checks": []
+  },
+  {
+    "run": "workflow-ff7f36dr",
+    "source_revision": "7f10194d435078a83592d84a805c512fb6ccd9ac",
+    "server_exit": 0,
+    "result": "listener-pass",
+    "failed_workflow_checks": []
+  },
+  {
+    "run": "workflow-h37hsri3",
+    "source_revision": "7f10194d435078a83592d84a805c512fb6ccd9ac",
+    "server_exit": 0,
+    "result": "failed",
+    "failure": "AssertionError([330, 660, 770, 330, 440, 550, 660, 770, 330, 440, 550, 660, 770])",
+    "failed_workflow_checks": []
+  },
+  {
+    "run": "workflow-h3g1gdu_",
+    "source_revision": "7f10194d435078a83592d84a805c512fb6ccd9ac",
+    "server_exit": 0,
+    "result": "diagnostics/no-listener"
+  },
+  {
+    "run": "workflow-jmtwdmaj",
+    "source_revision": "b9761c231c9f1138597ac9ea2a8d3fe1d3b305ad",
+    "server_exit": 0,
+    "result": "listener-pass",
+    "failed_workflow_checks": []
+  },
+  {
+    "run": "workflow-ljpa6bh4",
+    "source_revision": "7f10194d435078a83592d84a805c512fb6ccd9ac",
+    "server_exit": 0,
+    "result": "failed",
+    "failure": "AssertionError(['calendar_rotation_matrix'])",
+    "failed_workflow_checks": [
+      "calendar_rotation_matrix"
+    ]
+  },
+  {
+    "run": "workflow-pb_o_4p1",
+    "source_revision": "7f10194d435078a83592d84a805c512fb6ccd9ac",
+    "server_exit": 0,
+    "result": "diagnostics/no-listener",
+    "failed_workflow_checks": []
+  },
+  {
+    "run": "workflow-r8lils4c",
+    "source_revision": "da81d7d89745d4a51f04f8ab821ac8fde3f40504",
+    "server_exit": 0,
+    "result": "listener-pass",
+    "failed_workflow_checks": []
+  },
+  {
+    "run": "workflow-u0dkr57g",
+    "source_revision": "b9761c231c9f1138597ac9ea2a8d3fe1d3b305ad",
+    "server_exit": 0,
+    "result": "listener-pass",
+    "failed_workflow_checks": []
+  },
+  {
+    "run": "workflow-v025uj2u",
+    "source_revision": "da81d7d89745d4a51f04f8ab821ac8fde3f40504",
+    "server_exit": 0,
+    "result": "listener-pass",
+    "failed_workflow_checks": []
+  },
+  {
+    "run": "workflow-xo0ki8dc",
+    "source_revision": "7f10194d435078a83592d84a805c512fb6ccd9ac",
+    "server_exit": 0,
+    "result": "diagnostics/no-listener",
+    "failed_workflow_checks": []
+  }
+]

@@ -1,0 +1,36 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/broadcast-runs/slice-17bgf638
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000100
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000300
+PASS upgrade from accepted 5A schema preserves existing user
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+ [OK] Database is already up to date!
+SCHEDULER QUEUE 18
+
+Traceback (most recent call last):
+  File "/repos/azuracast-bsd/tests/ApplicationBroadcast/run.py", line 128, in <module>
+    qualify(root, cache, run, env, vendor,args.expect_unrepaired)
+  File "/repos/azuracast-bsd/tests/ApplicationBroadcast/broadcast.py", line 87, in qualify
+    if request('/api/status')[0]==200:break
+       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/ApplicationBroadcast/broadcast.py", line 26, in request
+    except urllib.error.HTTPError as res:return res.code,json.loads(res.read())
+                                                         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

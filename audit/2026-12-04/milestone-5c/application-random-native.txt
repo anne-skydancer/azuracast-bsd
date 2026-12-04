@@ -1,0 +1,22 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/workflow-runs/workflow-jmtwdmaj
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000100
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000300
+PASS upgrade from accepted 5A schema preserves existing user
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+ [OK] Database is already up to date!
+SCHEDULER QUEUE 18
+MATRIX 58 checks, 0 mismatches
+
+PASS targeted concurrent HTTP claims, feedback replay/conflict and station ownership
+PASS workflow middleware, request concurrency, DJ schedules and configured/shared storage
+PASS complete application broadcasting slice; decoded tones [330, 770, 660, 440, 550, 330, 990, 880, 770, 660, 440, 550, 330, 770, 660]
