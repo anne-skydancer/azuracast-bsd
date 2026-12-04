@@ -155,7 +155,8 @@ fastcgi_param HTTP_USER_AGENT $http_user_agent;
   listener=subprocess.Popen([broadcast/'bin/ffmpeg','-hide_banner','-loglevel','warning','-i',f'http://127.0.0.1:{ice}/slice.mp3','-t','74','-ac','1','-ar','8000','-f','s16le',run/'listener.pcm'],env=env,stdout=capture_log,stderr=subprocess.STDOUT)
   snapshots=[]
   while listener.poll() is None:
-   snapshots.append({'time':time.time(),'database':php('sync'),'public_api':request(f'/api/nowplaying/{main["station_id"]}')})
+   database=php('sync');public_api=request(f'/api/nowplaying/{main["station_id"]}')
+   snapshots.append({'time':time.time(),'database':database,'public_api':public_api})
    if time.time()-start>100:raise RuntimeError('Listener timeout')
    time.sleep(.7)
   capture_log.close();assert listener.returncode==0
