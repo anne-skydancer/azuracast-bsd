@@ -1,0 +1,1266 @@
+{
+  "as_of": "2026-12-04",
+  "pinned_release_revision": "f8b98eb07aa218ab240b9021b7d4fd56c785deea",
+  "observed_upstream_main": "a948d5847021baa01abfd831dbc602f52228285b",
+  "native_implementation_revision": "782dccee0fe291071caf1975c104d998d9ca7161",
+  "coverage": "All 38 published advisories returned by the official repository API snapshot. No API pagination Link was returned. This is an applicability/disposition inventory, not security-parity certification.",
+  "rows": [
+    {
+      "advisory": "GHSA-8f5f-pj6j-x3h9",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-8f5f-pj6j-x3h9",
+      "severity": "medium",
+      "published_at": "2026-11-29T06:24:16Z",
+      "published_fixed_version_metadata": [
+        null
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Entity/Station.php",
+          "native_exists": true,
+          "native_sha256": "efa2a916d09e1e6a755c7366c50d4d720d4a33324df32d7bf19ad287c7b654da",
+          "release_sha256": "dc8b82ea4fb38db45c1fc640cbd4f886aecf5033c97e621512073f2aed7c638b",
+          "observed_main_sha256": "d94a98e221beab8c447587e74bf9d9c1cb6a4c66b019da602ca67b226035256f",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Radio/Backend/Liquidsoap/ConfigWriter.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": "efcafb95c50407f7a5d6dcf5a053b331a4d15560d942746130deb2b9333ca09e",
+          "observed_main_sha256": "efcafb95c50407f7a5d6dcf5a053b331a4d15560d942746130deb2b9333ca09e",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-3j87-7pwq-q255",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-3j87-7pwq-q255",
+      "severity": "high",
+      "published_at": "2026-11-27T15:07:57Z",
+      "published_fixed_version_metadata": [
+        ""
+      ],
+      "status": "REMOVED_EXECUTION_PATH",
+      "disposition": "The described Liquidsoap execution path is absent from the supported native runtime. Retain review of shared PHP input and native configuration boundaries; this is not blanket input-security parity.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Api/Internal/SftpEventAction.php",
+          "native_exists": true,
+          "native_sha256": "4197c2d3de66a66fd6b61dd5a5ca9856ad36522d8be6469909ac5788d43e8966",
+          "release_sha256": "4197c2d3de66a66fd6b61dd5a5ca9856ad36522d8be6469909ac5788d43e8966",
+          "observed_main_sha256": "4197c2d3de66a66fd6b61dd5a5ca9856ad36522d8be6469909ac5788d43e8966",
+          "native_matches_release": true,
+          "native_matches_observed_main": true
+        },
+        {
+          "path": "backend/src/Radio/AutoDJ/Annotations.php",
+          "native_exists": true,
+          "native_sha256": "f9a1796d6ef07966bbb8716a23b6cc801e4a5c31773738175c996aea88de1044",
+          "release_sha256": "9cb9990d50fded469d1c14c57cced37cab2f7537391eb3da5ac1fa5011cf668d",
+          "observed_main_sha256": "9cb9990d50fded469d1c14c57cced37cab2f7537391eb3da5ac1fa5011cf668d",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Radio/Backend/Liquidsoap/PlaylistFileWriter.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": "b3d0ea6ea702af7280f7525bb1c52f8a2a552856b17bbed435e72851bf7a693e",
+          "observed_main_sha256": "0b8140ab37f6dad2a57b03dce8bbdd6afc685c1067e3292eba5c0f1c8f6ce9f6",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-3532-4rpj-8jh2",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-3532-4rpj-8jh2",
+      "severity": "medium",
+      "published_at": "2026-11-28T15:16:58Z",
+      "published_fixed_version_metadata": [
+        null
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Api/Stations/PodcastsController.php",
+          "native_exists": true,
+          "native_sha256": "086b3b555f397a886c8caded90a336ebe6e5170fad2743c4295b751a2c5f7963",
+          "release_sha256": "0e2a0c5a718573c22c1a0d22dfc6560e26b309c9fdbe6872ff9df48a6cc1497e",
+          "observed_main_sha256": "51eb94dc004185bc0cb265c946ffcadb27c14fea2146e1e5d5f804cafb070755",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Entity/Podcast.php",
+          "native_exists": true,
+          "native_sha256": "05739169a84d62cefed05571b106e6482fd9251065238bafd32b16c56d1449ba",
+          "release_sha256": "3bdbcf2492b4ba9cc07ac7846f2ec3b8cce8c39c6c7ada9cf9aa88eda3a85e36",
+          "observed_main_sha256": "3bdbcf2492b4ba9cc07ac7846f2ec3b8cce8c39c6c7ada9cf9aa88eda3a85e36",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Sync/Task/CheckPodcastPlaylistsTask.php",
+          "native_exists": true,
+          "native_sha256": "a91a747f1711d948aeecb0c9a8422dc9e498f1b9f6f813ce46dff7e174721126",
+          "release_sha256": "a91a747f1711d948aeecb0c9a8422dc9e498f1b9f6f813ce46dff7e174721126",
+          "observed_main_sha256": "a91a747f1711d948aeecb0c9a8422dc9e498f1b9f6f813ce46dff7e174721126",
+          "native_matches_release": true,
+          "native_matches_observed_main": true
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-x26x-pwg9-3xmr",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-x26x-pwg9-3xmr",
+      "severity": "high",
+      "published_at": "2026-11-28T16:43:06Z",
+      "published_fixed_version_metadata": [
+        ""
+      ],
+      "status": "INSUFFICIENT_PUBLIC_DETAIL",
+      "disposition": "Published draft lacks a useful mapped code path in the collected metadata; review advisory details and upstream changes rather than infer non-applicability.",
+      "source_comparison": []
+    },
+    {
+      "advisory": "GHSA-q573-22jh-w5m3",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-q573-22jh-w5m3",
+      "severity": "medium",
+      "published_at": "2026-11-27T15:37:59Z",
+      "published_fixed_version_metadata": [
+        null
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Entity/StationStreamer.php",
+          "native_exists": true,
+          "native_sha256": "192fb51533c9a3ec15db96f96d460db7e3856c4fc5f71937a746b19bcecc1e1e",
+          "release_sha256": "0e973edbd84c0900f4841f1b033e971dfa60f1eb82b5b5d04f8aec962f311ba6",
+          "observed_main_sha256": "016511510a2f4caf53bc3e01af5369feb7d874bb8601b00d0c36dc2bd720e550",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Radio/Backend/Liquidsoap/ConfigWriter.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": "efcafb95c50407f7a5d6dcf5a053b331a4d15560d942746130deb2b9333ca09e",
+          "observed_main_sha256": "efcafb95c50407f7a5d6dcf5a053b331a4d15560d942746130deb2b9333ca09e",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-6774-4m4f-qwjf",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-6774-4m4f-qwjf",
+      "severity": "medium",
+      "published_at": "2026-11-28T15:32:36Z",
+      "published_fixed_version_metadata": [
+        null
+      ],
+      "status": "REPRODUCED_AND_REPAIRED",
+      "disposition": "Actual middleware allowed an API-key operator to mint super-administrator authority before repair. Native targeted tests now require 403 with no mutation and preserve legitimate delegation.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Api/Admin/ApiKeysController.php",
+          "native_exists": true,
+          "native_sha256": "bfc55b63ed39516ac475df5c2fb8d7aaa702c74f9843660f81be67ea7dd551ca",
+          "release_sha256": "eeeaacd3f510fd3cbabc860787173eeec1aae260dd720ab9ac5173b62cf0658c",
+          "observed_main_sha256": "930b5ef2dab4cb2165df45a2a396f01ce0b6d04a6aee2aa846b6aae309d63198",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-8g43-xp2w-2qj5",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-8g43-xp2w-2qj5",
+      "severity": "high",
+      "published_at": "2026-11-28T15:21:07Z",
+      "published_fixed_version_metadata": [
+        null
+      ],
+      "status": "REMOVED_EXECUTION_PATH",
+      "disposition": "The described Liquidsoap execution path is absent from the supported native runtime. Retain review of shared PHP input and native configuration boundaries; this is not blanket input-security parity.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Api/Stations/Files/RenameAction.php",
+          "native_exists": true,
+          "native_sha256": "0a17d7eafb92bdf4630166b61c4445ce072add0dd3443cfa333da23edb00d697",
+          "release_sha256": "0a17d7eafb92bdf4630166b61c4445ce072add0dd3443cfa333da23edb00d697",
+          "observed_main_sha256": "39904f49c8010445a205f2104cb74d770f45873d2e9d700e13b27b94357e9adb",
+          "native_matches_release": true,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Event/Radio/AnnotateNextSong.php",
+          "native_exists": true,
+          "native_sha256": "e4cbd7dc2345255dbcfd6fac5b60ee45ae1e3cf87228ae6adf606762b57f3114",
+          "release_sha256": "77f587fe99b390945b37a4c7e35daccd21c605e574d0c5bf893184f41c63c1c4",
+          "observed_main_sha256": "297fb8eb5852f5b496146ceac728b7762099ec3e95493c516110d9d1a9fe7fb9",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Flysystem/Normalizer/WhitespacePathNormalizer.php",
+          "native_exists": true,
+          "native_sha256": "664560d7346b39b4efec68a7c07b27514eac202b35c919173d2bc1bd32fc4912",
+          "release_sha256": "664560d7346b39b4efec68a7c07b27514eac202b35c919173d2bc1bd32fc4912",
+          "observed_main_sha256": "664560d7346b39b4efec68a7c07b27514eac202b35c919173d2bc1bd32fc4912",
+          "native_matches_release": true,
+          "native_matches_observed_main": true
+        },
+        {
+          "path": "backend/src/Radio/AutoDJ/Annotations.php",
+          "native_exists": true,
+          "native_sha256": "f9a1796d6ef07966bbb8716a23b6cc801e4a5c31773738175c996aea88de1044",
+          "release_sha256": "9cb9990d50fded469d1c14c57cced37cab2f7537391eb3da5ac1fa5011cf668d",
+          "observed_main_sha256": "9cb9990d50fded469d1c14c57cced37cab2f7537391eb3da5ac1fa5011cf668d",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Radio/Backend/Liquidsoap/PlaylistFileWriter.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": "b3d0ea6ea702af7280f7525bb1c52f8a2a552856b17bbed435e72851bf7a693e",
+          "observed_main_sha256": "0b8140ab37f6dad2a57b03dce8bbdd6afc685c1067e3292eba5c0f1c8f6ce9f6",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-5p2m-qpw2-g94h",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-5p2m-qpw2-g94h",
+      "severity": "medium",
+      "published_at": "2026-11-29T06:18:09Z",
+      "published_fixed_version_metadata": [
+        ""
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Radio/AutoDJ/QueueBuilder.php",
+          "native_exists": true,
+          "native_sha256": "729c5cb816f943771c287b7ab24b1a78a9ddd5b2ea43846c9b0ecfe4844eac7e",
+          "release_sha256": "67ff9cc4de5d95a61f2febaa2f64618decce04e542fbb9b824fbd9aa80f16bc1",
+          "observed_main_sha256": "b48ada6ca8910fd898d0e896d24552cb31153cc86ea834beffda9b938e8071be",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Radio/Remote/AbstractRemote.php",
+          "native_exists": true,
+          "native_sha256": "e521cd3acc9d460354028f62b6f499eac86d7747b89ed912c3a5b819bc36f14b",
+          "release_sha256": "cc014228c388c85389ec6afd91931125591dc11582e2be86755d5663445b6bb1",
+          "observed_main_sha256": "cc014228c388c85389ec6afd91931125591dc11582e2be86755d5663445b6bb1",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Utilities/UserUrlFilter.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": "160ec9e265684ba83a5ee6c91c2cdc8c573639f5bf6857b486c5161d92d7274e",
+          "observed_main_sha256": "160ec9e265684ba83a5ee6c91c2cdc8c573639f5bf6857b486c5161d92d7274e",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Webhook/Connector/AbstractConnector.php",
+          "native_exists": true,
+          "native_sha256": "55f6c1402a4f73b4c4812093d18c5ce2c589b7c629db175bbd673f98c103b425",
+          "release_sha256": "ffe4681bf87bce6f270a3166f409441c9550de549b563935479220d1f2f057a5",
+          "observed_main_sha256": "ffe4681bf87bce6f270a3166f409441c9550de549b563935479220d1f2f057a5",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-8w6m-cv6x-crx7",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-8w6m-cv6x-crx7",
+      "severity": "medium",
+      "published_at": "2026-11-28T17:16:32Z",
+      "published_fixed_version_metadata": [
+        null
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Api/Stations/Mounts/Intro/GetIntroAction.php",
+          "native_exists": true,
+          "native_sha256": "8e0df2d7119dab2f7ea5ccad9dbf2675651a59c0d00d0987297fc105edacfe3d",
+          "release_sha256": "8e0df2d7119dab2f7ea5ccad9dbf2675651a59c0d00d0987297fc105edacfe3d",
+          "observed_main_sha256": "8e0df2d7119dab2f7ea5ccad9dbf2675651a59c0d00d0987297fc105edacfe3d",
+          "native_matches_release": true,
+          "native_matches_observed_main": true
+        },
+        {
+          "path": "backend/src/Entity/StationMount.php",
+          "native_exists": true,
+          "native_sha256": "b85db2c9aa51846416cc8700ca868ef711b7b5046862fc0c2600a6ecaa372b08",
+          "release_sha256": "fce81b1ec552e32367dfc9ad19b1c0d2a8cf957d6a6f435b168ae0b4e3a83a68",
+          "observed_main_sha256": "6cb40b5d28fb486fe2f70dbf1b3e9bee36e4c987d04035c5bad4d28b1b2ac07b",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-x2xw-pfw8-grqg",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-x2xw-pfw8-grqg",
+      "severity": "high",
+      "published_at": "2026-11-29T06:19:04Z",
+      "published_fixed_version_metadata": [
+        null
+      ],
+      "status": "REMOVED_EXECUTION_PATH",
+      "disposition": "The described Liquidsoap execution path is absent from the supported native runtime. Retain review of shared PHP input and native configuration boundaries; this is not blanket input-security parity.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Radio/AutoDJ/Annotations.php",
+          "native_exists": true,
+          "native_sha256": "f9a1796d6ef07966bbb8716a23b6cc801e4a5c31773738175c996aea88de1044",
+          "release_sha256": "9cb9990d50fded469d1c14c57cced37cab2f7537391eb3da5ac1fa5011cf668d",
+          "observed_main_sha256": "9cb9990d50fded469d1c14c57cced37cab2f7537391eb3da5ac1fa5011cf668d",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Radio/AutoDJ/QueueBuilder.php",
+          "native_exists": true,
+          "native_sha256": "729c5cb816f943771c287b7ab24b1a78a9ddd5b2ea43846c9b0ecfe4844eac7e",
+          "release_sha256": "67ff9cc4de5d95a61f2febaa2f64618decce04e542fbb9b824fbd9aa80f16bc1",
+          "observed_main_sha256": "b48ada6ca8910fd898d0e896d24552cb31153cc86ea834beffda9b938e8071be",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-x5g5-h4r5-qxvf",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-x5g5-h4r5-qxvf",
+      "severity": "low",
+      "published_at": "2026-11-09T02:24:31Z",
+      "published_fixed_version_metadata": [
+        "0.24.1"
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Api/Internal/RelaysController.php",
+          "native_exists": true,
+          "native_sha256": "34ae892122fbe33385f68d12da30ecc04fc1ed12a4eb305b18c9116c0ede52d2",
+          "release_sha256": "18a22850136a8f2b61d302ee3898b8d2558b8a3030567b026c328cf908999365",
+          "observed_main_sha256": "18a22850136a8f2b61d302ee3898b8d2558b8a3030567b026c328cf908999365",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-8w86-h2h5-w4cc",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-8w86-h2h5-w4cc",
+      "severity": "low",
+      "published_at": "2026-11-09T01:19:50Z",
+      "published_fixed_version_metadata": [
+        "0.24.1"
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Middleware/StationPublicApi.php",
+          "native_exists": true,
+          "native_sha256": "bde2f068bfd9e618b5aa976c3bf837408a1f1aeb6aba783b713b496b86c20710",
+          "release_sha256": "d607579d63b4d5fb62bdb03b8480ae71ac8f5784a7da258a924816000f27602d",
+          "observed_main_sha256": "d607579d63b4d5fb62bdb03b8480ae71ac8f5784a7da258a924816000f27602d",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-r23w-hv44-7pjq",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-r23w-hv44-7pjq",
+      "severity": "medium",
+      "published_at": "2026-11-05T21:05:21Z",
+      "published_fixed_version_metadata": [
+        null
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Api/Stations/ProfileEditController.php",
+          "native_exists": true,
+          "native_sha256": "1a0f2f9046e935f62679b1d4fe5bcb7289d6b2933861c6bf92d78348123020a6",
+          "release_sha256": "f28eddc61304b540302ff22e6d21fa71901613b310ca31c3be326154dd5a151e",
+          "observed_main_sha256": "74e45798f86ec2ca92cc61b7449182c4a4561b3c63534be7225c545cb3d16244",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-4r56-qj88-h46c",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-4r56-qj88-h46c",
+      "severity": "medium",
+      "published_at": "2026-11-05T19:54:38Z",
+      "published_fixed_version_metadata": [
+        null
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Api/Stations/Files/EditAction.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": null,
+          "observed_main_sha256": null,
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-mf65-hj88-hvrw",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-mf65-hj88-hvrw",
+      "severity": "high",
+      "published_at": "2026-11-05T19:42:26Z",
+      "published_fixed_version_metadata": [
+        null
+      ],
+      "status": "REMOVED_EXECUTION_PATH",
+      "disposition": "The described Liquidsoap execution path is absent from the supported native runtime. Retain review of shared PHP input and native configuration boundaries; this is not blanket input-security parity.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Entity/StationMedia.php",
+          "native_exists": true,
+          "native_sha256": "3b0dd152a3fc950108705ac683597c2a19848cd8a5800d2cad6849f464c25729",
+          "release_sha256": "8678c61a9f0e0b16d04d00face706f7a476df18d2bb2c32c67b022181ca5ddfe",
+          "observed_main_sha256": "8678c61a9f0e0b16d04d00face706f7a476df18d2bb2c32c67b022181ca5ddfe",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Entity/Traits/HasSongFields.php",
+          "native_exists": true,
+          "native_sha256": "1926aed5656741f5ae3c7a59012cc3597c00976e90ef7e5261ba252463d440b4",
+          "release_sha256": "1926aed5656741f5ae3c7a59012cc3597c00976e90ef7e5261ba252463d440b4",
+          "observed_main_sha256": "1926aed5656741f5ae3c7a59012cc3597c00976e90ef7e5261ba252463d440b4",
+          "native_matches_release": true,
+          "native_matches_observed_main": true
+        },
+        {
+          "path": "backend/src/Radio/AutoDJ/Annotations.php",
+          "native_exists": true,
+          "native_sha256": "f9a1796d6ef07966bbb8716a23b6cc801e4a5c31773738175c996aea88de1044",
+          "release_sha256": "9cb9990d50fded469d1c14c57cced37cab2f7537391eb3da5ac1fa5011cf668d",
+          "observed_main_sha256": "9cb9990d50fded469d1c14c57cced37cab2f7537391eb3da5ac1fa5011cf668d",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Radio/Backend/Liquidsoap/ConfigWriter.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": "efcafb95c50407f7a5d6dcf5a053b331a4d15560d942746130deb2b9333ca09e",
+          "observed_main_sha256": "efcafb95c50407f7a5d6dcf5a053b331a4d15560d942746130deb2b9333ca09e",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Radio/Backend/Liquidsoap/PlaylistFileWriter.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": "b3d0ea6ea702af7280f7525bb1c52f8a2a552856b17bbed435e72851bf7a693e",
+          "observed_main_sha256": "0b8140ab37f6dad2a57b03dce8bbdd6afc685c1067e3292eba5c0f1c8f6ce9f6",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-3mcm-xm6c-fj44",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-3mcm-xm6c-fj44",
+      "severity": "medium",
+      "published_at": "2026-10-24T15:15:36Z",
+      "published_fixed_version_metadata": [
+        "0.24.0"
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Webhook/Connector/GroupMe.php",
+          "native_exists": true,
+          "native_sha256": "ee82095675568a497c411819b53bd15b356a6b2e2ff3cf186aa07d786fc46614",
+          "release_sha256": "f1ccaa873a24f7deffadbea05eb46785f898f4a0757b524b5674c32c7c61d3aa",
+          "observed_main_sha256": "f1ccaa873a24f7deffadbea05eb46785f898f4a0757b524b5674c32c7c61d3aa",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Webhook/Connector/Mastodon.php",
+          "native_exists": true,
+          "native_sha256": "6dedc05f972fbb8add2712e7e84632ccd0169a079644a131db36840bbd6e4c27",
+          "release_sha256": "0a7c2e2bcdabb4598894c6e9d34c01195ed4d087874cae9e44887c6e6d3627f7",
+          "observed_main_sha256": "0a7c2e2bcdabb4598894c6e9d34c01195ed4d087874cae9e44887c6e6d3627f7",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Webhook/Connector/RadioReg.php",
+          "native_exists": true,
+          "native_sha256": "0019e205c452416a77db43b3a5c9e97af682307a4fd5ff49759dcb1184cc8528",
+          "release_sha256": "7ee6a49eb98cedd3f6936a3e55a156c79eb7b194b419da1813980edd60f56c4b",
+          "observed_main_sha256": "7ee6a49eb98cedd3f6936a3e55a156c79eb7b194b419da1813980edd60f56c4b",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Webhook/Connector/Telegram.php",
+          "native_exists": true,
+          "native_sha256": "64c94587847366e3d702efe13a2d8c6521ed43058826023d2b433b2bc3bd4cbd",
+          "release_sha256": "19d42e086f2c5960893a2630705ef47843ad94d9fe6cdbc57552d401bc1dec9c",
+          "observed_main_sha256": "19d42e086f2c5960893a2630705ef47843ad94d9fe6cdbc57552d401bc1dec9c",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-2wcv-vv3g-g86q",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-2wcv-vv3g-g86q",
+      "severity": "high",
+      "published_at": "2026-10-18T17:16:13Z",
+      "published_fixed_version_metadata": [
+        ""
+      ],
+      "status": "EXCLUDED_SHOUTCAST_RUNTIME",
+      "disposition": "SHOUTcast is excluded by the governing directive. Native Icecast/profile permissions remain an applicable independent review.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Api/Stations/ProfileEditController.php",
+          "native_exists": true,
+          "native_sha256": "1a0f2f9046e935f62679b1d4fe5bcb7289d6b2933861c6bf92d78348123020a6",
+          "release_sha256": "f28eddc61304b540302ff22e6d21fa71901613b310ca31c3be326154dd5a151e",
+          "observed_main_sha256": "74e45798f86ec2ca92cc61b7449182c4a4561b3c63534be7225c545cb3d16244",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Entity/Station.php",
+          "native_exists": true,
+          "native_sha256": "efa2a916d09e1e6a755c7366c50d4d720d4a33324df32d7bf19ad287c7b654da",
+          "release_sha256": "dc8b82ea4fb38db45c1fc640cbd4f886aecf5033c97e621512073f2aed7c638b",
+          "observed_main_sha256": "d94a98e221beab8c447587e74bf9d9c1cb6a4c66b019da602ca67b226035256f",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Entity/StationFrontendConfiguration.php",
+          "native_exists": true,
+          "native_sha256": "9e968c11861f1cc3266e3cd81c35d0aa593463c4a63325240f32f2e48a273182",
+          "release_sha256": "6e2f65d2cd2c091c0c7113efa3a3b93a8ca5a335d5640631430e8427b22c0e4c",
+          "observed_main_sha256": "6e2f65d2cd2c091c0c7113efa3a3b93a8ca5a335d5640631430e8427b22c0e4c",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Radio/Frontend/Shoutcast.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": "bd9a06455a58865f414396e91241f1d252c129e1e16c104c3b83169a2d84d122",
+          "observed_main_sha256": "bd9a06455a58865f414396e91241f1d252c129e1e16c104c3b83169a2d84d122",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-23wx-88m8-pfm2",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-23wx-88m8-pfm2",
+      "severity": "high",
+      "published_at": "2026-10-18T16:50:35Z",
+      "published_fixed_version_metadata": [
+        ""
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Radio/Configuration.php",
+          "native_exists": true,
+          "native_sha256": "0de329ed96bad06d7ec6de6931324cd4f1a89a022712ee232fc4fae3ae365394",
+          "release_sha256": "37187c23ce08356f2b35cb306511dc38a1da030a3c766faca72f3c7c2675e122",
+          "observed_main_sha256": "37187c23ce08356f2b35cb306511dc38a1da030a3c766faca72f3c7c2675e122",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-c45c-wrcp-22fx",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-c45c-wrcp-22fx",
+      "severity": "high",
+      "published_at": "2026-10-18T15:44:34Z",
+      "published_fixed_version_metadata": [
+        null
+      ],
+      "status": "REMOVED_EXECUTION_PATH",
+      "disposition": "The described Liquidsoap execution path is absent from the supported native runtime. Retain review of shared PHP input and native configuration boundaries; this is not blanket input-security parity.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Radio/Backend/Liquidsoap/ConfigWriter.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": "efcafb95c50407f7a5d6dcf5a053b331a4d15560d942746130deb2b9333ca09e",
+          "observed_main_sha256": "efcafb95c50407f7a5d6dcf5a053b331a4d15560d942746130deb2b9333ca09e",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-q3x9-qgv6-hgq3",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-q3x9-qgv6-hgq3",
+      "severity": "medium",
+      "published_at": "2026-10-18T16:23:36Z",
+      "published_fixed_version_metadata": [
+        ""
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Api/Stations/Waveform/GetWaveformAction.php",
+          "native_exists": true,
+          "native_sha256": "c3d411f61d9a06670be6d5e890eeef4014d6b889650cbf7bcd0c7ccb5b14877a",
+          "release_sha256": "c3d411f61d9a06670be6d5e890eeef4014d6b889650cbf7bcd0c7ccb5b14877a",
+          "observed_main_sha256": "c3d411f61d9a06670be6d5e890eeef4014d6b889650cbf7bcd0c7ccb5b14877a",
+          "native_matches_release": true,
+          "native_matches_observed_main": true
+        },
+        {
+          "path": "backend/src/Controller/Api/Stations/Waveform/PostCacheWaveformAction.php",
+          "native_exists": true,
+          "native_sha256": "31ec30bd5a6bb0607084b42862f29174e3b69de14f31242586f269a356f74bb1",
+          "release_sha256": "31ec30bd5a6bb0607084b42862f29174e3b69de14f31242586f269a356f74bb1",
+          "observed_main_sha256": "31ec30bd5a6bb0607084b42862f29174e3b69de14f31242586f269a356f74bb1",
+          "native_matches_release": true,
+          "native_matches_observed_main": true
+        },
+        {
+          "path": "backend/src/Middleware/GetStation.php",
+          "native_exists": true,
+          "native_sha256": "d531882a88c4590a45984ed47221b6b66fb385a01b5d09149b92b72b194d3081",
+          "release_sha256": "d531882a88c4590a45984ed47221b6b66fb385a01b5d09149b92b72b194d3081",
+          "observed_main_sha256": "d531882a88c4590a45984ed47221b6b66fb385a01b5d09149b92b72b194d3081",
+          "native_matches_release": true,
+          "native_matches_observed_main": true
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-qh22-76gf-qwc4",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-qh22-76gf-qwc4",
+      "severity": "high",
+      "published_at": "2026-10-18T15:58:32Z",
+      "published_fixed_version_metadata": [
+        "0.24.0"
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Webhook/Connector/GroupMe.php",
+          "native_exists": true,
+          "native_sha256": "ee82095675568a497c411819b53bd15b356a6b2e2ff3cf186aa07d786fc46614",
+          "release_sha256": "f1ccaa873a24f7deffadbea05eb46785f898f4a0757b524b5674c32c7c61d3aa",
+          "observed_main_sha256": "f1ccaa873a24f7deffadbea05eb46785f898f4a0757b524b5674c32c7c61d3aa",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Webhook/Connector/Mastodon.php",
+          "native_exists": true,
+          "native_sha256": "6dedc05f972fbb8add2712e7e84632ccd0169a079644a131db36840bbd6e4c27",
+          "release_sha256": "0a7c2e2bcdabb4598894c6e9d34c01195ed4d087874cae9e44887c6e6d3627f7",
+          "observed_main_sha256": "0a7c2e2bcdabb4598894c6e9d34c01195ed4d087874cae9e44887c6e6d3627f7",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Webhook/Connector/RadioReg.php",
+          "native_exists": true,
+          "native_sha256": "0019e205c452416a77db43b3a5c9e97af682307a4fd5ff49759dcb1184cc8528",
+          "release_sha256": "7ee6a49eb98cedd3f6936a3e55a156c79eb7b194b419da1813980edd60f56c4b",
+          "observed_main_sha256": "7ee6a49eb98cedd3f6936a3e55a156c79eb7b194b419da1813980edd60f56c4b",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Webhook/Connector/Telegram.php",
+          "native_exists": true,
+          "native_sha256": "64c94587847366e3d702efe13a2d8c6521ed43058826023d2b433b2bc3bd4cbd",
+          "release_sha256": "19d42e086f2c5960893a2630705ef47843ad94d9fe6cdbc57552d401bc1dec9c",
+          "observed_main_sha256": "19d42e086f2c5960893a2630705ef47843ad94d9fe6cdbc57552d401bc1dec9c",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-cqgx-rqjr-5gf4",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-cqgx-rqjr-5gf4",
+      "severity": "low",
+      "published_at": "2026-10-18T15:30:42Z",
+      "published_fixed_version_metadata": [
+        null
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Frontend/PublicPages/PlaylistAction.php",
+          "native_exists": true,
+          "native_sha256": "b35fe26a13653ddde0168e0d217ebe3cac8565fd06af5268b97a443e9d855d62",
+          "release_sha256": "7301186586eb642b42686e1724c7c35471941a77efc4ed6e82a0877bbe21471c",
+          "observed_main_sha256": "7301186586eb642b42686e1724c7c35471941a77efc4ed6e82a0877bbe21471c",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Entity/StationMount.php",
+          "native_exists": true,
+          "native_sha256": "b85db2c9aa51846416cc8700ca868ef711b7b5046862fc0c2600a6ecaa372b08",
+          "release_sha256": "fce81b1ec552e32367dfc9ad19b1c0d2a8cf957d6a6f435b168ae0b4e3a83a68",
+          "observed_main_sha256": "6cb40b5d28fb486fe2f70dbf1b3e9bee36e4c987d04035c5bad4d28b1b2ac07b",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-5x35-83gj-w8gw",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-5x35-83gj-w8gw",
+      "severity": "high",
+      "published_at": "2026-10-18T18:34:53Z",
+      "published_fixed_version_metadata": [
+        "0.24"
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Api/Stations/Files/ExportAction.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": null,
+          "observed_main_sha256": null,
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-jqwc-h3rq-frmw",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-jqwc-h3rq-frmw",
+      "severity": "high",
+      "published_at": "2026-08-07T18:20:43Z",
+      "published_fixed_version_metadata": [
+        ">0.23.8"
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Api/Stations/AbstractSearchableListAction.php",
+          "native_exists": true,
+          "native_sha256": "5190a273cf7443b54ce698918b7805047aaa72cb0b12af9d98aaa10bf5e809ff",
+          "release_sha256": "6f1155ac7e61d69c5a98d2f22f77fd245f24f14d1ec551db5ab1f4d765e2a6e2",
+          "observed_main_sha256": "6f1155ac7e61d69c5a98d2f22f77fd245f24f14d1ec551db5ab1f4d765e2a6e2",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-4h6m-rrxm-7w3m",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-4h6m-rrxm-7w3m",
+      "severity": "high",
+      "published_at": "2026-08-07T20:33:43Z",
+      "published_fixed_version_metadata": [
+        ""
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Entity/StationRemote.php",
+          "native_exists": true,
+          "native_sha256": "89dca4fe4fc6b8a6dfb4da8786ab3ef6c74a10c9ed3371397494a91e391a2b19",
+          "release_sha256": "5d7e27291c410531e3881208617c69cbd4c6c1893596e852d04fc66cc260e7ee",
+          "observed_main_sha256": "5d7e27291c410531e3881208617c69cbd4c6c1893596e852d04fc66cc260e7ee",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Radio/Remote/AbstractRemote.php",
+          "native_exists": true,
+          "native_sha256": "e521cd3acc9d460354028f62b6f499eac86d7747b89ed912c3a5b819bc36f14b",
+          "release_sha256": "cc014228c388c85389ec6afd91931125591dc11582e2be86755d5663445b6bb1",
+          "observed_main_sha256": "cc014228c388c85389ec6afd91931125591dc11582e2be86755d5663445b6bb1",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Utilities/Urls.php",
+          "native_exists": true,
+          "native_sha256": "53348b4b70b1d240a0b8c8d74116bc243132475259079455c7b9870c9983aceb",
+          "release_sha256": "53348b4b70b1d240a0b8c8d74116bc243132475259079455c7b9870c9983aceb",
+          "observed_main_sha256": "53348b4b70b1d240a0b8c8d74116bc243132475259079455c7b9870c9983aceb",
+          "native_matches_release": true,
+          "native_matches_observed_main": true
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-3jp3-3wqw-jvw4",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-3jp3-3wqw-jvw4",
+      "severity": "high",
+      "published_at": "2026-08-07T20:34:01Z",
+      "published_fixed_version_metadata": [
+        ""
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Utilities/Urls.php",
+          "native_exists": true,
+          "native_sha256": "53348b4b70b1d240a0b8c8d74116bc243132475259079455c7b9870c9983aceb",
+          "release_sha256": "53348b4b70b1d240a0b8c8d74116bc243132475259079455c7b9870c9983aceb",
+          "observed_main_sha256": "53348b4b70b1d240a0b8c8d74116bc243132475259079455c7b9870c9983aceb",
+          "native_matches_release": true,
+          "native_matches_observed_main": true
+        },
+        {
+          "path": "backend/src/Webhook/Connector/AbstractConnector.php",
+          "native_exists": true,
+          "native_sha256": "55f6c1402a4f73b4c4812093d18c5ce2c589b7c629db175bbd673f98c103b425",
+          "release_sha256": "ffe4681bf87bce6f270a3166f409441c9550de549b563935479220d1f2f057a5",
+          "observed_main_sha256": "ffe4681bf87bce6f270a3166f409441c9550de549b563935479220d1f2f057a5",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Webhook/Connector/Generic.php",
+          "native_exists": true,
+          "native_sha256": "487a9336da225a441371bbdb588c5a2c00082323baa4216719a9cc23ab9b03f0",
+          "release_sha256": "06c8800b8c7cef3bb2971f978ca32e3f5cafa76296993e46e4ca2c484707e94e",
+          "observed_main_sha256": "06c8800b8c7cef3bb2971f978ca32e3f5cafa76296993e46e4ca2c484707e94e",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-rrjx-wrhf-8v47",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-rrjx-wrhf-8v47",
+      "severity": "high",
+      "published_at": "2026-08-08T02:49:01Z",
+      "published_fixed_version_metadata": [
+        ""
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Radio/AutoDJ/QueueBuilder.php",
+          "native_exists": true,
+          "native_sha256": "729c5cb816f943771c287b7ab24b1a78a9ddd5b2ea43846c9b0ecfe4844eac7e",
+          "release_sha256": "67ff9cc4de5d95a61f2febaa2f64618decce04e542fbb9b824fbd9aa80f16bc1",
+          "observed_main_sha256": "b48ada6ca8910fd898d0e896d24552cb31153cc86ea834beffda9b938e8071be",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-qwh6-x463-ccf4",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-qwh6-x463-ccf4",
+      "severity": "high",
+      "published_at": "2026-08-07T21:17:38Z",
+      "published_fixed_version_metadata": [
+        ""
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Api/Stations/Vue/ProfileAction.php",
+          "native_exists": true,
+          "native_sha256": "95069d215a178b2f168e21a524421c731533bdd7aeae5fc55d81ba7115ea3bf2",
+          "release_sha256": "a83acfe50fc6e48da40b0405f1c22c77ee8610a7efadf35c90126e8801798452",
+          "observed_main_sha256": "a83acfe50fc6e48da40b0405f1c22c77ee8610a7efadf35c90126e8801798452",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-73rf-jp3g-8rcf",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-73rf-jp3g-8rcf",
+      "severity": "high",
+      "published_at": "2026-08-07T20:49:22Z",
+      "published_fixed_version_metadata": [
+        ""
+      ],
+      "status": "REMOVED_EXECUTION_PATH",
+      "disposition": "The described Liquidsoap execution path is absent from the supported native runtime. Retain review of shared PHP input and native configuration boundaries; this is not blanket input-security parity.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Radio/Backend/Liquidsoap/ConfigWriter.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": "efcafb95c50407f7a5d6dcf5a053b331a4d15560d942746130deb2b9333ca09e",
+          "observed_main_sha256": "efcafb95c50407f7a5d6dcf5a053b331a4d15560d942746130deb2b9333ca09e",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-q8wg-3qg7-8pc7",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-q8wg-3qg7-8pc7",
+      "severity": "high",
+      "published_at": "2026-08-08T03:00:12Z",
+      "published_fixed_version_metadata": [
+        ""
+      ],
+      "status": "REMOVED_EXECUTION_PATH",
+      "disposition": "The described Liquidsoap execution path is absent from the supported native runtime. Retain review of shared PHP input and native configuration boundaries; this is not blanket input-security parity.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Api/Stations/ProfileEditController.php",
+          "native_exists": true,
+          "native_sha256": "1a0f2f9046e935f62679b1d4fe5bcb7289d6b2933861c6bf92d78348123020a6",
+          "release_sha256": "f28eddc61304b540302ff22e6d21fa71901613b310ca31c3be326154dd5a151e",
+          "observed_main_sha256": "74e45798f86ec2ca92cc61b7449182c4a4561b3c63534be7225c545cb3d16244",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Doctrine/AbstractArrayEntity.php",
+          "native_exists": true,
+          "native_sha256": "3fa6f889251028b028b843d5224cd75bdf3f522b735a05b769ac51824447d8b3",
+          "release_sha256": "3fa6f889251028b028b843d5224cd75bdf3f522b735a05b769ac51824447d8b3",
+          "observed_main_sha256": "3fa6f889251028b028b843d5224cd75bdf3f522b735a05b769ac51824447d8b3",
+          "native_matches_release": true,
+          "native_matches_observed_main": true
+        },
+        {
+          "path": "backend/src/Entity/Station.php",
+          "native_exists": true,
+          "native_sha256": "efa2a916d09e1e6a755c7366c50d4d720d4a33324df32d7bf19ad287c7b654da",
+          "release_sha256": "dc8b82ea4fb38db45c1fc640cbd4f886aecf5033c97e621512073f2aed7c638b",
+          "observed_main_sha256": "d94a98e221beab8c447587e74bf9d9c1cb6a4c66b019da602ca67b226035256f",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Radio/Backend/Liquidsoap/ConfigWriter.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": "efcafb95c50407f7a5d6dcf5a053b331a4d15560d942746130deb2b9333ca09e",
+          "observed_main_sha256": "efcafb95c50407f7a5d6dcf5a053b331a4d15560d942746130deb2b9333ca09e",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-q9cc-mp52-vrp9",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-q9cc-mp52-vrp9",
+      "severity": "medium",
+      "published_at": "2026-07-07T22:38:01Z",
+      "published_fixed_version_metadata": [
+        ""
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Frontend/PublicPages/OnDemandAction.php",
+          "native_exists": true,
+          "native_sha256": "c68d04680001507a1f27788b2aee1b447c3e1b69cb6cada353868316ea2474b7",
+          "release_sha256": "c68d04680001507a1f27788b2aee1b447c3e1b69cb6cada353868316ea2474b7",
+          "observed_main_sha256": "c68d04680001507a1f27788b2aee1b447c3e1b69cb6cada353868316ea2474b7",
+          "native_matches_release": true,
+          "native_matches_observed_main": true
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-4fm3-ggg2-c6qx",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-4fm3-ggg2-c6qx",
+      "severity": "medium",
+      "published_at": "2026-04-23T19:58:04Z",
+      "published_fixed_version_metadata": [
+        ">= 0.23.6"
+      ],
+      "status": "NATIVE_EQUIVALENT_PARTIALLY_QUALIFIED",
+      "disposition": "The Liquidsoap callback is replaced by authenticated native callbacks. Accepted 5B/5C/5D controls prove adapter-key and station ownership restrictions. External network/reverse-proxy origin policy requires its own qualification.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Api/Internal/LiquidsoapAction.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": "fea6cc5f383cb2f05ec63ec72bce341a95eba2f858a4eeadcedaaebb7ec444cc",
+          "observed_main_sha256": "fea6cc5f383cb2f05ec63ec72bce341a95eba2f858a4eeadcedaaebb7ec444cc",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Radio/Backend/Liquidsoap/Command/CopyCommand.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": "803f2e59558acb5eba77f3b11cd06c25b34276acd88746dccea544978a3697d9",
+          "observed_main_sha256": "803f2e59558acb5eba77f3b11cd06c25b34276acd88746dccea544978a3697d9",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Radio/Backend/Liquidsoap/Command/DjOffCommand.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": "44406e89066e2a85ac128ad91939dc4f9a5c637089e63fb470127f5165f4c898",
+          "observed_main_sha256": "44406e89066e2a85ac128ad91939dc4f9a5c637089e63fb470127f5165f4c898",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Radio/Backend/Liquidsoap/Command/DjOnCommand.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": "680ad65dc62cac6b8d0b0649f139bcacde0bae7b92d2ae8070987a5b023df0dd",
+          "observed_main_sha256": "680ad65dc62cac6b8d0b0649f139bcacde0bae7b92d2ae8070987a5b023df0dd",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Radio/Backend/Liquidsoap/Command/FeedbackCommand.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": "7b6fef61f867df5631deb7643ef7af4abfe93d8989a3383dc6642a48c0093306",
+          "observed_main_sha256": "7b6fef61f867df5631deb7643ef7af4abfe93d8989a3383dc6642a48c0093306",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-qff7-q5fm-8p76",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-qff7-q5fm-8p76",
+      "severity": "medium",
+      "published_at": "2026-04-23T20:05:51Z",
+      "published_fixed_version_metadata": [
+        ">= 0.23.6"
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Api/Stations/Files/PlayAction.php",
+          "native_exists": true,
+          "native_sha256": "9df8e062c84535abf2287ed484785ecc259d7a4baa739ceec3f6554cf132058c",
+          "release_sha256": "9df8e062c84535abf2287ed484785ecc259d7a4baa739ceec3f6554cf132058c",
+          "observed_main_sha256": "9df8e062c84535abf2287ed484785ecc259d7a4baa739ceec3f6554cf132058c",
+          "native_matches_release": true,
+          "native_matches_observed_main": true
+        },
+        {
+          "path": "backend/src/Middleware/RequireLogin.php",
+          "native_exists": true,
+          "native_sha256": "82fb332103953b44ca370e14e00ecdde78336e020e746469d4a4acfd52ae22db",
+          "release_sha256": "82fb332103953b44ca370e14e00ecdde78336e020e746469d4a4acfd52ae22db",
+          "observed_main_sha256": "82fb332103953b44ca370e14e00ecdde78336e020e746469d4a4acfd52ae22db",
+          "native_matches_release": true,
+          "native_matches_observed_main": true
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-gv7r-3mr9-h5x8",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-gv7r-3mr9-h5x8",
+      "severity": "high",
+      "published_at": "2026-04-23T19:37:18Z",
+      "published_fixed_version_metadata": [
+        ">= 0.23.6"
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Frontend/Account/ForgotPasswordAction.php",
+          "native_exists": true,
+          "native_sha256": "c284e13a237f1d9318eb9526878a5e1e60b43f4dd98706ecec3b0393face4b16",
+          "release_sha256": "c284e13a237f1d9318eb9526878a5e1e60b43f4dd98706ecec3b0393face4b16",
+          "observed_main_sha256": "c284e13a237f1d9318eb9526878a5e1e60b43f4dd98706ecec3b0393face4b16",
+          "native_matches_release": true,
+          "native_matches_observed_main": true
+        },
+        {
+          "path": "backend/src/Controller/Frontend/Account/LoginTokenAction.php",
+          "native_exists": true,
+          "native_sha256": "19ff301e49fb09101447b2004c81517abab91495bb8b18b4d7344f0536c46483",
+          "release_sha256": "19ff301e49fb09101447b2004c81517abab91495bb8b18b4d7344f0536c46483",
+          "observed_main_sha256": "19ff301e49fb09101447b2004c81517abab91495bb8b18b4d7344f0536c46483",
+          "native_matches_release": true,
+          "native_matches_observed_main": true
+        },
+        {
+          "path": "backend/src/Entity/Settings.php",
+          "native_exists": true,
+          "native_sha256": "3edb788567a512b6400a5116b58bab44e7214aeecb980d4ff794173680f5866c",
+          "release_sha256": "221f5634d6f54b76788b4561170ce202b4f7545158d7ecd7447ea049567fc4d0",
+          "observed_main_sha256": "221f5634d6f54b76788b4561170ce202b4f7545158d7ecd7447ea049567fc4d0",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Http/Router.php",
+          "native_exists": true,
+          "native_sha256": "8ba956c81e19fed0f8fa53091915d1c665d2cb258a639cedf3b6b1c29c149c00",
+          "release_sha256": "8ba956c81e19fed0f8fa53091915d1c665d2cb258a639cedf3b6b1c29c149c00",
+          "observed_main_sha256": "8ba956c81e19fed0f8fa53091915d1c665d2cb258a639cedf3b6b1c29c149c00",
+          "native_matches_release": true,
+          "native_matches_observed_main": true
+        },
+        {
+          "path": "backend/src/Middleware/ApplyXForwarded.php",
+          "native_exists": true,
+          "native_sha256": "627e7afa037199e5f58cd23fef1c7fa79d4935a567da9d38d305a0983aed1c96",
+          "release_sha256": "627e7afa037199e5f58cd23fef1c7fa79d4935a567da9d38d305a0983aed1c96",
+          "observed_main_sha256": "72ee8227989f77817f9380a6b767cdcc101e4ce199ffa57faac7abb196ff8261",
+          "native_matches_release": true,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-q4ph-8x8g-95f8",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-q4ph-8x8g-95f8",
+      "severity": "high",
+      "published_at": "2026-04-23T20:10:32Z",
+      "published_fixed_version_metadata": [
+        ">= 0.23.6"
+      ],
+      "status": "REMOVED_EXECUTION_PATH",
+      "disposition": "The described Liquidsoap execution path is absent from the supported native runtime. Retain review of shared PHP input and native configuration boundaries; this is not blanket input-security parity.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Radio/Backend/Liquidsoap/ConfigWriter.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": "efcafb95c50407f7a5d6dcf5a053b331a4d15560d942746130deb2b9333ca09e",
+          "observed_main_sha256": "efcafb95c50407f7a5d6dcf5a053b331a4d15560d942746130deb2b9333ca09e",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-vp2f-cqqp-478j",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-vp2f-cqqp-478j",
+      "severity": "high",
+      "published_at": "2026-04-23T19:32:57Z",
+      "published_fixed_version_metadata": [
+        ">=0.23.6"
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Controller/Api/Stations/Files/FlowUploadAction.php",
+          "native_exists": true,
+          "native_sha256": "014118c1229e80b810540812a10ba66b53389bc0edaaa74cb4a5438e6a51ec00",
+          "release_sha256": "014118c1229e80b810540812a10ba66b53389bc0edaaa74cb4a5438e6a51ec00",
+          "observed_main_sha256": "bca381864a59c07b40966ab95ecb0f5161fd40381035c9c825b0c4004f116689",
+          "native_matches_release": true,
+          "native_matches_observed_main": false
+        },
+        {
+          "path": "backend/src/Flysystem/LocalFilesystem.php",
+          "native_exists": true,
+          "native_sha256": "8818432fa76b74bc02a1f7a2e04f9a3686667b5f7df4405aa02b051418d43a71",
+          "release_sha256": "8818432fa76b74bc02a1f7a2e04f9a3686667b5f7df4405aa02b051418d43a71",
+          "observed_main_sha256": "8818432fa76b74bc02a1f7a2e04f9a3686667b5f7df4405aa02b051418d43a71",
+          "native_matches_release": true,
+          "native_matches_observed_main": true
+        },
+        {
+          "path": "backend/src/Media/MediaProcessor.php",
+          "native_exists": true,
+          "native_sha256": "ced414ea16ecdffe7afb4fa81332d6faf15ed5c1a0ed2371fa450877f7acd153",
+          "release_sha256": "ced414ea16ecdffe7afb4fa81332d6faf15ed5c1a0ed2371fa450877f7acd153",
+          "observed_main_sha256": "d1b321a4bd1a516ca23173085d8fcc2552ea277f849a1d5f2864c0bd193f98ee",
+          "native_matches_release": true,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-93fx-5qgc-wr38",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-93fx-5qgc-wr38",
+      "severity": "high",
+      "published_at": "2026-03-08T14:50:17Z",
+      "published_fixed_version_metadata": [
+        "0.23.4"
+      ],
+      "status": "REMOVED_EXECUTION_PATH",
+      "disposition": "The described Liquidsoap execution path is absent from the supported native runtime. Retain review of shared PHP input and native configuration boundaries; this is not blanket input-security parity.",
+      "source_comparison": [
+        {
+          "path": "backend/src/Radio/Backend/Liquidsoap/ConfigWriter.php",
+          "native_exists": false,
+          "native_sha256": null,
+          "release_sha256": "efcafb95c50407f7a5d6dcf5a053b331a4d15560d942746130deb2b9333ca09e",
+          "observed_main_sha256": "efcafb95c50407f7a5d6dcf5a053b331a4d15560d942746130deb2b9333ca09e",
+          "native_matches_release": false,
+          "native_matches_observed_main": false
+        }
+      ]
+    },
+    {
+      "advisory": "GHSA-9449-rphm-mjqr",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-9449-rphm-mjqr",
+      "severity": "low",
+      "published_at": "2025-12-11T02:03:29Z",
+      "published_fixed_version_metadata": [
+        ">= 0.23.2"
+      ],
+      "status": "APPLICABLE_REVIEW_OPEN",
+      "disposition": "Review current route/input guards against the cited advisory; file identity alone is not proof of security parity. Add targeted native authorization/negative-input evidence before closing.",
+      "source_comparison": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+[2m2026-12-04T19:09:56.311679Z[0m [32m INFO[0m azuracast-engine 0.1.0 starting for station 1 (Lifecycle a)
+[2m2026-12-04T19:09:56.311686Z[0m [32m INFO[0m logging to stdout only in this phase; supervisord is expected to redirect stdout to /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-jg5v3v6_/stations/a/config/engine.log
+[2m2026-12-04T19:09:56.311699Z[0m [32m INFO[0m control API listening on 127.0.0.1:39584
+[2m2026-12-04T19:09:56.311896Z[0m [32m INFO[0m output[local mount #1 /a.mp3]: connecting to 127.0.0.1:58711/a.mp3
+[2m2026-12-04T19:09:56.311941Z[0m [32m INFO[0m hls[aac]: starting ffmpeg segmenter -> /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-jg5v3v6_/stations/a/hls/aac.m3u8
+[2m2026-12-04T19:09:56.312273Z[0m [32m INFO[0m output[local mount #1 /a.mp3]: connected, streaming
+[2m2026-12-04T19:10:10.471791Z[0m [32m INFO[0m queue empty check for requests: true
+[2m2026-12-04T19:10:16.324848Z[0m [33m WARN[0m feedback delivery not acknowledged [3mevent_id[0m[2m=[0mv1.1796411416313.e621645bbf24dd0a68f4cb5911fc1615.5 [3mattempt[0m[2m=[0m1 [3mresult[0m[2m=[0mErr("feedback request failed: error sending request")
+[2m2026-12-04T19:10:20.229973Z[0m [32m INFO[0m azuracast-engine 0.1.0 starting for station 1 (Lifecycle a)
+[2m2026-12-04T19:10:20.229984Z[0m [32m INFO[0m logging to stdout only in this phase; supervisord is expected to redirect stdout to /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-jg5v3v6_/stations/a/config/engine.log
+[2m2026-12-04T19:10:20.229999Z[0m [32m INFO[0m control API listening on 127.0.0.1:39584
+[2m2026-12-04T19:10:20.230142Z[0m [32m INFO[0m output[local mount #1 /a.mp3]: connecting to 127.0.0.1:58711/a.mp3
+[2m2026-12-04T19:10:20.230168Z[0m [32m INFO[0m hls[aac]: starting ffmpeg segmenter -> /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-jg5v3v6_/stations/a/hls/aac.m3u8
+[2m2026-12-04T19:10:20.366908Z[0m [32m INFO[0m output[local mount #1 /a.mp3]: connected, streaming
+[2m2026-12-04T19:10:26.630854Z[0m [31mERROR[0m hls[aac]: failed writing to ffmpeg stdin: Broken pipe (os error 32); restarting in 5s
+[2m2026-12-04T19:10:31.631840Z[0m [32m INFO[0m hls[aac]: starting ffmpeg segmenter -> /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-jg5v3v6_/stations/a/hls/aac.m3u8
+[2m2026-12-04T19:10:33.931884Z[0m [31mERROR[0m hls[aac]: failed writing to ffmpeg stdin: Broken pipe (os error 32); restarting in 5s
+[2m2026-12-04T19:10:38.933393Z[0m [32m INFO[0m hls[aac]: starting ffmpeg segmenter -> /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-jg5v3v6_/stations/a/hls/aac.m3u8
+[2m2026-12-04T19:10:43.999862Z[0m [33m WARN[0m nextsong callback failed: nextsong request failed: error sending request
+[2m2026-12-04T19:10:44.659603Z[0m [32m INFO[0m queue empty check for requests: true
+[2m2026-12-04T19:11:14.199649Z[0m [32m INFO[0m output[local mount #1 /a.mp3]: connection ended; reconnecting in 5s
+[2m2026-12-04T19:11:19.200334Z[0m [32m INFO[0m output[local mount #1 /a.mp3]: connecting to 127.0.0.1:58711/a.mp3
+[2m2026-12-04T19:11:19.366934Z[0m [32m INFO[0m output[local mount #1 /a.mp3]: connected, streaming
+[2m2026-12-04T19:11:34.792756Z[0m [33m WARN[0m feedback delivery not acknowledged [3mevent_id[0m[2m=[0mv1.1796411484790.ff563ffd3faed6727cd8f8af35d70448.9 [3mattempt[0m[2m=[0m1 [3mresult[0m[2m=[0mErr("feedback request failed: error sending request")
+[2m2026-12-04T19:11:39.791999Z[0m [33m WARN[0m feedback delivery not acknowledged [3mevent_id[0m[2m=[0mv1.1796411499790.ff563ffd3faed6727cd8f8af35d70448.12 [3mattempt[0m[2m=[0m1 [3mresult[0m[2m=[0mErr("feedback returned unsuccessful status: 503 Service Unavailable")
+[2m2026-12-04T19:11:42.098986Z[0m [32m INFO[0m azuracast-engine 0.1.0 starting for station 1 (Lifecycle a)
+[2m2026-12-04T19:11:42.098997Z[0m [32m INFO[0m logging to stdout only in this phase; supervisord is expected to redirect stdout to /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-jg5v3v6_/stations/a/config/engine.log
+[2m2026-12-04T19:11:42.099010Z[0m [32m INFO[0m control API listening on 127.0.0.1:39584
+[2m2026-12-04T19:11:42.113499Z[0m [32m INFO[0m output[local mount #1 /a.mp3]: connecting to 127.0.0.1:58711/a.mp3
+[2m2026-12-04T19:11:42.113518Z[0m [32m INFO[0m hls[aac]: starting ffmpeg segmenter -> /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-jg5v3v6_/stations/a/hls/aac.m3u8
+[2m2026-12-04T19:11:42.251920Z[0m [32m INFO[0m output[local mount #1 /a.mp3]: connected, streaming
+[2m2026-12-04T19:11:42.994238Z[0m [32m INFO[0m shutdown signal received
+[2m2026-12-04T19:11:42.994327Z[0m [32m INFO[0m shutting down [3mexit_code[0m[2m=[0m0
+[2m2026-12-04T19:11:44.016242Z[0m [32m INFO[0m azuracast-engine 0.1.0 starting for station 1 (Lifecycle a)
+[2m2026-12-04T19:11:44.016252Z[0m [32m INFO[0m logging to stdout only in this phase; supervisord is expected to redirect stdout to /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-jg5v3v6_/stations/a/config/engine.log
+[2m2026-12-04T19:11:44.016261Z[0m [32m INFO[0m control API listening on 127.0.0.1:39584
+[2m2026-12-04T19:11:44.016398Z[0m [32m INFO[0m output[local mount #1 /a.mp3]: connecting to 127.0.0.1:58711/a.mp3
+[2m2026-12-04T19:11:44.016426Z[0m [32m INFO[0m hls[aac]: starting ffmpeg segmenter -> /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-jg5v3v6_/stations/a/hls/aac.m3u8
+[2m2026-12-04T19:11:44.016464Z[0m [33m WARN[0m output[local mount #1 /a.mp3]: connect to 127.0.0.1:58711 failed: Connection refused (os error 61); reconnecting in 5s
+[2m2026-12-04T19:11:49.018313Z[0m [32m INFO[0m output[local mount #1 /a.mp3]: connecting to 127.0.0.1:58711/a.mp3
+[2m2026-12-04T19:11:49.210660Z[0m [32m INFO[0m output[local mount #1 /a.mp3]: connected, streaming
+[2m2026-12-04T19:12:12.036351Z[0m [33m WARN[0m failed to prepare AutoDJ track 'annotate:title="Tone 330",artist="Native",duration="8.00",song_id="43022afca01ade1ac6f7202fdea182a0",media_id="1",sq_id="64",azuracast_cache_key="8cf52c52ab9dd65f2373a3f8_1796411373",playlist_id="1":media:Native - Tone 330.wav' (falling back): failed to open /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-jg5v3v6_/stations/a/media/Native - Tone 330.wav: No such file or directory (os error 2)
+[2m2026-12-04T19:12:17.037894Z[0m [33m WARN[0m failed to prepare AutoDJ track 'annotate:title="Tone 440",artist="Native",duration="8.00",song_id="0fb6b1735f23fcea1746a81f96dd9c9d",media_id="2",sq_id="65",azuracast_cache_key="e47085db3f00a78e0374c386_1796411373",playlist_id="1":media:Native - Tone 440.wav' (falling back): failed to open /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-jg5v3v6_/stations/a/media/Native - Tone 440.wav: No such file or directory (os error 2)
+[2m2026-12-04T19:12:35.668382Z[0m [32m INFO[0m shutdown signal received
+[2m2026-12-04T19:12:35.668484Z[0m [32m INFO[0m shutting down [3mexit_code[0m[2m=[0m0

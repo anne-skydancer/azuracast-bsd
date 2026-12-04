@@ -1,0 +1,9 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running unittests src/main.rs (/home/anne/.cache/azuracast-qualification/application/milestone5e/engine-target/debug/deps/azuracast_engine-4c7788626e93aa46)
+
+running 2 tests
+test hls::tests::segments_synthetic_pcm_via_real_ffmpeg_if_available ... ok
+test output::tests::encodes_synthetic_pcm_via_real_ffmpeg_if_available ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 113 filtered out; finished in 0.04s
+

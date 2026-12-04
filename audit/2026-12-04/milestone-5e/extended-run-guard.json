@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python3.12",
+    "tests/Consolidated/run_endurance.py",
+    "/home/anne/.cache/azuracast-qualification/application",
+    "--duration",
+    "3600",
+    "--engine",
+    "/home/anne/.cache/azuracast-qualification/application/milestone5e/engine-target/release/azuracast-engine",
+    "--icecast",
+    "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast"
+  ],
+  "expected_refusal": true,
+  "exit": 1,
+  "message": "Extended endurance is deferred until release-candidate maturity; use a focused probe of at most 900 seconds\n",
+  "extended_run_started": false
+}

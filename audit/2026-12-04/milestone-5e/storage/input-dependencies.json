@@ -1,0 +1,42 @@
+[
+  {
+    "name": "brick/math",
+    "version": "0.17.2",
+    "source_reference": "8189e751995f9e15729c1aa2f89fa8f166ffe818",
+    "installed_tree_sha256": "4ef83dfd65fe8dfa4c041769954bc80f83ad4a02fd2fbbb58ac5dfcb11323a23",
+    "loaded_from": "isolated M5E Composer vendor cache",
+    "archive_digest_not_asserted": true
+  },
+  {
+    "name": "league/flysystem",
+    "version": "3.36.0",
+    "source_reference": "f7fb152932f30072d573510cbd4dd657d6475b25",
+    "installed_tree_sha256": "bef0317cec25bca7803847e6aba50b7fc3cdc08c024ccc8d7a9357784535762d",
+    "loaded_from": "isolated M5E Composer vendor cache",
+    "archive_digest_not_asserted": true
+  },
+  {
+    "name": "league/flysystem-local",
+    "version": "3.31.0",
+    "source_reference": "2f669db18a4c20c755c2bb7d3a7b0b2340488079",
+    "installed_tree_sha256": "20bdbd24ff322d4b1090136724faff0c2039a4d6605f6430a4139517db71d824",
+    "loaded_from": "isolated M5E Composer vendor cache",
+    "archive_digest_not_asserted": true
+  },
+  {
+    "name": "league/mime-type-detection",
+    "version": "1.16.0",
+    "source_reference": "2d6702ff215bf922936ccc1ad31007edc76451b9",
+    "installed_tree_sha256": "513414b34384f80f09cdfc645664b0841675023a7686d03fed7762548bc320d3",
+    "loaded_from": "isolated M5E Composer vendor cache",
+    "archive_digest_not_asserted": true
+  },
+  {
+    "name": "symfony/filesystem",
+    "version": "v8.1.13",
+    "source_reference": "5215ed1c40d7f5532dc109f53f0defd3478ac6ea",
+    "installed_tree_sha256": "02237651cf656bea683965647066dbd905294917a77a00650dd444bfed2f2f8e",
+    "loaded_from": "isolated M5E Composer vendor cache",
+    "archive_digest_not_asserted": true
+  }
+]

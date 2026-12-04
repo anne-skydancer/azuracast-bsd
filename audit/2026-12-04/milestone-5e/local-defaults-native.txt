@@ -1,0 +1,10 @@
+test_database_configuration_defaults_to_local_and_preserves_other_keys (test_local_defaults.LocalDefaults.test_database_configuration_defaults_to_local_and_preserves_other_keys) ... ok
+test_existing_postgresql_directory_is_not_reowned_or_chmodded (test_local_defaults.LocalDefaults.test_existing_postgresql_directory_is_not_reowned_or_chmodded) ... ok
+test_local_directories_and_permissions (test_local_defaults.LocalDefaults.test_local_directories_and_permissions) ... ok
+test_relative_staging_destination_is_rejected (test_local_defaults.LocalDefaults.test_relative_staging_destination_is_rejected) ... ok
+test_repeat_preserves_existing_state (test_local_defaults.LocalDefaults.test_repeat_preserves_existing_state) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.077s
+
+OK

@@ -1,0 +1,8 @@
+{
+  "source_at_start": "3ca4577cd20e50efb55b34d947a85c18dee7b7f8",
+  "intended_seconds": 3600,
+  "last_completed_sample_seconds": 477.9652724266052,
+  "disposition": "Cancelled when the revised M5E directive deferred extended endurance. Partial diagnostics are retained privately; no endurance qualification pass is claimed.",
+  "private_artifacts": "/home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-8gnxggfy",
+  "all_owned_services_stopped": true
+}

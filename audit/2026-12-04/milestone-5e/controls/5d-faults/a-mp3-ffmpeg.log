@@ -1,0 +1,97 @@
+[http @ 0x10a67589b280] Stream ends prematurely at 371263, should be 18446744073709551615
+[http @ 0x10a67589b280] Will reconnect at 371263 in 0 second(s), error=Input/output error.
+[http @ 0x10a67589b280] HTTP error 404 File Not Found
+[http @ 0x10a67589b280] Will reconnect at 0 in 0 second(s).
+[http @ 0x10a67589b280] HTTP error 404 File Not Found
+[http @ 0x10a67589b280] Will reconnect at 0 in 1 second(s).
+[mp3float @ 0x10a67585fe00] Header missing
+[aist#0:0/mp3 @ 0x10a67585c480] [dec:mp3float @ 0x10a6758b3280] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x10a67585fe00] Header missing
+[aist#0:0/mp3 @ 0x10a67585c480] [dec:mp3float @ 0x10a6758b3280] Error submitting packet to decoder: Invalid data found when processing input
+[http @ 0x10a67589b280] Stream ends prematurely at 859909, should be 18446744073709551615
+[http @ 0x10a67589b280] Will reconnect at 859909 in 0 second(s), error=Input/output error.
+[http @ 0x10a67589b280] HTTP error 404 File Not Found
+[http @ 0x10a67589b280] Will reconnect at 0 in 0 second(s).
+[http @ 0x10a67589b280] HTTP error 404 File Not Found
+[http @ 0x10a67589b280] Will reconnect at 0 in 1 second(s).
+[http @ 0x10a67589b280] HTTP error 404 File Not Found
+[http @ 0x10a67589b280] Will reconnect at 859909 in 1 second(s), error=End of file.
+[http @ 0x10a67589b280] HTTP error 404 File Not Found
+[http @ 0x10a67589b280] Will reconnect at 0 in 0 second(s).
+[http @ 0x10a67589b280] HTTP error 404 File Not Found
+[http @ 0x10a67589b280] Will reconnect at 0 in 1 second(s).
+[http @ 0x10a67589b280] HTTP error 404 File Not Found
+[in#0/mp3 @ 0x10a6758b3000] Error during demuxing: Input/output error
+[http @ 0x379f949b280] HTTP error 404 File Not Found
+[http @ 0x379f949b280] Will reconnect at 0 in 0 second(s).
+[http @ 0x379f949b280] HTTP error 404 File Not Found
+[http @ 0x379f949b280] Will reconnect at 0 in 1 second(s).
+[http @ 0x379f949b280] Stream ends prematurely at 329212, should be 18446744073709551615
+[http @ 0x379f949b280] Will reconnect at 329212 in 0 second(s), error=Input/output error.
+[http @ 0x379f949b280] HTTP error 404 File Not Found
+[http @ 0x379f949b280] Will reconnect at 0 in 0 second(s).
+[http @ 0x379f949b280] HTTP error 404 File Not Found
+[http @ 0x379f949b280] Will reconnect at 0 in 1 second(s).
+[http @ 0x379f949b280] HTTP error 404 File Not Found
+[http @ 0x379f949b280] Will reconnect at 329212 in 1 second(s), error=End of file.
+[mp3float @ 0x379f945fe00] Header missing
+[aist#0:0/mp3 @ 0x379f945c480] [dec:mp3float @ 0x379f94b3280] Error submitting packet to decoder: Invalid data found when processing input
+[http @ 0x379f949b280] Stream ends prematurely at 9800, should be 18446744073709551615
+[http @ 0x379f949b280] Will reconnect at 9800 in 0 second(s), error=Input/output error.
+[http @ 0x379f949b280] HTTP error 404 File Not Found
+[http @ 0x379f949b280] Will reconnect at 0 in 0 second(s).
+[http @ 0x379f949b280] HTTP error 404 File Not Found
+[http @ 0x379f949b280] Will reconnect at 0 in 1 second(s).
+[tcp @ 0x379fa200c80] Connection to tcp://127.0.0.1:58711 failed: Connection refused
+[http @ 0x379f949b280] Will reconnect at 9800 in 1 second(s), error=End of file.
+[tcp @ 0x379fa200c80] Connection to tcp://127.0.0.1:58711 failed: Connection refused
+[in#0/mp3 @ 0x379f94b3000] Error during demuxing: Input/output error
+[tcp @ 0x7c277a9b300] Connection to tcp://127.0.0.1:58711 failed: Connection refused
+[in#0 @ 0x7c277ab3000] Error opening input: Connection refused
+Error opening input file http://127.0.0.1:58711/a.mp3.
+Error opening input files: Connection refused
+[tcp @ 0x1a75c989b300] Connection to tcp://127.0.0.1:58711 failed: Connection refused
+[in#0 @ 0x1a75c98b3000] Error opening input: Connection refused
+Error opening input file http://127.0.0.1:58711/a.mp3.
+Error opening input files: Connection refused
+[http @ 0x76fa669b280] HTTP error 404 File Not Found
+[http @ 0x76fa669b280] Will reconnect at 0 in 0 second(s).
+[http @ 0x76fa669b280] HTTP error 404 File Not Found
+[http @ 0x76fa669b280] Will reconnect at 0 in 1 second(s).
+[http @ 0x76fa669b280] HTTP error 404 File Not Found
+[in#0 @ 0x76fa66b3000] Error opening input: Server returned 404 Not Found
+Error opening input file http://127.0.0.1:58711/a.mp3.
+Error opening input files: Server returned 404 Not Found
+[http @ 0x39c93a89b280] HTTP error 404 File Not Found
+[http @ 0x39c93a89b280] Will reconnect at 0 in 0 second(s).
+[http @ 0x39c93a89b280] HTTP error 404 File Not Found
+[http @ 0x39c93a89b280] Will reconnect at 0 in 1 second(s).
+[http @ 0x39c93a89b280] Stream ends prematurely at 742254, should be 18446744073709551615
+[http @ 0x39c93a89b280] Will reconnect at 742254 in 0 second(s), error=Input/output error.
+[http @ 0x39c93a89b280] Error reading HTTP response: End of file
+[http @ 0x39c93a89b280] Stream ends prematurely at 742254, should be 18446744073709551615
+[http @ 0x39c93a89b280] Will reconnect at 742254 in 1 second(s), error=Input/output error.
+[tcp @ 0x39c93b600f00] Connection to tcp://127.0.0.1:58711 failed: Connection refused
+[http @ 0x39c93a89b280] Stream ends prematurely at 742254, should be 18446744073709551615
+[in#0/mp3 @ 0x39c93a8b3000] Error during demuxing: Input/output error
+[mp3float @ 0x39c93a85fe00] invalid new backstep -1
+[tcp @ 0x2434b9a9b300] Connection to tcp://127.0.0.1:58711 failed: Connection refused
+[in#0 @ 0x2434b9ab3000] Error opening input: Connection refused
+Error opening input file http://127.0.0.1:58711/a.mp3.
+Error opening input files: Connection refused
+[tcp @ 0x2792ab29b300] Connection to tcp://127.0.0.1:58711 failed: Connection refused
+[in#0 @ 0x2792ab2b3000] Error opening input: Connection refused
+Error opening input file http://127.0.0.1:58711/a.mp3.
+Error opening input files: Connection refused
+[tcp @ 0xdccc7e9b300] Connection to tcp://127.0.0.1:58711 failed: Connection refused
+[in#0 @ 0xdccc7eb3000] Error opening input: Connection refused
+Error opening input file http://127.0.0.1:58711/a.mp3.
+Error opening input files: Connection refused
+[tcp @ 0x3c37b5c9b300] Connection to tcp://127.0.0.1:58711 failed: Connection refused
+[in#0 @ 0x3c37b5cb3000] Error opening input: Connection refused
+Error opening input file http://127.0.0.1:58711/a.mp3.
+Error opening input files: Connection refused
+[tcp @ 0x32f12769b300] Connection to tcp://127.0.0.1:58711 failed: Connection refused
+[in#0 @ 0x32f1276b3000] Error opening input: Connection refused
+Error opening input file http://127.0.0.1:58711/a.mp3.
+Error opening input files: Connection refused

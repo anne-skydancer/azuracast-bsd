@@ -1,0 +1,1125 @@
+{
+  "feed_url": "https://vuxml.freebsd.org/freebsd/vuln.xml.xz",
+  "feed_sha256": "4825e369287ef2d29a9390ac970d6954e5a03d19550a71f0fd677a50d5e64a28",
+  "retrieved_at_utc": "2026-12-04T18:25:44.669305+00:00",
+  "command": [
+    "/usr/local/sbin/pkg",
+    "-o",
+    "PKG_DBDIR=/home/anne/.cache/azuracast-qualification/application/milestone5e/security/pkg-db",
+    "-o",
+    "PKG_CACHEDIR=/home/anne/.cache/azuracast-qualification/application/milestone5e/security/pkg-cache",
+    "audit",
+    "-f",
+    "/home/anne/.cache/azuracast-qualification/application/milestone5e/security/vuln.xml",
+    "Imath-3.2.3_1",
+    "aom-3.15.3_1",
+    "bash-5.3.20_1",
+    "binutils-2.44_1,1",
+    "boost-libs-1.92.0",
+    "brotli-1.2.1_1,1",
+    "cairo-1.18.2_1,3",
+    "curl-8.23.0_1",
+    "dav1d-1.5.5_1",
+    "expat-2.10.0_1",
+    "ffmpeg-9.0.2_2,1",
+    "fontconfig-2.17.1_1,1",
+    "freetype2-2.14.3_1",
+    "fribidi-1.0.17_1",
+    "gcc14-14.2.0_8",
+    "gdk-pixbuf2-2.44.1_1",
+    "gettext-runtime-1.0_2",
+    "giflib-6.1.3_1",
+    "glib-2.88.3_1,2",
+    "gmp-6.3.0_1",
+    "gnutls-3.8.13_1",
+    "graphite2-1.3.15_1",
+    "harfbuzz-14.2.1_1",
+    "highway-1.4.0",
+    "hwdata-0.411,1",
+    "icecast-2.5.0_1,1",
+    "icu-76.1_1,1",
+    "indexinfo-0.3.1_1",
+    "jbigkit-2.1_3",
+    "jpeg-turbo-3.2.1",
+    "lame-4.0_1",
+    "lcms2-2.19.1_1",
+    "lerc-4.2.0",
+    "libX11-1.8.14_1,1",
+    "libXau-1.0.12",
+    "libXdmcp-1.1.5_1",
+    "libXext-1.3.7_1,1",
+    "libXfixes-6.0.2_1",
+    "libXft-2.3.9",
+    "libXrandr-1.5.5_1",
+    "libXrender-0.9.13_1",
+    "libXv-1.0.13_1,1",
+    "libass-0.17.5_1",
+    "libbluray-1.5.1_1,1",
+    "libdatrie-0.2.14_1",
+    "libdeflate-1.26",
+    "libdrm-2.4.134,1",
+    "libdvdnav-7.0.0",
+    "libdvdread-7.1.1",
+    "libedit-3.1.20260512_1,1",
+    "libepoll-shim-0.0.20240608",
+    "libffi-3.8.0_1",
+    "libgcrypt-1.12.4_1",
+    "libgd-2.3.3_14,1",
+    "libglvnd-1.7.0",
+    "libgpg-error-1.61_1",
+    "libiconv-1.18_1",
+    "libidn2-2.3.8",
+    "libigloo-0.9.5",
+    "libjxl-0.13.0_1",
+    "liblz4-1.10.0_3,1",
+    "libmaxminddb-1.14.1_1",
+    "libnghttp2-1.70.0_1",
+    "libogg-1.3.6,4",
+    "libpciaccess-0.19",
+    "libplacebo-7.360.1",
+    "libpsl-0.23.3",
+    "librsvg2-rust-2.62.3_3",
+    "libssh2-1.11.1_2,3",
+    "libtasn1-4.21.0_1",
+    "libthai-0.1.30",
+    "libtheora-1.2.0_1",
+    "libudev-devd-0.7.0",
+    "libudfread-1.2.0_1",
+    "libunibreak-7.0,1",
+    "libunistring-1.4.2_1",
+    "libunwind-20250904_1",
+    "libv4l-1.23.0_5",
+    "libva-2.24.1",
+    "libvdpau-1.5",
+    "libvorbis-1.3.7_3,3",
+    "libvpx-1.17.0_1",
+    "libx264-0.165.3223_1",
+    "libxcb-1.17.0_1",
+    "libxml2-2.15.4_1",
+    "libxslt-1.1.45_1",
+    "llvm19-19.1.7_5",
+    "lua53-5.3.6_2",
+    "lzo2-2.10_3",
+    "mpc-1.4.1",
+    "mpdecimal-4.0.1",
+    "mpfr-4.2.2,1",
+    "mpg123-1.33.7_1",
+    "nettle-3.10.2_1",
+    "nginx-1.30.8_1,3",
+    "oniguruma-6.9.10_1",
+    "openblas-0.3.34_2,2",
+    "openexr-3.4.19_1",
+    "openjph-0.32.0",
+    "opus-1.6.1_1",
+    "p11-kit-0.26.5_2",
+    "pango-1.57.1_1",
+    "pcre2-10.49_1",
+    "perl5-5.42.3_1",
+    "php85-8.5.13_1",
+    "php85-composer-2.10.3_1",
+    "php85-ctype-8.5.13_1",
+    "php85-curl-8.5.13_1",
+    "php85-dom-8.5.13_1",
+    "php85-ffi-8.5.13_1",
+    "php85-fileinfo-8.5.13_1",
+    "php85-filter-8.5.13_1",
+    "php85-gd-8.5.13_1",
+    "php85-gmp-8.5.13_1",
+    "php85-iconv-8.5.13_1",
+    "php85-intl-8.5.13_1",
+    "php85-maxminddb-1.14.0",
+    "php85-mbstring-8.5.13_1",
+    "php85-pdo-8.5.13_1",
+    "php85-pdo_pgsql-8.5.13_1",
+    "php85-pdo_sqlite-8.5.13_1",
+    "php85-pecl-redis-6.3.0",
+    "php85-phar-8.5.13_1",
+    "php85-session-8.5.13_1",
+    "php85-simplexml-8.5.13_1",
+    "php85-sqlite3-8.5.13_1",
+    "php85-tokenizer-8.5.13_1",
+    "php85-xml-8.5.13_1",
+    "php85-xmlreader-8.5.13_1",
+    "php85-xmlwriter-8.5.13_1",
+    "pixman-0.46.4_1",
+    "png-1.6.58_1",
+    "postgresql18-client-18.7",
+    "postgresql18-server-18.7",
+    "py312-boost-libs-1.92.0",
+    "py312-numpy-2.4.6_2,1",
+    "py312-packaging-26.3",
+    "py312-supervisor-4.3.0_1,1",
+    "python312-3.12.16_1",
+    "readline-8.3.6_1",
+    "rhash-1.4.6_1",
+    "shaderc-2026.4",
+    "shared-mime-info-2.4_2",
+    "speex-1.2.1_2,1",
+    "speexdsp-1.2.1",
+    "sqlite3-3.54.1_1,1",
+    "srt-1.5.7_1",
+    "svt-av1-4.2.0",
+    "tiff-4.7.2_1",
+    "valkey-9.1.3_1",
+    "vmaf-3.2.1",
+    "vulkan-loader-1.4.360",
+    "wayland-1.26.0_1",
+    "webp-1.6.0",
+    "x265-4.1_1",
+    "xorgproto-2025.1",
+    "xxhash-0.8.4",
+    "zstd-1.5.7_3"
+  ],
+  "exit": 1,
+  "inventory": [
+    {
+      "name": "brotli",
+      "version": "1.2.1_1,1",
+      "archive": "brotli-1.2.1_1,1~2$1gey3ryf.pkg",
+      "sha256": "6e7982b328e7058e7409c779d6dcbba6ca06ac423f3bdabec2a944a6b88d9387"
+    },
+    {
+      "name": "curl",
+      "version": "8.23.0_1",
+      "archive": "curl-8.23.0_1~2$wyubkrx8.pkg",
+      "sha256": "928c23751f39504b0f79224ca0a0f64856723b4631b1cfe9f29a81485be435f3"
+    },
+    {
+      "name": "expat",
+      "version": "2.10.0_1",
+      "archive": "expat-2.10.0_1~2$tpxcwfip.pkg",
+      "sha256": "32278d1d7293037cde910c1b261e1ee8b9eec03d10e89b5fd6a624991d85d2e8"
+    },
+    {
+      "name": "fontconfig",
+      "version": "2.17.1_1,1",
+      "archive": "fontconfig-2.17.1_1,1~2$rwfpq1p3.pkg",
+      "sha256": "466800444a8ea54dc133b1f4ade3ffe6f70c9d178d26d8799acea02b534c2612"
+    },
+    {
+      "name": "freetype2",
+      "version": "2.14.3_1",
+      "archive": "freetype2-2.14.3_1~2$x1afedwh.pkg",
+      "sha256": "c37c28b3883aef46bbc5d90f71169ffc58181fc85760bdad8ace8c0274438063"
+    },
+    {
+      "name": "gettext-runtime",
+      "version": "1.0_2",
+      "archive": "gettext-runtime-1.0_2~2$swo9p19s.pkg",
+      "sha256": "acc20edd1098d0c7c24d55db541dd4f9940f70e92995ea89eec28884068eead6"
+    },
+    {
+      "name": "giflib",
+      "version": "6.1.3_1",
+      "archive": "giflib-6.1.3_1~2$c5oad5qx.pkg",
+      "sha256": "6a3c36605dd0c97fff58cde991c8d9887d2e3b9eb48ab632bf35a2ac11c9a9df"
+    },
+    {
+      "name": "gmp",
+      "version": "6.3.0_1",
+      "archive": "gmp-6.3.0_1~2$58snhsnp.pkg",
+      "sha256": "c32a48c5502a8740d42df63a891fbcdfe55529e89d8aa8f302f51284276bd6ef"
+    },
+    {
+      "name": "icu",
+      "version": "76.1_1,1",
+      "archive": "icu-76.1_1,1~2$npoyamiy.pkg",
+      "sha256": "aefb3a54dc4603e896573f10cfa01e4ff1a9f8bcb4ccfc6d7bd90837d8f5af7d"
+    },
+    {
+      "name": "indexinfo",
+      "version": "0.3.1_1",
+      "archive": "indexinfo-0.3.1_1~2$crr9rdat.pkg",
+      "sha256": "cdaec1211dd1ae8b979f65c72161a74aacfc24ca8cd9679c5aa9431f388cc2a6"
+    },
+    {
+      "name": "jbigkit",
+      "version": "2.1_3",
+      "archive": "jbigkit-2.1_3~2$ntyu8i3d.pkg",
+      "sha256": "6f87d680bd84ee9a2e5980b7319a16caa1d3661744188960d3535832cbb21ec5"
+    },
+    {
+      "name": "jpeg-turbo",
+      "version": "3.2.1",
+      "archive": "jpeg-turbo-3.2.1~2$h17saimi.pkg",
+      "sha256": "a2272f4d12e1c6a1e64ba78464d7765a5e059da3bf2afa842e3586eb70a624d1"
+    },
+    {
+      "name": "lerc",
+      "version": "4.2.0",
+      "archive": "lerc-4.2.0~2$3jz6ea8c.pkg",
+      "sha256": "96f85aed482602819842214dd7e00a5f136eef060146a47848ae4c0b8aa0bca9"
+    },
+    {
+      "name": "libdeflate",
+      "version": "1.26",
+      "archive": "libdeflate-1.26~2$cxdcnssa.pkg",
+      "sha256": "87e2452fedff7de7bb9f3cbb1bab5b3918119204b2ceac8d95a48d47b5597a84"
+    },
+    {
+      "name": "libedit",
+      "version": "3.1.20260512_1,1",
+      "archive": "libedit-3.1.20260512_1,1~2$a48wtn84.pkg",
+      "sha256": "5f5df76a2226373375561c1513df28b861a744b6aae580f45e70378a104773c4"
+    },
+    {
+      "name": "libffi",
+      "version": "3.8.0_1",
+      "archive": "libffi-3.8.0_1~2$zposusn4.pkg",
+      "sha256": "3358d4128aa27bda844c24de59569364fa2ac0b34507736bc85da4e2035868b2"
+    },
+    {
+      "name": "libgd",
+      "version": "2.3.3_14,1",
+      "archive": "libgd-2.3.3_14,1~2$meaqsk8d.pkg",
+      "sha256": "953b3bacd74f51114b1bdd6eb0069fcfb3a97a0a68960a0bdf79e847a3596ff0"
+    },
+    {
+      "name": "libiconv",
+      "version": "1.18_1",
+      "archive": "libiconv-1.18_1~2$rfjfi9gz.pkg",
+      "sha256": "de72a1976cfe8bf09adcf279b9927614129fc05866b1dc0d9d20e7f54761060d"
+    },
+    {
+      "name": "libidn2",
+      "version": "2.3.8",
+      "archive": "libidn2-2.3.8~2$5rs4azxb.pkg",
+      "sha256": "cc1bdd3171f1b27bbcd7473b41899adbe2c74c1c33adb00b7f04b8c84050abae"
+    },
+    {
+      "name": "liblz4",
+      "version": "1.10.0_3,1",
+      "archive": "liblz4-1.10.0_3,1~2$hr51k55a.pkg",
+      "sha256": "740249b85f72361335f561fb68f12edcb31dcdd06325e6fa7b8002ae89a02306"
+    },
+    {
+      "name": "libmaxminddb",
+      "version": "1.14.1_1",
+      "archive": "libmaxminddb-1.14.1_1~2$ppjik6ea.pkg",
+      "sha256": "7c6b97f33792db1c00e209cd91837855059504c562a90a2abd0a99c8f3f0a1f7"
+    },
+    {
+      "name": "libnghttp2",
+      "version": "1.70.0_1",
+      "archive": "libnghttp2-1.70.0_1~2$khk6met6.pkg",
+      "sha256": "f0fbc2745a13ff61d4b3fa89cb901bd59e8fd6a8fbddcad8042cc9577319f130"
+    },
+    {
+      "name": "libpsl",
+      "version": "0.23.3",
+      "archive": "libpsl-0.23.3~2$ihjptosg.pkg",
+      "sha256": "39c4e5782c04043921fd7fe669daaa414ea1aee84df78f042ea1174afcc15448"
+    },
+    {
+      "name": "libssh2",
+      "version": "1.11.1_2,3",
+      "archive": "libssh2-1.11.1_2,3~2$wnsyy8th.pkg",
+      "sha256": "3c9faab6ad4180f70adfaa7292a2d0caa8773ef47d4e0f19e970ead9ad897813"
+    },
+    {
+      "name": "libunistring",
+      "version": "1.4.2_1",
+      "archive": "libunistring-1.4.2_1~2$h9gfrxd5.pkg",
+      "sha256": "032216cf959ec851159b05112ec229e17aef935e5e4f7d6adb6de10e4f33896a"
+    },
+    {
+      "name": "libxml2",
+      "version": "2.15.4_1",
+      "archive": "libxml2-2.15.4_1~2$k8ywymcb.pkg",
+      "sha256": "77af12ea4f1374632ae035c2f9a506c03bfd9a0fd21b0dda2aa80c748154be38"
+    },
+    {
+      "name": "llvm19",
+      "version": "19.1.7_5",
+      "archive": "llvm19-19.1.7_5~2$m4846mkf.pkg",
+      "sha256": "b56778d1345df73c3fe2a4cb906c8518459311c0bbaed1279ffc01fb5a82e65f"
+    },
+    {
+      "name": "lua53",
+      "version": "5.3.6_2",
+      "archive": "lua53-5.3.6_2~2$fdhmqaee.pkg",
+      "sha256": "fb4000151a470181835d58da8ccc1b3551d603fefb8c893c5f8fcdf5b26aaa0d"
+    },
+    {
+      "name": "mpdecimal",
+      "version": "4.0.1",
+      "archive": "mpdecimal-4.0.1~2$9it9mopx.pkg",
+      "sha256": "bdcf2b2617ecbb19618d6dfbf95406bc6dc39b9eeb652fc5c14d8fe168a713b5"
+    },
+    {
+      "name": "nginx",
+      "version": "1.30.8_1,3",
+      "archive": "nginx-1.30.8_1,3~2$ik3uyn5b.pkg",
+      "sha256": "b479987b67e5e3ff24363826b07ba0fd241eb37031c48b3223e542ac2a10c5c8"
+    },
+    {
+      "name": "oniguruma",
+      "version": "6.9.10_1",
+      "archive": "oniguruma-6.9.10_1~2$tj4btc7z.pkg",
+      "sha256": "7dee5f726eb8b479237e2df3fa3b3dc1f5b84a37084b4b58b8f67e5a0cb4627f"
+    },
+    {
+      "name": "pcre2",
+      "version": "10.49_1",
+      "archive": "pcre2-10.49_1~2$4wht8e5h.pkg",
+      "sha256": "f5efb3b0c480d60bdef13ed2da5e533b4ff84f3b7d9b66ad0004b39ede71b3e1"
+    },
+    {
+      "name": "perl5",
+      "version": "5.42.3_1",
+      "archive": "perl5-5.42.3_1~2$nyuqffee.pkg",
+      "sha256": "97f6bbbec4b10fe9135eeae597507056b723997af8893608f11c235b5bb15a2e"
+    },
+    {
+      "name": "php85",
+      "version": "8.5.13_1",
+      "archive": "php85-8.5.13_1~2$uatdezap.pkg",
+      "sha256": "569746e83a5a8dffadb306724965e69b1155e965fd171a3753120051ba302b80"
+    },
+    {
+      "name": "php85-composer",
+      "version": "2.10.3_1",
+      "archive": "php85-composer-2.10.3_1~2$irmd4hmh.pkg",
+      "sha256": "4d5203eb6928379fd42b9d99a2d9bcee10570f331d3d230e7a45942f23d12f27"
+    },
+    {
+      "name": "php85-ctype",
+      "version": "8.5.13_1",
+      "archive": "php85-ctype-8.5.13_1~2$tc6g9eot.pkg",
+      "sha256": "14f86ec5668241143f9f55b6fa63599c1dc8d555c749bf0422bb74416121819d"
+    },
+    {
+      "name": "php85-curl",
+      "version": "8.5.13_1",
+      "archive": "php85-curl-8.5.13_1~2$wjn9138i.pkg",
+      "sha256": "7ba788f5a52dec1ca07dc6279b922df58a02b28b02aebf242419590b5d40898f"
+    },
+    {
+      "name": "php85-dom",
+      "version": "8.5.13_1",
+      "archive": "php85-dom-8.5.13_1~2$358m7e1z.pkg",
+      "sha256": "0ca1309bfab1d9d944d917ab6ae58e38e5898db3ee3e094898977fb398b7ec4a"
+    },
+    {
+      "name": "php85-ffi",
+      "version": "8.5.13_1",
+      "archive": "php85-ffi-8.5.13_1~2$6ocr3csr.pkg",
+      "sha256": "51231cbfc1934c512df70e034667e5189a32d6f0d978885ab1877dd2755eddb2"
+    },
+    {
+      "name": "php85-fileinfo",
+      "version": "8.5.13_1",
+      "archive": "php85-fileinfo-8.5.13_1~2$grrq15xp.pkg",
+      "sha256": "d2e7f1e9353c585aa621f47b5acd2aceeb4a6efab4cf89b80871e7dd6ebe8c12"
+    },
+    {
+      "name": "php85-filter",
+      "version": "8.5.13_1",
+      "archive": "php85-filter-8.5.13_1~2$m19m7nm4.pkg",
+      "sha256": "8b8618183301839e34ce24d88628a63c379482010cd45036e4637f02ac6465ab"
+    },
+    {
+      "name": "php85-gd",
+      "version": "8.5.13_1",
+      "archive": "php85-gd-8.5.13_1~2$psgy3awu.pkg",
+      "sha256": "405aa292a8fd03943e76bcadd717e54a58a57bdb27370fa5d389f4ff49fcdb72"
+    },
+    {
+      "name": "php85-gmp",
+      "version": "8.5.13_1",
+      "archive": "php85-gmp-8.5.13_1~2$ce8ck3hm.pkg",
+      "sha256": "0192e37964294962e690570f0e4deb00139f06877b85da50ac5f100e55573e83"
+    },
+    {
+      "name": "php85-iconv",
+      "version": "8.5.13_1",
+      "archive": "php85-iconv-8.5.13_1~2$p5ha5uiz.pkg",
+      "sha256": "3944c38eb45bd9335cbe01ddbfd0dcab8a78e33125a4372672b5d795d8677699"
+    },
+    {
+      "name": "php85-intl",
+      "version": "8.5.13_1",
+      "archive": "php85-intl-8.5.13_1~2$8s44si5j.pkg",
+      "sha256": "e11e665ba73bd133764825fb6b6a06b7cab29196a0df021e5ebdb7e1080e75d8"
+    },
+    {
+      "name": "php85-maxminddb",
+      "version": "1.14.0",
+      "archive": "php85-maxminddb-1.14.0~2$xpwf7hym.pkg",
+      "sha256": "700fd5e37c0c357b17853df428c11aeed4909fbcb7500131cd341b13a4ad85c7"
+    },
+    {
+      "name": "php85-mbstring",
+      "version": "8.5.13_1",
+      "archive": "php85-mbstring-8.5.13_1~2$j7nq5ba8.pkg",
+      "sha256": "4817c5b56e41643a16b4cc940f2444534575d8d68874ed8bca7e236f25e78d2d"
+    },
+    {
+      "name": "php85-pdo",
+      "version": "8.5.13_1",
+      "archive": "php85-pdo-8.5.13_1~2$neqfzkp5.pkg",
+      "sha256": "f5bffb47fedc798b5e9937308e67868eee55ba8aa36cb8c7058f3eebf9b3b8a7"
+    },
+    {
+      "name": "php85-pdo_pgsql",
+      "version": "8.5.13_1",
+      "archive": "php85-pdo_pgsql-8.5.13_1~2$h6pht4oc.pkg",
+      "sha256": "4be2c6b021adf826b7b72559cfb9c1e02588b6f9371bea6e773dbf03917203a1"
+    },
+    {
+      "name": "php85-pdo_sqlite",
+      "version": "8.5.13_1",
+      "archive": "php85-pdo_sqlite-8.5.13_1~2$9adiuf3k.pkg",
+      "sha256": "dbb251dff041c09a095aa4ad87de33509d1b71a5bd465651fdc681f282d64cf0"
+    },
+    {
+      "name": "php85-pecl-redis",
+      "version": "6.3.0",
+      "archive": "php85-pecl-redis-6.3.0~2$o9gtx97g.pkg",
+      "sha256": "df8ae0eae11a32a8d328411a2bde5512e0b8ab9860e52debb0c25458a6d232bc"
+    },
+    {
+      "name": "php85-phar",
+      "version": "8.5.13_1",
+      "archive": "php85-phar-8.5.13_1~2$wfsaduec.pkg",
+      "sha256": "c9ec49d7ab41ecf378a8d57577e1540f86a249f7d3750521c08c410b98faac07"
+    },
+    {
+      "name": "php85-session",
+      "version": "8.5.13_1",
+      "archive": "php85-session-8.5.13_1~2$1tm9gtzs.pkg",
+      "sha256": "54f3e3f59222e88fd90f5ced0afe20d3223fca4d168577f20ca9df34dfb56a15"
+    },
+    {
+      "name": "php85-simplexml",
+      "version": "8.5.13_1",
+      "archive": "php85-simplexml-8.5.13_1~2$t66635pa.pkg",
+      "sha256": "aaf2aa85cf22e2df4126817a30a9ac03aa2ec1fbbbcf8831e57e8c42985c1530"
+    },
+    {
+      "name": "php85-sqlite3",
+      "version": "8.5.13_1",
+      "archive": "php85-sqlite3-8.5.13_1~2$9a9rwmgm.pkg",
+      "sha256": "f3fbdc1376fa7dc0a86625b88689bba2aa82d090476c376c618bc7a8a2bff431"
+    },
+    {
+      "name": "php85-tokenizer",
+      "version": "8.5.13_1",
+      "archive": "php85-tokenizer-8.5.13_1~2$xjswgcrq.pkg",
+      "sha256": "cab4a9566d84c60b029da1532a2f16b39a6ad0b0eeccdc0e2fd05ca14a7b17be"
+    },
+    {
+      "name": "php85-xml",
+      "version": "8.5.13_1",
+      "archive": "php85-xml-8.5.13_1~2$ef4e5wan.pkg",
+      "sha256": "d5b8d5c60ffa98578dc37d84233baa63624b44f71966563729eba4065c34e944"
+    },
+    {
+      "name": "php85-xmlreader",
+      "version": "8.5.13_1",
+      "archive": "php85-xmlreader-8.5.13_1~2$ig9wfxii.pkg",
+      "sha256": "51a02192942dd2c396c069976f3fd24fb49893238576235d92740dacd5b1f121"
+    },
+    {
+      "name": "php85-xmlwriter",
+      "version": "8.5.13_1",
+      "archive": "php85-xmlwriter-8.5.13_1~2$qy7uh7nz.pkg",
+      "sha256": "517a5abad9a5d2f66fac90e1829bc044e60638f104f7cfec03dde868fac849a0"
+    },
+    {
+      "name": "png",
+      "version": "1.6.58_1",
+      "archive": "png-1.6.58_1~2$9qatj4ob.pkg",
+      "sha256": "9b2d82e85fd63ca4f7245830ad0a47d6515316d9339458d3413b55c0590e79bb"
+    },
+    {
+      "name": "postgresql18-client",
+      "version": "18.7",
+      "archive": "postgresql18-client-18.7~2$zcx3kjh1.pkg",
+      "sha256": "4f8db9da2e594d302e3190abbb98c69b2a0c48399ecf97bd7538c0f29f94c7f7"
+    },
+    {
+      "name": "postgresql18-server",
+      "version": "18.7",
+      "archive": "postgresql18-server-18.7~2$izzri7p8.pkg",
+      "sha256": "a66f7af9d5a6bbb1e2ebb42bed2fcdcd6ca890556df372f7e6c0a25019007b02"
+    },
+    {
+      "name": "py312-supervisor",
+      "version": "4.3.0_1,1",
+      "archive": "py312-supervisor-4.3.0_1,1~2$y5xkrh3w.pkg",
+      "sha256": "1912d59d4b927a70c95716aff2ef6ed9c92aa9a0cded62d4d66acf1299d9321f"
+    },
+    {
+      "name": "python312",
+      "version": "3.12.16_1",
+      "archive": "python312-3.12.16_1~2$mirg6bdr.pkg",
+      "sha256": "fc98ce2fa9f64c30872a4153ec1a005a5ad86b8b1a6c17d1f505ba1d9bd21a53"
+    },
+    {
+      "name": "readline",
+      "version": "8.3.6_1",
+      "archive": "readline-8.3.6_1~2$p61okmoj.pkg",
+      "sha256": "9fc186520e7df14a691fa37db9726300b3917738e03773b4a325ff3d263746cf"
+    },
+    {
+      "name": "sqlite3",
+      "version": "3.54.1_1,1",
+      "archive": "sqlite3-3.54.1_1,1~2$zd6gyz1u.pkg",
+      "sha256": "fc1b9e669e9a343377e1f20467b19c69727fa73258048bd093c8d5f0786cc92e"
+    },
+    {
+      "name": "tiff",
+      "version": "4.7.2_1",
+      "archive": "tiff-4.7.2_1~2$c74cyi7e.pkg",
+      "sha256": "62c8fb53dbd0a7a75850c6e8e3cd4f24c17af271f8639d17014b4ae9d5129a8f"
+    },
+    {
+      "name": "valkey",
+      "version": "9.1.3_1",
+      "archive": "valkey-9.1.3_1~2$yyafyobk.pkg",
+      "sha256": "6fa4f5a5650d02fe88ebb9a408ddf9ab1e0689d6bc5f454067c9b19f1387288e"
+    },
+    {
+      "name": "webp",
+      "version": "1.6.0",
+      "archive": "webp-1.6.0~2$hms9dgo6.pkg",
+      "sha256": "378e8c3da90e053719edd9c360d71fc404b7b6a17e5bb7a8e19525b34d477807"
+    },
+    {
+      "name": "zstd",
+      "version": "1.5.7_3",
+      "archive": "zstd-1.5.7_3~2$7jr3osz4.pkg",
+      "sha256": "d22b2eef03e86ce598629c52b735a2c3be6f8104d19ef2ab764ef36c07e8647b"
+    },
+    {
+      "name": "Imath",
+      "version": "3.2.3_1",
+      "archive": "Imath-3.2.3_1~2$4zxjpc3j.pkg",
+      "sha256": "4ff6816e623e87fa49a2ed48cf2dc83c8a797b7e84fbe05d1baff2243ad711c3"
+    },
+    {
+      "name": "aom",
+      "version": "3.15.3_1",
+      "archive": "aom-3.15.3_1~2$x9ozrdi8.pkg",
+      "sha256": "488d5ab382cd5fdfaaccff4b0aa264420725352a6948dd63375a0fb77899a8eb"
+    },
+    {
+      "name": "bash",
+      "version": "5.3.20_1",
+      "archive": "bash-5.3.20_1~2$zx7xk3fa.pkg",
+      "sha256": "4b7c5363e3f9b0cbf46ac9ba66b0874f3f98dda2f372fc399a2bc1ff3f1bccc6"
+    },
+    {
+      "name": "binutils",
+      "version": "2.44_1,1",
+      "archive": "binutils-2.44_1,1~2$fuce1eoo.pkg",
+      "sha256": "877f4f92dad8b7fd37c4c96c7255a8bb4ba5177b365d0dff7ff4137e214a9596"
+    },
+    {
+      "name": "boost-libs",
+      "version": "1.92.0",
+      "archive": "boost-libs-1.92.0~2$hyupsfjd.pkg",
+      "sha256": "325543eb680004ab57edb54244b351c40a246c2b92044fadd9daf3c4de1ffcab"
+    },
+    {
+      "name": "cairo",
+      "version": "1.18.2_1,3",
+      "archive": "cairo-1.18.2_1,3~2$g7okk66s.pkg",
+      "sha256": "b55fff241c7dd4b23795d5b1dd5f5a675bc4a20fe6347536fa13196f448c137e"
+    },
+    {
+      "name": "dav1d",
+      "version": "1.5.5_1",
+      "archive": "dav1d-1.5.5_1~2$gj4xkqwu.pkg",
+      "sha256": "d7db24c3af633d92fb3ed7d911dcec5d067c854c3bad5393b1755ba043545a3f"
+    },
+    {
+      "name": "ffmpeg",
+      "version": "9.0.2_2,1",
+      "archive": "ffmpeg-9.0.2_2,1~2$gzsjkehu.pkg",
+      "sha256": "447edacb5ec0cea80745d4a06dc8defc2f7f3cf0a6f692c6af7ac4abbab7d29d"
+    },
+    {
+      "name": "fribidi",
+      "version": "1.0.17_1",
+      "archive": "fribidi-1.0.17_1~2$qdsaceh9.pkg",
+      "sha256": "25a79a1dafa8daf132fe59c6c0d84e71707996c63b22029a284918d4636068e6"
+    },
+    {
+      "name": "gcc14",
+      "version": "14.2.0_8",
+      "archive": "gcc14-14.2.0_8~2$up1a91q7.pkg",
+      "sha256": "0e640adb89d17354dccc26a1c01ce1b1a14bd92994b1b2d0fe75360c325d219f"
+    },
+    {
+      "name": "gdk-pixbuf2",
+      "version": "2.44.1_1",
+      "archive": "gdk-pixbuf2-2.44.1_1~2$3kc3rcse.pkg",
+      "sha256": "cc823d0387a057456f1ba78724c5506997238f734258ad2f09a14a1d93f13379"
+    },
+    {
+      "name": "glib",
+      "version": "2.88.3_1,2",
+      "archive": "glib-2.88.3_1,2~2$ubwihwiy.pkg",
+      "sha256": "cfdc34c7e6dc537c75342aeb953d3248e2dde2c143b0ba2447d5388f6ec5fead"
+    },
+    {
+      "name": "gnutls",
+      "version": "3.8.13_1",
+      "archive": "gnutls-3.8.13_1~2$xjnt4zza.pkg",
+      "sha256": "ad61f8957868de3b93fe5dc50245c469ae3b8bc15dd1b2d7ff9687750df4f597"
+    },
+    {
+      "name": "graphite2",
+      "version": "1.3.15_1",
+      "archive": "graphite2-1.3.15_1~2$84kqqqwp.pkg",
+      "sha256": "2853c3a84fdc38805ee7c3c712396dc8475f8fe63fa81feb5af077a7286b7d16"
+    },
+    {
+      "name": "harfbuzz",
+      "version": "14.2.1_1",
+      "archive": "harfbuzz-14.2.1_1~2$fgwtu8ag.pkg",
+      "sha256": "69a58db4e0ad65f4bbb044e4953fb1f72cdc577436989aded2b344aee86b8ee0"
+    },
+    {
+      "name": "highway",
+      "version": "1.4.0",
+      "archive": "highway-1.4.0~2$m7j16t48.pkg",
+      "sha256": "38fcde536b3c2ad40bb7d08c5922b6a04ba99dee935092e6ae4ed8254a974a80"
+    },
+    {
+      "name": "hwdata",
+      "version": "0.411,1",
+      "archive": "hwdata-0.411,1~2$6ey9bxg6.pkg",
+      "sha256": "ee4ca3b5819c7916532e0b6cebc7fdda3d2b1a9af17edc37c1d011fa7b3a723d"
+    },
+    {
+      "name": "icecast",
+      "version": "2.5.0_1,1",
+      "archive": "icecast-2.5.0_1,1~2$mb8os3u3.pkg",
+      "sha256": "a4468190ffa7b34ece55deb6f327c9e8729a635ab8587a1f98bae7ac9971dd69"
+    },
+    {
+      "name": "lame",
+      "version": "4.0_1",
+      "archive": "lame-4.0_1~2$3bdxr3is.pkg",
+      "sha256": "ddbba83bac4118be59a72fd96066c171b880593b433516c5806e4f9ffc0cd416"
+    },
+    {
+      "name": "lcms2",
+      "version": "2.19.1_1",
+      "archive": "lcms2-2.19.1_1~2$fwg8mctm.pkg",
+      "sha256": "7e8833578bab7c8d1a1fe4f296ae6f254c4ddd609c44e78c715aeb52a3a27e9b"
+    },
+    {
+      "name": "libX11",
+      "version": "1.8.14_1,1",
+      "archive": "libX11-1.8.14_1,1~2$4kr61mra.pkg",
+      "sha256": "0e0c7fa037077a063d02602039f776bf0d0c7c74ccedfc2f49823b518f6721f7"
+    },
+    {
+      "name": "libXau",
+      "version": "1.0.12",
+      "archive": "libXau-1.0.12~2$3eg7np1w.pkg",
+      "sha256": "45dd7ce093350fb3239c8757f79f69ec897aabcd293833d3cc9952f4e2316e07"
+    },
+    {
+      "name": "libXdmcp",
+      "version": "1.1.5_1",
+      "archive": "libXdmcp-1.1.5_1~2$iqgazinw.pkg",
+      "sha256": "932edd3e1cee71095aa9d1bc7a18fbd664803da4d6e264465cc4f20582e16215"
+    },
+    {
+      "name": "libXext",
+      "version": "1.3.7_1,1",
+      "archive": "libXext-1.3.7_1,1~2$cp794ii8.pkg",
+      "sha256": "c590582dfbea1fa43e2086fafea8733e54197be993a4507b72a020ca6c1c9aa4"
+    },
+    {
+      "name": "libXfixes",
+      "version": "6.0.2_1",
+      "archive": "libXfixes-6.0.2_1~2$fkryqxkn.pkg",
+      "sha256": "61b878d5a1327089f0528916b87772c44443f32d4afb66891b51be85dd1a56de"
+    },
+    {
+      "name": "libXft",
+      "version": "2.3.9",
+      "archive": "libXft-2.3.9~2$wc14enpc.pkg",
+      "sha256": "2f3da6e5d196d7a5aa7d00826fc05b25e0ac26456eda09e8b79b184034d484d1"
+    },
+    {
+      "name": "libXrandr",
+      "version": "1.5.5_1",
+      "archive": "libXrandr-1.5.5_1~2$a5wx4say.pkg",
+      "sha256": "b676b4ce43aaf22308a9d9265e51aefb3990a235bb0f5f745807d465553cd371"
+    },
+    {
+      "name": "libXrender",
+      "version": "0.9.13_1",
+      "archive": "libXrender-0.9.13_1~2$nyzpzqua.pkg",
+      "sha256": "c7012320f4e5b1e5633929228f263ae344ac9e012f12c6e6ae8ebf4189f4faca"
+    },
+    {
+      "name": "libXv",
+      "version": "1.0.13_1,1",
+      "archive": "libXv-1.0.13_1,1~2$z1r8ngwe.pkg",
+      "sha256": "ae5da395a968e757120b078c19d81c4d42cb6aceba05c45d29bffe0c0eed4533"
+    },
+    {
+      "name": "libass",
+      "version": "0.17.5_1",
+      "archive": "libass-0.17.5_1~2$pfg8qu3e.pkg",
+      "sha256": "95bfc23899b34cc1df21a6ebd697ca133a5fb2a7fac7d84e8d0dc68ce0380be2"
+    },
+    {
+      "name": "libbluray",
+      "version": "1.5.1_1,1",
+      "archive": "libbluray-1.5.1_1,1~2$1k4rsesg.pkg",
+      "sha256": "5f66d2e709496ba17e8fbbbc151ce8a4477c69877e3eeb9d96b57e0dc62a7854"
+    },
+    {
+      "name": "libdatrie",
+      "version": "0.2.14_1",
+      "archive": "libdatrie-0.2.14_1~2$qfn336p4.pkg",
+      "sha256": "409ef2c180f8cf449231983982481c5904b89e8980b1c046837a68406820adad"
+    },
+    {
+      "name": "libdrm",
+      "version": "2.4.134,1",
+      "archive": "libdrm-2.4.134,1~2$a8j8uo41.pkg",
+      "sha256": "8d72fdf0aeadcf1563b27ce051fb7565f01826cd6be2321faaba10d663bbcada"
+    },
+    {
+      "name": "libdvdnav",
+      "version": "7.0.0",
+      "archive": "libdvdnav-7.0.0~2$5p9j5nuf.pkg",
+      "sha256": "744c2ab14a7620a50ef5a849f0884ea5ea34959ace2d3de9c8f535922b06a3a0"
+    },
+    {
+      "name": "libdvdread",
+      "version": "7.1.1",
+      "archive": "libdvdread-7.1.1~2$q4b7naea.pkg",
+      "sha256": "41e2f0f64321742763a17d177a318898578e4f8f3e8eff588ba1d712626225de"
+    },
+    {
+      "name": "libepoll-shim",
+      "version": "0.0.20240608",
+      "archive": "libepoll-shim-0.0.20240608~2$ay3bteoc.pkg",
+      "sha256": "3ed8e472baedc9683ba80fb772a522f88da01b4aa523c5ed981d5114b24e164e"
+    },
+    {
+      "name": "libgcrypt",
+      "version": "1.12.4_1",
+      "archive": "libgcrypt-1.12.4_1~2$cyxj599z.pkg",
+      "sha256": "c40ced36e5789ddd028a35904325ce5e26727e51cd3b5d29cca1da1251d5a770"
+    },
+    {
+      "name": "libglvnd",
+      "version": "1.7.0",
+      "archive": "libglvnd-1.7.0~2$cqa33dpz.pkg",
+      "sha256": "1edec3458c74503eda701970f397f2f4b0ec52c8845545b40df0e3e20b2f1de3"
+    },
+    {
+      "name": "libgpg-error",
+      "version": "1.61_1",
+      "archive": "libgpg-error-1.61_1~2$f5gurxjn.pkg",
+      "sha256": "39451b40c7f483738c908f71212239093945519a1af7e5808f1c0d7484154004"
+    },
+    {
+      "name": "libigloo",
+      "version": "0.9.5",
+      "archive": "libigloo-0.9.5~2$eifj5s9o.pkg",
+      "sha256": "fc0f161af84c28509492a4da67487b5516238a285534461ae8073726ffcfa63c"
+    },
+    {
+      "name": "libjxl",
+      "version": "0.13.0_1",
+      "archive": "libjxl-0.13.0_1~2$dhkyax9c.pkg",
+      "sha256": "6a9cd9ddd032150f92c2464cf73b971c7b456c83de0b174372a54fc77a4267d6"
+    },
+    {
+      "name": "libogg",
+      "version": "1.3.6,4",
+      "archive": "libogg-1.3.6,4~2$8gjm76r4.pkg",
+      "sha256": "5e087f9c628498744eb7b053e75bebc793a416f38a7392915b441d55092cb70b"
+    },
+    {
+      "name": "libpciaccess",
+      "version": "0.19",
+      "archive": "libpciaccess-0.19~2$jtu9scoo.pkg",
+      "sha256": "5bcd38c342f74275e1579547800a7a020f43b84ab9c8dc8cd3a7d951232756b7"
+    },
+    {
+      "name": "libplacebo",
+      "version": "7.360.1",
+      "archive": "libplacebo-7.360.1~2$fcebctfg.pkg",
+      "sha256": "d5fb75873c1db66b3cc9193a30428e1824e2b67c08ed5611a3a671ad84cdc050"
+    },
+    {
+      "name": "librsvg2-rust",
+      "version": "2.62.3_3",
+      "archive": "librsvg2-rust-2.62.3_3~2$sgoawnbq.pkg",
+      "sha256": "7fe3493284c01da927f7135a1a8c1a787b9bcbdef410ff8e091dd4ebb1112319"
+    },
+    {
+      "name": "libtasn1",
+      "version": "4.21.0_1",
+      "archive": "libtasn1-4.21.0_1~2$9ykyzsh1.pkg",
+      "sha256": "2882405ca795848d8b193d42e723337012fed9a2838391076167472c1a1389da"
+    },
+    {
+      "name": "libthai",
+      "version": "0.1.30",
+      "archive": "libthai-0.1.30~2$c8nhbqnp.pkg",
+      "sha256": "bc8a3a14bfa6470880abed808992cb58cec475ea2ccb74de363f8cf02bc8507f"
+    },
+    {
+      "name": "libtheora",
+      "version": "1.2.0_1",
+      "archive": "libtheora-1.2.0_1~2$uk7bq7sm.pkg",
+      "sha256": "87000268b2666928a718128b82a8a360a312d4bc7d5c0f6cf35a1410a66841fc"
+    },
+    {
+      "name": "libudev-devd",
+      "version": "0.7.0",
+      "archive": "libudev-devd-0.7.0~2$73x7ffi8.pkg",
+      "sha256": "852898c6b18e647ffc2fb766eb0663ad44540d0db98dd84f6e1a83e1fcf8e688"
+    },
+    {
+      "name": "libudfread",
+      "version": "1.2.0_1",
+      "archive": "libudfread-1.2.0_1~2$wx41p1gr.pkg",
+      "sha256": "7a138a502b31bb9e18aefa6063d9eeae05398fccbde7b93786afa1a6222afb72"
+    },
+    {
+      "name": "libunibreak",
+      "version": "7.0,1",
+      "archive": "libunibreak-7.0,1~2$9d3w9bo4.pkg",
+      "sha256": "f1631fd3d003c3a60c6e81d62157344cab501e783cf6be4810348277a4aada56"
+    },
+    {
+      "name": "libunwind",
+      "version": "20250904_1",
+      "archive": "libunwind-20250904_1~2$yd5fztk9.pkg",
+      "sha256": "01f9ccbf881a37b017d0acf6efb8047d72d2605970a0500a61915e754a6ad344"
+    },
+    {
+      "name": "libv4l",
+      "version": "1.23.0_5",
+      "archive": "libv4l-1.23.0_5~2$yfrg93tc.pkg",
+      "sha256": "9e77504cae012bf20b1b3279dd8613822e4e9bad34151423ed89f0b843320af0"
+    },
+    {
+      "name": "libva",
+      "version": "2.24.1",
+      "archive": "libva-2.24.1~2$817adz9m.pkg",
+      "sha256": "25a089343be079b32046c71aa04da22f440073f9567448db719d7ed8f7586f4e"
+    },
+    {
+      "name": "libvdpau",
+      "version": "1.5",
+      "archive": "libvdpau-1.5~2$uurqetcy.pkg",
+      "sha256": "d3c46d73353bbbd2a89f27c792b85e0375302ac1254e58deee6a2deb6729bc86"
+    },
+    {
+      "name": "libvorbis",
+      "version": "1.3.7_3,3",
+      "archive": "libvorbis-1.3.7_3,3~2$hbxx6ac6.pkg",
+      "sha256": "dac5c0e415b648bb378ee13dfad3006474ced8a053a62ed6f7b8e88c445d6033"
+    },
+    {
+      "name": "libvpx",
+      "version": "1.17.0_1",
+      "archive": "libvpx-1.17.0_1~2$d9zw6szk.pkg",
+      "sha256": "5152a1fa4a7b60e498dd7881267c6cd25884ae978d4124d4e302aa0b0cff39b6"
+    },
+    {
+      "name": "libx264",
+      "version": "0.165.3223_1",
+      "archive": "libx264-0.165.3223_1~2$eccq33u8.pkg",
+      "sha256": "c6de68afdd4af51fcddb84c86f965684a2fe02ff07d5e9061abf9acde34fe5ec"
+    },
+    {
+      "name": "libxcb",
+      "version": "1.17.0_1",
+      "archive": "libxcb-1.17.0_1~2$4z86my5q.pkg",
+      "sha256": "72fbee1e2a738a84d7a7af0d33acdce66a3990d75526a68795bf333d8bacb19c"
+    },
+    {
+      "name": "libxslt",
+      "version": "1.1.45_1",
+      "archive": "libxslt-1.1.45_1~2$5bi1eybm.pkg",
+      "sha256": "8587c90b6e4d650659bc2d9e647438eb538de9f94aeeac418a01fee5a8432c32"
+    },
+    {
+      "name": "lzo2",
+      "version": "2.10_3",
+      "archive": "lzo2-2.10_3~2$jxkheijw.pkg",
+      "sha256": "e32e5b966324d4b7c4eb5a3687bc3636cae93ceaf76d593beae86496fb1736c0"
+    },
+    {
+      "name": "mpc",
+      "version": "1.4.1",
+      "archive": "mpc-1.4.1~2$ycyfpmh9.pkg",
+      "sha256": "78e07ab1c22aad5763a31b84f60f9d9353ac0a3fffcae293e83d26a4ee7a7fdd"
+    },
+    {
+      "name": "mpfr",
+      "version": "4.2.2,1",
+      "archive": "mpfr-4.2.2,1~2$ac5czi15.pkg",
+      "sha256": "37ef12b8e433136b4fb28cfbb9e0fb8d211ad8c97ebbad4546a94fad8de2d6d3"
+    },
+    {
+      "name": "mpg123",
+      "version": "1.33.7_1",
+      "archive": "mpg123-1.33.7_1~2$rjshx34f.pkg",
+      "sha256": "0c5ccfebb2cab78a8524bd80c7ff62d2d620493923f44766200047918b53ea75"
+    },
+    {
+      "name": "nettle",
+      "version": "3.10.2_1",
+      "archive": "nettle-3.10.2_1~2$8e75jc3y.pkg",
+      "sha256": "4f205f489e77eb1a18bbe324e9805570e980a95a492355f6bfc1e8a8af43704a"
+    },
+    {
+      "name": "openblas",
+      "version": "0.3.34_2,2",
+      "archive": "openblas-0.3.34_2,2~2$c8eb1udj.pkg",
+      "sha256": "a770ae80895d5b607da47d6fc291fe7fa514e50620430effa3930d9b3d7f5b00"
+    },
+    {
+      "name": "openexr",
+      "version": "3.4.19_1",
+      "archive": "openexr-3.4.19_1~2$qjfaf31i.pkg",
+      "sha256": "2eb5e4774e48ed04c4e124c57e050bfe1b999ae9f9dc3c6715a65731c17cd7c8"
+    },
+    {
+      "name": "openjph",
+      "version": "0.32.0",
+      "archive": "openjph-0.32.0~2$cwkwff6j.pkg",
+      "sha256": "017d1d97cb41a540568ffaf76ce762d015c68e77561f1ce683f6f07499734183"
+    },
+    {
+      "name": "opus",
+      "version": "1.6.1_1",
+      "archive": "opus-1.6.1_1~2$qit91kbj.pkg",
+      "sha256": "d9fd8fb039fce34fc808f87fbe20ef582a0191ba3168f54153c89f22e5c752e6"
+    },
+    {
+      "name": "p11-kit",
+      "version": "0.26.5_2",
+      "archive": "p11-kit-0.26.5_2~2$dd1ym4m1.pkg",
+      "sha256": "3a364567aef306d675cc7ed772753c763dea9cf9ef7e02db63304d8bc3e9f475"
+    },
+    {
+      "name": "pango",
+      "version": "1.57.1_1",
+      "archive": "pango-1.57.1_1~2$xiiri665.pkg",
+      "sha256": "c0cbca91040fbfc18e3b5f140d137e4259495164fcaf93b015d5674f31f55303"
+    },
+    {
+      "name": "pixman",
+      "version": "0.46.4_1",
+      "archive": "pixman-0.46.4_1~2$4jh89oe1.pkg",
+      "sha256": "506e9c7ab577f78ee243403700b58222249642992d07838b0590eb0ff10ab74e"
+    },
+    {
+      "name": "py312-boost-libs",
+      "version": "1.92.0",
+      "archive": "py312-boost-libs-1.92.0~2$ood9ao11.pkg",
+      "sha256": "273d63e011dab5bcaad37e140ccb009fd79b856bc3c7e1c1c6e1a38ac5c81595"
+    },
+    {
+      "name": "py312-numpy",
+      "version": "2.4.6_2,1",
+      "archive": "py312-numpy-2.4.6_2,1~2$jjpqpf9h.pkg",
+      "sha256": "a59a7018b361f063f3d7a5d9a86d7a81769234ba1764833e5a121abae7ba3781"
+    },
+    {
+      "name": "py312-packaging",
+      "version": "26.3",
+      "archive": "py312-packaging-26.3~2$ht6uxgd5.pkg",
+      "sha256": "cb3c4d1c1a3ecfc74709f626f6c09ff6f16b2afa818aad724eebb7b1669c3dde"
+    },
+    {
+      "name": "rhash",
+      "version": "1.4.6_1",
+      "archive": "rhash-1.4.6_1~2$dodrze86.pkg",
+      "sha256": "1a8092e204a6ee2ec7413f5009ef85a3979e63fd1608c17122e5e1b32548ae7e"
+    },
+    {
+      "name": "shaderc",
+      "version": "2026.4",
+      "archive": "shaderc-2026.4~2$sdx3bh5u.pkg",
+      "sha256": "53daa76a8c73a6ff8c83d3f042c1b8f6ade3a905cc654e6978886ba4519dac28"
+    },
+    {
+      "name": "shared-mime-info",
+      "version": "2.4_2",
+      "archive": "shared-mime-info-2.4_2~2$d8z8iq76.pkg",
+      "sha256": "f1259fe11be506858bbfdbe41c73ec49364aede051fda4d1e93e4d752762ed69"
+    },
+    {
+      "name": "speex",
+      "version": "1.2.1_2,1",
+      "archive": "speex-1.2.1_2,1~2$jnmo4ced.pkg",
+      "sha256": "eba525038837c676696cef83edbd294d5ce60e7908cce57d9d87c859081d4b74"
+    },
+    {
+      "name": "speexdsp",
+      "version": "1.2.1",
+      "archive": "speexdsp-1.2.1~2$3btn13iz.pkg",
+      "sha256": "53b52f689d8b6f7e2fde418cb9c5d0dda190ae8fd7dd8a2e817fd2cb33dca69e"
+    },
+    {
+      "name": "srt",
+      "version": "1.5.7_1",
+      "archive": "srt-1.5.7_1~2$bweu3bu1.pkg",
+      "sha256": "43b86043fa5063eff973045d5e42d448038340ff444b8d7b3a3c5f2b5567b423"
+    },
+    {
+      "name": "svt-av1",
+      "version": "4.2.0",
+      "archive": "svt-av1-4.2.0~2$9o39o1e8.pkg",
+      "sha256": "9dabd84ef10ab5514041660b17f4586d56f9745fb8827f401c4ffb22f5314139"
+    },
+    {
+      "name": "vmaf",
+      "version": "3.2.1",
+      "archive": "vmaf-3.2.1~2$7gyak5to.pkg",
+      "sha256": "b0d5fda6ff69bd164f9e1997440a7e4b0d6ee989ca7ae6ef9ea8ab6db1e8caeb"
+    },
+    {
+      "name": "vulkan-loader",
+      "version": "1.4.360",
+      "archive": "vulkan-loader-1.4.360~2$psx5ksod.pkg",
+      "sha256": "6bf0b4a50f5a5f33d1b88636b7922f76f3bf896e10072e29bd39a7c7129f6219"
+    },
+    {
+      "name": "wayland",
+      "version": "1.26.0_1",
+      "archive": "wayland-1.26.0_1~2$rh77aqzp.pkg",
+      "sha256": "a73fc45ab87e87d38741ead99a2e4d24a79d8b9c2a408e5fa26764b7b7f0ef3b"
+    },
+    {
+      "name": "x265",
+      "version": "4.1_1",
+      "archive": "x265-4.1_1~2$tegzf4de.pkg",
+      "sha256": "ae080617a6c9c61bd23f90f8d6bb3c097b481249230e8dffda4a60d7cde7209f"
+    },
+    {
+      "name": "xorgproto",
+      "version": "2025.1",
+      "archive": "xorgproto-2025.1~2$gaxwhbom.pkg",
+      "sha256": "cef4ae3270789af2ac6e93da4ed2e88d1d147767db60c3b5e5adcccfa129f47e"
+    },
+    {
+      "name": "xxhash",
+      "version": "0.8.4",
+      "archive": "xxhash-0.8.4~2$cps4xgs6.pkg",
+      "sha256": "e40821dd57690dbf82dfacacde9a22da0ed3b1b4a7f8d682e501e6682c9541b8"
+    }
+  ],
+  "no_installed_package_database_used": true
+}

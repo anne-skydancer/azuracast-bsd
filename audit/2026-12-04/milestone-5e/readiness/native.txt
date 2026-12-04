@@ -1,0 +1,58 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/runs/app-rayeks7l
+CREATE ROLE
+CREATE DATABASE
+PLATFORM App\Doctrine\Platform\PostgresPlatform
+MAPPINGS 36
+PASS database password preserves whitespace
+PASS database password zero survives environment loading
+PASS baseline refuses an existing database
+PASS legacy database configuration rejected
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+Running database migrations...
+------------------------------
+
+
+ [OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000400                        
+
+
+
+ [OK] Database migration completed!
+PASS application migration first
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+ [OK] Database is already up to date!
+PASS application migration repeat
+PASS mapping validation
+PASS frozen baseline matches current mappings
+PASS non-superuser application connection
+PASS user persisted
+PASS application pg_dump/psql restore
+PASS failed restore rolls back atomically
+PASS bound ingestion boolean/null/Unicode/microseconds
+PASS ingestion conflict handling
+PASS current feedback identity establishes analytics precondition
+PASS playlist repository random
+PASS playlist repository shuffle
+PASS playlist repository sequential
+PASS schedule boolean join query
+PASS listener ingestion update does not duplicate active client
+PASS listener end update
+PASS ORM UTC microsecond round trip
+PASS PostgreSQL station foreign key enforced
+PASS actual analytics task PostgreSQL ingestion
+PASS PHP-generated engine configuration passes accepted native binary verifier
+
+nginx: the configuration file /home/anne/.cache/azuracast-qualification/application/runs/app-rayeks7l/nginx.conf syntax is ok
+nginx: configuration file /home/anne/.cache/azuracast-qualification/application/runs/app-rayeks7l/nginx.conf test is successful
+[04-Dec-2026 19:02:18] NOTICE: configuration file /home/anne/.cache/azuracast-qualification/application/runs/app-rayeks7l/fpm.conf test is successful
+PASS native nginx/PHP-FPM application HTTP, adapter authorization, private Valkey and temporary Supervisor

@@ -1,0 +1,36 @@
+[
+    {
+        "command": [
+            "\/home\/anne\/.cache\/azuracast-qualification\/application\/bin\/php",
+            "\/home\/anne\/.cache\/azuracast-qualification\/native\/vendor\/bin\/codecept",
+            "--config",
+            "\/home\/anne\/.cache\/azuracast-qualification\/application\/runs\/app-bvgbfq_u\/codeception-project\/codeception.yml",
+            "build"
+        ],
+        "exit": 0
+    },
+    {
+        "command": [
+            "\/home\/anne\/.cache\/azuracast-qualification\/application\/bin\/php",
+            "\/home\/anne\/.cache\/azuracast-qualification\/native\/vendor\/bin\/codecept",
+            "--config",
+            "\/home\/anne\/.cache\/azuracast-qualification\/application\/runs\/app-bvgbfq_u\/codeception-project\/codeception.yml",
+            "run",
+            "Unit",
+            "--no-colors"
+        ],
+        "exit": 0
+    },
+    {
+        "command": [
+            "\/home\/anne\/.cache\/azuracast-qualification\/application\/bin\/php",
+            "\/home\/anne\/.cache\/azuracast-qualification\/native\/vendor\/bin\/codecept",
+            "--config",
+            "\/home\/anne\/.cache\/azuracast-qualification\/application\/runs\/app-bvgbfq_u\/codeception-project\/codeception.yml",
+            "run",
+            "Functional",
+            "--no-colors"
+        ],
+        "exit": 1
+    }
+]

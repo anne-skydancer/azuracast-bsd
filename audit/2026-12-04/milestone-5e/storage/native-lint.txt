@@ -1,0 +1,7 @@
+No syntax errors detected in backend/config/cli.php
+No syntax errors detected in backend/src/Console/Command/Media/SyncCommand.php
+No syntax errors detected in backend/src/Sync/Task/CheckMediaTask.php
+No syntax errors detected in backend/src/Sync/Task/CheckFolderPlaylistsTask.php
+No syntax errors detected in backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php
+No syntax errors detected in tests/Storage/run.php
+No syntax errors detected in tests/Storage/fixtures.php

@@ -1,0 +1,22 @@
+[http @ 0xb4ef5c9b280] Stream ends prematurely at 2548295, should be 18446744073709551615
+[http @ 0xb4ef5c9b280] Will reconnect at 2548295 in 0 second(s), error=Input/output error.
+[http @ 0xb4ef5c9b280] HTTP error 404 File Not Found
+[http @ 0xb4ef5c9b280] Will reconnect at 0 in 0 second(s).
+[http @ 0xb4ef5c9b280] HTTP error 404 File Not Found
+[http @ 0xb4ef5c9b280] Will reconnect at 0 in 1 second(s).
+[http @ 0xb4ef5c9b280] HTTP error 404 File Not Found
+[http @ 0xb4ef5c9b280] Will reconnect at 2548295 in 1 second(s), error=End of file.
+[tcp @ 0xb4ef7254a00] Connection to tcp://127.0.0.1:59909 failed: Connection refused
+[in#0/mp3 @ 0xb4ef5cb3000] Error during demuxing: Input/output error
+[tcp @ 0xaa2129b300] Connection to tcp://127.0.0.1:59909 failed: Connection refused
+[in#0 @ 0xaa212b3000] Error opening input: Connection refused
+Error opening input file http://127.0.0.1:59909/b.mp3.
+Error opening input files: Connection refused
+[tcp @ 0x114cf429b300] Connection to tcp://127.0.0.1:59909 failed: Connection refused
+[in#0 @ 0x114cf42b3000] Error opening input: Connection refused
+Error opening input file http://127.0.0.1:59909/b.mp3.
+Error opening input files: Connection refused
+[tcp @ 0x21dac289b300] Connection to tcp://127.0.0.1:59909 failed: Connection refused
+[in#0 @ 0x21dac28b3000] Error opening input: Connection refused
+Error opening input file http://127.0.0.1:59909/b.mp3.
+Error opening input files: Connection refused

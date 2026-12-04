@@ -1,0 +1,1 @@
+{"supervisor":{"nginx":20,"php-fpm":20,"valkey":20},"application_cache":"private Redis adapter"}

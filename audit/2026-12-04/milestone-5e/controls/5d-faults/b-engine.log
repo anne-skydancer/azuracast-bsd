@@ -1,0 +1,12 @@
+[2m2026-12-04T19:09:56.308659Z[0m [32m INFO[0m azuracast-engine 0.1.0 starting for station 2 (Lifecycle b)
+[2m2026-12-04T19:09:56.308671Z[0m [32m INFO[0m logging to stdout only in this phase; supervisord is expected to redirect stdout to /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-jg5v3v6_/stations/b/config/engine.log
+[2m2026-12-04T19:09:56.308686Z[0m [32m INFO[0m control API listening on 127.0.0.1:61610
+[2m2026-12-04T19:09:56.308869Z[0m [32m INFO[0m output[local mount #1 /b.mp3]: connecting to 127.0.0.1:59909/b.mp3
+[2m2026-12-04T19:09:56.308897Z[0m [32m INFO[0m hls[aac]: starting ffmpeg segmenter -> /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-jg5v3v6_/stations/b/hls/aac.m3u8
+[2m2026-12-04T19:09:56.309318Z[0m [32m INFO[0m output[local mount #1 /b.mp3]: connected, streaming
+[2m2026-12-04T19:10:51.314370Z[0m [33m WARN[0m feedback delivery not acknowledged [3mevent_id[0m[2m=[0mv1.1796411451310.5e2dbc8dea1b4327a241aea9c18e8e54.12 [3mattempt[0m[2m=[0m1 [3mresult[0m[2m=[0mErr("feedback request failed: error sending request")
+[2m2026-12-04T19:10:51.568112Z[0m [33m WARN[0m feedback delivery not acknowledged [3mevent_id[0m[2m=[0mv1.1796411451310.5e2dbc8dea1b4327a241aea9c18e8e54.12 [3mattempt[0m[2m=[0m2 [3mresult[0m[2m=[0mErr("feedback request failed: error sending request")
+[2m2026-12-04T19:10:52.072767Z[0m [33m WARN[0m feedback delivery not acknowledged [3mevent_id[0m[2m=[0mv1.1796411451310.5e2dbc8dea1b4327a241aea9c18e8e54.12 [3mattempt[0m[2m=[0m3 [3mresult[0m[2m=[0mErr("feedback request failed: error sending request")
+[2m2026-12-04T19:10:52.825868Z[0m [33m WARN[0m feedback delivery not acknowledged [3mevent_id[0m[2m=[0mv1.1796411451310.5e2dbc8dea1b4327a241aea9c18e8e54.12 [3mattempt[0m[2m=[0m4 [3mresult[0m[2m=[0mErr("feedback request failed: error sending request")
+[2m2026-12-04T19:12:35.681163Z[0m [32m INFO[0m shutdown signal received
+[2m2026-12-04T19:12:35.681253Z[0m [32m INFO[0m shutting down [3mexit_code[0m[2m=[0m0

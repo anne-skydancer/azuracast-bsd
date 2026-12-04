@@ -1,0 +1,21 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/runs/app-8yamlep5
+CREATE ROLE
+CREATE DATABASE
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+Running database migrations...
+------------------------------
+
+
+ [OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000400                        
+
+
+
+ [OK] Database migration completed!build EXIT 0
+run-Unit---no-colors EXIT 0
+

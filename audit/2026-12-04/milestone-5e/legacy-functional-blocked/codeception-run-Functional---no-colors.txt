@@ -1,0 +1,272 @@
+Codeception PHP Testing Framework v5.3.5 https://stand-with-ukraine.pp.ua
+
+Functional Tests (27) ----------------------------------------------------------
+- Admin_IndexCest: See the administration homepage.E Admin_IndexCest: See the administration homepage. (0.11s)
+- Api_Admin_AuditLogCest: View audit log via API.E Api_Admin_AuditLogCest: View audit log via API. (0.10s)
+- Api_Admin_CustomFieldsCest: Manage custom fields via API.E Api_Admin_CustomFieldsCest: Manage custom fields via API. (0.10s)
+- Api_Admin_DebugCest: Test All Synchronized TasksE Api_Admin_DebugCest: Test All Synchronized Tasks (0.10s)
+- Api_Admin_RolesCest: Manage roles via API.E Api_Admin_RolesCest: Manage roles via API. (0.10s)
+- Api_Admin_RolesCest: Ensure super administrator is not editable.✔ Api_Admin_RolesCest: Ensure super administrator is not editable. (0.03s)
+- Api_Admin_StationsCest: Manage stations via API.E Api_Admin_StationsCest: Manage stations via API. (0.10s)
+- Api_Admin_StorageLocationsCest: Manage storage locations via API.E Api_Admin_StorageLocationsCest: Manage storage locations via API. (0.10s)
+- Api_Admin_UsersCest: Manage users via API.E Api_Admin_UsersCest: Manage users via API. (0.10s)
+- Api_Frontend_AccountCest: Check frontend account API functions.E Api_Frontend_AccountCest: Check frontend account API functions. (0.10s)
+- Api_Frontend_DashboardCest: Check dashboard API functions.E Api_Frontend_DashboardCest: Check dashboard API functions. (0.10s)
+- Api_IndexCest: Check basic API functions.E Api_IndexCest: Check basic API functions. (0.10s)
+- Api_StationsCest: Check station API endpoints.E Api_StationsCest: Check station API endpoints. (0.10s)
+- Api_Stations_MountsCest: Manage station mount points via API.E Api_Stations_MountsCest: Manage station mount points via API. (0.10s)
+- Api_Stations_PlaylistsCest: Manage station playlists via API.E Api_Stations_PlaylistsCest: Manage station playlists via API. (0.10s)
+- Api_Stations_PodcastsCest: Manage station podcasts via API.E Api_Stations_PodcastsCest: Manage station podcasts via API. (0.10s)
+- Api_Stations_RemotesCest: Manage station remote relays via API.E Api_Stations_RemotesCest: Manage station remote relays via API. (0.10s)
+- Api_Stations_ReportsCest: View various station reports via API.E Api_Stations_ReportsCest: View various station reports via API. (0.10s)
+- Api_Stations_ReportsCest: Download station listener report CSV via API.E Api_Stations_ReportsCest: Download station listener report CSV via API. (0.10s)
+- Api_Stations_ReportsCest: Download station timeline report CSV via API.E Api_Stations_ReportsCest: Download station timeline report CSV via API. (0.10s)
+- Api_Stations_StreamersCest: Manage station streamers via API.E Api_Stations_StreamersCest: Manage station streamers via API. (0.10s)
+- Api_Stations_WebhooksCest: Manage station webhooks via API.E Api_Stations_WebhooksCest: Manage station webhooks via API. (0.10s)
+- Frontend_ErrorCest: Verify error code pages.✔ Frontend_ErrorCest: Verify error code pages. (0.00s)
+- Frontend_IndexCest: See the proper data on the homepage.E Frontend_IndexCest: See the proper data on the homepage. (0.10s)
+- Frontend_PublicCest: Verify that the public page displays.E Frontend_PublicCest: Verify that the public page displays. (0.10s)
+- Frontend_SetupCest: Complete the initial setup process.✖ Frontend_SetupCest: Complete the initial setup process. (0.01s)
+- Station_IndexCest: See a per-station management panel.E Station_IndexCest: See a per-station management panel. (0.10s)
+--------------------------------------------------------------------------------
+Time: 00:02.461, Memory: 34.50 MB
+
+There were 24 errors:
+1) Admin_IndexCest: See the administration homepage.
+ Test  tests/Functional/Admin_IndexCest.php:seeAdminHomepage
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+2) Api_Admin_AuditLogCest: View audit log via API.
+ Test  tests/Functional/Api_Admin_AuditLogCest.php:viewAuditLog
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+3) Api_Admin_CustomFieldsCest: Manage custom fields via API.
+ Test  tests/Functional/Api_Admin_CustomFieldsCest.php:manageCustomFields
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+4) Api_Admin_DebugCest: Test All Synchronized Tasks
+ Test  tests/Functional/Api_Admin_DebugCest.php:syncTasks
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+5) Api_Admin_RolesCest: Manage roles via API.
+ Test  tests/Functional/Api_Admin_RolesCest.php:manageRoles
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+6) Api_Admin_StationsCest: Manage stations via API.
+ Test  tests/Functional/Api_Admin_StationsCest.php:manageStations
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+7) Api_Admin_StorageLocationsCest: Manage storage locations via API.
+ Test  tests/Functional/Api_Admin_StorageLocationsCest.php:manageStorageLocations
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+8) Api_Admin_UsersCest: Manage users via API.
+ Test  tests/Functional/Api_Admin_UsersCest.php:manageUsers
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+9) Api_Frontend_AccountCest: Check frontend account API functions.
+ Test  tests/Functional/Api_Frontend_AccountCest.php:checkAccount
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+10) Api_Frontend_DashboardCest: Check dashboard API functions.
+ Test  tests/Functional/Api_Frontend_DashboardCest.php:checkDashboard
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+11) Api_IndexCest: Check basic API functions.
+ Test  tests/Functional/Api_IndexCest.php:checkApiIndex
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+12) Api_StationsCest: Check station API endpoints.
+ Test  tests/Functional/Api_StationsCest.php:checkApiStation
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+13) Api_Stations_MountsCest: Manage station mount points via API.
+ Test  tests/Functional/Api_Stations_MountsCest.php:manageMounts
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+14) Api_Stations_PlaylistsCest: Manage station playlists via API.
+ Test  tests/Functional/Api_Stations_PlaylistsCest.php:managePlaylists
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+15) Api_Stations_PodcastsCest: Manage station podcasts via API.
+ Test  tests/Functional/Api_Stations_PodcastsCest.php:managePodcasts
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+16) Api_Stations_RemotesCest: Manage station remote relays via API.
+ Test  tests/Functional/Api_Stations_RemotesCest.php:manageRemotes
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+17) Api_Stations_ReportsCest: View various station reports via API.
+ Test  tests/Functional/Api_Stations_ReportsCest.php:viewReports
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+18) Api_Stations_ReportsCest: Download station listener report CSV via API.
+ Test  tests/Functional/Api_Stations_ReportsCest.php:downloadListenerReportsCsv
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+19) Api_Stations_ReportsCest: Download station timeline report CSV via API.
+ Test  tests/Functional/Api_Stations_ReportsCest.php:downloadHistoryReportCsv
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+20) Api_Stations_StreamersCest: Manage station streamers via API.
+ Test  tests/Functional/Api_Stations_StreamersCest.php:manageStreamers
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+21) Api_Stations_WebhooksCest: Manage station webhooks via API.
+ Test  tests/Functional/Api_Stations_WebhooksCest.php:manageWebhooks
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+22) Frontend_IndexCest: See the proper data on the homepage.
+ Test  tests/Functional/Frontend_IndexCest.php:seeHomepage
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+23) Frontend_PublicCest: Verify that the public page displays.
+ Test  tests/Functional/Frontend_PublicCest.php:seePublicPage
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+24) Station_IndexCest: See a per-station management panel.
+ Test  tests/Functional/Station_IndexCest.php:viewIndex
+                                                                       
+  [Error] Cannot modify readonly property App\Entity\ApiKey::$comment  
+                                                                       
+#1  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:115
+#2  /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/Functional/CestAbstract.php:86
+#3  Functional\CestAbstract->setupComplete
+#4  /home/anne/.cache/azuracast-qualification/native/vendor/bin/codecept:119
+
+---------
+
+There was 1 failure:
+1) Frontend_SetupCest: Complete the initial setup process.
+ Test  tests/Functional/Frontend_SetupCest.php:setupStart
+ Step  See in title "Set Up"
+ Fail  Tag element with '<title>' was not found.
+
+Scenario Steps:
+
+ 3. $I->seeInTitle("Set Up") at tests/Functional/Frontend_SetupCest.php:24
+ 2. $I->seeCurrentUrlEquals("/setup/register") at tests/Functional/Frontend_SetupCest.php:23
+ 1. $I->amOnPage("/") at tests/Functional/Frontend_SetupCest.php:21
+
+Artifacts:
+
+Html: /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/_output/Functional.Frontend_SetupCest.setupStart.fail.json
+Response: /home/anne/.cache/azuracast-qualification/application/runs/app-bvgbfq_u/codeception-project/tests/_output/Functional.Frontend_SetupCest.setupStart.fail.json
+
+ERRORS!
+Tests: 27, Assertions: 11, Errors: 24, Failures: 1.

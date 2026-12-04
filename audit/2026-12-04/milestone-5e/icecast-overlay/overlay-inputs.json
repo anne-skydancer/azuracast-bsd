@@ -1,0 +1,21 @@
+{
+  "ports_source": "https://git.FreeBSD.org/ports.git",
+  "ports_commit": "4213135db583e4cec375affcc888a3a1d7e0b5be",
+  "origin": "audio/icecast",
+  "source_archive_sha256": "d9aa07c7429aec19d950ff6fd425c371f77158cd34ff220fc191b2c186c67c7a",
+  "portrevision_before": 1,
+  "portrevision_after": 2,
+  "qualified_patch_sha256": "eed565360dc368b948d8b1852080d89fb1b860a8812588d76f2e7afcfcc41c48",
+  "generated_patch_sha256": "3d3a618405856f33bb6ef6e2282c119bee55226c48613fb97f1cfea4df57da5d",
+  "upstream_inputs": {
+    "audio/icecast/Makefile": "b9d539e255de30b3f94d94f55cfba9e1e1fd9f334feb617f29c4be562f753d84",
+    "audio/icecast/distinfo": "4e00776911a34193c7abb8c31b2c2f5028296e46cebef382a356284eb8ab3f4b",
+    "audio/icecast/files/icecast.in": "d928cf830b44767eee1c708a0a06d63acb7150030dbec916f75bfc6d6eb6c93b",
+    "audio/icecast/files/patch-conf-Makefile.in": "c7fc5361bad0ceb29f02e86fd2b77fc4a9d674ae08a1422cf8327c50d8511e6e",
+    "audio/icecast/files/pkg-message.in": "bd75cad0fe4d15361ff23ff2b2bf220e41df50bd709d44cfaf83e14575e16821",
+    "audio/icecast/pkg-descr": "215d42f9cac284d458935fc19610b02906bef814cd1cc5aaabc50f5df0a441f2",
+    "audio/icecast/pkg-plist": "d755a0cbc03867c47c0436eff2c27a2e412e4fa8dc5b2e7129008d91335576c8"
+  },
+  "package_build_executed": false,
+  "system_packages_modified": false
+}

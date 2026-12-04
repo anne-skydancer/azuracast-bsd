@@ -1,0 +1,8 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-e5egbud5
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000400
+
+REPRODUCED higher-privilege key issuance through actual middleware

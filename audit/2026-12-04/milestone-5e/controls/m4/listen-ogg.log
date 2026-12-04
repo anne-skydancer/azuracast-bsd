@@ -1,0 +1,16 @@
+[aist#0:0/vorbis @ 0x27544c05c480] timestamp discontinuity (stream id=0): -3000000, new offset= 3000000
+[f32le @ 0x27544c03ba00] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 23984 >= 23984
+[aist#0:0/vorbis @ 0x27544c05c480] timestamp discontinuity (stream id=0): -2300000, new offset= 5300000
+[f32le @ 0x27544c03ba00] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 42384 >= 42384
+[aist#0:0/vorbis @ 0x27544c05c480] timestamp discontinuity (stream id=0): -700000, new offset= 6000000
+[f32le @ 0x27544c03ba00] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 47984 >= 47984
+[aist#0:0/vorbis @ 0x27544c05c480] timestamp discontinuity (stream id=0): -3000000, new offset= 9000000
+[f32le @ 0x27544c03ba00] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 71984 >= 71984
+[aist#0:0/vorbis @ 0x27544c05c480] timestamp discontinuity (stream id=0): -9747755, new offset= 18747755
+[f32le @ 0x27544c03ba00] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 149966 >= 149966
+[aist#0:0/vorbis @ 0x27544c05c480] timestamp discontinuity (stream id=0): -3000000, new offset= 21747755
+[f32le @ 0x27544c03ba00] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 173966 >= 173966
+[aist#0:0/vorbis @ 0x27544c05c480] timestamp discontinuity (stream id=0): -3000000, new offset= 24747755
+[f32le @ 0x27544c03ba00] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 197966 >= 197966
+[aist#0:0/vorbis @ 0x27544c05c480] timestamp discontinuity (stream id=0): -3000000, new offset= 27747755
+[f32le @ 0x27544c03ba00] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 221966 >= 221966

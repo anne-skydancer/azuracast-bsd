@@ -1,0 +1,40 @@
+COMMAND /usr/local/bin/cargo update --manifest-path engine/Cargo.toml --package rustls --precise 0.23.46
+    Updating crates.io index
+    Updating rustls v0.23.42 -> v0.23.46
+    Updating rustls-webpki v0.103.13 -> v0.103.17
+note: pass `--verbose` to see 99 unchanged dependencies behind latest
+COMMAND /usr/local/bin/cargo update --manifest-path engine/Cargo.toml --package rustls-webpki --precise 0.103.16
+    Updating crates.io index
+ Downgrading rustls-webpki v0.103.17 -> v0.103.16
+note: pass `--verbose` to see 100 unchanged dependencies behind latest
+COMMAND /usr/local/bin/cargo update --manifest-path engine/Cargo.toml --package url --precise 2.5.9
+    Updating crates.io index
+    Updating form_urlencoded v1.2.2 -> v1.2.3
+    Updating url v2.5.8 -> v2.5.9
+note: pass `--verbose` to see 99 unchanged dependencies behind latest
+COMMAND /usr/local/bin/cargo update --manifest-path engine/Cargo.toml --package webpki-roots@1.0.8 --precise 1.0.10
+    Updating crates.io index
+    Updating webpki-roots v1.0.8 -> v1.0.10
+note: pass `--verbose` to see 98 unchanged dependencies behind latest
+COMMAND /usr/local/bin/cargo update --manifest-path engine/Cargo.toml --package tokio --precise 1.53.3
+    Updating crates.io index
+    Updating tokio v1.52.3 -> v1.53.3
+note: pass `--verbose` to see 98 unchanged dependencies behind latest
+COMMAND /usr/local/bin/cargo update --manifest-path engine/Cargo.toml --package quinn-proto --precise 0.11.19
+    Updating crates.io index
+    Updating quinn-proto v0.11.16 -> v0.11.19
+note: pass `--verbose` to see 98 unchanged dependencies behind latest
+COMMAND /usr/local/bin/cargo update --manifest-path engine/Cargo.toml --package quinn-udp --precise 0.5.16
+    Updating crates.io index
+    Updating quinn-udp v0.5.15 -> v0.5.16
+note: pass `--verbose` to see 97 unchanged dependencies behind latest
+COMMAND /usr/local/bin/cargo update --manifest-path engine/Cargo.toml --package pin-project-lite
+    Updating crates.io index
+     Locking 1 package to latest compatible version
+    Updating pin-project-lite v0.2.17 -> v0.2.19
+note: pass `--verbose` to see 96 unchanged dependencies behind latest
+COMMAND /usr/local/bin/cargo update --manifest-path engine/Cargo.toml --package chacha20
+    Updating crates.io index
+     Locking 1 package to latest compatible version
+    Updating chacha20 v0.10.1 -> v0.10.2
+note: pass `--verbose` to see 95 unchanged dependencies behind latest

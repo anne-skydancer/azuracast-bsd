@@ -1,0 +1,6 @@
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Controller/Api/Admin/ApiKeysController.php
+No syntax errors detected in /repos/azuracast-bsd/tests/Consolidated/codeception.php
+No syntax errors detected in /repos/azuracast-bsd/tests/Consolidated/endurance_setup.php
+No syntax errors detected in /repos/azuracast-bsd/tests/Consolidated/readiness.php
+No syntax errors detected in /repos/azuracast-bsd/tests/Consolidated/security_setup.php
+No syntax errors detected in /repos/azuracast-bsd/tests/Unit/StationPlaylistTest.php

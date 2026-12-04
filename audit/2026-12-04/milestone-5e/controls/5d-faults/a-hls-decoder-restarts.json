@@ -1,0 +1,90 @@
+[
+  {
+    "time": 1796411421.696995,
+    "decoder_exit": 0
+  },
+  {
+    "time": 1796411425.2236254,
+    "decoder_exit": 183
+  },
+  {
+    "time": 1796411425.7487042,
+    "decoder_exit": 8
+  },
+  {
+    "time": 1796411426.2741067,
+    "decoder_exit": 8
+  },
+  {
+    "time": 1796411426.7985625,
+    "decoder_exit": 8
+  },
+  {
+    "time": 1796411427.3235629,
+    "decoder_exit": 8
+  },
+  {
+    "time": 1796411427.848505,
+    "decoder_exit": 8
+  },
+  {
+    "time": 1796411428.371871,
+    "decoder_exit": 8
+  },
+  {
+    "time": 1796411428.896721,
+    "decoder_exit": 8
+  },
+  {
+    "time": 1796411429.421555,
+    "decoder_exit": 8
+  },
+  {
+    "time": 1796411429.9462125,
+    "decoder_exit": 8
+  },
+  {
+    "time": 1796411430.471306,
+    "decoder_exit": 8
+  },
+  {
+    "time": 1796411430.9961689,
+    "decoder_exit": 8
+  },
+  {
+    "time": 1796411431.5217614,
+    "decoder_exit": 8
+  },
+  {
+    "time": 1796411432.046149,
+    "decoder_exit": 8
+  },
+  {
+    "time": 1796411432.5713232,
+    "decoder_exit": 8
+  },
+  {
+    "time": 1796411433.0960917,
+    "decoder_exit": 8
+  },
+  {
+    "time": 1796411433.6208484,
+    "decoder_exit": 8
+  },
+  {
+    "time": 1796411434.1452806,
+    "decoder_exit": 8
+  },
+  {
+    "time": 1796411500.1096358,
+    "decoder_exit": 0
+  },
+  {
+    "time": 1796411503.6400244,
+    "decoder_exit": 0
+  },
+  {
+    "time": 1796411507.2100499,
+    "decoder_exit": 0
+  }
+]

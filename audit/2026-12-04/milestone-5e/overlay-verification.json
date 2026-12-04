@@ -1,0 +1,14 @@
+{
+  "command": [
+    "patch",
+    "-p0",
+    "-i",
+    "/home/anne/.cache/azuracast-qualification/application/milestone5e/icecast-overlay/audio/icecast/files/patch-src_admin_listener-locks"
+  ],
+  "exit": 0,
+  "transcript": "Hmm...  Looks like a unified diff to me...\nThe text leading up to this was:\n--------------------------\n|--- src/admin.c.orig\n|+++ src/admin.c\n--------------------------\nPatching file src/admin.c using Plan A...\nHunk #1 succeeded at 964.\ndone\n",
+  "patched_source_sha256": "5b3070fd4ecae2b6742e8763be7383b0aa9ffd0499f307ef061de3ab14dcc878",
+  "matches_accepted_5d_patched_source": true,
+  "full_ports_package_build_executed": false,
+  "system_packages_changed": false
+}

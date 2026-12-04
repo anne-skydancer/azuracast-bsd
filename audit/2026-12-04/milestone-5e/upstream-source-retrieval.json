@@ -1,0 +1,38 @@
+{
+  "advisories": {
+    "url": "https://api.github.com/repos/AzuraCast/AzuraCast/security-advisories?per_page=100",
+    "sha256": "4be4bac2de44966ba604fb7bfe8929409ee73e436b7dc47fa83d296395600376",
+    "retrieved_at_utc": "2026-12-04T18:23:43.863543+00:00",
+    "status": 200,
+    "link": null
+  },
+  "icecast-head": {
+    "url": "https://api.github.com/repos/xiph/Icecast-Server/commits?per_page=1",
+    "sha256": "ea4c818fba0c33bed3a7f90301b831f5355b255091274e5c33a1c77ce236da4c",
+    "retrieved_at_utc": "2026-12-04T18:23:44.314966+00:00",
+    "status": 200,
+    "link": "<https://api.github.com/repositories/27493196/commits?per_page=1&page=2>; rel=\"next\", <https://api.github.com/repositories/27493196/commits?per_page=1&page=2604>; rel=\"last\""
+  },
+  "icecast-admin": {
+    "url": "https://raw.githubusercontent.com/xiph/Icecast-Server/master/src/admin.c",
+    "sha256": "c8fe9d25ac06745f2c27d3aceab1827e56be31f8b8925e81c1603603923607c0",
+    "retrieved_at_utc": "2026-12-04T18:23:44.666652+00:00",
+    "status": 200,
+    "link": null
+  },
+  "port-makefile": {
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/main/audio/icecast2/Makefile",
+    "error": "HTTP Error 404: Not Found"
+  },
+  "port-distinfo": {
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/main/audio/icecast2/distinfo",
+    "error": "HTTP Error 404: Not Found"
+  },
+  "ports-head": {
+    "url": "https://api.github.com/repos/freebsd/freebsd-ports/commits?path=audio/icecast2&per_page=1",
+    "sha256": "9d95ad0b663850c5259c0826debb84fd59c39c49b92ffb73574129376a8bec2d",
+    "retrieved_at_utc": "2026-12-04T18:23:47.594871+00:00",
+    "status": 200,
+    "link": "<https://api.github.com/repositories/1803961/commits?path=audio%2Ficecast2&per_page=1&page=2>; rel=\"next\""
+  }
+}

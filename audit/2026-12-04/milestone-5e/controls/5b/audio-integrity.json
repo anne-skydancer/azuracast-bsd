@@ -1,0 +1,12 @@
+[
+  {
+    "file": "listener-decoded.flac",
+    "sample_rate": 8000,
+    "channels": 1,
+    "original_format": "s16le",
+    "samples": 336000,
+    "pcm_sha256": "80b2e1d6ae9849b55478f726aef8021e79b655b7777903e21dfb41cae06bdb11",
+    "archived_sha256": "841e0278d897368286de4b1052983b66ed887f0abdd058bf0eb92a37f0f767cf",
+    "lossless_round_trip_verified": true
+  }
+]

@@ -1,0 +1,167 @@
+{
+  "composer": [
+    {
+      "name": "guzzlehttp/guzzle",
+      "before": "7.13.2",
+      "after": "7.17.2",
+      "source_reference": "fb9a458ae0be20eb36c5d16fefdf3ee4e303f080"
+    },
+    {
+      "name": "guzzlehttp/promises",
+      "before": "2.5.0",
+      "after": "2.6.2",
+      "source_reference": "72e93ed2b1f3d8c09d1460c950bd5726face7ccd"
+    },
+    {
+      "name": "guzzlehttp/psr7",
+      "before": "2.12.3",
+      "after": "2.13.6",
+      "source_reference": "2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2"
+    },
+    {
+      "name": "league/csv",
+      "before": "9.28.0",
+      "after": "9.30.1",
+      "source_reference": "1f06e189bb56e5b5ab86b52b5d484ade97b64797"
+    },
+    {
+      "name": "league/flysystem",
+      "before": "3.35.2",
+      "after": "3.36.0",
+      "source_reference": "f7fb152932f30072d573510cbd4dd657d6475b25"
+    },
+    {
+      "name": "phpseclib/phpseclib",
+      "before": "3.0.55",
+      "after": "3.0.59",
+      "source_reference": "527959f6f26591d532c07cf1c426585ef7279fa9"
+    },
+    {
+      "name": "spomky-labs/otphp",
+      "before": "11.5.0",
+      "after": "11.5.1",
+      "source_reference": "16866d2206d6f0c0421294357da23a28b78852f7"
+    },
+    {
+      "name": "symfony/filesystem",
+      "before": "v8.1.0",
+      "after": "v8.1.13",
+      "source_reference": "5215ed1c40d7f5532dc109f53f0defd3478ac6ea"
+    },
+    {
+      "name": "symfony/http-foundation",
+      "before": "v8.1.1",
+      "after": "v8.1.13",
+      "source_reference": "d747c8ca49be1b4a7bdae31edbeefdb5d398e030"
+    },
+    {
+      "name": "symfony/http-kernel",
+      "before": "v8.1.1",
+      "after": "v8.1.13",
+      "source_reference": "0a15946e4a9f4670e32f3913b181b6acff02e9c4"
+    },
+    {
+      "name": "symfony/mailer",
+      "before": "v8.1.1",
+      "after": "v8.1.12",
+      "source_reference": "535515ab0bdc7efbfb7161fe23c6bf7434e26b93"
+    },
+    {
+      "name": "symfony/mime",
+      "before": "v8.1.0",
+      "after": "v8.1.12",
+      "source_reference": "4bf4ecda5ac1f1db2e9a0793675d2fc69d7cc864"
+    },
+    {
+      "name": "symfony/property-info",
+      "before": "v7.4.8",
+      "after": "v7.4.24",
+      "source_reference": "c92c42e58f2c1435561f4c35fc99690378fe0c3b"
+    },
+    {
+      "name": "symfony/serializer",
+      "before": "v8.1.1",
+      "after": "v8.1.13",
+      "source_reference": "64876a1e359955e31b7de07d795249e49bc4e7d0"
+    },
+    {
+      "name": "symfony/type-info",
+      "before": "v8.1.0",
+      "after": "v8.2.0",
+      "source_reference": "5c580dedcbcd312b8544af28f0a6bb7cf375d4fc"
+    },
+    {
+      "name": "symfony/validator",
+      "before": "v8.1.1",
+      "after": "v8.1.13",
+      "source_reference": "97b6f185ada4de7f8da1e03b9bb2a3aa69e2dedf"
+    },
+    {
+      "name": "symfony/yaml",
+      "before": "v8.1.1",
+      "after": "v8.1.13",
+      "source_reference": "644371830ee15c591d6ee184738723cc58ca3de6"
+    },
+    {
+      "name": "squizlabs/php_codesniffer",
+      "before": "4.0.1",
+      "after": "4.0.4",
+      "source_reference": "bbdc3d0532623e21838b7041a4364383a8126f96"
+    }
+  ],
+  "new_or_changed_rust_lock_entries": [
+    {
+      "name": "chacha20",
+      "version": "0.10.2",
+      "checksum": "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
+    },
+    {
+      "name": "form_urlencoded",
+      "version": "1.2.3",
+      "checksum": "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
+    },
+    {
+      "name": "pin-project-lite",
+      "version": "0.2.19",
+      "checksum": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+    },
+    {
+      "name": "quinn-proto",
+      "version": "0.11.19",
+      "checksum": "0e750cca55fe4f0439a15d0bb529da9651e79993e8e72c61a899a36d462befbe"
+    },
+    {
+      "name": "quinn-udp",
+      "version": "0.5.16",
+      "checksum": "af66907df18639dcf4db56ca65490cabc4b27a97dbadd96f2926cca73298f016"
+    },
+    {
+      "name": "rustls",
+      "version": "0.23.46",
+      "checksum": "48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf"
+    },
+    {
+      "name": "rustls-webpki",
+      "version": "0.103.16",
+      "checksum": "4443b1b6d39d7c663139942cc4558262562d2c84123bb6282ef177009ca8b281"
+    },
+    {
+      "name": "tokio",
+      "version": "1.53.3",
+      "checksum": "ce3335fa71841cda333a58d7615b03901380ecf09d59b3296d21f8bbac0dde4e"
+    },
+    {
+      "name": "url",
+      "version": "2.5.9",
+      "checksum": "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a"
+    },
+    {
+      "name": "webpki-roots",
+      "version": "1.0.10",
+      "checksum": "1c1c8e20c8a38fc7d65abfe74eb7280e4aa667e8eec8bc84996d2874810748d9"
+    }
+  ],
+  "manifests_unchanged": true,
+  "old_vendor_cache_preserved": true,
+  "system_packages_changed": false
+}

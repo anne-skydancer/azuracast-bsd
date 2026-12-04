@@ -1,0 +1,8 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-8md20bjs
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000400
+
+PASS targeted API key authority and unchanged legitimate operations

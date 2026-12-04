@@ -1,0 +1,10 @@
+{
+  "qualified_source": "782dccee0fe291071caf1975c104d998d9ca7161",
+  "rustsec_database_commit": "8dd68b7c17215d78c6e099d5b13e1443128276df",
+  "cargo_audit_binary_sha256": "22e65a5d84f2d8023a53a1bc81e713b387bb7580f0aa6e9bab6a9f7c43724323",
+  "composer_lock_sha256": "70079058cd126d8b954eaa0d2d7fa5285475063286085ebc68be3a704496d3ab",
+  "cargo_lock_sha256": "6da9da3c2db8c607b8c8bc953e09e73bfc2b7a16a3cb12800835324106c258a3",
+  "isolated_vendor": "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor",
+  "composer_plugins_and_scripts_disabled": true,
+  "native_packages_unchanged": true
+}

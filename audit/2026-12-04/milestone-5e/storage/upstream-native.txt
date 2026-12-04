@@ -1,0 +1,22 @@
+PASS empty populated library requires explicit acceptance
+PASS forced scheduled sync retains unexpectedly empty library
+PASS missing root preserves catalog
+PASS permission-denied root preserves catalog
+FAIL unreadable file among readable files does not imply deletion: RuntimeException: Catalog record was removed
+FAIL unreadable subtree aborts whole scan: RuntimeException: Catalog record was removed
+PASS midstream enumeration failure retains catalog and is reported
+FAIL metadata enumeration failure retains catalog and is reported: RuntimeException: Catalog record was removed
+FAIL covers enumeration failure retains catalog and is reported: League\Flysystem\UnableToListContents: Unable to list contents for '/', deep listing
+
+Reason: simulated lazy enumeration failure
+PASS explicit acceptance permits empty catalog cleanup
+PASS explicit acceptance never overrides enumeration failure
+PASS new empty library is allowed
+PASS independent libraries and shared assignments survive outage and recovery
+PASS adapter failure does not stop unrelated locations or stations
+PASS folder links retained when media remains in catalog
+PASS empty root retains folder links even with no catalog rows
+FAIL folder root lazy failure retains links and reports condition: RuntimeException: Partial root enumeration removed folder association
+PASS confirmed deleted folder in visible library can be removed
+PASS normal deletion in nonempty library still works
+19 tests; 5 failures
