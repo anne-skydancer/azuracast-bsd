@@ -13,7 +13,6 @@ use App\Tests\Module;
 use Carbon\CarbonImmutable;
 use Codeception\Test\Unit;
 use DateTimeZone;
-use Mockery;
 use UnitTester;
 
 class StationPlaylistTest extends Unit
@@ -31,7 +30,7 @@ class StationPlaylistTest extends Unit
     public function testScheduledPlaylist(): void
     {
         /** @var Station $station */
-        $station = Mockery::mock(Station::class);
+        $station = new Station();
 
         $playlist = new StationPlaylist($station);
         $playlist->name = 'Test Playlist';
@@ -72,7 +71,7 @@ class StationPlaylistTest extends Unit
     public function testOncePerXMinutesPlaylist()
     {
         /** @var Station $station */
-        $station = Mockery::mock(Station::class);
+        $station = new Station();
 
         $playlist = new StationPlaylist($station);
         $playlist->name = 'Test Playlist';
@@ -98,7 +97,7 @@ class StationPlaylistTest extends Unit
     public function testOncePerHourPlaylist()
     {
         /** @var Station $station */
-        $station = Mockery::mock(Station::class);
+        $station = new Station();
 
         $playlist = new StationPlaylist($station);
         $playlist->name = 'Test Playlist';
