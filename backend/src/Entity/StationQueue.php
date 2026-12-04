@@ -11,6 +11,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[
     ORM\Entity,
     ORM\Table(name: 'station_queue'),
+    ORM\UniqueConstraint(name: 'station_queue_request_unique', columns: ['request_id']),
     ORM\Index(name: 'station_queue_idx_is_played', columns: ['is_played']),
     ORM\Index(name: 'station_queue_idx_timestamp_played', columns: ['timestamp_played']),
     ORM\Index(name: 'station_queue_idx_sent_to_autodj', columns: ['sent_to_autodj']),

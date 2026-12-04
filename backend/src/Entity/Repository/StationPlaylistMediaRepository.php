@@ -32,6 +32,17 @@ final class StationPlaylistMediaRepository extends Repository
     ) {
     }
 
+    /** @param array<int, int> $playlists */
+    public function validatePlaylistsForStation(Station $station, array $playlists): void
+    {
+        foreach (array_keys($playlists) as $id) {
+            $playlist = $this->em->find(StationPlaylist::class, $id);
+            if (!$playlist instanceof StationPlaylist || $playlist->station->id !== $station->id) {
+                throw new InvalidArgumentException('Playlist does not belong to station.');
+            }
+        }
+    }
+
     /**
      * @param StationMedia $media
      * @param array<int, int> $playlists Playlists with weight as value (id => weight)
@@ -42,6 +53,10 @@ final class StationPlaylistMediaRepository extends Repository
         Station $station,
         array $playlists
     ): array {
+        $this->validatePlaylistsForStation($station, $playlists);
+        if ($media->storage_location_id !== $station->media_storage_location->id) {
+            throw new InvalidArgumentException('Media storage does not belong to station.');
+        }
         $toDelete = [];
 
         foreach ($this->getPlaylistsForMedia($media, $station) as $playlistId) {

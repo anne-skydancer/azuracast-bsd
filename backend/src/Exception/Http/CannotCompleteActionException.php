@@ -28,7 +28,8 @@ final class CannotCompleteActionException extends HttpException
             sprintf(
                 __('Cannot submit request: %s'),
                 $reason
-            )
+            ),
+            400
         );
     }
 }

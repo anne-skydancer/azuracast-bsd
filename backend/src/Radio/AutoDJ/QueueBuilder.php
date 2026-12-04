@@ -153,13 +153,12 @@ final class QueueBuilder implements EventSubscriberInterface
                     $playlist = $activePlaylistsByType[$currentPlaylistType][$playlistId];
 
                     if (
-                        $event->setNextSongs(
-                            $this->playSongFromPlaylist(
-                                $playlist,
-                                $recentSongHistoryForDuplicatePrevention,
-                                $expectedPlayTime,
-                                $allowDuplicates
-                            )
+                        $this->playSongFromPlaylist(
+                            $playlist,
+                            $recentSongHistoryForDuplicatePrevention,
+                            $expectedPlayTime,
+                            $allowDuplicates,
+                            $event
                         )
                     ) {
                         $this->logger->info(
@@ -215,40 +214,32 @@ final class QueueBuilder implements EventSubscriberInterface
     }
 
     /**
-     * Given a specified (sequential or shuffled) playlist, choose a song from the playlist to play and return it.
+     * Select a candidate, then update playlist state only if the event accepts it.
      *
-     * @param StationPlaylist $playlist
-     * @param array $recentSongHistory
-     * @param DateTimeImmutable $expectedPlayTime
-     * @param bool $allowDuplicates Whether to return a media ID even if duplicates can't be prevented.
-     * @return StationQueue|StationQueue[]|null
+     * @param array<mixed> $recentSongHistory
      */
     private function playSongFromPlaylist(
         StationPlaylist $playlist,
         array $recentSongHistory,
         DateTimeImmutable $expectedPlayTime,
-        bool $allowDuplicates = false
-    ): StationQueue|array|null {
+        bool $allowDuplicates,
+        BuildQueue $event
+    ): bool {
+        $selectedTracks = [];
         if (PlaylistSources::RemoteUrl === $playlist->source) {
-            return $this->getSongFromRemotePlaylist($playlist, $expectedPlayTime);
-        }
-
-        if ($playlist->backendMerge()) {
+            $candidate = $this->getSongFromRemotePlaylist($playlist);
+        } elseif ($playlist->backendMerge()) {
             $this->spmRepo->resetQueue($playlist);
-
-            $queueEntries = array_filter(
-                array_map(
-                    function (StationPlaylistQueue $validTrack) use ($playlist, $expectedPlayTime) {
-                        return $this->makeQueueFromApi($validTrack, $playlist, $expectedPlayTime);
-                    },
-                    $this->spmRepo->getQueue($playlist)
-                )
-            );
-
-            if (!empty($queueEntries)) {
-                $playlist->played_at = $expectedPlayTime;
-                $this->em->persist($playlist);
-                return $queueEntries;
+            $candidate = [];
+            foreach ($this->spmRepo->getQueue($playlist) as $track) {
+                $entry = $this->makeQueueFromApi($track, $playlist);
+                if (null !== $entry) {
+                    $candidate[] = $entry;
+                    $selectedTracks[] = $track;
+                }
+            }
+            if (empty($candidate)) {
+                return false;
             }
         } else {
             $validTrack = match ($playlist->order) {
@@ -268,86 +259,57 @@ final class QueueBuilder implements EventSubscriberInterface
                     $allowDuplicates
                 )
             };
-
+            $candidate = null !== $validTrack ? $this->makeQueueFromApi($validTrack, $playlist) : null;
             if (null !== $validTrack) {
-                $queueEntry = $this->makeQueueFromApi($validTrack, $playlist, $expectedPlayTime);
-
-                if (null !== $queueEntry) {
-                    $playlist->played_at = $expectedPlayTime;
-                    $this->em->persist($playlist);
-                    return $queueEntry;
-                }
+                $selectedTracks[] = $validTrack;
             }
         }
 
-        $this->logger->warning(
-            sprintf('Playlist "%s" did not return a playable track.', $playlist->name),
-            [
-                'playlist_id' => $playlist->id,
-                'playlist_order' => $playlist->order->value,
-                'allow_duplicates' => $allowDuplicates,
-            ]
-        );
-        return null;
+        if (!$event->setNextSongs($candidate)) {
+            return false;
+        }
+        foreach ($selectedTracks as $track) {
+            $spm = $this->em->find(StationPlaylistMedia::class, $track->spm_id);
+            if ($spm instanceof StationPlaylistMedia) {
+                // resetQueue uses bulk DQL; refresh its state before change tracking.
+                $this->em->refresh($spm);
+                $spm->played($expectedPlayTime->getTimestamp());
+                $this->em->persist($spm);
+            }
+        }
+        $playlist->played_at = $expectedPlayTime;
+        $this->em->persist($playlist);
+        return true;
     }
 
     private function makeQueueFromApi(
         StationPlaylistQueue $validTrack,
-        StationPlaylist $playlist,
-        DateTimeImmutable $expectedPlayTime,
+        StationPlaylist $playlist
     ): ?StationQueue {
         $mediaToPlay = $this->em->find(StationMedia::class, $validTrack->media_id);
         if (!$mediaToPlay instanceof StationMedia) {
             return null;
         }
-
-        $spm = $this->em->find(StationPlaylistMedia::class, $validTrack->spm_id);
-        if ($spm instanceof StationPlaylistMedia) {
-            $spm->played($expectedPlayTime->getTimestamp());
-            $this->em->persist($spm);
-        }
-
-        $stationQueueEntry = StationQueue::fromMedia($playlist->station, $mediaToPlay);
-        $stationQueueEntry->playlist = $playlist;
-
-        $this->em->persist($stationQueueEntry);
-
-        return $stationQueueEntry;
+        $entry = StationQueue::fromMedia($playlist->station, $mediaToPlay);
+        $entry->playlist = $playlist;
+        return $entry;
     }
 
-    private function getSongFromRemotePlaylist(
-        StationPlaylist $playlist,
-        DateTimeImmutable $expectedPlayTime
-    ): ?StationQueue {
+    private function getSongFromRemotePlaylist(StationPlaylist $playlist): ?StationQueue
+    {
         $mediaToPlay = $this->getMediaFromRemoteUrl($playlist);
-
-        if (is_array($mediaToPlay)) {
-            [$mediaUri, $mediaDuration] = $mediaToPlay;
-
-            $playlist->played_at = $expectedPlayTime;
-            $this->em->persist($playlist);
-
-            $stationQueueEntry = new StationQueue(
-                $playlist->station,
-                Song::createFromText('Remote Playlist URL')
-            );
-
-            $stationQueueEntry->playlist = $playlist;
-            $stationQueueEntry->autodj_custom_uri = $mediaUri;
-            $stationQueueEntry->duration = $mediaDuration;
-
-            $this->em->persist($stationQueueEntry);
-
-            return $stationQueueEntry;
+        if (!is_array($mediaToPlay)) {
+            return null;
         }
-
-        return null;
+        [$mediaUri, $mediaDuration] = $mediaToPlay;
+        $entry = new StationQueue($playlist->station, Song::createFromText('Remote Playlist URL'));
+        $entry->playlist = $playlist;
+        $entry->autodj_custom_uri = $mediaUri;
+        $entry->duration = $mediaDuration;
+        return $entry;
     }
 
     /**
-     * Returns either an array containing the URL of a remote stream and the duration,
-     * an array with a media id and the duration or null if no media has been found.
-     *
      * @return array{string|null, int}|null
      */
     private function getMediaFromRemoteUrl(StationPlaylist $playlist): ?array
@@ -496,11 +458,12 @@ final class QueueBuilder implements EventSubscriberInterface
         $this->logger->debug(sprintf('Queueing next song from request ID %d.', $request->id));
 
         $stationQueueEntry = StationQueue::fromRequest($request);
+        if (!$event->setNextSongs($stationQueueEntry)) {
+            return;
+        }
         $this->em->persist($stationQueueEntry);
 
         $request->played_at = $expectedPlayTime;
         $this->em->persist($request);
-
-        $event->setNextSongs($stationQueueEntry);
     }
 }

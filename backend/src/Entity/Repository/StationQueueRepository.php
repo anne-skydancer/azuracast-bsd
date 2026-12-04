@@ -82,7 +82,7 @@ final class StationQueueRepository extends AbstractStationBasedRepository
             SET sq.is_played=true, sq.sent_to_autodj=true
             WHERE sq.station = :station 
             AND sq.is_played = false
-            AND (sq.id = :id OR sq.timestamp_cued < :cued)
+            AND (sq.id = :id OR (sq.sent_to_autodj = true AND sq.timestamp_cued < :cued))
         DQL
         )->setParameter('station', $station)
             ->setParameter('id', $row->id)
@@ -200,6 +200,7 @@ final class StationQueueRepository extends AbstractStationBasedRepository
 
         $cuedPlaylistContentCountQuery = $this->getUnplayedBaseQuery($station)
             ->select('count(sq.id)')
+            ->resetDQLPart('orderBy')
             ->andWhere('sq.playlist = :playlist')
             ->setParameter('playlist', $playlist)
             ->getQuery();

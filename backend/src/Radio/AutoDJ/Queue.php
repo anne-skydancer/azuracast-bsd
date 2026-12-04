@@ -11,6 +11,8 @@ use App\Entity\Repository\StationQueueRepository;
 use App\Entity\Station;
 use App\Entity\StationQueue;
 use App\Event\Radio\BuildQueue;
+use App\Radio\Backend\StreamEngine;
+use App\Radio\Enums\BackendAdapters;
 use App\Utilities\Time;
 use Carbon\CarbonImmutable;
 use DateTimeImmutable;
@@ -36,6 +38,18 @@ final class Queue
     }
 
     public function buildQueue(Station $station): void
+    {
+        if (!$station->supportsAutoDjQueue()) {
+            return;
+        }
+        $this->em->wrapInTransaction(function () use ($station): void {
+            $this->em->getConnection()->fetchOne('SELECT id FROM station WHERE id = ? FOR UPDATE', [$station->id]);
+            $this->em->refresh($station);
+            $this->buildQueueLocked($station);
+        });
+    }
+
+    private function buildQueueLocked(Station $station): void
     {
         // Early-fail if the station is disabled.
         if (!$station->supportsAutoDjQueue()) {
@@ -238,7 +252,9 @@ final class Queue
     ): CarbonImmutable {
         $duration ??= 1;
 
-        $startNext = $station->backend_config->getCrossfadeDuration();
+        $startNext = $station->backend_type === BackendAdapters::StreamEngine
+            ? StreamEngine::getTransitionWindowSeconds($station)
+            : $station->backend_config->getCrossfadeDuration();
 
         $now = CarbonImmutable::instance($now)->addSeconds($duration);
         return ($duration >= $startNext)

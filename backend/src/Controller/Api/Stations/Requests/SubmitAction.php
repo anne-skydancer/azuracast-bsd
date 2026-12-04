@@ -104,80 +104,90 @@ final class SubmitAction implements SingleActionInterface
             );
         }
 
-        // Verify that Track ID exists with station.
-        $mediaItem = $this->mediaRepo->requireByUniqueId($trackId, $station);
-
-        if (!$mediaItem->isRequestable()) {
-            throw CannotCompleteActionException::submitRequest(
-                $request,
-                __('This track is not requestable.')
-            );
-        }
-
-        // Check if the song is already enqueued as a request.
-        if ($this->requestRepo->isTrackPending($mediaItem, $station)) {
-            throw CannotCompleteActionException::submitRequest(
-                $request,
-                __('This song was already requested and will play soon.')
-            );
-        }
-
-        // Check the most recent song history.
-        if ($this->requestRepo->hasPlayedRecently($mediaItem, $station)) {
-            throw CannotCompleteActionException::submitRequest(
-                $request,
-                __('This song or artist has been played too recently. Wait a while before requesting it again.')
-            );
-        }
-
-        if (!$isAuthenticated) {
-            // Check for any request (on any station) within the last $threshold_seconds.
-            $thresholdMins = $station->request_delay ?? 5;
-            $thresholdSeconds = $thresholdMins * 60;
-
-            // Always have a minimum threshold to avoid flooding.
-            if ($thresholdSeconds < 60) {
-                $thresholdSeconds = 15;
+        $this->em->wrapInTransaction(function () use ($station, $trackId, $ip, $isAuthenticated, $request): void {
+            $connection = $this->em->getConnection();
+            if (!$isAuthenticated) {
+                // The existing anonymous-IP cooldown spans stations. This is a
+                // transaction-scoped PostgreSQL lock, not a cache/file lock.
+                $connection->fetchOne('SELECT pg_advisory_xact_lock(hashtextextended(?, 0))', [$ip]);
             }
+            $connection->fetchOne('SELECT id FROM station WHERE id = ? FOR UPDATE', [$station->id]);
+            $this->em->refresh($station);
+            // Verify that Track ID exists with station.
+            $mediaItem = $this->mediaRepo->requireByUniqueId($trackId, $station);
 
-            $now = Time::nowUtc();
-
-            /** @var StationRequest|null $latestRequest */
-            $latestRequest = $this->em->createQuery(
-                <<<'DQL'
-                    SELECT sr FROM App\Entity\StationRequest sr
-                    WHERE sr.ip = :user_ip
-                    AND sr.timestamp >= :threshold
-                    ORDER BY sr.timestamp DESC
-                DQL
-            )->setParameter('user_ip', $ip)
-                ->setParameter('threshold', $now->subSeconds($thresholdSeconds))
-                ->setMaxResults(1)
-                ->getOneOrNullResult();
-
-            if ($latestRequest !== null) {
-                $requestsAvailableTime = CarbonImmutable::instance($latestRequest->timestamp)
-                    ->addSeconds($thresholdSeconds);
-
-                $requestsAvailableIn = $now->diffInUTCMinutes($requestsAvailableTime, true);
-
+            if (!$this->requestRepo->isRequestableForStation($mediaItem, $station)) {
                 throw CannotCompleteActionException::submitRequest(
                     $request,
-                    sprintf(
-                        __(
-                            'You have submitted a request too recently! '
-                            . 'Please wait %d minutes before submitting another one.'
-                        ),
-                        round($requestsAvailableIn, 2)
-                    ),
+                    __('This track is not requestable.')
                 );
             }
-        }
 
-        // Save request locally.
-        $record = new StationRequest($station, $mediaItem, $ip);
-        $this->em->persist($record);
-        $this->em->flush();
+            // Check if the song is already enqueued as a request.
+            if ($this->requestRepo->isTrackPending($mediaItem, $station)) {
+                throw CannotCompleteActionException::submitRequest(
+                    $request,
+                    __('This song was already requested and will play soon.')
+                );
+            }
+
+            // Check the most recent song history.
+            if ($this->requestRepo->hasPlayedRecently($mediaItem, $station)) {
+                throw CannotCompleteActionException::submitRequest(
+                    $request,
+                    __('This song or artist has been played too recently. Wait a while before requesting it again.')
+                );
+            }
+
+            if (!$isAuthenticated) {
+                // Check for any request (on any station) within the last $threshold_seconds.
+                $thresholdMins = $station->request_delay ?? 5;
+                $thresholdSeconds = $thresholdMins * 60;
+
+                // Always have a minimum threshold to avoid flooding.
+                if ($thresholdSeconds < 60) {
+                    $thresholdSeconds = 15;
+                }
+
+                $now = Time::nowUtc();
+
+                /** @var StationRequest|null $latestRequest */
+                $latestRequest = $this->em->createQuery(
+                    <<<'DQL'
+                        SELECT sr FROM App\Entity\StationRequest sr
+                        WHERE sr.ip = :user_ip
+                        AND sr.timestamp >= :threshold
+                        ORDER BY sr.timestamp DESC
+                    DQL
+                )->setParameter('user_ip', $ip)
+                    ->setParameter('threshold', $now->subSeconds($thresholdSeconds))
+                    ->setMaxResults(1)
+                    ->getOneOrNullResult();
+
+                if ($latestRequest !== null) {
+                    $requestsAvailableTime = CarbonImmutable::instance($latestRequest->timestamp)
+                        ->addSeconds($thresholdSeconds);
+
+                    $requestsAvailableIn = $now->diffInUTCMinutes($requestsAvailableTime, true);
+
+                    throw CannotCompleteActionException::submitRequest(
+                        $request,
+                        sprintf(
+                            __(
+                                'You have submitted a request too recently! '
+                                . 'Please wait %.2f minutes before submitting another one.'
+                            ),
+                            round($requestsAvailableIn, 2)
+                        ),
+                    );
+                }
+            }
+
+            // Save request locally.
+            $record = new StationRequest($station, $mediaItem, $ip);
+            $this->em->persist($record);
+            $this->em->flush();
+        });
 
         return $response->withJson(
             new Status(true, __('Your request has been submitted and will be played soon.'))

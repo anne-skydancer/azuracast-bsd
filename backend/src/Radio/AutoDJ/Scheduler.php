@@ -45,7 +45,7 @@ final class Scheduler
             }
         );
 
-        $now ??= Time::nowUtc();
+        $now = Time::nowInTimezone($playlist->station->getTimezoneObject(), $now);
 
         if (!$this->isPlaylistScheduledToPlayNow($playlist, $now)) {
             $this->logger->debug('Playlist is not scheduled to play now.');

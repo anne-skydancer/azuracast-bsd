@@ -26,6 +26,7 @@ use App\OpenApi;
 use InvalidArgumentException;
 use OpenApi\Attributes as OA;
 use Psr\Http\Message\ResponseInterface;
+use Slim\Exception\HttpBadRequestException;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 use Symfony\Component\Serializer\Serializer;
@@ -343,6 +344,22 @@ final class FilesController extends AbstractStationApiCrudController
         $customFields = $data['custom_fields'] ?? null;
         $playlists = $data['playlists'] ?? null;
         unset($data['custom_fields'], $data['playlists']);
+        $playlistsToAssign = [];
+        if (null !== $playlists) {
+            foreach ($playlists as $newPlaylist) {
+                if (is_array($newPlaylist)) {
+                    $playlistsToAssign[(int)$newPlaylist['id']] = $newPlaylist['weight'] ?? 0;
+                } else {
+                    $playlistsToAssign[(int)$newPlaylist] = 0;
+                }
+            }
+
+            try {
+                $this->playlistMediaRepo->validatePlaylistsForStation($station, $playlistsToAssign);
+            } catch (InvalidArgumentException $exception) {
+                throw new HttpBadRequestException($request, $exception->getMessage());
+            }
+        }
 
         $fsMedia = $this->stationFilesystems->getMediaFilesystem($station);
 
@@ -370,15 +387,6 @@ final class FilesController extends AbstractStationApiCrudController
         $this->em->flush();
 
         if (null !== $playlists) {
-            $playlistsToAssign = [];
-            foreach ($playlists as $newPlaylist) {
-                if (is_array($newPlaylist)) {
-                    $playlistsToAssign[(int)$newPlaylist['id']] = $newPlaylist['weight'] ?? 0;
-                } else {
-                    $playlistsToAssign[(int)$newPlaylist] = 0;
-                }
-            }
-
             $this->playlistMediaRepo->setPlaylistsForMedia(
                 $record,
                 $station,

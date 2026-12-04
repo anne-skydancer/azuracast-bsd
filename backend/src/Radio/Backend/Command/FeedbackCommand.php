@@ -107,6 +107,9 @@ final class FeedbackCommand extends AbstractCommand
         Station $station,
         array $payload
     ): SongHistory {
+        if (isset($payload['request_id']) && (empty($payload['sq_id']) || (int)$payload['request_id'] < 1)) {
+            throw new RuntimeException('Request identifier requires a matching queue identifier.');
+        }
         if (!empty($payload['playlist_id'])) {
             $playlist = $this->em->find(StationPlaylist::class, $payload['playlist_id']);
             if (!$playlist instanceof StationPlaylist || $playlist->station->id !== $station->id) {
@@ -118,6 +121,8 @@ final class FeedbackCommand extends AbstractCommand
             if (
                 !$queue instanceof StationQueue || $queue->station->id !== $station->id
                 || ($queue->playlist !== null && $queue->playlist->station->id !== $station->id)
+                || ($queue->request !== null && $queue->request->station->id !== $station->id)
+                || (!empty($payload['request_id']) && $queue->request?->id !== (int)$payload['request_id'])
                 || $queue->media?->id !== (int)($payload['media_id'] ?? 0)
                 || (!empty($payload['playlist_id']) && $queue->playlist?->id !== (int)$payload['playlist_id'])
             ) {

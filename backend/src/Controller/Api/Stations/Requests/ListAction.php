@@ -96,34 +96,23 @@ final class ListAction extends AbstractSearchableListAction
     private function getPlaylists(
         Station $station
     ): array {
-        $item = $this->psr6Cache->getItem('station_' . $station->id . '_requestable_playlists');
-
-        if (!$item->isHit()) {
-            $playlists = $this->em->createQuery(
-                <<<DQL
+        // Eligibility is time-dependent; a ten-minute playlist-ID cache can
+        // cross schedule boundaries and disagree with submission validation.
+        $playlists = $this->em->createQuery(
+            <<<'DQL'
                 SELECT sp FROM App\Entity\StationPlaylist sp
                 WHERE sp.station = :station
-                AND sp.is_enabled = true AND sp.include_in_requests = 1
-                DQL
-            )->setParameter('station', $station)
-                ->toIterable();
+                AND sp.is_enabled = true AND sp.include_in_requests = true
+            DQL
+        )->setParameter('station', $station)->toIterable();
 
-            $ids = [];
-            $now = CarbonImmutable::now($station->getTimezoneObject());
-
-            /** @var StationPlaylist $playlist */
-            foreach ($playlists as $playlist) {
-                if ($this->scheduler->isPlaylistScheduledToPlayNow($playlist, $now, true)) {
-                    $ids[] = $playlist->id;
-                }
+        $ids = [];
+        $now = CarbonImmutable::now($station->getTimezoneObject());
+        foreach ($playlists as $playlist) {
+            if ($this->scheduler->isPlaylistScheduledToPlayNow($playlist, $now, true)) {
+                $ids[] = $playlist->id;
             }
-
-            $item->set($ids);
-            $item->expiresAfter(600);
-
-            $this->psr6Cache->save($item);
         }
-
-        return $item->get();
+        return $ids;
     }
 }

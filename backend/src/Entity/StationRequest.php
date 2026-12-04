@@ -11,7 +11,8 @@ use Doctrine\ORM\Mapping as ORM;
 
 #[
     ORM\Entity,
-    ORM\Table(name: 'station_requests')
+    ORM\Table(name: 'station_requests'),
+    ORM\UniqueConstraint(name: 'station_requests_pending_unique', columns: ['station_id', 'track_id'], options: ['where' => '(played_at IS NULL)'])
 ]
 final class StationRequest implements
     Interfaces\IdentifiableEntityInterface,

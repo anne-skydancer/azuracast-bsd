@@ -34,6 +34,14 @@ use Symfony\Component\Process\Process;
  */
 final class StreamEngine extends AbstractLocalAdapter implements BackendInterface
 {
+    /** Matches the preserved native engine's crossfade::DEFAULT_CROSS_SECONDS. */
+    private const float MINIMUM_TRANSITION_WINDOW_SECONDS = 3.0;
+
+    public static function getTransitionWindowSeconds(Station $station): float
+    {
+        return max(self::MINIMUM_TRANSITION_WINDOW_SECONDS, $station->backend_config->crossfade);
+    }
+
     private const string AUTH_HEADER = 'X-Engine-Api-Key';
 
     public function __construct(
@@ -124,7 +132,9 @@ final class StreamEngine extends AbstractLocalAdapter implements BackendInterfac
             // is simply unavailable, same as if no method were configured at all.
             if (is_file($stereoToolBinary)) {
                 $audioProcessingLines[] = 'method = "stereo_tool"';
-                $audioProcessingLines[] = 'include_live = ' . self::tomlBool($backendConfig->post_processing_include_live);
+                $audioProcessingLines[] = 'include_live = ' . self::tomlBool(
+                    $backendConfig->post_processing_include_live
+                );
                 $audioProcessingLines[] = 'stereo_tool_binary = ' . self::tomlString($stereoToolBinary);
                 $audioProcessingLines[] = 'stereo_tool_preset_path = ' . self::tomlString(
                     $station->getRadioConfigDir() . '/' . $backendConfig->stereo_tool_configuration_path
@@ -193,7 +203,9 @@ final class StreamEngine extends AbstractLocalAdapter implements BackendInterfac
                 $outputLines[] = '';
                 $outputLines[] = '[[mounts]]';
                 $outputLines[] = 'path = ' . self::tomlString($mount->name);
-                $outputLines[] = 'format = ' . self::tomlString(($mount->autodj_format ?? StreamFormats::default())->value);
+                $outputLines[] = 'format = ' . self::tomlString(
+                    ($mount->autodj_format ?? StreamFormats::default())->value
+                );
                 $outputLines[] = 'bitrate = ' . ($mount->autodj_bitrate ?? 128);
                 $outputLines[] = 'is_public = ' . self::tomlBool($mount->is_public);
             }
@@ -240,7 +252,9 @@ final class StreamEngine extends AbstractLocalAdapter implements BackendInterfac
                 $outputLines[] = 'username = ' . self::tomlString($remote->source_username);
             }
             $outputLines[] = 'password = ' . self::tomlString($remote->source_password ?? '');
-            $outputLines[] = 'format = ' . self::tomlString(($remote->autodj_format ?? StreamFormats::default())->value);
+            $outputLines[] = 'format = ' . self::tomlString(
+                ($remote->autodj_format ?? StreamFormats::default())->value
+            );
             $outputLines[] = 'bitrate = ' . ($remote->autodj_bitrate ?? 128);
             $outputLines[] = 'is_public = ' . self::tomlBool($remote->is_public);
             // Only "icecast" (standard Icecast2 source-client protocol) is implemented by the
@@ -250,7 +264,7 @@ final class StreamEngine extends AbstractLocalAdapter implements BackendInterfac
             // rather than failing the whole config.
             // Preserve TLS/legacy transport intent. Unsupported transports fail
             // engine validation rather than sending credentials over plaintext.
-            $protocol = $remoteSource->protocol?->value ?? 'http';
+            $protocol = $remoteSource->protocol->value;
             $outputLines[] = 'protocol = ' . self::tomlString('http' === $protocol ? 'icecast' : $protocol);
         }
 

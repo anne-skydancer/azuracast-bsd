@@ -11,7 +11,6 @@ use App\Entity\StationRequest;
 use App\Radio\AutoDJ;
 use App\Utilities\Time;
 use DateTimeImmutable;
-use Exception as PhpException;
 
 /**
  * @extends AbstractStationBasedRepository<StationRequest>
@@ -22,7 +21,29 @@ final class StationRequestRepository extends AbstractStationBasedRepository
 
     public function __construct(
         private readonly AutoDJ\DuplicatePrevention $duplicatePrevention,
+        private readonly AutoDJ\Scheduler $scheduler,
     ) {
+    }
+
+    public function isRequestableForStation(
+        StationMedia $media,
+        Station $station,
+        ?DateTimeImmutable $now = null
+    ): bool {
+        if ($media->storage_location_id !== $station->media_storage_location->id) {
+            return false;
+        }
+        $now ??= Time::nowUtc();
+        foreach ($media->playlists as $membership) {
+            $playlist = $membership->playlist;
+            if (
+                $playlist->station->id === $station->id && $playlist->isRequestable()
+                && $this->scheduler->isPlaylistScheduledToPlayNow($playlist, $now, true)
+            ) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public function getPendingRequest(int|string $id, Station $station): ?StationRequest
@@ -31,7 +52,7 @@ final class StationRequestRepository extends AbstractStationBasedRepository
             [
                 'id' => $id,
                 'station' => $station,
-                'played_at' => 0,
+                'played_at' => null,
             ]
         );
     }
@@ -55,26 +76,18 @@ final class StationRequestRepository extends AbstractStationBasedRepository
     {
         $pendingRequestThreshold = Time::nowUtc()->subMinutes(10);
 
-        try {
-            $pendingRequest = $this->em->createQuery(
-                <<<'DQL'
-                    SELECT sr.timestamp
-                    FROM App\Entity\StationRequest sr
-                    WHERE sr.track = :track
-                    AND sr.station = :station
-                    AND (sr.timestamp >= :threshold OR sr.played_at IS NULL)
-                    ORDER BY sr.timestamp DESC
-                DQL
-            )->setParameter('track', $media)
-                ->setParameter('station', $station)
-                ->setParameter('threshold', $pendingRequestThreshold)
-                ->setMaxResults(1)
-                ->getSingleScalarResult();
-        } catch (PhpException) {
-            return false;
-        }
-
-        return ($pendingRequest > 0);
+        return null !== $this->em->createQuery(
+            <<<'DQL'
+                SELECT sr.id FROM App\Entity\StationRequest sr
+                WHERE sr.track = :track AND sr.station = :station
+                AND (sr.timestamp >= :threshold OR sr.played_at IS NULL)
+                ORDER BY sr.timestamp DESC
+            DQL
+        )->setParameter('track', $media)
+            ->setParameter('station', $station)
+            ->setParameter('threshold', $pendingRequestThreshold)
+            ->setMaxResults(1)
+            ->getOneOrNullResult();
     }
 
     public function getNextPlayableRequest(
@@ -98,7 +111,8 @@ final class StationRequestRepository extends AbstractStationBasedRepository
 
         return array_find(
             $requests,
-            fn(StationRequest $request) => $request->shouldPlayNow($now)
+            fn(StationRequest $request) => $this->isRequestableForStation($request->track, $station, $now)
+                && $request->shouldPlayNow($now)
                 && !$this->hasPlayedRecently($request->track, $station)
         );
     }
