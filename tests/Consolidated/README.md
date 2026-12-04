@@ -25,21 +25,15 @@ Also run the full Rust unit suite, both explicit native-codec tests, all 22 proc
 regressions, the native storage task/reference comparisons and staged local defaults.
 Retired MariaDB integration and removed production technologies are not applicable controls.
 
-## Endurance stages
+## Revised resource qualification boundary
 
-```
-python3.12 tests/Consolidated/run_endurance.py CACHE --duration 3600 \
-  --engine PRIVATE_BINARY --icecast PRIVATE_PATCHED_ICECAST
-```
+The revised M5E directive defers one-hour, six-hour and 24-hour runs until release-candidate
+maturity. The previously started extended attempt was interrupted, its private services
+stopped and its partial data retained as diagnostic evidence only. No endurance pass is
+claimed. `run_endurance.py` now defaults to 300 seconds and refuses durations above 900;
+no additional resource probe is required to complete the consolidated repairs.
 
-This extends the unchanged 5D endurance assertions to one hour. Its short-signal workload
-is a controlled comparison stage, not representative long-form music qualification.
-Only the private engines and encoder children receive `MALLOC_CONF=stats_print:true`;
-FreeBSD jemalloc emits exit statistics. No sampling profiler or process suspension is used.
-Cache/PG read-only observations, raw metrics, original decoded listener audio and allocator
-statistics distinguish live allocations, retained resident pages and cache population.
-
-Six-hour and 24-hour stages remain separate gates, following review of shorter resource
-trends and representative-workload prerequisites. A one-hour pass cannot close those gates.
-No fixed feedback deadline or capacity, audio graph, scripting or encoder architecture is
-changed by these qualification adapters.
+The native Icecast overlay generator is separately validated against a pinned FreeBSD
+ports snapshot and the accepted source patch. No Poudriere infrastructure or system
+package installation is performed. Security dependency updates use isolated vendor/tool
+caches, preserving accepted native caches and the Milestone 4 and 5D binaries.

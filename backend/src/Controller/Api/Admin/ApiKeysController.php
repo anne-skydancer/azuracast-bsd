@@ -11,12 +11,14 @@ use App\Entity\Api\Traits\HasLinks;
 use App\Entity\ApiKey;
 use App\Entity\Repository\UserRepository;
 use App\Entity\User;
+use App\Enums\GlobalPermissions;
+use App\Exception\Http\PermissionDeniedException;
+use App\Exception\NotFoundException;
 use App\Exception\ValidationException;
 use App\Http\Response;
 use App\Http\ServerRequest;
 use App\OpenApi;
 use App\Security\SplitToken;
-use InvalidArgumentException;
 use OpenApi\Attributes as OA;
 use Psr\Http\Message\ResponseInterface;
 use Symfony\Component\Serializer\Serializer;
@@ -123,7 +125,13 @@ final class ApiKeysController extends AbstractApiCrudController
         $user = $this->userRepo->findByIdOrEmail($createKey->user);
 
         if (!($user instanceof User)) {
-            throw new InvalidArgumentException('User not found!');
+            throw new NotFoundException('User not found!');
+        }
+
+        // An API-key operator cannot delegate super-administrator authority.
+        $acl = $request->getAcl();
+        if (!$acl->isAllowed(GlobalPermissions::All) && $acl->userAllowed(GlobalPermissions::All, $user)) {
+            throw PermissionDeniedException::create($request);
         }
 
         $newKey = SplitToken::generate();
