@@ -1,0 +1,88 @@
+[
+  {
+    "name": "5b",
+    "command": [
+      "python3.12",
+      "tests/AudioTiming/regressions.py",
+      "5b"
+    ],
+    "exit": 1,
+    "seconds": 61.70764923095703
+  },
+  {
+    "name": "5c-sequential",
+    "command": [
+      "python3.12",
+      "tests/AudioTiming/regressions.py",
+      "5c",
+      "--order",
+      "sequential"
+    ],
+    "exit": 1,
+    "seconds": 110.47162294387817
+  },
+  {
+    "name": "5c-shuffle",
+    "command": [
+      "python3.12",
+      "tests/AudioTiming/regressions.py",
+      "5c",
+      "--order",
+      "shuffle"
+    ],
+    "exit": 1,
+    "seconds": 110.71715998649597
+  },
+  {
+    "name": "5c-random",
+    "command": [
+      "python3.12",
+      "tests/AudioTiming/regressions.py",
+      "5c",
+      "--order",
+      "random"
+    ],
+    "exit": 1,
+    "seconds": 111.31140613555908
+  },
+  {
+    "name": "5d",
+    "command": [
+      "python3.12",
+      "tests/AudioTiming/regressions.py",
+      "5d"
+    ],
+    "exit": 1,
+    "seconds": 113.02065706253052
+  },
+  {
+    "name": "readiness",
+    "command": [
+      "python3.12",
+      "tests/AudioTiming/regressions.py",
+      "readiness"
+    ],
+    "exit": 0,
+    "seconds": 7.840406656265259
+  },
+  {
+    "name": "m4",
+    "command": [
+      "python3.12",
+      "tests/AudioTiming/regressions.py",
+      "m4"
+    ],
+    "exit": 0,
+    "seconds": 74.27365708351135
+  },
+  {
+    "name": "baseline-m4",
+    "command": [
+      "python3.12",
+      "tests/AudioTiming/regressions.py",
+      "baseline-m4"
+    ],
+    "exit": 0,
+    "seconds": 72.2420973777771
+  }
+]

@@ -1,0 +1,117 @@
+{
+  "overlapping_workers": 2,
+  "blocked_queries": [
+    {
+      "wait_event_type": "Lock",
+      "query": "SELECT id FROM station_queue WHERE station_id = $1 AND sent_to_autodj = false ORDER BY timestamp_cued ASC, id ASC LIMIT 1 FOR UPDATE"
+    },
+    {
+      "wait_event_type": "Lock",
+      "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+    }
+  ],
+  "claimed_queue_ids": [
+    8,
+    7
+  ],
+  "claim_responses": [
+    [
+      200,
+      {
+        "uri": "annotate:title=\"Tone 440\",artist=\"Native\",duration=\"8.00\",song_id=\"0fb6b1735f23fcea1746a81f96dd9c9d\",media_id=\"8\",sq_id=\"8\",azuracast_cache_key=\"45463b4d26d6930a3d2fcdb6_1796440310\",playlist_id=\"2\":media:Native - Tone 440.wav"
+      }
+    ],
+    [
+      200,
+      {
+        "uri": "annotate:title=\"Tone 330\",artist=\"Native\",duration=\"8.00\",song_id=\"43022afca01ade1ac6f7202fdea182a0\",media_id=\"7\",sq_id=\"7\",azuracast_cache_key=\"270d68ca075cd1d55b5532a6_1796440310\",playlist_id=\"2\":media:Native - Tone 330.wav"
+      }
+    ]
+  ],
+  "first_feedback": [
+    200,
+    true
+  ],
+  "repeat_feedback": [
+    200,
+    true
+  ],
+  "conflicting_event": [
+    400,
+    {
+      "message": "Feedback event ID was reused with a different payload.",
+      "file": "FeedbackCommand.php",
+      "line": 83
+    }
+  ],
+  "foreign_feedback": [
+    400,
+    {
+      "message": "Queue does not belong to station.",
+      "file": "FeedbackCommand.php",
+      "line": 187
+    }
+  ],
+  "history": [
+    {
+      "id": 1,
+      "station_id": 2,
+      "media_id": 7,
+      "playlist_id": 2
+    }
+  ],
+  "independent_negatives": {
+    "missing_adapter_key": [
+      400,
+      {
+        "message": "Invalid API key.",
+        "file": "EngineCallbackAction.php",
+        "line": 44
+      }
+    ],
+    "missing_feedback_event": [
+      400,
+      {
+        "message": "A valid engine feedback event ID is required.",
+        "file": "FeedbackCommand.php",
+        "line": 43
+      }
+    ],
+    "foreign_media_storage": [
+      400,
+      {
+        "message": "Media ID does not exist for station.",
+        "file": "FeedbackCommand.php",
+        "line": 303
+      }
+    ],
+    "foreign_queue": [
+      400,
+      {
+        "message": "Queue does not belong to station.",
+        "file": "FeedbackCommand.php",
+        "line": 187
+      }
+    ],
+    "foreign_playlist": [
+      400,
+      {
+        "message": "Playlist does not belong to station.",
+        "file": "FeedbackCommand.php",
+        "line": 261
+      }
+    ],
+    "queue_media_mismatch": [
+      400,
+      {
+        "message": "Queue identifiers do not belong to station/media/playlist.",
+        "file": "FeedbackCommand.php",
+        "line": 274
+      }
+    ]
+  },
+  "legitimate_shared_storage": [
+    200,
+    true
+  ]
+}

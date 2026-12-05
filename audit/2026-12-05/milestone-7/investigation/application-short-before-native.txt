@@ -1,0 +1,33 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-z1c_urmx
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000200
+
+PASS application_frontend_start
+PASS application_backend_start
+PASS authoritative_history_occurrences
+PASS completed_occurrences_persisted
+PASS frame_progress_monotonic
+FAIL public_native_timing_available
+PASS ordinary_transitions_have_no_spurious_resume
+FAIL public_elapsed_uses_engine_frames
+PASS one_history_per_started_occurrence
+PASS native_start_replay_is_idempotent
+PASS callbacks_no_application_errors
+PASS graceful_stop_closes_emitted_occurrences
+Traceback (most recent call last):
+  File "/repos/azuracast-bsd/tests/AudioTiming/run.py", line 8, in <module>
+    os.environ['M7_VARIANT']=a.variant;os.environ['M7_MODE']=a.mode;os.environ['M7_FADE']=str(a.fade);sys.argv=[str(original),a.cache,'--scenario','faults','--script','tests/AudioTiming/setup.php','--engine',str(a.engine),'--icecast',str(a.icecast),'--vendor',str(a.vendor)];exec(compile(original.read_text(),str(original),'exec'),{'__file__':str(original),'__name__':'__main__'})
+                                                                                                                                                                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/run.py", line 138, in <module>
+    qualify(root, cache, run, env, vendor)
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/broadcast.py", line 98, in qualify
+    execute(root,cache,run,env,vendor,fixture,php,request,rows,sql,listeners,restarted,pool,gateway)
+  File "/repos/azuracast-bsd/tests/AudioTiming/checks.py", line 61, in execute
+    analyze(run)
+  File "/repos/azuracast-bsd/tests/AudioTiming/analyze.py", line 27, in analyze
+    if old['kind']=='completed':assert old['end_frame']-new['start_frame']==expected_overlap,(old,new,expected_overlap)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ({'history_id': 2, 'occurrence_id': 'v1.1796439966202.2403ac2ba20185213becd12914c83803:2', 'media_id': 2, 'playlist_id': 1, 'frequency': 440, 'start_frame': 28681, 'end_frame': 63177, 'duration_frames': 34496, 'played_frames': 34496, 'kind': 'completed'}, {'history_id': 3, 'occurrence_id': 'v1.1796439966202.2403ac2ba20185213becd12914c83803:3', 'media_id': 3, 'playlist_id': 1, 'frequency': 550, 'start_frame': 63177, 'end_frame': 96253, 'duration_frames': 33076, 'played_frames': 33076, 'kind': 'completed'}, 4410)

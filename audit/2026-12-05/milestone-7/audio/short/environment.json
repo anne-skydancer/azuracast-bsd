@@ -1,0 +1,9 @@
+{
+  "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+  "uid": 1001,
+  "port": 16138,
+  "head": "53af18048c447db50124703e705c3b726d659533",
+  "dirty": " M tests/AudioTiming/analyze.py\n M tests/AudioTiming/checks.py\n M tests/AudioTiming/run.py\n M tests/Broadcast/.gitignore\n?? audit/2026-12-05/milestone-7/\n",
+  "server_exit": 0,
+  "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+}

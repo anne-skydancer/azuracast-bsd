@@ -1,0 +1,14 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-7yup0pc8
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000200
+
+PASS application_frontend_start
+PASS application_backend_start
+PASS authoritative_history_occurrences
+PASS completed_occurrences_persisted
+PASS frame_progress_monotonic
+PASS public_native_timing_available
+PASS callbacks_no_application_errors

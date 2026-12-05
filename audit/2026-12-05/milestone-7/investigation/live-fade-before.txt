@@ -1,0 +1,35 @@
+   Compiling azuracast-engine v0.1.0 (/repos/azuracast-bsd/engine)
+warning: field `incoming_frames` is never read
+   --> src/crossfade.rs:193:9
+    |
+189 | pub struct Transition {
+    |            ---------- field in this struct
+...
+193 |     pub incoming_frames: usize,
+    |         ^^^^^^^^^^^^^^^
+    |
+    = note: `Transition` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `azuracast-engine` (bin "azuracast-engine" test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.77s
+     Running unittests src/main.rs (/home/anne/.cache/azuracast-qualification/application/milestone7/engine-target/debug/deps/azuracast_engine-4c7788626e93aa46)
+
+running 1 test
+test crossfade::live_timing_tests::partial_live_chunk_does_not_compress_a_one_second_fade ... FAILED
+
+failures:
+
+---- crossfade::live_timing_tests::partial_live_chunk_does_not_compress_a_one_second_fade stdout ----
+
+thread 'crossfade::live_timing_tests::partial_live_chunk_does_not_compress_a_one_second_fade' (179582) panicked at src/crossfade.rs:636:3:
+fade must span source time, not one decoder packet
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    crossfade::live_timing_tests::partial_live_chunk_does_not_compress_a_one_second_fade
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 124 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin azuracast-engine`

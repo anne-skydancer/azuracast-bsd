@@ -1,0 +1,78 @@
+{
+  "submitted": [
+    {
+      "id": 6,
+      "station_id": 1,
+      "track_id": 6,
+      "timestamp": "2026-12-05T02:59:13.507148",
+      "played_at": null,
+      "skip_delay": false
+    }
+  ],
+  "audible_requests": [
+    {
+      "media_id": 6,
+      "frequency": 880,
+      "playlist_id": null,
+      "request_id": 6,
+      "queue_id": 22,
+      "history_id": 10,
+      "event_id": "v1.1796439583631.b57640ab77448ef15701d994978db5e1.7",
+      "selection_first_observed_at": 1796439554.247462,
+      "selected_expected_cue_time": "2026-12-05 02:59:53.656546",
+      "selected_expected_play_time": "2026-12-05 03:00:01.647",
+      "claim_response_time": 1796439581.641869,
+      "queue_cue_time": "2026-12-05T02:59:41.641256",
+      "queue_actual_feedback_time": "2026-12-05T02:59:43.641623",
+      "feedback_request_time": 1796439583.634485,
+      "feedback_ack_time": 1796439583.644503,
+      "history_started": "2026-12-05T02:59:43.631",
+      "first_observed_publication": 1796439584.4095936,
+      "classified_audio_windows": [
+        33.0,
+        33.5,
+        34.0
+      ]
+    }
+  ],
+  "schedule": {
+    "playlist_id": 3,
+    "start": "2026-12-05T02:59:00+00:00",
+    "end": "2026-12-05T03:00:00+00:00"
+  },
+  "audible_scheduled": [
+    {
+      "media_id": 7,
+      "frequency": 990,
+      "playlist_id": 3,
+      "request_id": null,
+      "queue_id": 2,
+      "history_id": 5,
+      "event_id": "v1.1796439558630.b57640ab77448ef15701d994978db5e1.2",
+      "selection_first_observed_at": null,
+      "selected_expected_cue_time": "2026-12-05 02:59:02.722575",
+      "selected_expected_play_time": "2026-12-05 02:59:02.722575",
+      "claim_response_time": 1796439553.657134,
+      "queue_cue_time": "2026-12-05T02:59:13.656546",
+      "queue_actual_feedback_time": "2026-12-05T02:59:18.639771",
+      "feedback_request_time": 1796439558.633308,
+      "feedback_ack_time": 1796439558.643098,
+      "history_started": "2026-12-05T02:59:18.63",
+      "first_observed_publication": 1796439559.4522784,
+      "classified_audio_windows": [
+        8.0,
+        8.5,
+        9.0
+      ]
+    }
+  ],
+  "state_after": [
+    {
+      "id": 6,
+      "station_id": 1,
+      "track_id": 6,
+      "timestamp": "2026-12-05T02:59:13.507148",
+      "played_at": "2026-12-05T03:00:01.647"
+    }
+  ]
+}

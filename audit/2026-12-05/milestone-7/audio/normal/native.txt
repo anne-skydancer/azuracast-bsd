@@ -1,0 +1,20 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-_qttc0nd
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000200
+
+PASS application_frontend_start
+PASS application_backend_start
+PASS authoritative_history_occurrences
+PASS completed_occurrences_persisted
+PASS frame_progress_monotonic
+PASS public_native_timing_available
+PASS ordinary_transitions_have_no_spurious_resume
+PASS public_elapsed_uses_engine_frames
+PASS one_history_per_started_occurrence
+PASS native_start_replay_is_idempotent
+PASS callbacks_no_application_errors
+PASS graceful_stop_closes_emitted_occurrences
+PASS decoded pipeline, Icecast MP3 and HLS AAC occurrence correlation

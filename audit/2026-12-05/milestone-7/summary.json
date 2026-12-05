@@ -1,0 +1,134 @@
+{
+  "implementation_revision": "53af18048c447db50124703e705c3b726d659533",
+  "base_revision": "a46da64c1839a2d7bdaacfeffc47aeb6b89cd48c",
+  "qualified_engine_sha256": "84cb74f0641028efab8840607ffd2030a2557fb60c719d49ad2523b49e94efa6",
+  "qualification_at": "FreeBSD authoritative unprivileged private profile",
+  "runs": {
+    "gapless": {
+      "native_log": "application-none-native.txt",
+      "private_run": "lifecycle-7yup0pc8",
+      "source_and_binary_records": "audio/gapless",
+      "audio_analysis_passed": true,
+      "listener_archives": 0
+    },
+    "normal": {
+      "native_log": "application-normal-final-native.txt",
+      "private_run": "lifecycle-_qttc0nd",
+      "source_and_binary_records": "audio/normal",
+      "audio_analysis_passed": true,
+      "listener_archives": 0
+    },
+    "smart": {
+      "native_log": "application-smart-final-native.txt",
+      "private_run": "lifecycle-kt5tbjhf",
+      "source_and_binary_records": "audio/smart",
+      "audio_analysis_passed": true,
+      "listener_archives": 0
+    },
+    "cue": {
+      "native_log": "application-cue-after-native.txt",
+      "private_run": "lifecycle-ggblz_m3",
+      "source_and_binary_records": "audio/cue",
+      "audio_analysis_passed": true,
+      "listener_archives": 3
+    },
+    "repeat": {
+      "native_log": "application-repeat-final-native.txt",
+      "private_run": "lifecycle-p6xw_1lp",
+      "source_and_binary_records": "audio/repeat",
+      "audio_analysis_passed": true,
+      "listener_archives": 0
+    },
+    "skip": {
+      "native_log": "application-skip-final-native.txt",
+      "private_run": "lifecycle-tqljewer",
+      "source_and_binary_records": "audio/skip",
+      "audio_analysis_passed": true,
+      "listener_archives": 3
+    },
+    "short": {
+      "native_log": "application-short-bracket-native.txt",
+      "private_run": "lifecycle-ead7bdbq",
+      "source_and_binary_records": "audio/short",
+      "audio_analysis_passed": true,
+      "listener_archives": 3
+    },
+    "m4-final": {
+      "private_run": "run-20261205-030957",
+      "record_directory": "controls/m4-final",
+      "passed": true
+    },
+    "m4-independent-baseline": {
+      "private_run": "run-20261205-030218",
+      "record_directory": "controls/m4-independent-baseline",
+      "passed": true
+    },
+    "timeline-5b": {
+      "private_run": "slice-01sk3868",
+      "record_directory": "controls/timeline-5b",
+      "passed": true
+    },
+    "timeline-5c-sequential": {
+      "private_run": "workflow-o62v9c9e",
+      "record_directory": "controls/timeline-5c-sequential",
+      "passed": true
+    },
+    "timeline-5c-shuffle": {
+      "private_run": "workflow-1m1ziwi6",
+      "record_directory": "controls/timeline-5c-shuffle",
+      "passed": true
+    },
+    "timeline-5c-random": {
+      "private_run": "workflow-uy6c3n5j",
+      "record_directory": "controls/timeline-5c-random",
+      "passed": true
+    },
+    "legacy-5b": {
+      "private_run": "slice-38pw8tt1",
+      "record_directory": "controls/legacy-5b",
+      "passed": true
+    },
+    "legacy-5c-sequential": {
+      "private_run": "workflow-ghfuednb",
+      "record_directory": "controls/legacy-5c-sequential",
+      "passed": true
+    },
+    "legacy-5c-shuffle": {
+      "private_run": "workflow-nk6d2m70",
+      "record_directory": "controls/legacy-5c-shuffle",
+      "passed": true
+    },
+    "legacy-5c-random": {
+      "private_run": "workflow-d4ko81fh",
+      "record_directory": "controls/legacy-5c-random",
+      "passed": true
+    },
+    "5d": {
+      "private_run": "lifecycle-x6gwtsnn",
+      "record_directory": "controls/5d",
+      "passed": true
+    },
+    "readiness": {
+      "private_run": "app-pm4jxz6y",
+      "record_directory": "controls/readiness",
+      "passed": true
+    },
+    "unit": {
+      "private_run": "app-twybv_x1",
+      "record_directory": "controls/unit",
+      "passed": true
+    }
+  },
+  "extended_endurance_performed": false,
+  "m8_started": false,
+  "production_changes": false,
+  "git_push": false,
+  "harness_revision": "08179323f4e8675ce938e1509c923300f0e27a1b",
+  "pacing_measurement": {
+    "paced_audio_seconds": 19.685442176870747,
+    "observed_monotonic_seconds": 19.633870230987668,
+    "pacing_difference_seconds": 0.05157194588307945,
+    "pacing_tolerance_seconds": 0.1202873050107155,
+    "pacing_observation": "HTTP snapshot midpoint; 100 ms emission quantum plus request bracket and 20 ms scheduling allowance"
+  }
+}

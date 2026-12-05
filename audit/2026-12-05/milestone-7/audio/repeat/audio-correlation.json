@@ -1,0 +1,217 @@
+{
+  "paced_audio_seconds": 19.786485260770974,
+  "observed_monotonic_seconds": 19.83642524899915,
+  "pacing_difference_seconds": -0.049939988228175025,
+  "pacing_tolerance_seconds": 0.35,
+  "pacing_observation": "Legacy end-of-loop observation; includes application synchronization/query latency",
+  "passed": true,
+  "mode": "none",
+  "fade_seconds": 0,
+  "occurrences": [
+    {
+      "history_id": 1,
+      "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:1",
+      "media_id": 3,
+      "playlist_id": 1,
+      "frequency": 550,
+      "start_frame": 0,
+      "end_frame": 187426,
+      "duration_frames": 187426,
+      "played_frames": 187426,
+      "kind": "completed"
+    },
+    {
+      "history_id": 2,
+      "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:2",
+      "media_id": 4,
+      "playlist_id": 1,
+      "frequency": 660,
+      "start_frame": 187426,
+      "end_frame": 375006,
+      "duration_frames": 187580,
+      "played_frames": 187580,
+      "kind": "completed"
+    },
+    {
+      "history_id": 3,
+      "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:3",
+      "media_id": 1,
+      "playlist_id": 1,
+      "frequency": 330,
+      "start_frame": 375006,
+      "end_frame": 562447,
+      "duration_frames": 187441,
+      "played_frames": 187441,
+      "kind": "completed"
+    },
+    {
+      "history_id": 4,
+      "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:4",
+      "media_id": 2,
+      "playlist_id": 1,
+      "frequency": 440,
+      "start_frame": 562447,
+      "end_frame": 751293,
+      "duration_frames": 188846,
+      "played_frames": 188846,
+      "kind": "completed"
+    },
+    {
+      "history_id": 5,
+      "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:5",
+      "media_id": 3,
+      "playlist_id": 1,
+      "frequency": 550,
+      "start_frame": 751293,
+      "end_frame": 938719,
+      "duration_frames": 187426,
+      "played_frames": 187426,
+      "kind": "completed"
+    },
+    {
+      "history_id": 6,
+      "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:6",
+      "media_id": 4,
+      "playlist_id": 1,
+      "frequency": 660,
+      "start_frame": 938719,
+      "end_frame": 1126299,
+      "duration_frames": 187580,
+      "played_frames": 187580,
+      "kind": "completed"
+    },
+    {
+      "history_id": 7,
+      "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:7",
+      "media_id": 1,
+      "playlist_id": 1,
+      "frequency": 330,
+      "start_frame": 1126299,
+      "end_frame": 1313740,
+      "duration_frames": 187441,
+      "played_frames": 187441,
+      "kind": "completed"
+    },
+    {
+      "history_id": 8,
+      "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:8",
+      "media_id": 2,
+      "playlist_id": 1,
+      "frequency": 440,
+      "start_frame": 1313740,
+      "end_frame": 1313740,
+      "duration_frames": 188846,
+      "played_frames": 0,
+      "kind": "started"
+    }
+  ],
+  "listeners": {
+    "pipeline": {
+      "frames": 1340200,
+      "decoded_seconds": 30.39002267573696,
+      "tone_order": [
+        550,
+        660,
+        330,
+        440,
+        550,
+        660,
+        330,
+        440
+      ]
+    },
+    "icecast": {
+      "frames": 1310720,
+      "decoded_seconds": 29.72154195011338,
+      "tone_order": [
+        550,
+        660,
+        330,
+        440,
+        550,
+        660,
+        330
+      ],
+      "transition_intervals": [
+        {
+          "frequency": 660,
+          "decoded_interval_seconds": 4.2,
+          "expected_seconds": 4.253514739229025,
+          "tolerance_seconds": 0.16
+        },
+        {
+          "frequency": 330,
+          "decoded_interval_seconds": 4.3,
+          "expected_seconds": 4.250362811791383,
+          "tolerance_seconds": 0.16
+        },
+        {
+          "frequency": 440,
+          "decoded_interval_seconds": 4.3,
+          "expected_seconds": 4.282222222222222,
+          "tolerance_seconds": 0.16
+        },
+        {
+          "frequency": 550,
+          "decoded_interval_seconds": 4.2,
+          "expected_seconds": 4.250022675736961,
+          "tolerance_seconds": 0.16
+        },
+        {
+          "frequency": 660,
+          "decoded_interval_seconds": 4.3,
+          "expected_seconds": 4.253514739229025,
+          "tolerance_seconds": 0.16
+        }
+      ]
+    },
+    "hls": {
+      "frames": 1212416,
+      "decoded_seconds": 27.492426303854874,
+      "tone_order": [
+        550,
+        660,
+        330,
+        440,
+        550,
+        660,
+        330
+      ],
+      "transition_intervals": [
+        {
+          "frequency": 660,
+          "decoded_interval_seconds": 4.2,
+          "expected_seconds": 4.253514739229025,
+          "tolerance_seconds": 0.16
+        },
+        {
+          "frequency": 330,
+          "decoded_interval_seconds": 4.3,
+          "expected_seconds": 4.250362811791383,
+          "tolerance_seconds": 0.16
+        },
+        {
+          "frequency": 440,
+          "decoded_interval_seconds": 4.2,
+          "expected_seconds": 4.282222222222222,
+          "tolerance_seconds": 0.16
+        },
+        {
+          "frequency": 550,
+          "decoded_interval_seconds": 4.3,
+          "expected_seconds": 4.250022675736961,
+          "tolerance_seconds": 0.16
+        },
+        {
+          "frequency": 660,
+          "decoded_interval_seconds": 4.2,
+          "expected_seconds": 4.253514739229025,
+          "tolerance_seconds": 0.16
+        }
+      ]
+    }
+  },
+  "analysis_window_frames": 4410,
+  "onset_resolution_seconds": 0.1,
+  "note": "PCM-relative intervals; encoder priming and capture offset are not acoustic wall-clock latency."
+}

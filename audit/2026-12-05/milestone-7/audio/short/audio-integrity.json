@@ -1,0 +1,32 @@
+[
+  {
+    "file": "pipeline.f32.xz",
+    "format": "f32le",
+    "sample_rate": 44100,
+    "channels": 2,
+    "frames": 894588,
+    "pcm_sha256": "fa07a55e4ecdbac51a40292dfbda98ce2f298d5f1b85c89d261073c4c0c7db1a",
+    "archive_sha256": "f7f0b0ea9b1dd689bcd6bf257837c01bec2588dfd6129e06f8612aea5faa7378",
+    "lossless_round_trip_verified": true
+  },
+  {
+    "file": "icecast.f32.xz",
+    "format": "f32le",
+    "sample_rate": 44100,
+    "channels": 2,
+    "frames": 884736,
+    "pcm_sha256": "1185440494cdbffc8cbd16789b66d17a66be553b403a7d552650b3aac3d4646f",
+    "archive_sha256": "24889f928a3494a26b84aeac1d90079ac7e6439391add901b008902482b1e65e",
+    "lossless_round_trip_verified": true
+  },
+  {
+    "file": "hls.f32.xz",
+    "format": "f32le",
+    "sample_rate": 44100,
+    "channels": 2,
+    "frames": 851968,
+    "pcm_sha256": "660f9fbfdace9fec4e9e7658e885d165c98a5f905f61262035fde8c7af856de1",
+    "archive_sha256": "aff13cf219b65c7f8c6d88e79016178bf749f7561bb8a22c1f58a3acbce17d73",
+    "lossless_round_trip_verified": true
+  }
+]

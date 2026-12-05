@@ -1,0 +1,52 @@
+[
+  {
+    "name": "legacy-5b",
+    "command": [
+      "python3.12",
+      "tests/AudioTiming/regressions.py",
+      "5b",
+      "--legacy-engine"
+    ],
+    "exit": 0,
+    "seconds": 62.0440137386322
+  },
+  {
+    "name": "legacy-5c-sequential",
+    "command": [
+      "python3.12",
+      "tests/AudioTiming/regressions.py",
+      "5c",
+      "--order",
+      "sequential",
+      "--legacy-engine"
+    ],
+    "exit": 0,
+    "seconds": 111.65292000770569
+  },
+  {
+    "name": "legacy-5c-shuffle",
+    "command": [
+      "python3.12",
+      "tests/AudioTiming/regressions.py",
+      "5c",
+      "--order",
+      "shuffle",
+      "--legacy-engine"
+    ],
+    "exit": 0,
+    "seconds": 110.82033514976501
+  },
+  {
+    "name": "legacy-5c-random",
+    "command": [
+      "python3.12",
+      "tests/AudioTiming/regressions.py",
+      "5c",
+      "--order",
+      "random",
+      "--legacy-engine"
+    ],
+    "exit": 0,
+    "seconds": 110.89560723304749
+  }
+]

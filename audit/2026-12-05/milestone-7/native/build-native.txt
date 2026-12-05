@@ -1,0 +1,37 @@
+   Compiling azuracast-engine v0.1.0 (/repos/azuracast-bsd/engine)
+warning: field `incoming_frames` is never read
+   --> src/crossfade.rs:191:9
+    |
+187 | pub struct Transition {
+    |            ---------- field in this struct
+...
+191 |     pub incoming_frames: usize,
+    |         ^^^^^^^^^^^^^^^
+    |
+    = note: `Transition` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `last_title` and `last_artist` are never read
+  --> src/feedback.rs:16:5
+   |
+12 | pub struct FeedbackDedup {
+   |            ------------- fields in this struct
+...
+16 |     last_title: Option<String>,
+   |     ^^^^^^^^^^
+17 |     last_artist: Option<String>,
+   |     ^^^^^^^^^^^
+   |
+   = note: `FeedbackDedup` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: method `maybe_send` is never used
+  --> src/feedback.rs:35:18
+   |
+20 | impl FeedbackDedup {
+   | ------------------ method in this implementation
+...
+35 |     pub async fn maybe_send(&mut self, client: &CallbackClient, track: &PreparedTrack) {
+   |                  ^^^^^^^^^^
+
+warning: `azuracast-engine` (bin "azuracast-engine") generated 3 warnings
+    Finished `release` profile [optimized] target(s) in 4.82s

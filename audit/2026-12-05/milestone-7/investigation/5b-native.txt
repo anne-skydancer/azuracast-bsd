@@ -1,0 +1,34 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/broadcast-runs/slice-kao3gx4m
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000100
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000200
+PASS upgrade from accepted 5A schema preserves existing user
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+ [OK] Database is already up to date!
+SCHEDULER QUEUE 18
+
+PASS targeted concurrent HTTP claims, feedback replay/conflict and station ownership
+Traceback (most recent call last):
+  File "/repos/azuracast-bsd/tests/AudioTiming/regressions.py", line 21, in <module>
+    sys.path.insert(0,str(script.parent));sys.argv=[str(script),*args];runpy.run_path(str(script),run_name='__main__')
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/run_application_control.py", line 18, in <module>
+    exec(compile(script,str(directory/'run.py'),'exec'),{'__file__':str(directory/'run.py'),'__name__':'__main__'})
+  File "/repos/azuracast-bsd/tests/ApplicationBroadcast/run.py", line 128, in <module>
+    qualify(root, cache, run, env, vendor,args.expect_unrepaired)
+  File "/repos/azuracast-bsd/tests/ApplicationBroadcast/broadcast.py", line 168, in qualify
+    current_before=rows(f'SELECT current_song_id FROM station WHERE id={main["station_id"]}')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

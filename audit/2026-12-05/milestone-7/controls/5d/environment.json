@@ -1,0 +1,9 @@
+{
+  "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+  "uid": 1001,
+  "port": 35296,
+  "head": "a46da64c1839a2d7bdaacfeffc47aeb6b89cd48c",
+  "dirty": " M backend/src/Controller/Api/NowPlayingAction.php\n M backend/src/Entity/Api/NowPlaying/CurrentSong.php\n M backend/src/Entity/Api/NowPlaying/NowPlaying.php\n M backend/src/Entity/Api/NowPlaying/SongHistory.php\n M backend/src/Entity/ApiGenerator/NowPlayingApiGenerator.php\n M backend/src/Entity/ApiGenerator/SongHistoryApiGenerator.php\n M backend/src/Entity/Repository/SongHistoryRepository.php\n M backend/src/Entity/SongHistory.php\n M backend/src/Radio/Backend/Command/FeedbackCommand.php\n M backend/src/Radio/Backend/StreamEngine.php\n M engine/src/callbacks.rs\n M engine/src/control.rs\n M engine/src/crossfade.rs\n M engine/src/feedback.rs\n M engine/src/feedback_store.rs\n M engine/src/main.rs\n M engine/src/pipeline.rs\n M engine/src/prepare.rs\n M engine/src/server.rs\n M frontend/entities/ApiInterfaces.ts\n M frontend/functions/useNowPlaying.ts\n M tests/Broadcast/.gitignore\n?? backend/src/Entity/PostgresMigration/Version20261205000200.php\n?? engine/src/timeline.rs\n?? tests/AudioTiming/\n",
+  "server_exit": 0,
+  "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+}

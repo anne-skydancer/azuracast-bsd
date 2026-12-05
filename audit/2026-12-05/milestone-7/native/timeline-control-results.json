@@ -1,0 +1,41 @@
+[
+  {
+    "name": "timeline-5c-sequential",
+    "command": [
+      "python3.12",
+      "tests/AudioTiming/regressions.py",
+      "5c",
+      "--order",
+      "sequential",
+      "--timeline-contract"
+    ],
+    "exit": 0,
+    "seconds": 111.06107544898987
+  },
+  {
+    "name": "timeline-5c-shuffle",
+    "command": [
+      "python3.12",
+      "tests/AudioTiming/regressions.py",
+      "5c",
+      "--order",
+      "shuffle",
+      "--timeline-contract"
+    ],
+    "exit": 0,
+    "seconds": 110.71622323989868
+  },
+  {
+    "name": "timeline-5c-random",
+    "command": [
+      "python3.12",
+      "tests/AudioTiming/regressions.py",
+      "5c",
+      "--order",
+      "random",
+      "--timeline-contract"
+    ],
+    "exit": 0,
+    "seconds": 110.86631488800049
+  }
+]

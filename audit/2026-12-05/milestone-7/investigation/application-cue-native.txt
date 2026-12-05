@@ -1,0 +1,29 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-awafch0m
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000200
+
+PASS application_frontend_start
+PASS application_backend_start
+PASS authoritative_history_occurrences
+PASS completed_occurrences_persisted
+PASS frame_progress_monotonic
+PASS public_native_timing_available
+PASS ordinary_transitions_have_no_spurious_resume
+PASS callbacks_no_application_errors
+Traceback (most recent call last):
+  File "/repos/azuracast-bsd/tests/AudioTiming/run.py", line 8, in <module>
+    os.environ['M7_VARIANT']=a.variant;os.environ['M7_MODE']=a.mode;os.environ['M7_FADE']=str(a.fade);sys.argv=[str(original),a.cache,'--scenario','faults','--script','tests/AudioTiming/setup.php','--engine',str(a.engine),'--icecast',str(a.icecast),'--vendor',str(a.vendor)];exec(compile(original.read_text(),str(original),'exec'),{'__file__':str(original),'__name__':'__main__'})
+                                                                                                                                                                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/run.py", line 138, in <module>
+    qualify(root, cache, run, env, vendor)
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/broadcast.py", line 98, in qualify
+    execute(root,cache,run,env,vendor,fixture,php,request,rows,sql,listeners,restarted,pool,gateway)
+  File "/repos/azuracast-bsd/tests/AudioTiming/checks.py", line 43, in execute
+    analyze(run)
+  File "/repos/azuracast-bsd/tests/AudioTiming/analyze.py", line 27, in analyze
+    if old['kind']=='completed':assert old['end_frame']-new['start_frame']==expected_overlap,(old,new,expected_overlap)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ({'history_id': 2, 'occurrence_id': 'v1.1796439222546.b270b0a9fa39f92752112eedfc525216:2', 'media_id': 4, 'playlist_id': 1, 'frequency': 660, 'start_frame': 110250, 'end_frame': 264600, 'duration_frames': 154350, 'kind': 'completed'}, {'history_id': 3, 'occurrence_id': 'v1.1796439222546.b270b0a9fa39f92752112eedfc525216:3', 'media_id': 1, 'playlist_id': 1, 'frequency': 330, 'start_frame': 242550, 'end_frame': 396900, 'duration_frames': 154350, 'kind': 'completed'}, 44100)

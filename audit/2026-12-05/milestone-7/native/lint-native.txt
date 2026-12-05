@@ -1,0 +1,12 @@
+No syntax errors detected in backend/src/Controller/Api/NowPlayingAction.php
+No syntax errors detected in backend/src/Entity/Api/NowPlaying/CurrentSong.php
+No syntax errors detected in backend/src/Entity/Api/NowPlaying/NowPlaying.php
+No syntax errors detected in backend/src/Entity/Api/NowPlaying/SongHistory.php
+No syntax errors detected in backend/src/Entity/ApiGenerator/NowPlayingApiGenerator.php
+No syntax errors detected in backend/src/Entity/ApiGenerator/SongHistoryApiGenerator.php
+No syntax errors detected in backend/src/Entity/Repository/SongHistoryRepository.php
+No syntax errors detected in backend/src/Entity/SongHistory.php
+No syntax errors detected in backend/src/Environment.php
+No syntax errors detected in backend/src/Radio/Backend/Command/FeedbackCommand.php
+No syntax errors detected in backend/src/Radio/Backend/StreamEngine.php
+No syntax errors detected in /repos/azuracast-bsd/tests/AudioTiming/setup.php

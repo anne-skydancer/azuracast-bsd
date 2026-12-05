@@ -1,0 +1,24 @@
+[
+    {
+        "command": [
+            "\/home\/anne\/.cache\/azuracast-qualification\/application\/milestone6\/profile\/bin\/php",
+            "\/home\/anne\/.cache\/azuracast-qualification\/application\/milestone5e\/vendor\/bin\/codecept",
+            "--config",
+            "\/home\/anne\/.cache\/azuracast-qualification\/application\/milestone6\/profile\/runs\/app-twybv_x1\/codeception-project\/codeception.yml",
+            "build"
+        ],
+        "exit": 0
+    },
+    {
+        "command": [
+            "\/home\/anne\/.cache\/azuracast-qualification\/application\/milestone6\/profile\/bin\/php",
+            "\/home\/anne\/.cache\/azuracast-qualification\/application\/milestone5e\/vendor\/bin\/codecept",
+            "--config",
+            "\/home\/anne\/.cache\/azuracast-qualification\/application\/milestone6\/profile\/runs\/app-twybv_x1\/codeception-project\/codeception.yml",
+            "run",
+            "Unit",
+            "--no-colors"
+        ],
+        "exit": 0
+    }
+]

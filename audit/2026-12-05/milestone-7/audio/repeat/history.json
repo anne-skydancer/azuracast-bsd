@@ -1,0 +1,314 @@
+[
+  {
+    "id": 1,
+    "engine_playback_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:1",
+    "engine_playback": {
+      "version": 1,
+      "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:1",
+      "kind": "completed",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 187426,
+      "position_frames": 187426,
+      "duration_frames": 187426,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796439498717,
+      "metadata": {
+        "title": "Identical display title",
+        "artist": "Native"
+      },
+      "start": {
+        "version": 1,
+        "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:1",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 0,
+        "position_frames": 0,
+        "duration_frames": 187426,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796439494568,
+        "metadata": {
+          "title": "Identical display title",
+          "artist": "Native"
+        }
+      }
+    },
+    "timestamp_start": "2026-12-05T02:58:14.568",
+    "timestamp_end": "2026-12-05T02:58:18.717",
+    "duration": 4.250022675737,
+    "media_id": 3,
+    "playlist_id": 1
+  },
+  {
+    "id": 2,
+    "engine_playback_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:2",
+    "engine_playback": {
+      "version": 1,
+      "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:2",
+      "kind": "completed",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 375006,
+      "position_frames": 187580,
+      "duration_frames": 187580,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796439502970,
+      "metadata": {
+        "title": "Identical display title",
+        "artist": "Native"
+      },
+      "start": {
+        "version": 1,
+        "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:2",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 187426,
+        "position_frames": 0,
+        "duration_frames": 187580,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796439498816,
+        "metadata": {
+          "title": "Identical display title",
+          "artist": "Native"
+        }
+      }
+    },
+    "timestamp_start": "2026-12-05T02:58:18.816",
+    "timestamp_end": "2026-12-05T02:58:22.97",
+    "duration": 4.253514739229,
+    "media_id": 4,
+    "playlist_id": 1
+  },
+  {
+    "id": 3,
+    "engine_playback_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:3",
+    "engine_playback": {
+      "version": 1,
+      "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:3",
+      "kind": "completed",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 562447,
+      "position_frames": 187441,
+      "duration_frames": 187441,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796439507220,
+      "metadata": {
+        "title": "Identical display title",
+        "artist": "Native"
+      },
+      "start": {
+        "version": 1,
+        "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:3",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 375006,
+        "position_frames": 0,
+        "duration_frames": 187441,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796439503070,
+        "metadata": {
+          "title": "Identical display title",
+          "artist": "Native"
+        }
+      }
+    },
+    "timestamp_start": "2026-12-05T02:58:23.07",
+    "timestamp_end": "2026-12-05T02:58:27.22",
+    "duration": 4.2503628117914,
+    "media_id": 1,
+    "playlist_id": 1
+  },
+  {
+    "id": 4,
+    "engine_playback_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:4",
+    "engine_playback": {
+      "version": 1,
+      "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:4",
+      "kind": "completed",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 751293,
+      "position_frames": 188846,
+      "duration_frames": 188846,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796439511502,
+      "metadata": {
+        "title": "Identical display title",
+        "artist": "Native"
+      },
+      "start": {
+        "version": 1,
+        "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:4",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 562447,
+        "position_frames": 0,
+        "duration_frames": 188846,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796439507322,
+        "metadata": {
+          "title": "Identical display title",
+          "artist": "Native"
+        }
+      }
+    },
+    "timestamp_start": "2026-12-05T02:58:27.322",
+    "timestamp_end": "2026-12-05T02:58:31.502",
+    "duration": 4.2822222222222,
+    "media_id": 2,
+    "playlist_id": 1
+  },
+  {
+    "id": 5,
+    "engine_playback_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:5",
+    "engine_playback": {
+      "version": 1,
+      "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:5",
+      "kind": "completed",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 938719,
+      "position_frames": 187426,
+      "duration_frames": 187426,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796439515752,
+      "metadata": {
+        "title": "Identical display title",
+        "artist": "Native"
+      },
+      "start": {
+        "version": 1,
+        "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:5",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 751293,
+        "position_frames": 0,
+        "duration_frames": 187426,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796439511602,
+        "metadata": {
+          "title": "Identical display title",
+          "artist": "Native"
+        }
+      }
+    },
+    "timestamp_start": "2026-12-05T02:58:31.602",
+    "timestamp_end": "2026-12-05T02:58:35.752",
+    "duration": 4.250022675737,
+    "media_id": 3,
+    "playlist_id": 1
+  },
+  {
+    "id": 6,
+    "engine_playback_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:6",
+    "engine_playback": {
+      "version": 1,
+      "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:6",
+      "kind": "completed",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 1126299,
+      "position_frames": 187580,
+      "duration_frames": 187580,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796439520006,
+      "metadata": {
+        "title": "Identical display title",
+        "artist": "Native"
+      },
+      "start": {
+        "version": 1,
+        "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:6",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 938719,
+        "position_frames": 0,
+        "duration_frames": 187580,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796439515853,
+        "metadata": {
+          "title": "Identical display title",
+          "artist": "Native"
+        }
+      }
+    },
+    "timestamp_start": "2026-12-05T02:58:35.853",
+    "timestamp_end": "2026-12-05T02:58:40.006",
+    "duration": 4.253514739229,
+    "media_id": 4,
+    "playlist_id": 1
+  },
+  {
+    "id": 7,
+    "engine_playback_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:7",
+    "engine_playback": {
+      "version": 1,
+      "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:7",
+      "kind": "completed",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 1313740,
+      "position_frames": 187441,
+      "duration_frames": 187441,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796439524256,
+      "metadata": {
+        "title": "Identical display title",
+        "artist": "Native"
+      },
+      "start": {
+        "version": 1,
+        "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:7",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 1126299,
+        "position_frames": 0,
+        "duration_frames": 187441,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796439520106,
+        "metadata": {
+          "title": "Identical display title",
+          "artist": "Native"
+        }
+      }
+    },
+    "timestamp_start": "2026-12-05T02:58:40.106",
+    "timestamp_end": "2026-12-05T02:58:44.256",
+    "duration": 4.2503628117914,
+    "media_id": 1,
+    "playlist_id": 1
+  },
+  {
+    "id": 8,
+    "engine_playback_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:8",
+    "engine_playback": {
+      "version": 1,
+      "occurrence_id": "v1.1796439494465.37ba3b704c1c993d35c9df5e2d11e417:8",
+      "kind": "started",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 1313740,
+      "position_frames": 0,
+      "duration_frames": 188846,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796439524358,
+      "metadata": {
+        "title": "Identical display title",
+        "artist": "Native"
+      }
+    },
+    "timestamp_start": "2026-12-05T02:58:44.358",
+    "timestamp_end": null,
+    "duration": 4.2822222222222,
+    "media_id": 2,
+    "playlist_id": 1
+  }
+]

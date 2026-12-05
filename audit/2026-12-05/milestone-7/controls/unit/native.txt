@@ -1,0 +1,21 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/runs/app-twybv_x1
+CREATE ROLE
+CREATE DATABASE
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+Running database migrations...
+------------------------------
+
+
+ [OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000200                        
+
+
+
+ [OK] Database migration completed!build EXIT 0
+run-Unit---no-colors EXIT 0
+

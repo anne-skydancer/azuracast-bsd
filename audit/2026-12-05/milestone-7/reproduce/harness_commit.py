@@ -1,0 +1,6 @@
+from pathlib import Path
+import subprocess,json,hashlib
+r=Path('/repos/azuracast-bsd');d=Path.home()/'.cache/azuracast-qualification/application/milestone7';run=Path((d/'application-short-bracket-native.txt').read_text().splitlines()[0].split()[1]);checks=json.loads((run/'timing-results.json').read_text());assert all(x['passed'] for x in checks.values());a=json.loads((run/'audio-correlation.json').read_text());assert a['passed'];print('PACED AUDIO',a['paced_audio_seconds'],'MONOTONIC',a['observed_monotonic_seconds'],'DIFFERENCE',a['pacing_difference_seconds'],'TOLERANCE',a['pacing_tolerance_seconds'])
+hashes=json.loads((run/'source-hashes.json').read_text());assert all(hashlib.sha256((r/path).read_bytes()).hexdigest()==digest for path,digest in hashes.items())
+subprocess.run(['git','diff','--check'],cwd=r,check=True);subprocess.run(['git','add','--','tests/AudioTiming/analyze.py','tests/AudioTiming/checks.py','tests/AudioTiming/run.py'],cwd=r,check=True);subprocess.run(['git','commit','-m','Bracket native pacing observations and record exact qualification sources'],cwd=r,check=True)
+head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=r,text=True).strip();(d/'harness-revision.txt').write_text(head+'\n');print('HARNESS',head)

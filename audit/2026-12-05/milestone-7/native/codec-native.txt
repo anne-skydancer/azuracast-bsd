@@ -1,0 +1,22 @@
+warning: field `incoming_frames` is never read
+   --> src/crossfade.rs:191:9
+    |
+187 | pub struct Transition {
+    |            ---------- field in this struct
+...
+191 |     pub incoming_frames: usize,
+    |         ^^^^^^^^^^^^^^^
+    |
+    = note: `Transition` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `azuracast-engine` (bin "azuracast-engine" test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running unittests src/main.rs (/home/anne/.cache/azuracast-qualification/application/milestone7/engine-target/debug/deps/azuracast_engine-4c7788626e93aa46)
+
+running 2 tests
+test output::tests::encodes_synthetic_pcm_via_real_ffmpeg_if_available ... ok
+test hls::tests::segments_synthetic_pcm_via_real_ffmpeg_if_available ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 127 filtered out; finished in 0.04s
+

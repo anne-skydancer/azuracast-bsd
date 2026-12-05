@@ -1,0 +1,292 @@
+[
+  {
+    "name": "metadata_reaches_real_icecast",
+    "status": "passed",
+    "seconds": 1.147,
+    "metrics": {
+      "receipt": {
+        "accepted": true,
+        "ok": true,
+        "request_id": 1
+      },
+      "titles_by_format": {
+        "aac": "Fixture - Milestone4 Override",
+        "mp3": "Fixture - Milestone4 Override",
+        "ogg": "Milestone4 Override"
+      }
+    }
+  },
+  {
+    "name": "decoded_mp3_autodj_live_fallback",
+    "status": "passed",
+    "seconds": 11.506,
+    "metrics": {
+      "decoded_seconds": 28.0,
+      "rms": 0.2753764258312382,
+      "peak": 0.6402702331542969,
+      "maximum_silent_window_seconds": 0.0,
+      "tone_windows_100ms": {
+        "440": 63,
+        "660": 142,
+        "880": 64
+      },
+      "tone_sequence": [
+        440,
+        660,
+        440,
+        660,
+        880,
+        440,
+        660,
+        440
+      ]
+    }
+  },
+  {
+    "name": "decoded_aac_autodj_live_fallback",
+    "status": "passed",
+    "seconds": 0.04,
+    "metrics": {
+      "decoded_seconds": 28.0,
+      "rms": 0.28972532236449267,
+      "peak": 0.6864320039749146,
+      "maximum_silent_window_seconds": 0.0,
+      "tone_windows_100ms": {
+        "440": 63,
+        "660": 142,
+        "880": 64
+      },
+      "tone_sequence": [
+        440,
+        660,
+        440,
+        660,
+        880,
+        440,
+        660,
+        440
+      ]
+    }
+  },
+  {
+    "name": "decoded_ogg_autodj_live_fallback",
+    "status": "passed",
+    "seconds": 1.653,
+    "metrics": {
+      "decoded_seconds": 28.1045,
+      "rms": 0.29132935638943636,
+      "peak": 0.6978557705879211,
+      "maximum_silent_window_seconds": 0.0,
+      "tone_windows_100ms": {
+        "440": 62,
+        "660": 142,
+        "880": 64
+      },
+      "tone_sequence": [
+        440,
+        660,
+        440,
+        660,
+        880,
+        440,
+        660,
+        440
+      ]
+    }
+  },
+  {
+    "name": "decoded_hls_autodj_live_fallback",
+    "status": "passed",
+    "seconds": 0.04,
+    "metrics": {
+      "decoded_seconds": 28.0,
+      "rms": 0.28972532236449267,
+      "peak": 0.6864320039749146,
+      "maximum_silent_window_seconds": 0.0,
+      "tone_windows_100ms": {
+        "440": 63,
+        "660": 142,
+        "880": 64
+      },
+      "tone_sequence": [
+        440,
+        660,
+        440,
+        660,
+        880,
+        440,
+        660,
+        440
+      ]
+    }
+  },
+  {
+    "name": "second_station_independent_audio",
+    "status": "passed",
+    "seconds": 0.039,
+    "metrics": {
+      "decoded_seconds": 28.0,
+      "rms": 0.4360316125332163,
+      "peak": 0.6718688607215881,
+      "maximum_silent_window_seconds": 0.0,
+      "tone_windows_100ms": {
+        "330": 274
+      },
+      "tone_sequence": [
+        330
+      ]
+    }
+  },
+  {
+    "name": "live_callback_lifecycle",
+    "status": "passed",
+    "seconds": 0.0,
+    "metrics": {
+      "djon": 1,
+      "djoff": 1,
+      "fixture_source_exit": 0
+    }
+  },
+  {
+    "name": "icecast_reconnection",
+    "status": "passed",
+    "seconds": 1.272,
+    "metrics": {
+      "seconds_until_mount": 1.272
+    }
+  },
+  {
+    "name": "recovered_listener_audio",
+    "status": "passed",
+    "seconds": 8.026,
+    "metrics": {
+      "decoded_seconds": 8.0,
+      "rms": 0.32247017427789815,
+      "peak": 0.6447393894195557,
+      "maximum_silent_window_seconds": 0.0,
+      "tone_windows_100ms": {
+        "440": 3,
+        "660": 69
+      },
+      "tone_sequence": [
+        660,
+        440,
+        660
+      ]
+    }
+  },
+  {
+    "name": "other_station_survives_icecast_failure",
+    "status": "passed",
+    "seconds": 0.935,
+    "metrics": {
+      "decoded_seconds": 16.0,
+      "rms": 0.4554818530536573,
+      "peak": 0.7835882902145386,
+      "maximum_silent_window_seconds": 0.0,
+      "tone_windows_100ms": {
+        "330": 154
+      },
+      "tone_sequence": [
+        330
+      ]
+    }
+  },
+  {
+    "name": "hls_survives_icecast_failure",
+    "status": "passed",
+    "seconds": 0.022,
+    "metrics": {
+      "decoded_seconds": 16.0,
+      "rms": 0.3403046226350345,
+      "peak": 0.7372109293937683,
+      "maximum_silent_window_seconds": 0.0,
+      "tone_windows_100ms": {},
+      "tone_sequence": []
+    }
+  },
+  {
+    "name": "hls_storage_recovery",
+    "status": "passed",
+    "seconds": 7.879,
+    "metrics": {
+      "decoded_seconds": 7.0,
+      "rms": 0.3421301131521238,
+      "peak": 0.6896643042564392,
+      "maximum_silent_window_seconds": 0.0,
+      "tone_windows_100ms": {},
+      "tone_sequence": []
+    }
+  },
+  {
+    "name": "icecast_survives_hls_storage_failure",
+    "status": "passed",
+    "seconds": 0.636,
+    "metrics": {
+      "decoded_seconds": 16.0,
+      "rms": 0.3233353210401363,
+      "peak": 0.6402649879455566,
+      "maximum_silent_window_seconds": 0.0,
+      "tone_windows_100ms": {
+        "440": 12,
+        "660": 142
+      },
+      "tone_sequence": [
+        660,
+        440,
+        660,
+        440,
+        660,
+        440,
+        660
+      ]
+    }
+  },
+  {
+    "name": "frozen_encoder_isolation_and_control",
+    "status": "passed",
+    "seconds": 10.567,
+    "metrics": {
+      "same_station": {
+        "decoded_seconds": 12.0,
+        "rms": 0.32396933901871955,
+        "peak": 0.7598505020141602,
+        "maximum_silent_window_seconds": 0.0,
+        "tone_windows_100ms": {},
+        "tone_sequence": []
+      },
+      "other_station": {
+        "decoded_seconds": 12.0,
+        "rms": 0.45392324021930425,
+        "peak": 0.6730265021324158,
+        "maximum_silent_window_seconds": 0.0,
+        "tone_windows_100ms": {
+          "330": 114
+        },
+        "tone_sequence": [
+          330
+        ]
+      },
+      "control_applied_seconds": 0.10109809500863776,
+      "frozen_seconds": 6
+    }
+  },
+  {
+    "name": "nonreading_output_does_not_stop_healthy_outputs",
+    "status": "passed",
+    "seconds": 0.001,
+    "metrics": {
+      "connections": 1,
+      "exposure_seconds": 70.08,
+      "limit": "No claim that all sender/kernel buffers were exhausted"
+    }
+  },
+  {
+    "name": "engine_sigterm_shutdown",
+    "status": "passed",
+    "returncodes": {
+      "engine-1": 0,
+      "engine-2": 0
+    }
+  }
+]

@@ -1,0 +1,22 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-ghfuednb
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000100
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000200
+PASS upgrade from accepted 5A schema preserves existing user
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+ [OK] Database is already up to date!
+SCHEDULER QUEUE 18
+MATRIX 58 checks, 0 mismatches
+
+PASS targeted concurrent HTTP claims, feedback replay/conflict and station ownership
+PASS workflow middleware, request concurrency, DJ schedules and configured/shared storage
+PASS complete application broadcasting slice; decoded tones [330, 990, 440, 550, 660, 770, 880, 330, 440, 550, 660, 770, 330, 440, 550]

@@ -1,0 +1,40 @@
+{
+  "implementation_revision": "53af18048c447db50124703e705c3b726d659533",
+  "accepted_ancestors": [
+    "2024cbdb7",
+    "21f0b5d9b",
+    "7fa44c479",
+    "7f10194d4",
+    "da81d7d89",
+    "b9761c231",
+    "e1b0db8bf",
+    "86eeb884a",
+    "ba70559c4",
+    "1d481dbaf",
+    "3ca4577cd",
+    "782dccee0",
+    "7489eaa63",
+    "a46da64c1"
+  ],
+  "unchanged_protected_paths": [
+    "audit/2026-12-03",
+    "audit/2026-12-04",
+    "audit/2026-12-05/milestone-6",
+    "tests/Application",
+    "tests/ApplicationBroadcast",
+    "tests/ApplicationWorkflows",
+    "tests/ApplicationLifecycle",
+    "tests/Functional",
+    "tests/Unit",
+    "tests/Storage",
+    "composer.json",
+    "composer.lock",
+    "engine/Cargo.toml",
+    "engine/Cargo.lock",
+    "package.json",
+    "package-lock.json"
+  ],
+  "preexisting_dirty_path": "tests/Broadcast/.gitignore",
+  "accepted_native_binaries_match_m6_manifest": true,
+  "git_push": false
+}

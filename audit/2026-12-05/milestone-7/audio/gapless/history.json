@@ -1,0 +1,314 @@
+[
+  {
+    "id": 1,
+    "engine_playback_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:1",
+    "engine_playback": {
+      "version": 1,
+      "occurrence_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:1",
+      "kind": "completed",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 187441,
+      "position_frames": 187441,
+      "duration_frames": 187441,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796438833026,
+      "metadata": {
+        "title": "Tone 330",
+        "artist": "Native"
+      },
+      "start": {
+        "version": 1,
+        "occurrence_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:1",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 0,
+        "position_frames": 0,
+        "duration_frames": 187441,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796438828877,
+        "metadata": {
+          "title": "Tone 330",
+          "artist": "Native"
+        }
+      }
+    },
+    "timestamp_start": "2026-12-05T02:47:08.877",
+    "timestamp_end": "2026-12-05T02:47:13.026",
+    "duration": 4.2503628117914,
+    "media_id": 1,
+    "playlist_id": 1
+  },
+  {
+    "id": 2,
+    "engine_playback_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:2",
+    "engine_playback": {
+      "version": 1,
+      "occurrence_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:2",
+      "kind": "completed",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 376287,
+      "position_frames": 188846,
+      "duration_frames": 188846,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796438837311,
+      "metadata": {
+        "title": "Tone 440",
+        "artist": "Native"
+      },
+      "start": {
+        "version": 1,
+        "occurrence_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:2",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 187441,
+        "position_frames": 0,
+        "duration_frames": 188846,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796438833126,
+        "metadata": {
+          "title": "Tone 440",
+          "artist": "Native"
+        }
+      }
+    },
+    "timestamp_start": "2026-12-05T02:47:13.126",
+    "timestamp_end": "2026-12-05T02:47:17.311",
+    "duration": 4.2822222222222,
+    "media_id": 2,
+    "playlist_id": 1
+  },
+  {
+    "id": 3,
+    "engine_playback_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:3",
+    "engine_playback": {
+      "version": 1,
+      "occurrence_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:3",
+      "kind": "completed",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 563713,
+      "position_frames": 187426,
+      "duration_frames": 187426,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796438841559,
+      "metadata": {
+        "title": "Tone 550",
+        "artist": "Native"
+      },
+      "start": {
+        "version": 1,
+        "occurrence_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:3",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 376287,
+        "position_frames": 0,
+        "duration_frames": 187426,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796438837409,
+        "metadata": {
+          "title": "Tone 550",
+          "artist": "Native"
+        }
+      }
+    },
+    "timestamp_start": "2026-12-05T02:47:17.409",
+    "timestamp_end": "2026-12-05T02:47:21.559",
+    "duration": 4.250022675737,
+    "media_id": 3,
+    "playlist_id": 1
+  },
+  {
+    "id": 4,
+    "engine_playback_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:4",
+    "engine_playback": {
+      "version": 1,
+      "occurrence_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:4",
+      "kind": "completed",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 751293,
+      "position_frames": 187580,
+      "duration_frames": 187580,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796438845812,
+      "metadata": {
+        "title": "Tone 660",
+        "artist": "Native"
+      },
+      "start": {
+        "version": 1,
+        "occurrence_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:4",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 563713,
+        "position_frames": 0,
+        "duration_frames": 187580,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796438841660,
+        "metadata": {
+          "title": "Tone 660",
+          "artist": "Native"
+        }
+      }
+    },
+    "timestamp_start": "2026-12-05T02:47:21.66",
+    "timestamp_end": "2026-12-05T02:47:25.812",
+    "duration": 4.253514739229,
+    "media_id": 4,
+    "playlist_id": 1
+  },
+  {
+    "id": 5,
+    "engine_playback_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:5",
+    "engine_playback": {
+      "version": 1,
+      "occurrence_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:5",
+      "kind": "completed",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 938734,
+      "position_frames": 187441,
+      "duration_frames": 187441,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796438850062,
+      "metadata": {
+        "title": "Tone 330",
+        "artist": "Native"
+      },
+      "start": {
+        "version": 1,
+        "occurrence_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:5",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 751293,
+        "position_frames": 0,
+        "duration_frames": 187441,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796438845914,
+        "metadata": {
+          "title": "Tone 330",
+          "artist": "Native"
+        }
+      }
+    },
+    "timestamp_start": "2026-12-05T02:47:25.914",
+    "timestamp_end": "2026-12-05T02:47:30.062",
+    "duration": 4.2503628117914,
+    "media_id": 1,
+    "playlist_id": 1
+  },
+  {
+    "id": 6,
+    "engine_playback_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:6",
+    "engine_playback": {
+      "version": 1,
+      "occurrence_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:6",
+      "kind": "completed",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 1127580,
+      "position_frames": 188846,
+      "duration_frames": 188846,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796438854347,
+      "metadata": {
+        "title": "Tone 440",
+        "artist": "Native"
+      },
+      "start": {
+        "version": 1,
+        "occurrence_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:6",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 938734,
+        "position_frames": 0,
+        "duration_frames": 188846,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796438850163,
+        "metadata": {
+          "title": "Tone 440",
+          "artist": "Native"
+        }
+      }
+    },
+    "timestamp_start": "2026-12-05T02:47:30.163",
+    "timestamp_end": "2026-12-05T02:47:34.347",
+    "duration": 4.2822222222222,
+    "media_id": 2,
+    "playlist_id": 1
+  },
+  {
+    "id": 7,
+    "engine_playback_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:7",
+    "engine_playback": {
+      "version": 1,
+      "occurrence_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:7",
+      "kind": "completed",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 1315006,
+      "position_frames": 187426,
+      "duration_frames": 187426,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796438858595,
+      "metadata": {
+        "title": "Tone 550",
+        "artist": "Native"
+      },
+      "start": {
+        "version": 1,
+        "occurrence_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:7",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 1127580,
+        "position_frames": 0,
+        "duration_frames": 187426,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796438854445,
+        "metadata": {
+          "title": "Tone 550",
+          "artist": "Native"
+        }
+      }
+    },
+    "timestamp_start": "2026-12-05T02:47:34.445",
+    "timestamp_end": "2026-12-05T02:47:38.595",
+    "duration": 4.250022675737,
+    "media_id": 3,
+    "playlist_id": 1
+  },
+  {
+    "id": 8,
+    "engine_playback_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:8",
+    "engine_playback": {
+      "version": 1,
+      "occurrence_id": "v1.1796438828775.402d0556bb6a6931be72c87dddf5c03b:8",
+      "kind": "started",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 1315006,
+      "position_frames": 0,
+      "duration_frames": 187580,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796438858697,
+      "metadata": {
+        "title": "Tone 660",
+        "artist": "Native"
+      }
+    },
+    "timestamp_start": "2026-12-05T02:47:38.697",
+    "timestamp_end": null,
+    "duration": 4.253514739229,
+    "media_id": 4,
+    "playlist_id": 1
+  }
+]

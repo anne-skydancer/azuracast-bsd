@@ -1,0 +1,29 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-fcbjec23
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000200
+
+PASS application_frontend_start
+PASS application_backend_start
+FAIL authoritative_history_occurrences
+FAIL completed_occurrences_persisted
+PASS frame_progress_monotonic
+FAIL public_native_timing_available
+PASS ordinary_transitions_have_no_spurious_resume
+FAIL same_media_gets_distinct_occurrences
+FAIL public_elapsed_uses_engine_frames
+FAIL one_history_per_started_occurrence
+Traceback (most recent call last):
+  File "/repos/azuracast-bsd/tests/AudioTiming/run.py", line 8, in <module>
+    os.environ['M7_VARIANT']=a.variant;os.environ['M7_MODE']=a.mode;os.environ['M7_FADE']=str(a.fade);sys.argv=[str(original),a.cache,'--scenario','faults','--script','tests/AudioTiming/setup.php','--engine',str(a.engine),'--icecast',str(a.icecast),'--vendor',str(a.vendor)];exec(compile(original.read_text(),str(original),'exec'),{'__file__':str(original),'__name__':'__main__'})
+                                                                                                                                                                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/run.py", line 138, in <module>
+    qualify(root, cache, run, env, vendor)
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/broadcast.py", line 98, in qualify
+    execute(root,cache,run,env,vendor,fixture,php,request,rows,sql,listeners,restarted,pool,gateway)
+  File "/repos/azuracast-bsd/tests/AudioTiming/checks.py", line 37, in execute
+    event=starts[0];before=rows(f'SELECT id,engine_playback FROM song_history WHERE station_id={sid} ORDER BY id');receipts=rows(f'SELECT event_key FROM engine_feedback_receipt WHERE station_id={sid} ORDER BY event_key')
+          ~~~~~~^^^
+IndexError: list index out of range

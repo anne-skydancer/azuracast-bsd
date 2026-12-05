@@ -1,0 +1,54 @@
+{
+  "application_frontend_start": {
+    "passed": true,
+    "detail": null
+  },
+  "application_backend_start": {
+    "passed": true,
+    "detail": {
+      "success": true,
+      "message": "Service started.",
+      "formatted_message": "Service started."
+    }
+  },
+  "authoritative_history_occurrences": {
+    "passed": true,
+    "detail": {
+      "rows": 8
+    }
+  },
+  "completed_occurrences_persisted": {
+    "passed": true,
+    "detail": null
+  },
+  "frame_progress_monotonic": {
+    "passed": true,
+    "detail": null
+  },
+  "public_native_timing_available": {
+    "passed": true,
+    "detail": null
+  },
+  "callbacks_no_application_errors": {
+    "passed": true,
+    "detail": {
+      "feedback_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ]
+    }
+  }
+}
