@@ -17,15 +17,17 @@ def execute(root,cache,run,env,vendor,f,php,request,rows,sql,listeners,restarted
   for name,url in [('icecast',f'http://127.0.0.1:{a["ice_port"]}/a.mp3'),('hls',f'http://127.0.0.1:{env["SLICE_HTTP_PORT"]}/hls/a/aac.m3u8')]:
    log=(run/(name+'-decoder.log')).open('wb');proc=subprocess.Popen([ff,'-v','warning','-reconnect','1','-reconnect_streamed','1','-reconnect_on_http_error','404,500,502,503','-i',url,'-ac','2','-ar','44100','-f','f32le','-y',run/(name+'.f32')],env=env,stdout=subprocess.DEVNULL,stderr=log);decoders.append((proc,log))
   while time.monotonic()-start<20:
+   read_before=time.monotonic()
    try:snapshot=playback()
    except (urllib.error.URLError,ConnectionError):
     php('build','a');time.sleep(.1);continue
+   read_after=time.monotonic()
    if not rows(f'SELECT id FROM song_history WHERE station_id={sid} LIMIT 1'):
     php('build','a');time.sleep(.1);continue
    if variant=='skip' and not skipped and snapshot['active'] and snapshot['active'][0]['position_frames']>44100:
     skipped_occurrence=snapshot['active'][0]['occurrence_id']
     status,body=request(f'/api/station/{sid}/backend/skip',{},bearer=admin);check('application_skip_accepted',status==200);skipped=True
-   php('sync','a');public=request(f'/api/nowplaying/{sid}');snapshots.append({'monotonic':time.monotonic(),'playback':snapshot,'public':public})
+   php('sync','a');public=request(f'/api/nowplaying/{sid}');snapshots.append({'monotonic':(read_before+read_after)/2,'snapshot_request_seconds':read_after-read_before,'playback':snapshot,'public':public})
    time.sleep(.15)
   status,body=started.result(timeout=15);startup.shutdown();check('application_backend_start',status==200)
   stop_issued_ms=int(time.time()*1000)
