@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/repos/azuracast-bsd/tests/NativeServices/identity.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/core-final-1796481843/identity-results.json"
+    ],
+    "exit": 0
+  },
+  "manager": {
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/repos/azuracast-bsd/tests/NativeServices/manager.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/core-final-1796481843/manager",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/bin/daemon-launch"
+    ],
+    "exit": 0
+  },
+  "manager_edges": {
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/repos/azuracast-bsd/tests/NativeServices/manager_edges.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/core-final-1796481843/manager_edges",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/bin/daemon-launch"
+    ],
+    "exit": 0
+  }
+}

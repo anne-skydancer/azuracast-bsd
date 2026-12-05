@@ -1,0 +1,8 @@
+{
+    "owned_child_verified": true,
+    "foreign_launch_denied_without_mutation": true,
+    "unsupported_signal_denied": true,
+    "absent_pid_is_not_identity": true,
+    "invalid_pid_fails_closed": true,
+    "only_verified_child_terminated": true
+}

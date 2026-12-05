@@ -1,0 +1,16 @@
+<?php
+declare(strict_types=1);
+// Nonresident lifecycle guard. No database bootstrap, credentials in diagnostics or arbitrary command API.
+$vendor=getenv('COMPOSER_VENDOR_DIR')?:dirname(__DIR__,2).'/vendor';
+$loader=require rtrim($vendor,'/').'/autoload.php';$loader->addPsr4('App\\',dirname(__DIR__).'/src/',true);
+try {
+ $root=getenv('AZURACAST_SERVICE_RUNTIME');if(!$root){throw new RuntimeException('Native service runtime is not configured.');}
+ $manager=new App\Service\Native\ProcessManager($root);$until=hrtime(true)+2_000_000_000;
+ do {
+  try {$manager->admit($argv[1]??'',($argv[2]??'')==='cycle');break;}
+  catch(RuntimeException $error){
+   $retryable=in_array($error->getMessage(),['Native launch owner does not match registration.','Native process ownership cannot be verified.','Native process inspection or signalling failed.','An owned descendant is still present; replacement is fenced.'],true);
+   if(!$retryable||hrtime(true)>=$until){throw $error;}usleep(20000);
+  }
+ }while(true);
+} catch(Throwable $error){$reason=$error instanceof RuntimeException?$error->getMessage():'Native capability or state is unavailable.';fwrite(STDERR,"Native launch rejected: ".$reason."\n");exit(75);}

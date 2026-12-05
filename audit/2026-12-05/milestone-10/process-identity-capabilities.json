@@ -1,0 +1,98 @@
+{
+  "environment_shape": {
+    "__version": "str",
+    "procstat": {
+      "environment": {
+        "73804": {
+          "process_id": "int",
+          "command": "str",
+          "environment": {
+            "list_items": 17,
+            "item_types": [
+              "str"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "marker_present": true,
+  "-b": {
+    "__version": "1",
+    "procstat": {
+      "binary": {
+        "73804": {
+          "process_id": 73804,
+          "command": "sleep",
+          "osrel": 1501000,
+          "pathname": "/bin/sleep"
+        }
+      }
+    }
+  },
+  "-c": {
+    "__version": "1",
+    "procstat": {
+      "arguments": {
+        "73804": {
+          "process_id": 73804,
+          "command": "sleep",
+          "arguments": [
+            "/bin/sleep",
+            "60"
+          ]
+        }
+      }
+    }
+  },
+  "ps": {
+    "process-information": {
+      "process": [
+        {
+          "pid": "73804",
+          "ppid": "73678",
+          "uid": "1001",
+          "jail-id": "0",
+          "process-group": "73678",
+          "sid": "73678",
+          "start-time": "Sat Dec  5 14:01:20 2026",
+          "command": "/bin/sleep 60"
+        }
+      ]
+    }
+  },
+  "normal_successful_exit_consumes_restart_budget": {
+    "command": [
+      "/usr/sbin/daemon",
+      "-f",
+      "-r",
+      "-R",
+      "1",
+      "-C",
+      "2",
+      "-P",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/normal-exit-probe/owner.pid",
+      "-o",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/normal-exit-probe/output.log",
+      "/usr/local/bin/python3.12",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/normal-exit-probe/child.py",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/normal-exit-probe/events"
+    ],
+    "starts": 3,
+    "events": [
+      {
+        "pid": 76640,
+        "at": 1796479280.202307
+      },
+      {
+        "pid": 77239,
+        "at": 1796479281.2119339
+      },
+      {
+        "pid": 77685,
+        "at": 1796479282.221173
+      }
+    ],
+    "parent_exited": true
+  }
+}

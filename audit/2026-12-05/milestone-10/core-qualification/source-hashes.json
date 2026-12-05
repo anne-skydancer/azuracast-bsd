@@ -1,0 +1,7 @@
+{
+  "backend/src/Service/Native/ProcessIdentity.php": "4c7bc734f99d2787d61449df002e0375a650c75a6722527510218d17c8957e79",
+  "backend/src/Service/Native/ProcessManager.php": "00b5b3a386176cab861448bbcf92ba83eac5de0096b35e3fc09ff81ef1d1f972",
+  "backend/bin/native-service-guard": "39f848bb5d8d9b361e352a6ce4a2e3e6984bafc1b1d2a43b6519dd4f8ecda0a9",
+  "freebsd/native-services/daemon-launch.c": "6bda78f83114ddd764f8928e6aee1d73016c0b05f7160161ea9252923c4f882a",
+  "freebsd/native-services/launch.sh": "4b91d442c1e2168cdd143d3fdb064db9f3794cf7132749cba828012410d74145"
+}

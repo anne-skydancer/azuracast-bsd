@@ -1,0 +1,69 @@
+{
+  "requests": [
+    {
+      "exit": 0,
+      "output": "{\"desired\":\"running\",\"phase\":\"alive\",\"processes\":[{\"pid\":24828,\"ppid\":1,\"uid\":1001,\"jail\":0,\"group\":24828,\"session\":24828,\"started\":\"Sat Dec  5 14:26:03 2026\",\"state\":\"SsJ\",\"name\":\"daemon\"},{\"pid\":25013,\"ppid\":24828,\"uid\":1001,\"jail\":0,\"group\":24828,\"session\":24828,\"started\":\"Sat Dec  5 14:26:03 2026\",\"state\":\"SCJ\",\"name\":\"sleep\"}],\"owner_pid\":24828,\"child_pid\":25013,\"attempts\":1,\"normal_cycles\":0,\"ready\":null}\n"
+    },
+    {
+      "exit": 0,
+      "output": "{\"desired\":\"running\",\"phase\":\"alive\",\"processes\":[{\"pid\":24828,\"ppid\":1,\"uid\":1001,\"jail\":0,\"group\":24828,\"session\":24828,\"started\":\"Sat Dec  5 14:26:03 2026\",\"state\":\"SsJ\",\"name\":\"daemon\"},{\"pid\":25013,\"ppid\":24828,\"uid\":1001,\"jail\":0,\"group\":24828,\"session\":24828,\"started\":\"Sat Dec  5 14:26:03 2026\",\"state\":\"SJ\",\"name\":\"sh\"},{\"pid\":25601,\"ppid\":25013,\"uid\":1001,\"jail\":0,\"group\":24828,\"session\":24828,\"started\":\"Sat Dec  5 14:26:03 2026\",\"state\":\"RJ\",\"name\":\"php\"}],\"owner_pid\":24828,\"child_pid\":25013,\"attempts\":0,\"normal_cycles\":0,\"ready\":null}\n"
+    },
+    {
+      "exit": 0,
+      "output": "{\"desired\":\"running\",\"phase\":\"alive\",\"processes\":[{\"pid\":24828,\"ppid\":1,\"uid\":1001,\"jail\":0,\"group\":24828,\"session\":24828,\"started\":\"Sat Dec  5 14:26:03 2026\",\"state\":\"SsJ\",\"name\":\"daemon\"},{\"pid\":25013,\"ppid\":24828,\"uid\":1001,\"jail\":0,\"group\":24828,\"session\":24828,\"started\":\"Sat Dec  5 14:26:03 2026\",\"state\":\"SCJ\",\"name\":\"sleep\"}],\"owner_pid\":24828,\"child_pid\":25013,\"attempts\":1,\"normal_cycles\":0,\"ready\":null}\n"
+    },
+    {
+      "exit": 0,
+      "output": "{\"desired\":\"running\",\"phase\":\"alive\",\"processes\":[{\"pid\":24828,\"ppid\":1,\"uid\":1001,\"jail\":0,\"group\":24828,\"session\":24828,\"started\":\"Sat Dec  5 14:26:03 2026\",\"state\":\"SsJ\",\"name\":\"daemon\"},{\"pid\":25013,\"ppid\":24828,\"uid\":1001,\"jail\":0,\"group\":24828,\"session\":24828,\"started\":\"Sat Dec  5 14:26:03 2026\",\"state\":\"SCJ\",\"name\":\"sleep\"}],\"owner_pid\":24828,\"child_pid\":25013,\"attempts\":1,\"normal_cycles\":0,\"ready\":null}\n"
+    },
+    {
+      "exit": 0,
+      "output": "{\"desired\":\"running\",\"phase\":\"alive\",\"processes\":[{\"pid\":24828,\"ppid\":1,\"uid\":1001,\"jail\":0,\"group\":24828,\"session\":24828,\"started\":\"Sat Dec  5 14:26:03 2026\",\"state\":\"SsJ\",\"name\":\"daemon\"},{\"pid\":25013,\"ppid\":24828,\"uid\":1001,\"jail\":0,\"group\":24828,\"session\":24828,\"started\":\"Sat Dec  5 14:26:03 2026\",\"state\":\"SCJ\",\"name\":\"sleep\"}],\"owner_pid\":24828,\"child_pid\":25013,\"attempts\":1,\"normal_cycles\":0,\"ready\":null}\n"
+    },
+    {
+      "exit": 0,
+      "output": "{\"desired\":\"running\",\"phase\":\"alive\",\"processes\":[{\"pid\":24828,\"ppid\":1,\"uid\":1001,\"jail\":0,\"group\":24828,\"session\":24828,\"started\":\"Sat Dec  5 14:26:03 2026\",\"state\":\"SsJ\",\"name\":\"daemon\"},{\"pid\":25013,\"ppid\":24828,\"uid\":1001,\"jail\":0,\"group\":24828,\"session\":24828,\"started\":\"Sat Dec  5 14:26:03 2026\",\"state\":\"SCJ\",\"name\":\"sleep\"}],\"owner_pid\":24828,\"child_pid\":25013,\"attempts\":1,\"normal_cycles\":0,\"ready\":null}\n"
+    },
+    {
+      "exit": 0,
+      "output": "{\"desired\":\"running\",\"phase\":\"alive\",\"processes\":[{\"pid\":24828,\"ppid\":1,\"uid\":1001,\"jail\":0,\"group\":24828,\"session\":24828,\"started\":\"Sat Dec  5 14:26:03 2026\",\"state\":\"SsJ\",\"name\":\"daemon\"},{\"pid\":25013,\"ppid\":24828,\"uid\":1001,\"jail\":0,\"group\":24828,\"session\":24828,\"started\":\"Sat Dec  5 14:26:03 2026\",\"state\":\"SCJ\",\"name\":\"sleep\"}],\"owner_pid\":24828,\"child_pid\":25013,\"attempts\":1,\"normal_cycles\":0,\"ready\":null}\n"
+    },
+    {
+      "exit": 0,
+      "output": "{\"desired\":\"running\",\"phase\":\"alive\",\"processes\":[{\"pid\":24828,\"ppid\":1,\"uid\":1001,\"jail\":0,\"group\":24828,\"session\":24828,\"started\":\"Sat Dec  5 14:26:03 2026\",\"state\":\"SsJ\",\"name\":\"daemon\"},{\"pid\":25013,\"ppid\":24828,\"uid\":1001,\"jail\":0,\"group\":24828,\"session\":24828,\"started\":\"Sat Dec  5 14:26:03 2026\",\"state\":\"SCJ\",\"name\":\"sleep\"}],\"owner_pid\":24828,\"child_pid\":25013,\"attempts\":1,\"normal_cycles\":0,\"ready\":null}\n"
+    }
+  ],
+  "single_native_owner_and_child": {
+    "desired": "running",
+    "phase": "alive",
+    "processes": [
+      {
+        "pid": 24828,
+        "ppid": 1,
+        "uid": 1001,
+        "jail": 0,
+        "group": 24828,
+        "session": 24828,
+        "started": "Sat Dec  5 14:26:03 2026",
+        "state": "SsJ",
+        "name": "daemon"
+      },
+      {
+        "pid": 25013,
+        "ppid": 24828,
+        "uid": 1001,
+        "jail": 0,
+        "group": 24828,
+        "session": 24828,
+        "started": "Sat Dec  5 14:26:03 2026",
+        "state": "SCJ",
+        "name": "sleep"
+      }
+    ],
+    "owner_pid": 24828,
+    "child_pid": 25013,
+    "attempts": 1,
+    "normal_cycles": 0,
+    "ready": null
+  }
+}

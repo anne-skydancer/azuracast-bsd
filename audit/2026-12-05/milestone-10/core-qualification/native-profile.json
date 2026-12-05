@@ -1,0 +1,8 @@
+{
+  "system": "FreeBSD bsdbuild.skydancerfamily.net 15.1-RELEASE-p7 FreeBSD 15.1-RELEASE-p7 releng/15.1-n283696-bb03631fe3b7 GENERIC amd64",
+  "compiler": "FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2)",
+  "launcher_sha256": "7351a11e9cf734a699fab5838d4c420d36fb5091cfb7a6123f07e790116bab7e",
+  "php": "PHP 8.5.13 (cli) (built: Nov 28 2026 02:44:44) (NTS)",
+  "qualification_directory": "/home/anne/.cache/azuracast-qualification/application/milestone10/core-final-1796481843",
+  "scope": "Native controller foundation; not application or broadcast completion"
+}

@@ -1,0 +1,28 @@
+
+FILE: backend/src/Service/Native/ProcessIdentity.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 3 WARNINGS AFFECTING 3 LINES
+----------------------------------------------------------------------
+  70 | WARNING | Line exceeds 120 characters; contains 138 characters
+ 121 | WARNING | Line exceeds 120 characters; contains 151 characters
+ 150 | WARNING | Line exceeds 120 characters; contains 128 characters
+----------------------------------------------------------------------
+
+
+FILE: backend/src/Service/Native/ProcessManager.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 10 WARNINGS AFFECTING 10 LINES
+----------------------------------------------------------------------
+  44 | WARNING | Line exceeds 120 characters; contains 216 characters
+  62 | WARNING | Line exceeds 120 characters; contains 122 characters
+  66 | WARNING | Line exceeds 120 characters; contains 225 characters
+  68 | WARNING | Line exceeds 120 characters; contains 130 characters
+  72 | WARNING | Line exceeds 120 characters; contains 122 characters
+  73 | WARNING | Line exceeds 120 characters; contains 128 characters
+ 103 | WARNING | Line exceeds 120 characters; contains 128 characters
+ 117 | WARNING | Line exceeds 120 characters; contains 154 characters
+ 191 | WARNING | Line exceeds 120 characters; contains 133 characters
+ 200 | WARNING | Line exceeds 120 characters; contains 234 characters
+----------------------------------------------------------------------
+
+Time: 255ms; Memory: 12MB
