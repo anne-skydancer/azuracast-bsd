@@ -4,7 +4,7 @@ import sys
 root=Path(__file__).resolve().parents[2];driver=root/'tests/DurableFeedback/run.py';source=driver.read_text()
 import os
 os.environ['M9_STORAGE_CASE']=sys.argv[sys.argv.index('--checks')+1] if '--checks' in sys.argv else 'catalogue'
-source=source.replace("['checks','protocol','recovery','lifecycle']","['catalogue','storage_audio','mounts','mount_recovery']")
+source=source.replace("['checks','protocol','recovery','lifecycle']","['catalogue','storage_audio','mounts','mount_recovery','nfs']")
 source=source.replace("('tests/DurableFeedback/setup.php' if a.checks in ['checks','protocol'] else 'tests/DurableFeedback/recovery_setup.php')","'tests/NativeStorage/setup.php'")
 source=source.replace("'tests/DurableFeedback/','build/patches/'","'tests/DurableFeedback/','tests/NativeStorage/','build/patches/'")
 server=None

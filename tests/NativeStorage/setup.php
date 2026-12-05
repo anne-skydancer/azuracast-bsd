@@ -26,3 +26,23 @@ if(in_array(getenv('M9_STORAGE_CASE'),['mounts','mount_recovery'],true)) {
  $manifest['a']['media_dir']=$location->path;$manifest['m9_mount_base']=$base;
  file_put_contents($run.'/fixture-private.json',json_encode($manifest,JSON_PRETTY_PRINT));
 }
+
+if(getenv('M9_STORAGE_CASE')==='nfs') {
+ $network=getenv('HOME').'/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network';
+ clearstatcache();$resume=getenv('M9_NFS_RESUME_FIXTURE');$previous=null;
+ if($resume){$previous=json_decode(file_get_contents($resume),true);if(dirname($previous['m9_network_work'])!==$network||!str_starts_with(basename($previous['m9_network_work']),'nfs-lifecycle-')){throw new RuntimeException('Invalid prior disposable NFS fixture');}$prefix=basename($previous['m9_network_work']);}
+ else{if(stat($network)['dev']===stat(dirname($network))['dev']){throw new RuntimeException('Dedicated NFS boundary is absent; refuse underlay writes');}$prefix='nfs-'.basename($run);mkdir($network.'/'.$prefix,0700);mkdir($network.'/'.$prefix.'/media',0700);}
+ $a=$em->find(App\Entity\Station::class,$manifest['a']['station_id']);$location=$a->media_storage_location;
+ foreach($manifest['a']['media'] as $index=>$info){$media=$em->find(App\Entity\StationMedia::class,$info['media_id']);$original=$location->path.'/'.$media->path;
+  if($index===0){$manifest['m9_network_copy_source']=$original;}
+  $relative=$prefix.'/media/'.$media->path;
+  if($previous){if($info['frequency']!==$previous['a']['media'][$index]['frequency']||$info['sha256']!==$previous['a']['media'][$index]['sha256']){throw new RuntimeException('Resumed fixture source identity differs');}}
+  elseif(!copy($original,$network.'/'.$relative)){throw new RuntimeException('NFS fixture copy failed');}
+  $media->path=$relative;$em->persist($media);
+  $manifest['a']['media'][$index]['network_path']=$network.'/'.$relative;
+ }
+ $location->path=$network;$location->requiredMounts='.';$em->persist($location);$em->flush();
+ if($previous){$manifest['m9_nfs_resume_fixture']=$resume;}
+ $manifest['a']['media_dir']=$network;$manifest['m9_network_path']=$network;$manifest['m9_network_work']=$network.'/'.$prefix;
+ file_put_contents($run.'/fixture-private.json',json_encode($manifest,JSON_PRETTY_PRINT));
+}
