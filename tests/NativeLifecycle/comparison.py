@@ -1,7 +1,7 @@
 """Explicit non-production historical transport; preserve all accepted assertions and responses."""
 import os,runpy,sys
 from pathlib import Path
-os.environ.update(SERVICE_LIFECYCLE_DRIVER='supervisor-comparison',APPLICATION_ENV='development')
+os.environ.update(SERVICE_LIFECYCLE_DRIVER='supervisor-comparison',APPLICATION_ENV='development',SHOW_DETAILED_ERRORS='false')
 read=Path.read_text
 
 def adapted(self,*args,**kwargs):
