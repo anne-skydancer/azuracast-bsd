@@ -25,6 +25,7 @@ use RuntimeException;
 final class FeedbackCommand extends AbstractCommand
 {
     use EntityManagerAwareTrait;
+    use NativePlaybackFeedback;
 
     public function __construct(
         private readonly StationQueueRepository $queueRepo,
@@ -63,6 +64,12 @@ final class FeedbackCommand extends AbstractCommand
         unset($payload['_engine_event_id'], $payload['_engine_instance'], $payload['_engine_claim_id']);
         ksort($payload);
         $hash = hash('sha256', json_encode($payload, JSON_THROW_ON_ERROR));
+
+        if (($payload['playback']['version'] ?? null) === 2 || isset($payload['reporting'])) {
+            $this->runNative($station, $payload, $eventId, $instance);
+            $this->nowPlayingCache->forceUpdate($station);
+            return true;
+        }
 
         $this->em->wrapInTransaction(function () use ($station, $payload, $eventId, $hash, $instance): void {
             // Serialize current-song/history changes per station, including retries.
@@ -133,6 +140,7 @@ final class FeedbackCommand extends AbstractCommand
                 ) {
                     throw new RuntimeException('Playback position or observation time is outside its domain.');
                 }
+                $playback['event_sequence'] = (int)substr($eventId, strrpos($eventId, '.') + 1);
                 $playback['metadata'] = [
                     'title' => $payload['title'] ?? null, 'artist' => $payload['artist'] ?? null,
                 ];
@@ -148,6 +156,16 @@ final class FeedbackCommand extends AbstractCommand
                         || (isset($payload['playlist_id']) && (int)$payload['playlist_id'] !== $history->playlist?->id)
                     ) {
                         throw new RuntimeException('Playback identifiers do not match persisted occurrence.');
+                    }
+                    $previous = $history->engine_playback;
+                    if (
+                        ($previous['kind'] ?? '') === 'completed'
+                        || $playback['event_sequence'] <= ($previous['event_sequence'] ?? 0)
+                    ) {
+                        $receipt = new EngineFeedbackReceipt($station, $eventId, $hash, $history);
+                        $receipt->expires_at_ms = $issued + EngineProtocol::RETRY_LIFETIME_MS;
+                        $this->em->persist($receipt);
+                        return;
                     }
                     $playback['start'] = $history->engine_playback['start'] ?? $history->engine_playback;
                     unset($playback['start']['start']);

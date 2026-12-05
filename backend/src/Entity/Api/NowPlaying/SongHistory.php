@@ -32,6 +32,10 @@ class SongHistory
     #[OA\Property]
     public ?string $engine_playback_id = null;
 
+    /** @var array<string, mixed>|null */
+    #[OA\Property(type: 'object', additionalProperties: true)]
+    public ?array $playback_reporting = null;
+
     #[OA\Property(
         description: 'Duration of the song in seconds',
         example: 180

@@ -1,0 +1,98 @@
+[
+  {
+    "workload": "normal",
+    "events": 18,
+    "event_types": {
+      "started": 9,
+      "completed": 8,
+      "interrupted": 1
+    },
+    "measurement_span_seconds": 26.82169198989868,
+    "events_per_second": 0.6710986020859154,
+    "payload_bytes_min": 389,
+    "payload_bytes_max": 404,
+    "payload_bytes_mean": 397.94444444444446,
+    "full_record_64_capacity_seconds": 95.3660159640842,
+    "events_in_300_seconds_at_measured_rate": 201.3295806257746
+  },
+  {
+    "workload": "short",
+    "events": 62,
+    "event_types": {
+      "started": 31,
+      "completed": 30,
+      "interrupted": 1
+    },
+    "measurement_span_seconds": 19.562541007995605,
+    "events_per_second": 3.1693224297732767,
+    "payload_bytes_min": 388,
+    "payload_bytes_max": 403,
+    "payload_bytes_mean": 397.3709677419355,
+    "full_record_64_capacity_seconds": 20.19359071793095,
+    "events_in_300_seconds_at_measured_rate": 950.796728931983
+  },
+  {
+    "workload": "cue",
+    "events": 26,
+    "event_types": {
+      "started": 13,
+      "completed": 11,
+      "interrupted": 2
+    },
+    "measurement_span_seconds": 27.912296772003174,
+    "events_per_second": 0.9314890928674396,
+    "payload_bytes_min": 394,
+    "payload_bytes_max": 410,
+    "payload_bytes_mean": 403.03846153846155,
+    "full_record_64_capacity_seconds": 68.70719205416165,
+    "events_in_300_seconds_at_measured_rate": 279.4467278602319
+  },
+  {
+    "workload": "skip",
+    "events": 16,
+    "event_types": {
+      "started": 8,
+      "completed": 6,
+      "interrupted": 2
+    },
+    "measurement_span_seconds": 26.11814308166504,
+    "events_per_second": 0.6126009781771973,
+    "payload_bytes_min": 389,
+    "payload_bytes_max": 405,
+    "payload_bytes_mean": 397.9375,
+    "full_record_64_capacity_seconds": 104.47257232666016,
+    "events_in_300_seconds_at_measured_rate": 183.78029345315917
+  },
+  {
+    "workload": "repeat",
+    "events": 16,
+    "event_types": {
+      "started": 8,
+      "completed": 7,
+      "interrupted": 1
+    },
+    "measurement_span_seconds": 26.14008402824402,
+    "events_per_second": 0.6120867852877676,
+    "payload_bytes_min": 405,
+    "payload_bytes_max": 419,
+    "payload_bytes_mean": 413.5625,
+    "full_record_64_capacity_seconds": 104.56033611297607,
+    "events_in_300_seconds_at_measured_rate": 183.6260355863303
+  },
+  {
+    "workload": "smart",
+    "events": 16,
+    "event_types": {
+      "started": 8,
+      "completed": 7,
+      "interrupted": 1
+    },
+    "measurement_span_seconds": 26.26798701286316,
+    "events_per_second": 0.6091064378920611,
+    "payload_bytes_min": 389,
+    "payload_bytes_max": 404,
+    "payload_bytes_mean": 397.8125,
+    "full_record_64_capacity_seconds": 105.07194805145262,
+    "events_in_300_seconds_at_measured_rate": 182.7319313676183
+  }
+]

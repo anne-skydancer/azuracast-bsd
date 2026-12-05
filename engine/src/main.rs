@@ -16,6 +16,7 @@ mod output;
 mod pipeline;
 mod prepare;
 mod queue;
+mod reporting;
 mod server;
 mod task;
 mod timeline;
@@ -201,17 +202,7 @@ async fn run(cfg: EngineConfig) -> i32 {
 
     let app = server::build_router(state);
     let callback_client = Arc::new(callbacks::CallbackClient::new(&cfg.callbacks));
-    tokio::select! {
-        biased;
-        () = shutdown_signal() => return 0,
-        result = callback_client.recover_feedback() => {
-            if let Err(error) = result {
-                tracing::error!(%error, "pending feedback recovery failed; refusing a new queue epoch");
-                return 1;
-            }
-        }
-    }
-
+    callback_client.start_reporting(control.clone());
     let mut server_task = tokio::spawn(async move { axum::serve(listener, app).await });
 
     // Phase 4: the live-DJ harbor TCP listener (no-op/doesn't bind at all

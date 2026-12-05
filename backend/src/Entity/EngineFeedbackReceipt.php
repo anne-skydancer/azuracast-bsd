@@ -29,10 +29,13 @@ final class EngineFeedbackReceipt
     #[ORM\Column(type: 'bigint', nullable: true)]
     public ?int $expires_at_ms = null;
 
+    #[ORM\Column(type: 'smallint', options: ['default' => 1])]
+    public int $protocol_version = 1;
+
     #[ORM\Column(type: 'datetime_immutable')]
     public \DateTimeImmutable $acknowledged_at;
 
-    public function __construct(Station $station, string $eventKey, string $hash, SongHistory $history)
+    public function __construct(Station $station, string $eventKey, string $hash, ?SongHistory $history)
     {
         $this->station = $station;
         $this->event_key = $eventKey;

@@ -42,6 +42,39 @@ final readonly class SongHistoryApiGenerator
             ->addSeconds($response->native_timeline ? 0 : SongHistoryEntity::PLAYBACK_DELAY_SECONDS)
             ->getTimestamp();
 
+        if (($record->engine_playback['reporting_version'] ?? null) === 2) {
+            $native = $record->engine_playback;
+            $instance = explode(':', $record->engine_playback_id)[0];
+            $execution = $record->station->engine_reporting['executions'][$instance] ?? null;
+            $state = $native['reporting_state'];
+            if (
+                !($native['final_position_known'] ?? false)
+                && in_array($execution['status'] ?? '', ['terminated_unknown', 'superseded_unknown'], true)
+            ) {
+                $state = $execution['status'];
+            }
+            $response->played_at = ($native['calendar_observation_uncertain'] ?? false)
+                ? 0 : ($record->engine_started_at?->getTimestamp() ?? 0);
+            $response->playback_reporting = [
+                'state' => $state,
+                'calendar_observation_uncertain' => $native['calendar_observation_uncertain'] ?? false,
+                'start_known' => $record->engine_started_at !== null,
+                'observed_start_at' => $record->engine_started_at?->getTimestamp(),
+                'final_position_known' => $native['final_position_known'] ?? false,
+                'end_time_known' => $native['end_time_known'] ?? false,
+                'last_confirmed_position' => $native['last_confirmed_position'] ?? [
+                    'position_frames' => $native['position_frames'], 'sample_rate' => 44100,
+                    'observed_at_ms' => $native['observed_at_ms'],
+                ],
+                'reconciled' => $native['reconciled'] ?? false,
+                'event_detail_incomplete' => ($native['reconciled'] ?? false) || ($native['out_of_order_seen'] ?? false)
+                    || $execution === null || ($execution['loss']['unadmitted_events'] ?? 0) > 0
+                    || ($execution['loss']['expired_events'] ?? 0) > 0
+                    || ($execution['loss']['capacity_compactions'] ?? 0) > 0
+                    || ($execution['loss']['evicted_occurrences'] ?? 0) > 0 || ($execution['loss']['unknown_older_history'] ?? false),
+            ];
+        }
+
         $response->duration = $response->native_timeline ? (int)ceil($record->duration ?? 0) : (int)$record->duration;
         $response->is_request = ($record->request !== null);
         if ($record->playlist instanceof StationPlaylist) {

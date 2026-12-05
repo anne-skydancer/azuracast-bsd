@@ -69,6 +69,22 @@ final class NowPlayingApiGenerator
             }
         }
         $np->applyPlayback($snapshot);
+        if ($np->now_playing?->playback_reporting !== null && $np->now_playing->playback === null) {
+            $np->last_confirmed_playback = ['history_id' => $np->now_playing->sh_id,
+                'occurrence_id' => $np->now_playing->engine_playback_id,
+                'reporting' => $np->now_playing->playback_reporting];
+            $previous = $np->now_playing;
+            $np->now_playing = null;
+            if (!array_filter($np->song_history, static fn($row) => $row->sh_id === $previous->sh_id)) {
+                $np->song_history = array_slice([$previous, ...$np->song_history], 0, $station->api_history_items);
+            }
+        } elseif ($np->now_playing !== null && $np->now_playing->playback !== null) {
+            $np->last_confirmed_playback = null;
+            $np->song_history = array_values(array_filter(
+                $np->song_history,
+                static fn($row) => $row->sh_id !== $np->now_playing->sh_id
+            ));
+        }
     }
 
     public function __invoke(
@@ -140,16 +156,15 @@ final class NowPlayingApiGenerator
         );
 
         $np->now_playing = $apiCurrentSong;
-        $engine = $this->adapters->getBackendAdapter($station);
-        if ($engine instanceof StreamEngine) {
-            $this->applyEnginePlayback($station, $np, $engine->getPlayback($station));
-        }
-
         $np->song_history = $this->songHistoryApiGenerator->fromArray(
             $history,
             $baseUri,
             true
         );
+        $engine = $this->adapters->getBackendAdapter($station);
+        if ($engine instanceof StreamEngine) {
+            $this->applyEnginePlayback($station, $np, $engine->getPlayback($station));
+        }
 
         $nextVisibleSong = $this->queueRepo->getNextVisible($station);
         if (null === $nextVisibleSong) {

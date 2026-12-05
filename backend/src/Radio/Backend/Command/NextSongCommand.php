@@ -24,7 +24,8 @@ final class NextSongCommand extends AbstractCommand
                 $station,
                 $asAutoDj,
                 (string)($payload['_engine_instance'] ?? ''),
-                (string)($payload['_engine_claim_id'] ?? '')
+                (string)($payload['_engine_claim_id'] ?? ''),
+                ($payload['protocol_version'] ?? null) === 2 ? ($payload['previous_instance'] ?? null) : null
             ),
         ];
     }

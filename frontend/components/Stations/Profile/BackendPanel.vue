@@ -20,6 +20,21 @@
             </div>
         </template>
 
+        <div v-if="reporting && userAllowedForStation(StationPermissions.Broadcasting)" class="card-body">
+            <h4>{{ $gettext('Playback reporting') }}</h4>
+            <p v-if="!reporting.durable" class="text-warning">{{ $gettext('Durable reporting is unavailable.') }}</p>
+            <p v-else-if="reporting.recovery_pending">{{ $gettext('Recovering earlier playback information.') }}</p>
+            <p v-else>{{ $gettext('Playback reporting is available.') }}</p>
+            <dl class="row mb-0">
+                <dt class="col-8">{{ $gettext('Pending reports') }}</dt><dd class="col-4">{{ reporting.pending_events }}</dd>
+                <dt class="col-8">{{ $gettext('Retained playback evidence') }}</dt><dd class="col-4">{{ reporting.retained_occurrences }}</dd>
+                <dt class="col-8">{{ $gettext('Expired ordinary reports') }}</dt><dd class="col-4">{{ reporting.expired_events }}</dd>
+            </dl>
+            <p v-if="reporting.unadmitted_events || reporting.evicted_occurrences" class="text-warning mb-0">
+                {{ $gettext('Some playback information is incomplete. See station diagnostics for retained evidence.') }}
+            </p>
+        </div>
+
         <template
             v-if="userAllowedForStation(StationPermissions.Broadcasting) && stationData.hasStarted"
             #footer_actions
@@ -81,6 +96,7 @@ import IconIcUpdate from "~icons/ic/baseline-update";
 
 const stationData = useStationData();
 const profileData = useStationProfileData();
+const reporting = computed(() => profileData.value.services.feedback ?? null);
 
 const { userAllowedForStation } = useUserAllowedForStation();
 

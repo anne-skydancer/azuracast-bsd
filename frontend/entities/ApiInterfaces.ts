@@ -850,6 +850,10 @@ export interface ApiNowPlaying {
 }
 
 export interface ApiNowPlayingSongHistory {
+    playback_reporting?: {state: string; start_known: boolean; observed_start_at: number | null;
+        final_position_known: boolean; end_time_known: boolean; calendar_observation_uncertain: boolean;
+        reconciled: boolean; event_detail_incomplete: boolean} | null;
+
     native_timeline?: boolean;
     engine_playback_id?: string | null;
     /** Song history unique identifier */
@@ -1354,6 +1358,12 @@ export interface ApiStationSchedule {
 }
 
 export interface ApiStationServiceStatus {
+    feedback?: {initialized: boolean; durable: boolean; recovery_pending: boolean; pending_events: number;
+        retained_occurrences: number; oldest_pending_ms: number | null; last_acknowledged_ms: number | null;
+        unadmitted_events: number; expired_events: number; capacity_compactions: number;
+        evicted_occurrences: number; storage_failures: number; error: string | null} | null;
+    playbackReporting?: Record<string, unknown> | null;
+
     /** @example true */
     backendRunning: boolean;
     /** @example true */

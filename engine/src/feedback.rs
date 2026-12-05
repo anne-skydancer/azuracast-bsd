@@ -60,6 +60,9 @@ impl FeedbackDedup {
         }
 
         let payload = FeedbackPayload {
+            station_id: None,
+            evidence: None,
+            reporting: None,
             playback: None,
             song_id: track.metadata.song_id.clone(),
             media_id: track.metadata.media_id.clone(),
@@ -87,23 +90,22 @@ impl FeedbackDedup {
         &mut self,
         client: &CallbackClient,
         metadata: &crate::prepare::TrackMetadata,
-        event: crate::timeline::PlaybackEvent,
+        mut event: crate::timeline::PlaybackEvent,
     ) {
-        if matches!(event.source.as_str(), "fallback" | "jingle") || metadata.is_empty() {
-            return;
-        }
-        self.enqueue(
-            client,
-            FeedbackPayload {
-                playback: Some(event),
-                song_id: metadata.song_id.clone(),
-                media_id: metadata.media_id.clone(),
-                playlist_id: metadata.playlist_id.clone(),
-                sq_id: metadata.sq_id.clone(),
-                artist: metadata.artist.clone(),
-                title: metadata.title.clone(),
-            },
-        );
+        event.version = 2;
+        let payload = FeedbackPayload {
+            station_id: Some(client.station_id()),
+            evidence: None,
+            reporting: None,
+            playback: Some(event),
+            song_id: metadata.song_id.clone(),
+            media_id: metadata.media_id.clone(),
+            playlist_id: metadata.playlist_id.clone(),
+            sq_id: metadata.sq_id.clone(),
+            artist: metadata.artist.clone(),
+            title: metadata.title.clone(),
+        };
+        client.offer_native(payload);
     }
 
     fn enqueue(&mut self, client: &CallbackClient, payload: FeedbackPayload) -> bool {

@@ -23,7 +23,8 @@
                 </span>
             </div>
             <small class="date-played text-muted ms-3">
-                {{ unixTimestampToDate(row.played_at) }}
+                {{ row.playback_reporting?.calendar_observation_uncertain ? $gettext('Clock observation uncertain')
+                    : row.playback_reporting?.start_known === false ? $gettext('Start time unknown') : unixTimestampToDate(row.played_at) }}
             </small>
         </div>
     </div>

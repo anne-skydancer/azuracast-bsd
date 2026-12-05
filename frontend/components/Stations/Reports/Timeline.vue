@@ -134,7 +134,7 @@ const fields: DataTableField[] = [
         sortable: false,
         visible: false,
         formatter: (value) =>
-            formatDateTimeAsDateTime(
+            !value ? $gettext("Start time unknown") : formatDateTimeAsDateTime(
                 DateTime.fromSeconds(value, { zone: "system" }),
                 DateTime.DATETIME_SHORT,
             ),
@@ -146,7 +146,7 @@ const fields: DataTableField[] = [
         selectable: true,
         visible: true,
         formatter: (_value, _key, item) =>
-            formatTimestampAsDateTime(item.played_at, DateTime.DATETIME_SHORT),
+            !item.played_at ? $gettext("Start time unknown") : formatTimestampAsDateTime(item.played_at, DateTime.DATETIME_SHORT),
     },
     {
         key: "listeners_start",

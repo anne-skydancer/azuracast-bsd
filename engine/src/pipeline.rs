@@ -265,6 +265,7 @@ impl Pipeline {
                     .extend(output.control.playback.lock().unwrap().commit(0, &[]));
                 self.dispatch_emitted(&mut output);
                 self.feedback.finish().await;
+                self.client.finish_reporting().await;
                 return;
             }
             // `/metadata` (SPEC.md C.9's `insert_metadata`): apply any

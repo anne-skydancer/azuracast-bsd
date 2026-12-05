@@ -520,6 +520,21 @@ final class StreamEngine extends AbstractLocalAdapter implements BackendInterfac
 
     /** Process liveness and control readiness are separate from audible output. */
     /** @return array<string, mixed>|null */
+    public function getFeedbackStatus(Station $station): ?array
+    {
+        try {
+            $uri = $this->environment->getLocalUri()->withPort($this->getHttpApiPort($station))->withPath('/feedback');
+            $response = $this->httpClient->request('GET', $uri, [
+                'headers' => [self::AUTH_HEADER => $station->adapter_api_key],
+                'connect_timeout' => 0.25, 'timeout' => 0.5,
+            ]);
+            $status = json_decode((string)$response->getBody(), true);
+            return is_array($status) ? $status : null;
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
     public function getPlayback(Station $station): ?array
     {
         try {

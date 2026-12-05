@@ -19,7 +19,11 @@ final readonly class StationServiceStatus
         #[OA\Property(example: true)]
         public bool $frontendRunning,
         #[OA\Property(example: true)]
-        public ?bool $backendReady = null
+        public ?bool $backendReady = null,
+        #[OA\Property(type: 'object', additionalProperties: true)]
+        public ?array $feedback = null,
+        #[OA\Property(type: 'object', additionalProperties: true)]
+        public ?array $playbackReporting = null
     ) {
     }
 }

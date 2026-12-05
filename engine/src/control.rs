@@ -25,6 +25,7 @@ use std::sync::Mutex;
 #[derive(Debug, Default)]
 pub struct ControlSignals {
     pub playback: Mutex<crate::timeline::Snapshot>,
+    pub feedback: Mutex<crate::reporting::Diagnostics>,
     receipts: Mutex<VecDeque<(u64, &'static str, bool)>>,
     next_id: std::sync::atomic::AtomicU64,
     skip_requested: AtomicBool,

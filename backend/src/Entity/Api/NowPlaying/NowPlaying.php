@@ -53,6 +53,10 @@ class NowPlaying
     #[OA\Property(type: 'object', additionalProperties: true)]
     public ?array $playback = null;
 
+    /** @var array<string, mixed>|null Last confirmed evidence, explicitly not current playback. */
+    #[OA\Property(type: 'object', additionalProperties: true)]
+    public ?array $last_confirmed_playback = null;
+
     public function applyPlayback(?array $snapshot): void
     {
         $this->playback = $snapshot;

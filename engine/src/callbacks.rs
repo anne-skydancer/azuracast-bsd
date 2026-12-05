@@ -58,6 +58,12 @@ pub struct DjAuthResponse {
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct FeedbackPayload {
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub station_id: Option<i64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evidence: Option<crate::reporting::StartEvidence>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reporting: Option<crate::reporting::Report>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub playback: Option<crate::timeline::PlaybackEvent>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub song_id: Option<String>,
@@ -84,6 +90,8 @@ pub struct CpResponse {
 #[derive(Debug, Clone)]
 pub struct CallbackClient {
     instance: String,
+    reporter: Arc<std::sync::OnceLock<crate::reporting::Reporter>>,
+    event_sequence: Arc<std::sync::atomic::AtomicU64>,
     next_claim: Arc<tokio::sync::Mutex<u64>>,
     store: FeedbackStore,
     http: reqwest::Client,
@@ -102,6 +110,8 @@ impl CallbackClient {
         let instance = format!("v1.{}.{nonce}", crate::feedback_store::now_ms());
         Self {
             instance,
+            reporter: Arc::new(std::sync::OnceLock::new()),
+            event_sequence: Arc::new(std::sync::atomic::AtomicU64::new(0)),
             next_claim: Arc::new(tokio::sync::Mutex::new(1)),
             store: FeedbackStore(
                 cfg.feedback_spool_dir
@@ -193,6 +203,18 @@ impl CallbackClient {
     /// `main.rs`); the other six callbacks below are spec-correct but not
     /// yet triggered by a real event source.
     pub async fn call_nextsong(&self) -> Result<NextSongResponse, String> {
+        // Retained emitted evidence must settle before a new queue epoch reclaims prepared rows.
+        if let Some(reporter) = self.reporter.get() {
+            for _ in 0..25 {
+                if reporter.recovered() {
+                    break;
+                }
+                tokio::time::sleep(Duration::from_millis(10)).await;
+            }
+            if !reporter.recovered() {
+                return Err("playback reconciliation pending; queue claims held, fallback/live remain available".into());
+            }
+        }
         // Retain the logical claim ID until its actual response is received and parsed.
         let mut claim = self.next_claim.lock().await;
         let mut last_error = String::new();
@@ -200,7 +222,7 @@ impl CallbackClient {
             match self
                 .post_event(
                     "nextsong",
-                    String::new(),
+                    if let Some(reporter)=self.reporter.get(){serde_json::json!({"protocol_version":2,"previous_instance":reporter.previous()}).to_string()}else{String::new()},
                     DEFAULT_TIMEOUT,
                     None,
                     Some(*claim),
@@ -254,6 +276,32 @@ impl CallbackClient {
     /// D.5 `feedback` — fire-and-forget from the `.liq` caller's
     /// perspective (it discards the result); this client still surfaces
     /// errors so the engine can log them.
+    pub fn station_id(&self) -> i64 {
+        self.station_id
+    }
+    pub fn next_native_event(&self, payload: FeedbackPayload) -> PendingFeedback {
+        self.feedback_event(
+            self.event_sequence
+                .fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+                + 1,
+            payload,
+        )
+    }
+    pub fn start_reporting(&self, control: Arc<crate::control::ControlSignals>) {
+        self.reporter.get_or_init(|| {
+            crate::reporting::Reporter::start(self.clone(), self.store.0.clone(), control)
+        });
+    }
+    pub fn offer_native(&self, payload: FeedbackPayload) -> bool {
+        let record = self.next_native_event(payload);
+        self.reporter.get().is_some_and(|r| r.offer(record))
+    }
+    pub async fn finish_reporting(&self) {
+        if let Some(r) = self.reporter.get() {
+            r.finish().await;
+        }
+    }
+
     pub fn instance_id(&self) -> &str {
         &self.instance
     }

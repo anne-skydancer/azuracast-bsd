@@ -9,10 +9,12 @@ use App\Entity\Api\StationProfile;
 use App\Entity\Api\StationServiceStatus;
 use App\Entity\ApiGenerator\StationApiGenerator;
 use App\Entity\Repository\StationScheduleRepository;
+use App\Enums\StationPermissions;
 use App\Http\Response;
 use App\Http\ServerRequest;
 use App\OpenApi;
 use App\Radio\Adapters;
+use App\Radio\Backend\StreamEngine;
 use GuzzleHttp\Psr7\Uri;
 use OpenApi\Attributes as OA;
 use Psr\Http\Message\ResponseInterface;
@@ -63,6 +65,11 @@ final readonly class ProfileAction implements SingleActionInterface
         $apiResponse->services = new StationServiceStatus(
             backendRunning: null !== $backend && $backend->isRunning($station),
             frontendRunning: null !== $frontend && $frontend->isRunning($station),
+            feedback: $backend instanceof StreamEngine
+                && $request->getAcl()->isAllowed(StationPermissions::Broadcasting, $station->id)
+                ? $backend->getFeedbackStatus($station) : null,
+            playbackReporting: $request->getAcl()->isAllowed(StationPermissions::Broadcasting, $station->id)
+                ? $station->engine_reporting : null,
         );
 
         $apiResponse->schedule = $this->scheduleRepo->getUpcomingSchedule($station);

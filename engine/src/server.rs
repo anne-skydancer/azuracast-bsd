@@ -50,6 +50,7 @@ pub struct AppState {
 pub fn build_router(state: AppState) -> Router {
     let protected = Router::new()
         .route("/playback", get(playback_handler))
+        .route("/feedback", get(feedback_status))
         .route("/skip", post(skip_handler))
         .route("/commands/:id", get(command_status_handler))
         .route("/queue/:queue/push", post(queue_push_handler))
@@ -226,6 +227,10 @@ async fn command_status_handler(
             Json(json!({"error":"unknown or expired command"})),
         ),
     }
+}
+
+async fn feedback_status(State(state): State<AppState>) -> Json<crate::reporting::Diagnostics> {
+    Json(state.control.feedback.lock().unwrap().clone())
 }
 
 async fn playback_handler(State(state): State<AppState>) -> impl IntoResponse {

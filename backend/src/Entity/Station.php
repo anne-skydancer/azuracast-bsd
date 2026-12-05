@@ -54,6 +54,9 @@ final class Station implements Stringable, IdentifiableEntityInterface
     #[ORM\Column(type: 'bigint', options: ['default' => 0]), Serializer\Ignore]
     public int $engine_feedback_cutoff_ms = 0;
 
+    #[ORM\Column(type: 'json', nullable: true), Serializer\Ignore]
+    public ?array $engine_reporting = null;
+
     public const string PLAYLISTS_DIR = 'playlists';
     public const string CONFIG_DIR = 'config';
     public const string TEMP_DIR = 'temp';

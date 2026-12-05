@@ -46,9 +46,10 @@ final class EngineProtocol
         $now = self::nowMs($db);
         $station->engine_feedback_cutoff_ms = max($station->engine_feedback_cutoff_ms, $now - self::RETRY_LIFETIME_MS);
         $db->executeStatement(
-            'DELETE FROM engine_feedback_receipt WHERE station_id = ? AND expires_at_ms <= ?',
+            'DELETE FROM engine_feedback_receipt WHERE station_id = ? AND protocol_version = 1 AND expires_at_ms <= ?',
             [$station->id, $station->engine_feedback_cutoff_ms + self::RETRY_LIFETIME_MS]
         );
+        PlaybackReporting::prune($station, $db, $now);
         return $now;
     }
 
@@ -63,7 +64,8 @@ final class EngineProtocol
     public static function registerInstance(
         Station $station,
         string $instance,
-        ReloadableEntityManagerInterface $em
+        ReloadableEntityManagerInterface $em,
+        ?string $previous = null
     ): void {
         if ($instance === '') {
             if ($station->engine_instance !== null) {
@@ -78,8 +80,18 @@ final class EngineProtocol
         if ($station->engine_instance === $instance) {
             return;
         }
-        if ($station->engine_instance !== null && $started <= self::instance($station->engine_instance)[0]) {
+        $known = $station->engine_reporting['executions'][$instance]['status'] ?? null;
+        if (in_array($known, ['superseded_unknown', 'terminated_unknown'], true)) {
+            throw new RuntimeException('A retired execution cannot reclaim the station.');
+        }
+        if (
+            $station->engine_instance !== null && $previous !== $station->engine_instance
+            && $started <= self::instance($station->engine_instance)[0]
+        ) {
             throw new RuntimeException('Engine instance has been superseded.');
+        }
+        if ($station->engine_instance !== null) {
+            PlaybackReporting::closeExecution($station, $em->getConnection(), $station->engine_instance, 'superseded_unknown');
         }
         // A new boot recovers prepared/unplayed rows, never completed playback.
         $em->getConnection()->executeStatement(

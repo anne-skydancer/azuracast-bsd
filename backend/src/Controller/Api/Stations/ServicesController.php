@@ -16,8 +16,10 @@ use App\OpenApi;
 use App\Radio\Adapters;
 use App\Radio\Backend\StreamEngine;
 use App\Radio\Configuration;
+use App\Radio\PlaybackReporting;
 use OpenApi\Attributes as OA;
 use Psr\Http\Message\ResponseInterface;
+use Throwable;
 
 #[
     OA\Get(
@@ -139,11 +141,36 @@ final class ServicesController
         $backend = $this->adapters->getBackendAdapter($station);
         $frontend = $this->adapters->getFrontendAdapter($station);
 
+        $confirmedDead = false;
+        if ($backend instanceof StreamEngine && $station->engine_instance !== null) {
+            try {
+                $process = $backend->resolveSupervisor($station)
+                    ->getProcess($backend->getSupervisorFullName($station))->getPayload();
+                $confirmedDead = (int)($process['pid'] ?? -1) === 0
+                    && in_array($process['statename'] ?? '', ['STOPPED', 'EXITED', 'FATAL', 'BACKOFF'], true);
+            } catch (Throwable) {
+                // An unavailable supervisor is not proof of process death.
+            }
+        }
+        if (
+            $confirmedDead
+            && ($station->engine_reporting['executions'][$station->engine_instance]['status'] ?? '') !== 'terminated_unknown'
+        ) {
+            $this->em->wrapInTransaction(function () use ($station): void {
+                $db = $this->em->getConnection();
+                $db->fetchOne('SELECT id FROM station WHERE id = ? FOR UPDATE', [$station->id]);
+                $this->em->refresh($station);
+                PlaybackReporting::closeExecution($station, $db, $station->engine_instance, 'terminated_unknown');
+                $this->em->persist($station);
+            });
+        }
         return $response->withJson(
             new StationServiceStatus(
                 backendRunning: null !== $backend && $backend->isRunning($station),
                 frontendRunning: null !== $frontend && $frontend->isRunning($station),
                 backendReady: $backend instanceof StreamEngine ? $backend->isReady($station) : null,
+                feedback: $backend instanceof StreamEngine ? $backend->getFeedbackStatus($station) : null,
+                playbackReporting: $station->engine_reporting,
             )
         );
     }

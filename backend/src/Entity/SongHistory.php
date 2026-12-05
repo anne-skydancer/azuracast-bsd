@@ -87,6 +87,10 @@ final class SongHistory implements
     #[ORM\Column(length: 200, nullable: true)]
     public ?string $engine_playback_id = null;
 
+    /** Confirmed native commencement; null is unknown, never an inferred start. */
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
+    public ?DateTimeImmutable $engine_started_at = null;
+
     /** @var array<string, mixed>|null */
     #[ORM\Column(type: 'json', nullable: true)]
     public ?array $engine_playback = null;

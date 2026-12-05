@@ -57,16 +57,17 @@ final class Annotations implements EventSubscriberInterface
         Station $station,
         bool $asAutoDj = false,
         string $instance = '',
-        string $claim = ''
+        string $claim = '',
+        ?string $previous = null
     ): string {
-        $annotate = function () use ($station, $asAutoDj, $instance, $claim): string {
+        $annotate = function () use ($station, $asAutoDj, $instance, $claim, $previous): string {
             $replayed = false;
             $queueRow = null;
             $claimKey = null;
             if ($asAutoDj) {
                 $this->em->getConnection()->fetchOne('SELECT id FROM station WHERE id = ? FOR UPDATE', [$station->id]);
                 $this->em->refresh($station);
-                EngineProtocol::registerInstance($station, $instance, $this->em);
+                EngineProtocol::registerInstance($station, $instance, $this->em, $previous);
                 if ($instance !== '') {
                     if (!preg_match('/^[1-9][0-9]{0,19}$/D', $claim)) {
                         throw new RuntimeException('An engine claim identity is required.');
