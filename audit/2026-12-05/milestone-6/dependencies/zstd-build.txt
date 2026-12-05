@@ -1,0 +1,131 @@
+gmake[1]: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone6/dependencies/zstd-1.6.0/programs'
+gmake[1]: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone6/dependencies/zstd-1.6.0/lib'
+creating pkgconfig
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/debug.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/debug.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/entropy_common.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/error_private.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/entropy_common.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/fse_decompress.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/pool.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/error_private.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/fse_decompress.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/pool.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/threading.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/xxhash.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/zstd_common.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/fse_compress.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/hist.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/threading.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/xxhash.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/huf_compress.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/debug.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/zstd_compress.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/zstd_common.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/entropy_common.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/fse_compress.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/error_private.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/fse_decompress.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/hist.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/huf_compress.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/pool.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/threading.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/xxhash.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/zstd_common.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/fse_compress.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/hist.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/huf_compress.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/zstd_compress.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/zstd_compress.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/zstd_compress_literals.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/zstd_compress_sequences.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/zstd_compress_superblock.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/zstd_double_fast.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/zstd_fast.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/zstd_compress_literals.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/zstd_compress_sequences.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/zstd_compress_literals.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/zstd_compress_sequences.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/zstd_compress_superblock.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/zstd_compress_superblock.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/zstd_double_fast.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/zstd_lazy.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/zstd_double_fast.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/zstd_fast.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/zstd_lazy.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/zstd_fast.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/zstd_ldm.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/zstd_opt.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/zstd_lazy.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/zstd_ldm.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/zstd_opt.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/zstd_preSplit.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/zstdmt_compress.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/zstd_ldm.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/zstd_opt.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/zstd_preSplit.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/zstdmt_compress.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/huf_decompress.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/zstd_preSplit.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/zstdmt_compress.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/zstd_ddict.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/huf_decompress.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/zstd_decompress.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/zstd_ddict.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/zstd_decompress_block.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/zstd_decompress.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/huf_decompress.o
+AS obj/conf_6198a163fabebad53990d7718611c650/dynamic/huf_decompress_amd64.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/zstd_decompress_block.o
+AS obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/huf_decompress_amd64.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/cover.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/divsufsort.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/fastcover.o
+AS obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/huf_decompress_amd64.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/zstd_ddict.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/zstd_decompress.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/zstd_decompress_block.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/cover.o
+CC obj/conf_6198a163fabebad53990d7718611c650/dynamic/zdict.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/divsufsort.o
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/fastcover.o
+compiling multi-threaded dynamic library 1.6.0
+CC obj/conf_f9f5141abbb298c2a409dbf558f68cad/static/zdict.o
+creating versioned links
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/cover.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/divsufsort.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/fastcover.o
+compiling single-threaded static library 1.6.0
+release build completed
+gmake[1]: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone6/dependencies/zstd-1.6.0/lib'
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/zdict.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/benchfn.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/benchzstd.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/datagen.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/dibio.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/fileio.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/fileio_asyncio.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/lorem.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/timefn.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/util.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/zstdcli.o
+CC obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/zstdcli_trace.o
+==> building with threading support
+==> building zstd with .gz compression support
+==> building zstd with .xz/.lzma compression support
+==> no liblz4, building zstd without .lz4 support
+LINK obj/conf_18f8bc24f7435aec3c0c7ba57e64cfe9/zstd
+zstd build completed
+gmake[1]: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone6/dependencies/zstd-1.6.0/programs'
+gmake: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone6/dependencies/zstd-1.6.0/lib'
+creating pkgconfig
+Installing static library
+Installing shared library
+Installing includes
+zstd static and shared library installed
+gmake: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone6/dependencies/zstd-1.6.0/lib'
+gmake: Entering directory '/home/anne/.cache/azuracast-qualification/application/milestone6/dependencies/zstd-1.6.0/programs'
+Installing binaries
+Installing man pages
+zstd installation completed
+gmake: Leaving directory '/home/anne/.cache/azuracast-qualification/application/milestone6/dependencies/zstd-1.6.0/programs'

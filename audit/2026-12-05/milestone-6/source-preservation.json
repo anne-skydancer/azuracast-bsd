@@ -1,0 +1,52 @@
+{
+  "qualified_implementation": "360f91cde",
+  "final_harness_revision": "1620b30a4f75c83414ab4c1372a900dc630feff9",
+  "accepted_ancestors": {
+    "2024cbdb7": "2024cbdb76e3384643787cc6a7169e6407883983",
+    "21f0b5d9b": "21f0b5d9b15745fc21c711a244dade9f5f34c57a",
+    "7fa44c479": "7fa44c479142360d8ae073c4745459a07c4df254",
+    "7f10194d4": "7f10194d435078a83592d84a805c512fb6ccd9ac",
+    "da81d7d89": "da81d7d89745d4a51f04f8ab821ac8fde3f40504",
+    "b9761c231": "b9761c231c9f1138597ac9ea2a8d3fe1d3b305ad",
+    "e1b0db8bf": "e1b0db8bfe16e1a0d84e643cc5eb4983c975b453",
+    "86eeb884a": "86eeb884a4f54bdaf27e365307e395bb5e037e4c",
+    "ba70559c4": "ba70559c488042b9eabee1c4e75cba9bbd9a809b",
+    "1d481dbaf": "1d481dbaf3a84e8e3d7da172956fabe27b0d9018",
+    "3ca4577cd": "3ca4577cd20e50efb55b34d947a85c18dee7b7f8",
+    "782dccee0": "782dccee0fe291071caf1975c104d998d9ca7161",
+    "7489eaa63": "7489eaa63674d3cee8a626280d801a51b25bfb38"
+  },
+  "protected_trees": [
+    "audit/2026-12-03",
+    "audit/2026-12-04",
+    "tests/Application",
+    "tests/ApplicationBroadcast",
+    "tests/ApplicationWorkflows",
+    "tests/ApplicationLifecycle",
+    "tests/Functional",
+    "tests/Unit",
+    "tests/Storage",
+    "engine/src",
+    "engine/Cargo.toml",
+    "engine/Cargo.lock",
+    "composer.json",
+    "composer.lock"
+  ],
+  "unchanged_protected_content": true,
+  "native_original_dirty_path_preserved": "tests/Broadcast/.gitignore",
+  "engine_source_and_locks_unchanged": true,
+  "controls_at": "0cc86f726",
+  "final_delta_since_audio_controls": [
+    "azuracast.sample.env",
+    "backend/config/events.php",
+    "backend/src/Entity/StationStreamer.php",
+    "backend/src/Environment.php",
+    "backend/src/Middleware/ApplyXForwarded.php",
+    "tests/SecurityParity/checks.py",
+    "tests/SecurityParity/probes.php",
+    "tests/SecurityParity/recovery_probes.php",
+    "tests/SecurityParity/run.py",
+    "tests/SecurityParity/run_readiness.py"
+  ],
+  "final_delta_qualification": "Final actual application/middleware tests and readiness on matching source bytes; changes do not alter engine/encoder/scheduler/queue/feedback/lifecycle algorithms."
+}

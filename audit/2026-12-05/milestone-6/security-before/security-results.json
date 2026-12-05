@@ -1,0 +1,252 @@
+{
+  "webhook_internal_0": {
+    "passed": false
+  },
+  "webhook_internal_1": {
+    "passed": false
+  },
+  "webhook_internal_2": {
+    "passed": true
+  },
+  "webhook_internal_3": {
+    "passed": false
+  },
+  "webhook_internal_4": {
+    "passed": false
+  },
+  "relay_secret_redacted": {
+    "passed": false
+  },
+  "invalid_timezone_rejected": {
+    "passed": false
+  },
+  "supervisor_environment_rejected": {
+    "passed": false
+  },
+  "remote_playlist_local_read_denied": {
+    "passed": false
+  },
+  "untrusted_forwarded_host_ignored": {
+    "passed": false
+  },
+  "folder_boundary_mix": {
+    "passed": false
+  },
+  "folder_boundary_a_b": {
+    "passed": false
+  },
+  "detached_station_identity_preserved": {
+    "passed": false
+  },
+  "foreign_station_identity_denied": {
+    "passed": true
+  },
+  "local_upload_traversal_denied": {
+    "passed": true
+  },
+  "local_upload_valid": {
+    "passed": true
+  },
+  "xaccel_segments_encoded": {
+    "passed": false
+  },
+  "xaccel_sibling_denied": {
+    "passed": false
+  },
+  "pls_literal_metadata": {
+    "passed": false
+  },
+  "reset_preserves_two_factor": {
+    "passed": false
+  },
+  "reset_does_not_complete_two_factor_login": {
+    "passed": false
+  },
+  "reset_password_succeeds": {
+    "passed": true
+  },
+  "reset_token_revoked": {
+    "passed": true
+  },
+  "trusted_proxy_chain_and_port": {
+    "passed": false
+  },
+  "shared_media_ondemand_station_eligibility": {
+    "passed": false
+  },
+  "invalid_cover_classified": {
+    "passed": false
+  },
+  "invalid_cover_marker_retained": {
+    "passed": false
+  },
+  "invalid_cover_not_requeued": {
+    "passed": false
+  },
+  "private_station_1": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "private_station_2": {
+    "passed": false,
+    "detail": {
+      "status": 200
+    }
+  },
+  "profile_secrets_hidden": {
+    "passed": false,
+    "detail": {
+      "status": 200
+    }
+  },
+  "view_profile_secrets_hidden": {
+    "passed": false,
+    "detail": {
+      "status": 200
+    }
+  },
+  "broadcast_profile_secrets_available": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "profile_sensitive_write_denied": {
+    "passed": false,
+    "detail": {
+      "status": 200
+    }
+  },
+  "profile_name_allowed": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "mount_sensitive_write_denied": {
+    "passed": false,
+    "detail": {
+      "status": 200
+    }
+  },
+  "mount_name_allowed": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "podcast_same": {
+    "passed": true,
+    "detail": {
+      "status": 200,
+      "before": 0,
+      "after": 1
+    }
+  },
+  "podcast_foreign": {
+    "passed": false,
+    "detail": {
+      "status": 200,
+      "before": 1,
+      "after": 2
+    }
+  },
+  "podcast_shared": {
+    "passed": true,
+    "detail": {
+      "status": 200,
+      "before": 2,
+      "after": 3
+    }
+  },
+  "relay_mutation_denied": {
+    "passed": false,
+    "detail": {
+      "status": 200
+    }
+  },
+  "waveform_own": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "waveform_foreign": {
+    "passed": false,
+    "detail": {
+      "status": 200
+    }
+  },
+  "sort_order_bounded": {
+    "passed": false,
+    "detail": {
+      "status": 404
+    }
+  },
+  "private_station_anonymous_denied": {
+    "passed": false,
+    "detail": {
+      "status": 404
+    }
+  },
+  "foreign_request_denied": {
+    "passed": false,
+    "detail": {
+      "status": 200
+    }
+  },
+  "timezone_input_denied": {
+    "passed": false,
+    "detail": {
+      "status": 200
+    }
+  },
+  "timezone_valid_allowed": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "streamer_invalid": {
+    "passed": false,
+    "detail": {
+      "status": 200,
+      "before": 0,
+      "after": 1
+    }
+  },
+  "streamer_valid": {
+    "passed": true,
+    "detail": {
+      "status": 200,
+      "before": 1,
+      "after": 2
+    }
+  },
+  "relay_admin_allowed": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "pagination_out_of_range_bounded": {
+    "passed": false,
+    "detail": {
+      "status": 404
+    }
+  },
+  "csv_formula_escaped": {
+    "passed": false,
+    "detail": {
+      "status": 200
+    }
+  },
+  "pls_line_injection_blocked": {
+    "passed": false,
+    "detail": {
+      "status": 200
+    }
+  }
+}

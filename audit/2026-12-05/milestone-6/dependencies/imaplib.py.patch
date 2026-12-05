@@ -1,0 +1,11 @@
+--- a/Lib/imaplib.py
++++ b/Lib/imaplib.py
+@@ -994,6 +994,8 @@
+             if arg is None: continue
+             if isinstance(arg, str):
+                 arg = bytes(arg, self._encoding)
++            if re.search(b'[\x00-\x1F\x7F]', arg):
++                raise ValueError('Control characters not allowed in commands')
+             data = data + b' ' + arg
+ 
+         literal = self.literal

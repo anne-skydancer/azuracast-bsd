@@ -1,0 +1,7 @@
+RUN ['gmake', '-j4']
+RUN ['gmake', '-C', 'lib', 'install', 'PREFIX=/home/anne/.cache/azuracast-qualification/application/milestone6/replay/profile/runtime/usr/local']
+RUN ['gmake', '-C', 'programs', 'install', 'PREFIX=/home/anne/.cache/azuracast-qualification/application/milestone6/replay/profile/runtime/usr/local']
+BUILT zstd 2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8
+PASS Python original injection reproduction, 66 denied control commands and two legitimate commands
+*** Zstandard CLI (64-bit) v1.6.0, by Yann Collet ***
+

@@ -1,0 +1,5 @@
+from pathlib import Path
+import subprocess,os,json
+r=Path('/repos/azuracast-bsd');c=Path.home()/'.cache/azuracast-qualification/application';d=c/'milestone6';s=d/'security';s.mkdir(exist_ok=True);env=dict(os.environ,COMPOSER_VENDOR_DIR=str(c/'milestone5e/vendor'),COMPOSER_HOME=str(s/'composer-home'),COMPOSER_CACHE_DIR=str(s/'composer-cache'))
+cmd=[d/'profile/bin/php',c/'runtime/usr/local/bin/composer.phar','audit','--locked','--format=json','--no-plugins'];x=subprocess.run(cmd,cwd=r,env=env,capture_output=True,text=True);(s/'composer-audit.json').write_text(x.stdout);(s/'composer-audit-stderr.txt').write_text(x.stderr);print('COMPOSER',x.returncode,flush=True)
+cmd=[c/'milestone5e/tools/bin/cargo-audit','audit','--db',s/'rustsec-db','--file',r/'engine/Cargo.lock','--deny','warnings','--json'];x=subprocess.run(cmd,cwd=r,capture_output=True,text=True);(s/'cargo-audit.json').write_text(x.stdout);(s/'cargo-audit-stderr.txt').write_text(x.stderr);print('CARGO',x.returncode,flush=True);assert x.returncode==0,x.stderr[:1000]

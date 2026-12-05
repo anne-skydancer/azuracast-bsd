@@ -1,0 +1,34 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/lifecycle-runs/lifecycle-z52lc6go
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000400
+
+PASS private_station_1
+FAIL private_station_2
+FAIL profile_secrets_hidden
+FAIL view_profile_secrets_hidden
+PASS broadcast_profile_secrets_available
+FAIL profile_sensitive_write_denied
+PASS profile_name_allowed
+FAIL mount_sensitive_write_denied
+PASS mount_name_allowed
+PASS podcast_same
+FAIL podcast_foreign
+PASS podcast_shared
+FAIL relay_mutation_denied
+PASS waveform_own
+FAIL waveform_foreign
+FAIL sort_order_bounded
+FAIL private_station_anonymous_denied
+FAIL foreign_request_denied
+FAIL timezone_input_denied
+PASS timezone_valid_allowed
+FAIL streamer_invalid
+PASS streamer_valid
+PASS relay_admin_allowed
+FAIL pagination_out_of_range_bounded
+FAIL csv_formula_escaped
+FAIL pls_line_injection_blocked
+REPRODUCED security boundary failures

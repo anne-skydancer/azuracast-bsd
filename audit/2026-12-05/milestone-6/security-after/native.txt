@@ -1,0 +1,39 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-fkl42rx6
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000100
+
+PASS private_station_1
+PASS private_station_2
+PASS profile_secrets_hidden
+PASS view_profile_secrets_hidden
+PASS broadcast_profile_secrets_available
+PASS profile_sensitive_write_denied
+PASS profile_name_allowed
+PASS mount_sensitive_write_denied
+PASS mount_name_allowed
+PASS podcast_same
+PASS podcast_foreign
+PASS podcast_shared
+PASS relay_mutation_denied
+PASS waveform_own
+PASS waveform_foreign
+PASS sort_order_bounded
+PASS private_station_anonymous_denied
+PASS foreign_request_denied
+PASS timezone_input_denied
+PASS timezone_valid_allowed
+PASS streamer_invalid
+PASS streamer_valid
+PASS streamer_unicode
+PASS relay_admin_allowed
+PASS pagination_out_of_range_bounded
+PASS csv_formula_escaped
+PASS pls_line_injection_blocked
+PASS local_policy_requires_admin
+PASS local_policy_admin_can_configure
+PASS public_internal_boundary_sftp_event
+PASS public_internal_boundary_sftp_auth
+PASS public_internal_boundary_engine

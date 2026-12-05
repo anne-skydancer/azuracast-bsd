@@ -1,0 +1,86 @@
+{
+    "webhook_internal_0": {
+        "passed": false
+    },
+    "webhook_internal_1": {
+        "passed": false
+    },
+    "webhook_internal_2": {
+        "passed": true
+    },
+    "webhook_internal_3": {
+        "passed": false
+    },
+    "webhook_internal_4": {
+        "passed": false
+    },
+    "relay_secret_redacted": {
+        "passed": false
+    },
+    "invalid_timezone_rejected": {
+        "passed": false
+    },
+    "supervisor_environment_rejected": {
+        "passed": false
+    },
+    "remote_playlist_local_read_denied": {
+        "passed": false
+    },
+    "untrusted_forwarded_host_ignored": {
+        "passed": false
+    },
+    "folder_boundary_mix": {
+        "passed": false
+    },
+    "folder_boundary_a_b": {
+        "passed": false
+    },
+    "detached_station_identity_preserved": {
+        "passed": false
+    },
+    "foreign_station_identity_denied": {
+        "passed": true
+    },
+    "local_upload_traversal_denied": {
+        "passed": true
+    },
+    "local_upload_valid": {
+        "passed": true
+    },
+    "xaccel_segments_encoded": {
+        "passed": false
+    },
+    "xaccel_sibling_denied": {
+        "passed": false
+    },
+    "pls_literal_metadata": {
+        "passed": false
+    },
+    "reset_preserves_two_factor": {
+        "passed": false
+    },
+    "reset_does_not_complete_two_factor_login": {
+        "passed": false
+    },
+    "reset_password_succeeds": {
+        "passed": true
+    },
+    "reset_token_revoked": {
+        "passed": true
+    },
+    "trusted_proxy_chain_and_port": {
+        "passed": false
+    },
+    "shared_media_ondemand_station_eligibility": {
+        "passed": false
+    },
+    "invalid_cover_classified": {
+        "passed": false
+    },
+    "invalid_cover_marker_retained": {
+        "passed": false
+    },
+    "invalid_cover_not_requeued": {
+        "passed": false
+    }
+}

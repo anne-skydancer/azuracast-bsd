@@ -1,0 +1,9 @@
+{
+  "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+  "uid": 1001,
+  "revision": "0cc86f7263e6b738f575a90ba83c4e538ec81ab0",
+  "dirty": " M tests/ApplicationBroadcast/broadcast.py\n M tests/ApplicationBroadcast/run.py\n M tests/ApplicationLifecycle/broadcast.py\n M tests/ApplicationLifecycle/build_icecast.py\n M tests/ApplicationLifecycle/faults.py\n M tests/ApplicationLifecycle/run.py\n M tests/ApplicationWorkflows/broadcast.py\n M tests/ApplicationWorkflows/run.py\n M tests/Consolidated/controls.py\n",
+  "binary_sha256": "f458d3941b76fd083dd568992b807afd3c85962ff006dc35f37715ef6832b224",
+  "cargo_lock_sha256": "6da9da3c2db8c607b8c8bc953e09e73bfc2b7a16a3cb12800835324106c258a3",
+  "scope": "Real native Rust/FFmpeg/Icecast/HLS clients; fixture HTTP callbacks, not PHP scheduler/authentication"
+}

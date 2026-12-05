@@ -1,0 +1,416 @@
+{
+  "as_of": "2026-12-05",
+  "native_source_revision": "1620b30a4f75c83414ab4c1372a900dc630feff9",
+  "pinned_release_preserved": "f8b98eb07aa218ab240b9021b7d4fd56c785deea",
+  "observed_upstream_main": "a948d5847021baa01abfd831dbc602f52228285b",
+  "scope": "All 17 supplied operational commits individually reviewed. Deferred missing features and API qualification are not marked repaired. No rebase or wholesale cherry-pick.",
+  "commits": [
+    {
+      "upstream_commit": "a948d5847021baa01abfd831dbc602f52228285b",
+      "upstream_url": "https://github.com/AzuraCast/AzuraCast/commit/a948d5847021baa01abfd831dbc602f52228285b",
+      "subject": "Fix issue #8748 - Fix station check failing after the entity manager is cleared (#8751)",
+      "paths": [
+        "backend/src/Entity/Repository/AbstractStationBasedRepository.php",
+        "tests/Functional/Api_Stations_FilesBatchCest.php"
+      ],
+      "disposition": "Compare persisted station identifiers after entity-manager clear; retain foreign-station rejection.",
+      "status": "REPAIRED_TARGETED_TESTED",
+      "native_source": {
+        "path": "backend/src/Entity/Repository/AbstractStationBasedRepository.php",
+        "sha256": "abe7f3ea8c6de241d822ac16785f68c47f941e78d09b98f1841b35d14e97c7d8"
+      },
+      "evidence": [
+        "detached_station_identity_preserved",
+        "foreign_station_identity_denied"
+      ]
+    },
+    {
+      "upstream_commit": "29077f610ef1721478f1c5759aaa920cc54de084",
+      "upstream_url": "https://github.com/AzuraCast/AzuraCast/commit/29077f610ef1721478f1c5759aaa920cc54de084",
+      "subject": "Fix issue #8328 - Fix out-of-range page errors when searching paginated tables (#8744)",
+      "paths": [
+        "backend/src/Paginator.php",
+        "frontend/components/Common/DataTable.vue"
+      ],
+      "disposition": "Return bounded empty results for out-of-range pages; preserve pagination links without a 500. Frontend search debounce redesign is not required for backend safety.",
+      "status": "REPAIRED_TARGETED_TESTED",
+      "native_source": {
+        "path": "backend/src/Paginator.php",
+        "sha256": "27f49a4a5a43b4775c6ad1000c85e88215603433576f516c78f44e0b05cdb3b9"
+      },
+      "evidence": [
+        "pagination_out_of_range_bounded"
+      ]
+    },
+    {
+      "upstream_commit": "62f99b855d4ec7ccbdc497072cf187219a3b3cdd",
+      "upstream_url": "https://github.com/AzuraCast/AzuraCast/commit/62f99b855d4ec7ccbdc497072cf187219a3b3cdd",
+      "subject": "Fix merged group members with \"play full cycle\" setting never advancind the groups slots (#8743)",
+      "paths": [
+        "backend/src/Entity/StationPlaylistGroup.php",
+        "backend/src/Radio/AutoDJ/QueueBuilder.php",
+        "frontend/components/Stations/Playlists/PlaylistGroupingTab.vue",
+        "frontend/entities/StationPlaylist.ts",
+        "tests/Unit/StationPlaylistGroupTest.php",
+        "tests/_data/autodj/queuing/group-member-play-full-cycle-merged.dump.json",
+        "tests/_data/autodj/queuing/group-member-play-full-cycle-merged.scenario.json",
+        "tests/_data/autodj/queuing/group-merge-play-full-cycle-merged.dump.json",
+        "tests/_data/autodj/queuing/group-merge-play-full-cycle-merged.scenario.json",
+        "tests/_data/autodj/requests/request-group-slot-consumed-merged-member.dump.json",
+        "tests/_data/autodj/requests/request-group-slot-consumed-merged-member.scenario.json"
+      ],
+      "disposition": "Native fork has no StationPlaylistGroup entity or grouped-slot queue algorithm. This upstream merged/full-cycle repair cannot be transplanted into an absent feature. Product grouping parity remains M12 work after the backend study; preserve accepted existing rotation.",
+      "status": "MISSING_GROUP_FEATURE_DEFERRED",
+      "native_source": {
+        "path": "backend/src/Radio/AutoDJ/QueueBuilder.php",
+        "sha256": "54159f0653b41c91d7f53a5d11609dea2ef8e5f868dfee3eead0b3b070df37dc"
+      },
+      "evidence": [
+        "Repository absence review",
+        "accepted M5C rotation controls"
+      ]
+    },
+    {
+      "upstream_commit": "5a5c63cacb355fd41a52a9e00a0de6cc2609a363",
+      "upstream_url": "https://github.com/AzuraCast/AzuraCast/commit/5a5c63cacb355fd41a52a9e00a0de6cc2609a363",
+      "subject": "Fix issue #8585 - Re-add station status api endpoint parameters \"stationHasStarted\" & \"stationNeedsRestart\" (#8736)",
+      "paths": [
+        "backend/src/Controller/Api/Stations/ProfileAction.php",
+        "backend/src/Controller/Api/Stations/ServicesController.php",
+        "backend/src/Entity/Api/StationServiceStatus.php",
+        "frontend/components/Stations/Profile/useProfileQuery.ts",
+        "frontend/entities/ApiInterfaces.ts",
+        "tests/Functional/Api_StationsCest.php",
+        "web/static/openapi.yml"
+      ],
+      "disposition": "Native status DTO exposes backend/frontend running and backendReady, with accepted readiness semantics. Upstream stationHasStarted/stationNeedsRestart fields are absent. Preserve current state correctness; define compatible public status contract before backend-dependent API work.",
+      "status": "API_COMPATIBILITY_GAP_DEFERRED",
+      "native_source": {
+        "path": "backend/src/Entity/Api/StationServiceStatus.php",
+        "sha256": "a9d35e07ace697c03121de6467a6508212891003c842780ccb8b5c5cb1314aaf"
+      },
+      "evidence": [
+        "Accepted M5D status evidence",
+        "5d-native.txt"
+      ]
+    },
+    {
+      "upstream_commit": "1ed2b36621d7e9142d26e6f4eb984c69343fe22c",
+      "upstream_url": "https://github.com/AzuraCast/AzuraCast/commit/1ed2b36621d7e9142d26e6f4eb984c69343fe22c",
+      "subject": "Fix issue #8734 - Fix 500s from X-Forwarded-* headers with ports or proxy chains (#8735)",
+      "paths": [
+        "backend/src/Middleware/ApplyXForwarded.php",
+        "tests/Unit/ApplyXForwardedTest.php"
+      ],
+      "disposition": "Handle forwarded chains/ports only from explicitly trusted peers; ignore malformed values. Extends upstream parsing with a trust boundary.",
+      "status": "REPAIRED_TARGETED_TESTED",
+      "native_source": {
+        "path": "backend/src/Middleware/ApplyXForwarded.php",
+        "sha256": "e3f9f580307c4a08e9500bdefae9603359c0ca96bdc7e656f1f92700f42c2bc1"
+      },
+      "evidence": [
+        "untrusted_forwarded_host_ignored",
+        "trusted_proxy_chain_and_port"
+      ]
+    },
+    {
+      "upstream_commit": "1d7a4602d0743d4e6599a9871e771824999267f0",
+      "upstream_url": "https://github.com/AzuraCast/AzuraCast/commit/1d7a4602d0743d4e6599a9871e771824999267f0",
+      "subject": "Extend redacted log passwords to include remote relay credentials.",
+      "paths": [
+        "backend/src/Entity/Station.php"
+      ],
+      "disposition": "Include remote source/admin passwords in station log redaction.",
+      "status": "REPAIRED_TARGETED_TESTED",
+      "native_source": {
+        "path": "backend/src/Entity/Station.php",
+        "sha256": "e8d57d63575fd17256f97734b15cdcb1ed333aae9d88de1f961e84a2ca263fd6"
+      },
+      "evidence": [
+        "relay_secret_redacted"
+      ]
+    },
+    {
+      "upstream_commit": "fe08381475594f5244b89d54276bf1ab93823deb",
+      "upstream_url": "https://github.com/AzuraCast/AzuraCast/commit/fe08381475594f5244b89d54276bf1ab93823deb",
+      "subject": "Avoid directly writing `intro_path` in mounts.",
+      "paths": [
+        "backend/src/Controller/Api/Stations/MountsController.php"
+      ],
+      "disposition": "Reject direct intro_path writes through mount CRUD; retain the dedicated intro upload workflow.",
+      "status": "REPAIRED_TARGETED_TESTED",
+      "native_source": {
+        "path": "backend/src/Controller/Api/Stations/MountsController.php",
+        "sha256": "593db661307e6aff724d58184d309caadecfd97feb79654368d66341818973d4"
+      },
+      "evidence": [
+        "mount_sensitive_write_denied",
+        "mount_name_allowed"
+      ]
+    },
+    {
+      "upstream_commit": "66d4d695240d81dba68180129be4c1a4f4f97e81",
+      "upstream_url": "https://github.com/AzuraCast/AzuraCast/commit/66d4d695240d81dba68180129be4c1a4f4f97e81",
+      "subject": "Narrow the \"custom config\" part of Mount Points to only be manageable by users with \"Manage Broadcasting\" permissions.",
+      "paths": [
+        "CHANGELOG.md",
+        "backend/src/Controller/Api/AbstractApiCrudController.php",
+        "backend/src/Controller/Api/Stations/AbstractStationApiCrudController.php",
+        "backend/src/Controller/Api/Stations/MountsController.php",
+        "backend/src/Controller/Api/Stations/ProfileEditController.php",
+        "backend/src/Entity/StationMount.php",
+        "frontend/components/Stations/Mounts/EditModal.vue"
+      ],
+      "disposition": "Restrict raw mount/frontend configuration and sensitive profile configuration to Broadcasting authority without introducing new generic CRUD architecture.",
+      "status": "REPAIRED_TARGETED_TESTED",
+      "native_source": {
+        "path": "backend/src/Controller/Api/Stations/ProfileEditController.php",
+        "sha256": "138b2af9596af349178a4e85d69a55274310dd96b885e8a397946b52fb2b5dd5"
+      },
+      "evidence": [
+        "profile_sensitive_write_denied",
+        "mount_sensitive_write_denied"
+      ]
+    },
+    {
+      "upstream_commit": "22c65d3b4ab1512ff6f0d6a2a1cc7c48849aab18",
+      "upstream_url": "https://github.com/AzuraCast/AzuraCast/commit/22c65d3b4ab1512ff6f0d6a2a1cc7c48849aab18",
+      "subject": "Prevent users with only the \"Administer API Keys\" permission from making a higher-privileged API key.",
+      "paths": [
+        "backend/src/Controller/Api/Admin/ApiKeysController.php"
+      ],
+      "disposition": "Retain superadmin key issuance guard and proper missing-user error.",
+      "status": "ACCEPTED_M5E_REPAIR_RETAINED",
+      "native_source": {
+        "path": "backend/src/Controller/Api/Admin/ApiKeysController.php",
+        "sha256": "bfc55b63ed39516ac475df5c2fb8d7aaa702c74f9843660f81be67ea7dd551ca"
+      },
+      "evidence": [
+        "api-key-regression-native.txt"
+      ]
+    },
+    {
+      "upstream_commit": "62d8e12287d4b68c3cc282bd6ac95e7095b514ad",
+      "upstream_url": "https://github.com/AzuraCast/AzuraCast/commit/62d8e12287d4b68c3cc282bd6ac95e7095b514ad",
+      "subject": "Ensure podcasts can only be based on playlists of stations that use the same storage location ID.",
+      "paths": [
+        "backend/src/Controller/Api/Stations/PodcastsController.php"
+      ],
+      "disposition": "Permit podcast playlist associations only for stations explicitly sharing podcast storage.",
+      "status": "REPAIRED_TARGETED_TESTED",
+      "native_source": {
+        "path": "backend/src/Controller/Api/Stations/PodcastsController.php",
+        "sha256": "f2b4207dc7bbb54e92c3b788a353de888833879da29658745fec60ed0d1cdb99"
+      },
+      "evidence": [
+        "podcast_same",
+        "podcast_foreign",
+        "podcast_shared"
+      ]
+    },
+    {
+      "upstream_commit": "bd7c6acf94ab3efd6958208632fe475a497158c4",
+      "upstream_url": "https://github.com/AzuraCast/AzuraCast/commit/bd7c6acf94ab3efd6958208632fe475a497158c4",
+      "subject": "Fix issue #8724 - Fix folder delete/rename/move also changing folders with similar names (#8731)",
+      "paths": [
+        "CHANGELOG.md",
+        "backend/config/services.php",
+        "backend/src/Console/Command/Media/AbstractBatchMediaCommand.php",
+        "backend/src/Console/Command/Media/ClearComputedAutoCueCommand.php",
+        "backend/src/Console/Command/Media/ClearExtraMetadataCommand.php",
+        "backend/src/Console/Command/Media/ReprocessCommand.php",
+        "backend/src/Controller/Api/Stations/Files/BatchAction.php",
+        "backend/src/Controller/Api/Stations/Files/FlowUploadAction.php",
+        "backend/src/Controller/Api/Stations/Files/ListAction.php",
+        "backend/src/Controller/Api/Stations/Files/RenameAction.php",
+        "backend/src/Controller/Api/Stations/FilesController.php",
+        "backend/src/Controller/Api/Stations/Playlists/PutApplyToAction.php",
+        "backend/src/Doctrine/Repository.php",
+        "backend/src/Entity/Api/UploadFile.php",
+        "backend/src/Entity/Repository/StationMediaRepository.php",
+        "backend/src/Entity/Repository/StationPlaylistFolderRepository.php",
+        "backend/src/Media/BatchUtilities.php",
+        "backend/src/Utilities/File.php",
+        "tests/Functional/Api_Stations_FilesFolderLinksCest.php",
+        "tests/Functional/Api_Stations_FilesPathNormalizationCest.php",
+        "tests/Functional/CheckFolderPlaylistsTaskCest.php",
+        "tests/Functional/LiquidsoapComputedAutoCueCest.php",
+        "tests/Functional/StationFilesCestAbstract.php",
+        "tests/_bootstrap.php"
+      ],
+      "disposition": "Folder operations use exact directory or escaped child prefix, including literal underscore/percent/exclamation characters; sibling directories are untouched. Existing normalized filesystem IO is retained.",
+      "status": "REPAIRED_TARGETED_TESTED",
+      "native_source": {
+        "path": "backend/src/Media/BatchUtilities.php",
+        "sha256": "1fe51320735e7dfc186beb7dff6a9626399908999cc6d1c81404d0b13db0693c"
+      },
+      "evidence": [
+        "folder_boundary_mix",
+        "folder_boundary_a_b",
+        "local_upload_traversal_denied"
+      ]
+    },
+    {
+      "upstream_commit": "c86eea6dac833ff6a2a1bce518357fc40772b18b",
+      "upstream_url": "https://github.com/AzuraCast/AzuraCast/commit/c86eea6dac833ff6a2a1bce518357fc40772b18b",
+      "subject": "Fix issue #8716 - Fix media & backup downloads failing for paths with special characters (#8733)",
+      "paths": [
+        "CHANGELOG.md",
+        "backend/src/Nginx/CustomUrls.php",
+        "tests/Unit/NginxCustomUrlsTest.php"
+      ],
+      "disposition": "X-Accel paths encode individual segments and match directory boundaries, preventing percent re-interpretation and sibling-prefix routing. Native configured-root routing remains installation qualification work.",
+      "status": "REPAIRED_TARGETED_TESTED",
+      "native_source": {
+        "path": "backend/src/Nginx/CustomUrls.php",
+        "sha256": "e94b851eb8bfe2d3298c92ab2f1913ae9d2455c2da006b61c3b8de3df07f36ca"
+      },
+      "evidence": [
+        "xaccel_segments_encoded",
+        "xaccel_sibling_denied"
+      ]
+    },
+    {
+      "upstream_commit": "871cfbf1aabc62bf03b7c6ec221206e4b7ececdc",
+      "upstream_url": "https://github.com/AzuraCast/AzuraCast/commit/871cfbf1aabc62bf03b7c6ec221206e4b7ececdc",
+      "subject": "Prevent special characters in streamer usernames.",
+      "paths": [
+        "CHANGELOG.md",
+        "backend/src/Entity/StationStreamer.php"
+      ],
+      "disposition": "Reject path separators/control characters/dot paths at the streamer entity boundary while preserving printable Unicode and spaces. Native recording remains a separate missing feature.",
+      "status": "REPAIRED_TARGETED_TESTED",
+      "native_source": {
+        "path": "backend/src/Entity/StationStreamer.php",
+        "sha256": "251958928825eb056814e4c117c1c1b4d96bad84090bf3ca4c09a417a9b0b311"
+      },
+      "evidence": [
+        "streamer_invalid",
+        "streamer_valid",
+        "streamer_unicode"
+      ]
+    },
+    {
+      "upstream_commit": "e2276164663533ea9dd199e6e699500a9e7cc1db",
+      "upstream_url": "https://github.com/AzuraCast/AzuraCast/commit/e2276164663533ea9dd199e6e699500a9e7cc1db",
+      "subject": "Prevent newlines in Liquidsoap annotations (to avoid downstream vulnerabilities).",
+      "paths": [
+        "CHANGELOG.md",
+        "backend/src/Event/Radio/AnnotateNextSong.php"
+      ],
+      "disposition": "Liquidsoap request annotations are not executed. Native annotation parsing/local file resolution and direct encoder argument APIs remain unchanged accepted controls. No shell protocol is introduced.",
+      "status": "REMOVED_RUNTIME_REVIEWED",
+      "native_source": {
+        "path": "backend/src/Event/Radio/AnnotateNextSong.php",
+        "sha256": "e4cbd7dc2345255dbcfd6fac5b60ee45ae1e3cf87228ae6adf606762b57f3114"
+      },
+      "evidence": [
+        "Accepted engine/parser/process controls",
+        "engine/src unchanged"
+      ]
+    },
+    {
+      "upstream_commit": "df1acf6fc191bb257b6b164b3e62cef7e26335c0",
+      "upstream_url": "https://github.com/AzuraCast/AzuraCast/commit/df1acf6fc191bb257b6b164b3e62cef7e26335c0",
+      "subject": "Fix/invalid cover art worker crash (#8730)",
+      "paths": [
+        "backend/src/Entity/Repository/StationMediaRepository.php",
+        "backend/src/Entity/Repository/UnprocessableMediaRepository.php",
+        "backend/src/Media/MediaProcessor.php",
+        "backend/src/Sync/Task/CheckMediaTask.php",
+        "tests/Unit/MediaProcessorCoverArtTest.php"
+      ],
+      "disposition": "Undecodable cover art is classified as unprocessable, marked persistently, and not rescheduled until changed. Successful processing clears the marker. Raw exception argument traces are not logged. Storage availability guards are preserved.",
+      "status": "REPAIRED_TARGETED_TESTED",
+      "native_source": {
+        "path": "backend/src/Media/MediaProcessor.php",
+        "sha256": "4a48f77fecc8e327e5b6ec71aad207dfdc69f798826840a81c2f30d0fcb5d11d"
+      },
+      "evidence": [
+        "invalid_cover_classified",
+        "invalid_cover_marker_retained",
+        "invalid_cover_not_requeued"
+      ]
+    },
+    {
+      "upstream_commit": "37050c4f1b702c045c9036d9b17aaae70656c267",
+      "upstream_url": "https://github.com/AzuraCast/AzuraCast/commit/37050c4f1b702c045c9036d9b17aaae70656c267",
+      "subject": "Adjustments for playlists, groups & requests docs rework (#8722)",
+      "paths": [
+        "backend/src/Controller/Api/Stations/Playlists/ReshuffleAction.php",
+        "backend/src/Controller/Api/Stations/PlaylistsController.php",
+        "backend/src/Controller/Api/Traits/HasScheduleDisplay.php",
+        "backend/src/Entity/Repository/StationScheduleRepository.php",
+        "backend/src/Radio/AutoDJ/Scheduler.php",
+        "backend/src/Radio/Backend/Liquidsoap/PlaylistFileWriter.php",
+        "backend/src/Tests/AutoDJ/DumpLoader.php",
+        "frontend/components/Admin/Stations/Form/RequestsForm.vue",
+        "frontend/components/Stations/Playlists.vue",
+        "frontend/components/Stations/Playlists/Form/BasicInfo.vue",
+        "frontend/components/Stations/Playlists/Form/ScheduleRow.vue",
+        "tests/Unit/AutoDJ/PlaylistGroupScheduleCoverageTest.php",
+        "tests/Unit/AutoDJ/ScheduleWindowsTest.php",
+        "tests/_data/autodj/README.md",
+        "tests/_data/autodj/doc-examples/ad-break-every-5-songs.dump.json",
+        "tests/_data/autodj/doc-examples/ad-break-every-5-songs.scenario.json",
+        "tests/_data/autodj/doc-examples/basic-clockwheel.dump.json",
+        "tests/_data/autodj/doc-examples/basic-clockwheel.scenario.json",
+        "tests/_data/autodj/doc-examples/nightly-show.dump.json",
+        "tests/_data/autodj/doc-examples/nightly-show.scenario.json",
+        "tests/_data/autodj/doc-examples/request-slot.dump.json",
+        "tests/_data/autodj/doc-examples/request-slot.scenario.json",
+        "tests/_data/autodj/doc-examples/rotating-genres.dump.json",
+        "tests/_data/autodj/doc-examples/rotating-genres.scenario.json",
+        "tests/_data/autodj/doc-examples/top-of-the-hour.dump.json",
+        "tests/_data/autodj/doc-examples/top-of-the-hour.scenario.json",
+        "tests/_data/autodj/doc-examples/two-songs-then-jingle.dump.json",
+        "tests/_data/autodj/doc-examples/two-songs-then-jingle.scenario.json",
+        "tests/_data/autodj/doc-examples/weekend-clock.dump.json",
+        "tests/_data/autodj/doc-examples/weekend-clock.scenario.json",
+        "web/static/openapi.yml"
+      ],
+      "disposition": "Scheduling/group documentation rework includes structures absent from this native fork. Retain the accepted native scheduler calendar, DST, requests and eligibility behavior; do not copy grouped PHP assumptions before the backend decision. Missing group features belong in feature completion.",
+      "status": "NATIVE_DIFFERENCE_REVIEWED_DEFERRED",
+      "native_source": {
+        "path": "backend/src/Radio/AutoDJ/Scheduler.php",
+        "sha256": "e0893a9b8a44680f9c27365b1810ac3a3d1929527661dbc8bd09a090618b51c3"
+      },
+      "evidence": [
+        "Accepted M5C 58 calendar/rotation checks per mode",
+        "5c logs"
+      ]
+    },
+    {
+      "upstream_commit": "a39ee03259517a1e82c1b7d1a36540e709707e10",
+      "upstream_url": "https://github.com/AzuraCast/AzuraCast/commit/a39ee03259517a1e82c1b7d1a36540e709707e10",
+      "subject": "Fix issue #8698 - Keep a group member's turn when it can't avoid duplicates (#8728)",
+      "paths": [
+        "backend/src/Controller/Api/Stations/PlaylistsController.php",
+        "backend/src/Entity/Api/StationPlaylistParentGroup.php",
+        "backend/src/Radio/AutoDJ/QueueBuilder.php",
+        "frontend/components/Stations/Playlists/EditModal.vue",
+        "frontend/components/Stations/Playlists/Form/BasicInfo.vue",
+        "frontend/components/Stations/Playlists/Form/PlaylistLinkListTab.vue",
+        "frontend/entities/ApiInterfaces.ts",
+        "frontend/entities/StationPlaylist.ts",
+        "tests/Functional/Api_Stations_PlaylistsCest.php",
+        "tests/_data/autodj/queuing/group-member-avoid-duplicates-fallback-random.dump.json",
+        "tests/_data/autodj/queuing/group-member-avoid-duplicates-fallback-random.scenario.json",
+        "tests/_data/autodj/queuing/group-merge-member-avoid-duplicates-fallback.dump.json",
+        "tests/_data/autodj/queuing/group-merge-member-avoid-duplicates-fallback.scenario.json",
+        "tests/_data/autodj/queuing/group-merge-skipped-tail-new-cycle.scenario.json",
+        "web/static/openapi.yml"
+      ],
+      "disposition": "Grouped-member duplicate-slot behavior has no native group-slot counterpart. Preserve qualified ordinary duplicate prevention and record grouped-playlist parity as missing functionality.",
+      "status": "MISSING_GROUP_FEATURE_DEFERRED",
+      "native_source": {
+        "path": "backend/src/Radio/AutoDJ/QueueBuilder.php",
+        "sha256": "54159f0653b41c91d7f53a5d11609dea2ef8e5f868dfee3eead0b3b070df37dc"
+      },
+      "evidence": [
+        "Repository absence review",
+        "accepted M5C eligibility/rotation evidence"
+      ]
+    }
+  ]
+}

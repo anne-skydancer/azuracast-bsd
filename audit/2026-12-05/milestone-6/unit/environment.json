@@ -1,0 +1,9 @@
+{
+  "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+  "uid": 1001,
+  "port": 41417,
+  "head": "0cc86f7263e6b738f575a90ba83c4e538ec81ab0",
+  "dirty": " M tests/ApplicationBroadcast/broadcast.py\n M tests/ApplicationBroadcast/run.py\n M tests/ApplicationLifecycle/broadcast.py\n M tests/ApplicationLifecycle/build_icecast.py\n M tests/ApplicationLifecycle/faults.py\n M tests/ApplicationLifecycle/run.py\n M tests/ApplicationWorkflows/broadcast.py\n M tests/ApplicationWorkflows/run.py\n M tests/Consolidated/controls.py\n",
+  "server_exit": 0,
+  "scope": "socket-only disposable PostgreSQL; non-superuser application role; no production services"
+}

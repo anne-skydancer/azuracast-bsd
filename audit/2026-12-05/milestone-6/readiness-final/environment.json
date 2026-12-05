@@ -1,0 +1,9 @@
+{
+  "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+  "uid": 1001,
+  "port": 64539,
+  "head": "360f91cdeb9b520e49274c1a088b3a44d5961913",
+  "dirty": " M tests/Broadcast/.gitignore\n?? audit/2026-12-05/\n?? tests/SecurityParity/run_readiness.py\n",
+  "server_exit": 0,
+  "scope": "socket-only disposable PostgreSQL; non-superuser application role; no production services"
+}

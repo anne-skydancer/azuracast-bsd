@@ -1,0 +1,226 @@
+{
+  "final_implementation_revision": "360f91cdeb9b520e49274c1a088b3a44d5961913",
+  "consolidated_controls": [
+    {
+      "name": "m4",
+      "command": [
+        "python3.12",
+        "tests/ApplicationLifecycle/run_m4_control.py",
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile",
+        "--engine",
+        "/repos/azuracast-bsd/engine/target/release/azuracast-engine",
+        "--icecast",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast"
+      ],
+      "started": 1796435536.9662445,
+      "duration_seconds": 73.90879654884338,
+      "exit": 0,
+      "source_revision": "0cc86f7263e6b738f575a90ba83c4e538ec81ab0",
+      "private_path_adaptation": "private-control-adaptation.json"
+    },
+    {
+      "name": "5b",
+      "command": [
+        "python3.12",
+        "tests/ApplicationLifecycle/run_application_control.py",
+        "5b",
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+        "--engine",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/engine-target/release/azuracast-engine",
+        "--vendor",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php"
+      ],
+      "started": 1796435610.8770788,
+      "duration_seconds": 61.548622369766235,
+      "exit": 0,
+      "source_revision": "0cc86f7263e6b738f575a90ba83c4e538ec81ab0",
+      "private_path_adaptation": "private-control-adaptation.json"
+    },
+    {
+      "name": "5c-sequential",
+      "command": [
+        "python3.12",
+        "tests/ApplicationLifecycle/run_application_control.py",
+        "5c",
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+        "--engine",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/engine-target/release/azuracast-engine",
+        "--vendor",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+        "--order",
+        "sequential"
+      ],
+      "started": 1796435672.4274185,
+      "duration_seconds": 111.16163468360901,
+      "exit": 0,
+      "source_revision": "0cc86f7263e6b738f575a90ba83c4e538ec81ab0",
+      "private_path_adaptation": "private-control-adaptation.json"
+    },
+    {
+      "name": "5c-shuffle",
+      "command": [
+        "python3.12",
+        "tests/ApplicationLifecycle/run_application_control.py",
+        "5c",
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+        "--engine",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/engine-target/release/azuracast-engine",
+        "--vendor",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+        "--order",
+        "shuffle"
+      ],
+      "started": 1796435783.5906518,
+      "duration_seconds": 111.18575668334961,
+      "exit": 0,
+      "source_revision": "0cc86f7263e6b738f575a90ba83c4e538ec81ab0",
+      "private_path_adaptation": "private-control-adaptation.json"
+    },
+    {
+      "name": "5c-random",
+      "command": [
+        "python3.12",
+        "tests/ApplicationLifecycle/run_application_control.py",
+        "5c",
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+        "--engine",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/engine-target/release/azuracast-engine",
+        "--vendor",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+        "--order",
+        "random"
+      ],
+      "started": 1796435894.7779884,
+      "duration_seconds": 111.00012063980103,
+      "exit": 0,
+      "source_revision": "0cc86f7263e6b738f575a90ba83c4e538ec81ab0",
+      "private_path_adaptation": "private-control-adaptation.json"
+    },
+    {
+      "name": "5d",
+      "command": [
+        "python3.12",
+        "tests/ApplicationLifecycle/run.py",
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+        "--scenario",
+        "faults",
+        "--engine",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/engine-target/release/azuracast-engine",
+        "--icecast",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast",
+        "--vendor",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php"
+      ],
+      "started": 1796436005.7797897,
+      "duration_seconds": 223.04850959777832,
+      "exit": 0,
+      "source_revision": "0cc86f7263e6b738f575a90ba83c4e538ec81ab0",
+      "private_path_adaptation": "private-control-adaptation.json"
+    },
+    {
+      "name": "unit",
+      "command": [
+        "python3.12",
+        "tests/Consolidated/run_codeception.py",
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+        "--engine",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/engine-target/release/azuracast-engine",
+        "--vendor",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+        "--suite",
+        "unit"
+      ],
+      "started": 1796436228.8302827,
+      "duration_seconds": 0.8118686676025391,
+      "exit": 0,
+      "source_revision": "0cc86f7263e6b738f575a90ba83c4e538ec81ab0",
+      "private_path_adaptation": "private-control-adaptation.json"
+    },
+    {
+      "name": "readiness",
+      "command": [
+        "python3.12",
+        "tests/Consolidated/run_readiness.py",
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+        "--engine",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/engine-target/release/azuracast-engine",
+        "--vendor",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php"
+      ],
+      "started": 1796436229.6439579,
+      "duration_seconds": 1.4020814895629883,
+      "exit": 1,
+      "source_revision": "0cc86f7263e6b738f575a90ba83c4e538ec81ab0",
+      "private_path_adaptation": "private-control-adaptation.json"
+    }
+  ],
+  "readiness_initial_failure": "Private profile prefix exceeded AF_UNIX limit; retained failure, short-private-socket wrapper re-runs unchanged assertions.",
+  "controls": {
+    "m4": {
+      "private_run": "run-20261205-015217",
+      "passed": true,
+      "counts": {
+        "assertions": 16
+      },
+      "decoded_audio_archives": 12
+    },
+    "5b": {
+      "private_run": "slice-uv5sl3ok",
+      "passed": true,
+      "counts": {},
+      "decoded_audio_archives": 1
+    },
+    "5c-sequential": {
+      "private_run": "workflow-56m97cpj",
+      "passed": true,
+      "counts": {
+        "matrix": 58,
+        "workflow": 38
+      },
+      "decoded_audio_archives": 1
+    },
+    "5c-shuffle": {
+      "private_run": "workflow-z7_nys4t",
+      "passed": true,
+      "counts": {
+        "matrix": 58,
+        "workflow": 38
+      },
+      "decoded_audio_archives": 1
+    },
+    "5c-random": {
+      "private_run": "workflow-51zyk78_",
+      "passed": true,
+      "counts": {
+        "matrix": 58,
+        "workflow": 38
+      },
+      "decoded_audio_archives": 1
+    },
+    "5d": {
+      "private_run": "lifecycle-ujy25_yw",
+      "passed": true,
+      "counts": {
+        "assertions": 67
+      },
+      "decoded_audio_archives": 4
+    }
+  },
+  "extended_endurance_started": false,
+  "backend_rewrite_started": false,
+  "focused_security_checks": 61,
+  "final_harness_revision": "1620b30a4f75c83414ab4c1372a900dc630feff9",
+  "external_transport_checks": 17,
+  "storage_safeguards": 19,
+  "api_key_regression_checks": 5,
+  "legacy_unit_tests": 7,
+  "legacy_unit_assertions": 22,
+  "advisory_records_reviewed": 38,
+  "operational_commits_reviewed": 17,
+  "advisory_insufficient_detail_count": 1,
+  "native_feed_raw_python_matches": 2,
+  "native_python_matches_disposition": "Source-backported and targeted-tested; version matches retained visibly",
+  "composer_refreshed_advisories": 0,
+  "cargo_refreshed_advisories": 0,
+  "cargo_refreshed_warnings": 0
+}

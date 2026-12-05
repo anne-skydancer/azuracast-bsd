@@ -1,0 +1,8 @@
+{
+  "requests": [
+    "/ok",
+    "/redirect"
+  ],
+  "unauthorized_requests": 0,
+  "redirect_target_requests": 0
+}

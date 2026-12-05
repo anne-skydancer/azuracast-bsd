@@ -1,0 +1,14 @@
+Codeception PHP Testing Framework v5.3.5 https://stand-with-ukraine.pp.ua
+
+Unit Tests (7) -----------------------------------------------------------------
+- DuplicatePreventionTest: Distinct tracks✔ DuplicatePreventionTest: Distinct tracks (0.00s)
+- ListenerIntervalTest: Listener intervals✔ ListenerIntervalTest: Listener intervals (0.01s)
+- StationPlaylistTest: Scheduled playlist✔ StationPlaylistTest: Scheduled playlist (0.01s)
+- StationPlaylistTest: Once per x minutes playlist✔ StationPlaylistTest: Once per x minutes playlist (0.00s)
+- StationPlaylistTest: Once per hour playlist✔ StationPlaylistTest: Once per hour playlist (0.00s)
+- UtilitiesTest: Utilities✔ UtilitiesTest: Utilities (0.00s)
+- XmlTest: Xml✔ XmlTest: Xml (0.00s)
+--------------------------------------------------------------------------------
+Time: 00:00.045, Memory: 24.00 MB
+
+OK (7 tests, 22 assertions)

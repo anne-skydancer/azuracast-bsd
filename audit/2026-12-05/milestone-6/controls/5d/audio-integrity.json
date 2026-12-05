@@ -1,0 +1,42 @@
+[
+  {
+    "file": "a-hls-decoded.flac",
+    "sample_rate": 8000,
+    "channels": 1,
+    "original_format": "s16le",
+    "samples": 1398013,
+    "pcm_sha256": "e087854200106f31b36df6e9f65546550847701c75e9ae9a34c212ec72dda11f",
+    "archive_sha256": "211dac0006a5cd3464edd2da38bc98218b3872845728182731f62c480e7a6c9c",
+    "lossless_round_trip_verified": true
+  },
+  {
+    "file": "a-mp3-decoded.flac",
+    "sample_rate": 8000,
+    "channels": 1,
+    "original_format": "s16le",
+    "samples": 1299227,
+    "pcm_sha256": "1d1b3f2f2daa386b178bd61c2a8a96c2b571f24923e05a0cd3877c44e2787a79",
+    "archive_sha256": "07eb6b6c4061d6902582825efc2f93354a4f01af948dfa793f7530b8f211c54c",
+    "lossless_round_trip_verified": true
+  },
+  {
+    "file": "b-hls-decoded.flac",
+    "sample_rate": 8000,
+    "channels": 1,
+    "original_format": "s16le",
+    "samples": 1375906,
+    "pcm_sha256": "bfdd03cf5031c2cc1ad78ad11d55d45bd206da233ae403c646bc01b605bb9249",
+    "archive_sha256": "9d187349fb30a18be6de927bf5daf36ec69153e4644dffde72b90666248be545",
+    "lossless_round_trip_verified": true
+  },
+  {
+    "file": "b-mp3-decoded.flac",
+    "sample_rate": 8000,
+    "channels": 1,
+    "original_format": "s16le",
+    "samples": 1415419,
+    "pcm_sha256": "e5bf7d8f4d3f8e93d52fea2a1d6a98af576c66e657689ec9dadf315616071a86",
+    "archive_sha256": "8c08a3caefd1a2f0fc9dde24238a0387f22b0812b115d487a1254cf0b1145182",
+    "lossless_round_trip_verified": true
+  }
+]

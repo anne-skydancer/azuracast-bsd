@@ -1,0 +1,293 @@
+{
+  "webhook_internal_0": {
+    "passed": true
+  },
+  "webhook_internal_1": {
+    "passed": true
+  },
+  "webhook_internal_2": {
+    "passed": true
+  },
+  "webhook_internal_3": {
+    "passed": true
+  },
+  "webhook_internal_4": {
+    "passed": true
+  },
+  "relay_secret_redacted": {
+    "passed": true
+  },
+  "invalid_timezone_rejected": {
+    "passed": true
+  },
+  "supervisor_environment_rejected": {
+    "passed": true
+  },
+  "remote_playlist_local_read_denied": {
+    "passed": true
+  },
+  "untrusted_forwarded_host_ignored": {
+    "passed": true
+  },
+  "administrator_private_destinations_supported": {
+    "passed": true
+  },
+  "folder_boundary_mix": {
+    "passed": true
+  },
+  "folder_boundary_a_b": {
+    "passed": true
+  },
+  "detached_station_identity_preserved": {
+    "passed": true
+  },
+  "foreign_station_identity_denied": {
+    "passed": true
+  },
+  "local_upload_traversal_denied": {
+    "passed": true
+  },
+  "local_upload_valid": {
+    "passed": true
+  },
+  "xaccel_segments_encoded": {
+    "passed": true
+  },
+  "xaccel_sibling_denied": {
+    "passed": true
+  },
+  "pls_literal_metadata": {
+    "passed": true
+  },
+  "reset_preserves_two_factor": {
+    "passed": true
+  },
+  "reset_does_not_complete_two_factor_login": {
+    "passed": true
+  },
+  "reset_password_succeeds": {
+    "passed": true
+  },
+  "reset_token_revoked": {
+    "passed": true
+  },
+  "trusted_proxy_chain_and_port": {
+    "passed": true
+  },
+  "shared_media_ondemand_station_eligibility": {
+    "passed": true
+  },
+  "invalid_cover_classified": {
+    "passed": true
+  },
+  "invalid_cover_marker_retained": {
+    "passed": true
+  },
+  "invalid_cover_not_requeued": {
+    "passed": true
+  },
+  "private_station_1": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "private_station_2": {
+    "passed": true,
+    "detail": {
+      "status": 403
+    }
+  },
+  "profile_secrets_hidden": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "view_profile_secrets_hidden": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "broadcast_profile_secrets_available": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "profile_sensitive_write_denied": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "profile_name_allowed": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "mount_sensitive_write_denied": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "mount_name_allowed": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "podcast_same": {
+    "passed": true,
+    "detail": {
+      "status": 200,
+      "before": 0,
+      "after": 1
+    }
+  },
+  "podcast_foreign": {
+    "passed": true,
+    "detail": {
+      "status": 400,
+      "before": 1,
+      "after": 1
+    }
+  },
+  "podcast_shared": {
+    "passed": true,
+    "detail": {
+      "status": 200,
+      "before": 1,
+      "after": 2
+    }
+  },
+  "relay_mutation_denied": {
+    "passed": true,
+    "detail": {
+      "status": 403
+    }
+  },
+  "waveform_own": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "waveform_foreign": {
+    "passed": true,
+    "detail": {
+      "status": 403
+    }
+  },
+  "sort_order_bounded": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "private_station_anonymous_denied": {
+    "passed": true,
+    "detail": {
+      "status": 403
+    }
+  },
+  "foreign_request_denied": {
+    "passed": true,
+    "detail": {
+      "status": 403
+    }
+  },
+  "timezone_input_denied": {
+    "passed": true,
+    "detail": {
+      "status": 400
+    }
+  },
+  "timezone_valid_allowed": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "streamer_invalid": {
+    "passed": true,
+    "detail": {
+      "status": 400,
+      "before": 0,
+      "after": 0
+    }
+  },
+  "streamer_valid": {
+    "passed": true,
+    "detail": {
+      "status": 200,
+      "before": 0,
+      "after": 1
+    }
+  },
+  "streamer_unicode": {
+    "passed": true,
+    "detail": {
+      "status": 200,
+      "before": 1,
+      "after": 2
+    }
+  },
+  "relay_admin_allowed": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "pagination_out_of_range_bounded": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "csv_formula_escaped": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "pls_line_injection_blocked": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "local_policy_requires_admin": {
+    "passed": true,
+    "detail": {
+      "status": 403
+    }
+  },
+  "local_policy_admin_can_configure": {
+    "passed": true,
+    "detail": {
+      "status": 200
+    }
+  },
+  "public_internal_boundary_sftp_event": {
+    "passed": true,
+    "detail": {
+      "status": 403
+    }
+  },
+  "public_internal_boundary_sftp_auth": {
+    "passed": true,
+    "detail": {
+      "status": 403
+    }
+  },
+  "public_internal_boundary_engine": {
+    "passed": true,
+    "detail": {
+      "status": 403
+    }
+  }
+}

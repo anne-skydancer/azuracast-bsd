@@ -1,0 +1,7 @@
+{
+  "url": "https://api.github.com/repos/AzuraCast/AzuraCast/security-advisories?per_page=100",
+  "retrieved_at": "2026-12-05T01:53:05.848649+00:00",
+  "sha256": "4be4bac2de44966ba604fb7bfe8929409ee73e436b7dc47fa83d296395600376",
+  "count": 38,
+  "pagination": null
+}

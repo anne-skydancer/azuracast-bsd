@@ -1,0 +1,42 @@
+{
+  "source_revision": "0cc86f726",
+  "only_transformation": "Private qualification cache path substitution; assertions unchanged apart from the same cache-path substitution. Authoritative accepted controls remain untouched.",
+  "files": {
+    "tests/ApplicationWorkflows/run.py": {
+      "original_sha256": "fd6f179fc5ebcd3fd6cc82ba4d9b26505d69c19cd6936a900740d7ef01af2de8",
+      "private_sha256": "ea1bd785e699c86bfe4978ff9ec44ba2f385a781241572e0b5174f40f9ff3be7"
+    },
+    "tests/ApplicationWorkflows/broadcast.py": {
+      "original_sha256": "8f50a2047e1f652e28f67e739c84c0f91362e8330d9bcddb45a3c0db4e4b38da",
+      "private_sha256": "c25550e5f67255230229ae34aee22793fd53054bc94294dd37194a5c350003ce"
+    },
+    "tests/ApplicationLifecycle/run.py": {
+      "original_sha256": "6b292ef9f406d6b358d8a51bf3e43c53be9ab702b48f2cec292a6bfb834e843c",
+      "private_sha256": "6dc28babd21e4dd47a83e898937f592c41a6c54258772eee29330108d6995d9f"
+    },
+    "tests/ApplicationLifecycle/build_icecast.py": {
+      "original_sha256": "27d5322af5ca261aefa82242e9873110011ed1c96e08865b8e4a0e5ca8daed3c",
+      "private_sha256": "dad4d78d72ea05ab045d6d9e97228ee237c7cd8106b8a1f03f630904d0c14124"
+    },
+    "tests/ApplicationLifecycle/broadcast.py": {
+      "original_sha256": "35c136b4732fde51301d28cb208d67f66d2369b280d67b9e73152168fe5bb6a9",
+      "private_sha256": "5a359ee7b048cb19a04315270c3f24c4118a2a98173aacd2659d02a22c6336c4"
+    },
+    "tests/ApplicationLifecycle/faults.py": {
+      "original_sha256": "b5c16309616e5ff5c5a5c925c269e28bffcc15c912acb62d3a508bae54eac207",
+      "private_sha256": "2beb70c5ce63ba261bd4f28e77b62170873d23cae16c02ed18ecb9dc46cae20b"
+    },
+    "tests/Consolidated/controls.py": {
+      "original_sha256": "a8fd2abad27bdf0d5bab70c432febe5df65358e4a9ded43b14088a0fd3d90c4d",
+      "private_sha256": "f3b2af78fce4c5551b13252009d79c0bacb8cbebe0a916b1a319f07f1494d193"
+    },
+    "tests/ApplicationBroadcast/broadcast.py": {
+      "original_sha256": "d0a4df9ff224e30b4c8a2260bcbf6debee3425443e50738c4a951a1685b3a38c",
+      "private_sha256": "e4bce958dad46e8236cc168df29c698dd3b030956f27c595ddffb1b93981cbee"
+    },
+    "tests/ApplicationBroadcast/run.py": {
+      "original_sha256": "fb6c6ea862e7e9897b5b5b4d492133cacc1dff691bcaa5ca6a37798ea8fc8447",
+      "private_sha256": "705bc1c021b55440252d00b04c5d13a221dc751b46401a03bb2b5220df78621c"
+    }
+  }
+}

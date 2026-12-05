@@ -1,0 +1,18 @@
+PASS blocked_destination_0
+PASS blocked_destination_1
+PASS blocked_destination_2
+PASS blocked_destination_3
+PASS blocked_destination_4
+PASS blocked_destination_5
+PASS blocked_destination_6
+PASS blocked_destination_7
+PASS blocked_destination_8
+PASS blocked_destination_9
+PASS blocked_destination_10
+PASS redirect_not_followed
+PASS dns_pinned_and_proxy_disabled
+PASS actual_public_https_allowed
+PASS actual_local_default_denied
+PASS administrator_local_policy_allowed
+PASS actual_redirect_not_followed
+PASS actual witness: no denied destination or redirect-target request

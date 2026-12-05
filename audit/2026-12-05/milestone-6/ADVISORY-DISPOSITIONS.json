@@ -1,0 +1,965 @@
+{
+  "as_of": "2026-12-05",
+  "native_source_revision": "1620b30a4f75c83414ab4c1372a900dc630feff9",
+  "official_snapshot": {
+    "url": "https://api.github.com/repos/AzuraCast/AzuraCast/security-advisories?per_page=100",
+    "retrieved_at": "2026-12-05T01:53:05.848649+00:00",
+    "sha256": "4be4bac2de44966ba604fb7bfe8929409ee73e436b7dc47fa83d296395600376",
+    "count": 38,
+    "pagination": null
+  },
+  "scope": "Complete applicability/disposition review of the 38 supplied published records. One insufficient-detail record remains explicitly blocked. This is not a blanket application/dependency security certification.",
+  "rows": [
+    {
+      "advisory": "GHSA-8f5f-pj6j-x3h9",
+      "summary": "Station Logs user can read remote relay source credentials in the Liquidsoap configuration view (missing from the redaction list)",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-8f5f-pj6j-x3h9",
+      "severity": "medium",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "Relay source/admin credentials are included in station log redaction; Liquidsoap sink is removed, shared redaction remains applicable.",
+      "source": [
+        {
+          "path": "backend/src/Entity/Station.php",
+          "exists": true,
+          "sha256": "e8d57d63575fd17256f97734b15cdcb1ed333aae9d88de1f961e84a2ca263fd6"
+        }
+      ],
+      "evidence": [
+        "relay_secret_redacted"
+      ]
+    },
+    {
+      "advisory": "GHSA-3j87-7pwq-q255",
+      "summary": "AzuraCast command injection via a media file name written into a Liquidsoap playlist file",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-3j87-7pwq-q255",
+      "severity": "high",
+      "status": "REMOVED_EXECUTION_PATH_REVIEWED",
+      "disposition": "The exploit requires Liquidsoap code/protocol evaluation or its shell pipeline. Those production classes/runtime are absent. Shared inputs reach structured native configuration/annotation parsing, local file resolution and direct process argument APIs, not a shell or Liquidsoap request evaluator. Outbound playlist fetch now has its own guard. Native recording and full remote staging remain missing functionality; exclusion does not claim their future security.",
+      "source": [
+        {
+          "path": "engine/src/media.rs",
+          "exists": true,
+          "sha256": "e79e674ac619c15f787c0faaf7d48b6f74d3f5598154f1042d38b61bb3ef65a6"
+        },
+        {
+          "path": "engine/src/annotate.rs",
+          "exists": true,
+          "sha256": "df0559234dc1d9d7337baef1ccbf63fbec2d7b342996ce8f946ed84985f472cd"
+        },
+        {
+          "path": "backend/src/Radio/Backend/StreamEngine.php",
+          "exists": true,
+          "sha256": "42a0f63193ee3c8c01745be9f483536788c29767ed549b2c14ccd64ba2a87949"
+        },
+        {
+          "path": "backend/src/Radio/AutoDJ/Annotations.php",
+          "exists": true,
+          "sha256": "f9a1796d6ef07966bbb8716a23b6cc801e4a5c31773738175c996aea88de1044"
+        },
+        {
+          "path": "backend/src/Radio/Backend/Command/CopyCommand.php",
+          "exists": true,
+          "sha256": "2ce28277d49a66e33d54ef91a989afc5adc6b78507f941eeeb0fdf6a1478bdcd"
+        }
+      ],
+      "evidence": [
+        "accepted M4/M5E engine/parser/process controls; unchanged engine source/binary"
+      ]
+    },
+    {
+      "advisory": "GHSA-3532-4rpj-8jh2",
+      "summary": "Podcast manager on one station can bind a podcast to another station's playlist and receive its track metadata",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-3532-4rpj-8jh2",
+      "severity": "medium",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "Podcast playlist binding requires the same explicitly shared podcast storage location. Independent storage is rejected before flush; same-station and explicitly shared bindings succeed.",
+      "source": [
+        {
+          "path": "backend/src/Controller/Api/Stations/PodcastsController.php",
+          "exists": true,
+          "sha256": "f2b4207dc7bbb54e92c3b788a353de888833879da29658745fec60ed0d1cdb99"
+        }
+      ],
+      "evidence": [
+        "podcast_same",
+        "podcast_foreign",
+        "podcast_shared"
+      ]
+    },
+    {
+      "advisory": "GHSA-x26x-pwg9-3xmr",
+      "summary": "draft",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-x26x-pwg9-3xmr",
+      "severity": "high",
+      "status": "BLOCKED_INSUFFICIENT_PUBLIC_DETAIL",
+      "disposition": "Re-fetched official record still has summary draft and description H, without an actionable code path or useful reproducer. No non-applicability or repair is inferred. Maintainer/reporter details are required before an application disposition is possible.",
+      "source": [],
+      "evidence": []
+    },
+    {
+      "advisory": "GHSA-q573-22jh-w5m3",
+      "summary": "Station Streamers user writes recordings into other stations via ../ in streamer username",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-q573-22jh-w5m3",
+      "severity": "medium",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "Recording path sink is absent, but the shared username boundary rejects separators, control bytes and dot/dot-dot. Printable Unicode/spaces remain supported. Native recording remains missing functionality.",
+      "source": [
+        {
+          "path": "backend/src/Entity/StationStreamer.php",
+          "exists": true,
+          "sha256": "251958928825eb056814e4c117c1c1b4d96bad84090bf3ca4c09a417a9b0b311"
+        }
+      ],
+      "evidence": [
+        "streamer_invalid",
+        "streamer_valid",
+        "streamer_unicode"
+      ]
+    },
+    {
+      "advisory": "GHSA-6774-4m4f-qwjf",
+      "summary": "\"Administer API Keys\" user mints an API key for the Super Administrator and takes over",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-6774-4m4f-qwjf",
+      "severity": "medium",
+      "status": "EXISTING_REPAIR_RETAINED_AND_REVIEWED",
+      "disposition": "M5E repair retained: non-superadmin API-key operators cannot mint superadmin keys. Delegation semantics for other users remain the upstream ApiKeys permission contract.",
+      "source": [
+        {
+          "path": "backend/src/Controller/Api/Admin/ApiKeysController.php",
+          "exists": true,
+          "sha256": "bfc55b63ed39516ac475df5c2fb8d7aaa702c74f9843660f81be67ea7dd551ca"
+        }
+      ],
+      "evidence": [
+        "api-key-regression-native.txt"
+      ]
+    },
+    {
+      "advisory": "GHSA-8g43-xp2w-2qj5",
+      "summary": "Station Media user runs OS commands via a newline in a media path written to playlist files",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-8g43-xp2w-2qj5",
+      "severity": "high",
+      "status": "REMOVED_EXECUTION_PATH_REVIEWED",
+      "disposition": "The exploit requires Liquidsoap code/protocol evaluation or its shell pipeline. Those production classes/runtime are absent. Shared inputs reach structured native configuration/annotation parsing, local file resolution and direct process argument APIs, not a shell or Liquidsoap request evaluator. Outbound playlist fetch now has its own guard. Native recording and full remote staging remain missing functionality; exclusion does not claim their future security.",
+      "source": [
+        {
+          "path": "engine/src/media.rs",
+          "exists": true,
+          "sha256": "e79e674ac619c15f787c0faaf7d48b6f74d3f5598154f1042d38b61bb3ef65a6"
+        },
+        {
+          "path": "engine/src/annotate.rs",
+          "exists": true,
+          "sha256": "df0559234dc1d9d7337baef1ccbf63fbec2d7b342996ce8f946ed84985f472cd"
+        },
+        {
+          "path": "backend/src/Radio/Backend/StreamEngine.php",
+          "exists": true,
+          "sha256": "42a0f63193ee3c8c01745be9f483536788c29767ed549b2c14ccd64ba2a87949"
+        },
+        {
+          "path": "backend/src/Radio/AutoDJ/Annotations.php",
+          "exists": true,
+          "sha256": "f9a1796d6ef07966bbb8716a23b6cc801e4a5c31773738175c996aea88de1044"
+        },
+        {
+          "path": "backend/src/Radio/Backend/Command/CopyCommand.php",
+          "exists": true,
+          "sha256": "2ce28277d49a66e33d54ef91a989afc5adc6b78507f941eeeb0fdf6a1478bdcd"
+        }
+      ],
+      "evidence": [
+        "accepted M4/M5E engine/parser/process controls; unchanged engine source/binary"
+      ]
+    },
+    {
+      "advisory": "GHSA-5p2m-qpw2-g94h",
+      "summary": "SSRF filter bypass via HTTP redirect in remote playlist fetch and remote relay NowPlaying sync \u2014 UserUrlFilter consumers outside the webhook connectors were not covered by the GHSA-3mcm-xm6c-fj44 fix",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-5p2m-qpw2-g94h",
+      "severity": "medium",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "External HTTP protects both remote playlist fetch and relay polling; redirects cannot bypass the initial policy. DNS results are checked and pinned. Administrator-local policy is explicit and secure by default.",
+      "source": [
+        {
+          "path": "backend/src/Service/ExternalHttp.php",
+          "exists": true,
+          "sha256": "d231ebf2b792990ae3e1e7e13edc2cbdeacb5f09212206d9a7c2fc4d5a17c0b7"
+        },
+        {
+          "path": "backend/src/Radio/AutoDJ/QueueBuilder.php",
+          "exists": true,
+          "sha256": "54159f0653b41c91d7f53a5d11609dea2ef8e5f868dfee3eead0b3b070df37dc"
+        },
+        {
+          "path": "backend/src/Radio/Remote/AbstractRemote.php",
+          "exists": true,
+          "sha256": "390b5b2a1b85f3485e171c9e0bb69292ed95778b9851eec7bf97ba2dc7dd9856"
+        }
+      ],
+      "evidence": [
+        "redirect_not_followed",
+        "dns_pinned_and_proxy_disabled",
+        "actual_redirect_not_followed"
+      ]
+    },
+    {
+      "advisory": "GHSA-8w6m-cv6x-crx7",
+      "summary": "Mount Points user reads icecast.xml and liquidsoap.liq secrets by setting a mount intro_path",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-8w6m-cv6x-crx7",
+      "severity": "medium",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "Mount create/edit cannot write intro_path; intro uploads remain the dedicated mechanism. Mount-only callers cannot read/write raw frontend configuration. Intentionally empty filtered bodies cannot be reparsed from the original JSON.",
+      "source": [
+        {
+          "path": "backend/src/Controller/Api/Stations/MountsController.php",
+          "exists": true,
+          "sha256": "593db661307e6aff724d58184d309caadecfd97feb79654368d66341818973d4"
+        }
+      ],
+      "evidence": [
+        "mount_sensitive_write_denied",
+        "mount_name_allowed"
+      ]
+    },
+    {
+      "advisory": "GHSA-x2xw-pfw8-grqg",
+      "summary": "Station Media user runs OS commands via process: entries in remote playlists passed to Liquidsoap",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-x2xw-pfw8-grqg",
+      "severity": "high",
+      "status": "REMOVED_EXECUTION_PATH_REVIEWED",
+      "disposition": "The exploit requires Liquidsoap code/protocol evaluation or its shell pipeline. Those production classes/runtime are absent. Shared inputs reach structured native configuration/annotation parsing, local file resolution and direct process argument APIs, not a shell or Liquidsoap request evaluator. Outbound playlist fetch now has its own guard. Native recording and full remote staging remain missing functionality; exclusion does not claim their future security.",
+      "source": [
+        {
+          "path": "engine/src/media.rs",
+          "exists": true,
+          "sha256": "e79e674ac619c15f787c0faaf7d48b6f74d3f5598154f1042d38b61bb3ef65a6"
+        },
+        {
+          "path": "engine/src/annotate.rs",
+          "exists": true,
+          "sha256": "df0559234dc1d9d7337baef1ccbf63fbec2d7b342996ce8f946ed84985f472cd"
+        },
+        {
+          "path": "backend/src/Radio/Backend/StreamEngine.php",
+          "exists": true,
+          "sha256": "42a0f63193ee3c8c01745be9f483536788c29767ed549b2c14ccd64ba2a87949"
+        },
+        {
+          "path": "backend/src/Radio/AutoDJ/Annotations.php",
+          "exists": true,
+          "sha256": "f9a1796d6ef07966bbb8716a23b6cc801e4a5c31773738175c996aea88de1044"
+        },
+        {
+          "path": "backend/src/Radio/Backend/Command/CopyCommand.php",
+          "exists": true,
+          "sha256": "2ce28277d49a66e33d54ef91a989afc5adc6b78507f941eeeb0fdf6a1478bdcd"
+        }
+      ],
+      "evidence": [
+        "accepted M4/M5E engine/parser/process controls; unchanged engine source/binary"
+      ]
+    },
+    {
+      "advisory": "GHSA-x5g5-h4r5-qxvf",
+      "summary": "AzuraCast: any authenticated user can delete other stations' relay associations and forge relay now-playing data",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-x5g5-h4r5-qxvf",
+      "severity": "low",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "Relay POST changes global identity/cache/associations, so requires the existing global Stations permission. Station-only callers cannot mutate any relay; globally authorized registration remains supported.",
+      "source": [
+        {
+          "path": "backend/config/routes/api_internal.php",
+          "exists": true,
+          "sha256": "c8cc7551794bce0ad3a27f8f740d71944271f3f71ed632c4bdc54de2492342c1"
+        },
+        {
+          "path": "backend/src/Controller/Api/Internal/RelaysController.php",
+          "exists": true,
+          "sha256": "34ae892122fbe33385f68d12da30ecc04fc1ed12a4eb305b18c9116c0ede52d2"
+        }
+      ],
+      "evidence": [
+        "relay_mutation_denied",
+        "relay_admin_allowed"
+      ]
+    },
+    {
+      "advisory": "GHSA-8w86-h2h5-w4cc",
+      "summary": "Station API 'Anonymous Functions' route group enforces only authentication, not per-station permissions, for non-public stations",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-8w86-h2h5-w4cc",
+      "severity": "low",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "Private station API requires View permission for that station, with authentication and ownership evaluated through actual middleware. Public station behavior remains unchanged.",
+      "source": [
+        {
+          "path": "backend/src/Middleware/StationPublicApi.php",
+          "exists": true,
+          "sha256": "da737865c359af2c3f62edefe0356537856f8426cffa59cff0f5a880258257cb"
+        }
+      ],
+      "evidence": [
+        "private_station_2",
+        "private_station_anonymous_denied",
+        "foreign_request_denied"
+      ]
+    },
+    {
+      "advisory": "GHSA-r23w-hv44-7pjq",
+      "summary": "Station Profile user without Broadcasting can read and reset Icecast passwords via profile/edit",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-r23w-hv44-7pjq",
+      "severity": "medium",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "Profile-only callers cannot read or overwrite credentials, ports, service endpoints or raw configuration. Profile metadata and normal settings remain editable; Broadcasting authority retains its operations.",
+      "source": [
+        {
+          "path": "backend/src/Controller/Api/Stations/ProfileEditController.php",
+          "exists": true,
+          "sha256": "138b2af9596af349178a4e85d69a55274310dd96b885e8a397946b52fb2b5dd5"
+        }
+      ],
+      "evidence": [
+        "profile_secrets_hidden",
+        "profile_sensitive_write_denied",
+        "profile_name_allowed"
+      ]
+    },
+    {
+      "advisory": "GHSA-4r56-qj88-h46c",
+      "summary": "Station Media user can add tracks to another station's playlists through the media edit endpoint (cross-station playlist injection)",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-4r56-qj88-h46c",
+      "severity": "medium",
+      "status": "EXISTING_REPAIR_RETAINED_AND_REVIEWED",
+      "disposition": "Accepted M5B ownership repair validates every playlist before any playlist mutation and requires matching media storage. M5C invalid-foreign/shared-library controls remain the regression evidence.",
+      "source": [
+        {
+          "path": "backend/src/Entity/Repository/StationPlaylistMediaRepository.php",
+          "exists": true,
+          "sha256": "8c09988bb64bc54d633a19884c97e5af9047f9da2f95b47c0cfd4193dfe34fe5"
+        }
+      ],
+      "evidence": [
+        "Accepted M5B/M5C ownership controls and 5c-sequential-native.txt"
+      ]
+    },
+    {
+      "advisory": "GHSA-mf65-hj88-hvrw",
+      "summary": "AzuraCast OS command injection via incomplete backslash escaping in Liquidsoap annotation values",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-mf65-hj88-hvrw",
+      "severity": "high",
+      "status": "REMOVED_EXECUTION_PATH_REVIEWED",
+      "disposition": "The exploit requires Liquidsoap code/protocol evaluation or its shell pipeline. Those production classes/runtime are absent. Shared inputs reach structured native configuration/annotation parsing, local file resolution and direct process argument APIs, not a shell or Liquidsoap request evaluator. Outbound playlist fetch now has its own guard. Native recording and full remote staging remain missing functionality; exclusion does not claim their future security.",
+      "source": [
+        {
+          "path": "engine/src/media.rs",
+          "exists": true,
+          "sha256": "e79e674ac619c15f787c0faaf7d48b6f74d3f5598154f1042d38b61bb3ef65a6"
+        },
+        {
+          "path": "engine/src/annotate.rs",
+          "exists": true,
+          "sha256": "df0559234dc1d9d7337baef1ccbf63fbec2d7b342996ce8f946ed84985f472cd"
+        },
+        {
+          "path": "backend/src/Radio/Backend/StreamEngine.php",
+          "exists": true,
+          "sha256": "42a0f63193ee3c8c01745be9f483536788c29767ed549b2c14ccd64ba2a87949"
+        },
+        {
+          "path": "backend/src/Radio/AutoDJ/Annotations.php",
+          "exists": true,
+          "sha256": "f9a1796d6ef07966bbb8716a23b6cc801e4a5c31773738175c996aea88de1044"
+        },
+        {
+          "path": "backend/src/Radio/Backend/Command/CopyCommand.php",
+          "exists": true,
+          "sha256": "2ce28277d49a66e33d54ef91a989afc5adc6b78507f941eeeb0fdf6a1478bdcd"
+        }
+      ],
+      "evidence": [
+        "accepted M4/M5E engine/parser/process controls; unchanged engine source/binary"
+      ]
+    },
+    {
+      "advisory": "GHSA-3mcm-xm6c-fj44",
+      "summary": "SSRF filter bypass via HTTP redirect in Mastodon/Telegram/GroupMe/RadioReg webhook connectors (incomplete fix for GHSA-3jp3/GHSA-qh22)",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-3mcm-xm6c-fj44",
+      "severity": "medium",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "All webhook transports inherit the external HTTP client, including connectors which do not call getValidUrl. Automatic redirects are removed from its stack, not merely disabled on selected connectors.",
+      "source": [
+        {
+          "path": "backend/src/Webhook/Connector/AbstractConnector.php",
+          "exists": true,
+          "sha256": "1914f439f774d22ea49008125e65c10d06d453bbd20f1f2f70e1c272a4c403b5"
+        },
+        {
+          "path": "backend/src/Service/ExternalHttp.php",
+          "exists": true,
+          "sha256": "d231ebf2b792990ae3e1e7e13edc2cbdeacb5f09212206d9a7c2fc4d5a17c0b7"
+        }
+      ],
+      "evidence": [
+        "actual_redirect_not_followed",
+        "external-witness.json"
+      ]
+    },
+    {
+      "advisory": "GHSA-2wcv-vv3g-g86q",
+      "summary": "Station Profile user without Broadcasting can inject Shoutcast sc_serv.conf (admin-password/port takeover)",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-2wcv-vv3g-g86q",
+      "severity": "high",
+      "status": "EXCLUDED_RUNTIME_SHARED_BOUNDARY_REPAIRED",
+      "disposition": "SHOUTcast runtime is excluded; its configuration writer is absent. Shared profile custom-config authority is still applicable and repaired independently.",
+      "source": [
+        {
+          "path": "backend/src/Controller/Api/Stations/ProfileEditController.php",
+          "exists": true,
+          "sha256": "138b2af9596af349178a4e85d69a55274310dd96b885e8a397946b52fb2b5dd5"
+        }
+      ],
+      "evidence": [
+        "profile_sensitive_write_denied"
+      ]
+    },
+    {
+      "advisory": "GHSA-23wx-88m8-pfm2",
+      "summary": "Authenticated station manager can inject Supervisor configuration through timezone and execute OS commands",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-23wx-88m8-pfm2",
+      "severity": "high",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "Station timezone is validated against timezone identifiers, and service environment formatting rejects newlines, control bytes and quotes independently. This is a narrow temporary-Supervisor safety repair, not permanent service integration.",
+      "source": [
+        {
+          "path": "backend/src/Entity/Station.php",
+          "exists": true,
+          "sha256": "e8d57d63575fd17256f97734b15cdcb1ed333aae9d88de1f961e84a2ca263fd6"
+        },
+        {
+          "path": "backend/src/Radio/Configuration.php",
+          "exists": true,
+          "sha256": "96f0e98172007edf52666518ee331d63a9febfe82c9123df4bc6c44c56f0a7aa"
+        }
+      ],
+      "evidence": [
+        "invalid_timezone_rejected",
+        "supervisor_environment_rejected",
+        "timezone_input_denied",
+        "timezone_valid_allowed"
+      ]
+    },
+    {
+      "advisory": "GHSA-c45c-wrcp-22fx",
+      "summary": "Shell command injection in StereoTool Liquidsoap pipe() via stereo_tool_license_key and stereo_tool_configuration_path",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-c45c-wrcp-22fx",
+      "severity": "high",
+      "status": "REMOVED_EXECUTION_PATH_REVIEWED",
+      "disposition": "The exploit requires Liquidsoap code/protocol evaluation or its shell pipeline. Those production classes/runtime are absent. Shared inputs reach structured native configuration/annotation parsing, local file resolution and direct process argument APIs, not a shell or Liquidsoap request evaluator. Outbound playlist fetch now has its own guard. Native recording and full remote staging remain missing functionality; exclusion does not claim their future security.",
+      "source": [
+        {
+          "path": "engine/src/media.rs",
+          "exists": true,
+          "sha256": "e79e674ac619c15f787c0faaf7d48b6f74d3f5598154f1042d38b61bb3ef65a6"
+        },
+        {
+          "path": "engine/src/annotate.rs",
+          "exists": true,
+          "sha256": "df0559234dc1d9d7337baef1ccbf63fbec2d7b342996ce8f946ed84985f472cd"
+        },
+        {
+          "path": "backend/src/Radio/Backend/StreamEngine.php",
+          "exists": true,
+          "sha256": "42a0f63193ee3c8c01745be9f483536788c29767ed549b2c14ccd64ba2a87949"
+        },
+        {
+          "path": "backend/src/Radio/AutoDJ/Annotations.php",
+          "exists": true,
+          "sha256": "f9a1796d6ef07966bbb8716a23b6cc801e4a5c31773738175c996aea88de1044"
+        },
+        {
+          "path": "backend/src/Radio/Backend/Command/CopyCommand.php",
+          "exists": true,
+          "sha256": "2ce28277d49a66e33d54ef91a989afc5adc6b78507f941eeeb0fdf6a1478bdcd"
+        }
+      ],
+      "evidence": [
+        "accepted M4/M5E engine/parser/process controls; unchanged engine source/binary"
+      ]
+    },
+    {
+      "advisory": "GHSA-q3x9-qgv6-hgq3",
+      "summary": "Station-scoped waveform endpoints (GET/POST .../waveform/{media_id}) carry no Permissions middleware, unlike every sibling media route, allowing any authenticated user to read and overwrite another station's cached waveform data",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-q3x9-qgv6-hgq3",
+      "severity": "medium",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "Both waveform routes require Media permission for the station. Foreign waveform writes are denied before state mutation; own-station writes succeed.",
+      "source": [
+        {
+          "path": "backend/config/routes/api_station.php",
+          "exists": true,
+          "sha256": "985e486619b78d4926249c3a5166cad9c5e52042a920da5be68af9aa099821ef"
+        }
+      ],
+      "evidence": [
+        "waveform_own",
+        "waveform_foreign"
+      ]
+    },
+    {
+      "advisory": "GHSA-qh22-76gf-qwc4",
+      "summary": "SSRF filter bypass in Mastodon/Telegram/GroupMe/RadioReg webhook connectors (incomplete fix for GHSA-3jp3-3wqw-jvw4)",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-qh22-76gf-qwc4",
+      "severity": "high",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "All webhook HTTP requests pass through the same destination guard regardless of connector-specific URL helper usage. Private destinations require an explicit global administrator policy change.",
+      "source": [
+        {
+          "path": "backend/src/Webhook/Connector/AbstractConnector.php",
+          "exists": true,
+          "sha256": "1914f439f774d22ea49008125e65c10d06d453bbd20f1f2f70e1c272a4c403b5"
+        },
+        {
+          "path": "backend/src/Service/ExternalHttp.php",
+          "exists": true,
+          "sha256": "d231ebf2b792990ae3e1e7e13edc2cbdeacb5f09212206d9a7c2fc4d5a17c0b7"
+        }
+      ],
+      "evidence": [
+        "webhook_internal_0",
+        "local_policy_requires_admin",
+        "local_policy_admin_can_configure"
+      ]
+    },
+    {
+      "advisory": "GHSA-cqgx-rqjr-5gf4",
+      "summary": "CRLF injection into the public PLS playlist via mount/remote display_name",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-cqgx-rqjr-5gf4",
+      "severity": "low",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "CR/LF are removed at the public PLS/M3U serialization boundary for names and stream URLs; stored display metadata is not rewritten.",
+      "source": [
+        {
+          "path": "backend/src/Controller/Frontend/PublicPages/PlaylistAction.php",
+          "exists": true,
+          "sha256": "8a8908d83f8b43a83cff6478e3559ae1e20f6585a74c06482468e2ecb3d6809e"
+        }
+      ],
+      "evidence": [
+        "pls_literal_metadata",
+        "pls_line_injection_blocked"
+      ]
+    },
+    {
+      "advisory": "GHSA-5x35-83gj-w8gw",
+      "summary": "Stored CSV Formula Injection in AzuraCast Bulk Media Export",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-5x35-83gj-w8gw",
+      "severity": "high",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "Bulk CSV exports use League CSV formula escaping for all cells. Bulk import reverses the established escaping so legitimate metadata can round-trip; no formula is evaluated by the application.",
+      "source": [
+        {
+          "path": "backend/src/Controller/Api/Stations/BulkMedia/DownloadAction.php",
+          "exists": true,
+          "sha256": "be6a0caad66025e31535516d149ce6ddccddc5a0be8d3b20e2471402a1768160"
+        },
+        {
+          "path": "backend/src/Controller/Api/Stations/BulkMedia/UploadAction.php",
+          "exists": true,
+          "sha256": "e4c29ea415742377d8df35f7d233f4a471e0cdcebe209b0dc29e13c018abb15d"
+        }
+      ],
+      "evidence": [
+        "csv_formula_escaped"
+      ]
+    },
+    {
+      "advisory": "GHSA-jqwc-h3rq-frmw",
+      "summary": "Unauthenticated DQL injection in `sortOrder` API parameter",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-jqwc-h3rq-frmw",
+      "severity": "high",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "sortOrder is reduced to ASC or DESC before DQL construction; malformed input cannot become query syntax. Valid request-list operation is preserved.",
+      "source": [
+        {
+          "path": "backend/src/Controller/Api/Stations/AbstractSearchableListAction.php",
+          "exists": true,
+          "sha256": "ec0a8ec4c08aaf0c3ab84f998df75fdccca0bc6603398deb05990d83d8b9faf4"
+        }
+      ],
+      "evidence": [
+        "sort_order_bounded"
+      ]
+    },
+    {
+      "advisory": "GHSA-4h6m-rrxm-7w3m",
+      "summary": "SSRF via Station Remote Relay URL \u2014 no host/IP validation at all",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-4h6m-rrxm-7w3m",
+      "severity": "high",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "Remote now-playing adapter requests use the external guard, including actual adapter-generated paths; internal Icecast clients retain their separate existing transport.",
+      "source": [
+        {
+          "path": "backend/src/Radio/Remote/AbstractRemote.php",
+          "exists": true,
+          "sha256": "390b5b2a1b85f3485e171c9e0bb69292ed95778b9851eec7bf97ba2dc7dd9856"
+        },
+        {
+          "path": "backend/src/Service/ExternalHttp.php",
+          "exists": true,
+          "sha256": "d231ebf2b792990ae3e1e7e13edc2cbdeacb5f09212206d9a7c2fc4d5a17c0b7"
+        }
+      ],
+      "evidence": [
+        "blocked_destination_0",
+        "actual_public_https_allowed"
+      ]
+    },
+    {
+      "advisory": "GHSA-3jp3-3wqw-jvw4",
+      "summary": "SSRF filter bypass in Station Webhooks via hostname and non-link-local private IPs",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-3jp3-3wqw-jvw4",
+      "severity": "high",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "All resolved A/AAAA addresses must satisfy the public-address policy unless the global administrator deliberately disables it. The selected validated address is pinned for the actual cURL connection. Schemes/credentials are restricted and transport proxy overrides disabled.",
+      "source": [
+        {
+          "path": "backend/src/Service/ExternalHttp.php",
+          "exists": true,
+          "sha256": "d231ebf2b792990ae3e1e7e13edc2cbdeacb5f09212206d9a7c2fc4d5a17c0b7"
+        }
+      ],
+      "evidence": [
+        "blocked_destination_0",
+        "blocked_destination_2",
+        "blocked_destination_5",
+        "dns_pinned_and_proxy_disabled"
+      ]
+    },
+    {
+      "advisory": "GHSA-rrjx-wrhf-8v47",
+      "summary": "SSRF / local file read in remote playlist AutoDJ fetch (file_get_contents) allows a station Media user to read host files and internal HTTP responses via the queue API",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-rrjx-wrhf-8v47",
+      "severity": "high",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "Remote playlist body fetching no longer uses file_get_contents; it uses guarded HTTP(S). Parsed entries and raw stream URLs are checked too. Native engine staging of remote streams remains an implementation gap, not an authorized local-file fallback.",
+      "source": [
+        {
+          "path": "backend/src/Radio/AutoDJ/QueueBuilder.php",
+          "exists": true,
+          "sha256": "54159f0653b41c91d7f53a5d11609dea2ef8e5f868dfee3eead0b3b070df37dc"
+        },
+        {
+          "path": "backend/src/Service/ExternalHttp.php",
+          "exists": true,
+          "sha256": "d231ebf2b792990ae3e1e7e13edc2cbdeacb5f09212206d9a7c2fc4d5a17c0b7"
+        }
+      ],
+      "evidence": [
+        "remote_playlist_local_read_denied"
+      ]
+    },
+    {
+      "advisory": "GHSA-qwh6-x463-ccf4",
+      "summary": "Broken access control in GET /api/station/{id}/vue/profile allows Station View users to read Icecast/Shoutcast admin, source, and relay passwords",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-qwh6-x463-ccf4",
+      "severity": "high",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "The Vue profile endpoint returns broadcasting passwords only with station Broadcasting permission. View-only callers receive empty values; authorized credentials remain available.",
+      "source": [
+        {
+          "path": "backend/src/Controller/Api/Stations/Vue/ProfileAction.php",
+          "exists": true,
+          "sha256": "4ef1850c217f8c188c437034d0a540e2347242c9d973c25a2abb703a6cc36ab7"
+        }
+      ],
+      "evidence": [
+        "view_profile_secrets_hidden",
+        "broadcast_profile_secrets_available"
+      ]
+    },
+    {
+      "advisory": "GHSA-73rf-jp3g-8rcf",
+      "summary": "Command injection in live-recording process.run allows station Streamers/Profile users to execute OS commands",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-73rf-jp3g-8rcf",
+      "severity": "high",
+      "status": "REMOVED_EXECUTION_PATH_REVIEWED",
+      "disposition": "The exploit requires Liquidsoap code/protocol evaluation or its shell pipeline. Those production classes/runtime are absent. Shared inputs reach structured native configuration/annotation parsing, local file resolution and direct process argument APIs, not a shell or Liquidsoap request evaluator. Outbound playlist fetch now has its own guard. Native recording and full remote staging remain missing functionality; exclusion does not claim their future security.",
+      "source": [
+        {
+          "path": "engine/src/media.rs",
+          "exists": true,
+          "sha256": "e79e674ac619c15f787c0faaf7d48b6f74d3f5598154f1042d38b61bb3ef65a6"
+        },
+        {
+          "path": "engine/src/annotate.rs",
+          "exists": true,
+          "sha256": "df0559234dc1d9d7337baef1ccbf63fbec2d7b342996ce8f946ed84985f472cd"
+        },
+        {
+          "path": "backend/src/Radio/Backend/StreamEngine.php",
+          "exists": true,
+          "sha256": "42a0f63193ee3c8c01745be9f483536788c29767ed549b2c14ccd64ba2a87949"
+        },
+        {
+          "path": "backend/src/Radio/AutoDJ/Annotations.php",
+          "exists": true,
+          "sha256": "f9a1796d6ef07966bbb8716a23b6cc801e4a5c31773738175c996aea88de1044"
+        },
+        {
+          "path": "backend/src/Radio/Backend/Command/CopyCommand.php",
+          "exists": true,
+          "sha256": "2ce28277d49a66e33d54ef91a989afc5adc6b78507f941eeeb0fdf6a1478bdcd"
+        }
+      ],
+      "evidence": [
+        "accepted M4/M5E engine/parser/process controls; unchanged engine source/binary"
+      ]
+    },
+    {
+      "advisory": "GHSA-q8wg-3qg7-8pc7",
+      "summary": "Unauthorized Write to Liquidsoap Custom Config via Profile Edit Endpoint Leads to RCE",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-q8wg-3qg7-8pc7",
+      "severity": "high",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "Liquidsoap execution is removed. Shared profile writes now independently filter raw custom configuration and sensitive native endpoint/path fields for callers without Broadcasting authority.",
+      "source": [
+        {
+          "path": "backend/src/Controller/Api/Stations/ProfileEditController.php",
+          "exists": true,
+          "sha256": "138b2af9596af349178a4e85d69a55274310dd96b885e8a397946b52fb2b5dd5"
+        },
+        {
+          "path": "backend/src/Controller/Api/Stations/EngineConfig/PutAction.php",
+          "exists": true,
+          "sha256": "5892f82266ff65d16b6bf8347972b34e2e9d20647c97140d623c89a69dff5f76"
+        }
+      ],
+      "evidence": [
+        "profile_sensitive_write_denied"
+      ]
+    },
+    {
+      "advisory": "GHSA-q9cc-mp52-vrp9",
+      "summary": "Unauthenticated on-demand download endpoint bypasses playlist On-Demand restrictions",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-q9cc-mp52-vrp9",
+      "severity": "medium",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "Existing enabled/on-demand checks are retained and now also require the eligible playlist to belong to the requested station. Explicitly shared media does not transfer another station playlist eligibility.",
+      "source": [
+        {
+          "path": "backend/src/Controller/Api/Stations/OnDemand/DownloadAction.php",
+          "exists": true,
+          "sha256": "069b922673e70234de68e8dce9a088b4857798666924591b761b4ddcb2d4b44f"
+        }
+      ],
+      "evidence": [
+        "shared_media_ondemand_station_eligibility"
+      ]
+    },
+    {
+      "advisory": "GHSA-4fm3-ggg2-c6qx",
+      "summary": "Missing RequireInternalConnection on Liquidsoap API Allows Low-Privilege Metadata Injection and Broadcast Disruption",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-4fm3-ggg2-c6qx",
+      "severity": "medium",
+      "status": "EXISTING_REPAIR_RETAINED_AND_REVIEWED",
+      "disposition": "The native callback route already requires internal connection plus validated adapter credentials for AutoDJ mutations. Accepted transactional/ownership/replay controls are retained. The public listener rejects even a real adapter key and spoofed internal headers.",
+      "source": [
+        {
+          "path": "backend/config/routes/api_internal.php",
+          "exists": true,
+          "sha256": "c8cc7551794bce0ad3a27f8f740d71944271f3f71ed632c4bdc54de2492342c1"
+        },
+        {
+          "path": "backend/src/Controller/Api/Internal/EngineCallbackAction.php",
+          "exists": true,
+          "sha256": "f16bc994188d64f4362105d92c819905b073297aa4e4edf89bd4d589d3124914"
+        }
+      ],
+      "evidence": [
+        "public_internal_boundary_engine;accepted M5B/M5C/M5D callback controls"
+      ]
+    },
+    {
+      "advisory": "GHSA-qff7-q5fm-8p76",
+      "summary": "Missing Permission Check on Media File Download Allows Cross-Station Data Exfiltration",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-qff7-q5fm-8p76",
+      "severity": "medium",
+      "status": "EXISTING_REPAIR_RETAINED_AND_REVIEWED",
+      "disposition": "File play route already has station Media middleware; media repository also scopes retrieval to station storage. Preserve accepted cross-station middleware qualification.",
+      "source": [
+        {
+          "path": "backend/config/routes/api_station.php",
+          "exists": true,
+          "sha256": "985e486619b78d4926249c3a5166cad9c5e52042a920da5be68af9aa099821ef"
+        },
+        {
+          "path": "backend/src/Controller/Api/Stations/Files/PlayAction.php",
+          "exists": true,
+          "sha256": "9df8e062c84535abf2287ed484785ecc259d7a4baa739ceec3f6554cf132058c"
+        }
+      ],
+      "evidence": [
+        "Accepted M5C negative middleware controls"
+      ]
+    },
+    {
+      "advisory": "GHSA-gv7r-3mr9-h5x8",
+      "summary": "Password Reset Poisoning via Untrusted X-Forwarded-Host Header Leads to Account Takeover and 2FA Bypass",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-gv7r-3mr9-h5x8",
+      "severity": "high",
+      "status": "REPRODUCED_REPAIRED_AND_TARGETED_TESTED",
+      "disposition": "Forwarded URI headers require an explicitly trusted actual peer; malformed/chained hosts are handled without trusting arbitrary clients. Password recovery requires configured canonical base URL, retains the second factor and incomplete login state, and revokes the persisted token.",
+      "source": [
+        {
+          "path": "backend/src/Middleware/ApplyXForwarded.php",
+          "exists": true,
+          "sha256": "e3f9f580307c4a08e9500bdefae9603359c0ca96bdc7e656f1f92700f42c2bc1"
+        },
+        {
+          "path": "backend/src/Controller/Frontend/Account/ForgotPasswordAction.php",
+          "exists": true,
+          "sha256": "360e67cc18366dff1ad6fc1c005f5cc5128eba9c48d4b50c87d3958deb6067b5"
+        },
+        {
+          "path": "backend/src/Controller/Frontend/Account/LoginTokenAction.php",
+          "exists": true,
+          "sha256": "8d9f5a0625563bb24533d352342de78c45528452108e1699c82d0bc23320d53a"
+        }
+      ],
+      "evidence": [
+        "untrusted_forwarded_host_ignored",
+        "trusted_proxy_chain_and_port",
+        "reset_preserves_two_factor",
+        "reset_does_not_complete_two_factor_login",
+        "reset_password_succeeds",
+        "reset_token_revoked"
+      ]
+    },
+    {
+      "advisory": "GHSA-q4ph-8x8g-95f8",
+      "summary": "Liquidsoap Code Injection via Incomplete cleanUpString-to-toRawString Migration in Remote Relay Password Field",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-q4ph-8x8g-95f8",
+      "severity": "high",
+      "status": "REMOVED_EXECUTION_PATH_REVIEWED",
+      "disposition": "The exploit requires Liquidsoap code/protocol evaluation or its shell pipeline. Those production classes/runtime are absent. Shared inputs reach structured native configuration/annotation parsing, local file resolution and direct process argument APIs, not a shell or Liquidsoap request evaluator. Outbound playlist fetch now has its own guard. Native recording and full remote staging remain missing functionality; exclusion does not claim their future security.",
+      "source": [
+        {
+          "path": "engine/src/media.rs",
+          "exists": true,
+          "sha256": "e79e674ac619c15f787c0faaf7d48b6f74d3f5598154f1042d38b61bb3ef65a6"
+        },
+        {
+          "path": "engine/src/annotate.rs",
+          "exists": true,
+          "sha256": "df0559234dc1d9d7337baef1ccbf63fbec2d7b342996ce8f946ed84985f472cd"
+        },
+        {
+          "path": "backend/src/Radio/Backend/StreamEngine.php",
+          "exists": true,
+          "sha256": "42a0f63193ee3c8c01745be9f483536788c29767ed549b2c14ccd64ba2a87949"
+        },
+        {
+          "path": "backend/src/Radio/AutoDJ/Annotations.php",
+          "exists": true,
+          "sha256": "f9a1796d6ef07966bbb8716a23b6cc801e4a5c31773738175c996aea88de1044"
+        },
+        {
+          "path": "backend/src/Radio/Backend/Command/CopyCommand.php",
+          "exists": true,
+          "sha256": "2ce28277d49a66e33d54ef91a989afc5adc6b78507f941eeeb0fdf6a1478bdcd"
+        }
+      ],
+      "evidence": [
+        "accepted M4/M5E engine/parser/process controls; unchanged engine source/binary"
+      ]
+    },
+    {
+      "advisory": "GHSA-vp2f-cqqp-478j",
+      "summary": "Path Traversal in `currentDirectory` Parameter Enables Remote Code Execution via Media Upload",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-vp2f-cqqp-478j",
+      "severity": "high",
+      "status": "EXISTING_REPAIR_RETAINED_AND_REVIEWED",
+      "disposition": "Current local filesystem methods already normalize getLocalPath/upload/download, rejecting escaping traversal before adapter IO. Flow identifiers are normalized. The advisory bypass is absent; the root traversal and normal nested write are tested. Arbitrary host-created symlinks are a separate deployment/storage boundary.",
+      "source": [
+        {
+          "path": "backend/src/Flysystem/LocalFilesystem.php",
+          "exists": true,
+          "sha256": "8818432fa76b74bc02a1f7a2e04f9a3686667b5f7df4405aa02b051418d43a71"
+        },
+        {
+          "path": "backend/src/Service/Flow.php",
+          "exists": true,
+          "sha256": "67fb6217c6d5f4fe8b6cc670e9963f788a0333d8b79fa9c14413801e10611847"
+        },
+        {
+          "path": "backend/src/Controller/Api/Stations/Files/FlowUploadAction.php",
+          "exists": true,
+          "sha256": "014118c1229e80b810540812a10ba66b53389bc0edaaa74cb4a5438e6a51ec00"
+        }
+      ],
+      "evidence": [
+        "local_upload_traversal_denied;local_upload_valid"
+      ]
+    },
+    {
+      "advisory": "GHSA-93fx-5qgc-wr38",
+      "summary": "RCE via Liquidsoap string interpolation injection in station metadata and playlist URLs",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-93fx-5qgc-wr38",
+      "severity": "high",
+      "status": "REMOVED_EXECUTION_PATH_REVIEWED",
+      "disposition": "The exploit requires Liquidsoap code/protocol evaluation or its shell pipeline. Those production classes/runtime are absent. Shared inputs reach structured native configuration/annotation parsing, local file resolution and direct process argument APIs, not a shell or Liquidsoap request evaluator. Outbound playlist fetch now has its own guard. Native recording and full remote staging remain missing functionality; exclusion does not claim their future security.",
+      "source": [
+        {
+          "path": "engine/src/media.rs",
+          "exists": true,
+          "sha256": "e79e674ac619c15f787c0faaf7d48b6f74d3f5598154f1042d38b61bb3ef65a6"
+        },
+        {
+          "path": "engine/src/annotate.rs",
+          "exists": true,
+          "sha256": "df0559234dc1d9d7337baef1ccbf63fbec2d7b342996ce8f946ed84985f472cd"
+        },
+        {
+          "path": "backend/src/Radio/Backend/StreamEngine.php",
+          "exists": true,
+          "sha256": "42a0f63193ee3c8c01745be9f483536788c29767ed549b2c14ccd64ba2a87949"
+        },
+        {
+          "path": "backend/src/Radio/AutoDJ/Annotations.php",
+          "exists": true,
+          "sha256": "f9a1796d6ef07966bbb8716a23b6cc801e4a5c31773738175c996aea88de1044"
+        },
+        {
+          "path": "backend/src/Radio/Backend/Command/CopyCommand.php",
+          "exists": true,
+          "sha256": "2ce28277d49a66e33d54ef91a989afc5adc6b78507f941eeeb0fdf6a1478bdcd"
+        }
+      ],
+      "evidence": [
+        "accepted M4/M5E engine/parser/process controls; unchanged engine source/binary"
+      ]
+    },
+    {
+      "advisory": "GHSA-9449-rphm-mjqr",
+      "summary": "Pre-Auth File Deletion & Admin RCE",
+      "url": "https://github.com/AzuraCast/AzuraCast/security/advisories/GHSA-9449-rphm-mjqr",
+      "severity": "low",
+      "status": "EXISTING_REPAIR_RETAINED_AND_REVIEWED",
+      "disposition": "Both SFTP internal routes require server-side IS_INTERNAL. A separate public HTTP listener denies them despite forged headers; no history/catalog mutation is accepted.",
+      "source": [
+        {
+          "path": "backend/config/routes/api_internal.php",
+          "exists": true,
+          "sha256": "c8cc7551794bce0ad3a27f8f740d71944271f3f71ed632c4bdc54de2492342c1"
+        },
+        {
+          "path": "backend/src/Middleware/RequireInternalConnection.php",
+          "exists": true,
+          "sha256": "30d86f4ba79ce7a253f3d03ccb0d057e89a17ea5eb3e2559043f4468961c5021"
+        }
+      ],
+      "evidence": [
+        "public_internal_boundary_sftp_event;public_internal_boundary_sftp_auth"
+      ]
+    }
+  ]
+}

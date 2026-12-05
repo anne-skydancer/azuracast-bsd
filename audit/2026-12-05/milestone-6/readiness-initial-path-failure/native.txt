@@ -1,0 +1,66 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/runs/app-00j5666m
+CREATE ROLE
+CREATE DATABASE
+PLATFORM App\Doctrine\Platform\PostgresPlatform
+MAPPINGS 36
+PASS database password preserves whitespace
+PASS database password zero survives environment loading
+PASS baseline refuses an existing database
+PASS legacy database configuration rejected
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+Running database migrations...
+------------------------------
+
+
+ [OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000100                        
+
+
+
+ [OK] Database migration completed!
+PASS application migration first
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+ [OK] Database is already up to date!
+PASS application migration repeat
+PASS mapping validation
+PASS frozen baseline matches current mappings
+PASS non-superuser application connection
+PASS user persisted
+PASS application pg_dump/psql restore
+PASS failed restore rolls back atomically
+PASS bound ingestion boolean/null/Unicode/microseconds
+PASS ingestion conflict handling
+PASS current feedback identity establishes analytics precondition
+PASS playlist repository random
+PASS playlist repository shuffle
+PASS playlist repository sequential
+PASS schedule boolean join query
+PASS listener ingestion update does not duplicate active client
+PASS listener end update
+PASS ORM UTC microsecond round trip
+PASS PostgreSQL station foreign key enforced
+PASS actual analytics task PostgreSQL ingestion
+PASS PHP-generated engine configuration passes accepted native binary verifier
+
+nginx: the configuration file /home/anne/.cache/azuracast-qualification/application/milestone6/profile/runs/app-00j5666m/nginx.conf syntax is ok
+nginx: configuration file /home/anne/.cache/azuracast-qualification/application/milestone6/profile/runs/app-00j5666m/nginx.conf test is successful
+[05-Dec-2026 02:03:50] NOTICE: configuration file /home/anne/.cache/azuracast-qualification/application/milestone6/profile/runs/app-00j5666m/fpm.conf test is successful
+Traceback (most recent call last):
+  File "/home/anne/.cache/azuracast-qualification/application/milestone6/qualification-source/tests/Consolidated/run_readiness.py", line 6, in <module>
+    exec(compile(source,str(original),'exec'),{'__file__':str(original),'__name__':'__main__'})
+  File "/home/anne/.cache/azuracast-qualification/application/milestone6/qualification-source/tests/Application/run.py", line 83, in <module>
+    qualify(root, cache, run, env, vendor)
+  File "/home/anne/.cache/azuracast-qualification/application/milestone6/qualification-source/tests/Application/web_ready.py", line 76, in qualify
+    if supervisor.poll() is not None:raise RuntimeError('Supervisor exited')
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Supervisor exited

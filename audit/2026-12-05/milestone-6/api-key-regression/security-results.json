@@ -1,0 +1,25 @@
+{
+  "superuser_key_denied": {
+    "passed": true,
+    "status": 403,
+    "before": 2,
+    "after": 2,
+    "response_has_generated_key": false
+  },
+  "operator_own_key_allowed": {
+    "passed": true,
+    "status": 200
+  },
+  "superuser_delegation_allowed": {
+    "passed": true,
+    "status": 200
+  },
+  "unknown_user_no_mutation": {
+    "passed": true,
+    "status": 404
+  },
+  "anonymous_no_mutation": {
+    "passed": true,
+    "status": 403
+  }
+}

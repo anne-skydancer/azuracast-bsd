@@ -1,0 +1,4 @@
+Starting zstream tester (64-bits, 1.6.0)
+Seed = 1620
+Trying 5 different sets of parameters
+                                                                                    1/   100    101 fuzzer tests completed   

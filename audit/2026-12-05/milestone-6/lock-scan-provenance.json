@@ -1,0 +1,10 @@
+{
+  "composer_lock_sha256": "70079058cd126d8b954eaa0d2d7fa5285475063286085ebc68be3a704496d3ab",
+  "cargo_lock_sha256": "6da9da3c2db8c607b8c8bc953e09e73bfc2b7a16a3cb12800835324106c258a3",
+  "rustsec_database_revision": "7720381ba9643c278c87f0a39c94c5e129d1522d",
+  "scans_at_utc": "2026-12-05T02:09:18.745021+00:00",
+  "composer_advisories": 0,
+  "rust_advisories": 0,
+  "rust_warnings": 0,
+  "not_application_security_certification": true
+}

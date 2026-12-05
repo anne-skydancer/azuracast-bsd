@@ -1,0 +1,122 @@
+[
+  {
+    "file": "encoder-stall-healthy.pcm.gz",
+    "sample_rate": 8000,
+    "channels": 1,
+    "original_format": "f32le",
+    "samples": 96000,
+    "pcm_sha256": "0d6138c2035d726045770a96f8f9ad1401e94d9b436cbf60cb70f72fe037e614",
+    "archive_sha256": "7ecd231e075564a5cd196a6c4792304146b3a2f0f74f9c553459476ba9bae7c0",
+    "lossless_round_trip_verified": true
+  },
+  {
+    "file": "encoder-stall-same-station.pcm.gz",
+    "sample_rate": 8000,
+    "channels": 1,
+    "original_format": "f32le",
+    "samples": 96000,
+    "pcm_sha256": "bc4f575672129813fa05a2abe94606e68766030aa4ad9de430baf6e5208db7cc",
+    "archive_sha256": "e62f1125aa83c4eede33199a3cbd495a1205267ec86956a5168d21f6dd744218",
+    "lossless_round_trip_verified": true
+  },
+  {
+    "file": "fault-hls.pcm.gz",
+    "sample_rate": 8000,
+    "channels": 1,
+    "original_format": "f32le",
+    "samples": 128000,
+    "pcm_sha256": "defca8a8f14f600ab3e341950ef6f0de659cf1081da8c6dbbce7eb632dd31895",
+    "archive_sha256": "620af889d378abfb2fa5e0150a22ee897233747a91571836135d50544c57a213",
+    "lossless_round_trip_verified": true
+  },
+  {
+    "file": "fault-independent.pcm.gz",
+    "sample_rate": 8000,
+    "channels": 1,
+    "original_format": "f32le",
+    "samples": 128000,
+    "pcm_sha256": "6403ac4343cc7c53c11a2b4cab006a54dfe102fe4ab660cffff17c128081f1c7",
+    "archive_sha256": "d544acab7ab505502fb1b645e82053841fba86cdf32b94ba2a6724146d8163a2",
+    "lossless_round_trip_verified": true
+  },
+  {
+    "file": "hls-fault-mp3.pcm.gz",
+    "sample_rate": 8000,
+    "channels": 1,
+    "original_format": "f32le",
+    "samples": 128000,
+    "pcm_sha256": "42c6584ca276da9c70bbed290d4a0802d2ca651da46460f673f2f428fdb5d025",
+    "archive_sha256": "fe73557c44c7b202410c4a3a994469a8ba92874b57eea5a1b1033bad99496bcb",
+    "lossless_round_trip_verified": true
+  },
+  {
+    "file": "hls-recovered.pcm.gz",
+    "sample_rate": 8000,
+    "channels": 1,
+    "original_format": "f32le",
+    "samples": 56000,
+    "pcm_sha256": "f6238f3d2b686faf4e4e9b94d8a3e94e7674a4b86da3eea586682a3361c33b0c",
+    "archive_sha256": "45c9041befd2fe512e63ace43807e005c9d83a0eb01718bbe80fe5586f0de4c2",
+    "lossless_round_trip_verified": true
+  },
+  {
+    "file": "listen-aac.pcm.gz",
+    "sample_rate": 8000,
+    "channels": 1,
+    "original_format": "f32le",
+    "samples": 224000,
+    "pcm_sha256": "d7e8ca6923ee64db847df7a24c65e605050c6fd924c0fae73413518eea52b026",
+    "archive_sha256": "96ac8fb0d0b80a90e32985edfce118348cf464c337bf138cab8a923e06a5cee9",
+    "lossless_round_trip_verified": true
+  },
+  {
+    "file": "listen-hls.pcm.gz",
+    "sample_rate": 8000,
+    "channels": 1,
+    "original_format": "f32le",
+    "samples": 224000,
+    "pcm_sha256": "d7e8ca6923ee64db847df7a24c65e605050c6fd924c0fae73413518eea52b026",
+    "archive_sha256": "d53e367dced0300f90311476a67e15e0fe81e75cc0c05c4c50b5cd493002412f",
+    "lossless_round_trip_verified": true
+  },
+  {
+    "file": "listen-mp3.pcm.gz",
+    "sample_rate": 8000,
+    "channels": 1,
+    "original_format": "f32le",
+    "samples": 224000,
+    "pcm_sha256": "3e867366364a5199ebade9a0c137b726ba6a53dda83330e0a5e0a898a87fcd72",
+    "archive_sha256": "7dfa635e463e6b912975eb518a935e014d0c656979b417c2ebee651388d3d8a8",
+    "lossless_round_trip_verified": true
+  },
+  {
+    "file": "listen-ogg.pcm.gz",
+    "sample_rate": 8000,
+    "channels": 1,
+    "original_format": "f32le",
+    "samples": 224836,
+    "pcm_sha256": "0503b169b5bf03601daad668e30a48b0428894bbae7cc42e52ac9097b17d4145",
+    "archive_sha256": "46650db5cd96f5a5949c87fb0ba2aa43edc2ac4d3d1204b304954964c65c8efd",
+    "lossless_round_trip_verified": true
+  },
+  {
+    "file": "listen-station2.pcm.gz",
+    "sample_rate": 8000,
+    "channels": 1,
+    "original_format": "f32le",
+    "samples": 224000,
+    "pcm_sha256": "079c4771dc93b933689d1a20a96afbdc091c4f586afd62967f38459de0631994",
+    "archive_sha256": "9936a22aa7b7e820131d7ca67aae2fdb965019dfa03dc33652cad2db60b2a143",
+    "lossless_round_trip_verified": true
+  },
+  {
+    "file": "recovered-mp3.pcm.gz",
+    "sample_rate": 8000,
+    "channels": 1,
+    "original_format": "f32le",
+    "samples": 64000,
+    "pcm_sha256": "822e19b5c6c61e5e65b8427108710a7d4fc1d36aebd57964eea825d45399b6bb",
+    "archive_sha256": "72f94d7001add8540bb684c7ae468544cc72d103cb35b46c6f4dcc1b8dd1acfc",
+    "lossless_round_trip_verified": true
+  }
+]
