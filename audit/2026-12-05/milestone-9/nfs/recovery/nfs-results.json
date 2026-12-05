@@ -1,0 +1,117 @@
+{
+  "nfs_resume_starts_with_administratively_absent_mount": {
+    "passed": true,
+    "detail": {
+      "prior_preflight_fixture": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-4pi0yms5/fixture-private.json",
+      "prior_results": "actual NFS recognition, killed-copy protection, mounted catalogue and initial unmount preservation already passed; no NAS writes performed while mount absent"
+    }
+  },
+  "nfs_missing_startup_fixture_has_original_shared_catalogue": {
+    "passed": true,
+    "detail": null
+  },
+  "nfs_missing_mount_startup_retains_catalogue_and_playlists": {
+    "passed": true,
+    "detail": null
+  },
+  "nfs_missing_mount_guard_rejects_underlay_write": {
+    "passed": true,
+    "detail": {
+      "stdout": "{\"guard_denied\":true,\"reason\":\"Unable to list contents for '\\/', deep listing\\n\\nReason: Storage root is missing or unreadable\",\"underlay_inspection\":\"not assumed; underlying directory may be inaccessible\"}\n",
+      "stderr": "",
+      "scope": "actual application filesystem guard rejects the write; no assumption that an inaccessible underlying directory can be enumerated"
+    }
+  },
+  "nfs_missing_mount_startup_returns_and_station_b_audible": {
+    "passed": true,
+    "detail": null
+  },
+  "nfs_missing_mount_copy_callbacks_reject_unavailable_media": {
+    "passed": true,
+    "detail": null
+  },
+  "nfs_startup_restoration_returns_decoded_station_a_music": {
+    "passed": true,
+    "detail": {
+      "runner_seconds_after_observed_mount": 49.12653220503125,
+      "observed_mount_at": 1796474589.0254717,
+      "first_fresh_copy_completed_at": 1796474612.4191897,
+      "listener_observations": {
+        "a-mp3": 48.37215232849121,
+        "a-hls": 44.89614796638489
+      },
+      "interpretation": "decoded station-frequency observations after a new successful authenticated NFS copy callback; includes delivery/preparation buffers, not pure acoustic or kernel remount latency"
+    }
+  },
+  "nfs_startup_restore_preserves_original_identities": {
+    "passed": true,
+    "detail": null
+  },
+  "nfs_active_loss_retains_catalogue_and_shared_memberships": {
+    "passed": true,
+    "detail": null
+  },
+  "nfs_active_loss_station_b_remains_audible_and_callbacks_fail": {
+    "passed": true,
+    "detail": {
+      "observation": "decoded independent station audio plus actual failed media callback during missing mount; prepared audio may bridge the outage"
+    }
+  },
+  "nfs_active_loss_guard_rejects_underlay_write": {
+    "passed": true,
+    "detail": {
+      "stdout": "{\"guard_denied\":true,\"reason\":\"Unable to list contents for '\\/', deep listing\\n\\nReason: Storage root is missing or unreadable\",\"underlay_inspection\":\"not assumed; underlying directory may be inaccessible\"}\n",
+      "stderr": "",
+      "scope": "actual application filesystem guard rejects the write; no assumption that an inaccessible underlying directory can be enumerated"
+    }
+  },
+  "nfs_active_restore_returns_fresh_copy_and_decoded_station_a_music": {
+    "passed": true,
+    "detail": {
+      "runner_seconds_after_observed_mount": 32.94552119798027,
+      "observed_mount_at": 1796474825.9402964,
+      "first_fresh_copy_completed_at": 1796474841.774997,
+      "listener_observations": {
+        "a-mp3": 24.453420400619507,
+        "a-hls": 32.644694566726685
+      },
+      "interpretation": "decoded station-frequency observations after a new successful authenticated NFS copy callback; includes delivery/preparation buffers, not pure acoustic or kernel remount latency"
+    }
+  },
+  "nfs_final_restore_preserves_original_identities": {
+    "passed": true,
+    "detail": null
+  },
+  "nfs_m8_occurrence_identity_remains_unique": {
+    "passed": true,
+    "detail": null
+  },
+  "retained_nfs_decoded_audio_a-mp3": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 414.77225,
+      "format": "s16le mono 8000 Hz; HLS decoded duration is not wall-clock acoustic latency"
+    }
+  },
+  "retained_nfs_decoded_audio_a-hls": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 414.00975,
+      "format": "s16le mono 8000 Hz; HLS decoded duration is not wall-clock acoustic latency"
+    }
+  },
+  "retained_nfs_decoded_audio_b-mp3": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 415.71275,
+      "format": "s16le mono 8000 Hz; HLS decoded duration is not wall-clock acoustic latency"
+    }
+  },
+  "retained_nfs_decoded_audio_b-hls": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 414.00975,
+      "format": "s16le mono 8000 Hz; HLS decoded duration is not wall-clock acoustic latency"
+    }
+  }
+}

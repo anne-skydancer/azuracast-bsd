@@ -1,0 +1,11 @@
+--- executed-nfs.py
++++ committed-nfs.py
+@@ -8,7 +8,7 @@
+  assert target==expected and work.parent==target and work.name.startswith('nfs-lifecycle-')
+  sid=f['a']['station_id'];admin=f['admin'];report={};snapshots=[];captures=[];coord=expected.parents[1]/'nfs-phase.json'
+  host='/jails/build-bsd'+str(target)
+- remount='mount -t nfs -o nfsv4,minorversion=1,tcp,hard,sec=sys,rsize=65536,wsize=65536,rw,noexec,nosuid,nfsv4acls 10.4.100.200:/Multimedia/m9-qualification '+host
++ remount='mount -t nfs -o nfsv4,minorversion=1,tcp,hard,sec=sys,rsize=65536,wsize=65536,rw,noexec,nosuid 10.4.100.200:/Multimedia/m9-qualification '+host
+  def check(name,value,detail=None):
+   report[name]={'passed':bool(value),'detail':detail};print(('PASS ' if value else 'FAIL ')+name,flush=True);(run/'nfs-results.json').write_text(json.dumps(report,indent=2)+'\n')
+   if not value:raise AssertionError(name)

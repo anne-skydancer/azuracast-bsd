@@ -1,0 +1,44 @@
+[
+  {
+    "phase": "REMOUNT_AFTER_STARTUP",
+    "run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d3ejqt2p",
+    "waiting_for_mounted": true,
+    "jail_target": "/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network",
+    "host_unmount": "umount /jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network",
+    "host_remount": "mount -t nfs -o nfsv4,minorversion=1,tcp,hard,sec=sys,rsize=65536,wsize=65536,rw,noexec,nosuid,nfsv4acls 10.4.100.200:/Multimedia/m9-qualification /jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network",
+    "intervention_timeout_seconds": 1800,
+    "ready_at": 1796474454.4228024,
+    "scope": "administrative unmount/remount of this dedicated export only; no server or physical network interruption",
+    "observed_at": 1796474589.0254717,
+    "wait_seconds": 134.60263137402944,
+    "mounted": true
+  },
+  {
+    "phase": "UNMOUNT_DURING_BROADCAST",
+    "run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d3ejqt2p",
+    "waiting_for_mounted": false,
+    "jail_target": "/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network",
+    "host_unmount": "umount /jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network",
+    "host_remount": "mount -t nfs -o nfsv4,minorversion=1,tcp,hard,sec=sys,rsize=65536,wsize=65536,rw,noexec,nosuid,nfsv4acls 10.4.100.200:/Multimedia/m9-qualification /jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network",
+    "intervention_timeout_seconds": 1800,
+    "ready_at": 1796474638.2408,
+    "scope": "administrative unmount/remount of this dedicated export only; no server or physical network interruption",
+    "observed_at": 1796474690.2109966,
+    "wait_seconds": 51.97012595500564,
+    "mounted": false
+  },
+  {
+    "phase": "REMOUNT_DURING_BROADCAST",
+    "run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d3ejqt2p",
+    "waiting_for_mounted": true,
+    "jail_target": "/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network",
+    "host_unmount": "umount /jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network",
+    "host_remount": "mount -t nfs -o nfsv4,minorversion=1,tcp,hard,sec=sys,rsize=65536,wsize=65536,rw,noexec,nosuid,nfsv4acls 10.4.100.200:/Multimedia/m9-qualification /jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network",
+    "intervention_timeout_seconds": 1800,
+    "ready_at": 1796474696.1300285,
+    "scope": "administrative unmount/remount of this dedicated export only; no server or physical network interruption",
+    "observed_at": 1796474825.9402964,
+    "wait_seconds": 129.81023341801483,
+    "mounted": true
+  }
+]

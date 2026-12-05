@@ -1,0 +1,6 @@
+# file: /home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network
+# owner: root
+# group: anne
+            owner@:rwxp--aARWcCos:-------:allow
+            group@:------a-R-c--s:-------:allow
+         everyone@:------a-R-c--s:-------:allow

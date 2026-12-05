@@ -1,0 +1,19 @@
+{
+  "fallback_file": "resources/error.mp3",
+  "fallback_sha256": "ad8d643b7371c77f3e4ae3219a5a9a4f54b17be283a2fd13fb5cf5e32bacf7d3",
+  "fallback_ffmpeg_duration": "00:00:27.52",
+  "callbacks": [
+    {
+      "phase": "REMOUNT_AFTER_STARTUP",
+      "first_successful_nfs_callback_start_seconds": 23.381,
+      "first_successful_nfs_callback_duration_seconds": 0.012
+    },
+    {
+      "phase": "REMOUNT_DURING_BROADCAST",
+      "first_successful_nfs_callback_start_seconds": 15.824,
+      "first_successful_nfs_callback_duration_seconds": 0.01
+    }
+  ],
+  "inference": "Recovery intervals are consistent with the existing prepared fallback cycle plus delivery/decoder buffering. Successful NFS copy callbacks took about 10\u201312 ms; the gap before those callbacks is not a measured NFS transfer stall. This is a timing inference from callback spacing and configured fallback duration, not a proof of every internal scheduling delay.",
+  "limitation": "No immediate recovery guarantee; fallback duration, preparation and transport buffers affect decoded listener observations. No physical network or stalled kernel I/O test occurred."
+}

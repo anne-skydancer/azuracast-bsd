@@ -1,0 +1,105 @@
+{
+  "a-mp3": {
+    "decoded_seconds": 414.77225,
+    "maximum_silent_decoded_seconds_rms_below_50": 5.299999999999997,
+    "decoder_restart_log": [],
+    "frequency_counts": {
+      "330": 30,
+      "440": 17,
+      "550": 18,
+      "660": 16,
+      "770": 0,
+      "880": 0,
+      "990": 0
+    },
+    "interpretation": "decoded sample continuity only; HLS burst arrival is not acoustic elapsed time; station A fallback/absence periods are expected while storage is unavailable",
+    "qualification_window": {
+      "after_startup_ready": 1796474454.4228024,
+      "before_shutdown": 1796474858.8858175
+    },
+    "decoder_exits_within_qualification_window": []
+  },
+  "a-hls": {
+    "decoded_seconds": 414.00975,
+    "maximum_silent_decoded_seconds_rms_below_50": 5.299999999999997,
+    "decoder_restart_log": [
+      {
+        "time": 1796474445.0508316,
+        "decoder_exit": 8
+      }
+    ],
+    "frequency_counts": {
+      "330": 29,
+      "440": 17,
+      "550": 17,
+      "660": 16,
+      "770": 0,
+      "880": 0,
+      "990": 0
+    },
+    "interpretation": "decoded sample continuity only; HLS burst arrival is not acoustic elapsed time; station A fallback/absence periods are expected while storage is unavailable",
+    "qualification_window": {
+      "after_startup_ready": 1796474454.4228024,
+      "before_shutdown": 1796474858.8858175
+    },
+    "decoder_exits_within_qualification_window": []
+  },
+  "b-mp3": {
+    "decoded_seconds": 415.71275,
+    "maximum_silent_decoded_seconds_rms_below_50": 0,
+    "decoder_restart_log": [
+      {
+        "time": 1796474864.60765,
+        "decoder_exit": 0
+      },
+      {
+        "time": 1796474866.520163,
+        "decoder_exit": 8
+      },
+      {
+        "time": 1796474868.441329,
+        "decoder_exit": 8
+      }
+    ],
+    "frequency_counts": {
+      "330": 0,
+      "440": 0,
+      "550": 0,
+      "660": 0,
+      "770": 127,
+      "880": 119,
+      "990": 119
+    },
+    "interpretation": "decoded sample continuity only; HLS burst arrival is not acoustic elapsed time; station A fallback/absence periods are expected while storage is unavailable",
+    "qualification_window": {
+      "after_startup_ready": 1796474454.4228024,
+      "before_shutdown": 1796474858.8858175
+    },
+    "decoder_exits_within_qualification_window": []
+  },
+  "b-hls": {
+    "decoded_seconds": 414.00975,
+    "maximum_silent_decoded_seconds_rms_below_50": 0,
+    "decoder_restart_log": [
+      {
+        "time": 1796474445.0586724,
+        "decoder_exit": 8
+      }
+    ],
+    "frequency_counts": {
+      "330": 0,
+      "440": 0,
+      "550": 0,
+      "660": 0,
+      "770": 126,
+      "880": 119,
+      "990": 119
+    },
+    "interpretation": "decoded sample continuity only; HLS burst arrival is not acoustic elapsed time; station A fallback/absence periods are expected while storage is unavailable",
+    "qualification_window": {
+      "after_startup_ready": 1796474454.4228024,
+      "before_shutdown": 1796474858.8858175
+    },
+    "decoder_exits_within_qualification_window": []
+  }
+}

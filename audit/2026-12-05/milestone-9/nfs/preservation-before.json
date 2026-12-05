@@ -1,0 +1,6 @@
+{
+  "implementation_revision": "a7f5b2e9b43168366b16a82ddabc807d9392c53f",
+  "all_implementation_backend_engine_frontend_sources_unchanged": true,
+  "engine_binary_sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+  "qualification_extension": "new NativeStorage nfs harness only; accepted original tests and M1\u2013M8 audit evidence unchanged"
+}

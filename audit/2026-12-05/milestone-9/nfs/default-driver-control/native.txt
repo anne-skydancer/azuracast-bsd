@@ -1,0 +1,29 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-bih4wdzj
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000400
+
+PASS independent libraries and explicitly shared identity retain station-specific playlists
+PASS recording destinations are independent but no native recording production is claimed
+PASS complete nested enumeration synchronizes without losing shared references
+PASS empty nested underlay retains catalogue while other root files remain visible
+PASS nested restoration synchronizes and preserves original identifiers
+PASS unreadable nested subtree preserves shared catalogue
+PASS declared missing mount blocks reads and writes without underlay mutations
+PASS durable feedback and staging are excluded from generic age cleanup
+PASS nested completed and partial staging orphans expire without deleting an active lease
+
+PASS actual SDK validation of loopback S3 fixture
+PASS real copy handler stages complete S3 protocol bytes
+PASS truncated S3 response rejected and partial staging cleaned
+PASS restored S3 copy has independent immutable lease
+
+PASS native Rust decodes staged S3 bytes with exact frame count
+PASS actual authenticated storage administration remains available and reports staging failure
+REPRODUCED accepted recording mover overwrites colliding stored path
+REPRODUCED accepted recording mover deletes older file at capacity
+PASS recording collision retains source and original stored evidence
+PASS recording mover retains complete source at capacity and ignores incomplete .tmp
+

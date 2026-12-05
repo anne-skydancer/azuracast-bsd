@@ -1,0 +1,22 @@
+{
+  "preflight": {
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-4pi0yms5",
+    "passed_checks": 6,
+    "disposition": "preflight/copy/catalogue checks passed; startup attempt stopped by test-only PermissionError on inaccessible underlay; not a complete broadcasting pass",
+    "binary": {
+      "sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+      "matches_accepted_m4": false
+    }
+  },
+  "recovery": {
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d3ejqt2p",
+    "passed_checks": 18,
+    "disposition": "complete recovery qualification",
+    "binary": {
+      "sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+      "matches_accepted_m4": false
+    },
+    "core_files_verified_unchanged": 93,
+    "harness_difference": "Only advisory remount string drops rejected nfsv4acls option; executed snapshot retained; assertions unchanged."
+  }
+}

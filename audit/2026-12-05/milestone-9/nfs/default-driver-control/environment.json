@@ -1,0 +1,9 @@
+{
+  "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+  "uid": 1001,
+  "port": 25171,
+  "head": "36bae711f5c41cc5558a397b4719b20c7b156ac2",
+  "dirty": " M tests/Broadcast/.gitignore\n M tests/NativeStorage/run.py\n M tests/NativeStorage/setup.php\n?? audit/2026-12-05/milestone-9/nfs/\n?? tests/NativeStorage/nfs.py\n?? tests/NativeStorage/nfs_copy.php\n",
+  "server_exit": 0,
+  "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+}

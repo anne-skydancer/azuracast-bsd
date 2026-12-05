@@ -1,0 +1,8 @@
+{
+  "failed_admin_restore": "mount_nfs rejected nfsv4acls as an unknown mount option; no successful mount occurred",
+  "cause": "agent converted reported filesystem capability into a settable mount_nfs option",
+  "corrected_command": "mount -t nfs -o nfsv4,minorversion=1,tcp,hard,sec=sys,rsize=65536,wsize=65536,rw,noexec,nosuid 10.4.100.200:/Multimedia/m9-qualification /jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network",
+  "scope": "operator instruction correction only; no application assertion or product source changed",
+  "executed_harness_snapshot": "executed-nfs.py preserves the running script; its advisory host_remount strings include the rejected option and are superseded by this correction and administrator completion confirmations",
+  "remaining_confirmation": "administrator to confirm negotiated parameters and reported ACL capability after successful restore"
+}

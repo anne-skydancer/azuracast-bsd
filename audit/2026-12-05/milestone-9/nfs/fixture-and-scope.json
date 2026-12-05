@@ -1,0 +1,80 @@
+{
+  "administrator_attestation": {
+    "server": "Vault, separate physical QNAP NAS",
+    "protocol": "NFSv4 over TCP",
+    "export": "10.4.100.200:/Multimedia/m9-qualification",
+    "jail_path": "/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network",
+    "identity_mapping": "squash all users to azurabackup:Users",
+    "prior_unprivileged_rw_delete_verified": true,
+    "negotiated_nfsstat_m": {
+      "minorversion": 1,
+      "transport": "TCP",
+      "mount_semantics": "hard",
+      "security": "sys",
+      "rsize": 65536,
+      "wsize": 65536,
+      "consistency": "close-to-open",
+      "verification_source": "administrator FreeBSD nfsstat -m; supplementary user message"
+    },
+    "successful_restoration_nfsstat_m": "nfsv4,minorversion=1,tcp,resvport,nconnect=1,hard,cto,sec=sys,acdirmin=3,acdirmax=60,acregmin=5,acregmax=60,nametimeo=60,negnametimeo=60,rsize=65536,wsize=65536,readdirsize=65536,readahead=1,wcommitsize=16777216,timeout=120,retrans=2147483647",
+    "initial_administrator_reported_host_flags": [
+      "rw",
+      "noexec",
+      "nosuid",
+      "nfsv4acls"
+    ],
+    "actual_restoration_input_options": [
+      "nfsv4",
+      "minorversion=1",
+      "tcp",
+      "hard",
+      "sec=sys",
+      "rsize=65536",
+      "wsize=65536",
+      "rw",
+      "noexec",
+      "nosuid"
+    ]
+  },
+  "authorization": {
+    "allowed": "Only this dedicated disposable export, its administrative mount cycles, ordinary bounded fixture I/O and private application stack",
+    "forbidden": [
+      "parent share/media access",
+      "other NAS directories",
+      "Vault global NFS interruption",
+      "NAS permission changes",
+      "capacity exhaustion on Vault",
+      "privilege escalation",
+      "production infrastructure changes",
+      "Git push",
+      "M10 or Lua implementation"
+    ]
+  },
+  "recognition": {
+    "time": 1796474000.2624366,
+    "target": "/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network",
+    "scope": "only the dedicated /Multimedia/m9-qualification export; no capacity or server outage operations",
+    "df": "Filesystem                                 Type  1K-blocks      Used      Avail Capacity  Mounted on\n10.4.100.200:/Multimedia/m9-qualification  nfs  1817621103 771516144 1046104959    42%    [restricted]\n",
+    "device": 250081247015,
+    "parent_device": 9100365131187526463,
+    "write_read_fsync_rename_delete": true
+  },
+  "scope": "Administrative NFS unmount/remount recovery is distinct from physical network failure, server outage or a stalled/hard NFS request.",
+  "limitations": [
+    "Hard-mounted NFS calls may block in the kernel during server or network unavailability. No bounded deadline for stalled kernel I/O is established.",
+    "Administrative detach/attach is not physical network, NAS outage or stalled I/O qualification."
+  ],
+  "operator_correction": "nfsv4acls was rejected as an input mount_nfs option; valid restoration omitted it and preserved administrator-verified negotiated parameters. Actual ACL readback is recorded separately.",
+  "administrator_underlay_verification": {
+    "command": "test ! -e /jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network/nfs-lifecycle-4pi0yms5",
+    "result": "No underlay library created",
+    "phase": "after active-broadcast unmount, before final restoration",
+    "verification_source": "administrator completion message"
+  },
+  "final_administrator_restoration": {
+    "command_completed_successfully": true,
+    "command": "mount -t nfs -o nfsv4,minorversion=1,tcp,hard,sec=sys,rsize=65536,wsize=65536,rw,noexec,nosuid 10.4.100.200:/Multimedia/m9-qualification /jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network",
+    "verification": "administrator completion message and runner observed mount, fresh callbacks and decoded listener recovery",
+    "mounts_left_present": true
+  }
+}

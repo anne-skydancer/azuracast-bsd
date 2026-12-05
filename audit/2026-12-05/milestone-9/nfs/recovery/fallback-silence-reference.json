@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/bin/ffmpeg",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-i",
+    "/repos/azuracast-bsd/resources/error.mp3",
+    "-ac",
+    "1",
+    "-ar",
+    "8000",
+    "-f",
+    "s16le",
+    "pipe:1"
+  ],
+  "decoded_seconds": 27.517625,
+  "maximum_low_rms_decoded_seconds": 5.099999999999998,
+  "rms_threshold_s16": 50,
+  "window_samples": 800,
+  "interpretation": "Intrinsic low-amplitude intervals in the configured fallback; station A is not claimed to carry continuous own-library music while its storage is absent. Station B has zero low-RMS decoded intervals and no decoder exit within the actual qualification window."
+}

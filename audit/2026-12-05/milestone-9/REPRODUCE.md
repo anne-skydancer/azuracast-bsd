@@ -47,7 +47,7 @@ $PHP tests/NativeStorage/capacity.php $VENDOR $C/milestone9/mount-fixtures/capac
 
 Actual observed failure: `fwrite(): Write of 65536 bytes failed with errno=69 Disc quota exceeded`. The original destination survives and partial staging is removed. Reclamation after unlink is asynchronous on ZFS; the test waits boundedly for actual free capacity before retrying instead of bypassing admission or claiming immediate recovery.
 
-Network storage provisioning is a separately pending administrator operation. Do not substitute the S3 protocol fixture, a directory rename, or the nullfs mount for actual network-mounted storage qualification. No production export may be used.
+Actual NFS administrative unmount/remount qualification is complete. See `nfs/REPRODUCE.md` for the scoped Vault export, verified negotiated parameters, exact commands, test-only probe/command corrections and complete recovery evidence. It does not qualify physical network failure or stalled hard-mounted I/O.
 
 ## Evidence interpretation
 

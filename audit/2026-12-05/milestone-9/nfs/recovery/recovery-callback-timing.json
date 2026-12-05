@@ -1,0 +1,316 @@
+[
+  {
+    "phase": "REMOUNT_AFTER_STARTUP",
+    "events": [
+      {
+        "relative_start_seconds": -5.981,
+        "duration_seconds": 0.012,
+        "action": "nextsong",
+        "status": 200,
+        "uri": "annotate:title=\"Tone 770\",artist=\"Native\",duration=\"8.00\",song_id=\"fe8296a9ac5f82d8127be4bbbb693ceb\",media_id=\"5\",sq_id=\"35\",azuracast_cache_key=\"92ffecd5a5856ed86f7ca8d9_1796474421\",playlist_id=\"2\":media:Native - Tone 770.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": -5.969,
+        "duration_seconds": 0.007,
+        "action": "cp",
+        "status": 200,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d3ejqt2p/stations/b/media/Native - Tone 770.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": -4.186,
+        "duration_seconds": 0.011,
+        "action": "nextsong",
+        "status": 200,
+        "uri": "annotate:title=\"Tone 550\",artist=\"Native\",duration=\"8.00\",song_id=\"66b1b3cc713ad7acd24512c0ca53b581\",media_id=\"3\",sq_id=\"20\",azuracast_cache_key=\"18b06f7623de52e8434141d9_1796474421\",playlist_id=\"1\":media:nfs-lifecycle-4pi0yms5/media/Native - Tone 550.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": -4.175,
+        "duration_seconds": 0.007,
+        "action": "cp",
+        "status": 400,
+        "uri": null,
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 2.018,
+        "duration_seconds": 0.012,
+        "action": "nextsong",
+        "status": 200,
+        "uri": "annotate:title=\"Tone 880\",artist=\"Native\",duration=\"8.00\",song_id=\"c1337d666d1ca67b1ac428747ef0d0ce\",media_id=\"6\",sq_id=\"36\",azuracast_cache_key=\"6579792b7722340d0ad8098c_1796474421\",playlist_id=\"2\":media:Native - Tone 880.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 2.031,
+        "duration_seconds": 0.007,
+        "action": "cp",
+        "status": 200,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d3ejqt2p/stations/b/media/Native - Tone 880.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 10.019,
+        "duration_seconds": 0.013,
+        "action": "nextsong",
+        "status": 200,
+        "uri": "annotate:title=\"Tone 990\",artist=\"Native\",duration=\"8.00\",song_id=\"edfb70a5293685814cc613d959fbf915\",media_id=\"7\",sq_id=\"37\",azuracast_cache_key=\"19d98b668a936790769f8107_1796474421\",playlist_id=\"2\":media:Native - Tone 990.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 10.032,
+        "duration_seconds": 0.007,
+        "action": "cp",
+        "status": 200,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d3ejqt2p/stations/b/media/Native - Tone 990.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 18.02,
+        "duration_seconds": 0.012,
+        "action": "nextsong",
+        "status": 200,
+        "uri": "annotate:title=\"Tone 770\",artist=\"Native\",duration=\"8.00\",song_id=\"fe8296a9ac5f82d8127be4bbbb693ceb\",media_id=\"5\",sq_id=\"39\",azuracast_cache_key=\"92ffecd5a5856ed86f7ca8d9_1796474421\",playlist_id=\"2\":media:Native - Tone 770.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 18.032,
+        "duration_seconds": 0.007,
+        "action": "cp",
+        "status": 200,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d3ejqt2p/stations/b/media/Native - Tone 770.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 23.371,
+        "duration_seconds": 0.01,
+        "action": "nextsong",
+        "status": 200,
+        "uri": "annotate:title=\"Tone 660\",artist=\"Native\",duration=\"8.00\",song_id=\"9b15d8ee6dae1e6156620284dca64aec\",media_id=\"4\",sq_id=\"24\",azuracast_cache_key=\"e584c2765c9de09f1e25820f_1796474421\",playlist_id=\"1\":media:nfs-lifecycle-4pi0yms5/media/Native - Tone 660.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 23.381,
+        "duration_seconds": 0.012,
+        "action": "cp",
+        "status": 200,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network/nfs-lifecycle-4pi0yms5/media/Native - Tone 660.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 26.019,
+        "duration_seconds": 0.013,
+        "action": "nextsong",
+        "status": 200,
+        "uri": "annotate:title=\"Tone 880\",artist=\"Native\",duration=\"8.00\",song_id=\"c1337d666d1ca67b1ac428747ef0d0ce\",media_id=\"6\",sq_id=\"40\",azuracast_cache_key=\"6579792b7722340d0ad8098c_1796474421\",playlist_id=\"2\":media:Native - Tone 880.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 26.032,
+        "duration_seconds": 0.008,
+        "action": "cp",
+        "status": 200,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d3ejqt2p/stations/b/media/Native - Tone 880.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 34.02,
+        "duration_seconds": 0.012,
+        "action": "nextsong",
+        "status": 200,
+        "uri": "annotate:title=\"Tone 990\",artist=\"Native\",duration=\"8.00\",song_id=\"edfb70a5293685814cc613d959fbf915\",media_id=\"7\",sq_id=\"41\",azuracast_cache_key=\"19d98b668a936790769f8107_1796474421\",playlist_id=\"2\":media:Native - Tone 990.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 34.032,
+        "duration_seconds": 0.007,
+        "action": "cp",
+        "status": 200,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d3ejqt2p/stations/b/media/Native - Tone 990.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 42.018,
+        "duration_seconds": 0.012,
+        "action": "nextsong",
+        "status": 200,
+        "uri": "annotate:title=\"Tone 770\",artist=\"Native\",duration=\"8.00\",song_id=\"fe8296a9ac5f82d8127be4bbbb693ceb\",media_id=\"5\",sq_id=\"43\",azuracast_cache_key=\"92ffecd5a5856ed86f7ca8d9_1796474421\",playlist_id=\"2\":media:Native - Tone 770.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 42.03,
+        "duration_seconds": 0.007,
+        "action": "cp",
+        "status": 200,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d3ejqt2p/stations/b/media/Native - Tone 770.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 50.019,
+        "duration_seconds": 0.011,
+        "action": "nextsong",
+        "status": 200,
+        "uri": "annotate:title=\"Tone 880\",artist=\"Native\",duration=\"8.00\",song_id=\"c1337d666d1ca67b1ac428747ef0d0ce\",media_id=\"6\",sq_id=\"44\",azuracast_cache_key=\"6579792b7722340d0ad8098c_1796474421\",playlist_id=\"2\":media:Native - Tone 880.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 50.03,
+        "duration_seconds": 0.007,
+        "action": "cp",
+        "status": 200,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d3ejqt2p/stations/b/media/Native - Tone 880.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 50.931,
+        "duration_seconds": 0.011,
+        "action": "nextsong",
+        "status": 200,
+        "uri": "annotate:title=\"Tone 330\",artist=\"Native\",duration=\"8.00\",song_id=\"43022afca01ade1ac6f7202fdea182a0\",media_id=\"1\",sq_id=\"29\",azuracast_cache_key=\"f34a62d9a126a660fa41424f_1796474421\",playlist_id=\"1\":media:nfs-lifecycle-4pi0yms5/media/Native - Tone 330.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 50.942,
+        "duration_seconds": 0.01,
+        "action": "cp",
+        "status": 200,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network/nfs-lifecycle-4pi0yms5/media/Native - Tone 330.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 58.018,
+        "duration_seconds": 0.013,
+        "action": "nextsong",
+        "status": 200,
+        "uri": "annotate:title=\"Tone 990\",artist=\"Native\",duration=\"8.00\",song_id=\"edfb70a5293685814cc613d959fbf915\",media_id=\"7\",sq_id=\"45\",azuracast_cache_key=\"19d98b668a936790769f8107_1796474421\",playlist_id=\"2\":media:Native - Tone 990.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 58.031,
+        "duration_seconds": 0.007,
+        "action": "cp",
+        "status": 200,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d3ejqt2p/stations/b/media/Native - Tone 990.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 58.931,
+        "duration_seconds": 0.011,
+        "action": "nextsong",
+        "status": 200,
+        "uri": "annotate:title=\"Tone 440\",artist=\"Native\",duration=\"8.00\",song_id=\"0fb6b1735f23fcea1746a81f96dd9c9d\",media_id=\"2\",sq_id=\"33\",azuracast_cache_key=\"cd24e3c9355532792527a51a_1796474421\",playlist_id=\"1\":media:nfs-lifecycle-4pi0yms5/media/Native - Tone 440.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 58.942,
+        "duration_seconds": 0.01,
+        "action": "cp",
+        "status": 200,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network/nfs-lifecycle-4pi0yms5/media/Native - Tone 440.wav",
+        "request_uri": null
+      }
+    ]
+  },
+  {
+    "phase": "REMOUNT_DURING_BROADCAST",
+    "events": [
+      {
+        "relative_start_seconds": -2.896,
+        "duration_seconds": 0.012,
+        "action": "nextsong",
+        "status": 200,
+        "uri": "annotate:title=\"Tone 770\",artist=\"Native\",duration=\"8.00\",song_id=\"fe8296a9ac5f82d8127be4bbbb693ceb\",media_id=\"5\",sq_id=\"79\",azuracast_cache_key=\"92ffecd5a5856ed86f7ca8d9_1796474421\",playlist_id=\"2\":media:Native - Tone 770.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": -2.884,
+        "duration_seconds": 0.007,
+        "action": "cp",
+        "status": 200,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d3ejqt2p/stations/b/media/Native - Tone 770.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 5.104,
+        "duration_seconds": 0.012,
+        "action": "nextsong",
+        "status": 200,
+        "uri": "annotate:title=\"Tone 880\",artist=\"Native\",duration=\"8.00\",song_id=\"c1337d666d1ca67b1ac428747ef0d0ce\",media_id=\"6\",sq_id=\"81\",azuracast_cache_key=\"6579792b7722340d0ad8098c_1796474421\",playlist_id=\"2\":media:Native - Tone 880.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 5.116,
+        "duration_seconds": 0.007,
+        "action": "cp",
+        "status": 200,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d3ejqt2p/stations/b/media/Native - Tone 880.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 13.104,
+        "duration_seconds": 0.011,
+        "action": "nextsong",
+        "status": 200,
+        "uri": "annotate:title=\"Tone 990\",artist=\"Native\",duration=\"8.00\",song_id=\"edfb70a5293685814cc613d959fbf915\",media_id=\"7\",sq_id=\"82\",azuracast_cache_key=\"19d98b668a936790769f8107_1796474421\",playlist_id=\"2\":media:Native - Tone 990.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 13.115,
+        "duration_seconds": 0.008,
+        "action": "cp",
+        "status": 200,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d3ejqt2p/stations/b/media/Native - Tone 990.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 15.812,
+        "duration_seconds": 0.012,
+        "action": "nextsong",
+        "status": 200,
+        "uri": "annotate:title=\"Tone 440\",artist=\"Native\",duration=\"8.00\",song_id=\"0fb6b1735f23fcea1746a81f96dd9c9d\",media_id=\"2\",sq_id=\"67\",azuracast_cache_key=\"cd24e3c9355532792527a51a_1796474421\",playlist_id=\"1\":media:nfs-lifecycle-4pi0yms5/media/Native - Tone 440.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 15.824,
+        "duration_seconds": 0.01,
+        "action": "cp",
+        "status": 200,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network/nfs-lifecycle-4pi0yms5/media/Native - Tone 440.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 21.104,
+        "duration_seconds": 0.012,
+        "action": "nextsong",
+        "status": 200,
+        "uri": "annotate:title=\"Tone 770\",artist=\"Native\",duration=\"8.00\",song_id=\"fe8296a9ac5f82d8127be4bbbb693ceb\",media_id=\"5\",sq_id=\"83\",azuracast_cache_key=\"92ffecd5a5856ed86f7ca8d9_1796474421\",playlist_id=\"2\":media:Native - Tone 770.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 21.117,
+        "duration_seconds": 0.007,
+        "action": "cp",
+        "status": 200,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d3ejqt2p/stations/b/media/Native - Tone 770.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 29.103,
+        "duration_seconds": 0.012,
+        "action": "nextsong",
+        "status": 200,
+        "uri": "annotate:title=\"Tone 880\",artist=\"Native\",duration=\"8.00\",song_id=\"c1337d666d1ca67b1ac428747ef0d0ce\",media_id=\"6\",sq_id=\"84\",azuracast_cache_key=\"6579792b7722340d0ad8098c_1796474421\",playlist_id=\"2\":media:Native - Tone 880.wav",
+        "request_uri": null
+      },
+      {
+        "relative_start_seconds": 29.116,
+        "duration_seconds": 0.007,
+        "action": "cp",
+        "status": 200,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d3ejqt2p/stations/b/media/Native - Tone 880.wav",
+        "request_uri": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "time": 1796474000.2624366,
+  "target": "/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network",
+  "scope": "only the dedicated /Multimedia/m9-qualification export; no capacity or server outage operations",
+  "df": "Filesystem                                 Type  1K-blocks      Used      Avail Capacity  Mounted on\n10.4.100.200:/Multimedia/m9-qualification  nfs  1817621103 771516144 1046104959    42%    [restricted]\n",
+  "device": 250081247015,
+  "parent_device": 9100365131187526463,
+  "write_read_fsync_rename_delete": true
+}

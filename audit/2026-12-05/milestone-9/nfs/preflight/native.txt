@@ -1,0 +1,34 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-4pi0yms5
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000400
+
+PASS actual_dedicated_nfs_export_recognized
+PASS nfs_interrupted_copy_keeps_original_destination
+PASS nfs_killed_writer_releases_lease_and_orphan_is_cleaned
+PASS nfs_complete_retry_atomically_replaces_destination
+PASS nfs_mounted_catalogue_and_shared_playlists_complete
+ADMIN READY UNMOUNT_BEFORE_STARTUP
+OBSERVED UNMOUNT_BEFORE_STARTUP
+PASS nfs_missing_mount_startup_retains_catalogue_and_playlists
+Traceback (most recent call last):
+  File "/repos/azuracast-bsd/tests/NativeStorage/run.py", line 16, in <module>
+    exec(compile(source,str(driver),'exec'),{'__file__':str(Path(__file__)),'__name__':'__main__'})
+  File "/repos/azuracast-bsd/tests/DurableFeedback/run.py", line 12, in <module>
+    sys.argv=[str(original),a.cache,'--scenario','faults','--script',('tests/DurableFeedback/setup.php' if a.checks in ['checks','protocol'] else 'tests/DurableFeedback/recovery_setup.php'),'--engine',str(a.engine),'--icecast',str(a.icecast),'--vendor',str(a.vendor)];source=original.read_text().replace('.cache/azuracast-qualification/broadcast','.cache/azuracast-qualification/application/milestone6/broadcast-profile').replace("'tests/ApplicationLifecycle/','build/patches/'","'tests/ApplicationLifecycle/','tests/DurableFeedback/','build/patches/'");exec(compile(source,str(original),'exec'),{'__file__':str(original),'__name__':'__main__'})
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/run.py", line 138, in <module>
+    qualify(root, cache, run, env, vendor)
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/broadcast.py", line 98, in qualify
+    execute(root,cache,run,env,vendor,fixture,php,request,rows,sql,listeners,restarted,pool,gateway)
+  File "/repos/azuracast-bsd/tests/NativeStorage/nfs.py", line 81, in execute
+    check('nfs_missing_mount_does_not_create_underlay_library',not work.exists())
+                                                                   ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/pathlib.py", line 860, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "/usr/local/lib/python3.12/pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network/nfs-lifecycle-4pi0yms5'

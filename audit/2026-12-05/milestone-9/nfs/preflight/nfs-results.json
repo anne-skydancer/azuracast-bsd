@@ -1,0 +1,46 @@
+{
+  "actual_dedicated_nfs_export_recognized": {
+    "passed": true,
+    "detail": {
+      "df": "Filesystem                                 Type  1K-blocks      Used      Avail Capacity  Mounted on\n10.4.100.200:/Multimedia/m9-qualification  nfs  1817621091 771516144 1046104947    42%    [restricted]\n",
+      "flags": 2,
+      "identity_mapping": "administrator verified: squash all to azurabackup:Users",
+      "protocol": "administrator verified NFSv4 over TCP; no global server interruption"
+    }
+  },
+  "nfs_interrupted_copy_keeps_original_destination": {
+    "passed": true,
+    "detail": {
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+        "/repos/azuracast-bsd/tests/NativeStorage/nfs_copy.php",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-4pi0yms5/stations/a/media/Native - Tone 330.wav",
+        "/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network/nfs-lifecycle-4pi0yms5/.atomic/destination.bin"
+      ],
+      "signal": "SIGKILL to this disposable copying child only",
+      "partial": {
+        "partial_bytes": 65536,
+        "uri": "/home/anne/.cache/azuracast-qualification/application/milestone9/mount-fixtures/network/nfs-lifecycle-4pi0yms5/.atomic/.media-staging/0187a7a961dfa1a6e5cd30da25f5f41f.part"
+      },
+      "original_sha256": "b8b65a7f6095b871c745f965f2f733ae71f5e8f0271dcc69722add25858eddbf",
+      "scope": "actual NFS write interrupted by process termination; not a simulated network outage"
+    }
+  },
+  "nfs_killed_writer_releases_lease_and_orphan_is_cleaned": {
+    "passed": true,
+    "detail": null
+  },
+  "nfs_complete_retry_atomically_replaces_destination": {
+    "passed": true,
+    "detail": null
+  },
+  "nfs_mounted_catalogue_and_shared_playlists_complete": {
+    "passed": true,
+    "detail": null
+  },
+  "nfs_missing_mount_startup_retains_catalogue_and_playlists": {
+    "passed": true,
+    "detail": null
+  }
+}

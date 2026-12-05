@@ -1,0 +1,31 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d3ejqt2p
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000400
+
+PASS nfs_resume_starts_with_administratively_absent_mount
+PASS nfs_missing_startup_fixture_has_original_shared_catalogue
+PASS nfs_missing_mount_startup_retains_catalogue_and_playlists
+PASS nfs_missing_mount_guard_rejects_underlay_write
+PASS nfs_missing_mount_startup_returns_and_station_b_audible
+PASS nfs_missing_mount_copy_callbacks_reject_unavailable_media
+ADMIN READY REMOUNT_AFTER_STARTUP
+OBSERVED REMOUNT_AFTER_STARTUP
+PASS nfs_startup_restoration_returns_decoded_station_a_music
+PASS nfs_startup_restore_preserves_original_identities
+ADMIN READY UNMOUNT_DURING_BROADCAST
+OBSERVED UNMOUNT_DURING_BROADCAST
+PASS nfs_active_loss_retains_catalogue_and_shared_memberships
+PASS nfs_active_loss_station_b_remains_audible_and_callbacks_fail
+PASS nfs_active_loss_guard_rejects_underlay_write
+ADMIN READY REMOUNT_DURING_BROADCAST
+OBSERVED REMOUNT_DURING_BROADCAST
+PASS nfs_active_restore_returns_fresh_copy_and_decoded_station_a_music
+PASS nfs_final_restore_preserves_original_identities
+PASS nfs_m8_occurrence_identity_remains_unique
+PASS retained_nfs_decoded_audio_a-mp3
+PASS retained_nfs_decoded_audio_a-hls
+PASS retained_nfs_decoded_audio_b-mp3
+PASS retained_nfs_decoded_audio_b-hls

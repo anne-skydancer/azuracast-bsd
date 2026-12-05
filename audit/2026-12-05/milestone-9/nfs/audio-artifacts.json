@@ -1,0 +1,30 @@
+[
+  {
+    "file": "recovery/b-mp3.pcm.xz",
+    "format": "s16le mono 8000 Hz",
+    "raw_bytes": 6651404,
+    "raw_sha256": "3aee9549b753d74df3b15d0f76efd8d1b60f4656392ee831c2734f8b5bf98953",
+    "compressed_sha256": "0ca143051bcebb1b5c205c708318db30b8ee96ab4717424805407a95aedefd3a"
+  },
+  {
+    "file": "recovery/a-hls.pcm.xz",
+    "format": "s16le mono 8000 Hz",
+    "raw_bytes": 6624156,
+    "raw_sha256": "71efd7f720ac61439aac178f886bc98389beabafaa9a8d20d1d3166a1c80cc1b",
+    "compressed_sha256": "5eba5db142a0ff5f666e94e6ccf0528d018b9da8460daaef5178e56cbb7d8a4a"
+  },
+  {
+    "file": "recovery/a-mp3.pcm.xz",
+    "format": "s16le mono 8000 Hz",
+    "raw_bytes": 6636356,
+    "raw_sha256": "2f7a90442f3a0a56f32260d6437360ea637be96e9ab805a8c2bae1fdf2588429",
+    "compressed_sha256": "9506bab2d64554277d4adaf45bc93aaac5b9c8c872b9cbcc829b20393c8a4492"
+  },
+  {
+    "file": "recovery/b-hls.pcm.xz",
+    "format": "s16le mono 8000 Hz",
+    "raw_bytes": 6624156,
+    "raw_sha256": "4358687f5ec2dcce78ed63837dfab6de0dc0709282f5d294bac07012cedea43c",
+    "compressed_sha256": "bca6e108ac580e739b7d9c277b2797d6d9670fe5d7bbc31a215b3287c5ece4f5"
+  }
+]

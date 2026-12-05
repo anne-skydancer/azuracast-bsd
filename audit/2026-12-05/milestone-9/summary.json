@@ -1,0 +1,35 @@
+{
+  "recommendation": "accept M9 within documented native storage implementation and focused qualification scope",
+  "product_implementation_revision": "a7f5b2e9b43168366b16a82ddabc807d9392c53f",
+  "nfs_harness_revision": "b892a55de5db90bbcfc5c3cf8feb45347731e017",
+  "nfs_recovery_checks_passed": 18,
+  "nfs_preflight_checks_retained": 6,
+  "decoded_nfs_captures": 4,
+  "total_decoded_m9_artifacts_including_labelled_investigation": 50,
+  "startup_recovery": {
+    "runner_seconds_after_observed_mount": 49.12653220503125,
+    "observed_mount_at": 1796474589.0254717,
+    "first_fresh_copy_completed_at": 1796474612.4191897,
+    "listener_observations": {
+      "a-mp3": 48.37215232849121,
+      "a-hls": 44.89614796638489
+    },
+    "interpretation": "decoded station-frequency observations after a new successful authenticated NFS copy callback; includes delivery/preparation buffers, not pure acoustic or kernel remount latency"
+  },
+  "active_recovery": {
+    "runner_seconds_after_observed_mount": 32.94552119798027,
+    "observed_mount_at": 1796474825.9402964,
+    "first_fresh_copy_completed_at": 1796474841.774997,
+    "listener_observations": {
+      "a-mp3": 24.453420400619507,
+      "a-hls": 32.644694566726685
+    },
+    "interpretation": "decoded station-frequency observations after a new successful authenticated NFS copy callback; includes delivery/preparation buffers, not pure acoustic or kernel remount latency"
+  },
+  "all_product_sources_and_dependencies_preserved": true,
+  "actual_nfs_gate_complete": true,
+  "physical_network_and_stalled_kernel_io_qualified": false,
+  "native_live_recording_implemented": false,
+  "extended_endurance_performed": false,
+  "review_gate": "stop; no M10/Lua or deployment authorization inferred"
+}

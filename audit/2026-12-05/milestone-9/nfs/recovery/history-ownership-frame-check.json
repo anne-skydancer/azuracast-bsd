@@ -1,0 +1,9 @@
+{
+  "all_history_media_owned_by_correct_station": true,
+  "history_rows": 60,
+  "completed_rows": 59,
+  "completed_position_frames": 352800,
+  "sample_rate": 44100,
+  "seconds": 8,
+  "source": "actual PostgreSQL history, qualified emitted-frame contract; no acoustic duration inferred from HLS"
+}

@@ -1,0 +1,11 @@
+{
+    "independent libraries and explicitly shared identity retain station-specific playlists": true,
+    "recording destinations are independent but no native recording production is claimed": true,
+    "complete nested enumeration synchronizes without losing shared references": true,
+    "empty nested underlay retains catalogue while other root files remain visible": true,
+    "nested restoration synchronizes and preserves original identifiers": true,
+    "unreadable nested subtree preserves shared catalogue": true,
+    "declared missing mount blocks reads and writes without underlay mutations": true,
+    "durable feedback and staging are excluded from generic age cleanup": true,
+    "nested completed and partial staging orphans expire without deleting an active lease": true
+}

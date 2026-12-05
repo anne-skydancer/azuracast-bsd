@@ -1,0 +1,10 @@
+from pathlib import Path
+import subprocess,array,math,json
+r=Path('/repos/azuracast-bsd');d=Path.home()/'.cache/azuracast-qualification/application/milestone9';o=r/'audit/2026-12-05/milestone-9/nfs/recovery';cmd=[str(d.parent/'milestone6/broadcast-profile/bin/ffmpeg'),'-hide_banner','-loglevel','error','-i',str(r/'resources/error.mp3'),'-ac','1','-ar','8000','-f','s16le','pipe:1'];p=subprocess.run(cmd,capture_output=True);assert p.returncode==0;pcm=array.array('h');pcm.frombytes(p.stdout);silent=maximum=0
+for at in range(0,len(pcm),800):
+ block=pcm[at:at+800];rms=math.sqrt(sum(v*v for v in block)/len(block));silent=silent+len(block)/8000 if rms<50 else 0;maximum=max(maximum,silent)
+phases=json.loads((o/'nfs-snapshots.json').read_text());results=json.loads((o/'nfs-results.json').read_text());start=phases[0]['ready_at'];end=results['nfs_active_restore_returns_fresh_copy_and_decoded_station_a_music']['detail'];end=end['observed_mount_at']+end['runner_seconds_after_observed_mount'];continuity=json.loads((o/'decoded-continuity.json').read_text())
+for name,entry in continuity.items():
+ entry['qualification_window']={'after_startup_ready':start,'before_shutdown':end};entry['decoder_exits_within_qualification_window']=[x for x in entry['decoder_restart_log'] if start<=x['time']<=end]
+ if name.startswith('b-'):assert entry['maximum_silent_decoded_seconds_rms_below_50']==0 and entry['decoder_exits_within_qualification_window']==[]
+(o/'decoded-continuity.json').write_text(json.dumps(continuity,indent=2)+'\n');(o/'fallback-silence-reference.json').write_text(json.dumps({'command':cmd,'decoded_seconds':len(pcm)/8000,'maximum_low_rms_decoded_seconds':maximum,'rms_threshold_s16':50,'window_samples':800,'interpretation':'Intrinsic low-amplitude intervals in the configured fallback; station A is not claimed to carry continuous own-library music while its storage is absent. Station B has zero low-RMS decoded intervals and no decoder exit within the actual qualification window.'},indent=2)+'\n');print('Fallback low-RMS maximum',maximum,'B decoded continuity verified')
