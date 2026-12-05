@@ -10,7 +10,9 @@ def observe(run,label,status):
   fd=subprocess.run(['/usr/bin/procstat','--libxo','json','-f',str(row['pid'])],capture_output=True,text=True,timeout=3)
   try:
    entries=json.loads(fd.stdout).get('procstat',{}).get('files',{}).get(str(row['pid']),{})
-   count=len(entries.get('files',[])) if isinstance(entries,dict)else None
-  except ValueError:count=None
-  result.append({'process':row,'open_descriptor_entries':count})
+   files=entries.get('files',[])if isinstance(entries,dict)else[]
+   count=len(files)
+   numeric=sum(isinstance(entry.get('fd'),int)or str(entry.get('fd','')).isdigit()for entry in files)
+  except ValueError:count=None;numeric=None
+  result.append({'process':row,'open_descriptor_entries':count,'numeric_open_descriptors':numeric})
  with(run/'resource-observations.jsonl').open('a')as log:log.write(json.dumps({'time':time.time(),'label':label,'native_process_count':len(known),'observed_count':len(result),'processes':result})+'\n')
