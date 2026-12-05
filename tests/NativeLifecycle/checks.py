@@ -7,7 +7,7 @@ def execute(root,cache,run,env,vendor,f,native,request,rows,sql):
  (run/'private-environment.json').write_text(json.dumps(env));os.chmod(run/'private-environment.json',0o600)
  start_timestamp=int(time.time());report={};listeners={};snapshots=[]
  def check(name,value,detail=None):
-  report[name]={'passed':bool(value),'detail':detail};(run/'native-results.json').write_text(json.dumps(report,indent=2)+'\n');print(('PASS 'if value else'FAIL ')+name,flush=True)
+  report[name]={'passed':bool(value),'observed_at':time.time(),'detail':detail};(run/'native-results.json').write_text(json.dumps(report,indent=2)+'\n');print(('PASS 'if value else'FAIL ')+name,flush=True)
   if not value:raise AssertionError(name)
   if name in ['both_stations_decode_mp3_ogg_aac_aac_hls','existing_stations_continue_through_dynamic_deletion','station_a_audible_after_crash','real_background_workers_running']:
    from resources import observe
@@ -101,8 +101,8 @@ def execute(root,cache,run,env,vendor,f,native,request,rows,sql):
   check('station_b_remains_audible_when_a_stops',wait(lambda:all(heard('b-'+c,at+1)for c in['mp3','ogg','aac','hls']),15))
   started=api('a','backend/start');check('application_station_a_restart_request',started[0]==200,{'http':started[0]});check('station_a_returns_to_own_decoded_audio',wait(lambda:all(heard('a-'+c,time_mark)for c in['mp3','ogg','aac','hls']),35)if(time_mark:=time.time())else False)
   before=lifecycle('a');pid=before['child_pid'];crash_at=time.time();subprocess.run(['/bin/kill','-KILL',str(pid)],check=True)
-  check('native_station_crash_recovery_admitted',wait(lambda:(lifecycle('a')['child_pid']not in[None,pid]and lifecycle('a')['attempts']>=2),15))
-  check('station_a_audible_after_crash',wait(lambda:all(heard('a-'+c,crash_at+2)for c in['mp3','ogg','aac','hls']),35))
+  check('native_station_crash_recovery_admitted',wait(lambda:(lifecycle('a')['child_pid']not in[None,pid]and lifecycle('a')['attempts']>=2),15),{'terminated_pid':pid,'terminated_at':crash_at,'admission_observed_at':time.time(),'elapsed_seconds':time.time()-crash_at,'state':lifecycle('a')})
+  check('station_a_audible_after_crash',wait(lambda:all(heard('a-'+c,crash_at+2)for c in['mp3','ogg','aac','hls']),35),{'terminated_at':crash_at,'decoded_observation_at':time.time(),'elapsed_seconds':time.time()-crash_at,'meaning':'Expected-frequency decoded listener data observed after engine recovery; HLS arrival time is not acoustic elapsed time.'})
   check('station_b_audible_through_a_recovery',all(heard('b-'+c,crash_at)for c in['mp3','ogg','aac','hls']))
   histories=rows('SELECT sh.id,sh.station_id,sh.media_id,sh.playlist_id,sm.storage_location_id FROM song_history sh JOIN station_media sm ON sm.id=sh.media_id ORDER BY sh.id')
   check('persisted_history_attributed_to_station_libraries',all(x['media_id']in{m['media_id']for m in f['a'if x['station_id']==f['a']['station_id']else'b']['media']}for x in histories)and all(any(x['station_id']==f[s]['station_id']for x in histories)for s in['a','b']),histories)
