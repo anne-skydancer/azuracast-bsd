@@ -17,7 +17,8 @@ export type StationRecord = Omit<
     Required<Station>,
     "id" | "is_streamer_live" | "branding_config"
 > & {
-    frontend_config: Required<StationFrontendConfiguration>;
+    frontend_config: Required<Omit<StationFrontendConfiguration,
+        "supervisor_port" | "supervisor_username" | "supervisor_password">>;
     backend_config: Omit<
         Required<StationBackendConfiguration>,
         "stereo_tool_configuration_path"
@@ -49,9 +50,6 @@ export const useAdminStationsForm = defineStore("form-admin-stations", () => {
             relay_pw: "",
             streamer_pw: "",
             host: null,
-            supervisor_port: null,
-            supervisor_username: null,
-            supervisor_password: null,
             port: null,
             max_listeners: null,
             custom_config: "",
@@ -145,9 +143,6 @@ export const useAdminStationsForm = defineStore("form-admin-stations", () => {
                     fields.frontend_config.source_pw,
                     fields.frontend_config.admin_pw,
                     fields.frontend_config.host,
-                    fields.frontend_config.supervisor_port,
-                    fields.frontend_config.supervisor_username,
-                    fields.frontend_config.supervisor_password,
                     fields.frontend_config.port,
                     fields.frontend_config.max_listeners,
                     fields.frontend_config.custom_config,

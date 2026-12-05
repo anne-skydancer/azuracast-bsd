@@ -76,7 +76,7 @@ final readonly class ServiceControlController
             function (ServiceData $row) use ($router, $canRestart) {
                 $row->links = [];
 
-                if ($canRestart) {
+                if ($canRestart && $row->controllable) {
                     $row->links['restart'] = $router->fromHere(
                         'api:admin:services:restart',
                         ['service' => $row->name]

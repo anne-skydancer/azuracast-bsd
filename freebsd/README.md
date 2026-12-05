@@ -1,3 +1,5 @@
+> M10 native service notice: the Supervisor deployment/control recipe below is historical. See [the native service architecture and M11 handoff](native-services/README.md). Do not install competing lifecycle owners. Production installation remains an M11 gate.
+
 > **Milestone 5A update:** PostgreSQL is the sole supported production database.
 > Follow [the native PostgreSQL contract](POSTGRESQL.md). The older MariaDB/distributed recipes below are historical and are not an active installation path.
 

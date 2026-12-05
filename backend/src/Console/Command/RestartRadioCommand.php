@@ -35,10 +35,16 @@ final class RestartRadioCommand extends CommandAbstract
     {
         $this->addArgument('station-name', InputArgument::OPTIONAL)
             ->addOption(
+                'no-service-restart',
+                null,
+                InputOption::VALUE_NONE,
+                'Write configuration without immediately activating services.'
+            )
+            ->addOption(
                 'no-supervisor-restart',
                 null,
                 InputOption::VALUE_NONE,
-                'Do not reload Supervisord immediately with changes.'
+                'Historical alias for --no-service-restart.'
             );
     }
 
@@ -47,7 +53,8 @@ final class RestartRadioCommand extends CommandAbstract
         $io = new SymfonyStyle($input, $output);
 
         $stationName = Types::stringOrNull($input->getArgument('station-name'));
-        $noSupervisorRestart = Types::bool($input->getOption('no-supervisor-restart'));
+        $noSupervisorRestart = Types::bool($input->getOption('no-service-restart'))
+            || Types::bool($input->getOption('no-supervisor-restart'));
 
         if (!empty($stationName)) {
             $station = $this->stationRepo->findByIdentifier($stationName);

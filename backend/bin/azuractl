@@ -1,0 +1,237 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use App\AppFactory;
+use App\Doctrine\ReloadableEntityManagerInterface;
+use App\Entity\Station;
+use App\Nginx\Nginx;
+use App\Radio\Adapters;
+use App\Radio\Configuration;
+use App\Service\Native\Application;
+use App\Service\Native\Lifecycle;
+use App\Service\Native\Runtime;
+use App\Service\RedisFactory;
+use Doctrine\DBAL\DriverManager;
+use Gettext\Translator;
+use Gettext\TranslatorFunctions;
+
+$root = dirname(__DIR__, 2);
+$loader = require(getenv('COMPOSER_VENDOR_DIR') ?: $root . '/vendor') . '/autoload.php';
+$loader->addPsr4('App\\', $root . '/backend/src/', true);
+TranslatorFunctions::register(new Translator());
+
+$usage = "Usage: azuractl start|stop|restart|status|reload|version|schedule [-s service[,service...]]\n"
+    . "       azuractl start|stop|restart|status --station ID [--role backend|frontend|all]\n"
+    . "       Add --json for structured diagnostics. Configuration: application azuracast.env.\n"
+    . "       Run as the application service user. Safe reload is available for nginx only.\n";
+try {
+    $arguments = array_slice($_SERVER['argv'] ?? [], 1);
+    $action = array_shift($arguments) ?? 'status';
+    if (in_array($action, ['--help', '-h'], true)) {
+        echo $usage;
+        exit(0);
+    }
+    if (!in_array($action, ['start', 'stop', 'restart', 'status', 'reload', 'version', 'probe', 'schedule'], true)) {
+        throw new RuntimeException('Unsupported operation.');
+    }
+    $names = [];
+    $stationId = null;
+    $role = 'all';
+    $json = false;
+    $readiness = false;
+    while ($arguments !== []) {
+        $option = array_shift($arguments);
+        switch ($option) {
+            case '--readiness':
+                $readiness = true;
+                break;
+            case '--json':
+                $json = true;
+                break;
+            case '-s':
+            case '--server':
+                if ($names !== [] || $arguments === []) {
+                    throw new RuntimeException('Supply one service selector.');
+                }
+                $names = explode(',', array_shift($arguments));
+                break;
+            case '--station':
+                $value = array_shift($arguments) ?? '';
+                if ($stationId !== null || !preg_match('/^[1-9][0-9]{0,8}$/D', $value)) {
+                    throw new RuntimeException('Invalid station identifier.');
+                }
+                $stationId = (int)$value;
+                break;
+            case '--role':
+                $role = array_shift($arguments) ?? '';
+                if (!in_array($role, ['all', 'backend', 'frontend'], true)) {
+                    throw new RuntimeException('Invalid station role.');
+                }
+                break;
+            default:
+                throw new RuntimeException('Unsupported option; arbitrary server arguments are not accepted.');
+        }
+    }
+    if ($readiness && ($action !== 'status' || $stationId !== null || $names !== [])) {
+        throw new RuntimeException('Readiness is an explicit application status option.');
+    }
+    if (($stationId !== null && $names !== []) || ($stationId === null && $role !== 'all')) {
+        throw new RuntimeException('Select shared services or a station, not both.');
+    }
+    $environment = AppFactory::buildEnvironment();
+    $lifecycle = new Lifecycle($environment, static function (): never {
+        throw new RuntimeException('Historical control is unavailable in azuractl.');
+    });
+    $runtime = new Runtime($environment, $lifecycle);
+    if ($action === 'version') {
+        $result = ['utility' => 'azuractl', 'lifecycle' => 'native', 'interface_version' => 1];
+    } elseif ($action === 'schedule') {
+        if ($stationId !== null || $names !== []) {
+            throw new RuntimeException('The scheduler does not accept service or station arguments.');
+        }
+        $result = $runtime->schedule();
+    } elseif ($action === 'probe') {
+        if (count($names) !== 1 || !in_array($names[0], ['postgresql', 'valkey'], true)) {
+            throw new RuntimeException('Select one known dependency probe.');
+        }
+        if ($names[0] === 'postgresql') {
+            $db = DriverManager::getConnection([
+                ...$environment->getDatabaseSettings(), 'driver' => 'pdo_pgsql', 'charset' => 'UTF8',
+            ]);
+            $ready = (int)$db->fetchOne('SELECT 1') === 1;
+            $db->fetchOne('SELECT COUNT(*) FROM station');
+            $db->close();
+        } elseif (!$environment->enableRedis()) {
+            $ready = true;
+        } else {
+            $factory = new RedisFactory();
+            $factory->setEnvironment($environment);
+            $ready = $factory->getInstance()->ping() !== false;
+        }
+        $result = ['ready' => $ready];
+        $json = true;
+    } else {
+        $manager = $lifecycle->manager();
+        $result = [];
+        if ($stationId !== null) {
+            $roles = $role === 'all' ? ['frontend', 'backend'] : [$role];
+            if ($action === 'stop') {
+                $roles = array_reverse($roles);
+            }
+            if (in_array($action, ['start', 'restart', 'reload'], true)) {
+                if ($action === 'reload') {
+                    throw new RuntimeException('Station services require restart; safe reload is unsupported.');
+                }
+                $di = AppFactory::createApp()->getContainer();
+                $em = $di->get(ReloadableEntityManagerInterface::class);
+                $station = $em->find(Station::class, $stationId);
+                if ($station === null || !$station->is_enabled) {
+                    throw new RuntimeException('Station is absent or disabled.');
+                }
+                if (!$station->has_started) {
+                    // Match first activation through the application: initialize its
+                    // persisted scheduling state and route configuration before launch.
+                    $station->has_started = true;
+                    $em->persist($station);
+                    $em->flush();
+                    $di->get(Configuration::class)->writeConfiguration(
+                        $station,
+                        reloadSupervisor: false
+                    );
+                    $di->get(Nginx::class)->writeConfiguration($station);
+                }
+                $adapters = $di->get(Adapters::class);
+                foreach ($roles as $selected) {
+                    $adapter = $selected === 'backend'
+                        ? $adapters->requireBackendAdapter($station) : $adapters->requireFrontendAdapter($station);
+                    if (!$adapter->hasCommand($station)) {
+                        throw new RuntimeException('Selected station role is not locally managed.');
+                    }
+                    $adapter->write($station);
+                    $adapter->{$action}($station);
+                    $result[$selected] = $adapter->getLifecycleStatus($station);
+                }
+            } else {
+                foreach ($roles as $selected) {
+                    $id = 'station_' . $stationId . '_' . $selected;
+                    $result[$selected] = $action === 'stop' ? $manager->stop($id) : $manager->status($id);
+                }
+            }
+        } elseif ($names !== []) {
+            foreach ($names as $name) {
+                if (!isset($runtime->names()[$name])) {
+                    throw new RuntimeException('Unknown or disabled application service.');
+                }
+            }
+            foreach ($names as $name) {
+                if ($action === 'reload') {
+                    $runtime->signal($name, 'HUP');
+                    $result[$name] = $runtime->status($name);
+                } else {
+                    $result[$name] = $runtime->{$action}($name);
+                }
+            }
+        } else {
+            $application = new Application($environment, $lifecycle, $runtime);
+            if ($action === 'start') {
+                $result = $application->start();
+            } elseif ($action === 'stop') {
+                $result = $runtime->shutdown();
+            } elseif ($action === 'restart') {
+                $result = $runtime->shutdown();
+                foreach ($result as $status) {
+                    if (!in_array($status['phase'], ['stopped', 'unregistered'], true)) {
+                        throw new RuntimeException('Shutdown is pending; application replacement remains fenced.');
+                    }
+                }
+                $result = $application->start();
+            } elseif ($action === 'status') {
+                $ids = $manager->registered();
+                $result = ['admission_open' => $manager->admissionOpen(),
+                    'components' => array_combine($ids, array_map($manager->status(...), $ids))];
+            } else {
+                throw new RuntimeException('Select a service supporting safe reload.');
+            }
+        }
+    }
+    if ($readiness) {
+        $result['readiness'] = (new Application($environment, $lifecycle, $runtime))->readiness();
+    }
+    echo json_encode($result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES
+        | ($json ? 0 : JSON_PRETTY_PRINT)) . PHP_EOL;
+    if ($action === 'status') {
+        $statuses = $result['components'] ?? $result;
+        $active = false;
+        $degraded = $readiness && (!$result['readiness']['owned_http_ready']
+            || in_array(false, $result['readiness']['dependencies'], true));
+        foreach ($statuses as $id => $status) {
+            if (!is_array($status) || !isset($status['phase'])) {
+                continue;
+            }
+            $active = $active || $status['phase'] === 'alive';
+            if (
+                ($status['desired'] ?? '') === 'running'
+                && !($id === 'php_scheduler' && $status['phase'] === 'owner_exited')
+                && $status['phase'] !== 'alive'
+            ) {
+                $degraded = true;
+            }
+            $degraded = $degraded || in_array($status['phase'], ['stop_pending', 'ownership_unknown', 'orphaned'], true);
+        }
+        exit($degraded ? 1 : ($active ? 0 : 3));
+    }
+    if ($action === 'stop') {
+        foreach ($result as $status) {
+            if (!in_array($status['phase'], ['stopped', 'unregistered'], true)) {
+                exit(1);
+            }
+        }
+    }
+} catch (Throwable $error) {
+    $safeSource = str_starts_with($error->getFile(), $root . '/backend/src/Service/Native/')
+        || $error->getFile() === __FILE__;
+    fwrite(STDERR, 'azuractl: ' . ($safeSource ? $error->getMessage() : 'Dependency or application operation failed (verify private configuration and logs).') . PHP_EOL);
+    exit(1);
+}

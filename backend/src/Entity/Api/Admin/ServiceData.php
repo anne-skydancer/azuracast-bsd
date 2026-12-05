@@ -22,7 +22,11 @@ final class ServiceData
         #[OA\Property]
         public readonly string $description,
         #[OA\Property]
-        public readonly bool $running
+        public readonly bool $running,
+        #[OA\Property]
+        public readonly bool $controllable = true,
+        #[OA\Property(type: 'object', additionalProperties: true)]
+        public readonly ?array $lifecycle = null
     ) {
     }
 
@@ -32,6 +36,8 @@ final class ServiceData
             'name' => $this->name,
             'description' => $this->description,
             'running' => $this->running,
+            'controllable' => $this->controllable,
+            'lifecycle' => $this->lifecycle,
         ];
     }
 }

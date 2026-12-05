@@ -1,3 +1,5 @@
+> Native M10 notice: the old guided Supervisor installer is retired from the production path. See [native service handoff](freebsd/native-services/README.md). Native production packaging/installation remains the M11 review gate; do not use the historical recipe below as a qualified native deployment procedure. No production installation is authorized by M10.
+
 > **Milestone 5A update:** PostgreSQL is the sole supported production database.
 > Follow [the native PostgreSQL contract](freebsd/POSTGRESQL.md). The older MariaDB/distributed recipes below are historical and are not an active installation path.
 

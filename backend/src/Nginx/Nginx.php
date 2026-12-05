@@ -6,16 +6,19 @@ namespace App\Nginx;
 
 use App\Entity\Station;
 use App\Event\Nginx\WriteNginxConfiguration;
+use App\Service\Native\Lifecycle;
+use App\Service\Native\Runtime;
 use Psr\EventDispatcher\EventDispatcherInterface;
-use Supervisor\SupervisorInterface;
 use Symfony\Component\Filesystem\Filesystem;
+use Throwable;
 
 final class Nginx
 {
     private const string PROCESS_NAME = 'nginx';
 
     public function __construct(
-        private readonly SupervisorInterface $supervisor,
+        private readonly Lifecycle $lifecycle,
+        private readonly Runtime $runtime,
         private readonly EventDispatcherInterface $eventDispatcher
     ) {
     }
@@ -39,7 +42,16 @@ final class Nginx
         (new Filesystem())->dumpFile($configPath, $newConfig);
 
         if ($reloadIfChanged) {
-            $this->reload();
+            try {
+                $this->reload();
+            } catch (Throwable $error) {
+                if ($currentConfig === null) {
+                    @unlink($configPath);
+                } else {
+                    (new Filesystem())->dumpFile($configPath, $currentConfig);
+                }
+                throw $error;
+            }
         }
     }
 
@@ -59,12 +71,20 @@ final class Nginx
 
     public function reload(): void
     {
-        $this->supervisor->signalProcess(self::PROCESS_NAME, 'HUP');
+        if ($this->lifecycle->isNative()) {
+            $this->runtime->signal('nginx', 'HUP');
+        } else {
+            $this->lifecycle->comparison()->signalProcess(self::PROCESS_NAME, 'HUP');
+        }
     }
 
     public function reopenLogs(): void
     {
-        $this->supervisor->signalProcess(self::PROCESS_NAME, 'USR1');
+        if ($this->lifecycle->isNative()) {
+            $this->runtime->signal('nginx', 'USR1');
+        } else {
+            $this->lifecycle->comparison()->signalProcess(self::PROCESS_NAME, 'USR1');
+        }
     }
 
     private function getConfigPath(Station $station): string

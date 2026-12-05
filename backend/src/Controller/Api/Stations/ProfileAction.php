@@ -65,6 +65,11 @@ final readonly class ProfileAction implements SingleActionInterface
         $apiResponse->services = new StationServiceStatus(
             backendRunning: null !== $backend && $backend->isRunning($station),
             frontendRunning: null !== $frontend && $frontend->isRunning($station),
+            backendReady: $backend instanceof StreamEngine ? $backend->isReady($station) : null,
+            backendLifecycle: $request->getAcl()->isAllowed(StationPermissions::Broadcasting, $station->id)
+                ? $backend?->getLifecycleStatus($station) : null,
+            frontendLifecycle: $request->getAcl()->isAllowed(StationPermissions::Broadcasting, $station->id)
+                ? $frontend?->getLifecycleStatus($station) : null,
             feedback: $backend instanceof StreamEngine
                 && $request->getAcl()->isAllowed(StationPermissions::Broadcasting, $station->id)
                 ? $backend->getFeedbackStatus($station) : null,

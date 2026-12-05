@@ -12,6 +12,7 @@ use App\Http\Router;
 use App\Nginx\CustomUrls;
 use App\Radio\AbstractLocalAdapter;
 use App\Radio\Configuration;
+use App\Service\Native\Lifecycle;
 use App\Xml\Reader;
 use Exception;
 use GuzzleHttp\Client;
@@ -31,12 +32,12 @@ abstract class AbstractFrontend extends AbstractLocalAdapter
     public function __construct(
         protected AdapterFactory $adapterFactory,
         protected StationMountRepository $stationMountRepo,
-        SupervisorInterface $supervisor,
+        Lifecycle $lifecycle,
         EventDispatcherInterface $dispatcher,
         Router $router,
         Client $httpClient,
     ) {
-        parent::__construct($supervisor, $dispatcher, $router, $httpClient);
+        parent::__construct($lifecycle, $dispatcher, $router, $httpClient);
     }
 
     /**

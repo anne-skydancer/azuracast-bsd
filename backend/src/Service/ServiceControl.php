@@ -7,19 +7,23 @@ namespace App\Service;
 use App\Container\EnvironmentAwareTrait;
 use App\Entity\Api\Admin\ServiceData;
 use App\Exception\SupervisorException;
+use App\Service\Native\Application;
+use App\Service\Native\Lifecycle;
+use App\Service\Native\Runtime;
 use InvalidArgumentException;
 use Supervisor\Exception\Fault\BadNameException;
 use Supervisor\Exception\Fault\NotRunningException;
 use Supervisor\Exception\SupervisorException as SupervisorLibException;
 use Supervisor\ProcessStates;
-use Supervisor\SupervisorInterface;
 
 final class ServiceControl
 {
     use EnvironmentAwareTrait;
 
     public function __construct(
-        private readonly SupervisorInterface $supervisor,
+        private readonly Lifecycle $lifecycle,
+        private readonly Runtime $runtime,
+        private readonly Application $nativeApplication,
         private readonly Centrifugo $centrifugo
     ) {
     }
@@ -29,10 +33,35 @@ final class ServiceControl
     {
         $services = [];
 
+        if ($this->lifecycle->isNative()) {
+            foreach ($this->runtime->names() as $name => $description) {
+                $status = $this->runtime->status($name);
+                $services[] = new ServiceData(
+                    $name,
+                    $description,
+                    $status['phase'] === 'alive',
+                    $name !== 'php-fpm',
+                    $status
+                );
+            }
+            foreach ($this->nativeApplication->dependencies() as $name => $ready) {
+                $services[] = new ServiceData(
+                    $name,
+                    $name === 'postgresql' ? 'PostgreSQL' : 'Valkey',
+                    $ready,
+                    false,
+                    ['owner' => 'operating_system',
+                    'phase' => $ready ? 'authenticated_ready' : 'dependency_unavailable',
+                    'ready' => $ready]
+                );
+            }
+            return $services;
+        }
+
         foreach ($this->getServiceNames() as $name => $description) {
             try {
                 $isRunning = in_array(
-                    $this->supervisor->getProcess($name)->getState(),
+                    $this->lifecycle->comparison()->getProcess($name)->getState(),
                     [
                         ProcessStates::Running,
                         ProcessStates::Starting,
@@ -55,6 +84,13 @@ final class ServiceControl
 
     public function restart(string $service): void
     {
+        if ($this->lifecycle->isNative()) {
+            if ($service === 'php-fpm') {
+                throw new InvalidArgumentException('Use native administrator control to restart the HTTP request runtime.');
+            }
+            $this->runtime->restart($service);
+            return;
+        }
         $serviceNames = $this->getServiceNames();
         if (!isset($serviceNames[$service])) {
             throw new InvalidArgumentException(
@@ -63,12 +99,12 @@ final class ServiceControl
         }
 
         try {
-            $this->supervisor->stopProcess($service);
+            $this->lifecycle->comparison()->stopProcess($service);
         } catch (NotRunningException) {
         }
 
         try {
-            $this->supervisor->startProcess($service);
+            $this->lifecycle->comparison()->startProcess($service);
         } catch (SupervisorLibException $e) {
             throw SupervisorException::fromSupervisorLibException($e, $service);
         }
@@ -76,6 +112,9 @@ final class ServiceControl
 
     public function getServiceNames(): array
     {
+        if ($this->lifecycle->isNative()) {
+            return $this->runtime->names();
+        }
         $services = [
             'cron' => __('Runs routine synchronized tasks'),
             'postgresql' => __('Database'),

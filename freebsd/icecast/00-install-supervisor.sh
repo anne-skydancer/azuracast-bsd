@@ -1,4 +1,6 @@
 #!/bin/sh
+# Historical comparison only; never part of native production startup.
+[ "${AZURACAST_LEGACY_INSTALLER:-0}" = 1 ] || { echo "Supervisor helper retired; historical opt-in required." >&2; exit 1; }
 #
 # freebsd/icecast/00-install-supervisor.sh
 #

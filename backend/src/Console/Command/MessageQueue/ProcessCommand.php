@@ -20,6 +20,7 @@ use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Messenger\Event\WorkerMessageFailedEvent;
 use Symfony\Component\Messenger\EventListener\StopWorkerOnFailureLimitListener;
 use Symfony\Component\Messenger\EventListener\StopWorkerOnTimeLimitListener;
 use Symfony\Component\Messenger\MessageBus;
@@ -88,9 +89,15 @@ final class ProcessCommand extends AbstractSyncCommand
         $this->eventDispatcher->addSubscriber(
             new StopWorkerOnTimeLimitListener($runtime, $busLogger)
         );
+        $failureLimit = 5;
+        $failures = 0;
+        $countFailure = static function (WorkerMessageFailedEvent $event) use (&$failures): void {
+            $failures++;
+        };
         $this->eventDispatcher->addSubscriber(
-            new StopWorkerOnFailureLimitListener(5, $busLogger)
+            new StopWorkerOnFailureLimitListener($failureLimit, $busLogger)
         );
+        $this->eventDispatcher->addListener(WorkerMessageFailedEvent::class, $countFailure);
 
         try {
             $worker = new Worker($receivers, $this->messageBus, $this->eventDispatcher, $busLogger);
@@ -103,6 +110,12 @@ final class ProcessCommand extends AbstractSyncCommand
                     'exception' => $e,
                 ]
             );
+            return 1;
+        } finally {
+            $this->eventDispatcher->removeListener(WorkerMessageFailedEvent::class, $countFailure);
+        }
+        if ($failures >= $failureLimit) {
+            $this->logger->warning('Message worker stopped after reaching its failure limit.');
             return 1;
         }
         return 0;

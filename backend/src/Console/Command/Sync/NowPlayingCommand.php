@@ -128,7 +128,7 @@ final class NowPlayingCommand extends AbstractSyncRunnerCommand
             <<<'DQL'
             SELECT s.short_name
             FROM App\Entity\Station s
-            WHERE s.is_enabled = 1 AND s.has_started = 1
+            WHERE s.is_enabled = true AND s.has_started = true
             DQL
         )->getSingleColumnResult();
 

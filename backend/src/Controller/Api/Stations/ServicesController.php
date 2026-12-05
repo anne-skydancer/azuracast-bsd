@@ -144,12 +144,9 @@ final class ServicesController
         $confirmedDead = false;
         if ($backend instanceof StreamEngine && $station->engine_instance !== null) {
             try {
-                $process = $backend->resolveSupervisor($station)
-                    ->getProcess($backend->getSupervisorFullName($station))->getPayload();
-                $confirmedDead = (int)($process['pid'] ?? -1) === 0
-                    && in_array($process['statename'] ?? '', ['STOPPED', 'EXITED', 'FATAL', 'BACKOFF'], true);
+                $confirmedDead = $backend->isConfirmedDead($station);
             } catch (Throwable) {
-                // An unavailable supervisor is not proof of process death.
+                // An unavailable ownership observation is not proof of process death.
             }
         }
         if (
@@ -171,6 +168,8 @@ final class ServicesController
                 backendReady: $backend instanceof StreamEngine ? $backend->isReady($station) : null,
                 feedback: $backend instanceof StreamEngine ? $backend->getFeedbackStatus($station) : null,
                 playbackReporting: $station->engine_reporting,
+                backendLifecycle: $backend?->getLifecycleStatus($station),
+                frontendLifecycle: $frontend?->getLifecycleStatus($station),
             )
         );
     }
@@ -240,6 +239,12 @@ final class ServicesController
 
             case 'restart':
             default:
+                $frontend->verifyConfiguration($frontend->getCurrentConfiguration($station));
+                if ($frontend->usesNativeLifecycle()) {
+                    $frontend->write($station);
+                    $frontend->restart($station);
+                    return $response->withJson(new Status(true, __('Service restarted.')));
+                }
                 try {
                     $frontend->stop($station);
                 } catch (NotRunningException) {
@@ -293,6 +298,11 @@ final class ServicesController
             case 'restart':
             default:
                 $backend->verifyConfig($backend->getCurrentConfiguration($station));
+                if ($backend->usesNativeLifecycle()) {
+                    $backend->write($station);
+                    $backend->restart($station);
+                    return $response->withJson(new Status(true, __('Service restarted.')));
+                }
                 try {
                     $backend->stop($station);
                 } catch (NotRunningException) {

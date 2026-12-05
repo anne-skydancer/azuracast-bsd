@@ -501,10 +501,21 @@ export interface ApiAdminServerStatsStorageStats {
     used_readable: string;
 }
 
+export interface ApiNativeLifecycleStatus {
+    phase: string;
+    desired?: string;
+    ready?: boolean | null;
+    attempts?: number;
+    normal_cycles?: number;
+    observation_complete?: boolean;
+}
+
 export type ApiAdminServiceData = HasLinks & {
     name: string;
     description: string;
     running: boolean;
+    controllable?: boolean;
+    lifecycle?: ApiNativeLifecycleStatus | null;
 };
 
 export interface ApiAdminStationLogList {
@@ -1360,6 +1371,9 @@ export interface ApiStationSchedule {
 }
 
 export interface ApiStationServiceStatus {
+    backendReady?: boolean | null;
+    backendLifecycle?: ApiNativeLifecycleStatus | null;
+    frontendLifecycle?: ApiNativeLifecycleStatus | null;
     feedback?: {initialized: boolean; durable: boolean; recovery_pending: boolean; pending_events: number;
         retained_occurrences: number; oldest_pending_ms: number | null; last_acknowledged_ms: number | null;
         unadmitted_events: number; expired_events: number; capacity_compactions: number;

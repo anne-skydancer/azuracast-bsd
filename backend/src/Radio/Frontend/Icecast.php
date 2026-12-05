@@ -12,8 +12,11 @@ use App\Http\Router;
 use App\Radio\Enums\StreamFormats;
 use App\Radio\RemoteSupervisorClientFactory;
 use App\Service\Acme;
+use App\Service\Native\Lifecycle;
 use App\Utilities\Arrays;
 use App\Xml\Writer;
+use DOMDocument;
+use DOMXPath;
 use GuzzleHttp\Client;
 use GuzzleHttp\Promise\Utils;
 use GuzzleHttp\Psr7\Uri;
@@ -22,6 +25,7 @@ use NowPlaying\AdapterFactory;
 use NowPlaying\Result\Result;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Http\Message\UriInterface;
+use RuntimeException;
 use Supervisor\Exception\SupervisorException as SupervisorLibException;
 use Supervisor\SupervisorInterface;
 use Symfony\Component\Filesystem\Path;
@@ -44,12 +48,12 @@ class Icecast extends AbstractFrontend
         protected RemoteSupervisorClientFactory $remoteSupervisorFactory,
         AdapterFactory $adapterFactory,
         StationMountRepository $stationMountRepo,
-        SupervisorInterface $supervisor,
+        Lifecycle $lifecycle,
         EventDispatcherInterface $dispatcher,
         Router $router,
         Client $httpClient,
     ) {
-        parent::__construct($adapterFactory, $stationMountRepo, $supervisor, $dispatcher, $router, $httpClient);
+        parent::__construct($adapterFactory, $stationMountRepo, $lifecycle, $dispatcher, $router, $httpClient);
     }
 
     /**
@@ -57,6 +61,9 @@ class Icecast extends AbstractFrontend
      */
     protected function getSupervisor(Station $station): SupervisorInterface
     {
+        if ($this->usesNativeLifecycle()) {
+            throw new RuntimeException('External Supervisor administration is unavailable in the native profile.');
+        }
         $feConfig = $station->frontend_config;
 
         if (null === $feConfig->host) {
@@ -158,6 +165,34 @@ class Icecast extends AbstractFrontend
     public function getConfigurationPath(Station $station): string
     {
         return $station->getRadioConfigDir() . '/icecast.xml';
+    }
+
+    /** Local structural preflight; Icecast has no standalone complete configuration-test command. */
+    public function verifyConfiguration(string $configuration): void
+    {
+        $previous = libxml_use_internal_errors(true);
+        try {
+            $document = new DOMDocument();
+            if (
+                !$document->loadXML($configuration, LIBXML_NONET) || $document->doctype !== null
+                || $document->documentElement?->tagName !== 'icecast'
+            ) {
+                throw new RuntimeException('Invalid Icecast XML configuration.');
+            }
+            $sockets = (new DOMXPath($document))->query('/icecast/listen-socket/port');
+            if ($sockets === false || $sockets->length === 0) {
+                throw new RuntimeException('Icecast requires a valid unprivileged listening port.');
+            }
+            foreach ($sockets as $port) {
+                $value = trim($port->textContent);
+                if (!ctype_digit($value) || (int)$value < 1024 || (int)$value > 65535) {
+                    throw new RuntimeException('Icecast listening port is outside the unprivileged range.');
+                }
+            }
+        } finally {
+            libxml_clear_errors();
+            libxml_use_internal_errors($previous);
+        }
     }
 
     public function getCurrentConfiguration(Station $station): string
@@ -455,6 +490,20 @@ class Icecast extends AbstractFrontend
             ),
             true
         );
+    }
+
+    public function isExternallyManaged(Station $station): bool
+    {
+        return $station->frontend_config->host !== null;
+    }
+
+    public function getCommandArguments(Station $station): ?array
+    {
+        // External Icecast remains a broadcast target, never a silently substituted local service.
+        if ($station->frontend_config->host !== null || $this->getBinary() === null) {
+            return null;
+        }
+        return [$this->getBinary(), '-c', $this->getConfigurationPath($station)];
     }
 
     public function getCommand(Station $station): ?string

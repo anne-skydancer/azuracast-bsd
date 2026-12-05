@@ -23,6 +23,11 @@ while [ $# -gt 0 ]; do
     esac
 done
 
+# M10 retires the Supervisor installation architecture. M11 supplies native packaging.
+if [ "${AZURACAST_LEGACY_INSTALLER:-0}" != 1 ]; then
+    echo "Historical Supervisor installer retired. Follow freebsd/native-services/README.md; native production packaging is an M11 gate." >&2
+    exit 1
+fi
 [ "$MODE" = integrated ] || { echo "Only the integrated PostgreSQL topology is supported." >&2; exit 1; }
 
 # --- helpers ---------------------------------------------------------------

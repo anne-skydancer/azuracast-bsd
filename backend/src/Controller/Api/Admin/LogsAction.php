@@ -223,12 +223,24 @@ final class LogsAction extends StationLogsAction
                 $tempDir . '/php_errors.log',
                 true,
             );
-            $logPaths[] = new LogType(
-                'supervisord',
-                __('Supervisord Log'),
-                $tempDir . '/supervisord.log',
-                true,
-            );
+            if ($this->environment->getLifecycleDriver() === 'native') {
+                foreach ($this->serviceControl->getServiceNames() as $name => $description) {
+                    $logPaths[] = new LogType(
+                        'native_' . $name,
+                        $description,
+                        $this->environment->getNativeServiceDirectory() . '/'
+                        . str_replace('-', '_', $name) . '/output.log',
+                        true
+                    );
+                }
+            } else {
+                $logPaths[] = new LogType(
+                    'supervisord',
+                    __('Supervisord Log'),
+                    $tempDir . '/supervisord.log',
+                    true
+                );
+            }
         }
 
         return $logPaths;

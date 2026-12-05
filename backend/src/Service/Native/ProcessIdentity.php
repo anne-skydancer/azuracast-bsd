@@ -62,12 +62,28 @@ final class ProcessIdentity
             if ($this->snapshot($pid) === null) {
                 return null;
             }
-            throw new RuntimeException('Native process ownership cannot be verified.');
+            // Some native daemon parents expose their exact title but no environment
+            // vector. This was reproduced with full application environments. A PID or
+            // name alone is insufficient: require the actual base binary and exact token.
+            if ($before['name'] !== 'daemon' || $this->executable($pid) !== '/usr/sbin/daemon') {
+                throw new RuntimeException('Native process ownership cannot be verified.');
+            }
+            $arguments = $this->json(['/usr/bin/procstat', '--libxo', 'json', '-c', (string)$pid]);
+            $title = $arguments['procstat']['arguments'][(string)$pid]['arguments'] ?? null;
+            $matches = is_array($title) && count($title) === 1
+                && preg_match('/^daemon: azuracast-[a-z][a-z0-9_]{0,62}-'
+                    . preg_quote($launch, '/') . '\\[[0-9]+\\]$/D', $title[0]) === 1;
+            unset($title, $arguments);
+        } else {
+            $matches = in_array('AZURACAST_LAUNCH_ID=' . $launch, $values, true);
         }
-        $matches = in_array('AZURACAST_LAUNCH_ID=' . $launch, $values, true);
         unset($values, $data);
         $after = $this->snapshot($pid);
-        if (!$matches || $after === null || array_diff_assoc(array_diff_key($before, ['state' => true, 'name' => true]), $after) !== []) {
+        if (
+            !$matches
+            || $after === null
+            || array_diff_assoc(array_diff_key($before, ['state' => true, 'name' => true]), $after) !== []
+        ) {
             return null;
         }
         return $after;
@@ -108,6 +124,66 @@ final class ProcessIdentity
         $this->run(['/bin/kill', '-' . $signal, (string)$pid]);
     }
 
+    /** Corroborate a previously observed member of an anchored, kernel-enforced session. */
+    public function corroborate(array $observed): ?array
+    {
+        $current = $this->snapshot($observed['pid']);
+        if ($current === null || $current['uid'] !== $this->uid || str_starts_with($current['state'], 'Z')) {
+            return null;
+        }
+        foreach (['pid', 'uid', 'jail', 'group', 'session', 'started'] as $key) {
+            if ($current[$key] !== $observed[$key]) {
+                return null;
+            }
+        }
+        return $current;
+    }
+
+    /** Internal controller use only, after validating the native parent/session anchor. */
+    public function signalSessionMember(array $observed, int $session, string $signal): void
+    {
+        if (
+            !in_array($signal, ['TERM', 'KILL', 'HUP', 'USR1'], true)
+            || $observed['session'] !== $session || $this->corroborate($observed) === null
+        ) {
+            throw new RuntimeException('Refusing to signal an uncorroborated service session member.');
+        }
+        $this->run(['/bin/kill', '-' . $signal, (string)$observed['pid']]);
+    }
+
+    /** Listener ownership metadata only; no connection credentials or process arguments. */
+    public function listeningPids(?int $tcpPort = null, ?string $address = null): array
+    {
+        $arguments = ['/usr/bin/sockstat', '--libxo', 'json', '-l'];
+        if ($tcpPort !== null) {
+            if ($tcpPort < 1 || $tcpPort > 65535) {
+                throw new RuntimeException('Invalid native readiness port.');
+            }
+            $arguments = [...$arguments, '-P', 'tcp', '-p', (string)$tcpPort];
+        }
+        $data = $this->json($arguments);
+        $rows = $data['sockstat']['socket'] ?? null;
+        if (!is_array($rows)) {
+            throw new RuntimeException('Native listener ownership is unavailable.');
+        }
+        $pids = [];
+        foreach ($rows as $row) {
+            if (
+                $address !== null && !in_array(
+                    $row['local']['address'] ?? null,
+                    [$address, '*', '0.0.0.0', '::'],
+                    true
+                )
+            ) {
+                continue;
+            }
+            if (isset($row['pid'])) {
+                $pids[] = (int)$row['pid'];
+            }
+        }
+        return array_values(array_unique($pids));
+    }
+
     private function normalize(array $row): array
     {
         foreach (['pid', 'ppid', 'uid', 'jail-id', 'process-group', 'sid', 'start-time', 'state', 'command'] as $key) {
@@ -118,7 +194,9 @@ final class ProcessIdentity
         return [
             'pid' => (int)$row['pid'], 'ppid' => (int)$row['ppid'], 'uid' => (int)$row['uid'],
             'jail' => (int)$row['jail-id'], 'group' => (int)$row['process-group'], 'session' => (int)$row['sid'],
-            'started' => (string)$row['start-time'], 'state' => (string)$row['state'], 'name' => basename(explode(' ', (string)$row['command'], 2)[0]),
+            'started' => (string)$row['start-time'],
+                'state' => (string)$row['state'],
+                'name' => basename(explode(' ', (string)$row['command'], 2)[0]),
         ];
     }
 
@@ -147,7 +225,12 @@ final class ProcessIdentity
         $process->setTimeout(2);
         $process->run();
         // Never propagate stderr/argv/environment: these are observations, not operator-visible secrets.
-        if (!$process->isSuccessful() && !($allowEmpty && $process->getExitCode() === 1 && $process->getErrorOutput() === '')) {
+        if (
+            !$process->isSuccessful()
+            && !($allowEmpty
+            && $process->getExitCode() === 1
+            && $process->getErrorOutput() === '')
+        ) {
             throw new RuntimeException('Native process inspection or signalling failed.');
         }
         $output = $process->getOutput();

@@ -1,256 +1,43 @@
 #!/bin/sh
-#
-# freebsd/webapp/rc.d/azuracast
-#
 # PROVIDE: azuracast
-# REQUIRE: DAEMON NETWORKING valkey postgresql
+# REQUIRE: DAEMON NETWORKING postgresql valkey
 # KEYWORD: shutdown
-#
-# Install to /usr/local/etc/rc.d/azuracast (mode 0555) and enable with:
-#   sysrc azuracast_enable=YES
-#
-# Models the startup ORDER of util/docker/web/scripts/app_startup, but
-# collapses it: app_startup ran *inside* an already-running supervisord
-# (started with everything at autostart=false) and used supervisorctl to
-# sequence php-fpm/centrifugo -> nginx -> "start all" after waiting for
-# redis+db and running one-time setup. Here, Valkey is a separate
-# jail-local rc.d service (REQUIRE'd above, not waited-for over the
-# network), and every program in supervisord.conf is autostart=true
-# already (see the ordering note at the top of that file) — so this
-# script only needs to replicate the two steps that MUST happen before
-# supervisord starts anything at all:
-#   1. Wait for PostgreSQL (configured local host/port) to accept TCP connections — same purpose as Docker's
-#      `uptime_wait db`.
-#   2. Run one-time setup / schema migrations — same purpose as
-#      Docker's `azuracast_cli azuracast:setup --init`.
-# Then it starts supervisord, which brings up nginx/php-fpm/centrifugo/
-# sftpgo (and, once configured, php-worker/php-nowplaying/per-station
-# programs) per supervisord.conf's own priorities.
-#
-# NOTE: AZURACAST_PATH below is a placeholder. This change does not
-# deploy the PHP application (out of scope — "no PHP application code"),
-# so set this to wherever `backend/bin/console` actually lives on this
-# jail before enabling the service, e.g. via /etc/rc.conf.d/azuracast:
-#   azuracast_path="/var/azuracast/www"
-#   azuracast_db_host="<value of POSTGRES_HOST in freebsd/env.conf>"
-#
-# azuracast_db_host defaults to jail-local loopback. Distributed installs set it via
-# /etc/rc.conf.d/azuracast (or `sysrc azuracast_db_host=...`) — this rc.d
-# script runs standalone at jail boot, independent of the git checkout, so
-# it cannot source freebsd/env.conf itself. Set it to this deployment's
-# local PostgreSQL address (see POSTGRES_HOST in freebsd/env.conf).
-# No external database address is needed for the default integrated install.
-#   azuracast_db_port="5432"
-
+# Administrator installs/enables this definition; qualification never installs it.
 . /etc/rc.subr
-
-name="azuracast"
-rcvar="azuracast_enable"
-
+name=azuracast
+desc="AzuraCast native application services"
+rcvar=azuracast_enable
 load_rc_config "$name"
-
 : ${azuracast_enable:="NO"}
-# /var/azuracast/www is not an arbitrary default: the app derives every
-# runtime path (temp, storage, uploads, station configs) from the PARENT
-# of its own deploy dir (backend/src/Environment.php), and nginx.conf's
-# document root is /var/azuracast/www/web -- deploy anywhere else and
-# those all resolve into an unprepared tree. See INSTALL.md step 5.
 : ${azuracast_path:="/var/azuracast/www"}
-: ${azuracast_db_host:="127.0.0.1"}
-: ${azuracast_db_port:="5432"}
-: ${azuracast_db_wait_timeout:="120"}
-
-# NOT named azuracast_user: rc.subr(8) reserves every "${name}_user" as
-# its own directive meaning "run $command itself as this user" (via
-# su(1), or chroot(8) if "${name}_chroot" is set) -- since this script's
-# name="azuracast", a variable literally named azuracast_user would be
-# silently claimed by rc.subr for that purpose instead of the narrower
-# one below (which user to su(1) to for the one-time setup commands in
-# azuracast_run_setup()). Confirmed during a real install: that exact
-# collision silently ran supervisord itself (and therefore every child
-# it spawns -- nginx, php-fpm, ...) as the unprivileged azuracast user
-# for the entire lifetime of the service, with no error at the point it
-# happened. Symptoms traced back to it: nginx's "bind() to 0.0.0.0:80
-# failed (13: Permission denied)" (can't bind <1024 as non-root),
-# supervisord.conf's "user = root" failing with "Can't drop privilege as
-# nonroot user" (can't drop privilege by moving to a *more* privileged
-# user), and very likely the su -m environment-resolution oddity noted
-# below (a same-user-to-same-user su -m is a different code path than
-# the usual root-to-user case). See rc.subr(8) for the full reserved
-# "${name}_*" set (_user, _chroot, _program, _pidfile, _env, ...) before
-# picking any new rc.conf variable name for this script.
-: ${azuracast_setup_user:="azuracast"}
-
-supervisord_bin="/usr/local/bin/supervisord"
-supervisord_conf="/usr/local/etc/supervisord.conf"
-
-# Confirmed during a real install: `su -m` does not reliably resolve a
-# bare `php` off $PATH under this rc.subr invocation context, even though
-# `-m` preserves the caller's environment and an interactive shell as the
-# same user resolves `php` fine. Root cause not identified; the absolute
-# path is the confirmed-working fix, so it's used for every su -m call
-# below rather than relying on PATH lookup inside the su'd shell.
-php_bin="/usr/local/bin/php"
-
-pidfile="/var/run/supervisord.pid"
-command="${supervisord_bin}"
-command_args="-c ${supervisord_conf}"
-
-start_precmd="azuracast_prestart"
-start_postcmd="azuracast_poststart"
-stop_cmd="azuracast_stop"
-status_cmd="azuracast_status"
-
-azuracast_wait_for_db()
+: ${azuracast_php:="/usr/local/bin/php"}
+# Deliberately separate from rc.subr's reserved ${name}_user variable.
+: ${azuracast_service_account:="azuracast"}
+required_files="${azuracast_path}/backend/bin/azuractl"
+start_cmd="azuracast_control start"
+stop_cmd="azuracast_control stop"
+restart_cmd="azuracast_control restart"
+status_cmd="azuracast_control status"
+# No blanket reload: only azuractl reload -s nginx has qualified safe semantics.
+azuracast_control()
 {
-    if [ -z "${azuracast_db_host}" ]; then
-        err 1 "azuracast_db_host must be set via sysrc (e.g. sysrc azuracast_db_host=<local PostgreSQL IP>)"
-    fi
-
-    echo "Waiting for MariaDB at ${azuracast_db_host}:${azuracast_db_port}..."
-
-    i=0
-    while ! nc -z -w1 "${azuracast_db_host}" "${azuracast_db_port}" >/dev/null 2>&1; do
-        i=$((i + 1))
-        if [ "$i" -ge "${azuracast_db_wait_timeout}" ]; then
-            err 1 "MariaDB (${azuracast_db_host}:${azuracast_db_port}) did not become reachable within ${azuracast_db_wait_timeout}s"
-        fi
-        sleep 1
-    done
-
-    echo "MariaDB is reachable."
-}
-
-# Confirmed during a real install: values written to azuracast.env by
-# freebsd/webapp/configure-db.sh (plain unquoted `KEY=VALUE` lines, since
-# it's produced with `printf '%s=%s\n' "$_key" "$_value"`, not shell-quoted)
-# do not reliably reach the PHP process spawned via `su -m` under this
-# rc.subr invocation context -- root cause not identified. The confirmed
-# workaround is exporting the values as real shell variables in this
-# script's own environment before calling `su -m` (which preserves/passes
-# through the caller's environment). This can't be done with a naive `.`
-# (dot-source) of the file, since an unquoted value containing a space
-# (e.g. a generated password) would be dot-sourced as two separate shell
-# words instead of one value -- so this parses each line explicitly via
-# parameter expansion instead, which never word-splits.
-azuracast_export_env_file()
-{
-    env_file="${azuracast_path}/azuracast.env"
-
-    if [ ! -f "${env_file}" ]; then
-        return 0
-    fi
-
-    while IFS= read -r line || [ -n "${line}" ]; do
-        case "${line}" in
-            ''|'#'*)
-                continue
-                ;;
-        esac
-        env_key=${line%%=*}
-        env_value=${line#*=}
-        export "${env_key}=${env_value}"
-    done < "${env_file}"
-}
-
-azuracast_run_setup()
-{
-    console="${azuracast_path}/backend/bin/console"
-
-    if [ ! -x "${console}" ] && [ ! -f "${console}" ]; then
-        echo "WARNING: ${console} not found -- skipping azuracast:setup/migrations." 1>&2
-        echo "Set azuracast_path in rc.conf once the app is deployed." 1>&2
-        return 0
-    fi
-
-    azuracast_export_env_file
-
-    echo "Running one-time AzuraCast setup/migrations..."
-
-    # azuracast:setup --init is the real command Docker's app_startup
-    # invokes via `azuracast_cli azuracast:setup --init`
-    # (backend/src/Console/Command/SetupCommand.php, --init flag forces
-    # `update=true`, i.e. it runs migrations + asset/settings init and
-    # is safe to run on every boot -- it does not reload fixtures).
-    su -m "${azuracast_setup_user}" -c "cd '${azuracast_path}' && '${php_bin}' '${console}' azuracast:setup --init" \
-        || err 1 "azuracast:setup --init failed"
-
-    # Best-effort ACME certificate fetch, same as app_startup
-    # ("azuracast_cli azuracast:acme:get-certificate || true").
-    su -m "${azuracast_setup_user}" -c "cd '${azuracast_path}' && '${php_bin}' '${console}' azuracast:acme:get-certificate" \
-        || echo "NOTE: ACME certificate fetch failed/skipped (non-fatal, matches Docker's app_startup behavior)."
-}
-
-azuracast_prestart()
-{
-    azuracast_wait_for_db
-    azuracast_run_setup
-    return 0
-}
-
-# Station programs are autostart=false in their generated supervisord
-# configs -- AzuraCast starts them on demand. At boot, "on demand" is
-# this hook: azuracast:setup --init (in prestart) does attempt a radio
-# restart itself, but supervisord isn't running yet at that point, so it
-# only produces harmless "cURL error 7 ... /var/run/supervisor.sock"
-# warnings (confirmed on a real install). Restarting the stations AFTER
-# supervisord is up is what actually brings broadcasts back at boot.
-azuracast_poststart()
-{
-    console="${azuracast_path}/backend/bin/console"
-
-    if [ ! -f "${console}" ]; then
-        return 0
-    fi
-
-    i=0
-    while ! /usr/local/bin/supervisorctl -c "${supervisord_conf}" status >/dev/null 2>&1; do
-        i=$((i + 1))
-        if [ "$i" -ge 15 ]; then
-            echo "WARNING: supervisord not answering after 15s; start stations from the web UI." 1>&2
-            return 0
-        fi
-        sleep 1
-    done
-
-    azuracast_export_env_file
-
-    echo "Starting radio stations..."
-    su -m "${azuracast_setup_user}" -c "cd '${azuracast_path}' && '${php_bin}' '${console}' azuracast:radio:restart" \
-        || echo "NOTE: station autostart failed (non-fatal; start stations from the web UI)." 1>&2
-}
-
-azuracast_stop()
-{
-    if [ -f "${pidfile}" ] && /usr/local/bin/supervisorctl -c "${supervisord_conf}" status >/dev/null 2>&1; then
-        supervisord_pid=$(cat "${pidfile}" 2>/dev/null)
-
-        /usr/local/bin/supervisorctl -c "${supervisord_conf}" shutdown
-
-        # `supervisorctl shutdown` only REQUESTS shutdown and returns
-        # immediately -- without waiting here, `service azuracast restart`
-        # races its own start phase against the dying supervisord and
-        # fails with "Another program is already listening on a port..."
-        # (confirmed on a real install).
-        if [ -n "${supervisord_pid}" ]; then
-            i=0
-            while kill -0 "${supervisord_pid}" 2>/dev/null; do
-                i=$((i + 1))
-                if [ "$i" -ge 30 ]; then
-                    echo "WARNING: supervisord (pid ${supervisord_pid}) still running after 30s." 1>&2
-                    break
-                fi
-                sleep 1
-            done
-        fi
+    case "$1" in start|stop|restart|status) ;; *) return 1 ;; esac
+    account_uid=$(/usr/bin/id -u "${azuracast_service_account}") || return 1
+    [ "${account_uid}" -ne 0 ] || { warn "The application service account must be unprivileged"; return 1; }
+    if [ "$(/usr/bin/id -u)" -eq 0 ]; then
+        # All application configuration is read AFTER dropping identity. Values are data,
+        # never interpolated into shell code; the outer login shell only execs fixed sh.
+        /usr/bin/env AZURACTL_PHP="${azuracast_php}" \
+            AZURACTL_PATH="${azuracast_path}/backend/bin/azuractl" AZURACTL_ACTION="$1" \
+            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+            /usr/bin/su -m "${azuracast_service_account}" -c 'exec /bin/sh -s' <<'AZURACTL_RUN'
+exec "$AZURACTL_PHP" "$AZURACTL_PATH" "$AZURACTL_ACTION"
+AZURACTL_RUN
+    elif [ "$(/usr/bin/id -u)" -eq "${account_uid}" ]; then
+        "${azuracast_php}" "${azuracast_path}/backend/bin/azuractl" "$1"
     else
-        echo "supervisord does not appear to be running."
+        warn "Run as the configured application account or an authorized OS administrator"
+        return 1
     fi
 }
-
-azuracast_status()
-{
-    /usr/local/bin/supervisorctl -c "${supervisord_conf}" status
-}
-
 run_rc_command "$1"

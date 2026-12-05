@@ -1,3 +1,5 @@
+> M10 native service notice: the Supervisor deployment/control recipe below is historical. See [the native service architecture and M11 handoff](../native-services/README.md). Do not install competing lifecycle owners. Production installation remains an M11 gate.
+
 # Icecast jail supervisord template (FreeBSD, native)
 
 **This is a template/pattern, not a single fixed jail config.** Unlike

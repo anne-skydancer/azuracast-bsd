@@ -54,7 +54,6 @@
     "league/mime-type-detection": "^1.16",
     "league/oauth2-client": "^2.8.1",
     "league/plates": "^3.6",
-    "lstrojny/fxmlrpc": "dev-master",
     "matomo/device-detector": "^6.4.7",
     "mezzio/mezzio-session": "^1.17",
     "mezzio/mezzio-session-cache": "^1.17",
@@ -75,7 +74,6 @@
     "slim/slim": "^4.15",
     "spatie/flysystem-dropbox": "^3.0.2",
     "spomky-labs/otphp": "^11.3",
-    "supervisorphp/supervisor": "dev-main",
     "symfony/cache": "^8",
     "symfony/console": "^8",
     "symfony/event-dispatcher": "^8",
@@ -117,6 +115,8 @@
     "symfony/polyfill-php85": "1.99"
   },
   "require-dev": {
+    "lstrojny/fxmlrpc": "dev-master",
+    "supervisorphp/supervisor": "dev-main",
     "codeception/codeception": "^5.3.2",
     "codeception/module-asserts": "^3.2",
     "codeception/module-cli": "^2.0.1",

@@ -11,6 +11,7 @@ use Symfony\Component\Console\Output\ConsoleOutputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\Lock\Lock;
+use Symfony\Component\Process\Exception\ProcessTimedOutException;
 use Symfony\Component\Process\Process;
 
 abstract class AbstractSyncRunnerCommand extends AbstractSyncCommand
@@ -40,6 +41,11 @@ abstract class AbstractSyncRunnerCommand extends AbstractSyncCommand
                 $lock->refresh();
             }
 
+            try {
+                $process->checkTimeout();
+            } catch (ProcessTimedOutException) {
+                $this->logger->warning('Sync task exceeded its configured deadline.', ['task' => $processName]);
+            }
             if ($process->isRunning()) {
                 continue;
             }
@@ -75,7 +81,7 @@ abstract class AbstractSyncRunnerCommand extends AbstractSyncCommand
         $process = new Process(
             array_merge(
                 [
-                    'php',
+                    $this->environment->getPhpCliBinary(),
                     $this->environment->getBackendDirectory() . '/bin/console',
                 ],
                 $consoleCommand

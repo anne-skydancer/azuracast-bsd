@@ -23,7 +23,11 @@ final readonly class StationServiceStatus
         #[OA\Property(type: 'object', additionalProperties: true)]
         public ?array $feedback = null,
         #[OA\Property(type: 'object', additionalProperties: true)]
-        public ?array $playbackReporting = null
+        public ?array $playbackReporting = null,
+        #[OA\Property(type: 'object', additionalProperties: true)]
+        public ?array $backendLifecycle = null,
+        #[OA\Property(type: 'object', additionalProperties: true)]
+        public ?array $frontendLifecycle = null
     ) {
     }
 }

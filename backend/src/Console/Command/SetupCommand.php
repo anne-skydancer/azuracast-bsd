@@ -96,7 +96,7 @@ final class SetupCommand extends CommandAbstract
 
         $restartArgs = [];
         if ($this->environment->isDocker()) {
-            $restartArgs['--no-supervisor-restart'] = true;
+            $restartArgs['--no-service-restart'] = true;
         }
 
         $this->runCommand(

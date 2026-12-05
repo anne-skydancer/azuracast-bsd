@@ -1,4 +1,6 @@
 #!/bin/sh
+# Historical comparison only: never run alongside the native lifecycle owner.
+[ "${AZURACAST_LEGACY_INSTALLER:-0}" = 1 ] || { echo "Legacy Supervisor watchdog retired from the native path." >&2; exit 1; }
 #
 # freebsd/icecast/watchdog.sh
 #

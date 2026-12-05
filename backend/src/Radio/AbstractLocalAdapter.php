@@ -14,8 +14,10 @@ use App\Exception\Supervisor\NotRunningException;
 use App\Exception\SupervisorException;
 use App\Http\Router;
 use App\Radio\Backend\BackendInterface;
+use App\Service\Native\Lifecycle;
 use GuzzleHttp\Client;
 use Psr\EventDispatcher\EventDispatcherInterface;
+use RuntimeException;
 use Supervisor\Exception\Fault;
 use Supervisor\Exception\SupervisorException as SupervisorLibException;
 use Supervisor\ProcessStates;
@@ -30,7 +32,7 @@ abstract class AbstractLocalAdapter
     use EnvironmentAwareTrait;
 
     public function __construct(
-        protected SupervisorInterface $supervisor,
+        protected Lifecycle $lifecycle,
         protected EventDispatcherInterface $dispatcher,
         protected Router $router,
         protected Client $httpClient,
@@ -60,16 +62,25 @@ abstract class AbstractLocalAdapter
         }
 
         $newConfig = $this->getCurrentConfiguration($station) ?? '';
-        if ($this instanceof BackendInterface) {
-            $this->verifyConfig($newConfig);
-        }
+        $this->verifyConfiguration($newConfig);
 
         $fsUtils->dumpFile(
             $configPath,
             $newConfig
         );
 
+        if ($this->usesNativeLifecycle()) {
+            chmod($configPath, 0600);
+        }
+
         return 0 !== strcmp($currentConfig, $newConfig);
+    }
+
+    public function verifyConfiguration(string $configuration): void
+    {
+        if ($this instanceof BackendInterface) {
+            $this->verifyConfig($configuration);
+        }
     }
 
     /**
@@ -101,7 +112,7 @@ abstract class AbstractLocalAdapter
      */
     protected function getSupervisor(Station $station): SupervisorInterface
     {
-        return $this->supervisor;
+        return $this->lifecycle->comparison();
     }
 
     /**
@@ -116,6 +127,51 @@ abstract class AbstractLocalAdapter
     public function resolveSupervisor(Station $station): SupervisorInterface
     {
         return $this->getSupervisor($station);
+    }
+
+    public function usesNativeLifecycle(): bool
+    {
+        return $this->lifecycle->isNative();
+    }
+
+    /** Structured commands are defined by typed adapters, never by HTTP parameters. */
+    public function isExternallyManaged(Station $station): bool
+    {
+        return false;
+    }
+
+    public function getCommandArguments(Station $station): ?array
+    {
+        return null;
+    }
+
+    public function getLifecycleStatus(Station $station): ?array
+    {
+        if (!$this->usesNativeLifecycle()) {
+            return null;
+        }
+        $status = $this->lifecycle->manager()->status($this->getSupervisorProgramName($station));
+        if (
+            $this->isExternallyManaged($station) && $status['processes'] === []
+            && in_array($status['phase'], ['unregistered', 'stopped', 'owner_exited', 'restart_limit_reached'], true)
+        ) {
+            return ['desired' => 'external', 'phase' => 'externally_managed', 'processes' => [],
+                'child_pid' => null, 'ready' => null];
+        }
+        return $status;
+    }
+
+    /** Unknown ownership is never proof that the old playback execution ended. */
+    public function isConfirmedDead(Station $station): bool
+    {
+        if (!$this->usesNativeLifecycle()) {
+            $payload = $this->getSupervisor($station)->getProcess($this->getSupervisorFullName($station))->getPayload();
+            return (int)($payload['pid'] ?? -1) === 0
+                && in_array($payload['statename'] ?? '', ['STOPPED', 'EXITED', 'FATAL', 'BACKOFF'], true);
+        }
+        $status = $this->getLifecycleStatus($station);
+        return $status['processes'] === []
+            && in_array($status['phase'], ['stopped', 'unregistered', 'restart_limit_reached', 'owner_exited'], true);
     }
 
     /**
@@ -147,6 +203,11 @@ abstract class AbstractLocalAdapter
             return false;
         }
 
+        if ($this->usesNativeLifecycle()) {
+            $status = $this->getLifecycleStatus($station);
+            return $status['phase'] === 'alive' && $status['child_pid'] !== null;
+        }
+
         $programName = $this->getSupervisorFullName($station);
 
         try {
@@ -170,7 +231,9 @@ abstract class AbstractLocalAdapter
             return false;
         }
 
-        return ($this->getCommand($station) !== null);
+        return $this->usesNativeLifecycle()
+            ? $this->getCommandArguments($station) !== null
+            : $this->getCommand($station) !== null;
     }
 
     /**
@@ -219,6 +282,19 @@ abstract class AbstractLocalAdapter
      */
     public function restart(Station $station): void
     {
+        $this->verifyConfiguration($this->getCurrentConfiguration($station) ?? '');
+        if ($this->usesNativeLifecycle()) {
+            if (!$this->hasCommand($station)) {
+                throw new RuntimeException('Station role is disabled or externally managed.');
+            }
+            $this->lifecycle->manager()->restart(
+                $this->getSupervisorProgramName($station),
+                $this->getCommandArguments($station),
+                $station->getRadioConfigDir(),
+                ['TZ' => $station->timezone, ...$this->getEnvironmentVariables($station)]
+            );
+            return;
+        }
         $this->stop($station);
         $this->start($station);
     }
@@ -243,6 +319,19 @@ abstract class AbstractLocalAdapter
      */
     public function stop(Station $station): void
     {
+        if ($this->usesNativeLifecycle()) {
+            if (
+                $this->isExternallyManaged($station)
+                && $this->getLifecycleStatus($station)['phase'] === 'externally_managed'
+            ) {
+                throw new RuntimeException('External frontend administration is not managed by the local service account.');
+            }
+            $status = $this->lifecycle->manager()->stop($this->getSupervisorProgramName($station));
+            if ($status['phase'] !== 'stopped' && $status['phase'] !== 'unregistered') {
+                throw new RuntimeException('Service shutdown is pending; replacement remains fenced.');
+            }
+            return;
+        }
         if ($this->hasCommand($station)) {
             $programName = $this->getSupervisorFullName($station);
 
@@ -268,6 +357,25 @@ abstract class AbstractLocalAdapter
      */
     public function start(Station $station): void
     {
+        if ($this->usesNativeLifecycle()) {
+            if (!$this->hasCommand($station)) {
+                throw new RuntimeException('Station role is disabled or externally managed; no local service was started.');
+            }
+            $path = $this->getConfigurationPath($station);
+            if ($path !== null && !is_file($path)) {
+                $this->write($station);
+            }
+            if ($path !== null) {
+                $this->verifyConfiguration((string)file_get_contents($path));
+            }
+            $this->lifecycle->manager()->start(
+                $this->getSupervisorProgramName($station),
+                $this->getCommandArguments($station),
+                $station->getRadioConfigDir(),
+                ['TZ' => $station->timezone, ...$this->getEnvironmentVariables($station)],
+            );
+            return;
+        }
         if ($this->hasCommand($station)) {
             $programName = $this->getSupervisorFullName($station);
 

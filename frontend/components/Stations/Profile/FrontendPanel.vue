@@ -15,10 +15,14 @@
                     <small>{{ frontendName }}</small>
                 </h3>
                 <div class="flex-shrink-0">
-                    <running-badge :running="profileData.services.frontendRunning"/>
+                    <running-badge v-if="profileData.services.frontendLifecycle?.phase !== 'externally_managed'" :running="profileData.services.frontendRunning"/>
                 </div>
             </div>
         </template>
+
+        <div v-if="userAllowedForStation(StationPermissions.Broadcasting)" class="px-3">
+            <service-lifecycle-status :state="profileData.services.frontendLifecycle" />
+        </div>
 
         <template v-if="userAllowedForStation(StationPermissions.Broadcasting)">
             <div
@@ -130,7 +134,7 @@
                     {{ langShowHideCredentials }}
                 </span>
             </button>
-            <template v-if="stationData.hasStarted">
+            <template v-if="stationData.hasStarted && profileData.services.frontendLifecycle?.phase !== 'externally_managed'">
                 <button
                     type="button"
                     class="btn btn-link text-secondary"
@@ -171,6 +175,7 @@
 </template>
 
 <script setup lang="ts">
+import ServiceLifecycleStatus from "~/components/Common/ServiceLifecycleStatus.vue";
 import { computed } from "vue";
 import RunningBadge from "~/components/Common/Badges/RunningBadge.vue";
 import CardPage from "~/components/Common/CardPage.vue";

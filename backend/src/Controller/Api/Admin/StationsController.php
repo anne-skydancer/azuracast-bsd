@@ -508,6 +508,10 @@ class StationsController extends AbstractApiCrudController
             }
         }
 
+        if ('native' === $this->configuration->getEnvironment()->getLifecycleDriver()) {
+            $this->nginx->reload();
+        }
+
         $this->em->flush();
 
         foreach ($station->getAllStorageLocations() as $storageLocation) {

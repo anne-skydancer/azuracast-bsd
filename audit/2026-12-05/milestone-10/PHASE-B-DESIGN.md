@@ -34,3 +34,12 @@ Native definitions, dependency/authentication readiness, meaningful status, appl
 ## Demonstrated descriptor boundary correction
 
 The first same-UID controller prototype passed start/launch but repeated start blocked on its action lock. The descriptor was inherited into the daemon child. Native daemon's `-f` closes standard descriptors, not every open PHP request/log/lock handle. Therefore a tiny unprivileged C exec boundary calls native `closefrom(3)` before replacing itself with the fixed `/usr/sbin/daemon`. It accepts no alternative program, refuses root/set-id use, exposes no network endpoint and leaves no resident process. Own PHP lifecycle files also use close-on-exec modes. This is a demonstrated process-isolation requirement, not a new supervisor architecture. Qualification must verify unrelated sentinel descriptors and repeated/concurrent lifecycle actions, not merely a successful launch.
+
+
+## Final implementation disposition
+
+The prospective decisions above are retained as the original design record. Their implemented disposition is documented in `freebsd/native-services/README.md`, with the Kea amendment assessment in `KEA-PRECEDENT.md`.
+
+The selected implementation is a nonresident azuractl entry point and shared typed PHP controller, base daemon finite recovery, local private ownership state, a non-setuid closefrom/exec boundary and exactly one OS-cron scheduler entry. No new control server is introduced. Session observations include FPM's independently created session and pool children. Native parent identity can be corroborated by its exact launch-bearing title when procstat omits its environment vector. Unknown ownership remains a replacement fence.
+
+The implementation validates candidate configurations before disrupting healthy generations, serializes restart, stops retired station roles, initializes first administrative station activation, and reloads generated proxy routes after native station deletion. Supervisor/XML-RPC packages remain development-only for immutable historical comparison. Native production qualification uses a no-dev vendor tree without either package.

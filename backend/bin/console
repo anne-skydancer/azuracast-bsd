@@ -3,10 +3,14 @@
 
 declare(strict_types=1);
 
+use App\AppFactory;
+
 error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED);
 ini_set('display_errors', '1');
 
-require dirname(__DIR__, 2) . '/vendor/autoload.php';
+$root = dirname(__DIR__, 2);
+$loader = require(getenv('COMPOSER_VENDOR_DIR') ?: $root . '/vendor') . '/autoload.php';
+$loader->addPsr4('App\\', $root . '/backend/src/', true);
 
-$cli = App\AppFactory::createCli();
+$cli = AppFactory::createCli();
 $cli->run();

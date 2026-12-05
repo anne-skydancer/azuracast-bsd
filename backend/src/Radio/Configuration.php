@@ -13,10 +13,13 @@ use App\Entity\StationPlaylist;
 use App\Exception;
 use App\Radio\Enums\BackendAdapters;
 use App\Radio\Enums\FrontendAdapters;
+use App\Service\Native\Lifecycle;
 use InvalidArgumentException;
 use RuntimeException;
 use Supervisor\Exception\SupervisorException;
 use Supervisor\SupervisorInterface;
+use Symfony\Component\Filesystem\Filesystem;
+use Throwable;
 
 final class Configuration
 {
@@ -50,6 +53,7 @@ final class Configuration
     public function __construct(
         private readonly Adapters $adapters,
         private readonly StationPlaylistMediaRepository $spmRepo,
+        private readonly Lifecycle $lifecycle,
     ) {
     }
 
@@ -140,6 +144,14 @@ final class Configuration
 
         // Validate before replacing any working adapter/supporting configuration.
         $backend?->verifyConfig($backend->getCurrentConfiguration($station));
+        if ($frontend !== null && $frontend->hasCommand($station)) {
+            $frontend->verifyConfiguration($frontend->getCurrentConfiguration($station) ?? '');
+        }
+
+        if ($this->lifecycle->isNative()) {
+            $this->writeNativeConfiguration($station, $frontend, $backend, $reloadSupervisor, $forceRestart);
+            return;
+        }
 
         // Build and write each adapter's own supervisord config (or remove any stale file for
         // it, if it no longer has a command to run).
@@ -186,6 +198,62 @@ final class Configuration
                 $this->reloadAdapterGroup($station, $frontend, $forceRestart, $softReloadEligible);
             }
         }
+    }
+
+    /** Stage validated adapter configurations before activating either service. */
+    private function writeNativeConfiguration(
+        Station $station,
+        ?AbstractLocalAdapter $frontend,
+        ?AbstractLocalAdapter $backend,
+        bool $activate,
+        bool $force,
+    ): void {
+        $snapshots = [];
+        $changed = [];
+        $fs = new Filesystem();
+        try {
+            foreach (['frontend' => $frontend, 'backend' => $backend] as $role => $adapter) {
+                if ($adapter === null || !$adapter->hasCommand($station)) {
+                    continue;
+                }
+                $path = $adapter->getConfigurationPath($station);
+                if ($path !== null) {
+                    $snapshots[$path] = is_file($path) ? file_get_contents($path) : null;
+                }
+                $changed[$role] = $adapter->write($station);
+            }
+        } catch (Throwable $error) {
+            foreach ($snapshots as $path => $previous) {
+                if ($previous === null) {
+                    $fs->remove($path);
+                } else {
+                    $fs->dumpFile($path, $previous);
+                }
+            }
+            throw $error;
+        }
+        if ($activate) {
+            // A changed adapter type must not make its old registered process unreachable.
+            foreach (['backend' => $backend, 'frontend' => $frontend] as $role => $adapter) {
+                if ($adapter === null || !$adapter->hasCommand($station)) {
+                    $status = $this->lifecycle->manager()->stop(self::getSupervisorProgramName($station, $role));
+                    if (!in_array($status['phase'], ['stopped', 'unregistered'], true)) {
+                        throw new RuntimeException('Retired station role is still stopping; configuration activation is pending.');
+                    }
+                }
+            }
+            foreach (['frontend' => $frontend, 'backend' => $backend] as $role => $adapter) {
+                if (!array_key_exists($role, $changed)) {
+                    continue;
+                }
+                if (($force || $changed[$role]) && $adapter->isRunning($station)) {
+                    $adapter->restart($station);
+                } else {
+                    $adapter->start($station);
+                }
+            }
+        }
+        $this->markAsStarted($station);
     }
 
     /**
@@ -496,6 +564,18 @@ final class Configuration
             return;
         }
 
+        if ($this->lifecycle->isNative()) {
+            if ($reloadSupervisor) {
+                foreach (['backend', 'frontend'] as $role) {
+                    $status = $this->lifecycle->manager()->stop(self::getSupervisorProgramName($station, $role));
+                    if (!in_array($status['phase'], ['stopped', 'unregistered'], true)) {
+                        throw new RuntimeException('Station shutdown is pending; configuration removal was not completed.');
+                    }
+                }
+            }
+            return;
+        }
+
         $frontend = $this->adapters->getFrontendAdapter($station);
         $backend = $this->adapters->getBackendAdapter($station);
 
@@ -517,6 +597,14 @@ final class Configuration
 
         if (null === $adapter) {
             @unlink($configPath);
+            return;
+        }
+
+        if ($this->lifecycle->isNative()) {
+            if ($reloadSupervisor) {
+                $adapter->stop($station);
+            }
+            // Historical files are left untouched; native control never loads or writes them.
             return;
         }
 

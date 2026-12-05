@@ -20,6 +20,10 @@
             </div>
         </template>
 
+        <div v-if="userAllowedForStation(StationPermissions.Broadcasting)" class="px-3">
+            <service-lifecycle-status :state="profileData.services.backendLifecycle" :ready="profileData.services.backendReady" />
+        </div>
+
         <div v-if="reporting && userAllowedForStation(StationPermissions.Broadcasting)" class="card-body">
             <h4>{{ $gettext('Playback reporting') }}</h4>
             <p v-if="!reporting.durable" class="text-warning">{{ $gettext('Durable reporting is unavailable.') }}</p>
@@ -77,6 +81,7 @@
 </template>
 
 <script setup lang="ts">
+import ServiceLifecycleStatus from "~/components/Common/ServiceLifecycleStatus.vue";
 import { computed } from "vue";
 import RunningBadge from "~/components/Common/Badges/RunningBadge.vue";
 import CardPage from "~/components/Common/CardPage.vue";

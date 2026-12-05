@@ -17,6 +17,7 @@ use App\Radio\Enums\FrontendAdapters;
 use App\Radio\Enums\StreamFormats;
 use App\Radio\FallbackFile;
 use App\Radio\StereoTool;
+use App\Service\Native\Lifecycle;
 use GuzzleHttp\Client;
 use LogicException;
 use Psr\EventDispatcher\EventDispatcherInterface;
@@ -46,12 +47,12 @@ final class StreamEngine extends AbstractLocalAdapter implements BackendInterfac
 
     public function __construct(
         private readonly FallbackFile $fallbackFile,
-        SupervisorInterface $supervisor,
+        Lifecycle $lifecycle,
         EventDispatcherInterface $dispatcher,
         Router $router,
         Client $httpClient,
     ) {
-        parent::__construct($supervisor, $dispatcher, $router, $httpClient);
+        parent::__construct($lifecycle, $dispatcher, $router, $httpClient);
     }
 
     /**
@@ -383,6 +384,11 @@ final class StreamEngine extends AbstractLocalAdapter implements BackendInterfac
     /**
      * @inheritdoc
      */
+    public function getCommandArguments(Station $station): array
+    {
+        return [$this->getBinary(), '--config', $this->getConfigurationPath($station)];
+    }
+
     public function getCommand(Station $station): string
     {
         $binary = $this->getBinary();

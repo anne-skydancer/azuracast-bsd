@@ -67,9 +67,10 @@ final class RunnerCommand extends AbstractSyncRunnerCommand
     {
         while ($this->processes) {
             $this->checkRunningProcesses();
+            if ($this->processes) {
+                usleep(100000);
+            }
         }
-
-        usleep(250000);
     }
 
     /**

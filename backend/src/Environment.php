@@ -242,6 +242,80 @@ final class Environment
         return Types::string($this->data['ENGINE_BINARY'] ?? null, '/usr/local/bin/azuracast-engine', true);
     }
 
+    /** Historical harnesses must opt in; production always uses native control. */
+    public function getLifecycleDriver(): string
+    {
+        $driver = Types::string($this->data['SERVICE_LIFECYCLE_DRIVER'] ?? null, 'native', true);
+        if (
+            !in_array($driver, ['native', 'supervisor-comparison'], true)
+            || ($driver === 'supervisor-comparison' && $this->isProduction())
+        ) {
+            throw new RuntimeException('Invalid or production-ineligible service lifecycle profile.');
+        }
+        return $driver;
+    }
+
+    public function getNativeServiceDirectory(): string
+    {
+        return Types::string(
+            $this->data['SERVICE_STATE_DIR'] ?? null,
+            $this->getParentDirectory() . '/service-state',
+            true
+        );
+    }
+
+    public function getPhpCliBinary(): string
+    {
+        return Types::string($this->data['PHP_CLI_BINARY'] ?? null, '/usr/local/bin/php', true);
+    }
+
+    public function getNativeDaemonLauncher(): string
+    {
+        return Types::string(
+            $this->data['NATIVE_DAEMON_LAUNCHER'] ?? null,
+            '/usr/local/libexec/azuracast/daemon-launch',
+            true
+        );
+    }
+
+    /** Administrator configuration only; lifecycle HTTP endpoints cannot supply these values. */
+    public function getNativeReadinessUri(): UriInterface
+    {
+        return new Uri(Types::string(
+            $this->data['NATIVE_READINESS_URL'] ?? null,
+            (string)$this->getInternalUri(),
+            true
+        ));
+    }
+
+    public function getNativeServicesSettings(): array
+    {
+        $parent = $this->getParentDirectory();
+        $defaults = [
+            'nginx_binary' => '/usr/local/sbin/nginx',
+            'nginx_prefix' => $parent . '/nginx/',
+            'nginx_config' => $parent . '/nginx/nginx.conf',
+            'fpm_binary' => '/usr/local/sbin/php-fpm',
+            'fpm_config' => $parent . '/php-fpm/php-fpm.conf',
+            'centrifugo_binary' => '/usr/local/bin/centrifugo',
+            'centrifugo_config' => $parent . '/centrifugo/config.toml',
+            'sftpgo_binary' => '/usr/local/bin/sftpgo',
+            'sftpgo_config_dir' => $parent . '/sftpgo',
+        ];
+        $settings = [];
+        foreach ($defaults as $key => $default) {
+            $settings[$key] = Types::string($this->data['NATIVE_' . strtoupper($key)] ?? null, $default, true);
+        }
+        foreach (['centrifugo', 'sftpgo'] as $name) {
+            $settings[$name . '_enabled'] = Types::bool(
+                $this->data['NATIVE_' . strtoupper($name) . '_ENABLED'] ?? null,
+                true,
+                true
+            );
+        }
+        return $settings;
+    }
+
     public function getSupervisorSocket(): string
     {
         return Types::string($this->data['SUPERVISOR_SOCKET'] ?? null, '/var/run/supervisor.sock', true);

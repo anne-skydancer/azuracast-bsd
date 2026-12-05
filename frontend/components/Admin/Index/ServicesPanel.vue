@@ -27,6 +27,7 @@
                                 {{ service.name }}<br>
                                 <small>{{ service.description }}</small>
                             </h6>
+                            <service-lifecycle-status :state="service.lifecycle" />
                         </td>
                         <td>
                             <button
@@ -47,6 +48,7 @@
 </template>
 
 <script setup lang="ts">
+import ServiceLifecycleStatus from "~/components/Common/ServiceLifecycleStatus.vue";
 import { useQuery } from "@tanstack/vue-query";
 import RunningBadge from "~/components/Common/Badges/RunningBadge.vue";
 import Loading from "~/components/Common/Loading.vue";

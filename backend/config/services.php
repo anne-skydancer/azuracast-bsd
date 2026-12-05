@@ -504,24 +504,37 @@ return [
         Symfony\Component\Mailer\Mailer::class
     ),
 
-    // Supervisor manager
-    Supervisor\SupervisorInterface::class => static fn(
+    App\Service\Native\Lifecycle::class => static fn(
+        Environment $environment,
+        Psr\Container\ContainerInterface $container
+    ) => new App\Service\Native\Lifecycle(
+        $environment,
+        static fn() => $container->get(Supervisor\SupervisorInterface::class)
+    ),
+
+    // Historical comparison only: never resolved by the native lifecycle profile.
+    Supervisor\SupervisorInterface::class => static function (
         Environment $environment,
         Psr\Log\LoggerInterface $logger
-    ) => new Supervisor\Supervisor(
-        new fXmlRpc\Client(
-            'http://localhost/RPC2',
-            new fXmlRpc\Transport\PsrTransport(
-                new GuzzleHttp\Psr7\HttpFactory(),
-                new GuzzleHttp\Client([
+    ) {
+        if ($environment->getLifecycleDriver() !== 'supervisor-comparison') {
+            throw new \RuntimeException('Supervisor is available only in the historical comparison profile.');
+        }
+        return new Supervisor\Supervisor(
+            new fXmlRpc\Client(
+                'http://localhost/RPC2',
+                new fXmlRpc\Transport\PsrTransport(
+                    new GuzzleHttp\Psr7\HttpFactory(),
+                    new GuzzleHttp\Client([
                     'curl' => [
                         CURLOPT_UNIX_SOCKET_PATH => $environment->getSupervisorSocket(),
                     ],
-                ])
-            )
-        ),
-        $logger
-    ),
+                    ])
+                )
+            ),
+            $logger
+        );
+    },
 
     // NowPlaying Adapter factory
     NowPlaying\AdapterFactory::class => static function (
