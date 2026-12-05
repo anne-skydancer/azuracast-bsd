@@ -1,0 +1,500 @@
+diff --git a/backend/src/Entity/StorageLocationAdapter/S3StorageLocationAdapter.php b/backend/src/Entity/StorageLocationAdapter/S3StorageLocationAdapter.php
+index 349a96dd4..05aa76ee5 100644
+--- a/backend/src/Entity/StorageLocationAdapter/S3StorageLocationAdapter.php
++++ b/backend/src/Entity/StorageLocationAdapter/S3StorageLocationAdapter.php
+@@ -42,14 +42,11 @@ final class S3StorageLocationAdapter extends AbstractStorageLocationLocationAdap
+ 
+     public function validate(): void
+     {
+-        $bucket = $this->storageLocation->s3Bucket;
+-        assert($bucket !== null);
+-
+         $client = $this->getClient();
+         $client->listObjectsV2(
+             [
+-                'Bucket' => $bucket,
+-                'MaxKeys' => 1,
++                'Bucket' => $this->storageLocation->s3Bucket,
++                'max-keys' => 1,
+             ]
+         );
+ 
+diff --git a/backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php b/backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php
+index 8eeab694b..bb81e75db 100644
+--- a/backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php
++++ b/backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php
+@@ -8,19 +8,19 @@ use App\Flysystem\Attributes\DirectoryAttributes;
+ use App\Flysystem\Attributes\FileAttributes;
+ use DirectoryIterator;
+ use FilesystemIterator;
+-use Generator;
+ use League\Flysystem\Local\LocalFilesystemAdapter as LeagueLocalFilesystemAdapter;
+ use League\Flysystem\PathPrefixer;
+ use League\Flysystem\StorageAttributes;
+ use League\Flysystem\SymbolicLinkEncountered;
+ use League\Flysystem\UnableToCopyFile;
++use League\Flysystem\UnableToListContents;
+ use League\Flysystem\UnableToRetrieveMetadata;
+ use League\Flysystem\UnixVisibility\PortableVisibilityConverter;
+ use League\Flysystem\UnixVisibility\VisibilityConverter;
+ use League\MimeTypeDetection\MimeTypeDetector;
+-use RecursiveCallbackFilterIterator;
+ use RecursiveDirectoryIterator;
+ use RecursiveIteratorIterator;
++use RuntimeException;
+ use SplFileInfo;
+ use Throwable;
+ 
+@@ -49,99 +49,45 @@ final class LocalFilesystemAdapter extends LeagueLocalFilesystemAdapter implemen
+         return $this->pathPrefixer->prefixPath($path);
+     }
+ 
+-    /**
+-     * This is only overwritten specifically so we can exclude non-readable files.
+-     *
+-     * @inheritDoc
+-     */
++    /** @inheritDoc */
+     public function listContents(string $path, bool $deep): iterable
+     {
+         $location = $this->pathPrefixer->prefixPath($path);
+ 
+-        if (! is_dir($location)) {
+-            return;
+-        }
++        try {
++            if (!is_dir($location)) {
++                // An absent optional subdirectory (e.g. .covers) is normal. The
++                // storage root itself must be present before any cleanup is safe.
++                if (trim($path, '/') === '') {
++                    throw new RuntimeException('Storage root is missing');
++                }
++                return;
++            }
+ 
+-        /** @var iterable<SplFileInfo> $iterator */
+-        $iterator = $deep
+-            ? $this->listDirectoryRecursively($location)
+-            : $this->listDirectory($location);
++            /** @var iterable<SplFileInfo> $iterator */
++            $iterator = $deep
++                ? new RecursiveIteratorIterator(
++                    new RecursiveDirectoryIterator($location, FilesystemIterator::SKIP_DOTS),
++                    RecursiveIteratorIterator::SELF_FIRST
++                )
++                : new DirectoryIterator($location);
++
++            foreach ($iterator as $fileInfo) {
++                if ($fileInfo->getFilename() === '.' || $fileInfo->getFilename() === '..') {
++                    continue;
++                }
++                if (!$fileInfo->isReadable()) {
++                    throw new RuntimeException('Unreadable entry: ' . $fileInfo->getPathname());
++                }
+ 
+-        foreach ($iterator as $fileInfo) {
+-            try {
+                 $item = $this->mapFileInfo($fileInfo);
+-
+                 if ($item !== false) {
+                     yield $item;
+                 }
+-            } catch (Throwable $exception) {
+-                if ($exception instanceof SymbolicLinkEncountered || file_exists($fileInfo->getFilename())) {
+-                    throw $exception;
+-                }
+-            }
+-        }
+-    }
+-
+-    /**
+-     * Same as parent, but skips non-readable files.
+-     *
+-     * @param string $location
+-     * @return Generator<SplFileInfo>
+-     */
+-    private function listDirectory(string $location): Generator
+-    {
+-        $iterator = new DirectoryIterator($location);
+-
+-        foreach ($iterator as $item) {
+-            if ($item->isDot() || !$item->isReadable()) {
+-                continue;
+             }
+-
+-            yield $item;
+-        }
+-    }
+-
+-    /**
+-     * Same as parent, but will not throw on unreadable files.
+-     *
+-     * @return Generator<SplFileInfo>
+-     */
+-    private function listDirectoryRecursively(
+-        string $path,
+-        int $mode = RecursiveIteratorIterator::SELF_FIRST
+-    ): Generator {
+-        if (! is_dir($path)) {
+-            return;
++        } catch (Throwable $exception) {
++            throw UnableToListContents::atLocation($path, $deep, $exception);
+         }
+-
+-        if (
+-            !in_array(
+-                $mode,
+-                [
+-                RecursiveIteratorIterator::LEAVES_ONLY,
+-                RecursiveIteratorIterator::SELF_FIRST,
+-                RecursiveIteratorIterator::CHILD_FIRST,
+-                ],
+-                true
+-            )
+-        ) {
+-            $mode = RecursiveIteratorIterator::SELF_FIRST;
+-        }
+-
+-        yield from new RecursiveIteratorIterator(
+-            new RecursiveCallbackFilterIterator(
+-                new RecursiveDirectoryIterator($path, FilesystemIterator::SKIP_DOTS),
+-                function (SplFileInfo $file) {
+-                    // Skip non-readable files.
+-                    if (!$file->isReadable()) {
+-                        return false; // Skip this item if not readable
+-                    }
+-
+-                    return true;
+-                }
+-            ),
+-            $mode
+-        );
+     }
+ 
+     public function getMetadata(string $path): StorageAttributes
+diff --git a/backend/src/Radio/Backend/Command/CopyCommand.php b/backend/src/Radio/Backend/Command/CopyCommand.php
+new file mode 100644
+index 000000000..e6db1d41d
+--- /dev/null
++++ b/backend/src/Radio/Backend/Command/CopyCommand.php
+@@ -0,0 +1,34 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Radio\Backend\Command;
++
++use App\Entity\Station;
++use App\Flysystem\StationFilesystems;
++use InvalidArgumentException;
++
++final class CopyCommand extends AbstractCommand
++{
++    public function __construct(
++        private readonly StationFilesystems $stationFilesystems,
++    ) {
++    }
++
++    protected function doRun(Station $station, bool $asAutoDj = false, array $payload = []): array
++    {
++        if (empty($payload['uri'])) {
++            throw new InvalidArgumentException('No URI provided.');
++        }
++
++        $uri = $payload['uri'];
++
++        $mediaFs = $this->stationFilesystems->getMediaFilesystem($station);
++        $localPath = $mediaFs->getLocalPath($uri);
++
++        return [
++            'uri' => $localPath,
++            'isTemp' => !$mediaFs->isLocal(),
++        ];
++    }
++}
+diff --git a/backend/src/Sync/Task/CheckFolderPlaylistsTask.php b/backend/src/Sync/Task/CheckFolderPlaylistsTask.php
+index 28e9d63ce..70f61dac7 100644
+--- a/backend/src/Sync/Task/CheckFolderPlaylistsTask.php
++++ b/backend/src/Sync/Task/CheckFolderPlaylistsTask.php
+@@ -14,10 +14,8 @@ use App\Entity\StationPlaylistFolder;
+ use App\Entity\StorageLocation;
+ use App\Flysystem\ExtendedFilesystemInterface;
+ use App\Flysystem\StationFilesystems;
+-use App\Message\WritePlaylistFileMessage;
+ use Closure;
+ use League\Flysystem\FilesystemException;
+-use Symfony\Component\Messenger\MessageBus;
+ 
+ final class CheckFolderPlaylistsTask extends AbstractTask
+ {
+@@ -25,7 +23,6 @@ final class CheckFolderPlaylistsTask extends AbstractTask
+         private readonly StationPlaylistFolderRepository $folderRepo,
+         private readonly StationPlaylistMediaRepository $spmRepo,
+         private readonly StationFilesystems $stationFilesystems,
+-        private readonly MessageBus $messageBus,
+     ) {
+     }
+ 
+@@ -121,13 +118,15 @@ final class CheckFolderPlaylistsTask extends AbstractTask
+ 
+     private function hasVisibleRootEntry(ExtendedFilesystemInterface $fsMedia): bool
+     {
++        $hasVisibleEntry = false;
+         foreach ($fsMedia->listContents('/', false) as $rootEntry) {
+             if (!StationFilesystems::isDotFile($rootEntry->path())) {
+-                return true;
++                $hasVisibleEntry = true;
+             }
+         }
+ 
+-        return false;
++        // Exhaust the lazy listing before trusting it; a later read can still fail.
++        return $hasVisibleEntry;
+     }
+ 
+     /**
+@@ -143,8 +142,6 @@ final class CheckFolderPlaylistsTask extends AbstractTask
+             return;
+         }
+ 
+-        $madeChanges = false;
+-
+         foreach ($folders as $folder) {
+             $path = $folder->path;
+ 
+@@ -155,7 +152,6 @@ final class CheckFolderPlaylistsTask extends AbstractTask
+ 
+             if ($mediaInFolder === [] && $isFolderDeleted($path)) {
+                 $this->em->remove($folder);
+-                $madeChanges = true;
+                 continue;
+             }
+ 
+@@ -185,8 +181,6 @@ final class CheckFolderPlaylistsTask extends AbstractTask
+             }
+ 
+             if ($addedRecords > 0 || $removedRecords > 0) {
+-                $madeChanges = true;
+-
+                 $this->logger->debug(
+                     sprintf(
+                         '%d media added, %d media removed from folder.',
+@@ -208,13 +202,5 @@ final class CheckFolderPlaylistsTask extends AbstractTask
+                 );
+             }
+         }
+-
+-        if ($madeChanges) {
+-            // Write changes to file.
+-            $message = new WritePlaylistFileMessage();
+-            $message->playlist_id = $playlist->id;
+-
+-            $this->messageBus->dispatch($message);
+-        }
+     }
+ }
+diff --git a/backend/src/Sync/Task/CheckMediaTask.php b/backend/src/Sync/Task/CheckMediaTask.php
+index f8a5ffb1d..4fcd1a6f0 100644
+--- a/backend/src/Sync/Task/CheckMediaTask.php
++++ b/backend/src/Sync/Task/CheckMediaTask.php
+@@ -26,7 +26,6 @@ use Brick\Math\BigInteger;
+ use Doctrine\ORM\AbstractQuery;
+ use League\Flysystem\FilesystemException;
+ use League\Flysystem\StorageAttributes;
+-use League\Flysystem\UnableToRetrieveMetadata;
+ use Symfony\Component\Filesystem\Path;
+ use Symfony\Component\Messenger\MessageBus;
+ 
+@@ -66,7 +65,7 @@ final class CheckMediaTask extends AbstractTask
+     public function run(bool $force = false): void
+     {
+         // Clear existing media queue.
+-        $this->queueManager->clearQueue(QueueNames::SlowMedia);
++        $this->queueManager->clearQueue(QueueNames::Media);
+ 
+         // Process for each storage location.
+         $storageLocations = $this->iterateStorageLocations(StorageLocationTypes::StationMedia);
+@@ -116,12 +115,10 @@ final class CheckMediaTask extends AbstractTask
+ 
+             /** @var FileAttributes $file */
+             foreach ($fsIterator as $file) {
+-                try {
+-                    $size = $file->fileSize();
+-                    $totalSize = $totalSize->plus($size);
+-                } catch (UnableToRetrieveMetadata) {
+-                    continue;
+-                }
++                // Metadata failures must abort this inventory too: unreadable media
++                // must not be interpreted as deleted when other files remain visible.
++                $size = $file->fileSize();
++                $totalSize = $totalSize->plus($size);
+ 
+                 if ($size === 0) {
+                     continue;
+@@ -132,7 +129,6 @@ final class CheckMediaTask extends AbstractTask
+                     $musicFiles[$pathHash] = [
+                         StorageAttributes::ATTRIBUTE_PATH => $file->path(),
+                         StorageAttributes::ATTRIBUTE_LAST_MODIFIED => $file->lastModified(),
+-                        StorageAttributes::ATTRIBUTE_FILE_SIZE => $size,
+                     ];
+                 } elseif (MimeType::isPathImage($file->path())) {
+                     $stats['cover_art']++;
+@@ -163,8 +159,8 @@ final class CheckMediaTask extends AbstractTask
+                         <<<'TEXT'
+                         Storage location "%s" shows no music files while media is still in DB. Skipping media cleanup.
+                         Check that the storage is mounted and reachable.
+-                        If it was emptied on purpose, run "Sync Media (Allow Empty Storage)" in the System Debugger.
+-                        Or run "azuracast:media:sync <station> --allow-empty-storage" on the command line.
++                        If it was emptied on purpose, run the following command:
++                        azuracast:media:sync <station> --allow-empty-storage
+                         TEXT,
+                         $storageLocation
+                     )
+@@ -183,6 +179,16 @@ final class CheckMediaTask extends AbstractTask
+             );
+         }
+ 
++        try {
++            $this->processCoverArt($storageLocation, $fs, $coverFiles);
++        } catch (FilesystemException $exception) {
++            $this->logger->error(
++                sprintf('Flysystem Error for Storage Space %s; skipping media cleanup.', $storageLocation),
++                ['exception' => $exception]
++            );
++            return null;
++        }
++
+         $storageLocation->storageUsed = $totalSize;
+         $this->em->persist($storageLocation);
+         $this->em->flush();
+@@ -190,16 +196,13 @@ final class CheckMediaTask extends AbstractTask
+         $stats['total_size'] = $totalSize . ' (' . Quota::getReadableSize($totalSize) . ')';
+         $stats['total_files'] = count($musicFiles);
+ 
+-        // Process cover art.
+-        $this->processCoverArt($storageLocation, $fs, $coverFiles);
+-
+         // Check queue for existing pending processing entries.
+         $this->processExistingMediaRows($storageLocation, $musicFiles, $stats);
+ 
+         $storageLocation = $this->em->refetch($storageLocation);
+ 
+         // Loop through currently unprocessable media.
+-        $this->processUnprocessableMediaRows($storageLocation, $musicFiles, $stats);
++        $this->processUnprocessableMediaRows($storageLocation, $musicFiles, $coverFiles, $stats);
+ 
+         $storageLocation = $this->em->refetch($storageLocation);
+ 
+@@ -225,8 +228,9 @@ final class CheckMediaTask extends AbstractTask
+             fn(StorageAttributes $attrs) => $attrs->isFile()
+         );
+ 
++        // Exhaust the lazy listing before deleting any existing cover files.
+         /** @var FileAttributes $file */
+-        foreach ($fsIterator as $file) {
++        foreach (iterator_to_array($fsIterator) as $file) {
+             $basename = Path::getFilenameWithoutExtension($file->path(), '.jpg');
+ 
+             if (!isset($coverFiles[$basename])) {
+@@ -237,6 +241,18 @@ final class CheckMediaTask extends AbstractTask
+         }
+ 
+         foreach ($coverFiles as $folderHash => $coverFile) {
++            $failed = $this->unprocessableMediaRepo->findByPath(
++                $coverFile[StorageAttributes::ATTRIBUTE_PATH],
++                $storageLocation
++            );
++            if (
++                $failed !== null && !UnprocessableMedia::needsReprocessing(
++                    $coverFile[StorageAttributes::ATTRIBUTE_LAST_MODIFIED],
++                    $failed->mtime
++                )
++            ) {
++                continue;
++            }
+             $message = new ProcessCoverArtMessage();
+             $message->storage_location_id = $storageLocation->id;
+             $message->path = $coverFile[StorageAttributes::ATTRIBUTE_PATH];
+@@ -246,9 +262,6 @@ final class CheckMediaTask extends AbstractTask
+         }
+     }
+ 
+-    /**
+-     * @param MediaSyncStats $stats
+-     */
+     private function processExistingMediaRows(
+         StorageLocation $storageLocation,
+         array &$musicFiles,
+@@ -256,20 +269,12 @@ final class CheckMediaTask extends AbstractTask
+     ): void {
+         $existingMediaQuery = $this->em->createQuery(
+             <<<'DQL'
+-                SELECT sm.id, sm.path, sm.mtime, sm.unique_id, sm.size
++                SELECT sm.id, sm.path, sm.mtime, sm.unique_id
+                 FROM App\Entity\StationMedia sm
+                 WHERE sm.storage_location = :storageLocation
+             DQL
+         )->setParameter('storageLocation', $storageLocation);
+ 
+-        $updateMediaSizeQuery = $this->em->createQuery(
+-            <<<'DQL'
+-                UPDATE App\Entity\StationMedia sm
+-                SET sm.size = :size
+-                WHERE sm.id = :id
+-            DQL
+-        );
+-
+         /** @var array<array-key, int|string> $mediaRow */
+         foreach ($existingMediaQuery->toIterable([], AbstractQuery::HYDRATE_ARRAY) as $mediaRow) {
+             // Check if media file still exists.
+@@ -289,14 +294,6 @@ final class CheckMediaTask extends AbstractTask
+                     $this->messageBus->dispatch($message);
+                     $stats['updated']++;
+                 } else {
+-                    // Keep the stored file size in sync without reprocessing the file.
+-                    $fileSize = $fileInfo[StorageAttributes::ATTRIBUTE_FILE_SIZE];
+-                    if ($fileSize !== Types::int($mediaRow['size'])) {
+-                        $updateMediaSizeQuery->setParameter('size', $fileSize)
+-                            ->setParameter('id', $mediaRow['id'])
+-                            ->execute();
+-                    }
+-
+                     $stats['unchanged']++;
+                 }
+ 
+@@ -314,14 +311,13 @@ final class CheckMediaTask extends AbstractTask
+         $this->em->clear();
+     }
+ 
+-    /**
+-     * @param MediaSyncStats $stats
+-     */
+     private function processUnprocessableMediaRows(
+         StorageLocation $storageLocation,
+         array &$musicFiles,
++        array $coverFiles,
+         array &$stats
+     ): void {
++        $coverPaths = array_flip(array_column($coverFiles, StorageAttributes::ATTRIBUTE_PATH));
+         $unprocessableMediaQuery = $this->em->createQuery(
+             <<<'DQL'
+                 SELECT upm.id, upm.path, upm.mtime
+@@ -352,7 +348,7 @@ final class CheckMediaTask extends AbstractTask
+                 }
+ 
+                 unset($musicFiles[$pathHash]);
+-            } else {
++            } elseif (!isset($coverPaths[$unprocessableRow['path']])) {
+                 $this->unprocessableMediaRepo->clearForPath($storageLocation, $unprocessableRow['path']);
+             }
+         }
+@@ -360,9 +356,6 @@ final class CheckMediaTask extends AbstractTask
+         $this->em->clear();
+     }
+ 
+-    /**
+-     * @param MediaSyncStats $stats
+-     */
+     private function processNewFiles(
+         StorageLocation $storageLocation,
+         array $musicFiles,

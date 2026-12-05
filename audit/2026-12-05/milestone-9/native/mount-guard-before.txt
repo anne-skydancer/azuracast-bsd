@@ -1,0 +1,3 @@
+FAIL actual nullfs boundary rw
+FAIL actual nullfs boundary ro
+FAIL actual nullfs boundary catalog/nested

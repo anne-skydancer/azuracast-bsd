@@ -1,0 +1,83 @@
+[
+  {
+    "name": "storage",
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "tests/Storage/run.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/storage-deps/autoload.json"
+    ],
+    "exit": 0,
+    "seconds": 0.017069578170776367
+  },
+  {
+    "name": "staging",
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "tests/NativeStorage/staging.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone9/staging-final-1796472107"
+    ],
+    "exit": 0,
+    "seconds": 0.020778894424438477
+  },
+  {
+    "name": "local_atomic",
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "tests/NativeStorage/local_atomic.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone9/local_atomic-final-1796472107"
+    ],
+    "exit": 0,
+    "seconds": 0.015262603759765625
+  },
+  {
+    "name": "nested",
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "tests/NativeStorage/nested.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/storage-deps/autoload.json",
+      "/repos/azuracast-bsd"
+    ],
+    "exit": 0,
+    "seconds": 0.01337289810180664
+  },
+  {
+    "name": "providers",
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "tests/NativeStorage/providers.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone9/provider-results.json"
+    ],
+    "exit": 0,
+    "seconds": 0.021752119064331055
+  },
+  {
+    "name": "offline",
+    "command": [
+      "python3.12",
+      "tests/AudioTiming/offline.py",
+      "/home/anne/.cache/azuracast-qualification/application/milestone9/engine-target/release/azuracast-engine",
+      "/home/anne/.cache/azuracast-qualification/application/milestone9/offline"
+    ],
+    "exit": 0,
+    "seconds": 0.7336068153381348
+  },
+  {
+    "name": "legacy-unit",
+    "command": [
+      "python3.12",
+      "tests/Consolidated/run_codeception.py",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+      "--engine",
+      "/home/anne/.cache/azuracast-qualification/application/milestone9/engine-target/release/azuracast-engine",
+      "--vendor",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+      "--suite",
+      "unit"
+    ],
+    "exit": 0,
+    "seconds": 0.8256394863128662
+  }
+]

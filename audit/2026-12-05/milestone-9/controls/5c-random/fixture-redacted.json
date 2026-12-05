@@ -1,0 +1,950 @@
+{
+    "live_schedule": {
+        "playlist_id": 3,
+        "start": "2026-12-05T11:54:00+00:00",
+        "end": "2026-12-05T11:55:00+00:00"
+    },
+    "slice": {
+        "station_id": 1,
+        "playlist_id": 1,
+        "key": "[private qualification credential redacted]",
+        "media": [
+            {
+                "unique_id": "63ddde7eae289988dd0c7da4",
+                "media_id": 1,
+                "song_id": "43022afca01ade1ac6f7202fdea182a0",
+                "frequency": 330,
+                "duration": 8,
+                "sha256": "33cf39d0d0a15e0e8d902acf124b4bf679193075f6bb2f141e9b245d62349af7",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/slice/media/Native - Tone 330.wav"
+            },
+            {
+                "unique_id": "e35a531fff487e27e1cdcadf",
+                "media_id": 2,
+                "song_id": "0fb6b1735f23fcea1746a81f96dd9c9d",
+                "frequency": 440,
+                "duration": 8,
+                "sha256": "532251b8a699ef09f60eb505dd6894dd6a18776235dd690f8c6ef77d2dad7caa",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/slice/media/Native - Tone 440.wav"
+            },
+            {
+                "unique_id": "a1dafb1bc11c6c9dbfc4baac",
+                "media_id": 3,
+                "song_id": "66b1b3cc713ad7acd24512c0ca53b581",
+                "frequency": 550,
+                "duration": 8,
+                "sha256": "50611605425b41b62cad769e13d80d78963d2ee88c21750a60f4b5744037e3d7",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/slice/media/Native - Tone 550.wav"
+            },
+            {
+                "unique_id": "66ae03d13807e179677274db",
+                "media_id": 4,
+                "song_id": "9b15d8ee6dae1e6156620284dca64aec",
+                "frequency": 660,
+                "duration": 8,
+                "sha256": "e4c75f50a203923406379dbe729d815fef2179eb1b8ee5fb44a57c298c1000d5",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/slice/media/Native - Tone 660.wav"
+            },
+            {
+                "unique_id": "988eaa2700c81d3cdf21ae70",
+                "media_id": 5,
+                "song_id": "fe8296a9ac5f82d8127be4bbbb693ceb",
+                "frequency": 770,
+                "duration": 8,
+                "sha256": "26b04efe718c35dc6b151ffa3ea264d7b5485dd0af1ff45c83e2aebfb15ca82f",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/slice/media/Native - Tone 770.wav"
+            },
+            {
+                "unique_id": "dfc859b9a1a76ae42f3d9337",
+                "media_id": 6,
+                "song_id": "c1337d666d1ca67b1ac428747ef0d0ce",
+                "frequency": 880,
+                "duration": 8,
+                "sha256": "542d915e7703551375d202a349c88a2d8939c44c9a5f3cce2948d7eab6ea1835",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/slice/media/Native - Tone 880.wav"
+            },
+            {
+                "unique_id": "ccb227ce3f39315a67d6c0cd",
+                "media_id": 7,
+                "song_id": "edfb70a5293685814cc613d959fbf915",
+                "frequency": 990,
+                "duration": 8,
+                "sha256": "f4d441d5c5452f4ea2015200f0b1d4d542a0fb0dca192a38cf07241ffb4d2591",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/slice/media/Native - Tone 990.wav"
+            }
+        ]
+    },
+    "probe": {
+        "station_id": 2,
+        "playlist_id": 4,
+        "key": "[private qualification credential redacted]",
+        "media": [
+            {
+                "unique_id": "9145739a4c87f3155a9474d5",
+                "media_id": 8,
+                "song_id": "43022afca01ade1ac6f7202fdea182a0",
+                "frequency": 330,
+                "duration": 8,
+                "sha256": "33cf39d0d0a15e0e8d902acf124b4bf679193075f6bb2f141e9b245d62349af7",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/probe/media/Native - Tone 330.wav"
+            },
+            {
+                "unique_id": "302f07b4d0dce59bf48080de",
+                "media_id": 9,
+                "song_id": "0fb6b1735f23fcea1746a81f96dd9c9d",
+                "frequency": 440,
+                "duration": 8,
+                "sha256": "532251b8a699ef09f60eb505dd6894dd6a18776235dd690f8c6ef77d2dad7caa",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/probe/media/Native - Tone 440.wav"
+            },
+            {
+                "unique_id": "6e646bcedb7ec60f45624850",
+                "media_id": 10,
+                "song_id": "66b1b3cc713ad7acd24512c0ca53b581",
+                "frequency": 550,
+                "duration": 8,
+                "sha256": "50611605425b41b62cad769e13d80d78963d2ee88c21750a60f4b5744037e3d7",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/probe/media/Native - Tone 550.wav"
+            },
+            {
+                "unique_id": "bbd401ca3cb23139bcbb0d24",
+                "media_id": 11,
+                "song_id": "9b15d8ee6dae1e6156620284dca64aec",
+                "frequency": 660,
+                "duration": 8,
+                "sha256": "e4c75f50a203923406379dbe729d815fef2179eb1b8ee5fb44a57c298c1000d5",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/probe/media/Native - Tone 660.wav"
+            },
+            {
+                "unique_id": "5084d6b1edc019742380e6c1",
+                "media_id": 12,
+                "song_id": "fe8296a9ac5f82d8127be4bbbb693ceb",
+                "frequency": 770,
+                "duration": 8,
+                "sha256": "26b04efe718c35dc6b151ffa3ea264d7b5485dd0af1ff45c83e2aebfb15ca82f",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/probe/media/Native - Tone 770.wav"
+            },
+            {
+                "unique_id": "f904736d9ade432770222767",
+                "media_id": 13,
+                "song_id": "c1337d666d1ca67b1ac428747ef0d0ce",
+                "frequency": 880,
+                "duration": 8,
+                "sha256": "542d915e7703551375d202a349c88a2d8939c44c9a5f3cce2948d7eab6ea1835",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/probe/media/Native - Tone 880.wav"
+            },
+            {
+                "unique_id": "4e5d0c1172c880c787f97883",
+                "media_id": 14,
+                "song_id": "edfb70a5293685814cc613d959fbf915",
+                "frequency": 990,
+                "duration": 8,
+                "sha256": "f4d441d5c5452f4ea2015200f0b1d4d542a0fb0dca192a38cf07241ffb4d2591",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/probe/media/Native - Tone 990.wav"
+            }
+        ]
+    },
+    "foreign": {
+        "station_id": 3,
+        "playlist_id": 5,
+        "key": "[private qualification credential redacted]",
+        "media": [
+            {
+                "unique_id": "6ffa996f13749b70a273b6c4",
+                "media_id": 15,
+                "song_id": "43022afca01ade1ac6f7202fdea182a0",
+                "frequency": 330,
+                "duration": 8,
+                "sha256": "33cf39d0d0a15e0e8d902acf124b4bf679193075f6bb2f141e9b245d62349af7",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/foreign/media/Native - Tone 330.wav"
+            },
+            {
+                "unique_id": "3b346daab3c120f8303c6344",
+                "media_id": 16,
+                "song_id": "0fb6b1735f23fcea1746a81f96dd9c9d",
+                "frequency": 440,
+                "duration": 8,
+                "sha256": "532251b8a699ef09f60eb505dd6894dd6a18776235dd690f8c6ef77d2dad7caa",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/foreign/media/Native - Tone 440.wav"
+            },
+            {
+                "unique_id": "0f057ead15359053cec6fb2b",
+                "media_id": 17,
+                "song_id": "66b1b3cc713ad7acd24512c0ca53b581",
+                "frequency": 550,
+                "duration": 8,
+                "sha256": "50611605425b41b62cad769e13d80d78963d2ee88c21750a60f4b5744037e3d7",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/foreign/media/Native - Tone 550.wav"
+            },
+            {
+                "unique_id": "4b429f1b1c084a24d9e43207",
+                "media_id": 18,
+                "song_id": "9b15d8ee6dae1e6156620284dca64aec",
+                "frequency": 660,
+                "duration": 8,
+                "sha256": "e4c75f50a203923406379dbe729d815fef2179eb1b8ee5fb44a57c298c1000d5",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/foreign/media/Native - Tone 660.wav"
+            },
+            {
+                "unique_id": "5c884d3a44792fd9caad2449",
+                "media_id": 19,
+                "song_id": "fe8296a9ac5f82d8127be4bbbb693ceb",
+                "frequency": 770,
+                "duration": 8,
+                "sha256": "26b04efe718c35dc6b151ffa3ea264d7b5485dd0af1ff45c83e2aebfb15ca82f",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/foreign/media/Native - Tone 770.wav"
+            },
+            {
+                "unique_id": "82fdc49b1fdf2823c62c1162",
+                "media_id": 20,
+                "song_id": "c1337d666d1ca67b1ac428747ef0d0ce",
+                "frequency": 880,
+                "duration": 8,
+                "sha256": "542d915e7703551375d202a349c88a2d8939c44c9a5f3cce2948d7eab6ea1835",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/foreign/media/Native - Tone 880.wav"
+            },
+            {
+                "unique_id": "47dc3689346ee2eeaa6c89ad",
+                "media_id": 21,
+                "song_id": "edfb70a5293685814cc613d959fbf915",
+                "frequency": 990,
+                "duration": 8,
+                "sha256": "f4d441d5c5452f4ea2015200f0b1d4d542a0fb0dca192a38cf07241ffb4d2591",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/foreign/media/Native - Tone 990.wav"
+            }
+        ]
+    },
+    "shared": {
+        "station_id": 4,
+        "key": "[private qualification credential redacted]"
+    },
+    "rules": {
+        "station_id": 5,
+        "playlist_id": 7,
+        "key": "[private qualification credential redacted]",
+        "media": [
+            {
+                "unique_id": "9145739a4c87f3155a9474d5",
+                "media_id": 8,
+                "song_id": "43022afca01ade1ac6f7202fdea182a0",
+                "frequency": 330,
+                "duration": 8,
+                "sha256": "33cf39d0d0a15e0e8d902acf124b4bf679193075f6bb2f141e9b245d62349af7",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/probe/media/Native - Tone 330.wav"
+            },
+            {
+                "unique_id": "302f07b4d0dce59bf48080de",
+                "media_id": 9,
+                "song_id": "0fb6b1735f23fcea1746a81f96dd9c9d",
+                "frequency": 440,
+                "duration": 8,
+                "sha256": "532251b8a699ef09f60eb505dd6894dd6a18776235dd690f8c6ef77d2dad7caa",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/probe/media/Native - Tone 440.wav"
+            },
+            {
+                "unique_id": "6e646bcedb7ec60f45624850",
+                "media_id": 10,
+                "song_id": "66b1b3cc713ad7acd24512c0ca53b581",
+                "frequency": 550,
+                "duration": 8,
+                "sha256": "50611605425b41b62cad769e13d80d78963d2ee88c21750a60f4b5744037e3d7",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/probe/media/Native - Tone 550.wav"
+            }
+        ]
+    },
+    "manual": {
+        "station_id": 6,
+        "playlist_id": 8,
+        "key": "[private qualification credential redacted]",
+        "media": [
+            {
+                "unique_id": "9145739a4c87f3155a9474d5",
+                "media_id": 8,
+                "song_id": "43022afca01ade1ac6f7202fdea182a0",
+                "frequency": 330,
+                "duration": 8,
+                "sha256": "33cf39d0d0a15e0e8d902acf124b4bf679193075f6bb2f141e9b245d62349af7",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/probe/media/Native - Tone 330.wav"
+            },
+            {
+                "unique_id": "302f07b4d0dce59bf48080de",
+                "media_id": 9,
+                "song_id": "0fb6b1735f23fcea1746a81f96dd9c9d",
+                "frequency": 440,
+                "duration": 8,
+                "sha256": "532251b8a699ef09f60eb505dd6894dd6a18776235dd690f8c6ef77d2dad7caa",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/probe/media/Native - Tone 440.wav"
+            },
+            {
+                "unique_id": "6e646bcedb7ec60f45624850",
+                "media_id": 10,
+                "song_id": "66b1b3cc713ad7acd24512c0ca53b581",
+                "frequency": 550,
+                "duration": 8,
+                "sha256": "50611605425b41b62cad769e13d80d78963d2ee88c21750a60f4b5744037e3d7",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/probe/media/Native - Tone 550.wav"
+            }
+        ]
+    },
+    "future": {
+        "media": {
+            "unique_id": "f904736d9ade432770222767",
+            "media_id": 13,
+            "song_id": "c1337d666d1ca67b1ac428747ef0d0ce",
+            "frequency": 880,
+            "duration": 8,
+            "sha256": "542d915e7703551375d202a349c88a2d8939c44c9a5f3cce2948d7eab6ea1835",
+            "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/stations/probe/media/Native - Tone 880.wav"
+        },
+        "schedule_id": 2
+    },
+    "api": {
+        "admin": "[private qualification credential redacted]",
+        "operator": "d8cc49482135d01d:f15a9bac86085bcadf977db19739c736"
+    },
+    "dj_password": "[private qualification credential redacted]",
+    "matrix_results": [
+        {
+            "name": "daily 2026-12-07T08:59:59Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "daily 2026-12-07T09:00:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "daily 2026-12-07T09:59:59Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "daily 2026-12-07T10:00:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "daily 2026-12-07T10:00:01Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "overnight 2026-12-07T22:59:59Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "overnight 2026-12-07T23:00:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "overnight 2026-12-08T00:30:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "overnight 2026-12-08T01:00:01Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "overnight 2026-12-08T23:30:00Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-03-29T00:29:59Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-03-29T00:30:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-03-29T01:00:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-03-29T01:30:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-03-29T01:30:01Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-10-24T23:29:59Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-10-24T23:30:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-10-25T00:15:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-10-25T01:15:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "Dublin DST 2026-10-25T02:30:01Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "DST elapsed durations",
+            "actual": {
+                "2026-03-29": 3600,
+                "2026-10-25": 10800
+            },
+            "expected": {
+                "2026-03-29": 3600,
+                "2026-10-25": 10800
+            },
+            "passed": true
+        },
+        {
+            "name": "once-per-hour station local minute",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "minute cooldown inside",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "minute cooldown outside",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "advanced not scheduled",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "disabled ineligible",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "empty ineligible",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "hour edge 2026-12-04T10:14:59Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "hour edge 2026-12-04T10:15:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "hour edge 2026-12-04T10:30:00Z",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "hour edge 2026-12-04T10:31:00Z",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "hour repeated cooldown",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "song rotation absent",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "song rotation recent application queue",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "single track already selected",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "single track queued validity excludes special",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "loop once first traversal",
+            "actual": true,
+            "expected": true,
+            "passed": true
+        },
+        {
+            "name": "loop once second traversal blocked",
+            "actual": false,
+            "expected": false,
+            "passed": true
+        },
+        {
+            "name": "membership random 0",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership random 1",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership random 2",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership random 3",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership random 4",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership random 5",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership shuffle 0",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership shuffle 1",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership shuffle 2",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership shuffle 3",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership shuffle 4",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership shuffle 5",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership sequential 0",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership sequential 1",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership sequential 2",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership sequential 3",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership sequential 4",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "membership sequential 5",
+            "actual": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "expected": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "passed": true
+        },
+        {
+            "name": "rejected playlist selection queue delta",
+            "actual": 0,
+            "expected": 0,
+            "passed": true
+        },
+        {
+            "name": "rejected playlist selection played_at",
+            "actual": null,
+            "expected": null,
+            "passed": true
+        }
+    ]
+}

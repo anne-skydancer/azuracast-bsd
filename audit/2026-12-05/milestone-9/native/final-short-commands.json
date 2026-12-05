@@ -1,0 +1,96 @@
+[
+  {
+    "name": "final-protocol",
+    "command": [
+      "python3.12",
+      "tests/DurableFeedback/run.py",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+      "--engine",
+      "/home/anne/.cache/azuracast-qualification/application/milestone9/engine-target/release/azuracast-engine",
+      "--icecast",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast",
+      "--vendor",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+      "--checks",
+      "protocol"
+    ],
+    "exit": 0,
+    "seconds": 9.860647678375244
+  },
+  {
+    "name": "final-recovery",
+    "command": [
+      "python3.12",
+      "tests/DurableFeedback/run.py",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+      "--engine",
+      "/home/anne/.cache/azuracast-qualification/application/milestone9/engine-target/release/azuracast-engine",
+      "--icecast",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast",
+      "--vendor",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+      "--checks",
+      "recovery"
+    ],
+    "exit": 0,
+    "seconds": 146.97128891944885
+  },
+  {
+    "name": "final-outage",
+    "command": [
+      "python3.12",
+      "tests/DurableFeedback/run.py",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+      "--engine",
+      "/home/anne/.cache/azuracast-qualification/application/milestone9/engine-target/release/azuracast-engine",
+      "--icecast",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast",
+      "--vendor",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php"
+    ],
+    "exit": 0,
+    "seconds": 97.90627431869507
+  },
+  {
+    "name": "final-timing-normal",
+    "command": [
+      "python3.12",
+      "tests/DurableFeedback/timing.py",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+      "--engine",
+      "/home/anne/.cache/azuracast-qualification/application/milestone9/engine-target/release/azuracast-engine",
+      "--icecast",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast",
+      "--vendor",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+      "--mode",
+      "normal",
+      "--fade",
+      ".5"
+    ],
+    "exit": 0,
+    "seconds": 52.506450176239014
+  },
+  {
+    "name": "final-timing-short",
+    "command": [
+      "python3.12",
+      "tests/DurableFeedback/timing.py",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+      "--engine",
+      "/home/anne/.cache/azuracast-qualification/application/milestone9/engine-target/release/azuracast-engine",
+      "--icecast",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast",
+      "--vendor",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+      "--mode",
+      "normal",
+      "--fade",
+      ".1",
+      "--variant",
+      "short"
+    ],
+    "exit": 0,
+    "seconds": 52.4920871257782
+  }
+]

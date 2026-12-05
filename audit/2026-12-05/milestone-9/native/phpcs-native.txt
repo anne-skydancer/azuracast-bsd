@@ -1,0 +1,61 @@
+
+FILE: backend/src/Entity/PostgresMigration/Version20261205000400.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 1 WARNING AFFECTING 1 LINE
+----------------------------------------------------------------------
+ 22 | WARNING | Line exceeds 120 characters; contains 126 characters
+----------------------------------------------------------------------
+
+
+FILE: backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 2 WARNINGS AFFECTING 2 LINES
+----------------------------------------------------------------------
+ 100 | WARNING | Line exceeds 120 characters; contains 136 characters
+ 190 | WARNING | Line exceeds 120 characters; contains 121 characters
+----------------------------------------------------------------------
+
+
+FILE: backend/src/Flysystem/LocalStorageGuard.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 4 WARNINGS AFFECTING 4 LINES
+----------------------------------------------------------------------
+ 33 | WARNING | Line exceeds 120 characters; contains 129 characters
+ 74 | WARNING | Line exceeds 120 characters; contains 128 characters
+ 76 | WARNING | Line exceeds 120 characters; contains 123 characters
+ 79 | WARNING | Line exceeds 120 characters; contains 133 characters
+----------------------------------------------------------------------
+
+
+FILE: backend/src/Flysystem/RemoteFilesystem.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 1 WARNING AFFECTING 1 LINE
+----------------------------------------------------------------------
+ 91 | WARNING | Line exceeds 120 characters; contains 128 characters
+----------------------------------------------------------------------
+
+
+FILE: backend/src/Flysystem/StagingFiles.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 2 WARNINGS AFFECTING 2 LINES
+----------------------------------------------------------------------
+ 148 | WARNING | Line exceeds 120 characters; contains 198 characters
+ 182 | WARNING | Line exceeds 120 characters; contains 185 characters
+----------------------------------------------------------------------
+
+
+FILE: backend/src/Sync/Task/CheckMediaTask.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 8 WARNINGS AFFECTING 8 LINES
+----------------------------------------------------------------------
+ 186 | WARNING | Line exceeds 120 characters; contains 125 characters
+ 190 | WARNING | Line exceeds 120 characters; contains 241 characters
+ 215 | WARNING | Line exceeds 120 characters; contains 145 characters
+ 236 | WARNING | Line exceeds 120 characters; contains 156 characters
+ 244 | WARNING | Line exceeds 120 characters; contains 136 characters
+ 260 | WARNING | Line exceeds 120 characters; contains 133 characters
+ 265 | WARNING | Line exceeds 120 characters; contains 165 characters
+ 361 | WARNING | Line exceeds 120 characters; contains 159 characters
+----------------------------------------------------------------------
+
+Time: 303ms; Memory: 12MB

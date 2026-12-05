@@ -1,0 +1,77 @@
+{
+  "actual_nested_nullfs_visible_before_failure": {
+    "passed": true,
+    "detail": null
+  },
+  "mounted_catalogue_scan_complete": {
+    "passed": true,
+    "detail": null
+  },
+  "four_real_outputs_available": {
+    "passed": true,
+    "detail": [
+      79,
+      60,
+      79,
+      60
+    ]
+  },
+  "application_start_returns": {
+    "passed": true,
+    "detail": null
+  },
+  "both_stations_own_programming_before_interruption": {
+    "passed": true,
+    "detail": null
+  },
+  "broadcast_mount_loss_preserves_media_and_memberships": {
+    "passed": true,
+    "detail": null
+  },
+  "other_station_remains_audible_during_real_unmount": {
+    "passed": true,
+    "detail": null
+  },
+  "real_mount_restoration_resumes_audible_music": {
+    "passed": true,
+    "detail": {
+      "seconds": 5.350383281707764
+    }
+  },
+  "restored_catalogue_and_shared_memberships_unchanged": {
+    "passed": true,
+    "detail": null
+  },
+  "m8_occurrence_identity_remains_unique": {
+    "passed": true,
+    "detail": null
+  },
+  "retained_decoded_audio_a-mp3": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 328.6205,
+      "format": "s16le mono 8000 Hz; HLS decoded duration is not wall-clock acoustic latency"
+    }
+  },
+  "retained_decoded_audio_a-hls": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 328.003125,
+      "format": "s16le mono 8000 Hz; HLS decoded duration is not wall-clock acoustic latency"
+    }
+  },
+  "retained_decoded_audio_b-mp3": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 329.53475,
+      "format": "s16le mono 8000 Hz; HLS decoded duration is not wall-clock acoustic latency"
+    }
+  },
+  "retained_decoded_audio_b-hls": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 328.003125,
+      "format": "s16le mono 8000 Hz; HLS decoded duration is not wall-clock acoustic latency"
+    }
+  }
+}

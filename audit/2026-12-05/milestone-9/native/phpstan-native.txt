@@ -1,0 +1,12 @@
+ ------ ----------------------------------------------------------------------- 
+  Line   Entity/StorageLocation.php                                             
+ ------ ----------------------------------------------------------------------- 
+  241    Property App\Entity\StorageLocation::$storageQuotaRaw (int|string|null) is never assigned int so it can be removed from the property type.  
+
+  271    Property App\Entity\StorageLocation::$storageUsedRaw (int|string|null) is never assigned int so it can be removed from the property type.  
+
+ ------ ----------------------------------------------------------------------- 
+
+
+ [ERROR] Found 2 errors                                                         
+

@@ -1,0 +1,135 @@
+{
+    "a": {
+        "station_id": 1,
+        "key": "[private qualification credential redacted]",
+        "media": [
+            {
+                "media_id": 1,
+                "unique_id": "07c16696df2923937cbec307",
+                "song_id": "43022afca01ade1ac6f7202fdea182a0",
+                "frequency": 330,
+                "duration": 0.75,
+                "sha256": "2b210e8363102da9fc06a7b49c498a10473cda78dadb68ab039ec9becd718ab6",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_/stations/a/media/Native - Tone 330.wav"
+            },
+            {
+                "media_id": 2,
+                "unique_id": "f6a60a66e91c77fd8ef61d76",
+                "song_id": "0fb6b1735f23fcea1746a81f96dd9c9d",
+                "frequency": 440,
+                "duration": 0.75,
+                "sha256": "3d145b677abd79954e2f366ff14e998ccd8aa123c4b2d964e8334e32815f34df",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_/stations/a/media/Native - Tone 440.wav"
+            },
+            {
+                "media_id": 3,
+                "unique_id": "9b40744d3743b3a78eb60e8c",
+                "song_id": "66b1b3cc713ad7acd24512c0ca53b581",
+                "frequency": 550,
+                "duration": 0.75,
+                "sha256": "c12299aabdea2395d6800dafe01558f09eb9bab3863bb75468bb5c9da346dde7",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_/stations/a/media/Native - Tone 550.wav"
+            },
+            {
+                "media_id": 4,
+                "unique_id": "248d5b948378dc271c83e11a",
+                "song_id": "9b15d8ee6dae1e6156620284dca64aec",
+                "frequency": 660,
+                "duration": 0.75,
+                "sha256": "906664cd652919c0b19b4547780d58129d2af2ba1989fa360fb2b5b53b57e9fc",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_/stations/a/media/Native - Tone 660.wav"
+            }
+        ],
+        "playlist_id": 1,
+        "ice_port": 23225,
+        "control_port": 55581,
+        "config_dir": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_/stations/a/config",
+        "media_dir": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_/stations/a/media",
+        "hls_dir": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_/stations/a/hls",
+        "frontend_command": "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast -c '/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_/stations/a/config/icecast.xml'"
+    },
+    "b": {
+        "station_id": 2,
+        "key": "[private qualification credential redacted]",
+        "media": [
+            {
+                "media_id": 5,
+                "unique_id": "91fffda2f68a01d6bdb06637",
+                "song_id": "fe8296a9ac5f82d8127be4bbbb693ceb",
+                "frequency": 770,
+                "duration": 8,
+                "sha256": "26b04efe718c35dc6b151ffa3ea264d7b5485dd0af1ff45c83e2aebfb15ca82f",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_/stations/b/media/Native - Tone 770.wav"
+            },
+            {
+                "media_id": 6,
+                "unique_id": "b89ce6301519f1829e87bc99",
+                "song_id": "c1337d666d1ca67b1ac428747ef0d0ce",
+                "frequency": 880,
+                "duration": 8,
+                "sha256": "542d915e7703551375d202a349c88a2d8939c44c9a5f3cce2948d7eab6ea1835",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_/stations/b/media/Native - Tone 880.wav"
+            },
+            {
+                "media_id": 7,
+                "unique_id": "899bc313ed5797996e3b6ad8",
+                "song_id": "edfb70a5293685814cc613d959fbf915",
+                "frequency": 990,
+                "duration": 8,
+                "sha256": "f4d441d5c5452f4ea2015200f0b1d4d542a0fb0dca192a38cf07241ffb4d2591",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_/stations/b/media/Native - Tone 990.wav"
+            }
+        ],
+        "playlist_id": 2,
+        "ice_port": 12384,
+        "control_port": 15863,
+        "config_dir": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_/stations/b/config",
+        "media_dir": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_/stations/b/media",
+        "hls_dir": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_/stations/b/hls",
+        "frontend_command": "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast -c '/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_/stations/b/config/icecast.xml'"
+    },
+    "c": {
+        "station_id": 3,
+        "key": "[private qualification credential redacted]",
+        "media": [
+            {
+                "media_id": 1,
+                "unique_id": "07c16696df2923937cbec307",
+                "song_id": "43022afca01ade1ac6f7202fdea182a0",
+                "frequency": 330,
+                "duration": 0.75,
+                "sha256": "2b210e8363102da9fc06a7b49c498a10473cda78dadb68ab039ec9becd718ab6",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_/stations/a/media/Native - Tone 330.wav"
+            },
+            {
+                "media_id": 2,
+                "unique_id": "f6a60a66e91c77fd8ef61d76",
+                "song_id": "0fb6b1735f23fcea1746a81f96dd9c9d",
+                "frequency": 440,
+                "duration": 0.75,
+                "sha256": "3d145b677abd79954e2f366ff14e998ccd8aa123c4b2d964e8334e32815f34df",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_/stations/a/media/Native - Tone 440.wav"
+            },
+            {
+                "media_id": 3,
+                "unique_id": "9b40744d3743b3a78eb60e8c",
+                "song_id": "66b1b3cc713ad7acd24512c0ca53b581",
+                "frequency": 550,
+                "duration": 0.75,
+                "sha256": "c12299aabdea2395d6800dafe01558f09eb9bab3863bb75468bb5c9da346dde7",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_/stations/a/media/Native - Tone 550.wav"
+            },
+            {
+                "media_id": 4,
+                "unique_id": "248d5b948378dc271c83e11a",
+                "song_id": "9b15d8ee6dae1e6156620284dca64aec",
+                "frequency": 660,
+                "duration": 0.75,
+                "sha256": "906664cd652919c0b19b4547780d58129d2af2ba1989fa360fb2b5b53b57e9fc",
+                "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_/stations/a/media/Native - Tone 660.wav"
+            }
+        ],
+        "playlist_id": 3
+    },
+    "admin": "[private qualification credential redacted]"
+}

@@ -1,0 +1,504 @@
+{
+  "status": 200,
+  "body": [
+    {
+      "availability": {
+        "available": true,
+        "read_only": false,
+        "reason": "Storage is available",
+        "required_mounts": [],
+        "free_bytes": 3719477104640
+      },
+      "staging": {
+        "1": {
+          "error": "Unexpected staging symbolic link"
+        }
+      },
+      "type": "station_recordings",
+      "adapter": "local",
+      "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/a/recordings",
+      "requiredMounts": "",
+      "s3CredentialKey": null,
+      "s3CredentialSecret": null,
+      "s3Region": null,
+      "s3Version": "latest",
+      "s3Bucket": null,
+      "s3Endpoint": null,
+      "s3UsePathStyle": false,
+      "dropboxAppKey": null,
+      "dropboxAppSecret": null,
+      "dropboxAuthToken": null,
+      "dropboxRefreshToken": null,
+      "sftpHost": null,
+      "sftpUsername": null,
+      "sftpPassword": null,
+      "sftpPort": null,
+      "sftpPrivateKey": null,
+      "sftpPrivateKeyPassPhrase": null,
+      "storageQuotaBytes": null,
+      "storageQuota": null,
+      "storageUsedBytes": "0",
+      "storageUsed": "0.0 B",
+      "storageAvailableBytes": "3740059815936",
+      "storageAvailable": "3.4 TB",
+      "id": 2,
+      "links": {
+        "self": "http://127.0.0.1:43099/api/admin/storage_location/2"
+      },
+      "storageUsedPercent": 0,
+      "isFull": false,
+      "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/a/recordings",
+      "stations": [
+        "Lifecycle a"
+      ]
+    },
+    {
+      "availability": {
+        "available": true,
+        "read_only": false,
+        "reason": "Storage is available",
+        "required_mounts": [],
+        "free_bytes": 3719477104640
+      },
+      "staging": {
+        "1": {
+          "error": "Unexpected staging symbolic link"
+        }
+      },
+      "type": "station_podcasts",
+      "adapter": "local",
+      "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/a/podcasts",
+      "requiredMounts": "",
+      "s3CredentialKey": null,
+      "s3CredentialSecret": null,
+      "s3Region": null,
+      "s3Version": "latest",
+      "s3Bucket": null,
+      "s3Endpoint": null,
+      "s3UsePathStyle": false,
+      "dropboxAppKey": null,
+      "dropboxAppSecret": null,
+      "dropboxAuthToken": null,
+      "dropboxRefreshToken": null,
+      "sftpHost": null,
+      "sftpUsername": null,
+      "sftpPassword": null,
+      "sftpPort": null,
+      "sftpPrivateKey": null,
+      "sftpPrivateKeyPassPhrase": null,
+      "storageQuotaBytes": null,
+      "storageQuota": null,
+      "storageUsedBytes": "0",
+      "storageUsed": "0.0 B",
+      "storageAvailableBytes": "3740059815936",
+      "storageAvailable": "3.4 TB",
+      "id": 3,
+      "links": {
+        "self": "http://127.0.0.1:43099/api/admin/storage_location/3"
+      },
+      "storageUsedPercent": 0,
+      "isFull": false,
+      "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/a/podcasts",
+      "stations": [
+        "Lifecycle a"
+      ]
+    },
+    {
+      "availability": {
+        "available": true,
+        "read_only": false,
+        "reason": "Storage is available",
+        "required_mounts": [],
+        "free_bytes": 3719477104640
+      },
+      "staging": {
+        "2": {
+          "files": 0,
+          "pending": 0,
+          "ready": 0,
+          "bytes": 0,
+          "reserved_bytes": 0,
+          "file_limit": 536870912,
+          "total_limit": 2147483648,
+          "count_limit": 16
+        }
+      },
+      "type": "station_media",
+      "adapter": "local",
+      "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/b/media",
+      "requiredMounts": "",
+      "s3CredentialKey": null,
+      "s3CredentialSecret": null,
+      "s3Region": null,
+      "s3Version": "latest",
+      "s3Bucket": null,
+      "s3Endpoint": null,
+      "s3UsePathStyle": false,
+      "dropboxAppKey": null,
+      "dropboxAppSecret": null,
+      "dropboxAuthToken": null,
+      "dropboxRefreshToken": null,
+      "sftpHost": null,
+      "sftpUsername": null,
+      "sftpPassword": null,
+      "sftpPort": null,
+      "sftpPrivateKey": null,
+      "sftpPrivateKeyPassPhrase": null,
+      "storageQuotaBytes": null,
+      "storageQuota": null,
+      "storageUsedBytes": "0",
+      "storageUsed": "0.0 B",
+      "storageAvailableBytes": "3740059815936",
+      "storageAvailable": "3.4 TB",
+      "id": 4,
+      "links": {
+        "self": "http://127.0.0.1:43099/api/admin/storage_location/4"
+      },
+      "storageUsedPercent": 0,
+      "isFull": false,
+      "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/b/media",
+      "stations": [
+        "Lifecycle b"
+      ]
+    },
+    {
+      "availability": {
+        "available": true,
+        "read_only": false,
+        "reason": "Storage is available",
+        "required_mounts": [],
+        "free_bytes": 3719477104640
+      },
+      "staging": {
+        "2": {
+          "files": 0,
+          "pending": 0,
+          "ready": 0,
+          "bytes": 0,
+          "reserved_bytes": 0,
+          "file_limit": 536870912,
+          "total_limit": 2147483648,
+          "count_limit": 16
+        }
+      },
+      "type": "station_recordings",
+      "adapter": "local",
+      "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/b/recordings",
+      "requiredMounts": "",
+      "s3CredentialKey": null,
+      "s3CredentialSecret": null,
+      "s3Region": null,
+      "s3Version": "latest",
+      "s3Bucket": null,
+      "s3Endpoint": null,
+      "s3UsePathStyle": false,
+      "dropboxAppKey": null,
+      "dropboxAppSecret": null,
+      "dropboxAuthToken": null,
+      "dropboxRefreshToken": null,
+      "sftpHost": null,
+      "sftpUsername": null,
+      "sftpPassword": null,
+      "sftpPort": null,
+      "sftpPrivateKey": null,
+      "sftpPrivateKeyPassPhrase": null,
+      "storageQuotaBytes": null,
+      "storageQuota": null,
+      "storageUsedBytes": "0",
+      "storageUsed": "0.0 B",
+      "storageAvailableBytes": "3740059815936",
+      "storageAvailable": "3.4 TB",
+      "id": 5,
+      "links": {
+        "self": "http://127.0.0.1:43099/api/admin/storage_location/5"
+      },
+      "storageUsedPercent": 0,
+      "isFull": false,
+      "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/b/recordings",
+      "stations": [
+        "Lifecycle b"
+      ]
+    },
+    {
+      "availability": {
+        "available": true,
+        "read_only": false,
+        "reason": "Storage is available",
+        "required_mounts": [],
+        "free_bytes": 3719477104640
+      },
+      "staging": {
+        "2": {
+          "files": 0,
+          "pending": 0,
+          "ready": 0,
+          "bytes": 0,
+          "reserved_bytes": 0,
+          "file_limit": 536870912,
+          "total_limit": 2147483648,
+          "count_limit": 16
+        }
+      },
+      "type": "station_podcasts",
+      "adapter": "local",
+      "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/b/podcasts",
+      "requiredMounts": "",
+      "s3CredentialKey": null,
+      "s3CredentialSecret": null,
+      "s3Region": null,
+      "s3Version": "latest",
+      "s3Bucket": null,
+      "s3Endpoint": null,
+      "s3UsePathStyle": false,
+      "dropboxAppKey": null,
+      "dropboxAppSecret": null,
+      "dropboxAuthToken": null,
+      "dropboxRefreshToken": null,
+      "sftpHost": null,
+      "sftpUsername": null,
+      "sftpPassword": null,
+      "sftpPort": null,
+      "sftpPrivateKey": null,
+      "sftpPrivateKeyPassPhrase": null,
+      "storageQuotaBytes": null,
+      "storageQuota": null,
+      "storageUsedBytes": "0",
+      "storageUsed": "0.0 B",
+      "storageAvailableBytes": "3740059815936",
+      "storageAvailable": "3.4 TB",
+      "id": 6,
+      "links": {
+        "self": "http://127.0.0.1:43099/api/admin/storage_location/6"
+      },
+      "storageUsedPercent": 0,
+      "isFull": false,
+      "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/b/podcasts",
+      "stations": [
+        "Lifecycle b"
+      ]
+    },
+    {
+      "availability": {
+        "available": true,
+        "read_only": false,
+        "reason": "Storage is available",
+        "required_mounts": [],
+        "free_bytes": 3719477104640
+      },
+      "staging": [],
+      "type": "station_media",
+      "adapter": "local",
+      "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/probe/media",
+      "requiredMounts": "",
+      "s3CredentialKey": null,
+      "s3CredentialSecret": null,
+      "s3Region": null,
+      "s3Version": "latest",
+      "s3Bucket": null,
+      "s3Endpoint": null,
+      "s3UsePathStyle": false,
+      "dropboxAppKey": null,
+      "dropboxAppSecret": null,
+      "dropboxAuthToken": null,
+      "dropboxRefreshToken": null,
+      "sftpHost": null,
+      "sftpUsername": null,
+      "sftpPassword": null,
+      "sftpPort": null,
+      "sftpPrivateKey": null,
+      "sftpPrivateKeyPassPhrase": null,
+      "storageQuotaBytes": null,
+      "storageQuota": null,
+      "storageUsedBytes": "0",
+      "storageUsed": "0.0 B",
+      "storageAvailableBytes": "3740059815936",
+      "storageAvailable": "3.4 TB",
+      "id": 7,
+      "links": {
+        "self": "http://127.0.0.1:43099/api/admin/storage_location/7"
+      },
+      "storageUsedPercent": 0,
+      "isFull": false,
+      "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/probe/media",
+      "stations": []
+    },
+    {
+      "availability": {
+        "available": true,
+        "read_only": false,
+        "reason": "Storage is available",
+        "required_mounts": [],
+        "free_bytes": 3719477104640
+      },
+      "staging": {
+        "3": {
+          "files": 0,
+          "pending": 0,
+          "ready": 0,
+          "bytes": 0,
+          "reserved_bytes": 0,
+          "file_limit": 536870912,
+          "total_limit": 2147483648,
+          "count_limit": 16
+        }
+      },
+      "type": "station_recordings",
+      "adapter": "local",
+      "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/probe/recordings",
+      "requiredMounts": "",
+      "s3CredentialKey": null,
+      "s3CredentialSecret": null,
+      "s3Region": null,
+      "s3Version": "latest",
+      "s3Bucket": null,
+      "s3Endpoint": null,
+      "s3UsePathStyle": false,
+      "dropboxAppKey": null,
+      "dropboxAppSecret": null,
+      "dropboxAuthToken": null,
+      "dropboxRefreshToken": null,
+      "sftpHost": null,
+      "sftpUsername": null,
+      "sftpPassword": null,
+      "sftpPort": null,
+      "sftpPrivateKey": null,
+      "sftpPrivateKeyPassPhrase": null,
+      "storageQuotaBytes": null,
+      "storageQuota": null,
+      "storageUsedBytes": "0",
+      "storageUsed": "0.0 B",
+      "storageAvailableBytes": "3740059815936",
+      "storageAvailable": "3.4 TB",
+      "id": 8,
+      "links": {
+        "self": "http://127.0.0.1:43099/api/admin/storage_location/8"
+      },
+      "storageUsedPercent": 0,
+      "isFull": false,
+      "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/probe/recordings",
+      "stations": [
+        "Lifecycle protocol probe"
+      ]
+    },
+    {
+      "availability": {
+        "available": true,
+        "read_only": false,
+        "reason": "Storage is available",
+        "required_mounts": [],
+        "free_bytes": 3719477104640
+      },
+      "staging": {
+        "3": {
+          "files": 0,
+          "pending": 0,
+          "ready": 0,
+          "bytes": 0,
+          "reserved_bytes": 0,
+          "file_limit": 536870912,
+          "total_limit": 2147483648,
+          "count_limit": 16
+        }
+      },
+      "type": "station_podcasts",
+      "adapter": "local",
+      "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/probe/podcasts",
+      "requiredMounts": "",
+      "s3CredentialKey": null,
+      "s3CredentialSecret": null,
+      "s3Region": null,
+      "s3Version": "latest",
+      "s3Bucket": null,
+      "s3Endpoint": null,
+      "s3UsePathStyle": false,
+      "dropboxAppKey": null,
+      "dropboxAppSecret": null,
+      "dropboxAuthToken": null,
+      "dropboxRefreshToken": null,
+      "sftpHost": null,
+      "sftpUsername": null,
+      "sftpPassword": null,
+      "sftpPort": null,
+      "sftpPrivateKey": null,
+      "sftpPrivateKeyPassPhrase": null,
+      "storageQuotaBytes": null,
+      "storageQuota": null,
+      "storageUsedBytes": "0",
+      "storageUsed": "0.0 B",
+      "storageAvailableBytes": "3740059815936",
+      "storageAvailable": "3.4 TB",
+      "id": 9,
+      "links": {
+        "self": "http://127.0.0.1:43099/api/admin/storage_location/9"
+      },
+      "storageUsedPercent": 0,
+      "isFull": false,
+      "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/probe/podcasts",
+      "stations": [
+        "Lifecycle protocol probe"
+      ]
+    },
+    {
+      "availability": {
+        "available": true,
+        "read_only": false,
+        "reason": "Storage is available",
+        "required_mounts": [],
+        "free_bytes": 3719477104640
+      },
+      "staging": {
+        "1": {
+          "error": "Unexpected staging symbolic link"
+        },
+        "3": {
+          "files": 0,
+          "pending": 0,
+          "ready": 0,
+          "bytes": 0,
+          "reserved_bytes": 0,
+          "file_limit": 536870912,
+          "total_limit": 2147483648,
+          "count_limit": 16
+        }
+      },
+      "type": "station_media",
+      "adapter": "local",
+      "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/a/media",
+      "requiredMounts": "",
+      "s3CredentialKey": null,
+      "s3CredentialSecret": null,
+      "s3Region": null,
+      "s3Version": "latest",
+      "s3Bucket": null,
+      "s3Endpoint": null,
+      "s3UsePathStyle": false,
+      "dropboxAppKey": null,
+      "dropboxAppSecret": null,
+      "dropboxAuthToken": null,
+      "dropboxRefreshToken": null,
+      "sftpHost": null,
+      "sftpUsername": null,
+      "sftpPassword": null,
+      "sftpPort": null,
+      "sftpPrivateKey": null,
+      "sftpPrivateKeyPassPhrase": null,
+      "storageQuotaBytes": null,
+      "storageQuota": null,
+      "storageUsedBytes": "2822576",
+      "storageUsed": "2.6 MB",
+      "storageAvailableBytes": "3740059815936",
+      "storageAvailable": "3.4 TB",
+      "id": 1,
+      "links": {
+        "self": "http://127.0.0.1:43099/api/admin/storage_location/1"
+      },
+      "storageUsedPercent": 1,
+      "isFull": false,
+      "uri": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/a/media",
+      "stations": [
+        "Lifecycle a",
+        "Lifecycle protocol probe"
+      ]
+    }
+  ]
+}

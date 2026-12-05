@@ -1,0 +1,11 @@
+{
+    "complete": {
+        "uri": "\/home\/anne\/.cache\/azuracast-qualification\/application\/milestone6\/profile\/lifecycle-runs\/lifecycle-q9hpvrd9\/stations\/a\/temp\/.media-staging\/89fbac2e5d4d3b78603120439d92dbda.ready.wav",
+        "isTemp": true
+    },
+    "recovered": {
+        "uri": "\/home\/anne\/.cache\/azuracast-qualification\/application\/milestone6\/profile\/lifecycle-runs\/lifecycle-q9hpvrd9\/stations\/a\/temp\/.media-staging\/82868b4191511e7dc0b30809a1193f0f.ready.wav",
+        "isTemp": true
+    },
+    "scope": "actual S3 SDK + copy command against controlled loopback HTTP; middleware authorization qualified separately"
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "name": "catalogue-sealed",
+    "command": [
+      "python3.12",
+      "tests/NativeStorage/run.py",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+      "--engine",
+      "/home/anne/.cache/azuracast-qualification/application/milestone9/engine-target/release/azuracast-engine",
+      "--icecast",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast",
+      "--vendor",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+      "--checks",
+      "catalogue"
+    ],
+    "exit": 0,
+    "seconds": 13.328234910964966
+  },
+  {
+    "name": "remote-broadcast-final",
+    "command": [
+      "python3.12",
+      "tests/NativeStorage/run.py",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+      "--engine",
+      "/home/anne/.cache/azuracast-qualification/application/milestone9/engine-target/release/azuracast-engine",
+      "--icecast",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast",
+      "--vendor",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+      "--checks",
+      "storage_audio",
+      "--remote-library"
+    ],
+    "exit": 0,
+    "seconds": 124.68392300605774
+  }
+]

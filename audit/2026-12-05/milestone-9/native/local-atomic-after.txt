@@ -1,0 +1,2 @@
+PASS interrupted local upload preserves original complete destination
+PASS complete local upload is atomically published

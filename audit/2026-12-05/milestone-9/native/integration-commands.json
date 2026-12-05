@@ -1,0 +1,100 @@
+[
+  {
+    "name": "protocol-qualified",
+    "command": [
+      "python3.12",
+      "tests/DurableFeedback/run.py",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+      "--engine",
+      "/home/anne/.cache/azuracast-qualification/application/milestone9/engine-target/release/azuracast-engine",
+      "--icecast",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast",
+      "--vendor",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+      "--checks",
+      "protocol"
+    ],
+    "exit": 0,
+    "seconds": 9.922547578811646
+  },
+  {
+    "name": "5b",
+    "command": [
+      "python3.12",
+      "tests/NativeStorage/regressions.py",
+      "5b",
+      "--timeline-contract"
+    ],
+    "exit": 0,
+    "seconds": 62.3693060874939
+  },
+  {
+    "name": "5c-sequential",
+    "command": [
+      "python3.12",
+      "tests/NativeStorage/regressions.py",
+      "5c",
+      "--timeline-contract",
+      "--order",
+      "sequential"
+    ],
+    "exit": 0,
+    "seconds": 111.63300108909607
+  },
+  {
+    "name": "5c-shuffle",
+    "command": [
+      "python3.12",
+      "tests/NativeStorage/regressions.py",
+      "5c",
+      "--timeline-contract",
+      "--order",
+      "shuffle"
+    ],
+    "exit": 0,
+    "seconds": 111.84506368637085
+  },
+  {
+    "name": "5c-random",
+    "command": [
+      "python3.12",
+      "tests/NativeStorage/regressions.py",
+      "5c",
+      "--timeline-contract",
+      "--order",
+      "random"
+    ],
+    "exit": 0,
+    "seconds": 112.41617727279663
+  },
+  {
+    "name": "m4",
+    "command": [
+      "python3.12",
+      "tests/NativeStorage/regressions.py",
+      "m4"
+    ],
+    "exit": 0,
+    "seconds": 75.17155265808105
+  },
+  {
+    "name": "readiness",
+    "command": [
+      "python3.12",
+      "tests/NativeStorage/regressions.py",
+      "readiness"
+    ],
+    "exit": 0,
+    "seconds": 7.985451936721802
+  },
+  {
+    "name": "5d",
+    "command": [
+      "python3.12",
+      "tests/NativeStorage/regressions.py",
+      "5d"
+    ],
+    "exit": 0,
+    "seconds": 210.82114124298096
+  }
+]

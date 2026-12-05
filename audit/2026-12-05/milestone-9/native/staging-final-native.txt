@@ -1,0 +1,13 @@
+PASS short transfer never publishes partial media
+PASS grow transfer never publishes partial media
+PASS fail transfer never publishes partial media
+PASS native temporary write failure cleans partial file
+PASS logical transfer deadline preserves the production twenty-second bound
+PASS per-file capacity prevents transfer admission
+PASS station capacity rejects safely then recovers after release
+PASS completed leases have unique paths and immutable source bytes
+PASS active locked orphan survives cleanup; released orphan is reclaimed
+PASS failed download preserves existing destination
+PASS ordinary directories cannot impersonate declared mounts
+PASS zero free filesystem capacity prevents admission and is reported as zero
+PASS production staging defaults remain explicit

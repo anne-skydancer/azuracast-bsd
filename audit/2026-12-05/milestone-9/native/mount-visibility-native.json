@@ -1,0 +1,27 @@
+{
+    "source": {
+        "directory_device": 9100365131187526463,
+        "directory_inode": 1085772,
+        "source_file_visible": true,
+        "writable": true
+    },
+    "rw": {
+        "directory_device": 687931169,
+        "directory_inode": 1085772,
+        "source_file_visible": true,
+        "writable": true
+    },
+    "ro": {
+        "directory_device": 687931170,
+        "directory_inode": 1085772,
+        "source_file_visible": true,
+        "writable": false
+    },
+    "catalog\/nested": {
+        "directory_device": 687931171,
+        "directory_inode": 1085772,
+        "source_file_visible": true,
+        "writable": true
+    },
+    "ro_write_failed": true
+}

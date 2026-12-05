@@ -1,0 +1,30 @@
+{
+  "base": "be0dbeb03e4c05e93adc8b7a0466d605491552cd",
+  "protected_trees_unchanged": [
+    "audit/2026-12-03",
+    "audit/2026-12-04",
+    "audit/2026-12-05/milestone-6",
+    "audit/2026-12-05/milestone-7",
+    "audit/2026-12-05/milestone-8",
+    "tests/AudioTiming",
+    "tests/DurableFeedback",
+    "tests/Application",
+    "tests/ApplicationBroadcast",
+    "tests/ApplicationWorkflows",
+    "tests/ApplicationLifecycle",
+    "tests/Functional",
+    "tests/Unit",
+    "tests/Storage",
+    "composer.json",
+    "composer.lock",
+    "engine/Cargo.toml",
+    "engine/Cargo.lock",
+    "package.json",
+    "package-lock.json"
+  ],
+  "preexisting_native_change": "tests/Broadcast/.gitignore, line-ending-only, excluded from commits and synchronization",
+  "source_authority": "FreeBSD /repos/azuracast-bsd",
+  "production_accessed": false,
+  "pushed": false,
+  "lua_started": false
+}

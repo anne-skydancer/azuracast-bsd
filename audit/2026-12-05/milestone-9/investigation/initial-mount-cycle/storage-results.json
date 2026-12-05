@@ -1,0 +1,45 @@
+{
+  "actual_nested_nullfs_visible_before_failure": {
+    "passed": true,
+    "detail": null
+  },
+  "mounted_catalogue_scan_complete": {
+    "passed": true,
+    "detail": null
+  },
+  "missing_mount_at_startup_preserves_catalogue": {
+    "passed": true,
+    "detail": null
+  },
+  "startup_without_media_mount_keeps_real_outputs_and_station_b": {
+    "passed": true,
+    "detail": [
+      74,
+      60,
+      74,
+      60
+    ]
+  },
+  "application_start_returns": {
+    "passed": true,
+    "detail": null
+  },
+  "startup_storage_restoration_recovers_actual_station_music": {
+    "passed": true,
+    "detail": {
+      "seconds": 114.5483787059784
+    }
+  },
+  "startup_restoration_preserves_identifiers": {
+    "passed": true,
+    "detail": null
+  },
+  "broadcast_mount_loss_preserves_media_and_memberships": {
+    "passed": true,
+    "detail": null
+  },
+  "other_station_remains_audible_during_real_unmount": {
+    "passed": true,
+    "detail": null
+  }
+}

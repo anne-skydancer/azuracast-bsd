@@ -1,0 +1,32 @@
+{
+    "rw": {
+        "passed": false,
+        "status": {
+            "available": false,
+            "read_only": false,
+            "reason": "A required mount is absent or invalid: .",
+            "required_mounts": [],
+            "free_bytes": 3720287444992
+        }
+    },
+    "ro": {
+        "passed": false,
+        "status": {
+            "available": false,
+            "read_only": true,
+            "reason": "A required mount is absent or invalid: .",
+            "required_mounts": [],
+            "free_bytes": 3720287444992
+        }
+    },
+    "catalog\/nested": {
+        "passed": false,
+        "status": {
+            "available": false,
+            "read_only": false,
+            "reason": "A required mount is absent or invalid: .",
+            "required_mounts": [],
+            "free_bytes": 3720287444992
+        }
+    }
+}

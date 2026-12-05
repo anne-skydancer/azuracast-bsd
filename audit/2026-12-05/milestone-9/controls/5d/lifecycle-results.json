@@ -1,0 +1,1142 @@
+{
+  "frontend_start_a": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "success": true,
+        "message": "Service started.",
+        "formatted_message": "Service started."
+      }
+    ]
+  },
+  "frontend_start_b": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "success": true,
+        "message": "Service started.",
+        "formatted_message": "Service started."
+      }
+    ]
+  },
+  "two_actual_listener_streams": {
+    "passed": true,
+    "detail": [
+      28,
+      28
+    ]
+  },
+  "application_backend_start": {
+    "passed": true,
+    "detail": null
+  },
+  "two_actual_hls_streams": {
+    "passed": true,
+    "detail": [
+      136,
+      136,
+      59,
+      59
+    ]
+  },
+  "native_process_payloads": {
+    "passed": true,
+    "detail": {
+      "backend": {
+        "name": "station_1_backend",
+        "group": "station_1_backend",
+        "start": 1796471812,
+        "stop": 0,
+        "now": 1796471826,
+        "state": 20,
+        "statename": "RUNNING",
+        "spawnerr": "",
+        "exitstatus": 0,
+        "logfile": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-m_735ib9/stations/a/config/streamengine.log",
+        "stdout_logfile": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-m_735ib9/stations/a/config/streamengine.log",
+        "stderr_logfile": "",
+        "pid": 49943,
+        "description": "pid 49943, uptime 0:00:14"
+      },
+      "frontend": {
+        "name": "station_1_frontend",
+        "group": "station_1_frontend",
+        "start": 1796471791,
+        "stop": 0,
+        "now": 1796471826,
+        "state": 20,
+        "statename": "RUNNING",
+        "spawnerr": "",
+        "exitstatus": 0,
+        "logfile": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-m_735ib9/stations/a/config/icecast.log",
+        "stdout_logfile": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-m_735ib9/stations/a/config/icecast.log",
+        "stderr_logfile": "",
+        "pid": 42325,
+        "description": "pid 42325, uptime 0:00:35"
+      }
+    }
+  },
+  "authenticated_control_readiness": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "backendRunning": true,
+        "frontendRunning": true,
+        "backendReady": true,
+        "feedback": {
+          "initialized": true,
+          "durable": true,
+          "recovery_pending": false,
+          "pending_events": 0,
+          "retained_occurrences": 1,
+          "oldest_pending_ms": null,
+          "last_acknowledged_ms": 1796471822491,
+          "last_durable_sequence": 3,
+          "unadmitted_events": 0,
+          "expired_events": 0,
+          "capacity_compactions": 0,
+          "evicted_occurrences": 0,
+          "storage_failures": 0,
+          "error": null
+        },
+        "playbackReporting": {
+          "version": 2,
+          "executions": {
+            "v1.1796471812384.9ae599a94e39cfbfafde55e20e769c2c": {
+              "last_sequence": 4,
+              "retired_through": 0,
+              "status": "observed",
+              "unknown_tail": false,
+              "loss": {
+                "unadmitted_events": 0,
+                "expired_events": 0,
+                "capacity_compactions": 0,
+                "evicted_occurrences": 0,
+                "first_sequence": 0,
+                "last_sequence": 0,
+                "unknown_older_history": false
+              },
+              "last_observation": {
+                "version": 2,
+                "occurrence_id": "v1.1796471812384.9ae599a94e39cfbfafde55e20e769c2c:2",
+                "kind": "started",
+                "source": "autodj",
+                "sample_rate": 44100,
+                "output_frame": 352800,
+                "position_frames": 0,
+                "duration_frames": 352800,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796471820487
+              },
+              "last_acknowledged_ms": 1796471822478,
+              "last_confirmed_position": {
+                "source_active": true,
+                "occurrence_id": "v1.1796471812384.9ae599a94e39cfbfafde55e20e769c2c:2",
+                "position_frames": 88200,
+                "duration_frames": 352800,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796471822386,
+                "output_frame": 441000
+              }
+            }
+          },
+          "unknown_older_history": false,
+          "last_acknowledged_ms": 1796471822478
+        }
+      }
+    ]
+  },
+  "startup_status_matches_audio": {
+    "passed": true,
+    "detail": {
+      "first_audio": 1796471813.986945,
+      "first_online": 1796471812.7948635,
+      "delta": -1.1920814514160156
+    }
+  },
+  "legacy_receipt_created_before_upgrade": {
+    "passed": true,
+    "detail": null
+  },
+  "concurrent_identical_claim_is_idempotent": {
+    "passed": true,
+    "detail": {
+      "responses": [
+        [
+          200,
+          {
+            "uri": "annotate:title=\"Tone 440\",artist=\"Native\",duration=\"8.00\",song_id=\"0fb6b1735f23fcea1746a81f96dd9c9d\",media_id=\"2\",sq_id=\"14\",azuracast_cache_key=\"2a7235b642f9d60cdc351083_1796471789\",playlist_id=\"3\":media:Native - Tone 440.wav"
+          }
+        ],
+        [
+          200,
+          {
+            "uri": "annotate:title=\"Tone 440\",artist=\"Native\",duration=\"8.00\",song_id=\"0fb6b1735f23fcea1746a81f96dd9c9d\",media_id=\"2\",sq_id=\"14\",azuracast_cache_key=\"2a7235b642f9d60cdc351083_1796471789\",playlist_id=\"3\":media:Native - Tone 440.wav"
+          }
+        ]
+      ],
+      "waiting": [
+        {
+          "wait_event_type": "Lock",
+          "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+        },
+        {
+          "wait_event_type": "Lock",
+          "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+        }
+      ]
+    }
+  },
+  "repeated_claim_does_not_mutate_cue": {
+    "passed": true,
+    "detail": null
+  },
+  "concurrent_distinct_claims_are_distinct": {
+    "passed": true,
+    "detail": {
+      "responses": [
+        [
+          200,
+          {
+            "uri": "annotate:title=\"Tone 550\",artist=\"Native\",duration=\"8.00\",song_id=\"66b1b3cc713ad7acd24512c0ca53b581\",media_id=\"3\",sq_id=\"15\",azuracast_cache_key=\"aa77ae7b2b9f35e7ee03ad75_1796471789\",playlist_id=\"3\":media:Native - Tone 550.wav"
+          }
+        ],
+        [
+          200,
+          {
+            "uri": "annotate:title=\"Tone 660\",artist=\"Native\",duration=\"8.00\",song_id=\"9b15d8ee6dae1e6156620284dca64aec\",media_id=\"4\",sq_id=\"16\",azuracast_cache_key=\"85c2002c2ca9a5f788b570e4_1796471789\",playlist_id=\"3\":media:Native - Tone 660.wav"
+          }
+        ]
+      ],
+      "waiting": [
+        {
+          "wait_event_type": "Lock",
+          "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+        },
+        {
+          "wait_event_type": "Lock",
+          "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+        }
+      ]
+    }
+  },
+  "versioned_feedback_commits_and_acknowledges": {
+    "passed": true,
+    "detail": [
+      200,
+      true
+    ]
+  },
+  "versioned_feedback_replay_is_idempotent": {
+    "passed": true,
+    "detail": null
+  },
+  "conflicting_feedback_identity_rejected": {
+    "passed": true,
+    "detail": [
+      400,
+      {
+        "message": "Feedback event ID was reused with a different payload.",
+        "file": "FeedbackCommand.php",
+        "line": 90
+      }
+    ]
+  },
+  "different_identity_cannot_repeat_queue_history": {
+    "passed": true,
+    "detail": [
+      400,
+      {
+        "message": "Queue playback already has a feedback identity.",
+        "file": "FeedbackCommand.php",
+        "line": 211
+      }
+    ]
+  },
+  "late_feedback_is_historical_without_rewind": {
+    "passed": true,
+    "detail": [
+      200,
+      true
+    ]
+  },
+  "feedback_expired_rejected": {
+    "passed": true,
+    "detail": [
+      400,
+      {
+        "message": "Feedback is expired or outside the allowed clock window.",
+        "file": "EngineProtocol.php",
+        "line": 59
+      }
+    ]
+  },
+  "feedback_future_rejected": {
+    "passed": true,
+    "detail": [
+      400,
+      {
+        "message": "Feedback is expired or outside the allowed clock window.",
+        "file": "EngineProtocol.php",
+        "line": 59
+      }
+    ]
+  },
+  "foreign_queue_and_media_rejected": {
+    "passed": true,
+    "detail": [
+      400,
+      {
+        "message": "Queue does not belong to station.",
+        "file": "FeedbackCommand.php",
+        "line": 205
+      }
+    ]
+  },
+  "foreign_station_key_rejected": {
+    "passed": true,
+    "detail": [
+      400,
+      {
+        "message": "Invalid API key.",
+        "file": "EngineCallbackAction.php",
+        "line": 44
+      }
+    ]
+  },
+  "legacy_receipt_growth_fenced_after_upgrade": {
+    "passed": true,
+    "detail": [
+      400,
+      {
+        "message": "Unversioned feedback cannot create new receipts for a versioned engine.",
+        "file": "FeedbackCommand.php",
+        "line": 96
+      }
+    ]
+  },
+  "existing_legacy_receipt_still_acknowledges": {
+    "passed": true,
+    "detail": null
+  },
+  "concurrent_request_admission_remains_unique": {
+    "passed": true,
+    "detail": {
+      "responses": [
+        [
+          400,
+          {
+            "code": 400,
+            "type": "CannotCompleteActionException",
+            "message": "Cannot submit request: This song was already requested and will play soon.",
+            "formatted_message": "Cannot submit request: This song was already requested and will play soon.",
+            "extra_data": {
+              "class": "CannotCompleteActionException",
+              "file": "/repos/azuracast-bsd/backend/src/Exception/Http/CannotCompleteActionException.php",
+              "line": 26
+            },
+            "success": false
+          }
+        ],
+        [
+          200,
+          {
+            "success": true,
+            "message": "Your request has been submitted and will be played soon.",
+            "formatted_message": "Your request has been submitted and will be played soon."
+          }
+        ]
+      ],
+      "waiting": [
+        {
+          "wait_event_type": "Lock",
+          "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+        },
+        {
+          "wait_event_type": "Lock",
+          "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+        }
+      ],
+      "pending": [
+        {
+          "id": 1
+        }
+      ]
+    }
+  },
+  "concurrent_scheduler_request_consumption_remains_unique": {
+    "passed": true,
+    "detail": {
+      "linked": [
+        {
+          "id": 23,
+          "request_id": 1
+        }
+      ],
+      "waiting": [
+        {
+          "wait_event_type": "Lock",
+          "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+        },
+        {
+          "wait_event_type": "Lock",
+          "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+        }
+      ]
+    }
+  },
+  "empty_storage_preserves_catalog": {
+    "passed": true,
+    "detail": {
+      "stats": null,
+      "catalog": [
+        {
+          "id": 1,
+          "path": "Native - Tone 330.wav"
+        },
+        {
+          "id": 2,
+          "path": "Native - Tone 440.wav"
+        },
+        {
+          "id": 3,
+          "path": "Native - Tone 550.wav"
+        },
+        {
+          "id": 4,
+          "path": "Native - Tone 660.wav"
+        }
+      ],
+      "memberships": [
+        {
+          "id": 1,
+          "playlist_id": 1,
+          "media_id": 1
+        },
+        {
+          "id": 2,
+          "playlist_id": 1,
+          "media_id": 2
+        },
+        {
+          "id": 3,
+          "playlist_id": 1,
+          "media_id": 3
+        },
+        {
+          "id": 4,
+          "playlist_id": 1,
+          "media_id": 4
+        }
+      ]
+    }
+  },
+  "restored_storage_inventory": {
+    "passed": true,
+    "detail": {
+      "total_size": "2822576 (2.6 MB)",
+      "total_files": 4,
+      "unchanged": 4,
+      "updated": 0,
+      "created": 0,
+      "deleted": 0,
+      "cover_art": 0,
+      "not_processable": 0
+    }
+  },
+  "lost_feedback_ack_observed": {
+    "passed": true,
+    "detail": null
+  },
+  "lost_ack_deduplicated": {
+    "passed": true,
+    "detail": [
+      {
+        "start": 1796471828.486691,
+        "path": "/api/internal/1/engine/feedback",
+        "event_id": "v1.1796471828385.9ae599a94e39cfbfafde55e20e769c2c.5",
+        "instance": "v1.1796471812384.9ae599a94e39cfbfafde55e20e769c2c",
+        "claim_id": "",
+        "fault": "drop-after",
+        "body": {
+          "station_id": 1,
+          "evidence": {
+            "event_id": "v1.1796471820487.9ae599a94e39cfbfafde55e20e769c2c.3",
+            "playback": {
+              "version": 2,
+              "occurrence_id": "v1.1796471812384.9ae599a94e39cfbfafde55e20e769c2c:2",
+              "kind": "started",
+              "source": "autodj",
+              "sample_rate": 44100,
+              "output_frame": 352800,
+              "position_frames": 0,
+              "duration_frames": 352800,
+              "cue_in_frames": 0,
+              "observed_at_ms": 1796471820487
+            }
+          },
+          "playback": {
+            "version": 2,
+            "occurrence_id": "v1.1796471812384.9ae599a94e39cfbfafde55e20e769c2c:2",
+            "kind": "completed",
+            "source": "autodj",
+            "sample_rate": 44100,
+            "output_frame": 705600,
+            "position_frames": 352800,
+            "duration_frames": 352800,
+            "cue_in_frames": 0,
+            "observed_at_ms": 1796471828385
+          },
+          "song_id": "0fb6b1735f23fcea1746a81f96dd9c9d",
+          "media_id": "2",
+          "playlist_id": "1",
+          "sq_id": "2",
+          "artist": "Native",
+          "title": "Tone 440"
+        },
+        "response": true,
+        "app_completed": 1796471828.4977171,
+        "status": 200,
+        "end": 1796471828.497724
+      },
+      {
+        "start": 1796471828.7876704,
+        "path": "/api/internal/1/engine/feedback",
+        "event_id": "v1.1796471828385.9ae599a94e39cfbfafde55e20e769c2c.5",
+        "instance": "v1.1796471812384.9ae599a94e39cfbfafde55e20e769c2c",
+        "claim_id": "",
+        "fault": null,
+        "body": {
+          "station_id": 1,
+          "evidence": {
+            "event_id": "v1.1796471820487.9ae599a94e39cfbfafde55e20e769c2c.3",
+            "playback": {
+              "version": 2,
+              "occurrence_id": "v1.1796471812384.9ae599a94e39cfbfafde55e20e769c2c:2",
+              "kind": "started",
+              "source": "autodj",
+              "sample_rate": 44100,
+              "output_frame": 352800,
+              "position_frames": 0,
+              "duration_frames": 352800,
+              "cue_in_frames": 0,
+              "observed_at_ms": 1796471820487
+            }
+          },
+          "playback": {
+            "version": 2,
+            "occurrence_id": "v1.1796471812384.9ae599a94e39cfbfafde55e20e769c2c:2",
+            "kind": "completed",
+            "source": "autodj",
+            "sample_rate": 44100,
+            "output_frame": 705600,
+            "position_frames": 352800,
+            "duration_frames": 352800,
+            "cue_in_frames": 0,
+            "observed_at_ms": 1796471828385
+          },
+          "song_id": "0fb6b1735f23fcea1746a81f96dd9c9d",
+          "media_id": "2",
+          "playlist_id": "1",
+          "sq_id": "2",
+          "artist": "Native",
+          "title": "Tone 440"
+        },
+        "response": true,
+        "app_completed": 1796471828.7957377,
+        "status": 200,
+        "end": 1796471828.7957997
+      }
+    ]
+  },
+  "engine_automatically_restarted": {
+    "passed": true,
+    "detail": null
+  },
+  "listener_resumes_after_engine_kill": {
+    "passed": true,
+    "detail": null
+  },
+  "unplayed_claim_recovered_after_restart": {
+    "passed": true,
+    "detail": {
+      "before": [
+        {
+          "id": 4,
+          "media_id": 4,
+          "sent_to_autodj": true,
+          "is_played": false
+        }
+      ],
+      "first_new_claim": 4
+    }
+  },
+  "feedback_replay_after_engine_restart": {
+    "passed": true,
+    "detail": [
+      200,
+      true
+    ]
+  },
+  "hls_sequence_does_not_rewind_after_engine_restart": {
+    "passed": true,
+    "detail": {
+      "before": 1796471812487313,
+      "after": 1796471832186997
+    }
+  },
+  "hls_failure_isolates_icecast_and_station_b": {
+    "passed": true,
+    "detail": null
+  },
+  "hls_output_recovers": {
+    "passed": true,
+    "detail": null
+  },
+  "hls_listener_decodes_recovered_media": {
+    "passed": true,
+    "detail": null
+  },
+  "database_outage_reported": {
+    "passed": true,
+    "detail": [
+      500,
+      {
+        "non_json": ""
+      }
+    ]
+  },
+  "database_recovers": {
+    "passed": true,
+    "detail": null
+  },
+  "broadcast_recovers_after_database": {
+    "passed": true,
+    "detail": null
+  },
+  "cache_outage_reported": {
+    "passed": true,
+    "detail": [
+      500,
+      {
+        "non_json": ""
+      }
+    ]
+  },
+  "cache_recovers": {
+    "passed": true,
+    "detail": null
+  },
+  "cache_recovery_drains_feedback_backlog": {
+    "passed": true,
+    "detail": null
+  },
+  "invalid_configuration_preserves_running_engine": {
+    "passed": true,
+    "detail": [
+      500,
+      {
+        "code": 500,
+        "type": "LogicException",
+        "message": "error: invalid config: invalid configuration structure",
+        "formatted_message": "error: invalid config: invalid configuration structure",
+        "extra_data": {
+          "class": "LogicException",
+          "file": "/repos/azuracast-bsd/backend/src/Radio/Backend/StreamEngine.php",
+          "line": 587
+        },
+        "success": false
+      }
+    ]
+  },
+  "lost_queue_ack_observed": {
+    "passed": true,
+    "detail": null
+  },
+  "lost_queue_ack_reuses_claim": {
+    "passed": true,
+    "detail": null
+  },
+  "lost_queue_ack_does_not_consume_another_row": {
+    "passed": true,
+    "detail": [
+      {
+        "start": 1796471865.7878315,
+        "path": "/api/internal/1/engine/nextsong",
+        "event_id": "",
+        "instance": "v1.1796471832084.058b8edfafc8225522cb7196dd0e1a23",
+        "claim_id": "6",
+        "fault": "drop-after",
+        "body": {
+          "previous_instance": "v1.1796471812384.9ae599a94e39cfbfafde55e20e769c2c",
+          "protocol_version": 2
+        },
+        "response": {
+          "uri": "annotate:title=\"Tone 330\",artist=\"Native\",duration=\"8.00\",song_id=\"43022afca01ade1ac6f7202fdea182a0\",media_id=\"1\",sq_id=\"28\",azuracast_cache_key=\"f5855fee4c2b53bd31fdb95e_1796471789\",playlist_id=\"1\":media:Native - Tone 330.wav"
+        },
+        "app_completed": 1796471865.7985232,
+        "status": 200,
+        "end": 1796471865.7985308
+      },
+      {
+        "start": 1796471866.050352,
+        "path": "/api/internal/1/engine/nextsong",
+        "event_id": "",
+        "instance": "v1.1796471832084.058b8edfafc8225522cb7196dd0e1a23",
+        "claim_id": "6",
+        "fault": null,
+        "body": {
+          "previous_instance": "v1.1796471812384.9ae599a94e39cfbfafde55e20e769c2c",
+          "protocol_version": 2
+        },
+        "response": {
+          "uri": "annotate:title=\"Tone 330\",artist=\"Native\",duration=\"8.00\",song_id=\"43022afca01ade1ac6f7202fdea182a0\",media_id=\"1\",sq_id=\"28\",azuracast_cache_key=\"f5855fee4c2b53bd31fdb95e_1796471789\",playlist_id=\"1\":media:Native - Tone 330.wav"
+        },
+        "app_completed": 1796471866.060816,
+        "status": 200,
+        "end": 1796471866.0608842
+      }
+    ]
+  },
+  "lost_queue_ack_recovers_without_long_silence": {
+    "passed": true,
+    "detail": {
+      "retry_seconds": 0.26252055168151855
+    }
+  },
+  "encoder_termination_recovers_without_engine_restart": {
+    "passed": true,
+    "detail": {
+      "killed_encoder": 74285,
+      "engine": 71029,
+      "seconds": 7.305619955062866
+    }
+  },
+  "delayed_feedback_commits_once": {
+    "passed": true,
+    "detail": null
+  },
+  "delayed_feedback_retry_is_deduplicated": {
+    "passed": true,
+    "detail": [
+      {
+        "start": 1796471884.3101408,
+        "path": "/api/internal/1/engine/feedback",
+        "event_id": "v1.1796471873987.058b8edfafc8225522cb7196dd0e1a23.17",
+        "instance": "v1.1796471832084.058b8edfafc8225522cb7196dd0e1a23",
+        "claim_id": "",
+        "fault": null,
+        "body": {
+          "station_id": 1,
+          "evidence": {
+            "event_id": "v1.1796471866085.058b8edfafc8225522cb7196dd0e1a23.15",
+            "playback": {
+              "version": 2,
+              "occurrence_id": "v1.1796471832084.058b8edfafc8225522cb7196dd0e1a23:6",
+              "kind": "started",
+              "source": "autodj",
+              "sample_rate": 44100,
+              "output_frame": 1494990,
+              "position_frames": 0,
+              "duration_frames": 352800,
+              "cue_in_frames": 0,
+              "observed_at_ms": 1796471866085
+            }
+          },
+          "playback": {
+            "version": 2,
+            "occurrence_id": "v1.1796471832084.058b8edfafc8225522cb7196dd0e1a23:6",
+            "kind": "completed",
+            "source": "autodj",
+            "sample_rate": 44100,
+            "output_frame": 1847790,
+            "position_frames": 352800,
+            "duration_frames": 352800,
+            "cue_in_frames": 0,
+            "observed_at_ms": 1796471873987
+          },
+          "song_id": "43022afca01ade1ac6f7202fdea182a0",
+          "media_id": "1",
+          "playlist_id": "1",
+          "sq_id": "28",
+          "artist": "Native",
+          "title": "Tone 330"
+        },
+        "response": true,
+        "app_completed": 1796471884.3222687,
+        "status": 200,
+        "end": 1796471884.3223503
+      },
+      {
+        "start": 1796471874.0287263,
+        "path": "/api/internal/1/engine/feedback",
+        "event_id": "v1.1796471873987.058b8edfafc8225522cb7196dd0e1a23.17",
+        "instance": "v1.1796471832084.058b8edfafc8225522cb7196dd0e1a23",
+        "claim_id": "",
+        "fault": "delay-before",
+        "body": {
+          "station_id": 1,
+          "evidence": {
+            "event_id": "v1.1796471866085.058b8edfafc8225522cb7196dd0e1a23.15",
+            "playback": {
+              "version": 2,
+              "occurrence_id": "v1.1796471832084.058b8edfafc8225522cb7196dd0e1a23:6",
+              "kind": "started",
+              "source": "autodj",
+              "sample_rate": 44100,
+              "output_frame": 1494990,
+              "position_frames": 0,
+              "duration_frames": 352800,
+              "cue_in_frames": 0,
+              "observed_at_ms": 1796471866085
+            }
+          },
+          "playback": {
+            "version": 2,
+            "occurrence_id": "v1.1796471832084.058b8edfafc8225522cb7196dd0e1a23:6",
+            "kind": "completed",
+            "source": "autodj",
+            "sample_rate": 44100,
+            "output_frame": 1847790,
+            "position_frames": 352800,
+            "duration_frames": 352800,
+            "cue_in_frames": 0,
+            "observed_at_ms": 1796471873987
+          },
+          "song_id": "43022afca01ade1ac6f7202fdea182a0",
+          "media_id": "1",
+          "playlist_id": "1",
+          "sq_id": "28",
+          "artist": "Native",
+          "title": "Tone 330"
+        },
+        "response": true,
+        "app_completed": 1796471886.0387068,
+        "status": 200,
+        "end": 1796471886.0387733
+      }
+    ]
+  },
+  "pending_feedback_is_durable": {
+    "passed": true,
+    "detail": null
+  },
+  "pending_feedback_replayed_across_restart": {
+    "passed": true,
+    "detail": {
+      "event_id": "v1.1796471889987.058b8edfafc8225522cb7196dd0e1a23.21",
+      "old_instance": "v1.1796471832084.058b8edfafc8225522cb7196dd0e1a23"
+    }
+  },
+  "acknowledged_outbox_record_removed": {
+    "passed": true,
+    "detail": null
+  },
+  "application_complete_station_restart": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "success": true,
+        "message": "Station restarted.",
+        "formatted_message": "Station restarted."
+      }
+    ]
+  },
+  "station_restart_restores_listener_audio": {
+    "passed": true,
+    "detail": {
+      "seconds": 20.04427170753479
+    }
+  },
+  "station_restart_does_not_stop_station_b": {
+    "passed": true,
+    "detail": null
+  },
+  "missing_root_preserves_catalog_and_other_station": {
+    "passed": true,
+    "detail": null
+  },
+  "restored_media_resumes_audible_output": {
+    "passed": true,
+    "detail": {
+      "seconds": 50.575425148010254,
+      "fallback_file_seconds": 27.517551,
+      "budget_seconds": 76.035102,
+      "budget_basis": "two admitted fallback files plus two normal eight-second tracks and five seconds listener margin"
+    }
+  },
+  "backend_stop_a": {
+    "passed": true,
+    "detail": null
+  },
+  "backend_stop_b": {
+    "passed": true,
+    "detail": null
+  },
+  "graceful_icecast_stop_a": {
+    "passed": true,
+    "detail": {
+      "response": [
+        200,
+        {
+          "success": true,
+          "message": "Service stopped.",
+          "formatted_message": "Service stopped."
+        }
+      ],
+      "seconds": 0.46335911750793457
+    }
+  },
+  "graceful_icecast_stop_b": {
+    "passed": true,
+    "detail": {
+      "response": [
+        200,
+        {
+          "success": true,
+          "message": "Service stopped.",
+          "formatted_message": "Service stopped."
+        }
+      ],
+      "seconds": 0.9079692363739014
+    }
+  },
+  "shutdown_publication_reports_offline": {
+    "passed": true,
+    "detail": null
+  },
+  "shutdown_readiness_a": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "backendRunning": false,
+        "frontendRunning": false,
+        "backendReady": false,
+        "feedback": null,
+        "playbackReporting": {
+          "version": 2,
+          "executions": {
+            "v1.1796471892903.8da04f820f124bd4c28701dd8e18c7a3": {
+              "last_sequence": 4,
+              "retired_through": 0,
+              "status": "observed",
+              "unknown_tail": false,
+              "loss": {
+                "unadmitted_events": 0,
+                "expired_events": 0,
+                "capacity_compactions": 0,
+                "evicted_occurrences": 0,
+                "first_sequence": 0,
+                "last_sequence": 0,
+                "unknown_older_history": false
+              },
+              "last_acknowledged_ms": 1796471894056,
+              "last_observation": {
+                "version": 2,
+                "occurrence_id": "v1.1796471892903.8da04f820f124bd4c28701dd8e18c7a3:1",
+                "kind": "interrupted",
+                "source": "fallback",
+                "sample_rate": 44100,
+                "output_frame": 44100,
+                "position_frames": 30870,
+                "duration_frames": 1215360,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796471893907
+              }
+            },
+            "v1.1796471812384.9ae599a94e39cfbfafde55e20e769c2c": {
+              "last_sequence": 6,
+              "retired_through": 0,
+              "status": "terminated_unknown",
+              "unknown_tail": true,
+              "loss": {
+                "unadmitted_events": 0,
+                "expired_events": 0,
+                "capacity_compactions": 0,
+                "evicted_occurrences": 0,
+                "first_sequence": 0,
+                "last_sequence": 0,
+                "unknown_older_history": false
+              },
+              "last_observation": {
+                "version": 2,
+                "occurrence_id": "v1.1796471812384.9ae599a94e39cfbfafde55e20e769c2c:3",
+                "kind": "started",
+                "source": "autodj",
+                "sample_rate": 44100,
+                "output_frame": 705600,
+                "position_frames": 0,
+                "duration_frames": 352800,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796471828486
+              },
+              "last_acknowledged_ms": 1796471828933,
+              "last_confirmed_position": {
+                "source_active": true,
+                "occurrence_id": "v1.1796471812384.9ae599a94e39cfbfafde55e20e769c2c:3",
+                "position_frames": 132300,
+                "duration_frames": 352800,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796471831385,
+                "output_frame": 837900
+              }
+            },
+            "v1.1796471832084.058b8edfafc8225522cb7196dd0e1a23": {
+              "last_sequence": 22,
+              "retired_through": 0,
+              "status": "superseded_unknown",
+              "unknown_tail": true,
+              "loss": {
+                "unadmitted_events": 0,
+                "expired_events": 0,
+                "capacity_compactions": 0,
+                "evicted_occurrences": 0,
+                "first_sequence": 0,
+                "last_sequence": 0,
+                "unknown_older_history": false
+              },
+              "last_acknowledged_ms": 1796471893073,
+              "last_observation": {
+                "version": 2,
+                "occurrence_id": "v1.1796471832084.058b8edfafc8225522cb7196dd0e1a23:9",
+                "kind": "started",
+                "source": "autodj",
+                "sample_rate": 44100,
+                "output_frame": 2553390,
+                "position_frames": 0,
+                "duration_frames": 352800,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796471890087
+              },
+              "last_confirmed_position": {
+                "source_active": true,
+                "occurrence_id": "v1.1796471832084.058b8edfafc8225522cb7196dd0e1a23:6",
+                "position_frames": 273420,
+                "duration_frames": 352800,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796471872186,
+                "output_frame": 1768410
+              }
+            },
+            "v1.1796471895812.987f9f6e9d7efd7bf8ae7c88e6bc6dce": {
+              "last_sequence": 21,
+              "retired_through": 0,
+              "status": "terminated_unknown",
+              "unknown_tail": true,
+              "loss": {
+                "unadmitted_events": 0,
+                "expired_events": 0,
+                "capacity_compactions": 0,
+                "evicted_occurrences": 0,
+                "first_sequence": 0,
+                "last_sequence": 0,
+                "unknown_older_history": false
+              },
+              "last_acknowledged_ms": 1796471977301,
+              "last_observation": {
+                "version": 2,
+                "occurrence_id": "v1.1796471895812.987f9f6e9d7efd7bf8ae7c88e6bc6dce:6",
+                "kind": "interrupted",
+                "source": "autodj",
+                "sample_rate": 44100,
+                "output_frame": 3590550,
+                "position_frames": 92610,
+                "duration_frames": 352800,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796471977233
+              },
+              "last_confirmed_position": {
+                "source_active": true,
+                "occurrence_id": "v1.1796471895812.987f9f6e9d7efd7bf8ae7c88e6bc6dce:5",
+                "position_frames": 807030,
+                "duration_frames": 1215360,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796471965874,
+                "output_frame": 3089610
+              }
+            }
+          },
+          "unknown_older_history": false,
+          "last_acknowledged_ms": 1796471977301
+        }
+      }
+    ]
+  },
+  "shutdown_readiness_b": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "backendRunning": false,
+        "frontendRunning": false,
+        "backendReady": false,
+        "feedback": null,
+        "playbackReporting": {
+          "version": 2,
+          "executions": {
+            "v1.1796471812385.03d5172c4a16c0a81206d44a1072d801": {
+              "last_sequence": 51,
+              "retired_through": 0,
+              "status": "terminated_unknown",
+              "unknown_tail": true,
+              "loss": {
+                "unadmitted_events": 0,
+                "expired_events": 0,
+                "capacity_compactions": 0,
+                "evicted_occurrences": 0,
+                "first_sequence": 0,
+                "last_sequence": 0,
+                "unknown_older_history": false
+              },
+              "last_observation": {
+                "version": 2,
+                "occurrence_id": "v1.1796471812385.03d5172c4a16c0a81206d44a1072d801:19",
+                "kind": "interrupted",
+                "source": "autodj",
+                "sample_rate": 44100,
+                "output_frame": 7309980,
+                "position_frames": 97020,
+                "duration_frames": 352800,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796471978147
+              },
+              "last_acknowledged_ms": 1796471978295,
+              "last_confirmed_position": {
+                "source_active": true,
+                "occurrence_id": "v1.1796471812385.03d5172c4a16c0a81206d44a1072d801:18",
+                "position_frames": 167580,
+                "duration_frames": 352800,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796471971747,
+                "output_frame": 7027740
+              }
+            }
+          },
+          "unknown_older_history": false,
+          "last_acknowledged_ms": 1796471978295
+        }
+      }
+    ]
+  },
+  "shutdown_engine_encoder_frontend_cleanup": {
+    "passed": true,
+    "detail": {
+      "observed_pids": [
+        29624,
+        39686,
+        30119,
+        37617,
+        50503,
+        52567,
+        51963,
+        47024
+      ],
+      "remaining": ""
+    }
+  }
+}

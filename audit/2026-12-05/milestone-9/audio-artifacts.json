@@ -1,0 +1,420 @@
+[
+  {
+    "control": "5b",
+    "file": "controls/5b/listener.pcm.xz",
+    "raw_bytes": 672000,
+    "raw_sha256": "b9cb6905ce88444a75b46e04a174953de3d0531f269f5c58409197eb95be2770",
+    "compressed_sha256": "e3996aa695e9bbfa30a2f8f0810d7820be16a38c99922d0d572258db0c0a51b6",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/broadcast-runs/slice-obkaetgz/listener.pcm"
+  },
+  {
+    "control": "5c-sequential",
+    "file": "controls/5c-sequential/listener.pcm.xz",
+    "raw_bytes": 1184000,
+    "raw_sha256": "81128173c01b9d61ad41bcd2104c363f2e18feb0c538ec9f5ec1242392302fbf",
+    "compressed_sha256": "31b17ad272f94ff56fb1b0e030b15cc649e1abe7a7aa829498a3f441f0c8f97e",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-l6_jd_xt/listener.pcm"
+  },
+  {
+    "control": "5c-shuffle",
+    "file": "controls/5c-shuffle/listener.pcm.xz",
+    "raw_bytes": 1184000,
+    "raw_sha256": "be5f9766688408c462abfc00197d5b96d093d35e2b83ec24a349699456697380",
+    "compressed_sha256": "0006a10ce8c2429153b2c6f145474bbaa6214e8fac34d4d2e1aeb61c576c25df",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-6ysnqka6/listener.pcm"
+  },
+  {
+    "control": "5c-random",
+    "file": "controls/5c-random/listener.pcm.xz",
+    "raw_bytes": 1184000,
+    "raw_sha256": "9c5d4fa668a00b9de7da199e6671873eec0df00cc24205592ad7b35dc0985f51",
+    "compressed_sha256": "e05439d6ea63bec4e8fc3e1ad50e5fcb7894ff8a1867042c9aa4e30a4075c9db",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n/listener.pcm"
+  },
+  {
+    "control": "m4",
+    "file": "controls/m4/hls-fault-mp3.pcm.xz",
+    "raw_bytes": 512000,
+    "raw_sha256": "ce11e480fed02d10f92b77d48030a9edca377f4ec50e51f7179d4614d6d7af08",
+    "compressed_sha256": "b1857bea0f3b851c72b97589e9b1234e494e83eabe54f01285ad17cd55f6375e",
+    "format": "f32le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/run-20261205-115505/hls-fault-mp3.pcm"
+  },
+  {
+    "control": "m4",
+    "file": "controls/m4/fault-hls.pcm.xz",
+    "raw_bytes": 512000,
+    "raw_sha256": "be0aa049f120d9ea90d53944f780c80554e44376b9d68aa262b6e225746b8a21",
+    "compressed_sha256": "0b217ced924ba5044624d7c17e837f2c711cdededb98d46efbf0d831a62e8d99",
+    "format": "f32le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/run-20261205-115505/fault-hls.pcm"
+  },
+  {
+    "control": "m4",
+    "file": "controls/m4/recovered-mp3.pcm.xz",
+    "raw_bytes": 256000,
+    "raw_sha256": "c166804e76989eb37c5b3ccc60f99aca7ca114b56788a5a56acd3be783b659db",
+    "compressed_sha256": "bf185c19b5422d32478a2be6980b706f22d2696f2ef27cad2a0c29bff1da79bf",
+    "format": "f32le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/run-20261205-115505/recovered-mp3.pcm"
+  },
+  {
+    "control": "m4",
+    "file": "controls/m4/listen-mp3.pcm.xz",
+    "raw_bytes": 896000,
+    "raw_sha256": "65b233d698819dce3cedd8c3fd16ee6ed476479ebfaf9a153a41e32a41ae3371",
+    "compressed_sha256": "2ab25169aa1d9f839031d5a49abe0c7347696d9c41d8477db9dd00ff2834a06b",
+    "format": "f32le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/run-20261205-115505/listen-mp3.pcm"
+  },
+  {
+    "control": "m4",
+    "file": "controls/m4/encoder-stall-same-station.pcm.xz",
+    "raw_bytes": 384000,
+    "raw_sha256": "137b330c44a6bbf38e0d4edaabeadcb792aac165a63463f76ce6d46d1d1d5ae6",
+    "compressed_sha256": "24bc612018257bcd1fa823508db289c45e00e4125e94e7f4df2d094e4fadbf3c",
+    "format": "f32le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/run-20261205-115505/encoder-stall-same-station.pcm"
+  },
+  {
+    "control": "m4",
+    "file": "controls/m4/encoder-stall-healthy.pcm.xz",
+    "raw_bytes": 384000,
+    "raw_sha256": "5ebf6c6545a60b1f83be8d2a8503566ae4c2f83d471ec03ab74146ede066f919",
+    "compressed_sha256": "9cc6109f7667bacd39ea264dcdc3563ae6601e49845e6687912dd795530a2781",
+    "format": "f32le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/run-20261205-115505/encoder-stall-healthy.pcm"
+  },
+  {
+    "control": "m4",
+    "file": "controls/m4/hls-recovered.pcm.xz",
+    "raw_bytes": 224000,
+    "raw_sha256": "620d5865741a04d811cfc4a334b0325e15a186a4708ddd0207151daf7bdb215c",
+    "compressed_sha256": "048c86c31685f2ea3f15c7b5ce972307b1861327e89beab18a7a617940100155",
+    "format": "f32le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/run-20261205-115505/hls-recovered.pcm"
+  },
+  {
+    "control": "m4",
+    "file": "controls/m4/listen-station2.pcm.xz",
+    "raw_bytes": 896000,
+    "raw_sha256": "15a778958e314804f2d8d8dd69bcb5b7b0491ae5a1bf6d9f6a1ab1afcdcdc113",
+    "compressed_sha256": "54294ef42e8c1fea5b312df4a7fe8ce1e5ebd46bfa6102e443cb281067e3e6f7",
+    "format": "f32le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/run-20261205-115505/listen-station2.pcm"
+  },
+  {
+    "control": "m4",
+    "file": "controls/m4/listen-aac.pcm.xz",
+    "raw_bytes": 896000,
+    "raw_sha256": "1ffc4c5fb0c5ff742452960384bb8661f990b4a7a95110e537be981a83b45c45",
+    "compressed_sha256": "4b4a27623896066c68e0840028e489920d70cf089f1822400a52fa0fedb649ea",
+    "format": "f32le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/run-20261205-115505/listen-aac.pcm"
+  },
+  {
+    "control": "m4",
+    "file": "controls/m4/listen-ogg.pcm.xz",
+    "raw_bytes": 901612,
+    "raw_sha256": "c57fa051b5a45c5047f66f6fa6b1cacc7fd0e45a811bd2a756875aab3426019c",
+    "compressed_sha256": "bfd1c5a2ffcf8c6932c80a2c8b7dbdadc5e0255365917239b4b0b1a523dfb947",
+    "format": "f32le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/run-20261205-115505/listen-ogg.pcm"
+  },
+  {
+    "control": "m4",
+    "file": "controls/m4/listen-hls.pcm.xz",
+    "raw_bytes": 896000,
+    "raw_sha256": "1ffc4c5fb0c5ff742452960384bb8661f990b4a7a95110e537be981a83b45c45",
+    "compressed_sha256": "4b4a27623896066c68e0840028e489920d70cf089f1822400a52fa0fedb649ea",
+    "format": "f32le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/run-20261205-115505/listen-hls.pcm"
+  },
+  {
+    "control": "m4",
+    "file": "controls/m4/fault-independent.pcm.xz",
+    "raw_bytes": 512000,
+    "raw_sha256": "899b46cc1d3cadc0013f5732efa2f4c9a2b47ee2dfbbbf478ff2db8c0fc6dc1c",
+    "compressed_sha256": "0085d0b9edd691b70847c1096b2c5e7329e2f22e3fb3e46deec698532f8a8f36",
+    "format": "f32le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/run-20261205-115505/fault-independent.pcm"
+  },
+  {
+    "control": "5d",
+    "file": "controls/5d/a-mp3.pcm.xz",
+    "raw_bytes": 2386548,
+    "raw_sha256": "3c0b5361d8809f3a5a5418bebcee2dc5129c39bf3745be39b079890a01d2899e",
+    "compressed_sha256": "232cc1c6d156cb5c2984667d70b85b1e3a2f10e19bc8727a1eb9a3300a1298f3",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-m_735ib9/a-mp3.pcm"
+  },
+  {
+    "control": "5d",
+    "file": "controls/5d/b-hls.pcm.xz",
+    "raw_bytes": 2591686,
+    "raw_sha256": "2137f6a9509b7f96fb9d4b07389563f36ce11c181947353b0befae4d99856cc9",
+    "compressed_sha256": "cf85d0fe56efc6d59096371bcc0d6ae3cca36e72f9180a58649466c0d80e5406",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-m_735ib9/b-hls.pcm"
+  },
+  {
+    "control": "5d",
+    "file": "controls/5d/b-mp3.pcm.xz",
+    "raw_bytes": 2649026,
+    "raw_sha256": "95203e3ac5ae55550012ba7a91ae5e20e443f34ad3c0a5f5d9ebba142339b226",
+    "compressed_sha256": "d5ff919352b00b97b43c213c6ddb7a9880e4c3ede84efa95d22698d6a6d70c94",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-m_735ib9/b-mp3.pcm"
+  },
+  {
+    "control": "5d",
+    "file": "controls/5d/a-hls.pcm.xz",
+    "raw_bytes": 2703518,
+    "raw_sha256": "349de3af9215a83cfbb07a67c901050c201dfa5d97f49b7a0d5980d6d8a7fdfc",
+    "compressed_sha256": "bb7ecb8bcdb78643cbef30a94c25cf7b01d48d1fefc3db277c6655ff07adc938",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-m_735ib9/a-hls.pcm"
+  },
+  {
+    "control": "final-recovery",
+    "file": "controls/final-recovery/a-hls.pcm.xz",
+    "raw_bytes": 1872054,
+    "raw_sha256": "4dd2100872161d87586439c86837b59054584e007a5e693f19882adbfe730055",
+    "compressed_sha256": "c0dab358d728d088b264566996926d1b502d0f067a5f63c0afc1b1aeb65ccad5",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-2zbqx4le/a-hls.pcm"
+  },
+  {
+    "control": "final-recovery",
+    "file": "controls/final-recovery/b-mp3.pcm.xz",
+    "raw_bytes": 1597440,
+    "raw_sha256": "f6fc0467864fc21ff72944eae09fe12b4910aae834d1077be74cd5c716dfd568",
+    "compressed_sha256": "3067e4bb3cd017780c250c024633b6b2bd4647d1444fa9a9916c3accbbba52ac",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-2zbqx4le/b-mp3.pcm"
+  },
+  {
+    "control": "final-recovery",
+    "file": "controls/final-recovery/b-hls.pcm.xz",
+    "raw_bytes": 1568150,
+    "raw_sha256": "724699cbbc13490802f37268da347a1113acf0d415c246c8701e58dbe514ea98",
+    "compressed_sha256": "96f9962a10da21ffad3950d52b036a404339a4b6ea3762a74902fa050272b0b1",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-2zbqx4le/b-hls.pcm"
+  },
+  {
+    "control": "final-recovery",
+    "file": "controls/final-recovery/a-mp3.pcm.xz",
+    "raw_bytes": 1468710,
+    "raw_sha256": "4d67bf02487c91a7ca64a6153efbbde4fd75d87d8f558eb748a3c6a3236d636b",
+    "compressed_sha256": "c2b3ff6518eac79489b19b6ae8f8554de97870272e13ff06ae853edbb709c746",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-2zbqx4le/a-mp3.pcm"
+  },
+  {
+    "control": "final-outage",
+    "file": "controls/final-outage/a-mp3.pcm.xz",
+    "raw_bytes": 804572,
+    "raw_sha256": "e8975550c3a827c07c3e4f0a238c5d121c2f8bb50e3d36a9a1def63e762d606a",
+    "compressed_sha256": "ea4341a23cc450c2c0fabc91656ce1870534d291c72aa7404accd4adc8c7c859",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-7pq9g582/a-mp3.pcm"
+  },
+  {
+    "control": "final-outage",
+    "file": "controls/final-outage/b-hls.pcm.xz",
+    "raw_bytes": 800220,
+    "raw_sha256": "58857028b59f735adb053a03d08c5e07e865769a11f1dea34ff7896e2410905a",
+    "compressed_sha256": "a9f66c636471fa2bf3c7757e2599021bcde3d3efd18b5a974e156c2d6821f9c5",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-7pq9g582/b-hls.pcm"
+  },
+  {
+    "control": "final-outage",
+    "file": "controls/final-outage/b-mp3.pcm.xz",
+    "raw_bytes": 820454,
+    "raw_sha256": "268336a42b0ddbb78a864efddae84f08167fb3b12d5b5fa57f1132d2bc53705c",
+    "compressed_sha256": "12589440af20acdd9cf4cabb52ad89fc2356930f80d12be585451a7d6de1e8b8",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-7pq9g582/b-mp3.pcm"
+  },
+  {
+    "control": "final-outage",
+    "file": "controls/final-outage/a-hls.pcm.xz",
+    "raw_bytes": 800220,
+    "raw_sha256": "35edb00d1b9ffb76efecb655cfedcc4fd4a2e0731f8d4f2ea7c991a2a008b24d",
+    "compressed_sha256": "c7b56cd793e2b565dcf404206b6d7679e716551cb23db317cb4ee712b948e0b4",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-7pq9g582/a-hls.pcm"
+  },
+  {
+    "control": "final-timing-normal",
+    "file": "controls/final-timing-normal/pipeline.f32.xz",
+    "raw_bytes": 7157072,
+    "raw_sha256": "7542ddf693ffbe58f95cf42de5260cfcb3f8a9a0fc60a514afefeab6fc2f6211",
+    "compressed_sha256": "9e47079f1a4c42010b8c355272c02ea9f90f9a2c1accaecf4d014570a3c66b21",
+    "format": "f32le stereo 44100 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-csmn5ov5/pipeline.f32"
+  },
+  {
+    "control": "final-timing-normal",
+    "file": "controls/final-timing-normal/icecast.f32.xz",
+    "raw_bytes": 7077888,
+    "raw_sha256": "5ebe34e10a8c516821adb3ea6b65a884be1890ee288a8db736187595a89ceb7a",
+    "compressed_sha256": "916f7ebc7a84bab766ce79e9778771ee416e3fcdbd227779ede5b6be3cf780a7",
+    "format": "f32le stereo 44100 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-csmn5ov5/icecast.f32"
+  },
+  {
+    "control": "final-timing-normal",
+    "file": "controls/final-timing-normal/hls.f32.xz",
+    "raw_bytes": 6815744,
+    "raw_sha256": "70e6769fb576780c80e8810d491f7d737a389ee6e9bf20d26df047b0192b49aa",
+    "compressed_sha256": "79d7b86127b1bb84ee3dc9f3caf69cc96e599f1b3259eeeaed06588179cae4a5",
+    "format": "f32le stereo 44100 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-csmn5ov5/hls.f32"
+  },
+  {
+    "control": "final-timing-short",
+    "file": "controls/final-timing-short/pipeline.f32.xz",
+    "raw_bytes": 7121424,
+    "raw_sha256": "1f9cd77d91d5a9b2c35186c04d2231341fa38898ad79222892fa028b4eb71f41",
+    "compressed_sha256": "34a4e7f157e0b6be6de7d8f9ef16d0217a4912a2f6abdbf69642d05d54c2698d",
+    "format": "f32le stereo 44100 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-b604lwjx/pipeline.f32"
+  },
+  {
+    "control": "final-timing-short",
+    "file": "controls/final-timing-short/hls.f32.xz",
+    "raw_bytes": 6815744,
+    "raw_sha256": "8768afb0dff4ae1ee48ce3d2617f60a7db2c27e83e528b6af3cf39843905adeb",
+    "compressed_sha256": "1be12988ed3855b53088858b71592be225557db60e1a3c6a83e5a9a788377bf7",
+    "format": "f32le stereo 44100 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-b604lwjx/hls.f32"
+  },
+  {
+    "control": "final-timing-short",
+    "file": "controls/final-timing-short/icecast.f32.xz",
+    "raw_bytes": 6815744,
+    "raw_sha256": "16430dcad8385dbc80a47d7384737b3a774da42358ff96c7320f797f1872efcc",
+    "compressed_sha256": "cc76ac5b74c877453d5a70f164e8420fe8423e55ac5791476e2ee6ca2f9cbfed",
+    "format": "f32le stereo 44100 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-b604lwjx/icecast.f32"
+  },
+  {
+    "control": "remote-broadcast-final",
+    "file": "controls/remote-broadcast-final/a-hls.pcm.xz",
+    "raw_bytes": 1216322,
+    "raw_sha256": "ed32742d81bf3814f7c0e4ef4f21dca51bade3fb8fc8a4305dedd17b478d87a3",
+    "compressed_sha256": "62f54cbb507134a89ae3f82e2d7e43ee96878a82a0f0164bc4ec84e4f380e978",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-by33dh0u/a-hls.pcm"
+  },
+  {
+    "control": "remote-broadcast-final",
+    "file": "controls/remote-broadcast-final/b-mp3.pcm.xz",
+    "raw_bytes": 1233398,
+    "raw_sha256": "2f9a501f4c87661d0f51f4b7bf151ed6038521775690b50f4a760ec9ba8bdc4f",
+    "compressed_sha256": "5f5fb26b50fcdbefbc94173176ddb8c6a7bc66ac44e6d5e099b48d03a144fc63",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-by33dh0u/b-mp3.pcm"
+  },
+  {
+    "control": "remote-broadcast-final",
+    "file": "controls/remote-broadcast-final/b-hls.pcm.xz",
+    "raw_bytes": 1216322,
+    "raw_sha256": "c75f6961635df9f0ede1cfec8c4814622ef23034d0f38e6b9ee2491c8b8d6eea",
+    "compressed_sha256": "bcf967110507154daf859b3106b4fff1bb9efbffbecb543f5e9a155b45c976bc",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-by33dh0u/b-hls.pcm"
+  },
+  {
+    "control": "remote-broadcast-final",
+    "file": "controls/remote-broadcast-final/a-mp3.pcm.xz",
+    "raw_bytes": 1217516,
+    "raw_sha256": "e66c9ecbecd82b2bf8849498bb741f679ab5f09dd2003aea53f30c035914a26b",
+    "compressed_sha256": "e969f58a689af385f143d8303df1726e123406a54b4e39e62aee63993f64ee79",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-by33dh0u/a-mp3.pcm"
+  },
+  {
+    "control": "mount-recovery",
+    "file": "controls/mount-recovery/b-hls.pcm.xz",
+    "raw_bytes": 5248050,
+    "raw_sha256": "7ffa2e1a3d5f2b80b111c08b2fd75920daf0db6bfeb574b3c14eb71f94a783a9",
+    "compressed_sha256": "3a5bd42ed38acc286f2c59e2be2620d4bf450daa8fb832ce507a5af9c9bb64aa",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-2b5omvn1/b-hls.pcm"
+  },
+  {
+    "control": "mount-recovery",
+    "file": "controls/mount-recovery/a-mp3.pcm.xz",
+    "raw_bytes": 5257928,
+    "raw_sha256": "71f01d2cd8d0bc690580992c4c63f806e34805fd5eab76d68bd1678b673ac5dd",
+    "compressed_sha256": "9f976c0a80333cbe320138a12e06172639aedb70f3ebd7a9214f07ba8173985f",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-2b5omvn1/a-mp3.pcm"
+  },
+  {
+    "control": "mount-recovery",
+    "file": "controls/mount-recovery/a-hls.pcm.xz",
+    "raw_bytes": 5248050,
+    "raw_sha256": "d831caee6ca09b6a50b1e0ebb886e2ad287dd185c2119a7fa358526d853ba5ef",
+    "compressed_sha256": "40ef54ceb6aa143de83f6e063f772097297c26ae1ba1c565d5c2d490d3f8501c",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-2b5omvn1/a-hls.pcm"
+  },
+  {
+    "control": "mount-recovery",
+    "file": "controls/mount-recovery/b-mp3.pcm.xz",
+    "raw_bytes": 5272556,
+    "raw_sha256": "0bcc9f68e52694ae9a480d4816c6184ab2e19699574a05e379598021f8b7bc75",
+    "compressed_sha256": "17998e6fa5577293d995115918df42e34fac8bdf663d41c34844f463567876c3",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-2b5omvn1/b-mp3.pcm"
+  },
+  {
+    "control": "initial-mount-cycle-partial",
+    "scope": "startup/remount phases passed; final recovery wait timed out; superseded by focused complete cycle",
+    "file": "investigation/initial-mount-cycle/a-mp3.pcm.xz",
+    "raw_bytes": 15004318,
+    "raw_sha256": "55e132158f0f60ef257f1a3bf87bebdbe657edbd311b18a20fe343ae98068372",
+    "compressed_sha256": "1eba3c0aaa2d39fa4a1547ce36dbb977ba230f88c813358364d24643efb675e8",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-37q8o_9e/a-mp3.pcm"
+  },
+  {
+    "control": "initial-mount-cycle-partial",
+    "scope": "startup/remount phases passed; final recovery wait timed out; superseded by focused complete cycle",
+    "file": "investigation/initial-mount-cycle/b-hls.pcm.xz",
+    "raw_bytes": 15008232,
+    "raw_sha256": "3c0e67f2ef48977a01fe68fae77e788e3f70e83040c9c99c322edbdf8b04b36e",
+    "compressed_sha256": "a0e3b1d49a1b006f05ef2f283a80164a1cce3ff3feeeafb93815f3b62fbf794f",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-37q8o_9e/b-hls.pcm"
+  },
+  {
+    "control": "initial-mount-cycle-partial",
+    "scope": "startup/remount phases passed; final recovery wait timed out; superseded by focused complete cycle",
+    "file": "investigation/initial-mount-cycle/b-mp3.pcm.xz",
+    "raw_bytes": 15019364,
+    "raw_sha256": "3fdbcaf15e3139084bce47df17e44fd4c0ec34594e0a051a83b2e63972ddc416",
+    "compressed_sha256": "381e99d50f89da3c951b1041c0d3e08f52a7b131d31a8b5544725d37e43dacdd",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-37q8o_9e/b-mp3.pcm"
+  },
+  {
+    "control": "initial-mount-cycle-partial",
+    "scope": "startup/remount phases passed; final recovery wait timed out; superseded by focused complete cycle",
+    "file": "investigation/initial-mount-cycle/a-hls.pcm.xz",
+    "raw_bytes": 14976282,
+    "raw_sha256": "7a6a06369a4dd569c56f54fe451a39f34f7734a8b6bd368793f72e164e29b487",
+    "compressed_sha256": "b1c46670966c37d299d09684bc04970ec14f79a9025a1a26d4f2fd08c0c2bbec",
+    "format": "s16le mono 8000 Hz",
+    "private_source": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-37q8o_9e/a-hls.pcm"
+  }
+]

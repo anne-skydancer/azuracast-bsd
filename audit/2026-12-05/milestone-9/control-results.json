@@ -1,0 +1,498 @@
+{
+  "protocol-qualified": {
+    "passed": true,
+    "pass_lines": 26,
+    "qualification_log": "/home/anne/.cache/azuracast-qualification/application/milestone9/protocol-qualified-native.txt",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-eq2gh_bt",
+    "source_differences_from_current": {
+      "backend/src/Controller/Api/Admin/StorageLocationsController.php": {
+        "run": "cf2c4aafc26716e929b22b986988bcd542102fd59cb6a1860552e5ef58e9e5e6",
+        "current": "d51c1854d50010abce246beae325de2dea5c400c12670bc92271cc0794e73d66"
+      },
+      "backend/src/Entity/StorageLocationAdapter/DropboxStorageLocationAdapter.php": {
+        "run": "03ecf778248ab94d9ba4bd73ca60cfd3b7de4ba9039166dd23b4ee607e477dd4",
+        "current": "5ef49b96b0d2e1223366902ddedab5733c950a0526312c5d1f53e366c1d7763d"
+      },
+      "backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php": {
+        "run": "69bf4538b6545b58704737ebb6785840dc350ecea752f22714ac53116d32c15b",
+        "current": "5241ddbb54a327558d10b4a80fd8a985e1e7e3a48b905f30092fcb9278265258"
+      },
+      "backend/src/Flysystem/Adapter/SftpAdapter.php": {
+        "run": "26ca8366fe84dd6517ad6de4af389aa4b51ab8433eb7ca957b899173234810b6",
+        "current": "a2bb570519e4fa6515a005a458d0173289452f32107dbe3707a6dc41b8136e7c"
+      },
+      "backend/src/Flysystem/RemoteFilesystem.php": {
+        "run": "ea414c5ba4dd51aaa74490d28d65d48d83f2ed288273b7c37ed8ec23ed894b6b",
+        "current": "52d84985a5fc020a25d717f788db0cd86e6d9e8bfd6ade02945562960f1b340f"
+      },
+      "backend/src/Flysystem/StagingFiles.php": {
+        "run": "7bc345222f5f87355f352f467d6a2834157aa49b61dc926e740a26183d8d1660",
+        "current": "f193c070b5013e36c560074a5e1523aaf4d504df7e2fb788bc78ade6f3e0aea7"
+      },
+      "backend/src/Sync/Task/CheckMediaTask.php": {
+        "run": "ba7c241749081449f5b4f0bc3495328cf4f4a576d9c5895645b205bb8573d29f",
+        "current": "7f860fcc83bfd989ded89c1094db554026c0c45aba128392d04e9f0dea0d0b81"
+      },
+      "backend/src/Sync/Task/CleanupStorageTask.php": {
+        "run": "566ade0eaf4786d73bbabae18fabbceaff2a795fa065426d6cd761def3352f38",
+        "current": "2bf829d53b69ae2a8fae59c9ec1744693fe432e62522347d71a69960d6d74fa0"
+      }
+    },
+    "binary": {
+      "sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+      "matches_accepted_m4": false
+    }
+  },
+  "5b": {
+    "passed": true,
+    "pass_lines": 4,
+    "qualification_log": "/home/anne/.cache/azuracast-qualification/application/milestone9/5b-native.txt",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/broadcast-runs/slice-obkaetgz",
+    "source_differences_from_current": {
+      "backend/src/Controller/Api/Admin/StorageLocationsController.php": {
+        "run": "cf2c4aafc26716e929b22b986988bcd542102fd59cb6a1860552e5ef58e9e5e6",
+        "current": "d51c1854d50010abce246beae325de2dea5c400c12670bc92271cc0794e73d66"
+      },
+      "backend/src/Entity/StorageLocationAdapter/DropboxStorageLocationAdapter.php": {
+        "run": "03ecf778248ab94d9ba4bd73ca60cfd3b7de4ba9039166dd23b4ee607e477dd4",
+        "current": "5ef49b96b0d2e1223366902ddedab5733c950a0526312c5d1f53e366c1d7763d"
+      },
+      "backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php": {
+        "run": "69bf4538b6545b58704737ebb6785840dc350ecea752f22714ac53116d32c15b",
+        "current": "5241ddbb54a327558d10b4a80fd8a985e1e7e3a48b905f30092fcb9278265258"
+      },
+      "backend/src/Flysystem/Adapter/SftpAdapter.php": {
+        "run": "26ca8366fe84dd6517ad6de4af389aa4b51ab8433eb7ca957b899173234810b6",
+        "current": "a2bb570519e4fa6515a005a458d0173289452f32107dbe3707a6dc41b8136e7c"
+      },
+      "backend/src/Flysystem/RemoteFilesystem.php": {
+        "run": "ea414c5ba4dd51aaa74490d28d65d48d83f2ed288273b7c37ed8ec23ed894b6b",
+        "current": "52d84985a5fc020a25d717f788db0cd86e6d9e8bfd6ade02945562960f1b340f"
+      },
+      "backend/src/Flysystem/StagingFiles.php": {
+        "run": "7bc345222f5f87355f352f467d6a2834157aa49b61dc926e740a26183d8d1660",
+        "current": "f193c070b5013e36c560074a5e1523aaf4d504df7e2fb788bc78ade6f3e0aea7"
+      },
+      "backend/src/Sync/Task/CheckMediaTask.php": {
+        "run": "ba7c241749081449f5b4f0bc3495328cf4f4a576d9c5895645b205bb8573d29f",
+        "current": "7f860fcc83bfd989ded89c1094db554026c0c45aba128392d04e9f0dea0d0b81"
+      },
+      "backend/src/Sync/Task/CleanupStorageTask.php": {
+        "run": "566ade0eaf4786d73bbabae18fabbceaff2a795fa065426d6cd761def3352f38",
+        "current": "2bf829d53b69ae2a8fae59c9ec1744693fe432e62522347d71a69960d6d74fa0"
+      }
+    },
+    "binary": {
+      "sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+      "matches_accepted_m4": false,
+      "explicit_candidate": true
+    }
+  },
+  "5c-sequential": {
+    "passed": true,
+    "pass_lines": 5,
+    "qualification_log": "/home/anne/.cache/azuracast-qualification/application/milestone9/5c-sequential-native.txt",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-l6_jd_xt",
+    "source_differences_from_current": {
+      "backend/src/Controller/Api/Admin/StorageLocationsController.php": {
+        "run": "cf2c4aafc26716e929b22b986988bcd542102fd59cb6a1860552e5ef58e9e5e6",
+        "current": "d51c1854d50010abce246beae325de2dea5c400c12670bc92271cc0794e73d66"
+      },
+      "backend/src/Entity/StorageLocationAdapter/DropboxStorageLocationAdapter.php": {
+        "run": "b8d09f73e55255779207ab681f837c876e01a45f7a70461f154934442cd1fed3",
+        "current": "5ef49b96b0d2e1223366902ddedab5733c950a0526312c5d1f53e366c1d7763d"
+      },
+      "backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php": {
+        "run": "69bf4538b6545b58704737ebb6785840dc350ecea752f22714ac53116d32c15b",
+        "current": "5241ddbb54a327558d10b4a80fd8a985e1e7e3a48b905f30092fcb9278265258"
+      },
+      "backend/src/Flysystem/RemoteFilesystem.php": {
+        "run": "ea414c5ba4dd51aaa74490d28d65d48d83f2ed288273b7c37ed8ec23ed894b6b",
+        "current": "52d84985a5fc020a25d717f788db0cd86e6d9e8bfd6ade02945562960f1b340f"
+      },
+      "backend/src/Flysystem/StagingFiles.php": {
+        "run": "7bc345222f5f87355f352f467d6a2834157aa49b61dc926e740a26183d8d1660",
+        "current": "f193c070b5013e36c560074a5e1523aaf4d504df7e2fb788bc78ade6f3e0aea7"
+      },
+      "backend/src/Sync/Task/CleanupStorageTask.php": {
+        "run": "566ade0eaf4786d73bbabae18fabbceaff2a795fa065426d6cd761def3352f38",
+        "current": "2bf829d53b69ae2a8fae59c9ec1744693fe432e62522347d71a69960d6d74fa0"
+      }
+    },
+    "binary": {
+      "sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+      "matches_accepted_m4": false,
+      "explicit_candidate": true
+    }
+  },
+  "5c-shuffle": {
+    "passed": true,
+    "pass_lines": 5,
+    "qualification_log": "/home/anne/.cache/azuracast-qualification/application/milestone9/5c-shuffle-native.txt",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-6ysnqka6",
+    "source_differences_from_current": {
+      "backend/src/Controller/Api/Admin/StorageLocationsController.php": {
+        "run": "cf2c4aafc26716e929b22b986988bcd542102fd59cb6a1860552e5ef58e9e5e6",
+        "current": "d51c1854d50010abce246beae325de2dea5c400c12670bc92271cc0794e73d66"
+      },
+      "backend/src/Entity/StorageLocationAdapter/DropboxStorageLocationAdapter.php": {
+        "run": "d263bea5cd38f6a68b0da167fb8ca1457c9ea534eff5b10877512b09466f75f1",
+        "current": "5ef49b96b0d2e1223366902ddedab5733c950a0526312c5d1f53e366c1d7763d"
+      },
+      "backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php": {
+        "run": "69bf4538b6545b58704737ebb6785840dc350ecea752f22714ac53116d32c15b",
+        "current": "5241ddbb54a327558d10b4a80fd8a985e1e7e3a48b905f30092fcb9278265258"
+      },
+      "backend/src/Flysystem/RemoteFilesystem.php": {
+        "run": "ea414c5ba4dd51aaa74490d28d65d48d83f2ed288273b7c37ed8ec23ed894b6b",
+        "current": "52d84985a5fc020a25d717f788db0cd86e6d9e8bfd6ade02945562960f1b340f"
+      },
+      "backend/src/Flysystem/StagingFiles.php": {
+        "run": "437f9acc403fdd6077342036c59e10506e6531f3d3890702aed8ce984e16f453",
+        "current": "f193c070b5013e36c560074a5e1523aaf4d504df7e2fb788bc78ade6f3e0aea7"
+      },
+      "backend/src/Sync/Task/CleanupStorageTask.php": {
+        "run": "566ade0eaf4786d73bbabae18fabbceaff2a795fa065426d6cd761def3352f38",
+        "current": "2bf829d53b69ae2a8fae59c9ec1744693fe432e62522347d71a69960d6d74fa0"
+      }
+    },
+    "binary": {
+      "sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+      "matches_accepted_m4": false,
+      "explicit_candidate": true
+    }
+  },
+  "5c-random": {
+    "passed": true,
+    "pass_lines": 5,
+    "qualification_log": "/home/anne/.cache/azuracast-qualification/application/milestone9/5c-random-native.txt",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-71_zlq1n",
+    "source_differences_from_current": {
+      "backend/src/Controller/Api/Admin/StorageLocationsController.php": {
+        "run": "cf2c4aafc26716e929b22b986988bcd542102fd59cb6a1860552e5ef58e9e5e6",
+        "current": "d51c1854d50010abce246beae325de2dea5c400c12670bc92271cc0794e73d66"
+      },
+      "backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php": {
+        "run": "69bf4538b6545b58704737ebb6785840dc350ecea752f22714ac53116d32c15b",
+        "current": "5241ddbb54a327558d10b4a80fd8a985e1e7e3a48b905f30092fcb9278265258"
+      },
+      "backend/src/Flysystem/RemoteFilesystem.php": {
+        "run": "ea414c5ba4dd51aaa74490d28d65d48d83f2ed288273b7c37ed8ec23ed894b6b",
+        "current": "52d84985a5fc020a25d717f788db0cd86e6d9e8bfd6ade02945562960f1b340f"
+      },
+      "backend/src/Flysystem/StagingFiles.php": {
+        "run": "437f9acc403fdd6077342036c59e10506e6531f3d3890702aed8ce984e16f453",
+        "current": "f193c070b5013e36c560074a5e1523aaf4d504df7e2fb788bc78ade6f3e0aea7"
+      },
+      "backend/src/Sync/Task/CleanupStorageTask.php": {
+        "run": "566ade0eaf4786d73bbabae18fabbceaff2a795fa065426d6cd761def3352f38",
+        "current": "2bf829d53b69ae2a8fae59c9ec1744693fe432e62522347d71a69960d6d74fa0"
+      }
+    },
+    "binary": {
+      "sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+      "matches_accepted_m4": false,
+      "explicit_candidate": true
+    }
+  },
+  "m4": {
+    "passed": true,
+    "pass_lines": 0,
+    "qualification_log": "/home/anne/.cache/azuracast-qualification/application/milestone9/m4-native.txt",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/run-20261205-115505"
+  },
+  "readiness": {
+    "passed": true,
+    "pass_lines": 26,
+    "qualification_log": "/home/anne/.cache/azuracast-qualification/application/milestone9/readiness-native.txt",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runs/app-_fh7d38e"
+  },
+  "5d": {
+    "passed": true,
+    "pass_lines": 67,
+    "qualification_log": "/home/anne/.cache/azuracast-qualification/application/milestone9/5d-native.txt",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-m_735ib9",
+    "source_differences_from_current": {
+      "backend/src/Controller/Api/Admin/StorageLocationsController.php": {
+        "run": "28fad7810629b4452fd263a95611f60af1de99bea6b6a061b100355fc440d2fd",
+        "current": "d51c1854d50010abce246beae325de2dea5c400c12670bc92271cc0794e73d66"
+      },
+      "backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php": {
+        "run": "69bf4538b6545b58704737ebb6785840dc350ecea752f22714ac53116d32c15b",
+        "current": "5241ddbb54a327558d10b4a80fd8a985e1e7e3a48b905f30092fcb9278265258"
+      },
+      "backend/src/Flysystem/RemoteFilesystem.php": {
+        "run": "ea414c5ba4dd51aaa74490d28d65d48d83f2ed288273b7c37ed8ec23ed894b6b",
+        "current": "52d84985a5fc020a25d717f788db0cd86e6d9e8bfd6ade02945562960f1b340f"
+      },
+      "backend/src/Flysystem/StagingFiles.php": {
+        "run": "437f9acc403fdd6077342036c59e10506e6531f3d3890702aed8ce984e16f453",
+        "current": "f193c070b5013e36c560074a5e1523aaf4d504df7e2fb788bc78ade6f3e0aea7"
+      },
+      "backend/src/Sync/Task/CleanupStorageTask.php": {
+        "run": "566ade0eaf4786d73bbabae18fabbceaff2a795fa065426d6cd761def3352f38",
+        "current": "2bf829d53b69ae2a8fae59c9ec1744693fe432e62522347d71a69960d6d74fa0"
+      }
+    },
+    "binary": {
+      "sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+      "matches_accepted_m4": false
+    }
+  },
+  "final-protocol": {
+    "passed": true,
+    "pass_lines": 26,
+    "qualification_log": "/home/anne/.cache/azuracast-qualification/application/milestone9/final-protocol-native.txt",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kqm03ju_",
+    "source_differences_from_current": {
+      "backend/src/Controller/Api/Admin/StorageLocationsController.php": {
+        "run": "cf2c4aafc26716e929b22b986988bcd542102fd59cb6a1860552e5ef58e9e5e6",
+        "current": "d51c1854d50010abce246beae325de2dea5c400c12670bc92271cc0794e73d66"
+      },
+      "backend/src/Entity/StorageLocationAdapter/DropboxStorageLocationAdapter.php": {
+        "run": "03ecf778248ab94d9ba4bd73ca60cfd3b7de4ba9039166dd23b4ee607e477dd4",
+        "current": "5ef49b96b0d2e1223366902ddedab5733c950a0526312c5d1f53e366c1d7763d"
+      },
+      "backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php": {
+        "run": "69bf4538b6545b58704737ebb6785840dc350ecea752f22714ac53116d32c15b",
+        "current": "5241ddbb54a327558d10b4a80fd8a985e1e7e3a48b905f30092fcb9278265258"
+      },
+      "backend/src/Flysystem/Adapter/SftpAdapter.php": {
+        "run": "26ca8366fe84dd6517ad6de4af389aa4b51ab8433eb7ca957b899173234810b6",
+        "current": "a2bb570519e4fa6515a005a458d0173289452f32107dbe3707a6dc41b8136e7c"
+      },
+      "backend/src/Flysystem/RemoteFilesystem.php": {
+        "run": "ea414c5ba4dd51aaa74490d28d65d48d83f2ed288273b7c37ed8ec23ed894b6b",
+        "current": "52d84985a5fc020a25d717f788db0cd86e6d9e8bfd6ade02945562960f1b340f"
+      },
+      "backend/src/Flysystem/StagingFiles.php": {
+        "run": "7bc345222f5f87355f352f467d6a2834157aa49b61dc926e740a26183d8d1660",
+        "current": "f193c070b5013e36c560074a5e1523aaf4d504df7e2fb788bc78ade6f3e0aea7"
+      },
+      "backend/src/Sync/Task/CheckMediaTask.php": {
+        "run": "ba7c241749081449f5b4f0bc3495328cf4f4a576d9c5895645b205bb8573d29f",
+        "current": "7f860fcc83bfd989ded89c1094db554026c0c45aba128392d04e9f0dea0d0b81"
+      },
+      "backend/src/Sync/Task/CleanupStorageTask.php": {
+        "run": "566ade0eaf4786d73bbabae18fabbceaff2a795fa065426d6cd761def3352f38",
+        "current": "2bf829d53b69ae2a8fae59c9ec1744693fe432e62522347d71a69960d6d74fa0"
+      }
+    },
+    "binary": {
+      "sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+      "matches_accepted_m4": false
+    }
+  },
+  "final-recovery": {
+    "passed": true,
+    "pass_lines": 29,
+    "qualification_log": "/home/anne/.cache/azuracast-qualification/application/milestone9/final-recovery-native.txt",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-2zbqx4le",
+    "source_differences_from_current": {
+      "backend/src/Controller/Api/Admin/StorageLocationsController.php": {
+        "run": "cf2c4aafc26716e929b22b986988bcd542102fd59cb6a1860552e5ef58e9e5e6",
+        "current": "d51c1854d50010abce246beae325de2dea5c400c12670bc92271cc0794e73d66"
+      },
+      "backend/src/Entity/StorageLocationAdapter/DropboxStorageLocationAdapter.php": {
+        "run": "03ecf778248ab94d9ba4bd73ca60cfd3b7de4ba9039166dd23b4ee607e477dd4",
+        "current": "5ef49b96b0d2e1223366902ddedab5733c950a0526312c5d1f53e366c1d7763d"
+      },
+      "backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php": {
+        "run": "69bf4538b6545b58704737ebb6785840dc350ecea752f22714ac53116d32c15b",
+        "current": "5241ddbb54a327558d10b4a80fd8a985e1e7e3a48b905f30092fcb9278265258"
+      },
+      "backend/src/Flysystem/Adapter/SftpAdapter.php": {
+        "run": "26ca8366fe84dd6517ad6de4af389aa4b51ab8433eb7ca957b899173234810b6",
+        "current": "a2bb570519e4fa6515a005a458d0173289452f32107dbe3707a6dc41b8136e7c"
+      },
+      "backend/src/Flysystem/RemoteFilesystem.php": {
+        "run": "ea414c5ba4dd51aaa74490d28d65d48d83f2ed288273b7c37ed8ec23ed894b6b",
+        "current": "52d84985a5fc020a25d717f788db0cd86e6d9e8bfd6ade02945562960f1b340f"
+      },
+      "backend/src/Flysystem/StagingFiles.php": {
+        "run": "7bc345222f5f87355f352f467d6a2834157aa49b61dc926e740a26183d8d1660",
+        "current": "f193c070b5013e36c560074a5e1523aaf4d504df7e2fb788bc78ade6f3e0aea7"
+      },
+      "backend/src/Sync/Task/CheckMediaTask.php": {
+        "run": "ba7c241749081449f5b4f0bc3495328cf4f4a576d9c5895645b205bb8573d29f",
+        "current": "7f860fcc83bfd989ded89c1094db554026c0c45aba128392d04e9f0dea0d0b81"
+      },
+      "backend/src/Sync/Task/CleanupStorageTask.php": {
+        "run": "566ade0eaf4786d73bbabae18fabbceaff2a795fa065426d6cd761def3352f38",
+        "current": "2bf829d53b69ae2a8fae59c9ec1744693fe432e62522347d71a69960d6d74fa0"
+      }
+    },
+    "binary": {
+      "sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+      "matches_accepted_m4": false
+    }
+  },
+  "final-outage": {
+    "passed": true,
+    "pass_lines": 18,
+    "qualification_log": "/home/anne/.cache/azuracast-qualification/application/milestone9/final-outage-native.txt",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-7pq9g582",
+    "source_differences_from_current": {
+      "backend/src/Controller/Api/Admin/StorageLocationsController.php": {
+        "run": "cf2c4aafc26716e929b22b986988bcd542102fd59cb6a1860552e5ef58e9e5e6",
+        "current": "d51c1854d50010abce246beae325de2dea5c400c12670bc92271cc0794e73d66"
+      },
+      "backend/src/Entity/StorageLocationAdapter/DropboxStorageLocationAdapter.php": {
+        "run": "d263bea5cd38f6a68b0da167fb8ca1457c9ea534eff5b10877512b09466f75f1",
+        "current": "5ef49b96b0d2e1223366902ddedab5733c950a0526312c5d1f53e366c1d7763d"
+      },
+      "backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php": {
+        "run": "69bf4538b6545b58704737ebb6785840dc350ecea752f22714ac53116d32c15b",
+        "current": "5241ddbb54a327558d10b4a80fd8a985e1e7e3a48b905f30092fcb9278265258"
+      },
+      "backend/src/Flysystem/RemoteFilesystem.php": {
+        "run": "ea414c5ba4dd51aaa74490d28d65d48d83f2ed288273b7c37ed8ec23ed894b6b",
+        "current": "52d84985a5fc020a25d717f788db0cd86e6d9e8bfd6ade02945562960f1b340f"
+      },
+      "backend/src/Flysystem/StagingFiles.php": {
+        "run": "7bc345222f5f87355f352f467d6a2834157aa49b61dc926e740a26183d8d1660",
+        "current": "f193c070b5013e36c560074a5e1523aaf4d504df7e2fb788bc78ade6f3e0aea7"
+      },
+      "backend/src/Sync/Task/CleanupStorageTask.php": {
+        "run": "566ade0eaf4786d73bbabae18fabbceaff2a795fa065426d6cd761def3352f38",
+        "current": "2bf829d53b69ae2a8fae59c9ec1744693fe432e62522347d71a69960d6d74fa0"
+      }
+    },
+    "binary": {
+      "sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+      "matches_accepted_m4": false
+    }
+  },
+  "final-timing-normal": {
+    "passed": true,
+    "pass_lines": 14,
+    "qualification_log": "/home/anne/.cache/azuracast-qualification/application/milestone9/final-timing-normal-native.txt",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-csmn5ov5",
+    "source_differences_from_current": {
+      "backend/src/Controller/Api/Admin/StorageLocationsController.php": {
+        "run": "cf2c4aafc26716e929b22b986988bcd542102fd59cb6a1860552e5ef58e9e5e6",
+        "current": "d51c1854d50010abce246beae325de2dea5c400c12670bc92271cc0794e73d66"
+      },
+      "backend/src/Entity/StorageLocationAdapter/DropboxStorageLocationAdapter.php": {
+        "run": "dc2bfec79d173ace5edd153596da9b207d68885282fe00dfcab09946558957c5",
+        "current": "5ef49b96b0d2e1223366902ddedab5733c950a0526312c5d1f53e366c1d7763d"
+      },
+      "backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php": {
+        "run": "69bf4538b6545b58704737ebb6785840dc350ecea752f22714ac53116d32c15b",
+        "current": "5241ddbb54a327558d10b4a80fd8a985e1e7e3a48b905f30092fcb9278265258"
+      },
+      "backend/src/Flysystem/RemoteFilesystem.php": {
+        "run": "ea414c5ba4dd51aaa74490d28d65d48d83f2ed288273b7c37ed8ec23ed894b6b",
+        "current": "52d84985a5fc020a25d717f788db0cd86e6d9e8bfd6ade02945562960f1b340f"
+      },
+      "backend/src/Flysystem/StagingFiles.php": {
+        "run": "437f9acc403fdd6077342036c59e10506e6531f3d3890702aed8ce984e16f453",
+        "current": "f193c070b5013e36c560074a5e1523aaf4d504df7e2fb788bc78ade6f3e0aea7"
+      },
+      "backend/src/Sync/Task/CleanupStorageTask.php": {
+        "run": "566ade0eaf4786d73bbabae18fabbceaff2a795fa065426d6cd761def3352f38",
+        "current": "2bf829d53b69ae2a8fae59c9ec1744693fe432e62522347d71a69960d6d74fa0"
+      }
+    },
+    "binary": {
+      "sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+      "matches_accepted_m4": false
+    }
+  },
+  "final-timing-short": {
+    "passed": true,
+    "pass_lines": 14,
+    "qualification_log": "/home/anne/.cache/azuracast-qualification/application/milestone9/final-timing-short-native.txt",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-b604lwjx",
+    "source_differences_from_current": {
+      "backend/src/Controller/Api/Admin/StorageLocationsController.php": {
+        "run": "cf2c4aafc26716e929b22b986988bcd542102fd59cb6a1860552e5ef58e9e5e6",
+        "current": "d51c1854d50010abce246beae325de2dea5c400c12670bc92271cc0794e73d66"
+      },
+      "backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php": {
+        "run": "69bf4538b6545b58704737ebb6785840dc350ecea752f22714ac53116d32c15b",
+        "current": "5241ddbb54a327558d10b4a80fd8a985e1e7e3a48b905f30092fcb9278265258"
+      },
+      "backend/src/Flysystem/RemoteFilesystem.php": {
+        "run": "ea414c5ba4dd51aaa74490d28d65d48d83f2ed288273b7c37ed8ec23ed894b6b",
+        "current": "52d84985a5fc020a25d717f788db0cd86e6d9e8bfd6ade02945562960f1b340f"
+      },
+      "backend/src/Flysystem/StagingFiles.php": {
+        "run": "437f9acc403fdd6077342036c59e10506e6531f3d3890702aed8ce984e16f453",
+        "current": "f193c070b5013e36c560074a5e1523aaf4d504df7e2fb788bc78ade6f3e0aea7"
+      },
+      "backend/src/Sync/Task/CleanupStorageTask.php": {
+        "run": "566ade0eaf4786d73bbabae18fabbceaff2a795fa065426d6cd761def3352f38",
+        "current": "2bf829d53b69ae2a8fae59c9ec1744693fe432e62522347d71a69960d6d74fa0"
+      }
+    },
+    "binary": {
+      "sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+      "matches_accepted_m4": false
+    }
+  },
+  "catalogue-sealed": {
+    "passed": true,
+    "pass_lines": 17,
+    "qualification_log": "/home/anne/.cache/azuracast-qualification/application/milestone9/catalogue-sealed-native.txt",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9",
+    "source_differences_from_current": {},
+    "binary": {
+      "sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+      "matches_accepted_m4": false
+    }
+  },
+  "remote-broadcast-final": {
+    "passed": true,
+    "pass_lines": 14,
+    "qualification_log": "/home/anne/.cache/azuracast-qualification/application/milestone9/remote-broadcast-final-native.txt",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-by33dh0u",
+    "source_differences_from_current": {},
+    "binary": {
+      "sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+      "matches_accepted_m4": false
+    }
+  },
+  "mount-recovery": {
+    "passed": true,
+    "pass_lines": 14,
+    "qualification_log": "/home/anne/.cache/azuracast-qualification/application/milestone9/mount-recovery-native.txt",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-2b5omvn1",
+    "source_differences_from_current": {
+      "backend/src/Controller/Api/Admin/StorageLocationsController.php": {
+        "run": "cf2c4aafc26716e929b22b986988bcd542102fd59cb6a1860552e5ef58e9e5e6",
+        "current": "d51c1854d50010abce246beae325de2dea5c400c12670bc92271cc0794e73d66"
+      },
+      "backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php": {
+        "run": "69bf4538b6545b58704737ebb6785840dc350ecea752f22714ac53116d32c15b",
+        "current": "5241ddbb54a327558d10b4a80fd8a985e1e7e3a48b905f30092fcb9278265258"
+      },
+      "backend/src/Flysystem/RemoteFilesystem.php": {
+        "run": "ea414c5ba4dd51aaa74490d28d65d48d83f2ed288273b7c37ed8ec23ed894b6b",
+        "current": "52d84985a5fc020a25d717f788db0cd86e6d9e8bfd6ade02945562960f1b340f"
+      },
+      "backend/src/Flysystem/StagingFiles.php": {
+        "run": "7bc345222f5f87355f352f467d6a2834157aa49b61dc926e740a26183d8d1660",
+        "current": "f193c070b5013e36c560074a5e1523aaf4d504df7e2fb788bc78ade6f3e0aea7"
+      },
+      "backend/src/Sync/Task/CheckMediaTask.php": {
+        "run": "ba7c241749081449f5b4f0bc3495328cf4f4a576d9c5895645b205bb8573d29f",
+        "current": "7f860fcc83bfd989ded89c1094db554026c0c45aba128392d04e9f0dea0d0b81"
+      },
+      "backend/src/Sync/Task/CleanupStorageTask.php": {
+        "run": "566ade0eaf4786d73bbabae18fabbceaff2a795fa065426d6cd761def3352f38",
+        "current": "2bf829d53b69ae2a8fae59c9ec1744693fe432e62522347d71a69960d6d74fa0"
+      }
+    },
+    "binary": {
+      "sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+      "matches_accepted_m4": false
+    }
+  },
+  "legacy-unit-final": {
+    "passed": true,
+    "pass_lines": 0,
+    "qualification_log": "/home/anne/.cache/azuracast-qualification/application/milestone9/legacy-unit-final-native.txt",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runs/app-_ybqnwvx"
+  }
+}

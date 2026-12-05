@@ -1,0 +1,114 @@
+[
+  {
+    "method": "GET",
+    "path": "/fixture/",
+    "query": {
+      "list-type": [
+        "2"
+      ],
+      "max-keys": [
+        "1"
+      ]
+    },
+    "mode": "normal",
+    "time": 1796472194.866403
+  },
+  {
+    "method": "HEAD",
+    "path": "/fixture/input/test",
+    "query": {},
+    "mode": "normal",
+    "time": 1796472194.8701572
+  },
+  {
+    "method": "HEAD",
+    "path": "/fixture/input/remote.wav",
+    "query": {},
+    "mode": "normal",
+    "time": 1796472194.8737652
+  },
+  {
+    "method": "HEAD",
+    "path": "/fixture/input/remote.wav",
+    "query": {},
+    "mode": "normal",
+    "time": 1796472194.8747873
+  },
+  {
+    "method": "GET",
+    "path": "/fixture/input/remote.wav",
+    "query": {},
+    "mode": "normal",
+    "time": 1796472194.8757095
+  },
+  {
+    "method": "HEAD",
+    "path": "/fixture/input/remote.wav",
+    "query": {},
+    "mode": "normal",
+    "time": 1796472194.8767447
+  },
+  {
+    "method": "HEAD",
+    "path": "/fixture/input/remote.wav",
+    "query": {},
+    "mode": "normal",
+    "time": 1796472194.8773587
+  },
+  {
+    "method": "HEAD",
+    "path": "/fixture/input/remote.wav",
+    "query": {},
+    "mode": "short",
+    "time": 1796472194.8798573
+  },
+  {
+    "method": "HEAD",
+    "path": "/fixture/input/remote.wav",
+    "query": {},
+    "mode": "short",
+    "time": 1796472194.8803487
+  },
+  {
+    "method": "GET",
+    "path": "/fixture/input/remote.wav",
+    "query": {},
+    "mode": "short",
+    "time": 1796472194.880898
+  },
+  {
+    "method": "HEAD",
+    "path": "/fixture/input/remote.wav",
+    "query": {},
+    "mode": "normal",
+    "time": 1796472194.883148
+  },
+  {
+    "method": "HEAD",
+    "path": "/fixture/input/remote.wav",
+    "query": {},
+    "mode": "normal",
+    "time": 1796472194.8837433
+  },
+  {
+    "method": "GET",
+    "path": "/fixture/input/remote.wav",
+    "query": {},
+    "mode": "normal",
+    "time": 1796472194.8843899
+  },
+  {
+    "method": "HEAD",
+    "path": "/fixture/input/remote.wav",
+    "query": {},
+    "mode": "normal",
+    "time": 1796472194.8850794
+  },
+  {
+    "method": "HEAD",
+    "path": "/fixture/input/remote.wav",
+    "query": {},
+    "mode": "normal",
+    "time": 1796472194.885586
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "frames": 705600,
+  "channels": 2,
+  "rate": 44100,
+  "command": [
+    "/home/anne/.cache/azuracast-qualification/application/milestone9/engine-target/release/azuracast-engine",
+    "--crossfade-test",
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/a/temp/.media-staging/89fbac2e5d4d3b78603120439d92dbda.ready.wav",
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/stations/a/temp/.media-staging/89fbac2e5d4d3b78603120439d92dbda.ready.wav",
+    "--duration",
+    "0",
+    "--mode",
+    "disabled",
+    "--output",
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-q9hpvrd9/staged-decoded.wav"
+  ],
+  "scope": "staged bytes decoded by native Rust; station broadcasting evidenced separately"
+}

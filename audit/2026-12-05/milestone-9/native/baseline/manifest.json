@@ -1,0 +1,13 @@
+{
+  "revision": "be0dbeb03e4c05e93adc8b7a0466d605491552cd",
+  "sources": {
+    "backend/src/Sync/Task/CheckMediaTask.php": {
+      "accepted_sha256": "f76f74bfe7eb565bccd2bd261791b8b28d5d102d03e445cdee828c61c73f1d67",
+      "probe_class": "AcceptedCheckMediaTask"
+    },
+    "backend/src/Sync/Task/MoveBroadcastsTask.php": {
+      "accepted_sha256": "6416472f8b1e9633ff2a0c69d26e9b194ec89f5dbe915fa0656404abcc5109d5",
+      "probe_class": "AcceptedMoveBroadcastsTask"
+    }
+  }
+}

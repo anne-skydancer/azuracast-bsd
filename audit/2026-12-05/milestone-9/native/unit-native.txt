@@ -1,0 +1,328 @@
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.46
+   Compiling cfg-if v1.0.4
+   Compiling log v0.4.33
+   Compiling libc v0.2.186
+   Compiling smallvec v1.15.2
+   Compiling lazy_static v1.5.0
+   Compiling stable_deref_trait v1.2.1
+   Compiling bitflags v1.3.2
+   Compiling pin-project-lite v0.2.19
+   Compiling bytemuck v1.25.1
+   Compiling arrayvec v0.7.8
+   Compiling bytes v1.12.1
+   Compiling itoa v1.0.18
+   Compiling once_cell v1.21.4
+   Compiling futures-core v0.3.32
+   Compiling serde_core v1.0.228
+   Compiling parking_lot_core v0.9.12
+   Compiling scopeguard v1.2.0
+   Compiling encoding_rs v0.8.35
+   Compiling autocfg v1.5.1
+   Compiling lock_api v0.4.14
+   Compiling find-msvc-tools v0.1.9
+   Compiling symphonia-core v0.5.5
+   Compiling shlex v2.0.1
+   Compiling serde v1.0.228
+   Compiling tracing-core v0.1.36
+   Compiling writeable v0.6.3
+   Compiling litemap v0.8.2
+   Compiling icu_properties_data v2.2.0
+   Compiling icu_normalizer_data v2.2.0
+   Compiling cc v1.2.67
+   Compiling percent-encoding v2.3.2
+   Compiling slab v0.4.12
+   Compiling futures-task v0.3.32
+   Compiling utf8_iter v1.0.4
+   Compiling zeroize v1.9.0
+   Compiling httparse v1.10.1
+   Compiling num-traits v0.2.19
+   Compiling tower-service v0.3.3
+   Compiling futures-util v0.3.32
+   Compiling untrusted v0.9.0
+   Compiling try-lock v0.2.5
+   Compiling http v1.4.2
+   Compiling rustls-pki-types v1.15.0
+   Compiling want v0.3.1
+   Compiling form_urlencoded v1.2.3
+   Compiling sync_wrapper v1.0.2
+   Compiling futures-channel v0.3.32
+   Compiling rustls v0.23.46
+   Compiling httpdate v1.0.3
+   Compiling atomic-waker v1.1.2
+   Compiling tower-layer v0.3.3
+   Compiling zmij v1.0.23
+   Compiling base64 v0.22.1
+   Compiling ipnet v2.12.0
+   Compiling errno v0.3.14
+   Compiling mio v1.2.2
+   Compiling syn v2.0.118
+   Compiling socket2 v0.6.5
+   Compiling signal-hook-registry v1.4.8
+   Compiling getrandom v0.2.17
+   Compiling strength_reduce v0.2.4
+   Compiling symphonia-metadata v0.5.5
+   Compiling parking_lot v0.12.5
+   Compiling rustversion v1.0.23
+   Compiling num-integer v0.1.46
+   Compiling http-body v1.1.0
+   Compiling subtle v2.6.1
+   Compiling serde_json v1.0.150
+   Compiling http-body-util v0.1.4
+   Compiling num-complex v0.4.6
+   Compiling symphonia-utils-xiph v0.5.5
+   Compiling primal-check v0.3.4
+   Compiling transpose v0.2.3
+   Compiling ryu v1.0.23
+   Compiling regex-syntax v0.8.11
+   Compiling memchr v2.8.3
+   Compiling hashbrown v0.17.1
+   Compiling equivalent v1.0.2
+   Compiling ring v0.17.14
+   Compiling webpki-roots v1.0.10
+   Compiling extended v0.1.0
+   Compiling bitflags v2.13.0
+   Compiling ebur128 v0.1.10
+   Compiling mime v0.3.17
+   Compiling dasp_sample v0.11.0
+   Compiling toml_write v0.1.2
+   Compiling rustfft v6.4.1
+   Compiling winnow v0.7.15
+   Compiling symphonia-format-riff v0.5.5
+   Compiling symphonia-format-mkv v0.5.5
+   Compiling symphonia-format-isomp4 v0.5.5
+   Compiling symphonia-bundle-flac v0.5.5
+   Compiling dasp_frame v0.11.0
+   Compiling symphonia-codec-vorbis v0.5.5
+   Compiling symphonia-format-ogg v0.5.5
+   Compiling symphonia-bundle-mp3 v0.5.5
+   Compiling indexmap v2.14.0
+   Compiling symphonia-codec-aac v0.5.5
+   Compiling symphonia-codec-adpcm v0.5.5
+   Compiling serde_path_to_error v0.1.20
+   Compiling symphonia-codec-pcm v0.5.5
+   Compiling tracing-log v0.2.0
+   Compiling regex-automata v0.4.15
+   Compiling sharded-slab v0.1.7
+   Compiling thread_local v1.1.10
+   Compiling nu-ansi-term v0.50.3
+   Compiling matchit v0.7.3
+   Compiling symphonia v0.5.5
+   Compiling hound v3.5.1
+   Compiling synstructure v0.13.2
+   Compiling zerofrom-derive v0.1.7
+   Compiling yoke-derive v0.8.2
+   Compiling zerovec-derive v0.11.3
+   Compiling displaydoc v0.2.6
+   Compiling tokio-macros v2.7.0
+   Compiling tracing-attributes v0.1.31
+   Compiling serde_derive v1.0.228
+   Compiling async-trait v0.1.89
+   Compiling matchers v0.2.0
+   Compiling tokio v1.53.3
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.3
+   Compiling tracing v0.1.44
+   Compiling zerovec v0.11.6
+   Compiling zerotrie v0.2.4
+   Compiling rustls-webpki v0.103.16
+   Compiling axum-core v0.4.5
+   Compiling tracing-subscriber v0.3.23
+   Compiling tinystr v0.8.3
+   Compiling potential_utf v0.1.5
+   Compiling icu_collections v2.2.0
+   Compiling realfft v3.5.0
+   Compiling icu_locale_core v2.2.0
+   Compiling rubato v0.15.0
+   Compiling icu_provider v2.2.0
+   Compiling serde_urlencoded v0.7.1
+   Compiling toml_datetime v0.6.11
+   Compiling serde_spanned v0.6.9
+   Compiling icu_properties v2.2.0
+   Compiling icu_normalizer v2.2.0
+   Compiling toml_edit v0.22.27
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.9
+   Compiling toml v0.8.23
+   Compiling hyper v1.10.1
+   Compiling tower v0.5.3
+   Compiling tokio-rustls v0.26.4
+   Compiling tower-http v0.6.11
+   Compiling hyper-util v0.1.20
+   Compiling hyper-rustls v0.27.9
+   Compiling axum v0.7.9
+   Compiling reqwest v0.12.28
+   Compiling azuracast-engine v0.1.0 (/repos/azuracast-bsd/engine)
+warning: method `recover_feedback` is never used
+   --> src/callbacks.rs:327:18
+    |
+103 | impl CallbackClient {
+    | ------------------- method in this implementation
+...
+327 |     pub async fn recover_feedback(&self) -> Result<(), String> {
+    |                  ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `incoming_frames` is never read
+   --> src/crossfade.rs:191:9
+    |
+187 | pub struct Transition {
+    |            ---------- field in this struct
+...
+191 |     pub incoming_frames: usize,
+    |         ^^^^^^^^^^^^^^^
+    |
+    = note: `Transition` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: `azuracast-engine` (bin "azuracast-engine" test) generated 2 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.93s
+     Running unittests src/main.rs (/home/anne/.cache/azuracast-qualification/application/milestone9/engine-target/debug/deps/azuracast_engine-4c7788626e93aa46)
+
+running 141 tests
+test annotate::tests::embedded_escaped_quote ... ok
+test annotate::tests::no_annotations_bare_path ... ok
+test audio_processing::tests::nrj_gain_update_attenuates_hot_rms_on_the_fast_time_constant ... ok
+test audio_processing::tests::nrj_gain_update_releases_on_the_slow_time_constant ... ok
+test annotate::tests::no_prefix_at_all ... ok
+test annotate::tests::downstream_keys_of_interest ... ok
+test audio_processing::tests::compress_exponential_is_exactly_identity_at_mu_one ... ok
+test annotate::tests::single_key ... ok
+test annotate::tests::multiple_keys ... ok
+test audio_processing::tests::nrj_gain_update_clamps_at_gain_min ... ok
+test audio_processing::tests::samples_to_le_bytes_round_trips_through_le_bytes_into_samples ... ok
+test audio_processing::tests::compress_exponential_out_of_range_samples_pass_through_nan_free ... ok
+test audio_processing::tests::compress_exponential_mu_two_matches_the_formula ... ok
+test audio_processing::tests::nrj_gain_update_is_frozen_below_the_rms_threshold ... ok
+test audio_processing::tests::nrj_processor_empty_chunk_is_a_no_op ... ok
+test audio_processing::tests::nrj_gain_update_never_boosts_above_unity ... ok
+test audio_processing::tests::samples_to_le_bytes_matches_manual_encoding_for_one_sample ... ok
+test audio_processing::tests::nrj_processor_leaves_silence_untouched ... ok
+test control::tests::skip_round_trips_once ... ok
+test control::tests::metadata_override_merges_and_is_consumed_once ... ok
+test crossfade::tests::hard_cut_in_when_old_near_silent ... ok
+test crossfade::live_timing_tests::partial_live_chunk_does_not_compress_a_one_second_fade ... ok
+test crossfade::autocue_tests::explicit_handoff_uses_the_cue_frame_not_the_analysis_window ... ok
+test crossfade::tests::fade_out_only_when_new_much_louder ... ok
+test crossfade::tests::sequence_concatenates_without_overlap ... ok
+test crossfade::tests::fade_in_only_when_old_much_louder ... ok
+test crossfade::tests::full_crossfade_when_both_quiet_and_close ... ok
+test crossfade::tests::mix_add_fade_sums_and_extends_with_longer ... ok
+test crossfade::tests::falls_through_to_hard_sequential_cut ... ok
+test crossfade::tests::to_live_dispatch_ignores_mode_and_produces_no_overlap ... ok
+test crossfade::m7_regressions::disabled_transition_preserves_both_tracks_without_overlap ... ok
+test crossfade::transition_timing_tests::analysis_window_does_not_become_unconfigured_overlap ... ok
+test callbacks::recovery_probe::boot_ids_do_not_repeat_when_a_client_is_recreated_in_one_process ... ok
+test feedback::tests::dedup_state_defaults_empty ... ok
+test crossfade::tests::to_live_fades_old_out_and_new_in_sequentially ... ok
+test feedback::tests::jingle_and_error_tracks_are_identified_for_suppression ... ok
+test crossfade::transition_timing_tests::zero_fade_normal_and_disabled_are_gapless_sequences ... ok
+test harbor::tests::live_state_poll_transition_fires_once_per_ready_period ... ok
+test harbor::tests::parses_put_request ... ok
+test harbor::tests::parses_source_request_with_basic_auth ... ok
+test harbor::tests::rejects_credentials_missing_colon ... ok
+test harbor::tests::rejects_malformed_base64 ... ok
+test harbor::tests::rejects_malformed_header_line ... ok
+test harbor::tests::rejects_missing_authorization_header ... ok
+test harbor::tests::rejects_mount_without_leading_slash ... ok
+test harbor::tests::rejects_non_basic_authorization ... ok
+test harbor::tests::rejects_truncated_connection_before_headers_complete ... ok
+test harbor::tests::rejects_unsupported_method ... ok
+test harbor::tests::live_message_geometry_is_bounded_even_for_large_flushes ... ok
+test hls::tests::hls_ffmpeg_args_segment_filename_and_playlist_use_the_rendition_name ... ok
+test hls::tests::hls_ffmpeg_args_uses_aac_and_hls_muxer ... ok
+test hls::tests::master_playlist_is_empty_no_op_when_no_streams ... ok
+test callbacks::recovery_probe::false_is_not_acknowledged ... ok
+test hls::tests::segments_synthetic_pcm_via_real_ffmpeg_if_available ... ignored, requires native FFmpeg; run explicitly after installing the qualified codec build
+test hls::tests::master_playlist_lists_every_rendition_with_its_bandwidth ... ok
+test hls::tests::hls_ffmpeg_args_carries_segment_and_playlist_tuning ... ok
+test feedback_store::tests::durable_records_are_reloaded_and_removed_after_acknowledgement ... ok
+test feedback_store::tests::expiration_and_interrupted_temporary_writes_do_not_grow_the_outbox ... ok
+test crossfade::continued_live_tests::one_second_fade_is_independent_of_live_packet_boundaries ... ok
+test feedback_store::causal_order_tests::restart_sorts_same_millisecond_events_by_numeric_sequence ... ok
+test audio_processing::tests::nrj_processor_attenuates_sustained_above_full_scale_rms ... ok
+test feedback::tests::feedback_admission_is_bounded_and_dedup_only_advances_on_admission ... ok
+test decode::streaming_tests::invalid_formats_are_rejected_without_panics ... ok
+test loudness::tests::too_short_for_one_block_is_unmeasurable ... ok
+test output::tests::accepts_http_1_0_200_ok ... ok
+test output::tests::accepts_icy_200_ok ... ok
+test output::tests::encodes_synthetic_pcm_via_real_ffmpeg_if_available ... ignored, requires native FFmpeg; run explicitly after installing the qualified codec build
+test output::tests::ffmpeg_args_aac_uses_adts_container ... ok
+test output::tests::ffmpeg_args_carry_song_metadata_when_present ... ok
+test output::tests::ffmpeg_args_embed_art_only_for_ogg_containers ... ok
+test output::tests::ffmpeg_args_flac_has_no_bitrate_flag ... ok
+test output::tests::ffmpeg_args_mp3_uses_libmp3lame_and_mp3_container ... ok
+test output::tests::ffmpeg_args_ogg_uses_libvorbis_and_ogg_container ... ok
+test output::tests::ffmpeg_args_omit_metadata_and_serial_when_not_applicable ... ok
+test output::tests::ffmpeg_args_opus_uses_libopus_and_ogg_container ... ok
+test output::tests::inband_metadata_split_matches_icecast_capabilities ... ok
+test output::tests::metadata_block_picture_encodes_a_valid_flac_picture_block ... ok
+test output::tests::mounts_without_icecast_output_are_skipped ... ok
+test output::tests::now_playing_song_string_formats ... ok
+test output::tests::output_format_parse_is_case_insensitive_and_rejects_unknown ... ok
+test output::tests::rejects_non_200_status ... ok
+test output::tests::remote_with_no_username_falls_back_to_source_convention ... ok
+test output::tests::source_request_carries_correct_content_type_per_format ... ok
+test output::tests::source_request_carries_ice_name_and_flattens_line_breaks ... ok
+test output::tests::source_request_is_accepted_by_harbors_own_handshake_parser ... ok
+test output::tests::source_request_omits_ice_name_when_empty ... ok
+test output::tests::unsupported_remote_protocol_is_skipped_not_fatal ... ok
+test output::tests::valid_mount_and_remote_both_produce_targets ... ok
+test pipeline::cue_handoff_tests::cue_handoff_is_rounded_clamped_and_never_rewinds_emitted_frames ... ok
+test pipeline::tests::caught_up_exactly_sleeps_for_only_the_new_chunk ... ok
+test pipeline::tests::exactly_on_target_sleeps_zero ... ok
+test pipeline::tests::falling_behind_wall_clock_returns_zero_not_negative ... ok
+test pipeline::tests::long_stall_rebases_instead_of_emitting_unbounded_catchup ... ok
+test pipeline::tests::no_frames_emitted_yet_sleeps_for_the_chunks_own_duration ... ok
+test pipeline::tests::stream_clock_advance_accumulates_frames_emitted ... ok
+test pipeline::tests::stream_clock_now_after_start_reduces_required_sleep ... ok
+test pipeline::tests::stream_clock_sleep_before_chunk_matches_pure_function ... ok
+test pipeline::tests::zero_length_chunk_sleeps_zero ... ok
+test prepare::cue_timing_tests::cue_positions_are_half_open_rounded_pipeline_frames ... ok
+test prepare::m7_regressions::empty_cue_range_does_not_replay_untrimmed_audio ... ok
+test prepare::tests::apply_overrides_empty_map_is_noop ... ok
+test prepare::tests::apply_overrides_wins_over_existing_values ... ok
+test audio_processing::tests::nrj_processor_leaves_a_signal_exactly_at_target_untouched ... ok
+test audio_processing::tests::nrj_processor_does_not_duck_after_a_crossfade_style_peak_transient ... ok
+test loudness::tests::anchor_sine_at_minus_23_dbfs_measures_minus_23_lufs ... ok
+test loudness::tests::also_calibrated_at_48k ... ok
+test prepare::tests::replaygain_still_applies_when_track_is_unmeasurable ... ok
+test queue::tests::full_queue_rejects_without_losing_accepted_requests ... ok
+test queue::tests::interrupting_and_requests_are_independent_queues ... ok
+test queue::tests::unknown_queue_rejected ... ok
+test reporting::tests::atomic_state_round_trip_does_not_remove_retained_evidence ... ok
+test reporting::tests::checkpoint_does_not_duplicate_unneeded_media_metadata ... ok
+test reporting::tests::exclusive_owner_lock_prevents_two_writers ... ok
+test reporting::tests::expiration_compacts_evidence_instead_of_claiming_delivery ... ok
+test loudness::tests::silence_is_unmeasurable_not_negative_infinity ... ok
+test loudness::tests::measurement_is_linear_in_level ... ok
+test reporting::tests::legacy_import_payload_is_not_changed_under_an_existing_receipt_identity ... ok
+test reporting::tests::oversized_and_corrupt_persistence_are_not_silently_discarded ... ok
+test prepare::tests::leveling_off_leaves_gain_untouched ... ok
+test reporting::tests::restart_marks_unknown_tail_and_open_occurrence_without_fabricating_end ... ok
+test reporting::tests::restarted_expiry_keeps_sequence_ranges_in_the_original_execution ... ok
+test reporting::tests::stale_checkpoint_is_not_sent_ahead_of_newer_terminal_evidence ... ok
+test reporting::tests::producer_is_nonblocking_while_disk_owner_is_not_consuming ... ok
+test timeline::occurrence_tests::preparation_does_not_create_an_occurrence_and_overlap_positions_are_independent ... ok
+test reporting::tests::io_failure_preserves_prior_snapshot_until_atomic_restore ... ok
+test timeline::occurrence_tests::skipped_prepared_track_never_gets_a_start_event ... ok
+test timeline::occurrence_tests::transition_head_and_body_are_one_uninterrupted_occurrence ... ok
+test timeline::tests::simulated_seven_days_and_fractional_chunks_have_no_accumulated_rounding ... ok
+test loudness::tests::leveling_gain_attenuates_hot_material_toward_target ... ok
+test feedback_store::tests::outbox_admission_is_bounded_and_never_overwrites_accepted_records ... ok
+test loudness::tests::leveling_gain_boosts_quiet_material_toward_target ... ok
+test loudness::tests::leveling_gain_caps_boost_at_the_peak_ceiling ... ok
+test loudness::tests::leveling_gain_is_bounded ... ok
+test loudness::tests::gating_ignores_long_silent_stretches ... ok
+test prepare::tests::replaygain_is_skipped_when_leveling_ran ... ok
+test reporting::tests::full_pending_queue_preserves_bounded_occurrence_summaries_and_eviction_marker ... ok
+test prepare::tests::leveling_brings_a_hot_track_down_to_target ... ok
+test prepare::tests::leveling_brings_a_quiet_track_up_to_target ... ok
+test decode::streaming_tests::streaming_matches_direct_rubato_batch_reference ... ok
+test decode::streaming_tests::packetization_does_not_change_live_duration ... ok
+test decode::streaming_tests::rates_channels_short_and_partial_streams_have_exact_counts ... ok
+
+test result: ok. 139 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 4.31s
+

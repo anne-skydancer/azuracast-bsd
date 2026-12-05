@@ -1,0 +1,25 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-2b5omvn1
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000400
+
+PASS actual_nested_nullfs_visible_before_failure
+PASS mounted_catalogue_scan_complete
+PASS four_real_outputs_available
+PASS application_start_returns
+PASS both_stations_own_programming_before_interruption
+ADMIN PHASE UNMOUNT_DURING_BROADCAST
+OBSERVED UNMOUNT_DURING_BROADCAST
+PASS broadcast_mount_loss_preserves_media_and_memberships
+PASS other_station_remains_audible_during_real_unmount
+ADMIN PHASE REMOUNT_DURING_BROADCAST
+OBSERVED REMOUNT_DURING_BROADCAST
+PASS real_mount_restoration_resumes_audible_music
+PASS restored_catalogue_and_shared_memberships_unchanged
+PASS m8_occurrence_identity_remains_unique
+PASS retained_decoded_audio_a-mp3
+PASS retained_decoded_audio_a-hls
+PASS retained_decoded_audio_b-mp3
+PASS retained_decoded_audio_b-hls

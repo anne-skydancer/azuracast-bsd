@@ -1,0 +1,38 @@
+{
+    "rw": {
+        "passed": true,
+        "status": {
+            "available": true,
+            "read_only": false,
+            "reason": "Storage is available",
+            "required_mounts": [
+                "."
+            ],
+            "free_bytes": 3720287444992
+        }
+    },
+    "ro": {
+        "passed": true,
+        "status": {
+            "available": true,
+            "read_only": true,
+            "reason": "Storage is available",
+            "required_mounts": [
+                "."
+            ],
+            "free_bytes": 3720287444992
+        }
+    },
+    "catalog\/nested": {
+        "passed": true,
+        "status": {
+            "available": true,
+            "read_only": false,
+            "reason": "Storage is available",
+            "required_mounts": [
+                "."
+            ],
+            "free_bytes": 3720287444992
+        }
+    }
+}

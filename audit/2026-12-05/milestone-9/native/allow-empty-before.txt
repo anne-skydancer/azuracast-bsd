@@ -1,0 +1,9 @@
+PASS unavailable nested directory with other visible music preserves catalogue
+REPRODUCED accepted scan reports complete after concurrent file replacement
+PASS changed media observations retain catalogue, memberships and quota counters
+
+Fatal error: Uncaught RuntimeException: Changed scan was accepted in /repos/azuracast-bsd/tests/NativeStorage/nested.php:53
+Stack trace:
+#0 /repos/azuracast-bsd/tests/NativeStorage/nested.php(109): check(false, 'Changed scan wa...')
+#1 {main}
+  thrown in /repos/azuracast-bsd/tests/NativeStorage/nested.php on line 53

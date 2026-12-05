@@ -1,0 +1,17 @@
+PASS interrupted local upload preserves original complete destination
+PASS complete local upload is atomically published
+
+Fatal error: Uncaught RuntimeException: Remote media exceeds the configured per-file staging limit or is empty in /repos/azuracast-bsd/backend/src/Flysystem/StagingFiles.php:48
+Stack trace:
+#0 /repos/azuracast-bsd/backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php(190): App\Flysystem\StagingFiles->receive(Object(App\Flysystem\LocalFilesystem), 'empty.txt')
+#1 /repos/azuracast-bsd/backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php(169): App\Flysystem\Adapter\LocalFilesystemAdapter->copyComplete('/home/anne/.cac...', '/home/anne/.cac...')
+#2 /repos/azuracast-bsd/tests/NativeStorage/local_atomic.php(15): App\Flysystem\Adapter\LocalFilesystemAdapter->upload('/home/anne/.cac...', 'empty.txt')
+#3 {main}
+
+Next League\Flysystem\UnableToCopyFile: Unable to copy file from /home/anne/.cache/azuracast-qualification/application/milestone9/empty-copy-before/source/empty.txt to /home/anne/.cache/azuracast-qualification/application/milestone9/empty-copy-before/destination/empty.txt in /home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/league/flysystem/src/UnableToCopyFile.php:37
+Stack trace:
+#0 /repos/azuracast-bsd/backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php(200): League\Flysystem\UnableToCopyFile::fromLocationTo('/home/anne/.cac...', '/home/anne/.cac...', Object(RuntimeException))
+#1 /repos/azuracast-bsd/backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php(169): App\Flysystem\Adapter\LocalFilesystemAdapter->copyComplete('/home/anne/.cac...', '/home/anne/.cac...')
+#2 /repos/azuracast-bsd/tests/NativeStorage/local_atomic.php(15): App\Flysystem\Adapter\LocalFilesystemAdapter->upload('/home/anne/.cac...', 'empty.txt')
+#3 {main}
+  thrown in /home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/league/flysystem/src/UnableToCopyFile.php on line 37

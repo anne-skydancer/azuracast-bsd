@@ -1,0 +1,36 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-2zbqx4le
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000400
+
+PASS four_actual_decoded_streams
+PASS application_starts_both_engines
+PASS native_live_source_authenticated_and_decoded
+PASS live_lifecycle_feedback_acknowledged
+PASS lost_acknowledgement_occurs
+PASS lost_acknowledgement_retries_without_duplicate_receipt
+PASS application_commit_precedes_withheld_ack
+PASS committed_event_is_still_locally_pending
+PASS kill_before_ack_replays_committed_identity_once
+PASS pending_durable_before_process_termination
+PASS ordinary_kill_restarts_and_replays_same_event
+PASS ordinary_kill_audio_recovers
+PASS old_execution_is_not_current_or_fabricated_complete
+PASS crossfade_has_two_actual_sources
+PASS crossfade_kill_recovers_with_new_execution
+PASS crossfade_old_occurrences_are_not_active
+PASS application_outage_does_not_stop_audio
+PASS application_restart_drains_pending
+PASS feedback_storage_failure_visible_without_audio_stop
+PASS feedback_storage_restoration_recovers
+PASS database_outage_does_not_stop_audio
+PASS database_restart_recovers_pending_feedback
+PASS delayed_delivery_is_observed
+PASS delayed_delivery_is_idempotent
+PASS no_duplicate_occurrences_across_failures
+PASS actual_audio_evidence_a-mp3
+PASS actual_audio_evidence_a-hls
+PASS actual_audio_evidence_b-mp3
+PASS actual_audio_evidence_b-hls

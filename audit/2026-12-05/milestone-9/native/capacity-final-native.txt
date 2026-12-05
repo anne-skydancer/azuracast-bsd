@@ -1,0 +1,2 @@
+PASS actual quota exhaustion rejects partial staging and preserves original destination
+PASS releasing fixture capacity restores complete atomic transfer

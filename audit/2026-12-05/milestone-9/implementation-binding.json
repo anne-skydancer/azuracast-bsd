@@ -1,0 +1,18 @@
+{
+  "implementation_revision": "a7f5b2e9b43168366b16a82ddabc807d9392c53f",
+  "final_focused_controls": {
+    "catalogue-sealed": {
+      "core_files_verified": 93,
+      "core_mismatches": {},
+      "binary_sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f"
+    },
+    "remote-broadcast-final": {
+      "core_files_verified": 93,
+      "core_mismatches": {},
+      "binary_sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f"
+    }
+  },
+  "qualified_precommit_HEAD": "be0dbeb03e4c05e93adc8b7a0466d605491552cd plus per-run working-source hashes",
+  "earlier_candidate_controls": "Other native controls retain exact original source/binary manifests and current source differences. Later mount-independent diagnostics, generic empty-copy, wrapper EOF and nested orphan fixes have final focused native coverage; accepted assertions were not weakened. No source-identity claim is made for earlier different hashes.",
+  "network_mount_qualification": "pending administrator fixture"
+}

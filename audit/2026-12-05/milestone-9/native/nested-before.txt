@@ -1,0 +1,7 @@
+
+Fatal error: Uncaught RuntimeException: Catalog record was removed in /repos/azuracast-bsd/tests/NativeStorage/nested.php:53
+Stack trace:
+#0 /repos/azuracast-bsd/tests/NativeStorage/nested.php(78): check(false, 'Catalog record ...')
+#1 /repos/azuracast-bsd/tests/NativeStorage/nested.php(87): preserved(Object(StorageTest\Fixture), Object(App\Entity\StorageLocation))
+#2 {main}
+  thrown in /repos/azuracast-bsd/tests/NativeStorage/nested.php on line 53

@@ -1,0 +1,78 @@
+{
+  "remote_and_independent_local_stations_audible": {
+    "passed": true,
+    "detail": null
+  },
+  "application_starts_both": {
+    "passed": true,
+    "detail": null
+  },
+  "actual_application_callback_returns_remote_temporary_leases": {
+    "passed": true,
+    "detail": null
+  },
+  "partial_remote_transfer_is_rejected_by_real_copy_callback": {
+    "passed": true,
+    "detail": null
+  },
+  "remote_transfer_restoration_returns_actual_music": {
+    "passed": true,
+    "detail": {
+      "seconds": 37.88384652137756
+    }
+  },
+  "independent_station_remains_audible_during_remote_outage": {
+    "passed": true,
+    "detail": null
+  },
+  "storage_outage_does_not_starve_station_control": {
+    "passed": true,
+    "detail": null
+  },
+  "remote_outage_recovers_actual_station_music": {
+    "passed": true,
+    "detail": {
+      "seconds": 3.043733596801758
+    }
+  },
+  "incomplete_media_not_reported_as_complete_playback": {
+    "passed": true,
+    "detail": null
+  },
+  "m8_history_occurrences_unique": {
+    "passed": true,
+    "detail": null
+  },
+  "decoded_listener_evidence_a-mp3": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 76.09475,
+      "maximum_silent_decoded_seconds": 5.299999999999997,
+      "format": "s16le mono 8000 Hz; HLS duration is not wall-clock acoustic latency"
+    }
+  },
+  "decoded_listener_evidence_a-hls": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 76.020125,
+      "maximum_silent_decoded_seconds": 5.299999999999997,
+      "format": "s16le mono 8000 Hz; HLS duration is not wall-clock acoustic latency"
+    }
+  },
+  "decoded_listener_evidence_b-mp3": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 77.087375,
+      "maximum_silent_decoded_seconds": 0,
+      "format": "s16le mono 8000 Hz; HLS duration is not wall-clock acoustic latency"
+    }
+  },
+  "decoded_listener_evidence_b-hls": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 76.020125,
+      "maximum_silent_decoded_seconds": 0,
+      "format": "s16le mono 8000 Hz; HLS duration is not wall-clock acoustic latency"
+    }
+  }
+}

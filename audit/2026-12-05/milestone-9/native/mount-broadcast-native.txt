@@ -1,0 +1,41 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-37q8o_9e
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000400
+
+PASS actual_nested_nullfs_visible_before_failure
+PASS mounted_catalogue_scan_complete
+ADMIN PHASE UNMOUNT_BEFORE_STARTUP
+OBSERVED UNMOUNT_BEFORE_STARTUP
+PASS missing_mount_at_startup_preserves_catalogue
+PASS startup_without_media_mount_keeps_real_outputs_and_station_b
+PASS application_start_returns
+ADMIN PHASE REMOUNT_AFTER_STARTUP
+OBSERVED REMOUNT_AFTER_STARTUP
+PASS startup_storage_restoration_recovers_actual_station_music
+PASS startup_restoration_preserves_identifiers
+ADMIN PHASE UNMOUNT_DURING_BROADCAST
+OBSERVED UNMOUNT_DURING_BROADCAST
+PASS broadcast_mount_loss_preserves_media_and_memberships
+PASS other_station_remains_audible_during_real_unmount
+ADMIN PHASE REMOUNT_DURING_BROADCAST
+Traceback (most recent call last):
+  File "/repos/azuracast-bsd/tests/NativeStorage/run.py", line 10, in <module>
+    server=None
+    ^^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/DurableFeedback/run.py", line 12, in <module>
+    sys.argv=[str(original),a.cache,'--scenario','faults','--script',('tests/DurableFeedback/setup.php' if a.checks in ['checks','protocol'] else 'tests/DurableFeedback/recovery_setup.php'),'--engine',str(a.engine),'--icecast',str(a.icecast),'--vendor',str(a.vendor)];source=original.read_text().replace('.cache/azuracast-qualification/broadcast','.cache/azuracast-qualification/application/milestone6/broadcast-profile').replace("'tests/ApplicationLifecycle/','build/patches/'","'tests/ApplicationLifecycle/','tests/DurableFeedback/','build/patches/'");exec(compile(source,str(original),'exec'),{'__file__':str(original),'__name__':'__main__'})
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/run.py", line 138, in <module>
+    qualify(root, cache, run, env, vendor)
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/broadcast.py", line 98, in qualify
+    execute(root,cache,run,env,vendor,fixture,php,request,rows,sql,listeners,restarted,pool,gateway)
+  File "/repos/azuracast-bsd/tests/NativeStorage/mounts.py", line 48, in execute
+    phase('REMOUNT_DURING_BROADCAST',True);restored_at=time.time()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/NativeStorage/mounts.py", line 27, in phase
+    if not wait(lambda:available()==wanted,600):raise AssertionError('Administrator-controlled mount phase timed out: '+name)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Administrator-controlled mount phase timed out: REMOUNT_DURING_BROADCAST

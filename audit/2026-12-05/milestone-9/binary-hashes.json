@@ -1,0 +1,62 @@
+{
+  "m7_engine": {
+    "path": "/home/anne/.cache/azuracast-qualification/application/milestone7/engine-target/release/azuracast-engine",
+    "sha256": "84cb74f0641028efab8840607ffd2030a2557fb60c719d49ad2523b49e94efa6"
+  },
+  "m4_engine": {
+    "path": "/repos/azuracast-bsd/engine/target/release/azuracast-engine",
+    "sha256": "f458d3941b76fd083dd568992b807afd3c85962ff006dc35f37715ef6832b224"
+  },
+  "m5d_engine": {
+    "path": "/home/anne/.cache/azuracast-qualification/application/milestone5d/engine-target/release/azuracast-engine",
+    "sha256": "4c0f3d0066cd660845f4f090047305ddcd8fb6c54c494b80a845c53eecb49970"
+  },
+  "m5e_legacy_control_engine": {
+    "path": "/home/anne/.cache/azuracast-qualification/application/milestone5e/engine-target/release/azuracast-engine",
+    "sha256": "df09fe788224d643fb3c2143d7f3b1f01746618c27dad51919ef24af47414ceb"
+  },
+  "icecast": {
+    "path": "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast",
+    "sha256": "837f99375c667d84c056250fcc0bbcd90190433de1ad70238d123bd497e81336"
+  },
+  "php": {
+    "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/bin/php",
+    "sha256": "3bcbea3f085f044fb6c40b0a3bceb599f69b6ff51e81908f5c238d6375b721ec"
+  },
+  "postgres": {
+    "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/bin/postgres",
+    "sha256": "674c8ea93df7bae874d2645b495eed3670ad972aa0fbbaf6760f03e4983c3815"
+  },
+  "python": {
+    "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/bin/python3.12",
+    "sha256": "a66eb370e5b80ffccfee0a7b3259b33dadd13fb0821ea8547ce7463d11afd01a"
+  },
+  "valkey": {
+    "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/bin/valkey-server",
+    "sha256": "53b4d7e2bce1d619d0f496062b5942201043a83acea9b5e35053cc04cf9529be"
+  },
+  "nginx": {
+    "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/sbin/nginx",
+    "sha256": "6e23d91ae4e431f4bf2a9269beecbe083867b086be54ce803258fa32be127705"
+  },
+  "ffmpeg": {
+    "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/runtime/usr/local/bin/ffmpeg",
+    "sha256": "41f6cd910d4b22e5b6221635a133c0e6b776393e4515779f393f7d3dca9609df"
+  },
+  "m8_engine": {
+    "path": "/home/anne/.cache/azuracast-qualification/application/milestone8/engine-target/release/azuracast-engine",
+    "sha256": "22f8fd6e0891dd2707b3048e95ac346c503261c0d7c666c2aec8f49300586f4b"
+  },
+  "corrected_encoder": {
+    "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/runtime/usr/local/bin/ffmpeg",
+    "sha256": "41f6cd910d4b22e5b6221635a133c0e6b776393e4515779f393f7d3dca9609df"
+  },
+  "corrected_zstd": {
+    "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/bin/zstd",
+    "sha256": "e3dcd2bad5dfff8bd443958c1f7f31ced78a722124787b21f1cc289fcdead268"
+  },
+  "m9_engine": {
+    "path": "/home/anne/.cache/azuracast-qualification/application/milestone9/engine-target/release/azuracast-engine",
+    "sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f"
+  }
+}

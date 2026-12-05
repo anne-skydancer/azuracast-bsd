@@ -1,0 +1,14 @@
+{
+    "filesystem_total_bytes": 16777216,
+    "filesystem_device": 5317364533436497618,
+    "filled_bytes": 16580608,
+    "native_errors": [
+        "fwrite(): Write of 65536 bytes failed with errno=69 Disc quota exceeded",
+        "fwrite(): Write of 65536 bytes failed with errno=69 Disc quota exceeded"
+    ],
+    "staging_error": "Staging write failed; local storage may be full",
+    "original_preserved": true,
+    "partials_removed": true,
+    "capacity_reclamation_seconds": 5.250324964523315,
+    "recovered": true
+}

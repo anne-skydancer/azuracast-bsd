@@ -1,0 +1,8 @@
+PASS actual quota exhaustion rejects partial staging and preserves original destination
+
+Fatal error: Uncaught RuntimeException: Insufficient local space to stage remote media in /repos/azuracast-bsd/backend/src/Flysystem/StagingFiles.php:72
+Stack trace:
+#0 /repos/azuracast-bsd/backend/src/Flysystem/RemoteFilesystem.php(88): App\Flysystem\StagingFiles->receive(Object(App\Flysystem\RemoteFilesystem), 'song.mp3')
+#1 /repos/azuracast-bsd/tests/NativeStorage/capacity.php(20): App\Flysystem\RemoteFilesystem->download('song.mp3', '/home/anne/.cac...')
+#2 {main}
+  thrown in /repos/azuracast-bsd/backend/src/Flysystem/StagingFiles.php on line 72

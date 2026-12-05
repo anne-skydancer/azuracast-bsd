@@ -1,0 +1,250 @@
+{
+  "four_actual_decoded_streams": {
+    "passed": true,
+    "detail": null
+  },
+  "application_starts_both_engines": {
+    "passed": true,
+    "detail": null
+  },
+  "native_live_source_authenticated_and_decoded": {
+    "passed": true,
+    "detail": {
+      "source_exit": 0
+    }
+  },
+  "live_lifecycle_feedback_acknowledged": {
+    "passed": true,
+    "detail": null
+  },
+  "lost_acknowledgement_occurs": {
+    "passed": true,
+    "detail": null
+  },
+  "lost_acknowledgement_retries_without_duplicate_receipt": {
+    "passed": true,
+    "detail": null
+  },
+  "application_commit_precedes_withheld_ack": {
+    "passed": true,
+    "detail": null
+  },
+  "committed_event_is_still_locally_pending": {
+    "passed": true,
+    "detail": null
+  },
+  "kill_before_ack_replays_committed_identity_once": {
+    "passed": true,
+    "detail": {
+      "event_id": "v1.1796471367553.9ef186fcabbe927ce417c5a2a5bf42ef.10",
+      "old_pid": 35024
+    }
+  },
+  "pending_durable_before_process_termination": {
+    "passed": true,
+    "detail": null
+  },
+  "ordinary_kill_restarts_and_replays_same_event": {
+    "passed": true,
+    "detail": {
+      "old_pid": 38877,
+      "pending_id": "v1.1796471370497.5930fe3f3e350eab476eca71c52227ae.2"
+    }
+  },
+  "ordinary_kill_audio_recovers": {
+    "passed": true,
+    "detail": {
+      "seconds": 9.660312414169312
+    }
+  },
+  "old_execution_is_not_current_or_fabricated_complete": {
+    "passed": true,
+    "detail": [
+      {
+        "engine_playback": {
+          "kind": "started",
+          "start": {
+            "kind": "started",
+            "source": "autodj",
+            "version": 2,
+            "sample_rate": 44100,
+            "output_frame": 8820,
+            "cue_in_frames": 0,
+            "occurrence_id": "v1.1796471370194.5930fe3f3e350eab476eca71c52227ae:1",
+            "observed_at_ms": 1796471370496,
+            "duration_frames": 352800,
+            "position_frames": 0
+          },
+          "source": "autodj",
+          "version": 2,
+          "metadata": {
+            "title": "Tone 330",
+            "artist": "Native"
+          },
+          "reconciled": false,
+          "sample_rate": 44100,
+          "start_known": true,
+          "output_frame": 8820,
+          "cue_in_frames": 0,
+          "occurrence_id": "v1.1796471370194.5930fe3f3e350eab476eca71c52227ae:1",
+          "end_time_known": false,
+          "event_sequence": 2,
+          "observed_at_ms": 1796471370496,
+          "duration_frames": 352800,
+          "position_frames": 0,
+          "reporting_state": "superseded_unknown",
+          "reporting_active": false,
+          "out_of_order_seen": false,
+          "reporting_version": 2,
+          "final_position_known": false,
+          "calendar_observation_uncertain": false
+        },
+        "timestamp_end": null
+      }
+    ]
+  },
+  "crossfade_has_two_actual_sources": {
+    "passed": true,
+    "detail": null
+  },
+  "crossfade_kill_recovers_with_new_execution": {
+    "passed": true,
+    "detail": {
+      "seconds": 9.013608932495117,
+      "old_sources": [
+        "v1.1796471373122.e54df08d56c27356d92757c25d340252:1",
+        "v1.1796471373122.e54df08d56c27356d92757c25d340252:2"
+      ]
+    }
+  },
+  "crossfade_old_occurrences_are_not_active": {
+    "passed": true,
+    "detail": null
+  },
+  "application_outage_does_not_stop_audio": {
+    "passed": true,
+    "detail": null
+  },
+  "application_restart_drains_pending": {
+    "passed": true,
+    "detail": null
+  },
+  "feedback_storage_failure_visible_without_audio_stop": {
+    "passed": true,
+    "detail": {
+      "initialized": true,
+      "durable": false,
+      "recovery_pending": true,
+      "pending_events": 0,
+      "retained_occurrences": 1,
+      "oldest_pending_ms": null,
+      "last_acknowledged_ms": 1796471413445,
+      "last_durable_sequence": 3,
+      "unadmitted_events": 0,
+      "expired_events": 0,
+      "capacity_compactions": 0,
+      "evicted_occurrences": 0,
+      "storage_failures": 52,
+      "error": "Permission denied (os error 13)"
+    }
+  },
+  "feedback_storage_restoration_recovers": {
+    "passed": true,
+    "detail": null
+  },
+  "database_outage_does_not_stop_audio": {
+    "passed": true,
+    "detail": null
+  },
+  "database_restart_recovers_pending_feedback": {
+    "passed": true,
+    "detail": null
+  },
+  "delayed_delivery_is_observed": {
+    "passed": true,
+    "detail": null
+  },
+  "delayed_delivery_is_idempotent": {
+    "passed": true,
+    "detail": null
+  },
+  "no_duplicate_occurrences_across_failures": {
+    "passed": true,
+    "detail": null
+  },
+  "actual_audio_evidence_a-mp3": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 91.794375,
+      "decoder_restarts": [],
+      "scope": "outage assertions use wall-clock arrivals; acoustic duration uses decoded sample count"
+    }
+  },
+  "actual_audio_evidence_a-hls": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 117.003375,
+      "decoder_restarts": [
+        {
+          "time": 1796471341.4122858,
+          "decoder_exit": 8
+        },
+        {
+          "time": 1796471370.1337965,
+          "decoder_exit": 0
+        },
+        {
+          "time": 1796471373.663924,
+          "decoder_exit": 0
+        },
+        {
+          "time": 1796471377.2334464,
+          "decoder_exit": 0
+        },
+        {
+          "time": 1796471398.8752437,
+          "decoder_exit": 0
+        },
+        {
+          "time": 1796471402.4450848,
+          "decoder_exit": 0
+        }
+      ],
+      "scope": "outage assertions use wall-clock arrivals; acoustic duration uses decoded sample count"
+    }
+  },
+  "actual_audio_evidence_b-mp3": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 99.84,
+      "decoder_restarts": [
+        {
+          "time": 1796471444.8656998,
+          "decoder_exit": 0
+        },
+        {
+          "time": 1796471446.7391596,
+          "decoder_exit": 8
+        },
+        {
+          "time": 1796471448.6447809,
+          "decoder_exit": 8
+        }
+      ],
+      "scope": "outage assertions use wall-clock arrivals; acoustic duration uses decoded sample count"
+    }
+  },
+  "actual_audio_evidence_b-hls": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 98.009375,
+      "decoder_restarts": [
+        {
+          "time": 1796471341.4172866,
+          "decoder_exit": 8
+        }
+      ],
+      "scope": "outage assertions use wall-clock arrivals; acoustic duration uses decoded sample count"
+    }
+  }
+}

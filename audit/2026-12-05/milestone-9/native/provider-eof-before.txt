@@ -1,0 +1,9 @@
+PASS SFTP resource opens without eager spool and reads bounded ranges (connection double, not server qualification)
+PASS actual Dropbox client retains SDK handler and bounded streaming configuration (no external service accessed)
+
+Fatal error: Uncaught RuntimeException: Remote media read failed or timed out in /repos/azuracast-bsd/backend/src/Flysystem/StagingFiles.php:103
+Stack trace:
+#0 /repos/azuracast-bsd/backend/src/Flysystem/RemoteFilesystem.php(44): App\Flysystem\StagingFiles->receive(Object(App\Flysystem\RemoteFilesystem), 'song.mp3')
+#1 /repos/azuracast-bsd/tests/NativeStorage/providers.php(29): App\Flysystem\RemoteFilesystem->getLocalPath('song.mp3')
+#2 {main}
+  thrown in /repos/azuracast-bsd/backend/src/Flysystem/StagingFiles.php on line 103

@@ -1,0 +1,4 @@
+PASS SFTP resource opens without eager spool and reads bounded ranges (connection double, not server qualification)
+PASS actual Dropbox client retains SDK handler and bounded streaming configuration (no external service accessed)
+PASS actual bounded SFTP stream stages a complete file and accepts only complete EOF
+PASS truncated SFTP stream cannot publish complete media

@@ -1,0 +1,17 @@
+[
+  {
+    "time": 1796469567.8969402,
+    "phase": "UNMOUNT_BEFORE_STARTUP",
+    "mounted": false
+  },
+  {
+    "time": 1796469713.441222,
+    "phase": "REMOUNT_AFTER_STARTUP",
+    "mounted": true
+  },
+  {
+    "time": 1796469918.7050805,
+    "phase": "UNMOUNT_DURING_BROADCAST",
+    "mounted": false
+  }
+]

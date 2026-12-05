@@ -1,0 +1,150 @@
+{
+  "completion_before_commencement_ack": {
+    "passed": true,
+    "detail": null
+  },
+  "unknown_start_is_not_fabricated": {
+    "passed": true,
+    "detail": null
+  },
+  "late_commencement_fills_start_only": {
+    "passed": true,
+    "detail": null
+  },
+  "identical_replay_idempotent": {
+    "passed": true,
+    "detail": null
+  },
+  "conflicting_identity_rejected_without_mutation": {
+    "passed": true,
+    "detail": null
+  },
+  "completed_occurrence_never_reopened": {
+    "passed": true,
+    "detail": null
+  },
+  "foreign_station_body_rejected": {
+    "passed": true,
+    "detail": null
+  },
+  "foreign_media_rejected": {
+    "passed": true,
+    "detail": null
+  },
+  "same_millisecond_distinct_occurrences": {
+    "passed": true,
+    "detail": null
+  },
+  "stale_checkpoint_does_not_block_completed_evidence": {
+    "passed": true,
+    "detail": null
+  },
+  "open_occurrence_persisted": {
+    "passed": true,
+    "detail": null
+  },
+  "terminated_open_position_remains_unknown": {
+    "passed": true,
+    "detail": null
+  },
+  "expired_transport_rejected": {
+    "passed": true,
+    "detail": null
+  },
+  "fresh_reconciliation_preserves_old_observation": {
+    "passed": true,
+    "detail": null
+  },
+  "transaction_failure_rolls_back_history_and_receipt": {
+    "passed": true,
+    "detail": null
+  },
+  "retry_after_rollback_commits_once": {
+    "passed": true,
+    "detail": null
+  },
+  "receipt_expiration_advances_causal_fence": {
+    "passed": true,
+    "detail": null
+  },
+  "retired_replay_cannot_mutate_history": {
+    "passed": true,
+    "detail": null
+  },
+  "database_feedback_bookkeeping_bounded": {
+    "passed": true,
+    "detail": null
+  },
+  "unrecoverable_reference_has_committed_disposition": {
+    "passed": true,
+    "detail": [
+      200,
+      true
+    ]
+  },
+  "m7_import_preserves_confirmed_commencement": {
+    "passed": true,
+    "detail": [
+      {
+        "id": 8,
+        "engine_playback": {
+          "version": 1,
+          "occurrence_id": "v1.1796471310058.2e60d321eed682f9546dcc4558fe2e3a:9",
+          "kind": "completed",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 1932300,
+          "position_frames": 132300,
+          "duration_frames": 132300,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796471310058,
+          "event_sequence": 16,
+          "metadata": {
+            "title": null,
+            "artist": null
+          },
+          "reporting_version": 2,
+          "calendar_observation_uncertain": false,
+          "out_of_order_seen": false,
+          "start": {
+            "observed_at_ms": 1796471310058,
+            "legacy_commencement": true
+          },
+          "start_known": true,
+          "reconciled": true,
+          "final_position_known": true,
+          "end_time_known": true,
+          "reporting_active": false,
+          "reporting_state": "confirmed_endpoints"
+        },
+        "engine_started_at": "2026-12-05T11:48:30.058",
+        "timestamp_end": "2026-12-05T11:48:30.058"
+      }
+    ]
+  },
+  "production_receipt_cap_enforced_transactionally": {
+    "passed": true,
+    "detail": null
+  },
+  "clock_rollback_restart_uses_explicit_previous_execution": {
+    "passed": true,
+    "detail": [
+      200,
+      {
+        "uri": "annotate:title=\"Tone 330\",artist=\"Native\",duration=\"0.75\",song_id=\"43022afca01ade1ac6f7202fdea182a0\",media_id=\"1\",sq_id=\"17\",azuracast_cache_key=\"07c16696df2923937cbec307_1796471308\",playlist_id=\"3\":media:Native - Tone 330.wav"
+      }
+    ]
+  },
+  "retired_execution_cannot_reclaim_station": {
+    "passed": true,
+    "detail": null
+  },
+  "metadata_does_not_resume_interrupted_audio": {
+    "passed": true,
+    "detail": null
+  },
+  "emitted_resume_explicitly_reopens_interrupted_occurrence": {
+    "passed": true,
+    "detail": null
+  }
+}

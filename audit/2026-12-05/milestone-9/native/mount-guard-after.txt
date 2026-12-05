@@ -1,0 +1,3 @@
+PASS actual nullfs boundary rw
+PASS actual nullfs boundary ro
+PASS actual nullfs boundary catalog/nested

@@ -1,0 +1,31 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-kh7arhea
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000400
+
+PASS independent libraries and explicitly shared identity retain station-specific playlists
+PASS recording destinations are independent but no native recording production is claimed
+PASS complete nested enumeration synchronizes without losing shared references
+PASS empty nested underlay retains catalogue while other root files remain visible
+PASS nested restoration synchronizes and preserves original identifiers
+PASS unreadable nested subtree preserves shared catalogue
+PASS declared missing mount blocks reads and writes without underlay mutations
+PASS durable feedback and staging are excluded from generic age cleanup
+FAIL nested completed and partial staging orphans expire without deleting an active lease: Nested orphan was retained or active lease deleted
+
+Traceback (most recent call last):
+  File "/repos/azuracast-bsd/tests/NativeStorage/run.py", line 16, in <module>
+    exec(compile(source,str(driver),'exec'),{'__file__':str(Path(__file__)),'__name__':'__main__'})
+  File "/repos/azuracast-bsd/tests/DurableFeedback/run.py", line 12, in <module>
+    sys.argv=[str(original),a.cache,'--scenario','faults','--script',('tests/DurableFeedback/setup.php' if a.checks in ['checks','protocol'] else 'tests/DurableFeedback/recovery_setup.php'),'--engine',str(a.engine),'--icecast',str(a.icecast),'--vendor',str(a.vendor)];source=original.read_text().replace('.cache/azuracast-qualification/broadcast','.cache/azuracast-qualification/application/milestone6/broadcast-profile').replace("'tests/ApplicationLifecycle/','build/patches/'","'tests/ApplicationLifecycle/','tests/DurableFeedback/','build/patches/'");exec(compile(source,str(original),'exec'),{'__file__':str(original),'__name__':'__main__'})
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/run.py", line 138, in <module>
+    qualify(root, cache, run, env, vendor)
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/broadcast.py", line 98, in qualify
+    execute(root,cache,run,env,vendor,fixture,php,request,rows,sql,listeners,restarted,pool,gateway)
+  File "/repos/azuracast-bsd/tests/NativeStorage/catalogue.py", line 6, in execute
+    if p.returncode:raise AssertionError('Native storage application checks failed')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Native storage application checks failed

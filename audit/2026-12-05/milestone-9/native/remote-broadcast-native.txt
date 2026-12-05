@@ -1,0 +1,21 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-fh2keahr
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000400
+
+PASS remote_and_independent_local_stations_audible
+PASS application_starts_both
+PASS actual_application_callback_returns_remote_temporary_leases
+PASS partial_remote_transfer_is_rejected_by_real_copy_callback
+PASS remote_transfer_restoration_returns_actual_music
+PASS independent_station_remains_audible_during_remote_outage
+PASS storage_outage_does_not_starve_station_control
+PASS remote_outage_recovers_actual_station_music
+PASS incomplete_media_not_reported_as_complete_playback
+PASS m8_history_occurrences_unique
+PASS decoded_listener_evidence_a-mp3
+PASS decoded_listener_evidence_a-hls
+PASS decoded_listener_evidence_b-mp3
+PASS decoded_listener_evidence_b-hls

@@ -1,0 +1,9 @@
+{
+  "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+  "uid": 1001,
+  "port": 32233,
+  "head": "be0dbeb03e4c05e93adc8b7a0466d605491552cd",
+  "dirty": " M backend/src/Controller/Api/Admin/StorageLocationsController.php\n M backend/src/Entity/StorageLocation.php\n M backend/src/Entity/StorageLocationAdapter/DropboxStorageLocationAdapter.php\n M backend/src/Entity/StorageLocationAdapter/LocalStorageLocationAdapter.php\n M backend/src/Entity/StorageLocationAdapter/S3StorageLocationAdapter.php\n M backend/src/Entity/StorageLocationAdapter/SftpStorageLocationAdapter.php\n M backend/src/Flysystem/Adapter/LocalFilesystemAdapter.php\n M backend/src/Flysystem/Adapter/SftpAdapter.php\n M backend/src/Flysystem/RemoteFilesystem.php\n M backend/src/Radio/Backend/Command/CopyCommand.php\n M backend/src/Sync/Task/CheckMediaTask.php\n M backend/src/Sync/Task/CleanupStorageTask.php\n M backend/src/Sync/Task/MoveBroadcastsTask.php\n M engine/src/autodj.rs\n M engine/src/media.rs\n M frontend/components/Admin/StorageLocations.vue\n M frontend/components/Admin/StorageLocations/Form/BasicInfo.vue\n M frontend/components/Admin/StorageLocations/Form/form.ts\n M frontend/entities/ApiInterfaces.ts\n M tests/Broadcast/.gitignore\n?? audit/2026-12-05/milestone-9/\n?? backend/src/Entity/PostgresMigration/Version20261205000400.php\n?? backend/src/Flysystem/LocalStorageGuard.php\n?? backend/src/Flysystem/StagingFiles.php\n?? tests/NativeStorage/\n",
+  "server_exit": 0,
+  "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+}
