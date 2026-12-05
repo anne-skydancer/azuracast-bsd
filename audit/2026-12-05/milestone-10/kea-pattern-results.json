@@ -1,0 +1,97 @@
+{
+  "run": "/home/anne/.cache/azuracast-qualification/application/milestone10/kea-reference/patterns-6zdc6hh2",
+  "results": {
+    "kea-release": {
+      "invalid_selector": {
+        "exit": 1,
+        "seconds": 0.0016806059866212308,
+        "stdout": "ERROR/keactrl: invalid server name: unknown\n",
+        "stderr": ""
+      },
+      "disabled_start": {
+        "exit": 0,
+        "seconds": 0.0029869769932702184,
+        "stdout": "",
+        "stderr": ""
+      },
+      "foreign_live_pid_status": {
+        "exit": 0,
+        "seconds": 0.007046927988994867,
+        "stdout": "DHCPv4 server: active\nDHCPv6 server: inactive\nDHCP DDNS: inactive\nKea DHCPv4 configuration file: /home/anne/.cache/azuracast-qualification/application/milestone10/kea-reference/patterns-6zdc6hh2/kea-release/dhcp4.json\nKea DHCPv6 configuration file: /home/anne/.cache/azuracast-qualification/application/milestone10/kea-reference/patterns-6zdc6hh2/kea-release/dhcp6.json\nKea DHCP DDNS configuration file: /home/anne/.cache/azuracast-qualification/application/milestone10/kea-reference/patterns-6zdc6hh2/kea-release/dhcp_ddns.json\nkeactrl configuration file: /home/anne/.cache/azuracast-qualification/application/milestone10/kea-reference/patterns-6zdc6hh2/kea-release/keactrl.conf\n",
+        "stderr": ""
+      },
+      "foreign_live_pid_start_skips": {
+        "exit": 0,
+        "seconds": 0.005601551034487784,
+        "stdout": "INFO/keactrl: kea-dhcp4 appears to be running, see: PID 25813, PID file: /home/anne/.cache/azuracast-qualification/application/milestone10/kea-reference/patterns-6zdc6hh2/kea-release/pids/dhcp4.kea-dhcp4.pid.\n",
+        "stderr": ""
+      },
+      "disabled_target_reload": {
+        "exit": 0,
+        "seconds": 0.004957156954333186,
+        "stdout": "INFO/keactrl: Reloading kea-dhcp4...\n",
+        "stderr": ""
+      },
+      "disabled_target_stop": {
+        "exit": 0,
+        "seconds": 0.005775134020950645,
+        "stdout": "INFO/keactrl: Stopping kea-dhcp4...\n",
+        "stderr": ""
+      },
+      "still_alive_when_stop_returns": true,
+      "nonexistent_binary_start": {
+        "exit": 0,
+        "seconds": 0.004096539982128888,
+        "stdout": "INFO/keactrl: Starting /home/anne/.cache/azuracast-qualification/application/milestone10/kea-reference/patterns-6zdc6hh2/kea-release/missing/kea-dhcp4 -c /home/anne/.cache/azuracast-qualification/application/milestone10/kea-reference/patterns-6zdc6hh2/kea-release/dhcp4.json\n",
+        "stderr": "/home/anne/.cache/azuracast-qualification/application/milestone10/kea-reference/patterns-6zdc6hh2/kea-release/keactrl: /home/anne/.cache/azuracast-qualification/application/milestone10/kea-reference/patterns-6zdc6hh2/kea-release/missing/kea-dhcp4: not found\n"
+      },
+      "scope": "Configured actual pinned keactrl shell; disposable non-Kea signal target only. No Kea server, privileged operation or system installation."
+    },
+    "kea": {
+      "invalid_selector": {
+        "exit": 1,
+        "seconds": 0.002122972975485027,
+        "stdout": "ERROR/keactrl: invalid server name: unknown\n",
+        "stderr": ""
+      },
+      "disabled_start": {
+        "exit": 0,
+        "seconds": 0.005646447010803968,
+        "stdout": "",
+        "stderr": ""
+      },
+      "foreign_live_pid_status": {
+        "exit": 0,
+        "seconds": 0.007688935962505639,
+        "stdout": "DHCPv4 server: active\nDHCPv6 server: inactive\nDHCP DDNS: inactive\nKea DHCPv4 configuration file: /home/anne/.cache/azuracast-qualification/application/milestone10/kea-reference/patterns-6zdc6hh2/kea/dhcp4.json\nKea DHCPv6 configuration file: /home/anne/.cache/azuracast-qualification/application/milestone10/kea-reference/patterns-6zdc6hh2/kea/dhcp6.json\nKea DHCP DDNS configuration file: /home/anne/.cache/azuracast-qualification/application/milestone10/kea-reference/patterns-6zdc6hh2/kea/dhcp_ddns.json\nkeactrl configuration file: /home/anne/.cache/azuracast-qualification/application/milestone10/kea-reference/patterns-6zdc6hh2/kea/keactrl.conf\n",
+        "stderr": ""
+      },
+      "foreign_live_pid_start_skips": {
+        "exit": 0,
+        "seconds": 0.0063281620386987925,
+        "stdout": "INFO/keactrl: kea-dhcp4 appears to be running, see: PID 74335, PID file: /home/anne/.cache/azuracast-qualification/application/milestone10/kea-reference/patterns-6zdc6hh2/kea/pids/dhcp4.kea-dhcp4.pid.\n",
+        "stderr": ""
+      },
+      "disabled_target_reload": {
+        "exit": 0,
+        "seconds": 0.0062458140309900045,
+        "stdout": "INFO/keactrl: Reloading kea-dhcp4...\n",
+        "stderr": ""
+      },
+      "disabled_target_stop": {
+        "exit": 0,
+        "seconds": 0.006476145004853606,
+        "stdout": "INFO/keactrl: Stopping kea-dhcp4...\n",
+        "stderr": ""
+      },
+      "still_alive_when_stop_returns": true,
+      "nonexistent_binary_start": {
+        "exit": 0,
+        "seconds": 0.005880343960598111,
+        "stdout": "INFO/keactrl: Starting /home/anne/.cache/azuracast-qualification/application/milestone10/kea-reference/patterns-6zdc6hh2/kea/missing/kea-dhcp4 -c /home/anne/.cache/azuracast-qualification/application/milestone10/kea-reference/patterns-6zdc6hh2/kea/dhcp4.json\n",
+        "stderr": "/home/anne/.cache/azuracast-qualification/application/milestone10/kea-reference/patterns-6zdc6hh2/kea/keactrl: /home/anne/.cache/azuracast-qualification/application/milestone10/kea-reference/patterns-6zdc6hh2/kea/missing/kea-dhcp4: not found\n"
+      },
+      "scope": "Configured actual pinned keactrl shell; disposable non-Kea signal target only. No Kea server, privileged operation or system installation."
+    }
+  }
+}

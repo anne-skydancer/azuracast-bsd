@@ -1,0 +1,94 @@
+{
+  "kea": {
+    "repository": "isc-projects/kea",
+    "revision": "1165ddb789791731f9d372f4679730ed6fa04045",
+    "commit_time": "2026-12-02T18:42:39Z",
+    "files": {
+      "src/bin/keactrl/keactrl.in": {
+        "sha256": "19188b7231dad1cd73c1865197b942376fc5994569c513b83c314ecbea771a6e",
+        "lines": 670,
+        "url": "https://github.com/isc-projects/kea/blob/1165ddb789791731f9d372f4679730ed6fa04045/src/bin/keactrl/keactrl.in"
+      },
+      "src/bin/keactrl/keactrl.conf.in": {
+        "sha256": "0c14097858bf811e0b81b115c0918be3f6f04f762fdf8586a84bfa14d18c9a54",
+        "lines": 45,
+        "url": "https://github.com/isc-projects/kea/blob/1165ddb789791731f9d372f4679730ed6fa04045/src/bin/keactrl/keactrl.conf.in"
+      },
+      "src/bin/keactrl/tests/keactrl_tests.sh.in": {
+        "sha256": "b5face1b2e7d732383b1e25c222521333c96e7843bc06d1e6cdfb2d1dd542c9f",
+        "lines": 1660,
+        "url": "https://github.com/isc-projects/kea/blob/1165ddb789791731f9d372f4679730ed6fa04045/src/bin/keactrl/tests/keactrl_tests.sh.in"
+      },
+      "src/lib/util/pid_file.cc": {
+        "sha256": "b63e24fd8f769f7830f5d6ee4eccfae426320a7e87f8c4fe601678a0d7e3c0e4",
+        "lines": 131,
+        "url": "https://github.com/isc-projects/kea/blob/1165ddb789791731f9d372f4679730ed6fa04045/src/lib/util/pid_file.cc"
+      },
+      "doc/sphinx/arm/keactrl.rst": {
+        "sha256": "622926a82fa88258a37efa9b24498a20ce816e7260e229cf7230b6469ab4a526",
+        "lines": 392,
+        "url": "https://github.com/isc-projects/kea/blob/1165ddb789791731f9d372f4679730ed6fa04045/doc/sphinx/arm/keactrl.rst"
+      },
+      "COPYING": {
+        "sha256": "466bbe344599c49da90a97e7a8d51b146a3b3d89492ae33714623f5797a0e2f3",
+        "lines": 390,
+        "url": "https://github.com/isc-projects/kea/blob/1165ddb789791731f9d372f4679730ed6fa04045/COPYING"
+      }
+    }
+  },
+  "ports": {
+    "repository": "freebsd/freebsd-ports",
+    "revision": "893a07cb5b8f7de2bf7661ae7ef6b49180305b44",
+    "commit_time": "2026-12-05T14:32:43Z",
+    "files": {
+      "net/kea/Makefile": {
+        "sha256": "7c9d504f6fb86e8a9d52aa4dc4114c5e64fdd44cc847dbfb57cdf21d816f1c51",
+        "lines": 72,
+        "url": "https://github.com/freebsd/freebsd-ports/blob/893a07cb5b8f7de2bf7661ae7ef6b49180305b44/net/kea/Makefile"
+      },
+      "net/kea/files/kea.in": {
+        "sha256": "91e96b5a8187e869297298ea9c384ede86c808b654d081ecfd3cc444fc6dfea4",
+        "lines": 31,
+        "url": "https://github.com/freebsd/freebsd-ports/blob/893a07cb5b8f7de2bf7661ae7ef6b49180305b44/net/kea/files/kea.in"
+      }
+    }
+  },
+  "kea-release": {
+    "repository": "isc-projects/kea",
+    "tag": "Kea-3.2.1",
+    "revision": "1737462bc79276e3269304ea8cd3d1c03400e30d",
+    "commit_time": "2026-09-28T09:20:23Z",
+    "files": {
+      "src/bin/keactrl/keactrl.in": {
+        "sha256": "c6dbbe98100b3e3d353a7ea7cd2bea0b3f4c01d55977134dc2a70b866441e598",
+        "lines": 587,
+        "url": "https://github.com/isc-projects/kea/blob/1737462bc79276e3269304ea8cd3d1c03400e30d/src/bin/keactrl/keactrl.in"
+      },
+      "src/bin/keactrl/keactrl.conf.in": {
+        "sha256": "076b72fa23f1dbe6bdc59f86f6a0ad18f7879bf70efbfc20f5c9cec43b08854d",
+        "lines": 39,
+        "url": "https://github.com/isc-projects/kea/blob/1737462bc79276e3269304ea8cd3d1c03400e30d/src/bin/keactrl/keactrl.conf.in"
+      },
+      "src/bin/keactrl/tests/keactrl_tests.sh.in": {
+        "sha256": "7967c4d2ab26d687e8b0cf7dcff2781c440c2bc0c2f82654df69ccda21428b13",
+        "lines": 1439,
+        "url": "https://github.com/isc-projects/kea/blob/1737462bc79276e3269304ea8cd3d1c03400e30d/src/bin/keactrl/tests/keactrl_tests.sh.in"
+      },
+      "src/lib/util/pid_file.cc": {
+        "sha256": "b63e24fd8f769f7830f5d6ee4eccfae426320a7e87f8c4fe601678a0d7e3c0e4",
+        "lines": 131,
+        "url": "https://github.com/isc-projects/kea/blob/1737462bc79276e3269304ea8cd3d1c03400e30d/src/lib/util/pid_file.cc"
+      },
+      "doc/sphinx/arm/keactrl.rst": {
+        "sha256": "f9107a561fc5d35f687e0019c39ece362129efa2d43ee545b4eeb21440f58e14",
+        "lines": 348,
+        "url": "https://github.com/isc-projects/kea/blob/1737462bc79276e3269304ea8cd3d1c03400e30d/doc/sphinx/arm/keactrl.rst"
+      },
+      "COPYING": {
+        "sha256": "466bbe344599c49da90a97e7a8d51b146a3b3d89492ae33714623f5797a0e2f3",
+        "lines": 390,
+        "url": "https://github.com/isc-projects/kea/blob/1737462bc79276e3269304ea8cd3d1c03400e30d/COPYING"
+      }
+    }
+  }
+}
