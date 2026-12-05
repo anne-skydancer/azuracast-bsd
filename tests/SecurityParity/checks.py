@@ -39,8 +39,8 @@ def execute(root,cache,run,env,vendor,f,php,request,rows,sql,listeners,restarted
  before=rows(f'SELECT timezone FROM station WHERE id={a}')[0]
  status,body=req(f'/api/station/{a}/profile/edit',{'timezone':'UTC"\n[program:UNAUTHORIZED]'},'profile','PUT');check('timezone_input_denied',status==400 and rows(f'SELECT timezone FROM station WHERE id={a}')[0]==before,{'status':status})
  status,body=req(f'/api/station/{a}/profile/edit',{'timezone':'Pacific/Auckland'},'profile','PUT');check('timezone_valid_allowed',status==200 and rows(f'SELECT timezone FROM station WHERE id={a}')[0]['timezone']=='Pacific/Auckland',{'status':status})
- for name,value,expected in [('invalid','../../foreign/media',400),('valid','dj.valid-1',200)]:
-  before=rows('SELECT count(*) n FROM station_streamers')[0]['n'];status,body=req(f'/api/station/{a}/streamers',{'streamer_username':value,'streamer_password':'private-valid-password'},'streamer');after=rows('SELECT count(*) n FROM station_streamers')[0]['n'];check('streamer_'+name,status==expected and after==before+(name=='valid'),{'status':status,'before':before,'after':after})
+ for name,value,expected in [('invalid','../../foreign/media',400),('valid','dj.valid-1',200),('unicode','DJ Éireann 1',200)]:
+  before=rows('SELECT count(*) n FROM station_streamers')[0]['n'];status,body=req(f'/api/station/{a}/streamers',{'streamer_username':value,'streamer_password':'private-valid-password'},'streamer');after=rows('SELECT count(*) n FROM station_streamers')[0]['n'];check('streamer_'+name,status==expected and after==before+(name in ['valid','unicode']),{'status':status,'before':before,'after':after})
  status,body=req('/api/internal/relays',{'base_url':'https://relay.security.invalid','name':'Authorized','nowplaying':{}},'admin');check('relay_admin_allowed',status==200,{'status':status})
  status,body=req(f'/api/station/{a}/requests?page=999999',token='view');check('pagination_out_of_range_bounded',status==200,{'status':status})
  # Inspect downloads as raw bytes; no substituted application callback or response.
@@ -59,6 +59,13 @@ def execute(root,cache,run,env,vendor,f,php,request,rows,sql,listeners,restarted
  status,body=req('/api/admin/settings',{'filter_local_user_urls':False},'view','PUT');check('local_policy_requires_admin',status==403 and rows('SELECT filter_local_user_urls FROM settings')[0]['filter_local_user_urls'] is True,{'status':status})
  status,body=req('/api/admin/settings',{'filter_local_user_urls':False},'admin','PUT');check('local_policy_admin_can_configure',status==200 and rows('SELECT filter_local_user_urls FROM settings')[0]['filter_local_user_urls'] is False,{'status':status})
  req('/api/admin/settings',{'filter_local_user_urls':True},'admin','PUT')
+ public='http://127.0.0.1:'+os.environ['M6_PUBLIC_HTTP_PORT']
+ for name,path in [('sftp_event','/api/internal/sftp-event'),('sftp_auth','/api/internal/sftp-auth'),('engine',f'/api/internal/{a}/engine/feedback')]:
+  before=rows('SELECT count(*) n FROM song_history')[0]['n'];request_=urllib.request.Request(public+path,data=b'{}',headers={'Content-Type':'application/json','X-Engine-Api-Key':f['a']['key'],'X-Forwarded-Host':'localhost','IS_INTERNAL':'1'})
+  try:
+   with urllib.request.urlopen(request_,timeout=10) as result:status=result.status
+  except urllib.error.HTTPError as error:status=error.code
+  check('public_internal_boundary_'+name,status==403 and rows('SELECT count(*) n FROM song_history')[0]['n']==before,{'status':status})
  (run/'security-results.json').write_text(json.dumps(report,indent=2)+'\n')
  if os.environ.get('M6_REPRODUCE')=='1':assert any(not x['passed'] for x in report.values());print('REPRODUCED security boundary failures',flush=True)
  else:assert all(x['passed'] for x in report.values()),[k for k,v in report.items() if not v['passed']]
