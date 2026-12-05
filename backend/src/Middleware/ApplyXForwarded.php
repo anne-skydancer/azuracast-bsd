@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Middleware;
 
+use App\Environment;
 use App\Http\ServerRequest;
 use GuzzleHttp\Psr7\Uri;
 use InvalidArgumentException;
@@ -15,10 +16,14 @@ use Psr\Http\Server\RequestHandlerInterface;
  */
 final class ApplyXForwarded extends AbstractMiddleware
 {
+    public function __construct(private readonly Environment $environment)
+    {
+    }
+
     public function __invoke(ServerRequest $request, RequestHandlerInterface $handler): ResponseInterface
     {
         $peer = (string)($request->getServerParams()['REMOTE_ADDR'] ?? '');
-        $trusted = array_filter(array_map('trim', explode(',', (string)getenv('TRUSTED_PROXY_IPS'))));
+        $trusted = $this->environment->getTrustedProxyIps();
         if (!in_array($peer, $trusted, true) || !filter_var($peer, FILTER_VALIDATE_IP)) {
             return $handler->handle($request);
         }

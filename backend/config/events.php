@@ -48,7 +48,7 @@ return static function (CallableEventDispatcherInterface $dispatcher) {
             // Redirects and updates that should happen before system middleware.
             $app->add(new Middleware\Cache\SetDefaultCache());
             $app->add(new Middleware\RemoveSlashes());
-            $app->add(new Middleware\ApplyXForwarded());
+            $app->add(new Middleware\ApplyXForwarded($environment));
 
             // Add an error handler for most in-controller/task situations.
             $errorMiddleware = $app->addErrorMiddleware(

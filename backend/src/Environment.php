@@ -107,6 +107,15 @@ final class Environment
         return $this->data;
     }
 
+    /** @return list<string> */
+    public function getTrustedProxyIps(): array
+    {
+        return array_values(array_filter(array_map(
+            'trim',
+            explode(',', Types::string($this->data['TRUSTED_PROXY_IPS'] ?? ''))
+        )));
+    }
+
     public function getAppEnvironmentEnum(): ApplicationEnvironment
     {
         return $this->appEnv;
