@@ -11,6 +11,7 @@ use App\Radio\Configuration;
 use App\Traits\AvailableStaticallyTrait;
 use App\Utilities\File;
 use App\Utilities\Types;
+use Dotenv\Dotenv;
 use Exception;
 use GuzzleHttp\Psr7\Uri;
 use Psr\Http\Message\UriInterface;
@@ -25,10 +26,13 @@ final class Environment
     private readonly string $baseDir;
     private readonly string $backendDir;
     private readonly string $parentDir;
+    private readonly string $environmentFilePath;
+    private readonly string $environmentFileStatus;
+    private readonly bool $explicitEnvironmentFile;
     private readonly bool $isDocker;
     private readonly ApplicationEnvironment $appEnv;
 
-    /** @var array<string, string|int|bool|float> */
+    /** @var array<string, string|int|bool|float|null> */
     private readonly array $data;
 
     // Core settings values
@@ -37,6 +41,8 @@ final class Environment
 
     public const string TEMP_DIR = 'TEMP_DIR';
     public const string UPLOADS_DIR = 'UPLOADS_DIR';
+    public const string DATA_DIR = 'AZURACAST_DATA_DIR';
+    public const string ENV_FILE = 'AZURACAST_ENV_FILE';
 
     public const string IS_DOCKER = 'IS_DOCKER';
     public const string IS_CLI = 'IS_CLI';
@@ -82,24 +88,81 @@ final class Environment
     {
         $this->baseDir = dirname(__DIR__, 2);
         $this->backendDir = dirname(__DIR__);
-        $this->parentDir = dirname($this->baseDir);
-        $this->isDocker = file_exists($this->parentDir . '/.docker');
-
-        if (! $this->isDocker) {
-            try {
-                $azuracastEnvPath = AzuraCastEnvFile::buildPathFromBase($this->baseDir);
-                $azuracastEnv = AzuraCastEnvFile::fromEnvFile($azuracastEnvPath);
-                $this->data = array_merge($elements, $azuracastEnv->toArray());
-            } catch (Exception) {
-                $this->data = $elements;
-            }
-        } else {
-            $this->data = $elements;
+        $legacyParent = dirname($this->baseDir);
+        $this->isDocker = file_exists($legacyParent . '/.docker');
+        $selectedFile = trim(Types::string($elements[self::ENV_FILE] ?? null));
+        $this->explicitEnvironmentFile = $selectedFile !== '';
+        $this->environmentFilePath = $this->explicitEnvironmentFile
+            ? $selectedFile : AzuraCastEnvFile::buildPathFromBase($this->baseDir);
+        if (!str_starts_with($this->environmentFilePath, DIRECTORY_SEPARATOR)) {
+            throw new RuntimeException('The application configuration file must have an absolute path.');
         }
+
+        $data = $elements;
+        $status = 'not_used';
+        if (
+            $this->explicitEnvironmentFile || !$this->isDocker
+            || ($elements[self::APP_ENV] ?? null) === ApplicationEnvironment::Development->value
+        ) {
+            $status = 'missing';
+            if (is_file($this->environmentFilePath)) {
+                try {
+                    $contents = @file_get_contents($this->environmentFilePath);
+                    if ($contents === false) {
+                        throw new RuntimeException('The application configuration cannot be read.');
+                    }
+                    // Preserve explicit zero/empty values. Never load a second file selected by its contents.
+                    // The pinned parser can silently drop an unfinished final multiline value.
+                    // A unique final entry proves it consumed the complete input without replacing its grammar.
+                    $endMarker = '__AZURACAST_CONFIG_END_' . bin2hex(random_bytes(12));
+                    $parsed = Dotenv::parse($contents . "\n" . $endMarker . "=1\n");
+                    if (($parsed[$endMarker] ?? null) !== '1') {
+                        throw new RuntimeException('The application configuration is incomplete.');
+                    }
+                    unset($parsed[$endMarker], $parsed[self::ENV_FILE], $parsed[self::DATA_DIR]);
+                    $data = array_merge($elements, $parsed);
+                    $status = 'loaded';
+                } catch (Exception) {
+                    $status = 'invalid';
+                }
+            }
+        }
+        $this->environmentFileStatus = $status;
+        $parent = trim(Types::string($data[self::DATA_DIR] ?? null, $legacyParent));
+        $parent = $parent === '' ? $legacyParent : $parent;
+        if (!str_starts_with($parent, DIRECTORY_SEPARATOR)) {
+            throw new RuntimeException('The application data directory must have an absolute path.');
+        }
+        $this->parentDir = rtrim($parent, DIRECTORY_SEPARATOR) ?: DIRECTORY_SEPARATOR;
+        if (array_key_exists(self::DATA_DIR, $elements)) {
+            // Installed lifecycle ownership must survive a damaged application-owned file.
+            $data['SERVICE_STATE_DIR'] = $elements['SERVICE_STATE_DIR'] ?? $this->parentDir . '/service-state';
+        }
+        $this->data = $data;
 
         $this->appEnv = ApplicationEnvironment::tryFrom(
             Types::string($this->data[self::APP_ENV] ?? null, '', true)
         ) ?? ApplicationEnvironment::default();
+    }
+
+    public function getEnvironmentFilePath(): string
+    {
+        return $this->environmentFilePath;
+    }
+
+    public function getEnvironmentFileStatus(): string
+    {
+        return $this->environmentFileStatus;
+    }
+
+    /** Keep bare lifecycle stop/status available, but never start an app against fallback credentials. */
+    public function assertEnvironmentFileReady(): void
+    {
+        if ($this->explicitEnvironmentFile && $this->environmentFileStatus !== 'loaded') {
+            throw new RuntimeException(
+                'The selected application configuration is missing or invalid; complete local configuration before startup.'
+            );
+        }
     }
 
     public function toArray(): array

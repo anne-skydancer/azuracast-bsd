@@ -57,6 +57,7 @@ final class Application
 
     public function start(): array
     {
+        $this->environment->assertEnvironmentFileReady();
         $manager = $this->lifecycle->manager();
         $lock = fopen($this->environment->getNativeServiceDirectory() . '/application.lock', 'c+e');
         if ($lock === false || !flock($lock, LOCK_EX | LOCK_NB)) {

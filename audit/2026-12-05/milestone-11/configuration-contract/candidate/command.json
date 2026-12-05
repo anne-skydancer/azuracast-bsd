@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+    "/repos/azuracast-bsd/tests/NativeDistribution/environment.php",
+    "/home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/autoload.php",
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/configuration-qualified-20261205-1/package/usr/local/share/azuracast-bsd",
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/configuration-qualified-20261205-1",
+    "fixed",
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+    "/home/anne/.cache/azuracast-qualification/application/milestone10/bin/daemon-launch"
+  ],
+  "exit": 0,
+  "scope": "Private read-only staged source contract; no package construction or installed qualification."
+}

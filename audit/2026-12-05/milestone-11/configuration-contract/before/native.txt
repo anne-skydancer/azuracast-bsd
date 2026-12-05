@@ -1,0 +1,7 @@
+PASS staged_code_is_read_only
+FAIL external_config_selected
+FAIL data_root_is_separate_from_package_code
+FAIL factory_uses_same_selected_file
+FAIL zero_disables_mandatory_capability_listener
+FAIL explicit_empty_database_password_is_preserved
+FAIL legacy_zero_listener_setting_is_preserved

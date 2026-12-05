@@ -96,6 +96,7 @@ try {
         if (count($names) !== 1 || !in_array($names[0], ['postgresql', 'valkey'], true)) {
             throw new RuntimeException('Select one known dependency probe.');
         }
+        $environment->assertEnvironmentFileReady();
         if ($names[0] === 'postgresql') {
             $db = DriverManager::getConnection([
                 ...$environment->getDatabaseSettings(), 'driver' => 'pdo_pgsql', 'charset' => 'UTF8',
@@ -231,7 +232,12 @@ try {
     }
 } catch (Throwable $error) {
     $safeSource = str_starts_with($error->getFile(), $root . '/backend/src/Service/Native/')
-        || $error->getFile() === __FILE__;
+        || $error->getFile() === __FILE__
+        || ($error->getFile() === $root . '/backend/src/Environment.php' && in_array($error->getMessage(), [
+            'The selected application configuration is missing or invalid; complete local configuration before startup.',
+            'The application configuration file must have an absolute path.',
+            'The application data directory must have an absolute path.',
+        ], true));
     fwrite(STDERR, 'azuractl: ' . ($safeSource ? $error->getMessage() : 'Dependency or application operation failed (verify private configuration and logs).') . PHP_EOL);
     exit(1);
 }

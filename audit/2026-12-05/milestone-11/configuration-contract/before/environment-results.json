@@ -1,0 +1,33 @@
+{
+    "staged_code_is_read_only": {
+        "passed": true,
+        "detail": null
+    },
+    "external_config_selected": {
+        "passed": false,
+        "detail": null
+    },
+    "data_root_is_separate_from_package_code": {
+        "passed": false,
+        "detail": {
+            "parent": "/home/anne/.cache/azuracast-qualification/application/milestone11/layout-before-ewt04xey/package/usr/local/share",
+            "stations": "/home/anne/.cache/azuracast-qualification/application/milestone11/layout-before-ewt04xey/package/usr/local/share/stations"
+        }
+    },
+    "factory_uses_same_selected_file": {
+        "passed": false,
+        "detail": null
+    },
+    "zero_disables_mandatory_capability_listener": {
+        "passed": false,
+        "detail": null
+    },
+    "explicit_empty_database_password_is_preserved": {
+        "passed": false,
+        "detail": null
+    },
+    "legacy_zero_listener_setting_is_preserved": {
+        "passed": false,
+        "detail": null
+    }
+}

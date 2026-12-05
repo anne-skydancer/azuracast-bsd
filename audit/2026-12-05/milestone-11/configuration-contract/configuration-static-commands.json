@@ -1,0 +1,41 @@
+{
+  "phpcbf": {
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/bin/phpcbf",
+      "backend/src/Environment.php",
+      "backend/src/AppFactory.php",
+      "backend/src/Service/Native/Application.php",
+      "backend/bin/azuractl"
+    ],
+    "exit": 2
+  },
+  "phpcs": {
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/bin/phpcs",
+      "--no-colors",
+      "backend/src/Environment.php",
+      "backend/src/AppFactory.php",
+      "backend/src/Service/Native/Application.php",
+      "backend/bin/azuractl"
+    ],
+    "exit": 2
+  },
+  "phpstan": {
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/bin/phpstan",
+      "analyze",
+      "-c",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/phpstan.neon",
+      "--level=6",
+      "--no-progress",
+      "backend/src/Environment.php",
+      "backend/src/AppFactory.php",
+      "backend/src/Service/Native/Application.php",
+      "backend/bin/azuractl"
+    ],
+    "exit": 0
+  }
+}

@@ -1,0 +1,30 @@
+
+FILE: backend/src/Environment.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 1 WARNING AFFECTING 1 LINE
+----------------------------------------------------------------------
+ 163 | WARNING | Line exceeds 120 characters; contains 124 characters
+----------------------------------------------------------------------
+
+
+FILE: backend/src/Service/Native/Application.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 4 WARNINGS AFFECTING 4 LINES
+----------------------------------------------------------------------
+  77 | WARNING | Line exceeds 120 characters; contains 127 characters
+ 106 | WARNING | Line exceeds 120 characters; contains 125 characters
+ 108 | WARNING | Line exceeds 120 characters; contains 121 characters
+ 188 | WARNING | Line exceeds 120 characters; contains 121 characters
+----------------------------------------------------------------------
+
+
+FILE: backend/bin/azuractl
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 3 WARNINGS AFFECTING 3 LINES
+----------------------------------------------------------------------
+ 222 | WARNING | Line exceeds 120 characters; contains 121 characters
+ 237 | WARNING | Line exceeds 120 characters; contains 121 characters
+ 241 | WARNING | Line exceeds 120 characters; contains 170 characters
+----------------------------------------------------------------------
+
+Time: 266ms; Memory: 14MB

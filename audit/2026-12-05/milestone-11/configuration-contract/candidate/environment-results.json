@@ -1,0 +1,98 @@
+{
+    "staged_code_is_read_only": {
+        "passed": true,
+        "detail": null
+    },
+    "external_config_selected": {
+        "passed": true,
+        "detail": null
+    },
+    "data_root_is_separate_from_package_code": {
+        "passed": true,
+        "detail": {
+            "parent": "/home/anne/.cache/azuracast-qualification/application/milestone11/configuration-qualified-20261205-1/data",
+            "stations": "/home/anne/.cache/azuracast-qualification/application/milestone11/configuration-qualified-20261205-1/data/stations"
+        }
+    },
+    "factory_uses_same_selected_file": {
+        "passed": true,
+        "detail": null
+    },
+    "trusted_lifecycle_state_cannot_be_retargeted_by_file_contents": {
+        "passed": true,
+        "detail": null
+    },
+    "zero_disables_mandatory_capability_listener": {
+        "passed": true,
+        "detail": null
+    },
+    "explicit_empty_database_password_is_preserved": {
+        "passed": true,
+        "detail": null
+    },
+    "legacy_zero_listener_setting_is_preserved": {
+        "passed": true,
+        "detail": null
+    },
+    "valid_multiline_configuration_is_preserved": {
+        "passed": true,
+        "detail": null
+    },
+    "file_selector_cannot_be_retargeted_by_file_contents": {
+        "passed": true,
+        "detail": null
+    },
+    "legacy_defaults_remain_compatible": {
+        "passed": true,
+        "detail": null
+    },
+    "missing_configuration_status_is_explicit": {
+        "passed": true,
+        "detail": {
+            "status": "missing",
+            "path": "/home/anne/.cache/azuracast-qualification/application/milestone11/configuration-qualified-20261205-1/missing.env"
+        }
+    },
+    "missing_application_rejected_before_container_or_database": {
+        "passed": true,
+        "detail": null
+    },
+    "invalid_configuration_status_is_explicit": {
+        "passed": true,
+        "detail": {
+            "status": "invalid",
+            "path": "/home/anne/.cache/azuracast-qualification/application/milestone11/configuration-qualified-20261205-1/invalid.env"
+        }
+    },
+    "invalid_application_rejected_before_container_or_database": {
+        "passed": true,
+        "detail": null
+    },
+    "unreadable_configuration_status_is_explicit": {
+        "passed": true,
+        "detail": {
+            "status": "invalid",
+            "path": "/home/anne/.cache/azuracast-qualification/application/milestone11/configuration-qualified-20261205-1/unreadable.env"
+        }
+    },
+    "unreadable_application_rejected_before_container_or_database": {
+        "passed": true,
+        "detail": null
+    },
+    "invalid_configuration_start_rejected_before_dependency_probes": {
+        "passed": true,
+        "detail": null
+    },
+    "malformed_config_does_not_prevent_verified_owned_stop": {
+        "passed": true,
+        "detail": null
+    },
+    "malformed_config_still_allows_database_independent_status": {
+        "passed": true,
+        "detail": null
+    },
+    "relative_data_root_rejected": {
+        "passed": true,
+        "detail": null
+    }
+}
