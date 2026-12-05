@@ -33,7 +33,7 @@ pub struct PrepareConfig {
 
 /// The subset of annotation-derived metadata `feedback` (SPEC.md C.6) and
 /// jingle-mode suppression (C.7 #2) care about.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct TrackMetadata {
     pub title: Option<String>,
     pub artist: Option<String>,
@@ -109,6 +109,9 @@ impl TrackMetadata {
 /// be handed to the crossfade stage.
 #[derive(Debug, Clone)]
 pub struct PreparedTrack {
+    pub playback_id: String,
+    pub cue_in_frames: u64,
+    pub live_offset_frames: u64,
     pub decoded: DecodedTrack,
     pub metadata: TrackMetadata,
     /// SPEC.md C.7 #2: this track's metadata should not update
@@ -124,12 +127,7 @@ pub struct PreparedTrack {
     /// Overrides the station-default fade-out duration for the transition
     /// *out of* this track, from `autocue_fade_out`.
     pub fade_out_override: Option<f64>,
-    /// `autocue_start_next`, re-based to seconds from the (already-trimmed)
-    /// track start. Threaded through for a future lookahead scheduler to
-    /// consume; this phase's simpler structural lookahead (see
-    /// `pipeline.rs`'s module doc) does not yet act on it -- documented
-    /// follow-up, not a bug.
-    #[allow(dead_code)]
+    /// Optional enabled-crossfade handoff, in seconds from the cue-trimmed start.
     pub start_next: Option<f64>,
     /// New in Phase 4: `true` for chunks produced by the live-DJ harbor
     /// input (`harbor.rs`) rather than AutoDJ/queued media. Drives
@@ -167,6 +165,7 @@ pub fn prepare_track(
     let mut fade_in_override = None;
     let mut fade_out_override = None;
     let mut start_next = None;
+    let mut cue_in_frames = 0;
 
     if annotations.get_bool("azuracast_autocue") {
         let duration = decoded.duration_secs();
@@ -182,7 +181,8 @@ pub fn prepare_track(
 
         let start_frame = ((cue_in * sample_rate).round() as usize).min(decoded.frames());
         let end_frame = ((cue_out * sample_rate).round() as usize).min(decoded.frames());
-        if end_frame > start_frame {
+        cue_in_frames = start_frame as u64;
+        if end_frame >= start_frame {
             let start_sample = start_frame * channels;
             let end_sample = end_frame * channels;
             decoded.samples = decoded.samples[start_sample..end_sample].to_vec();
@@ -239,6 +239,9 @@ pub fn prepare_track(
     }
 
     PreparedTrack {
+        playback_id: String::new(),
+        live_offset_frames: 0,
+        cue_in_frames,
         metadata: TrackMetadata::from_annotations(annotations),
         jingle_mode: annotations.get_bool("jingle_mode"),
         is_error_file: false,
@@ -256,6 +259,9 @@ pub fn prepare_track(
 /// (`is_error_file="true"`).
 pub fn prepare_fallback_track(decoded: DecodedTrack) -> PreparedTrack {
     PreparedTrack {
+        playback_id: String::new(),
+        live_offset_frames: 0,
+        cue_in_frames: 0,
         decoded,
         metadata: TrackMetadata::default(),
         jingle_mode: false,
@@ -280,6 +286,9 @@ pub fn prepare_fallback_track(decoded: DecodedTrack) -> PreparedTrack {
 /// metadata (parsing that is explicitly deferred -- see `harbor.rs`).
 pub fn prepare_live_chunk(decoded: DecodedTrack) -> PreparedTrack {
     PreparedTrack {
+        playback_id: String::new(),
+        live_offset_frames: 0,
+        cue_in_frames: 0,
         decoded,
         metadata: TrackMetadata::default(),
         jingle_mode: false,
@@ -445,5 +454,62 @@ mod tests {
         };
         meta.apply_overrides(&HashMap::new());
         assert_eq!(meta.title, Some("Title".to_string()));
+    }
+}
+
+#[cfg(test)]
+mod m7_regressions {
+    use super::*;
+    #[test]
+    fn empty_cue_range_does_not_replay_untrimmed_audio() {
+        let annotations = crate::annotate::parse_annotated_uri(
+            r#"annotate:azuracast_autocue="true",autocue_cue_in="0.5",autocue_cue_out="0.5":media:x.wav"#,
+        );
+        let track = prepare_track(
+            DecodedTrack {
+                samples: vec![0.25; 44100 * 2],
+                sample_rate: 44100,
+                channels: 2,
+                replaygain_track_gain_db: None,
+            },
+            &annotations,
+            PrepareConfig {
+                replaygain_enabled: false,
+                loudness_target_lufs: None,
+            },
+        );
+        assert_eq!(track.decoded.frames(), 0);
+    }
+}
+
+#[cfg(test)]
+mod cue_timing_tests {
+    use super::*;
+    #[test]
+    fn cue_positions_are_half_open_rounded_pipeline_frames() {
+        let mut samples = vec![];
+        for i in 0..100 {
+            samples.extend([i as f32, i as f32]);
+        }
+        let a = crate::annotate::parse_annotated_uri(
+            r#"annotate:azuracast_autocue="true",autocue_cue_in="0.0002267573696",autocue_cue_out="0.001133786848":media:x.wav"#,
+        );
+        let t = prepare_track(
+            DecodedTrack {
+                samples,
+                sample_rate: 44100,
+                channels: 2,
+                replaygain_track_gain_db: None,
+            },
+            &a,
+            PrepareConfig {
+                replaygain_enabled: false,
+                loudness_target_lufs: None,
+            },
+        );
+        assert_eq!(t.cue_in_frames, 10);
+        assert_eq!(t.decoded.frames(), 40);
+        assert_eq!(t.decoded.samples[0], 10.0);
+        assert_eq!(t.decoded.samples[78], 49.0);
     }
 }

@@ -49,6 +49,38 @@ class NowPlaying
     )]
     public ?string $cache = null;
 
+    /** @var array<string, mixed>|null Versioned emitted-frame timeline, distinct from listener delivery. */
+    #[OA\Property(type: 'object', additionalProperties: true)]
+    public ?array $playback = null;
+
+    public function applyPlayback(?array $snapshot): void
+    {
+        $this->playback = $snapshot;
+        // Public structural timing does not publish suppressed or unconfirmed source metadata.
+        if ($this->playback !== null) {
+            foreach (['active', 'completed'] as $group) {
+                foreach ($this->playback[$group] as &$position) {
+                    unset($position['metadata']);
+                }
+                unset($position);
+            }
+        }
+        if (!$this->now_playing?->native_timeline) {
+            return;
+        }
+        $this->now_playing->playback = null;
+        if ($snapshot === null) {
+            return;
+        }
+        foreach ($snapshot['active'] as $position) {
+            if ($position['occurrence_id'] === $this->now_playing->engine_playback_id) {
+                $this->now_playing->playback = $position + [
+                    'sample_rate' => $snapshot['sample_rate'], 'observed_at_ms' => $snapshot['observed_at_ms'],
+                ];
+            }
+        }
+    }
+
     /**
      * Update any variable items in the feed.
      */

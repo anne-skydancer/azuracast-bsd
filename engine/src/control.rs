@@ -24,9 +24,11 @@ use std::sync::Mutex;
 /// reads/consumes).
 #[derive(Debug, Default)]
 pub struct ControlSignals {
+    pub playback: Mutex<crate::timeline::Snapshot>,
     receipts: Mutex<VecDeque<(u64, &'static str, bool)>>,
     next_id: std::sync::atomic::AtomicU64,
     skip_requested: AtomicBool,
+    stopping: AtomicBool,
     metadata_override: Mutex<HashMap<String, String>>,
 }
 
@@ -38,6 +40,13 @@ impl ControlSignals {
     /// Called from the `/skip` axum handler. Fire-and-forget: flips a flag
     /// for the pipeline loop to notice on its next iteration; does not wait
     /// for the pipeline to actually act on it.
+    pub fn request_stop(&self) {
+        self.stopping.store(true, Ordering::SeqCst);
+    }
+    pub fn stopping(&self) -> bool {
+        self.stopping.load(Ordering::SeqCst)
+    }
+
     pub fn request_skip(&self) {
         self.skip_requested.store(true, Ordering::SeqCst);
     }

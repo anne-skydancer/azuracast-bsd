@@ -26,6 +26,12 @@ class SongHistory
     )]
     public int $played_at = 0;
 
+    #[OA\Property]
+    public bool $native_timeline = false;
+
+    #[OA\Property]
+    public ?string $engine_playback_id = null;
+
     #[OA\Property(
         description: 'Duration of the song in seconds',
         example: 180

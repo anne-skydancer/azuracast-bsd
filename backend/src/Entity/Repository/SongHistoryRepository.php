@@ -104,7 +104,10 @@ final class SongHistoryRepository extends AbstractStationBasedRepository
 
         if (null !== $previousCurrentSong) {
             // Wrapping up processing on the previous SongHistory item (if present).
-            $previousCurrentSong->playbackEnded();
+            // Native overlap completion is reported from emitted source frames, not the next title change.
+            if ($previousCurrentSong->engine_playback_id === null) {
+                $previousCurrentSong->playbackEnded();
+            }
 
             $previousCurrentSong->unique_listeners = $this->listenerRepository->getUniqueListeners(
                 $station,

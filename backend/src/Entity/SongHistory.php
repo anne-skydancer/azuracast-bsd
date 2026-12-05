@@ -12,6 +12,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[
     ORM\Entity,
     ORM\Table(name: 'song_history'),
+    ORM\UniqueConstraint(name: 'uniq_history_engine_playback', columns: ['station_id', 'engine_playback_id']),
     ORM\Index(name: 'song_history_idx_is_visible', columns: ['is_visible']),
     ORM\Index(name: 'song_history_idx_timestamp_start', columns: ['timestamp_start']),
     ORM\Index(name: 'song_history_idx_timestamp_end', columns: ['timestamp_end']),
@@ -82,6 +83,13 @@ final class SongHistory implements
 
     #[ORM\Column(type: 'datetime_immutable', precision: 6)]
     public readonly DateTimeImmutable $timestamp_start;
+
+    #[ORM\Column(length: 200, nullable: true)]
+    public ?string $engine_playback_id = null;
+
+    /** @var array<string, mixed>|null */
+    #[ORM\Column(type: 'json', nullable: true)]
+    public ?array $engine_playback = null;
 
     #[ORM\Column(type: 'float', nullable: true)]
     public ?float $duration = null;

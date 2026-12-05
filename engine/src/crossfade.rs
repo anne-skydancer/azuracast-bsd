@@ -34,9 +34,7 @@ pub enum CrossfadeMode {
     Smart,
     /// `cross.simple` -- plain unconditional crossfade, no dB analysis.
     Normal,
-    /// Crossfade disabled station-wide. Per SPEC.md C.5 point 3, this is
-    /// *not* a hard cut: `default_fade`-duration fade-in/fade-out `add()`
-    /// mixing still happens, just without any dB-aware branch selection.
+    /// Station-wide gapless sequential playback without fades or overlap.
     Disabled,
 }
 
@@ -185,91 +183,124 @@ pub fn measure_loudness_dbfs(samples: &[f32], channels: u32, sample_rate: u32) -
 /// of the two ends, the mix simply continues with whichever one is longer,
 /// unfaded, for the remainder (except the `HardSequentialCut`/disabled
 /// "to-live"-style branches, which concatenate instead of overlapping).
+#[derive(Debug)]
+pub struct Transition {
+    pub samples: Vec<f32>,
+    pub incoming_offset: usize,
+    pub outgoing_end: usize,
+    pub incoming_frames: usize,
+    pub incoming_gain_skip: usize,
+}
+
 pub fn mix_transition(
     old_tail: &[f32],
     new_head: &[f32],
     sample_rate: u32,
     params: &CrossfadeParams,
 ) -> Vec<f32> {
+    transition(old_tail, new_head, sample_rate, params).samples
+}
+
+pub fn transition(
+    old_tail: &[f32],
+    new_head: &[f32],
+    sample_rate: u32,
+    params: &CrossfadeParams,
+) -> Transition {
+    transition_at(old_tail, new_head, sample_rate, params, None)
+}
+
+/// Explicit autocue handoff overrides the automatic overlap placement.
+pub fn transition_at(
+    old_tail: &[f32],
+    new_head: &[f32],
+    sample_rate: u32,
+    params: &CrossfadeParams,
+    incoming_at: Option<usize>,
+) -> Transition {
     let channels = PIPELINE_CHANNELS as usize;
-
-    if params.to_live {
-        return to_live_transition(
-            old_tail,
-            new_head,
-            channels,
-            sample_rate,
-            params.fade_out_secs,
-            params.fade_in_secs,
-        );
-    }
-
-    match params.mode {
-        CrossfadeMode::Disabled => mix_add_fade(
-            old_tail,
-            new_head,
-            channels,
-            sample_rate,
+    let old_frames = old_tail.len() / channels;
+    let new_frames = new_head.len() / channels;
+    let (out_fade, in_fade, curve, sequential, hard_in) = if params.to_live {
+        (
             params.fade_out_secs,
             params.fade_in_secs,
             FadeCurve::Linear,
-        ),
-        CrossfadeMode::Normal => mix_add_fade(
-            old_tail,
-            new_head,
-            channels,
-            sample_rate,
-            params.fade_out_secs,
-            params.fade_in_secs,
-            FadeCurve::Linear,
-        ),
-        CrossfadeMode::Smart => {
-            let a_db = measure_loudness_dbfs(old_tail, channels as u32, sample_rate);
-            let b_db = measure_loudness_dbfs(new_head, channels as u32, sample_rate);
-            let branch = select_smart_branch(a_db, b_db, &params.thresholds);
-            tracing::info!(
-                "crossfade: a_db={a_db:.2} b_db={b_db:.2} branch={branch:?}"
-            );
-            match branch {
-                SmartBranch::FullCrossfade => mix_add_fade(
-                    old_tail,
-                    new_head,
-                    channels,
-                    sample_rate,
-                    params.fade_out_secs,
-                    params.fade_in_secs,
-                    FadeCurve::Sine,
-                ),
-                SmartBranch::FadeOutOnly => mix_add_fade(
-                    old_tail,
-                    new_head,
-                    channels,
-                    sample_rate,
-                    params.fade_out_secs,
-                    0.0,
-                    FadeCurve::Sine,
-                ),
-                SmartBranch::FadeInOnly => mix_add_fade(
-                    old_tail,
-                    new_head,
-                    channels,
-                    sample_rate,
-                    0.0,
-                    params.fade_in_secs,
-                    FadeCurve::Sine,
-                ),
-                SmartBranch::HardCutIn => mix_add_fade(
-                    old_tail,
-                    new_head,
-                    channels,
-                    sample_rate,
-                    0.0,
-                    0.0,
-                    FadeCurve::Sine,
-                ),
-                SmartBranch::HardSequentialCut => sequence(old_tail, new_head),
+            true,
+            false,
+        )
+    } else {
+        match params.mode {
+            CrossfadeMode::Disabled => (0.0, 0.0, FadeCurve::Linear, true, false),
+            CrossfadeMode::Normal => (
+                params.fade_out_secs,
+                params.fade_in_secs,
+                FadeCurve::Linear,
+                false,
+                false,
+            ),
+            CrossfadeMode::Smart => {
+                let branch = select_smart_branch(
+                    measure_loudness_dbfs(old_tail, channels as u32, sample_rate),
+                    measure_loudness_dbfs(new_head, channels as u32, sample_rate),
+                    &params.thresholds,
+                );
+                match branch {
+                    SmartBranch::FullCrossfade => (
+                        params.fade_out_secs,
+                        params.fade_in_secs,
+                        FadeCurve::Sine,
+                        false,
+                        false,
+                    ),
+                    SmartBranch::FadeOutOnly => {
+                        (params.fade_out_secs, 0.0, FadeCurve::Sine, false, false)
+                    }
+                    SmartBranch::FadeInOnly => {
+                        (0.0, params.fade_in_secs, FadeCurve::Sine, false, false)
+                    }
+                    SmartBranch::HardCutIn => (0.0, 0.0, FadeCurve::Sine, false, true),
+                    SmartBranch::HardSequentialCut => (0.0, 0.0, FadeCurve::Sine, true, false),
+                }
             }
         }
+    };
+    let mut overlap = if sequential {
+        0
+    } else if hard_in {
+        old_frames.min(new_frames)
+    } else {
+        ((out_fade.max(in_fade).max(0.0) * sample_rate as f64).round() as usize)
+            .min(old_frames)
+            .min(new_frames)
+    };
+    if let Some(at) = incoming_at {
+        overlap = old_frames.saturating_sub(at.min(old_frames));
+    }
+    let offset = old_frames - overlap;
+    let samples = if params.to_live {
+        to_live_transition(old_tail, new_head, channels, sample_rate, out_fade, in_fade)
+    } else if overlap == 0 {
+        sequence(old_tail, new_head)
+    } else {
+        let mut out = old_tail[..offset * channels].to_vec();
+        out.extend(mix_add_fade(
+            &old_tail[offset * channels..],
+            new_head,
+            channels,
+            sample_rate,
+            out_fade,
+            in_fade,
+            curve,
+        ));
+        out
+    };
+    Transition {
+        samples,
+        incoming_offset: offset,
+        outgoing_end: old_frames,
+        incoming_frames: new_frames,
+        incoming_gain_skip: usize::from(in_fade > 0.0 && new_frames > 0),
     }
 }
 
@@ -351,10 +382,22 @@ fn to_live_transition(
     fade_in_secs: f64,
 ) -> Vec<f32> {
     let mut old = old_tail.to_vec();
-    apply_fade_out_in_place(&mut old, channels, sample_rate, fade_out_secs, FadeCurve::Linear);
+    apply_fade_out_in_place(
+        &mut old,
+        channels,
+        sample_rate,
+        fade_out_secs,
+        FadeCurve::Linear,
+    );
 
     let mut new = new_head.to_vec();
-    apply_fade_in_in_place(&mut new, channels, sample_rate, fade_in_secs, FadeCurve::Linear);
+    apply_fade_in_in_place(
+        &mut new,
+        channels,
+        sample_rate,
+        fade_in_secs,
+        FadeCurve::Linear,
+    );
 
     let mut out = Vec::with_capacity(old.len() + new.len());
     out.extend_from_slice(&old);
@@ -401,11 +444,11 @@ fn apply_fade_in_in_place(
     curve: FadeCurve,
 ) {
     let frames = samples.len() / channels;
-    let fade_frames = ((fade_secs * sample_rate as f64).round() as usize).min(frames);
+    let fade_frames = (fade_secs.max(0.0) * sample_rate as f64).round() as usize;
     if fade_frames == 0 {
         return;
     }
-    for f in 0..fade_frames {
+    for f in 0..fade_frames.min(frames) {
         let t = f as f64 / fade_frames as f64;
         let gain = curve.gain_in(t);
         for c in 0..channels {
@@ -520,7 +563,10 @@ mod tests {
         // fade-out window) and ends near 0.0 (last frame before the cut).
         assert!((out[0] - 1.0).abs() < 1e-6, "old tail should start unfaded");
         let last_old_frame = 3 * channels;
-        assert!(out[last_old_frame] < 0.3, "old tail should be nearly silent by its end");
+        assert!(
+            out[last_old_frame] < 0.3,
+            "old tail should be nearly silent by its end"
+        );
 
         // New side: fade-in starts near 0.0 and ends at gain 1.0.
         let new_start = old_tail.len();
@@ -530,5 +576,134 @@ mod tests {
             (out[last_new_frame] - 1.0).abs() < 0.3,
             "new head should approach full volume by its end"
         );
+    }
+}
+
+#[cfg(test)]
+mod m7_regressions {
+    use super::*;
+    #[test]
+    fn disabled_transition_preserves_both_tracks_without_overlap() {
+        let old = vec![0.1; 4410 * 2];
+        let new = vec![0.2; 4410 * 2];
+        let params = CrossfadeParams {
+            mode: CrossfadeMode::Disabled,
+            fade_in_secs: 0.0,
+            fade_out_secs: 0.0,
+            thresholds: CrossfadeThresholds::default(),
+            to_live: false,
+        };
+        let mixed = mix_transition(&old, &new, 44100, &params);
+        assert_eq!(mixed.len(), old.len() + new.len());
+        assert_eq!(&mixed[..old.len()], old.as_slice());
+        assert_eq!(&mixed[old.len()..], new.as_slice());
+    }
+}
+
+#[cfg(test)]
+mod transition_timing_tests {
+    use super::*;
+    #[test]
+    fn analysis_window_does_not_become_unconfigured_overlap() {
+        let p = CrossfadeParams {
+            mode: CrossfadeMode::Normal,
+            fade_in_secs: 1.0,
+            fade_out_secs: 1.0,
+            thresholds: CrossfadeThresholds::default(),
+            to_live: false,
+        };
+        let a = vec![0.125; 3 * 100 * 2];
+        let b = vec![0.375; 3 * 100 * 2];
+        let t = transition(&a, &b, 100, &p);
+        assert_eq!(t.incoming_offset, 200);
+        assert_eq!(t.outgoing_end, 300);
+        assert_eq!(t.incoming_gain_skip, 1);
+        assert_eq!(t.samples.len() / 2, 500);
+        assert_eq!(&t.samples[..400], &a[..400]);
+        assert!((t.samples[402] - (0.125 * 0.99 + 0.375 * 0.01)).abs() < 1e-6);
+    }
+    #[test]
+    fn zero_fade_normal_and_disabled_are_gapless_sequences() {
+        for mode in [CrossfadeMode::Normal, CrossfadeMode::Disabled] {
+            let p = CrossfadeParams {
+                mode,
+                fade_in_secs: 0.0,
+                fade_out_secs: 0.0,
+                thresholds: CrossfadeThresholds::default(),
+                to_live: false,
+            };
+            let t = transition(&vec![0.1; 17 * 2], &vec![0.2; 11 * 2], 44100, &p);
+            assert_eq!(t.incoming_offset, 17);
+            assert_eq!(t.samples.len(), 28 * 2);
+        }
+    }
+}
+
+#[cfg(test)]
+mod live_timing_tests {
+    use super::*;
+    #[test]
+    fn partial_live_chunk_does_not_compress_a_one_second_fade() {
+        let p = CrossfadeParams {
+            mode: CrossfadeMode::Normal,
+            fade_in_secs: 1.0,
+            fade_out_secs: 0.0,
+            thresholds: CrossfadeThresholds::default(),
+            to_live: true,
+        };
+        let m = mix_transition(&[], &vec![1.0; 4410 * 2], 44100, &p);
+        assert!(
+            (m[2205 * 2] - 0.05).abs() < 1e-6,
+            "fade must span source time, not one decoder packet"
+        );
+    }
+}
+
+/// Continue the to-live fade on subsequent decoder chunks using source frames.
+pub fn continue_live_fade(samples: &mut [f32], offset: u64, fade_secs: f64) {
+    let total = (fade_secs.max(0.0) * 44100.0).round() as u64;
+    if total == 0 {
+        return;
+    }
+    for (i, frame) in samples.chunks_exact_mut(2).enumerate() {
+        let gain = ((offset + i as u64) as f64 / total as f64).min(1.0) as f32;
+        for sample in frame {
+            *sample *= gain;
+        }
+    }
+}
+#[cfg(test)]
+mod continued_live_tests {
+    use super::*;
+    #[test]
+    fn one_second_fade_is_independent_of_live_packet_boundaries() {
+        let mut all = vec![1.0; 44100 * 2];
+        continue_live_fade(&mut all, 0, 1.0);
+        let mut chunks = vec![1.0; 44100 * 2];
+        for (i, chunk) in chunks.chunks_mut(8820).enumerate() {
+            continue_live_fade(chunk, (i * 4410) as u64, 1.0);
+        }
+        assert_eq!(all, chunks);
+        assert!((chunks[22050 * 2] - 0.5).abs() < 1e-6);
+    }
+}
+
+#[cfg(test)]
+mod autocue_tests {
+    use super::*;
+    #[test]
+    fn explicit_handoff_uses_the_cue_frame_not_the_analysis_window() {
+        let p = CrossfadeParams {
+            mode: CrossfadeMode::Normal,
+            fade_in_secs: 0.1,
+            fade_out_secs: 0.1,
+            thresholds: CrossfadeThresholds::default(),
+            to_live: false,
+        };
+        let m = transition_at(&vec![0.25; 100 * 2], &vec![0.5; 200 * 2], 100, &p, Some(0));
+        assert_eq!(m.incoming_offset, 0);
+        assert_eq!(m.outgoing_end, 100);
+        assert_eq!(m.samples.len() / 2, 200);
+        assert!(m.samples[2] > 0.25);
     }
 }

@@ -15,10 +15,12 @@ use App\Entity\Repository\SongHistoryRepository;
 use App\Entity\Repository\StationQueueRepository;
 use App\Entity\Repository\StationStreamerBroadcastRepository;
 use App\Entity\Song;
+use App\Entity\SongHistory;
 use App\Entity\Station;
 use App\Entity\StationQueue;
 use App\Http\Router;
 use App\Radio\Adapters;
+use App\Radio\Backend\StreamEngine;
 use App\Radio\Enums\BackendAdapters;
 use Exception;
 use GuzzleHttp\Psr7\Uri;
@@ -42,6 +44,31 @@ final class NowPlayingApiGenerator
         private readonly Router $router,
         private readonly NowPlayingCache $nowPlayingCache
     ) {
+    }
+
+    /** Align a sampled engine occurrence with committed history before publishing its position. */
+    public function applyEnginePlayback(Station $station, NowPlaying $np, ?array $snapshot): void
+    {
+        if ($snapshot !== null) {
+            foreach (array_reverse($snapshot['active']) as $position) {
+                if ($position['occurrence_id'] === $np->now_playing?->engine_playback_id) {
+                    break;
+                }
+                $history = $this->historyRepo->getRepository()->findOneBy([
+                    'station' => $station, 'engine_playback_id' => $position['occurrence_id'],
+                ]);
+                if ($history instanceof SongHistory && $history->is_visible) {
+                    $np->now_playing = $this->songHistoryApiGenerator->__invoke(
+                        record: $history,
+                        allowRemoteArt: true,
+                        isNowPlaying: true,
+                        objectToPopulate: new CurrentSong()
+                    );
+                    break;
+                }
+            }
+        }
+        $np->applyPlayback($snapshot);
     }
 
     public function __invoke(
@@ -113,6 +140,10 @@ final class NowPlayingApiGenerator
         );
 
         $np->now_playing = $apiCurrentSong;
+        $engine = $this->adapters->getBackendAdapter($station);
+        if ($engine instanceof StreamEngine) {
+            $this->applyEnginePlayback($station, $np, $engine->getPlayback($station));
+        }
 
         $np->song_history = $this->songHistoryApiGenerator->fromArray(
             $history,

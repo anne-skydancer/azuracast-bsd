@@ -58,6 +58,8 @@ pub struct DjAuthResponse {
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct FeedbackPayload {
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub playback: Option<crate::timeline::PlaybackEvent>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub song_id: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub media_id: Option<String>,
@@ -252,6 +254,10 @@ impl CallbackClient {
     /// D.5 `feedback` — fire-and-forget from the `.liq` caller's
     /// perspective (it discards the result); this client still surfaces
     /// errors so the engine can log them.
+    pub fn instance_id(&self) -> &str {
+        &self.instance
+    }
+
     pub fn feedback_event(&self, sequence: u64, payload: FeedbackPayload) -> PendingFeedback {
         let nonce = self.instance.rsplit('.').next().unwrap();
         PendingFeedback {

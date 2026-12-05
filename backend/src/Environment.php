@@ -217,14 +217,11 @@ final class Environment
      */
     public function getUploadsDirectory(): string
     {
-        return Types::string(
-            $this->data[self::UPLOADS_DIR] ?? null,
-            File::getFirstExistingDirectory([
+        return Types::stringOrNull($this->data[self::UPLOADS_DIR] ?? null, true)
+            ?? File::getFirstExistingDirectory([
                 $this->getParentDirectory() . '/storage/uploads',
                 $this->getParentDirectory() . '/uploads',
-            ]),
-            true
-        );
+            ]);
     }
 
     /**

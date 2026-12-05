@@ -100,6 +100,74 @@ final class FeedbackCommand extends AbstractCommand
                     throw new RuntimeException('Feedback engine instance has been superseded.');
                 }
             }
+            $playback = $payload['playback'] ?? null;
+            if ($playback !== null) {
+                if (
+                    $issued === null || !is_array($playback) || ($playback['version'] ?? null) !== 1
+                    || ($playback['sample_rate'] ?? null) !== 44100
+                    || !is_string($playback['occurrence_id'] ?? null)
+                    || !str_starts_with($playback['occurrence_id'], $instance . ':')
+                    || !in_array(
+                        $playback['kind'] ?? '',
+                        ['started', 'completed', 'interrupted', 'resumed', 'metadata'],
+                        true
+                    )
+                ) {
+                    throw new RuntimeException('Invalid native playback timeline.');
+                }
+                foreach (['output_frame', 'position_frames', 'cue_in_frames', 'observed_at_ms'] as $field) {
+                    if (!is_int($playback[$field] ?? null) || $playback[$field] < 0) {
+                        throw new RuntimeException('Invalid native playback frame accounting.');
+                    }
+                }
+                if (
+                    !is_null($playback['duration_frames'] ?? null)
+                    && (!is_int($playback['duration_frames']) || $playback['duration_frames'] < 0)
+                ) {
+                    throw new RuntimeException('Invalid native playback duration.');
+                }
+                if (
+                    $playback['observed_at_ms'] > $now + EngineProtocol::FUTURE_SKEW_MS
+                    || ($playback['duration_frames'] !== null
+                        && $playback['position_frames'] > $playback['duration_frames'])
+                ) {
+                    throw new RuntimeException('Playback position or observation time is outside its domain.');
+                }
+                $playback['metadata'] = [
+                    'title' => $payload['title'] ?? null, 'artist' => $payload['artist'] ?? null,
+                ];
+                if ($playback['kind'] !== 'started') {
+                    $history = $this->em->getRepository(SongHistory::class)->findOneBy([
+                        'station' => $station, 'engine_playback_id' => $playback['occurrence_id'],
+                    ]);
+                    if (!$history instanceof SongHistory) {
+                        throw new RuntimeException('Playback commencement has not been committed.');
+                    }
+                    if (
+                        (isset($payload['media_id']) && (int)$payload['media_id'] !== $history->media?->id)
+                        || (isset($payload['playlist_id']) && (int)$payload['playlist_id'] !== $history->playlist?->id)
+                    ) {
+                        throw new RuntimeException('Playback identifiers do not match persisted occurrence.');
+                    }
+                    $playback['start'] = $history->engine_playback['start'] ?? $history->engine_playback;
+                    unset($playback['start']['start']);
+                    $history->engine_playback = $playback;
+                    if (in_array($playback['kind'], ['completed', 'interrupted'], true)) {
+                        $history->timestamp_end = CarbonImmutable::createFromTimestampMs(
+                            $playback['observed_at_ms'],
+                            'UTC'
+                        );
+                        $history->duration = $playback['position_frames'] / $playback['sample_rate'];
+                    } elseif ($playback['kind'] === 'resumed') {
+                        $history->timestamp_end = null;
+                    }
+                    $this->em->persist($history);
+                    $receipt = new EngineFeedbackReceipt($station, $eventId, $hash, $history);
+                    $receipt->expires_at_ms = $issued + EngineProtocol::RETRY_LIFETIME_MS;
+                    $this->em->persist($receipt);
+                    return;
+                }
+            }
             // Normalize the engine's stringly-typed key/value payload into proper JSON types.
             $payload = array_map(
                 fn($dataVal) => match (true) {
@@ -133,7 +201,16 @@ final class FeedbackCommand extends AbstractCommand
             $started = $issued !== null
                 ? CarbonImmutable::createFromTimestampMs(min($issued, $now), 'UTC')
                 : null;
+            if ($playback !== null) {
+                $started = CarbonImmutable::createFromTimestampMs($playback['observed_at_ms'], 'UTC');
+            }
             $historyRow = $this->getSongHistory($station, $payload, $started, $issued !== null);
+            if ($playback !== null) {
+                $historyRow->engine_playback_id = $playback['occurrence_id'];
+                $historyRow->engine_playback = $playback;
+                $historyRow->duration = $playback['duration_frames'] === null
+                    ? null : $playback['duration_frames'] / 44100;
+            }
             $this->em->persist($historyRow);
             if (
                 $station->current_song === null

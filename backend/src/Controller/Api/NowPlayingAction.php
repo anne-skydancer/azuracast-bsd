@@ -8,10 +8,13 @@ use App\Cache\NowPlayingCache;
 use App\Controller\SingleActionInterface;
 use App\Entity\Api\Error;
 use App\Entity\Api\NowPlaying\NowPlaying;
+use App\Entity\ApiGenerator\NowPlayingApiGenerator;
 use App\Exception\Http\InvalidRequestAttribute;
 use App\Http\Response;
 use App\Http\ServerRequest;
 use App\OpenApi;
+use App\Radio\Adapters;
+use App\Radio\Backend\StreamEngine;
 use Exception;
 use OpenApi\Attributes as OA;
 use Psr\Http\Message\ResponseInterface;
@@ -53,7 +56,9 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class NowPlayingAction implements SingleActionInterface
 {
     public function __construct(
-        private NowPlayingCache $nowPlayingCache
+        private NowPlayingCache $nowPlayingCache,
+        private Adapters $adapters,
+        private NowPlayingApiGenerator $apiGenerator
     ) {
     }
 
@@ -81,6 +86,10 @@ final readonly class NowPlayingAction implements SingleActionInterface
             }
 
             if ($np instanceof NowPlaying && $accessAllowed) {
+                $engine = $this->adapters->getBackendAdapter($station);
+                if ($engine instanceof StreamEngine) {
+                    $this->apiGenerator->applyEnginePlayback($station, $np, $engine->getPlayback($station));
+                }
                 $np->update();
 
                 return $response->withJson($np);

@@ -18,6 +18,7 @@ mod prepare;
 mod queue;
 mod server;
 mod task;
+mod timeline;
 
 use std::io::Read;
 use std::sync::Arc;
@@ -328,6 +329,10 @@ async fn run(cfg: EngineConfig) -> i32 {
     live.close_receiver().await;
     server_task.abort();
     harbor_task.abort();
+    control.request_stop();
+    if !pipeline_task.is_finished() {
+        let _ = tokio::time::timeout(std::time::Duration::from_secs(2), &mut pipeline_task).await;
+    }
     pipeline_task.abort();
     // Aborting pending tasks drops their owned resources. Finished handles
     // may already have been consumed by select, so do not poll them again.

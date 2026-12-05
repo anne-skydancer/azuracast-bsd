@@ -9,6 +9,7 @@ use App\Entity\Api\NowPlaying\SongHistory;
 use App\Entity\SongHistory as SongHistoryEntity;
 use App\Entity\StationPlaylist;
 use App\Entity\StationStreamer;
+use App\Radio\Enums\BackendAdapters;
 use Carbon\CarbonImmutable;
 use Psr\Http\Message\UriInterface;
 
@@ -34,11 +35,14 @@ final readonly class SongHistoryApiGenerator
         $response = $objectToPopulate ?? new SongHistory();
         $response->sh_id = $record->id;
 
+        $response->native_timeline = $record->engine_playback_id !== null
+            || $record->station->backend_type === BackendAdapters::StreamEngine;
+        $response->engine_playback_id = $record->engine_playback_id;
         $response->played_at = CarbonImmutable::instance($record->timestamp_start)
-            ->addSeconds(SongHistoryEntity::PLAYBACK_DELAY_SECONDS)
+            ->addSeconds($response->native_timeline ? 0 : SongHistoryEntity::PLAYBACK_DELAY_SECONDS)
             ->getTimestamp();
 
-        $response->duration = (int)$record->duration;
+        $response->duration = $response->native_timeline ? (int)ceil($record->duration ?? 0) : (int)$record->duration;
         $response->is_request = ($record->request !== null);
         if ($record->playlist instanceof StationPlaylist) {
             $response->playlist = $record->playlist->name;

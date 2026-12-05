@@ -778,6 +778,8 @@ export interface ApiNotification {
 }
 
 export type ApiNowPlayingCurrentSong = ApiNowPlayingSongHistory & {
+    playback?: { position_frames: number; duration_frames: number | null; sample_rate: number; observed_at_ms: number } | null;
+    timing_available?: boolean;
     /**
      * Elapsed time of the song's playback since it started.
      * @example 25
@@ -848,6 +850,8 @@ export interface ApiNowPlaying {
 }
 
 export interface ApiNowPlayingSongHistory {
+    native_timeline?: boolean;
+    engine_playback_id?: string | null;
     /** Song history unique identifier */
     sh_id: number;
     /**

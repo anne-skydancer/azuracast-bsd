@@ -135,7 +135,7 @@ export default function useNowPlaying(props: MaybeRef<ApiNowPlayingVueProps>) {
                         currentTime.value = jsonData.current_time;
                     }
 
-                    if (npTimestamp.value === 0) {
+                    if (npTimestamp.value === 0 || jsonData.np.now_playing?.native_timeline) {
                         setNowPlaying(jsonData.np);
                     } else {
                         // SSE events often dispatch *too quickly* relative to the delays involved in
@@ -247,6 +247,10 @@ export default function useNowPlaying(props: MaybeRef<ApiNowPlayingVueProps>) {
 
             useIntervalFn(
                 () => {
+                    if (np.value?.now_playing?.native_timeline) {
+                        currentTrackElapsed.value = np.value.now_playing.elapsed ?? 0;
+                        return;
+                    }
                     const currentTrackPlayedAt =
                         np.value?.now_playing?.played_at ?? 0;
                     let elapsed = currentTime.value - currentTrackPlayedAt;
@@ -300,6 +304,9 @@ export default function useNowPlaying(props: MaybeRef<ApiNowPlayingVueProps>) {
     });
 
     const currentTrackElapsedDisplay = computed(() => {
+        if (np.value?.now_playing?.native_timeline && !np.value.now_playing.timing_available) {
+            return '--:--';
+        }
         if (!currentTrackDuration.value) {
             return null;
         }

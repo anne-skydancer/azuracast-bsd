@@ -35,12 +35,11 @@ use Throwable;
  */
 final class StreamEngine extends AbstractLocalAdapter implements BackendInterface
 {
-    /** Matches the preserved native engine's crossfade::DEFAULT_CROSS_SECONDS. */
-    private const float MINIMUM_TRANSITION_WINDOW_SECONDS = 3.0;
-
     public static function getTransitionWindowSeconds(Station $station): float
     {
-        return max(self::MINIMUM_TRANSITION_WINDOW_SECONDS, $station->backend_config->crossfade);
+        // This is an expected overlap for scheduling, not the engine's analysis/lookahead window.
+        $config = $station->backend_config;
+        return $config->crossfade_type === 'none' ? 0.0 : max(0.0, $config->crossfade);
     }
 
     private const string AUTH_HEADER = 'X-Engine-Api-Key';
@@ -520,6 +519,25 @@ final class StreamEngine extends AbstractLocalAdapter implements BackendInterfac
     }
 
     /** Process liveness and control readiness are separate from audible output. */
+    /** @return array<string, mixed>|null */
+    public function getPlayback(Station $station): ?array
+    {
+        try {
+            $uri = $this->environment->getLocalUri()->withPort($this->getHttpApiPort($station))
+                ->withPath('/playback');
+            $response = $this->httpClient->request('GET', $uri, [
+                'headers' => [self::AUTH_HEADER => $station->adapter_api_key],
+                'connect_timeout' => 0.25, 'timeout' => 0.5,
+            ]);
+            $snapshot = json_decode((string)$response->getBody(), true);
+            return is_array($snapshot) && ($snapshot['version'] ?? null) === 1
+                && ($snapshot['sample_rate'] ?? null) === 44100 && is_array($snapshot['active'] ?? null)
+                ? $snapshot : null;
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
     public function isReady(Station $station): bool
     {
         try {

@@ -83,7 +83,17 @@ impl FeedbackStore {
                 return Err("feedback outbox exceeds admission bound".into());
             }
         }
-        pending.sort_by_key(PendingFeedback::issued_ms);
+        pending.sort_by_key(|record| {
+            (
+                record.issued_ms(),
+                record
+                    .event_id
+                    .rsplit('.')
+                    .next()
+                    .and_then(|v| v.parse::<u64>().ok())
+                    .unwrap_or(0),
+            )
+        });
         Ok(pending)
     }
 
@@ -192,6 +202,40 @@ mod tests {
         std::fs::write(dir.join("orphan.tmp"), b"incomplete").unwrap();
         assert!(store.load().unwrap().is_empty());
         assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 0);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod causal_order_tests {
+    use super::*;
+    #[test]
+    fn restart_sorts_same_millisecond_events_by_numeric_sequence() {
+        let dir = std::env::temp_dir().join(format!(
+            "feedback-order-{}-{}",
+            std::process::id(),
+            now_ms()
+        ));
+        let store = FeedbackStore(Some(dir.clone()));
+        store.load().unwrap();
+        let issued = now_ms();
+        for n in [10, 2, 1] {
+            store
+                .persist(&PendingFeedback {
+                    event_id: format!("v1.{issued}.0123456789abcdef0123456789abcdef.{n}"),
+                    instance: format!("v1.{issued}.0123456789abcdef0123456789abcdef"),
+                    payload: FeedbackPayload::default(),
+                })
+                .unwrap();
+        }
+        let events = store.load().unwrap();
+        assert_eq!(
+            events
+                .iter()
+                .map(|e| e.event_id.rsplit('.').next().unwrap())
+                .collect::<Vec<_>>(),
+            vec!["1", "2", "10"]
+        );
         std::fs::remove_dir_all(dir).unwrap();
     }
 }

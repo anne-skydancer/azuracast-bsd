@@ -60,6 +60,7 @@ impl FeedbackDedup {
         }
 
         let payload = FeedbackPayload {
+            playback: None,
             song_id: track.metadata.song_id.clone(),
             media_id: track.metadata.media_id.clone(),
             playlist_id: track.metadata.playlist_id.clone(),
@@ -68,9 +69,47 @@ impl FeedbackDedup {
             title: title.clone(),
         };
 
+        if self.enqueue(client, payload) {
+            self.last_title = title;
+            self.last_artist = artist;
+        }
+    }
+
+    pub async fn finish(&mut self) {
+        self.pending.take();
+        if let Some(mut worker) = self.worker.take() {
+            // Admitted events are already durable; a slow receiver must not hold shutdown indefinitely.
+            let _ = tokio::time::timeout(std::time::Duration::from_secs(1), &mut worker).await;
+        }
+    }
+
+    pub fn send_playback(
+        &mut self,
+        client: &CallbackClient,
+        metadata: &crate::prepare::TrackMetadata,
+        event: crate::timeline::PlaybackEvent,
+    ) {
+        if matches!(event.source.as_str(), "fallback" | "jingle") || metadata.is_empty() {
+            return;
+        }
+        self.enqueue(
+            client,
+            FeedbackPayload {
+                playback: Some(event),
+                song_id: metadata.song_id.clone(),
+                media_id: metadata.media_id.clone(),
+                playlist_id: metadata.playlist_id.clone(),
+                sq_id: metadata.sq_id.clone(),
+                artist: metadata.artist.clone(),
+                title: metadata.title.clone(),
+            },
+        );
+    }
+
+    fn enqueue(&mut self, client: &CallbackClient, payload: FeedbackPayload) -> bool {
         if serde_json::to_vec(&payload).map_or(true, |v| v.len() > 16384) {
             tracing::error!("feedback payload exceeds 16KiB; rejected");
-            return;
+            return false;
         }
         if self.pending.is_none() {
             let (tx, mut rx) = tokio::sync::mpsc::channel::<PendingFeedback>(MAX_PENDING);
@@ -95,16 +134,16 @@ impl FeedbackDedup {
             Ok(permit) => {
                 if let Err(error) = client.persist_feedback(&record) {
                     tracing::error!(%error, "feedback not durably admitted; reconciliation required");
-                    return;
+                    return false;
                 }
                 permit.send(record);
-                self.last_title = title;
-                self.last_artist = artist;
+                return true;
             }
             Err(_) => tracing::error!(
                 "feedback queue full/closed; event not admitted; reconciliation required"
             ),
         }
+        false
     }
 }
 

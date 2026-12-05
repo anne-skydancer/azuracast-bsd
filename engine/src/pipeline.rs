@@ -74,6 +74,7 @@ use crate::prepare::{PrepareConfig, PreparedTrack};
 use crate::queue::TrackQueues;
 
 pub struct Pipeline {
+    next_playback_id: u64,
     metadata_context: Option<PreparedTrack>,
     deferred_fetch: Option<crate::task::OwnedTask<PreparedTrack>>,
     client: Arc<CallbackClient>,
@@ -139,6 +140,7 @@ impl Pipeline {
         now_playing: watch::Sender<NowPlaying>,
     ) -> Self {
         Self {
+            next_playback_id: 0,
             metadata_context: None,
             deferred_fetch: None,
             client,
@@ -191,6 +193,7 @@ impl Pipeline {
             replaygain_track_gain_db: None,
         });
         context.metadata = track.metadata.clone();
+        context.playback_id = track.playback_id.clone();
         context.is_error_file = track.is_error_file;
         context.jingle_mode = track.jingle_mode;
         context.is_live = track.is_live;
@@ -227,9 +230,14 @@ impl Pipeline {
         if self.output_path.is_some() && file.is_none() {
             tracing::error!("failed to open pipeline output sink; continuing without file output");
         }
+        self.control.playback.lock().unwrap().engine_instance =
+            self.client.instance_id().to_owned();
         let mut output = OutputSink {
             file,
             tap: self.audio_tap.clone(),
+            control: self.control.clone(),
+            regions: vec![],
+            pending: vec![],
         };
 
         // Phase 6: real-time wall-clock pacing state for output emission --
@@ -243,11 +251,22 @@ impl Pipeline {
         let mut clock = StreamClock::new(tokio::time::Instant::now());
 
         let mut current = self.fetch_next_gapless(&mut output, &mut clock).await;
-        self.feedback.maybe_send(&self.client, &current).await;
-        self.publish_now_playing(&current);
+        self.identify(&mut current);
+        if current.is_live {
+            crossfade::continue_live_fade(&mut current.decoded.samples, 0, self.default_fade_secs);
+        }
         let mut played_frames = 0usize;
 
         loop {
+            if self.control.stopping() {
+                output.regions.clear();
+                output
+                    .pending
+                    .extend(output.control.playback.lock().unwrap().commit(0, &[]));
+                self.dispatch_emitted(&mut output);
+                self.feedback.finish().await;
+                return;
+            }
             // `/metadata` (SPEC.md C.9's `insert_metadata`): apply any
             // pending override onto the *currently playing* track, then run
             // it back through the exact same feedback-dedup-and-push path
@@ -259,8 +278,7 @@ impl Pipeline {
             // loop iteration -- i.e. "next check", not instantaneously.
             if let Some(overrides) = self.control.take_metadata_override() {
                 current.metadata.apply_overrides(&overrides);
-                self.feedback.maybe_send(&self.client, &current).await;
-                self.publish_now_playing(&current);
+                self.metadata_changed(&mut output, &current);
             }
 
             // SPEC.md B.4 #3's `check_live()`: the moment live becomes the
@@ -367,8 +385,7 @@ impl Pipeline {
                 if let Some(overrides) = self.control.take_metadata_override() {
                     let mut context = self.metadata_context.take().unwrap();
                     context.metadata.apply_overrides(&overrides);
-                    self.feedback.maybe_send(&self.client, &context).await;
-                    self.publish_now_playing(&context);
+                    self.metadata_changed(output, &context);
                 }
             }
             if !resolving_live
@@ -380,6 +397,7 @@ impl Pipeline {
                 handle = self.spawn_fetch_task();
                 resolving_live = true;
             }
+            output.regions.clear();
             tokio::select! {
                 res = &mut handle => match res {
                     Ok(track) => {
@@ -401,7 +419,7 @@ impl Pipeline {
                 },
                 // `should_process = false`: gap silence skips the audio
                 // post-processor -- nothing to normalize in zeroes.
-                () = paced_write_all(output, clock, &mut self.audio_processor, false, &silence) => {}
+                () = paced_write_all(output, clock, &mut self.audio_processor, false, &silence) => { self.dispatch_emitted(output); }
             }
         }
     }
@@ -426,6 +444,65 @@ impl Pipeline {
             .await
     }
 
+    fn identify(&mut self, track: &mut PreparedTrack) {
+        if track.playback_id.is_empty() {
+            self.next_playback_id += 1;
+            track.playback_id = format!("{}:{}", self.client.instance_id(), self.next_playback_id);
+        }
+    }
+
+    fn dispatch_emitted(&mut self, output: &mut OutputSink) {
+        for (metadata, event) in std::mem::take(&mut output.pending) {
+            if matches!(event.kind.as_str(), "started" | "resumed") {
+                let mut context = crate::prepare::prepare_live_chunk(crate::decode::DecodedTrack {
+                    samples: vec![],
+                    sample_rate: PIPELINE_SAMPLE_RATE,
+                    channels: PIPELINE_CHANNELS,
+                    replaygain_track_gain_db: None,
+                });
+                context.metadata = metadata.clone();
+                context.playback_id = event.occurrence_id.clone();
+                context.is_error_file = event.source == "fallback";
+                context.jingle_mode = event.source == "jingle";
+                context.is_live = event.source == "live";
+                self.publish_now_playing(&context);
+            }
+            self.feedback.send_playback(&self.client, &metadata, event);
+        }
+    }
+
+    fn metadata_changed(&mut self, output: &mut OutputSink, track: &PreparedTrack) {
+        for region in &mut output.regions {
+            if region.position.occurrence_id == track.playback_id {
+                region.position.metadata = track.metadata.clone();
+            }
+        }
+        let snapshot = output.control.playback.lock().unwrap().clone();
+        if let Some(position) = snapshot
+            .active
+            .iter()
+            .find(|p| p.occurrence_id == track.playback_id)
+        {
+            self.feedback.send_playback(
+                &self.client,
+                &track.metadata,
+                crate::timeline::PlaybackEvent {
+                    version: 1,
+                    occurrence_id: track.playback_id.clone(),
+                    kind: "metadata".into(),
+                    source: position.source.clone(),
+                    sample_rate: PIPELINE_SAMPLE_RATE,
+                    output_frame: snapshot.output_frames,
+                    position_frames: position.position_frames,
+                    duration_frames: position.duration_frames,
+                    cue_in_frames: position.cue_in_frames,
+                    observed_at_ms: crate::feedback_store::now_ms(),
+                },
+            );
+        }
+        self.publish_now_playing(track);
+    }
+
     async fn emit_transition(
         &mut self,
         output: &mut OutputSink,
@@ -433,21 +510,57 @@ impl Pipeline {
         samples: &[f32],
         next: &mut PreparedTrack,
         process: bool,
-    ) {
-        for chunk in samples.chunks(EMIT_CHUNK_FRAMES * PIPELINE_CHANNELS as usize) {
+    ) -> usize {
+        let mut emitted = 0;
+        let total = samples.len() / PIPELINE_CHANNELS as usize;
+        let start = clock.frames_emitted;
+        while emitted < total {
             if let Some(overrides) = self.control.take_metadata_override() {
-                next.metadata.apply_overrides(&overrides);
-                self.feedback.maybe_send(&self.client, next).await;
-                self.publish_now_playing(next);
+                let active = output
+                    .control
+                    .playback
+                    .lock()
+                    .unwrap()
+                    .active
+                    .iter()
+                    .any(|p| p.occurrence_id == next.playback_id);
+                if active {
+                    next.metadata.apply_overrides(&overrides);
+                    self.metadata_changed(output, next);
+                } else if let Some(mut context) = self.metadata_context.take() {
+                    context.metadata.apply_overrides(&overrides);
+                    self.metadata_changed(output, &context);
+                }
             }
             if !next.is_live && self.live.poll_transition() {
                 self.control.request_skip();
             }
-            if self.control.skip_pending() || (!next.is_live && self.queues.has_interrupting()) {
+            if self.control.stopping()
+                || self.control.skip_pending()
+                || (!next.is_live && self.queues.has_interrupting())
+            {
                 break;
             }
-            paced_write_all(output, clock, &mut self.audio_processor, process, chunk).await;
+            let mut end = (emitted + EMIT_CHUNK_FRAMES).min(total);
+            for region in &output.regions {
+                for boundary in [region.begins, region.ends] {
+                    if boundary > start + emitted as u64 && boundary < start + end as u64 {
+                        end = (boundary - start) as usize;
+                    }
+                }
+            }
+            paced_write_all(
+                output,
+                clock,
+                &mut self.audio_processor,
+                process,
+                &samples[emitted * 2..end * 2],
+            )
+            .await;
+            self.dispatch_emitted(output);
+            emitted = end;
         }
+        emitted
     }
 
     /// One loop iteration when `current` is a live-DJ harbor chunk. Handles
@@ -475,10 +588,17 @@ impl Pipeline {
         let total_frames = current.decoded.frames();
 
         let mut next = self.fetch_next_gapless(output, clock).await;
-        self.feedback.maybe_send(&self.client, &next).await;
-        self.publish_now_playing(&next);
+        self.identify(&mut next);
 
         if next.is_live {
+            next.playback_id = current.playback_id.clone();
+            next.live_offset_frames = current.live_offset_frames + total_frames as u64;
+            crossfade::continue_live_fade(
+                &mut next.decoded.samples,
+                next.live_offset_frames,
+                self.default_fade_secs,
+            );
+            output.set_track(&current, played_frames);
             // Continuing the same live stream: straight-through, no
             // fade/window at all -- the real `live` source is never itself
             // passed through `cross()` (SPEC.md B.4 #3's own comment).
@@ -492,9 +612,11 @@ impl Pipeline {
                 total_frames,
             )
             .await;
+            self.dispatch_emitted(output);
             return (next, 0);
         }
 
+        output.set_track(&current, played_frames);
         // Live just ended; falling back to AutoDJ/queues uses the
         // station's *normal* configured crossfade dispatch -- SPEC.md C.5
         // explicitly notes there is no special "returning from live"
@@ -526,14 +648,26 @@ impl Pipeline {
             thresholds: self.thresholds,
             to_live: false,
         };
-        let mixed = crossfade::mix_transition(old_tail, new_head, PIPELINE_SAMPLE_RATE, &params);
+        let mixed = crossfade::transition(old_tail, new_head, PIPELINE_SAMPLE_RATE, &params);
+        output.set_transition(&current, tail_start_frames, &next, &mixed);
         // This transition mix still originates from the live-ending branch
         // (its "old" half is live audio), so it's gated the same as this
         // whole function's other writes -- see `audio_include_live`'s doc.
-        self.emit_transition(output, clock, &mixed, &mut next, self.audio_include_live)
+        let emitted = self
+            .emit_transition(
+                output,
+                clock,
+                &mixed.samples,
+                &mut next,
+                self.audio_include_live,
+            )
             .await;
-
-        (next, head_frames)
+        (
+            next,
+            emitted
+                .saturating_sub(mixed.incoming_offset)
+                .min(head_frames),
+        )
     }
 
     /// One loop iteration when `current` is a plain AutoDJ/queued track --
@@ -566,9 +700,14 @@ impl Pipeline {
         let window_frames = (self.cross_window_secs * PIPELINE_SAMPLE_RATE as f64).round() as usize;
 
         let total_frames = current.decoded.frames();
-        let mut body_end_frames = total_frames
-            .saturating_sub(window_frames)
-            .max(played_frames);
+        output.set_track(&current, played_frames);
+        let cue_handoff = if self.crossfade_mode == CrossfadeMode::Disabled {
+            None
+        } else {
+            current.start_next
+        };
+        let mut body_end_frames =
+            handoff_frame(total_frames, played_frames, window_frames, cue_handoff);
         // Upper bound for the crossfade "old tail" slice below. Normally
         // this is just `total_frames` (the tail runs to the track's
         // natural end); a skip narrows it -- see below.
@@ -597,24 +736,47 @@ impl Pipeline {
         if self.control.take_skip() {
             tracing::info!("skip requested; abandoning remainder of current track body");
             body_end_frames = played_frames;
-            tail_end_frames = (played_frames + window_frames).min(total_frames);
+            let fade = if self.crossfade_mode == CrossfadeMode::Disabled {
+                0.0
+            } else {
+                current
+                    .fade_out_override
+                    .unwrap_or(self.default_fade_secs)
+                    .max(0.0)
+            };
+            tail_end_frames = (played_frames
+                + (fade * PIPELINE_SAMPLE_RATE as f64).round() as usize)
+                .min(total_frames);
         }
 
         // This branch's `current` is never live (see `run`'s dispatch), so
         // every write here is always processed -- no `audio_include_live`
         // gating needed, unlike `advance_from_live`.
+        let skip_tail_frames = if self.crossfade_mode == CrossfadeMode::Disabled {
+            0
+        } else {
+            (current
+                .fade_out_override
+                .unwrap_or(self.default_fade_secs)
+                .max(0.0)
+                * PIPELINE_SAMPLE_RATE as f64)
+                .round() as usize
+        };
         let mut cursor = played_frames;
         while cursor < body_end_frames {
             if let Some(overrides) = self.control.take_metadata_override() {
                 current.metadata.apply_overrides(&overrides);
-                self.feedback.maybe_send(&self.client, &current).await;
-                self.publish_now_playing(&current);
+                self.metadata_changed(output, &current);
             }
             let live_edge = self.live.poll_transition();
-            if self.control.take_skip() || live_edge || self.queues.has_interrupting() {
+            if self.control.stopping()
+                || self.control.take_skip()
+                || live_edge
+                || self.queues.has_interrupting()
+            {
                 tracing::info!("skip requested; abandoning remainder of current track body");
                 body_end_frames = cursor;
-                tail_end_frames = (cursor + window_frames).min(total_frames);
+                tail_end_frames = (cursor + skip_tail_frames).min(total_frames);
                 break;
             }
             let end = (cursor + EMIT_CHUNK_FRAMES).min(body_end_frames);
@@ -628,7 +790,12 @@ impl Pipeline {
                 end,
             )
             .await;
+            self.dispatch_emitted(output);
             cursor = end;
+        }
+
+        if self.control.stopping() {
+            return (current, cursor);
         }
 
         // Collect the prefetched successor (spawned at the top of this
@@ -676,11 +843,33 @@ impl Pipeline {
         // audio starts becoming audible -- the start of the crossfade
         // transition into it -- rather than after the full crossfade
         // completes.
-        self.feedback.maybe_send(&self.client, &next).await;
-        self.publish_now_playing(&next);
+        self.identify(&mut next);
 
         let old_tail = &current.decoded.samples[body_end_frames * 2..tail_end_frames * 2];
-        let head_frames = window_frames.min(next.decoded.frames());
+        let mut head_frames = window_frames
+            .max(tail_end_frames - body_end_frames)
+            .min(next.decoded.frames());
+        if self.crossfade_mode != CrossfadeMode::Disabled && !next.is_live {
+            // Retain a tail for this source's following transition. Otherwise
+            // short media is entirely emitted as a head, losing every second overlap.
+            let requested = (next
+                .fade_out_override
+                .unwrap_or(self.default_fade_secs)
+                .max(0.0)
+                * PIPELINE_SAMPLE_RATE as f64)
+                .round() as usize;
+            head_frames = head_frames.min(
+                next.decoded
+                    .frames()
+                    .saturating_sub(requested.min(next.decoded.frames() / 2)),
+            );
+            if let Some(cue) = next.start_next {
+                // Do not emit a successor past its own explicit handoff while
+                // it is still represented only as the incoming transition head.
+                head_frames =
+                    head_frames.min(handoff_frame(next.decoded.frames(), 0, 0, Some(cue)));
+            }
+        }
         let new_head = &next.decoded.samples[..head_frames * 2];
 
         // SPEC.md C.5 dispatch branch 1: entering live ignores the
@@ -706,11 +895,30 @@ impl Pipeline {
             to_live,
         };
 
-        let mixed = crossfade::mix_transition(old_tail, new_head, PIPELINE_SAMPLE_RATE, &params);
-        self.emit_transition(output, clock, &mixed, &mut next, true)
+        let mixed = crossfade::transition_at(
+            old_tail,
+            new_head,
+            PIPELINE_SAMPLE_RATE,
+            &params,
+            if cue_handoff.is_some() && !entering_live {
+                Some(0)
+            } else {
+                None
+            },
+        );
+        output.set_transition(&current, body_end_frames, &next, &mixed);
+        let emitted = self
+            .emit_transition(output, clock, &mixed.samples, &mut next, true)
             .await;
-
-        (next, head_frames)
+        if emitted < mixed.incoming_offset {
+            self.control.take_skip();
+        }
+        (
+            next,
+            emitted
+                .saturating_sub(mixed.incoming_offset)
+                .min(head_frames),
+        )
     }
 }
 
@@ -735,8 +943,12 @@ fn pacing_sleep_duration(
     chunk_frames: u64,
     sample_rate: u32,
 ) -> Duration {
-    let target_secs = (frames_emitted + chunk_frames) as f64 / sample_rate as f64;
-    let target = Duration::from_secs_f64(target_secs);
+    let target = crate::timeline::frame_duration(
+        frames_emitted
+            .checked_add(chunk_frames)
+            .expect("clock frame overflow"),
+        sample_rate,
+    );
     target.saturating_sub(elapsed)
 }
 
@@ -778,8 +990,7 @@ impl StreamClock {
     /// Commits `chunk_frames` as emitted, after the corresponding sleep (if
     /// any) has completed and the chunk has been written.
     fn recover_stall(&mut self, now: tokio::time::Instant) {
-        let submitted =
-            Duration::from_secs_f64(self.frames_emitted as f64 / PIPELINE_SAMPLE_RATE as f64);
+        let submitted = crate::timeline::frame_duration(self.frames_emitted, PIPELINE_SAMPLE_RATE);
         let late = now
             .saturating_duration_since(self.start)
             .saturating_sub(submitted);
@@ -902,9 +1113,88 @@ async fn pace(clock: &mut StreamClock, chunk_frames: u64) {
 struct OutputSink {
     file: Option<std::fs::File>,
     tap: broadcast::Sender<Arc<Vec<f32>>>,
+    control: Arc<ControlSignals>,
+    regions: Vec<crate::timeline::Region>,
+    pending: Vec<(
+        crate::prepare::TrackMetadata,
+        crate::timeline::PlaybackEvent,
+    )>,
 }
 
 impl OutputSink {
+    fn region(track: &PreparedTrack, begins: u64, ends: u64, from: u64) -> crate::timeline::Region {
+        let source = if track.is_error_file {
+            "fallback"
+        } else if track.jingle_mode {
+            "jingle"
+        } else if track.is_live {
+            "live"
+        } else {
+            "autodj"
+        };
+        crate::timeline::Region {
+            position: crate::timeline::Position {
+                occurrence_id: track.playback_id.clone(),
+                metadata: track.metadata.clone(),
+                source: source.into(),
+                start_output_frame: begins,
+                start_observed_at_ms: 0,
+                segment_start_output_frame: begins,
+                segment_start_position_frames: from,
+                position_frames: from,
+                duration_frames: if track.is_live {
+                    None
+                } else {
+                    Some(track.decoded.frames() as u64)
+                },
+                cue_in_frames: track.cue_in_frames,
+            },
+            begins,
+            ends,
+            from_position: from,
+        }
+    }
+    fn set_track(&mut self, track: &PreparedTrack, played: usize) {
+        let start = self.control.playback.lock().unwrap().output_frames;
+        let remaining = track.decoded.frames().saturating_sub(played) as u64;
+        self.regions = vec![Self::region(
+            track,
+            start,
+            if track.is_live {
+                u64::MAX
+            } else {
+                start + remaining
+            },
+            track.live_offset_frames + played as u64,
+        )];
+    }
+    fn set_transition(
+        &mut self,
+        old: &PreparedTrack,
+        old_position: usize,
+        new: &PreparedTrack,
+        layout: &crossfade::Transition,
+    ) {
+        let start = self.control.playback.lock().unwrap().output_frames;
+        self.regions = vec![
+            Self::region(
+                old,
+                start,
+                start + layout.outgoing_end as u64,
+                old.live_offset_frames + old_position as u64,
+            ),
+            Self::region(
+                new,
+                start + (layout.incoming_offset + layout.incoming_gain_skip) as u64,
+                if new.is_live {
+                    u64::MAX
+                } else {
+                    start + layout.incoming_offset as u64 + new.decoded.frames() as u64
+                },
+                new.live_offset_frames + layout.incoming_gain_skip as u64,
+            ),
+        ];
+    }
     fn write_all(&mut self, samples: &[f32]) {
         if samples.is_empty() {
             return;
@@ -919,6 +1209,11 @@ impl OutputSink {
             }
         }
         let _ = self.tap.send(Arc::new(samples.to_vec()));
+        let events = self.control.playback.lock().unwrap().commit(
+            (samples.len() / PIPELINE_CHANNELS as usize) as u64,
+            &self.regions,
+        );
+        self.pending.extend(events);
     }
 }
 
@@ -1039,5 +1334,23 @@ mod tests {
             clock.sleep_before_chunk(now, 4410, 44100),
             Duration::from_millis(100)
         );
+    }
+}
+
+fn handoff_frame(total: usize, played: usize, analysis: usize, cue: Option<f64>) -> usize {
+    cue.map(|s| (s.max(0.0) * 44100.0).round() as usize)
+        .unwrap_or_else(|| total.saturating_sub(analysis))
+        .min(total)
+        .max(played)
+}
+#[cfg(test)]
+mod cue_handoff_tests {
+    use super::*;
+    #[test]
+    fn cue_handoff_is_rounded_clamped_and_never_rewinds_emitted_frames() {
+        assert_eq!(handoff_frame(441000, 0, 132300, Some(2.5)), 110250);
+        assert_eq!(handoff_frame(100, 50, 30, Some(0.0)), 50);
+        assert_eq!(handoff_frame(100, 0, 30, Some(20.0)), 100);
+        assert_eq!(handoff_frame(100, 0, 30, None), 70);
     }
 }

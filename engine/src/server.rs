@@ -49,6 +49,7 @@ pub struct AppState {
 /// requires `X-Engine-Api-Key`.
 pub fn build_router(state: AppState) -> Router {
     let protected = Router::new()
+        .route("/playback", get(playback_handler))
         .route("/skip", post(skip_handler))
         .route("/commands/:id", get(command_status_handler))
         .route("/queue/:queue/push", post(queue_push_handler))
@@ -225,4 +226,8 @@ async fn command_status_handler(
             Json(json!({"error":"unknown or expired command"})),
         ),
     }
+}
+
+async fn playback_handler(State(state): State<AppState>) -> impl IntoResponse {
+    Json(state.control.playback.lock().unwrap().clone())
 }
