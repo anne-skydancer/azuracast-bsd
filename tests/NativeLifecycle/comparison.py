@@ -7,6 +7,8 @@ read=Path.read_text
 def adapted(self,*args,**kwargs):
  source=read(self,*args,**kwargs)
  if self.name=='broadcast.py'and self.parent.name in ['ApplicationBroadcast','ApplicationWorkflows']:
+  source=source.replace("'Content-Type':'application/json'","'Accept':'application/json','Content-Type':'application/json'")
+  source=source.replace('fastcgi_param HTTP_USER_AGENT $http_user_agent;', 'fastcgi_param HTTP_USER_AGENT $http_user_agent;\nfastcgi_param HTTP_ACCEPT $http_accept;')
   # Nginx can precede its real FPM socket and return an HTML 502 during readiness.
   # Retry only in the existing bounded startup loop; callback assertions stay unchanged.
   source=source.replace('   except OSError:pass\n   time.sleep(.1)','   except (OSError,json.JSONDecodeError):pass\n   time.sleep(.1)')
