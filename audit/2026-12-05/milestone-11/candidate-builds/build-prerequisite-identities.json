@@ -1,0 +1,23 @@
+{
+  "go": {
+    "version": "go1.27.4",
+    "archive": {
+      "filename": "go1.27.4.freebsd-amd64.tar.gz",
+      "os": "freebsd",
+      "arch": "amd64",
+      "version": "go1.27.4",
+      "sha256": "063e079bf195da4bc2a1f424be26f20a57d64e0b7cc951cab943e6341a4ec0d3",
+      "size": 70355907,
+      "kind": "archive"
+    },
+    "catalog_sha256": "00c8b9cdf0143ac3cc91c55166d28c6c3c08e70cd114129f76d9aa3a0e076ab9"
+  },
+  "go_version": "go version go1.27.4 freebsd/amd64",
+  "sftpgo_source": {
+    "url": "https://github.com/drakkan/sftpgo/releases/download/v2.7.6/sftpgo_v2.7.6_src_with_deps.tar.xz",
+    "sha256": "f6da983e8d35bb698e4d8e99120a61cf0234f90eed396950bbee1a58d705cbad",
+    "matches_pinned_ports_distinfo": true,
+    "go_mod_matches_pinned_git_source": true
+  },
+  "system_packages_modified": false
+}

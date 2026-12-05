@@ -1,0 +1,4697 @@
+[
+  {
+    "name": "brotli",
+    "version": "1.2.1_1,1",
+    "origin": "archivers/brotli",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": {
+      "STATIC": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libm.so.5"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:18:13+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:google:brotli:1.2.1:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "curl",
+    "version": "8.23.0_1",
+    "origin": "ftp/curl",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": {
+      "brotli": {
+        "origin": "archivers/brotli",
+        "version": "1.2.1_1,1"
+      },
+      "libidn2": {
+        "origin": "dns/libidn2",
+        "version": "2.3.8"
+      },
+      "libnghttp2": {
+        "origin": "www/libnghttp2",
+        "version": "1.70.0_1"
+      },
+      "libpsl": {
+        "origin": "dns/libpsl",
+        "version": "0.23.3"
+      },
+      "libssh2": {
+        "origin": "security/libssh2",
+        "version": "1.11.1_2,3"
+      },
+      "zstd": {
+        "origin": "archivers/zstd",
+        "version": "1.5.7_3"
+      }
+    },
+    "options": {
+      "ALTSVC": "on",
+      "BROTLI": "on",
+      "CARES": "off",
+      "COOKIES": "on",
+      "DEBUG": "off",
+      "DICT": "on",
+      "DOCS": "on",
+      "EXAMPLES": "on",
+      "FTP": "on",
+      "GNUTLS": "off",
+      "GOPHER": "on",
+      "GSSAPI_BASE": "on",
+      "GSSAPI_MIT": "off",
+      "GSSAPI_NONE": "off",
+      "HTTP": "on",
+      "HTTP2": "on",
+      "IDN": "on",
+      "IMAP": "on",
+      "IPFS": "on",
+      "IPV6": "on",
+      "LDAP": "off",
+      "LDAPS": "off",
+      "LIBSSH": "off",
+      "LIBSSH2": "on",
+      "LIBUV": "off",
+      "MQTT": "on",
+      "NTLM": "on",
+      "OPENSSL": "on",
+      "POP3": "on",
+      "PROXY": "on",
+      "PSL": "on",
+      "RTSP": "on",
+      "SMTP": "on",
+      "STATIC": "on",
+      "TELNET": "on",
+      "TFTP": "on",
+      "THREADED_RESOLVER": "on",
+      "WEBSOCKET": "on",
+      "WOLFSSL": "off",
+      "ZSTD": "on"
+    },
+    "shlibs_required": [
+      "libbrotlicommon.so.1",
+      "libbrotlidec.so.1",
+      "libc.so.7",
+      "libcrypto.so.35",
+      "libgssapi_krb5.so.122",
+      "libidn2.so.0",
+      "libkrb5.so.122",
+      "libnghttp2.so.14",
+      "libpsl.so.5",
+      "libssh2.so.1",
+      "libssl.so.35",
+      "libthr.so.3",
+      "libz.so.6",
+      "libzstd.so.1"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:18:35+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:haxx:curl:8.23.0:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "expat",
+    "version": "2.10.0_1",
+    "origin": "textproc/expat2",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": {
+      "DOCS": "on",
+      "STATIC": "off",
+      "TEST": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libm.so.5"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:07:16+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:libexpat_project:libexpat:2.10.0:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "fontconfig",
+    "version": "2.17.1_1,1",
+    "origin": "x11-fonts/fontconfig",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": {
+      "expat": {
+        "origin": "textproc/expat2",
+        "version": "2.10.0_1"
+      },
+      "freetype2": {
+        "origin": "print/freetype2",
+        "version": "2.14.3_1"
+      },
+      "gettext-runtime": {
+        "origin": "devel/gettext-runtime",
+        "version": "1.0_2"
+      }
+    },
+    "options": {
+      "BITMAPS": "on",
+      "DOCS": "on",
+      "HINTING_FULL": "off",
+      "HINTING_MEDIUM": "off",
+      "HINTING_NONE": "off",
+      "HINTING_SLIGHT": "on",
+      "NLS": "on",
+      "TEST": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libexpat.so.1",
+      "libfreetype.so.6",
+      "libintl.so.8",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:19:06+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:fontconfig_project:fontconfig:2.17.1:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "freetype2",
+    "version": "2.14.3_1",
+    "origin": "print/freetype2",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "or",
+    "licenses": [
+      "FTL",
+      "GPLv2+"
+    ],
+    "deps": {
+      "brotli": {
+        "origin": "archivers/brotli",
+        "version": "1.2.1_1,1"
+      },
+      "png": {
+        "origin": "graphics/png",
+        "version": "1.6.58_1"
+      }
+    },
+    "options": {
+      "BROTLI": "on",
+      "DEBUG": "off",
+      "DOCS": "on",
+      "LONG_PCF_NAMES": "on",
+      "PNG": "on",
+      "SUBPIXEL_RENDERING": "off",
+      "TABLE_VALIDATION": "off"
+    },
+    "shlibs_required": [
+      "libbrotlidec.so.1",
+      "libbz2.so.4",
+      "libc.so.7",
+      "libpng16.so.16",
+      "libz.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:18:34+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:freetype:freetype:2.14.3:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "gettext-runtime",
+    "version": "1.0_2",
+    "origin": "devel/gettext-runtime",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "and",
+    "licenses": [
+      "GPLv3+",
+      "LGPL21+"
+    ],
+    "deps": {
+      "indexinfo": {
+        "origin": "print/indexinfo",
+        "version": "0.3.1_1"
+      }
+    },
+    "options": {
+      "DOCS": "on"
+    },
+    "shlibs_required": [
+      "libc++.so.1",
+      "libc.so.7",
+      "libcxxrt.so.1",
+      "libgcc_s.so.1",
+      "libm.so.5",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:07:16+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:gnu:gettext:1.0:*:*:*:*:freebsd15:x64:2",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "giflib",
+    "version": "6.1.3_1",
+    "origin": "graphics/giflib",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": {
+      "DOCS": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libm.so.5"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:09:48+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:giflib_project:giflib:6.1.3:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "gmp",
+    "version": "6.3.0_1",
+    "origin": "math/gmp",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "LGPL3"
+    ],
+    "deps": {
+      "indexinfo": {
+        "origin": "print/indexinfo",
+        "version": "0.3.1_1"
+      }
+    },
+    "options": {
+      "CPU_OPTS": "off",
+      "INFO": "on"
+    },
+    "shlibs_required": [
+      "libc++.so.1",
+      "libc.so.7",
+      "libcxxrt.so.1",
+      "libgcc_s.so.1",
+      "libm.so.5"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:31:03+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:gmplib:gmp:6.3.0:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "icu",
+    "version": "76.1_1,1",
+    "origin": "devel/icu",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "ICU"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc++.so.1",
+      "libc.so.7",
+      "libcxxrt.so.1",
+      "libgcc_s.so.1",
+      "libm.so.5",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:22:10+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:icu-project:international_components_for_unicode:76.1:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "indexinfo",
+    "version": "0.3.1_1",
+    "origin": "print/indexinfo",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "BSD2CLAUSE"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libz.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T01:11:55+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "jbigkit",
+    "version": "2.1_3",
+    "origin": "graphics/jbigkit",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "GPLv2+"
+    ],
+    "deps": null,
+    "options": {
+      "DOCS": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T01:11:56+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "jpeg-turbo",
+    "version": "3.2.1",
+    "origin": "graphics/jpeg-turbo",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "and",
+    "licenses": [
+      "BSD3CLAUSE",
+      "IJG",
+      "ZLIB"
+    ],
+    "deps": null,
+    "options": {
+      "DOCS": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libz.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:18:14+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:libjpeg-turbo:libjpeg-turbo:3.2.1:*:*:*:*:freebsd15:x64:*",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "ba849334251a13f607e6ba040f22476674eaddae",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "lerc",
+    "version": "4.2.0",
+    "origin": "graphics/lerc",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "APACHE20"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc++.so.1",
+      "libc.so.7",
+      "libcxxrt.so.1",
+      "libgcc_s.so.1",
+      "libm.so.5"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T02:22:16+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "libdeflate",
+    "version": "1.26",
+    "origin": "archivers/libdeflate",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": {
+      "DOCS": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T02:22:18+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "libedit",
+    "version": "3.1.20260512_1,1",
+    "origin": "devel/libedit",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "BSD2CLAUSE"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libncursesw.so.9",
+      "libtinfow.so.9"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:07:16+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:libedit_project:libedit:3.1.20260512:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "libffi",
+    "version": "3.8.0_1",
+    "origin": "devel/libffi",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": {
+      "indexinfo": {
+        "origin": "print/indexinfo",
+        "version": "0.3.1_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:07:16+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:libffi_project:libffi:3.8.0:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "libgd",
+    "version": "2.3.3_14,1",
+    "origin": "graphics/gd",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": {
+      "fontconfig": {
+        "origin": "x11-fonts/fontconfig",
+        "version": "2.17.1_1,1"
+      },
+      "freetype2": {
+        "origin": "print/freetype2",
+        "version": "2.14.3_1"
+      },
+      "jpeg-turbo": {
+        "origin": "graphics/jpeg-turbo",
+        "version": "3.2.1"
+      },
+      "png": {
+        "origin": "graphics/png",
+        "version": "1.6.58_1"
+      },
+      "tiff": {
+        "origin": "graphics/tiff",
+        "version": "4.7.2_1"
+      },
+      "webp": {
+        "origin": "graphics/webp",
+        "version": "1.6.0"
+      }
+    },
+    "options": {
+      "AVIF": "off",
+      "FONTCONFIG": "on",
+      "FREETYPE": "on",
+      "HEIF": "off",
+      "ICONV": "on",
+      "JPEG": "on",
+      "LIQ": "off",
+      "PNG": "on",
+      "RAQM": "off",
+      "THREADS": "off",
+      "TIFF": "on",
+      "WEBP": "on",
+      "XPM": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libfontconfig.so.1",
+      "libfreetype.so.6",
+      "libjpeg.so.8",
+      "libm.so.5",
+      "libpng16.so.16",
+      "libtiff.so.6",
+      "libwebp.so.7",
+      "libz.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:21:55+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:libgd:libgd:2.3.3:*:*:*:*:freebsd15:x64:14",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "libiconv",
+    "version": "1.18_1",
+    "origin": "converters/libiconv",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "GPLv3"
+    ],
+    "deps": null,
+    "options": {
+      "DOCS": "on",
+      "ENCODINGS": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T01:11:56+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "libidn2",
+    "version": "2.3.8",
+    "origin": "dns/libidn2",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "GPLv3"
+    ],
+    "deps": {
+      "indexinfo": {
+        "origin": "print/indexinfo",
+        "version": "0.3.1_1"
+      },
+      "libunistring": {
+        "origin": "devel/libunistring",
+        "version": "1.4.2_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libunistring.so.5"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:31:02+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "liblz4",
+    "version": "1.10.0_3,1",
+    "origin": "archivers/liblz4",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "and",
+    "licenses": [
+      "BSD2CLAUSE",
+      "GPLv2"
+    ],
+    "deps": null,
+    "options": {
+      "TEST": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:09:47+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:lz4_project:lz4:1.10.0:*:*:*:*:freebsd15:x64:3",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "libmaxminddb",
+    "version": "1.14.1_1",
+    "origin": "net/libmaxminddb",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "APACHE20"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libm.so.5",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:10:21+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:maxmind:libmaxminddb:1.14.1:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "libnghttp2",
+    "version": "1.70.0_1",
+    "origin": "www/libnghttp2",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:07:31+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:nghttp2:nghttp2:1.70.0:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "libpsl",
+    "version": "0.23.3",
+    "origin": "dns/libpsl",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": {
+      "libidn2": {
+        "origin": "dns/libidn2",
+        "version": "2.3.8"
+      },
+      "libunistring": {
+        "origin": "devel/libunistring",
+        "version": "1.4.2_1"
+      }
+    },
+    "options": {
+      "ICU": "off",
+      "IDN": "off",
+      "IDN2": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libidn2.so.0",
+      "libunistring.so.5"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:31:35+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "libssh2",
+    "version": "1.11.1_2,3",
+    "origin": "security/libssh2",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "BSD3CLAUSE"
+    ],
+    "deps": null,
+    "options": {
+      "GCRYPT": "off",
+      "OPENSSL": "on",
+      "STATIC": "off",
+      "TRACE": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libcrypto.so.35",
+      "libz.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:18:16+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:libssh2:libssh2:1.11.1:*:*:*:*:freebsd15:x64:2",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "libunistring",
+    "version": "1.4.2_1",
+    "origin": "devel/libunistring",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "and",
+    "licenses": [
+      "GFDL",
+      "GPLv2",
+      "LGPL3+"
+    ],
+    "deps": {
+      "indexinfo": {
+        "origin": "print/indexinfo",
+        "version": "0.3.1_1"
+      }
+    },
+    "options": {
+      "DOCS": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:07:16+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:gnu:libunistring:1.4.2:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "libxml2",
+    "version": "2.15.4_1",
+    "origin": "textproc/libxml2",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": {
+      "readline": {
+        "origin": "devel/readline",
+        "version": "8.3.6_1"
+      }
+    },
+    "options": {
+      "HTTP": "on",
+      "ICU": "off",
+      "MANPAGES": "off",
+      "READLINE": "on",
+      "STATIC": "on",
+      "THREAD_ALLOC": "off",
+      "ZLIB": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libhistory.so.8",
+      "libm.so.5",
+      "libreadline.so.8",
+      "libthr.so.3",
+      "libz.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:09:47+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:xmlsoft:libxml2:2.15.4:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "llvm19",
+    "version": "19.1.7_5",
+    "origin": "devel/llvm19",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "and",
+    "licenses": [
+      "BSD3CLAUSE",
+      "LLVM",
+      "LLVM2",
+      "MIT",
+      "PD",
+      "REGEX"
+    ],
+    "deps": {
+      "libedit": {
+        "origin": "devel/libedit",
+        "version": "3.1.20260512_1,1"
+      },
+      "lua53": {
+        "origin": "lang/lua53",
+        "version": "5.3.6_2"
+      },
+      "perl5": {
+        "origin": "lang/perl5.42",
+        "version": "5.42.3_1"
+      },
+      "python312": {
+        "origin": "lang/python312",
+        "version": "3.12.16_1"
+      },
+      "zstd": {
+        "origin": "archivers/zstd",
+        "version": "1.5.7_3"
+      }
+    },
+    "options": {
+      "BE_AMDGPU": "on",
+      "BE_FREEBSD": "off",
+      "BE_NATIVE": "off",
+      "BE_STANDARD": "on",
+      "BE_WASM": "on",
+      "CLANG": "on",
+      "COMPILER_RT": "on",
+      "DOCS": "on",
+      "EXTRAS": "on",
+      "FLANG": "off",
+      "GOLD": "on",
+      "LIT": "on",
+      "LLD": "on",
+      "LLDB": "on",
+      "MLIR": "on",
+      "OPENMP": "on",
+      "POLLY": "on",
+      "PYCLANG": "on",
+      "STATIC_LIBS": "on"
+    },
+    "shlibs_required": [
+      "libc++.so.1",
+      "libc++.so.1:32",
+      "libc.so.7",
+      "libc.so.7:32",
+      "libcxxrt.so.1",
+      "libcxxrt.so.1:32",
+      "libdl.so.1",
+      "libdl.so.1:32",
+      "libedit.so.0",
+      "libexecinfo.so.1",
+      "libformw.so.6",
+      "libgcc_s.so.1",
+      "libgcc_s.so.1:32",
+      "libkvm.so.7",
+      "liblua-5.3.so",
+      "liblzma.so.5",
+      "libm.so.5",
+      "libm.so.5:32",
+      "libncursesw.so.9",
+      "libpanelw.so.6",
+      "libpython3.12.so.1.0",
+      "librt.so.1",
+      "librt.so.1:32",
+      "libthr.so.3",
+      "libthr.so.3:32",
+      "libtinfow.so.9",
+      "libz.so.6",
+      "libzstd.so.1"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:21:46+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:llvm:llvm:19.1.7:*:*:*:*:freebsd15:x64:5",
+      "flavor": "default",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "lua53",
+    "version": "5.3.6_2",
+    "origin": "lang/lua53",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": {
+      "libedit": {
+        "origin": "devel/libedit",
+        "version": "3.1.20260512_1,1"
+      }
+    },
+    "options": {
+      "APICHECK": "off",
+      "ASSERT": "off",
+      "DOCS": "on",
+      "EDITNONE": "off",
+      "LIBEDIT": "off",
+      "LIBEDIT_DL": "on",
+      "READLINE": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libm.so.5",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:07:37+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:lua:lua:5.3.6:*:*:*:*:freebsd15:x64:2",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "mpdecimal",
+    "version": "4.0.1",
+    "origin": "math/mpdecimal",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "BSD2CLAUSE"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc++.so.1",
+      "libc.so.7",
+      "libcxxrt.so.1",
+      "libgcc_s.so.1",
+      "libm.so.5",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T01:13:57+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "nginx",
+    "version": "1.30.8_1,3",
+    "origin": "www/nginx",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "BSD2CLAUSE"
+    ],
+    "deps": {
+      "pcre2": {
+        "origin": "devel/pcre2",
+        "version": "10.49_1"
+      }
+    },
+    "options": {
+      "AJP": "off",
+      "ARRAYVAR": "off",
+      "AWS_AUTH": "off",
+      "BROTLI": "off",
+      "CACHE_PURGE": "off",
+      "DEBUG": "off",
+      "DEBUGLOG": "off",
+      "DEVEL_KIT": "off",
+      "DRIZZLE": "off",
+      "DSO": "on",
+      "DYNAMIC_UPSTREAM": "off",
+      "ECHO": "off",
+      "ENCRYPTSESSION": "off",
+      "FILE_AIO": "on",
+      "FIPS_CHECK": "off",
+      "FORMINPUT": "off",
+      "GOOGLE_PERFTOOLS": "off",
+      "GRIDFS": "off",
+      "GSSAPI_HEIMDAL": "off",
+      "GSSAPI_MIT": "off",
+      "HEADERS_MORE": "off",
+      "HTTP": "on",
+      "HTTPV2": "on",
+      "HTTPV3": "on",
+      "HTTPV3_BORING": "off",
+      "HTTPV3_LSSL": "off",
+      "HTTP_ACCEPT_LANGUAGE": "off",
+      "HTTP_ADDITION": "on",
+      "HTTP_AUTH_DIGEST": "off",
+      "HTTP_AUTH_KRB5": "off",
+      "HTTP_AUTH_LDAP": "off",
+      "HTTP_AUTH_PAM": "off",
+      "HTTP_AUTH_REQ": "on",
+      "HTTP_CACHE": "on",
+      "HTTP_DAV": "on",
+      "HTTP_DAV_EXT": "off",
+      "HTTP_DEGRADATION": "off",
+      "HTTP_EVAL": "off",
+      "HTTP_FANCYINDEX": "off",
+      "HTTP_FLV": "on",
+      "HTTP_FOOTER": "off",
+      "HTTP_GEOIP2": "off",
+      "HTTP_GUNZIP_FILTER": "on",
+      "HTTP_GZIP_STATIC": "on",
+      "HTTP_IMAGE_FILTER": "off",
+      "HTTP_IP2LOCATION": "off",
+      "HTTP_IP2PROXY": "off",
+      "HTTP_JSON_STATUS": "off",
+      "HTTP_MOGILEFS": "off",
+      "HTTP_MP4": "on",
+      "HTTP_NOTICE": "off",
+      "HTTP_PERL": "off",
+      "HTTP_PUSH": "off",
+      "HTTP_PUSH_STREAM": "off",
+      "HTTP_RANDOM_INDEX": "on",
+      "HTTP_REALIP": "on",
+      "HTTP_REDIS": "off",
+      "HTTP_SECURE_LINK": "on",
+      "HTTP_SLICE": "on",
+      "HTTP_SLICE_AHEAD": "off",
+      "HTTP_SSL": "on",
+      "HTTP_STATUS": "on",
+      "HTTP_SUB": "on",
+      "HTTP_SUBS_FILTER": "off",
+      "HTTP_TARANTOOL": "off",
+      "HTTP_UPLOAD": "off",
+      "HTTP_UPLOAD_PROGRESS": "off",
+      "HTTP_UPSTREAM_CHECK": "off",
+      "HTTP_UPSTREAM_FAIR": "off",
+      "HTTP_UPSTREAM_STICKY": "off",
+      "HTTP_VIDEO_THUMBEXTRACTOR": "off",
+      "HTTP_XSLT": "off",
+      "HTTP_ZIP": "off",
+      "ICONV": "off",
+      "IPV6": "on",
+      "LET": "off",
+      "LINK": "off",
+      "LUA": "off",
+      "LUASTREAM": "off",
+      "MAIL": "on",
+      "MAIL_IMAP": "off",
+      "MAIL_POP3": "off",
+      "MAIL_SMTP": "off",
+      "MAIL_SSL": "on",
+      "MEMC": "off",
+      "MODSECURITY3": "off",
+      "NAXSI": "off",
+      "NJS": "off",
+      "NJS_QJS": "off",
+      "NJS_XML": "off",
+      "OTEL": "off",
+      "PASSENGER": "off",
+      "POSTGRES": "off",
+      "RDS_CSV": "off",
+      "RDS_JSON": "off",
+      "REDIS2": "off",
+      "RTMP": "off",
+      "SET_MISC": "off",
+      "SFLOW": "off",
+      "SHIBBOLETH": "off",
+      "SLOWFS_CACHE": "off",
+      "SRCACHE": "off",
+      "STREAM": "on",
+      "STREAM_REALIP": "on",
+      "STREAM_SSL": "on",
+      "STREAM_SSL_PREREAD": "on",
+      "STS": "off",
+      "THREADS": "on",
+      "VOD": "off",
+      "VTS": "off",
+      "WEBSOCKIFY": "off",
+      "WWW": "on",
+      "XSS": "off",
+      "ZSTD": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libcrypt.so.5",
+      "libcrypto.so.35",
+      "libpcre2-8.so.0",
+      "libssl.so.35",
+      "libthr.so.3",
+      "libz.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T06:28:42+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:f5:nginx:1.30.8:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "5bc80fba15f385a8a3db1e1cbc00d5aa4bff174e",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "oniguruma",
+    "version": "6.9.10_1",
+    "origin": "devel/oniguruma",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "BSD2CLAUSE"
+    ],
+    "deps": null,
+    "options": {
+      "DOCS": "on",
+      "EXAMPLES": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:21:51+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:oniguruma_project:oniguruma:6.9.10:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "pcre2",
+    "version": "10.49_1",
+    "origin": "devel/pcre2",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "BSD3CLAUSE"
+    ],
+    "deps": null,
+    "options": {
+      "DOCS": "on",
+      "LIBBZ2": "off",
+      "LIBEDIT": "off",
+      "LIBZ": "off",
+      "READLINE": "off",
+      "STATIC": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:18:13+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:pcre:pcre2:10.49:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "perl5",
+    "version": "5.42.3_1",
+    "origin": "lang/perl5.42",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "or",
+    "licenses": [
+      "ART10",
+      "GPLv1+"
+    ],
+    "deps": null,
+    "options": {
+      "DEBUG": "off",
+      "DOT_INC": "off",
+      "DTRACE": "on",
+      "GDBM": "off",
+      "MULTIPLICITY": "on",
+      "PERL_64BITINT": "on",
+      "PERL_MALLOC": "off",
+      "SITECUSTOMIZE": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libcrypt.so.5",
+      "libdl.so.1",
+      "libm.so.5",
+      "libthr.so.3",
+      "libutil.so.10"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:07:16+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:perl:perl:5.42.3:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85",
+    "version": "8.5.13_1",
+    "origin": "lang/php85",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "libxml2": {
+        "origin": "textproc/libxml2",
+        "version": "2.15.4_1"
+      },
+      "pcre2": {
+        "origin": "devel/pcre2",
+        "version": "10.49_1"
+      }
+    },
+    "options": {
+      "CGI": "on",
+      "CLI": "on",
+      "DEBUG": "off",
+      "DTRACE": "on",
+      "EMBED": "on",
+      "FPM": "on",
+      "IPV6": "on",
+      "JIT": "off",
+      "LINKTHR": "on",
+      "MYSQLND": "on",
+      "NOASLR": "off",
+      "PCRE": "on",
+      "PHPDBG": "off",
+      "ZTS": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libcrypto.so.35",
+      "libelf.so.2",
+      "libm.so.5",
+      "libpcre2-8.so.0",
+      "libssl.so.35",
+      "libthr.so.3",
+      "libutil.so.10",
+      "libxml2.so.16",
+      "libz.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:44:05+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-composer",
+    "version": "2.10.3_1",
+    "origin": "devel/php-composer",
+    "abi": "FreeBSD:15:*",
+    "arch": "freebsd:15:*",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": {
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      },
+      "php85-ctype": {
+        "origin": "textproc/php85-ctype",
+        "version": "8.5.13_1"
+      },
+      "php85-curl": {
+        "origin": "ftp/php85-curl",
+        "version": "8.5.13_1"
+      },
+      "php85-filter": {
+        "origin": "security/php85-filter",
+        "version": "8.5.13_1"
+      },
+      "php85-intl": {
+        "origin": "devel/php85-intl",
+        "version": "8.5.13_1"
+      },
+      "php85-mbstring": {
+        "origin": "converters/php85-mbstring",
+        "version": "8.5.13_1"
+      },
+      "php85-phar": {
+        "origin": "archivers/php85-phar",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": {
+      "CURL": "on"
+    },
+    "shlibs_required": null,
+    "annotations": {
+      "build_timestamp": "2026-11-28T06:36:10+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:getcomposer:composer:2.10.3:*:*:*:*:freebsd15:*:1",
+      "flavor": "php85",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-ctype",
+    "version": "8.5.13_1",
+    "origin": "textproc/php85-ctype",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T03:00:30+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-curl",
+    "version": "8.5.13_1",
+    "origin": "ftp/php85-curl",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "curl": {
+        "origin": "ftp/curl",
+        "version": "8.23.0_1"
+      },
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libcurl.so.4"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T03:04:08+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-dom",
+    "version": "8.5.13_1",
+    "origin": "textproc/php85-dom",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "libxml2": {
+        "origin": "textproc/libxml2",
+        "version": "2.15.4_1"
+      },
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libxml2.so.16"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:56:05+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-ffi",
+    "version": "8.5.13_1",
+    "origin": "devel/php85-ffi",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "libffi": {
+        "origin": "devel/libffi",
+        "version": "3.8.0_1"
+      },
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libffi.so.8"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-30T15:01:32+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-fileinfo",
+    "version": "8.5.13_1",
+    "origin": "sysutils/php85-fileinfo",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T03:03:00+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-filter",
+    "version": "8.5.13_1",
+    "origin": "security/php85-filter",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:58:02+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-gd",
+    "version": "8.5.13_1",
+    "origin": "graphics/php85-gd",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "freetype2": {
+        "origin": "print/freetype2",
+        "version": "2.14.3_1"
+      },
+      "jpeg-turbo": {
+        "origin": "graphics/jpeg-turbo",
+        "version": "3.2.1"
+      },
+      "libgd": {
+        "origin": "graphics/gd",
+        "version": "2.3.3_14,1"
+      },
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      },
+      "png": {
+        "origin": "graphics/png",
+        "version": "1.6.58_1"
+      }
+    },
+    "options": {
+      "JIS": "off",
+      "WEBP": "off",
+      "X11": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libgd.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T03:02:13+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-gmp",
+    "version": "8.5.13_1",
+    "origin": "math/php85-gmp",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "gmp": {
+        "origin": "math/gmp",
+        "version": "6.3.0_1"
+      },
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libgmp.so.10"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T05:02:41+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-iconv",
+    "version": "8.5.13_1",
+    "origin": "converters/php85-iconv",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "libiconv": {
+        "origin": "converters/libiconv",
+        "version": "1.18_1"
+      },
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libiconv.so.2"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T03:03:22+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-intl",
+    "version": "8.5.13_1",
+    "origin": "devel/php85-intl",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "icu": {
+        "origin": "devel/icu",
+        "version": "76.1_1,1"
+      },
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc++.so.1",
+      "libc.so.7",
+      "libcxxrt.so.1",
+      "libgcc_s.so.1",
+      "libicui18n.so.76",
+      "libicuio.so.76",
+      "libicuuc.so.76",
+      "libm.so.5"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:58:20+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-maxminddb",
+    "version": "1.14.0",
+    "origin": "devel/php-maxminddb",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "APACHE20"
+    ],
+    "deps": {
+      "libmaxminddb": {
+        "origin": "net/libmaxminddb",
+        "version": "1.14.1_1"
+      },
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libmaxminddb.so.0"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-12-01T09:59:49+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "flavor": "php85",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-mbstring",
+    "version": "8.5.13_1",
+    "origin": "converters/php85-mbstring",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "oniguruma": {
+        "origin": "devel/oniguruma",
+        "version": "6.9.10_1"
+      },
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": {
+      "REGEX": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libonig.so.5"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T03:07:16+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-pdo",
+    "version": "8.5.13_1",
+    "origin": "databases/php85-pdo",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:57:49+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-pdo_pgsql",
+    "version": "8.5.13_1",
+    "origin": "databases/php85-pdo_pgsql",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      },
+      "php85-pdo": {
+        "origin": "databases/php85-pdo",
+        "version": "8.5.13_1"
+      },
+      "postgresql18-client": {
+        "origin": "databases/postgresql18-client",
+        "version": "18.7"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libpq.so.5"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:59:24+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-pdo_sqlite",
+    "version": "8.5.13_1",
+    "origin": "databases/php85-pdo_sqlite",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      },
+      "php85-pdo": {
+        "origin": "databases/php85-pdo",
+        "version": "8.5.13_1"
+      },
+      "sqlite3": {
+        "origin": "databases/sqlite3",
+        "version": "3.54.1_1,1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libsqlite3.so.0"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T03:04:12+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-pecl-redis",
+    "version": "6.3.0",
+    "origin": "databases/pecl-redis",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "liblz4": {
+        "origin": "archivers/liblz4",
+        "version": "1.10.0_3,1"
+      },
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      },
+      "php85-session": {
+        "origin": "www/php85-session",
+        "version": "8.5.13_1"
+      },
+      "zstd": {
+        "origin": "archivers/zstd",
+        "version": "1.5.7_3"
+      }
+    },
+    "options": {
+      "IGBINARY": "off",
+      "LZ4": "on",
+      "ZSTD": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "liblz4.so.1",
+      "libzstd.so.1"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T07:13:42+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "flavor": "php85",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-phar",
+    "version": "8.5.13_1",
+    "origin": "archivers/php85-phar",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T04:06:47+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-session",
+    "version": "8.5.13_1",
+    "origin": "www/php85-session",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:58:28+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-simplexml",
+    "version": "8.5.13_1",
+    "origin": "textproc/php85-simplexml",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "libxml2": {
+        "origin": "textproc/libxml2",
+        "version": "2.15.4_1"
+      },
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libxml2.so.16"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T03:02:18+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-sqlite3",
+    "version": "8.5.13_1",
+    "origin": "databases/php85-sqlite3",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      },
+      "sqlite3": {
+        "origin": "databases/sqlite3",
+        "version": "3.54.1_1,1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libsqlite3.so.0"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T03:09:39+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-tokenizer",
+    "version": "8.5.13_1",
+    "origin": "devel/php85-tokenizer",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T04:18:58+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-xml",
+    "version": "8.5.13_1",
+    "origin": "textproc/php85-xml",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "libxml2": {
+        "origin": "textproc/libxml2",
+        "version": "2.15.4_1"
+      },
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libxml2.so.16"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:55:55+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-xmlreader",
+    "version": "8.5.13_1",
+    "origin": "textproc/php85-xmlreader",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "libxml2": {
+        "origin": "textproc/libxml2",
+        "version": "2.15.4_1"
+      },
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      },
+      "php85-dom": {
+        "origin": "textproc/php85-dom",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libxml2.so.16"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T04:19:13+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "php85-xmlwriter",
+    "version": "8.5.13_1",
+    "origin": "textproc/php85-xmlwriter",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PHP301"
+    ],
+    "deps": {
+      "libxml2": {
+        "origin": "textproc/libxml2",
+        "version": "2.15.4_1"
+      },
+      "php85": {
+        "origin": "lang/php85",
+        "version": "8.5.13_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libxml2.so.16"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T04:15:45+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:php:php:8.5.13:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "png",
+    "version": "1.6.58_1",
+    "origin": "graphics/png",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "Libpng"
+    ],
+    "deps": null,
+    "options": {
+      "APNG": "on",
+      "SIMD": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libm.so.5",
+      "libz.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:18:14+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:libpng:libpng:1.6.58:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "postgresql18-client",
+    "version": "18.7",
+    "origin": "databases/postgresql18-client",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PostgreSQL"
+    ],
+    "deps": {
+      "gettext-runtime": {
+        "origin": "devel/gettext-runtime",
+        "version": "1.0_2"
+      },
+      "readline": {
+        "origin": "devel/readline",
+        "version": "8.3.6_1"
+      },
+      "zstd": {
+        "origin": "archivers/zstd",
+        "version": "1.5.7_3"
+      }
+    },
+    "options": {
+      "DEBUG": "off",
+      "DOCS": "on",
+      "GSSAPI": "off",
+      "LIBEDIT": "off",
+      "NLS": "on",
+      "OPTIMIZED_CFLAGS": "off",
+      "PAM": "off",
+      "SSL": "on",
+      "ZSTD": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libcrypto.so.35",
+      "libintl.so.8",
+      "libm.so.5",
+      "libreadline.so.8",
+      "libssl.so.35",
+      "libthr.so.3",
+      "libz.so.6",
+      "libzstd.so.1"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:33:56+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:postgresql:postgresql:18.7:*:*:*:*:freebsd15:x64:*",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "postgresql18-server",
+    "version": "18.7",
+    "origin": "databases/postgresql18-server",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PostgreSQL"
+    ],
+    "deps": {
+      "gettext-runtime": {
+        "origin": "devel/gettext-runtime",
+        "version": "1.0_2"
+      },
+      "icu": {
+        "origin": "devel/icu",
+        "version": "76.1_1,1"
+      },
+      "liblz4": {
+        "origin": "archivers/liblz4",
+        "version": "1.10.0_3,1"
+      },
+      "libxml2": {
+        "origin": "textproc/libxml2",
+        "version": "2.15.4_1"
+      },
+      "llvm19": {
+        "origin": "devel/llvm19",
+        "version": "19.1.7_5"
+      },
+      "postgresql18-client": {
+        "origin": "databases/postgresql18-client",
+        "version": "18.7"
+      },
+      "zstd": {
+        "origin": "archivers/zstd",
+        "version": "1.5.7_3"
+      }
+    },
+    "options": {
+      "DEBUG": "off",
+      "DOCS": "on",
+      "DTRACE": "off",
+      "GSSAPI": "off",
+      "LDAP": "off",
+      "LLVM": "on",
+      "LZ4": "on",
+      "NLS": "on",
+      "OPTIMIZED_CFLAGS": "off",
+      "PAM": "off",
+      "SSL": "on",
+      "TZDATA": "off",
+      "XML": "on",
+      "ZSTD": "on"
+    },
+    "shlibs_required": [
+      "libLLVM.so.19.1",
+      "libc++.so.1",
+      "libc.so.7",
+      "libcrypto.so.35",
+      "libcxxrt.so.1",
+      "libexecinfo.so.1",
+      "libgcc_s.so.1",
+      "libicui18n.so.76",
+      "libicuuc.so.76",
+      "libintl.so.8",
+      "liblz4.so.1",
+      "libm.so.5",
+      "libpq.so.5",
+      "libssl.so.35",
+      "libthr.so.3",
+      "libxml2.so.16",
+      "libz.so.6",
+      "libzstd.so.1"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T18:28:05+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:postgresql:postgresql:18.7:*:*:*:*:freebsd15:x64:*",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "08bd79b0bfffb610a0bac539f14190d1747d6c5b",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "py312-supervisor",
+    "version": "4.3.0_1,1",
+    "origin": "sysutils/py-supervisor",
+    "abi": "FreeBSD:15:*",
+    "arch": "freebsd:15:*",
+    "prefix": "/usr/local",
+    "licenselogic": "and",
+    "licenses": [
+      "BSD3CLAUSE",
+      "MEDUSA",
+      "REPOZE"
+    ],
+    "deps": {
+      "python312": {
+        "origin": "lang/python312",
+        "version": "3.12.16_1"
+      }
+    },
+    "options": {
+      "DOCS": "on"
+    },
+    "shlibs_required": null,
+    "annotations": {
+      "build_timestamp": "2026-11-28T01:28:36+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:supervisord:supervisor:4.3.0:*:*:*:*:freebsd15:*:1",
+      "flavor": "py312",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "python312",
+    "version": "3.12.16_1",
+    "origin": "lang/python312",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PSFL"
+    ],
+    "deps": {
+      "expat": {
+        "origin": "textproc/expat2",
+        "version": "2.10.0_1"
+      },
+      "gettext-runtime": {
+        "origin": "devel/gettext-runtime",
+        "version": "1.0_2"
+      },
+      "libffi": {
+        "origin": "devel/libffi",
+        "version": "3.8.0_1"
+      },
+      "mpdecimal": {
+        "origin": "math/mpdecimal",
+        "version": "4.0.1"
+      },
+      "readline": {
+        "origin": "devel/readline",
+        "version": "8.3.6_1"
+      }
+    },
+    "options": {
+      "DEBUG": "off",
+      "FNV": "off",
+      "IPV6": "on",
+      "LIBMPDEC": "on",
+      "LTO": "on",
+      "NLS": "on",
+      "PYMALLOC": "on",
+      "SIPHASH": "off"
+    },
+    "shlibs_required": [
+      "libbz2.so.4",
+      "libc.so.7",
+      "libcrypt.so.5",
+      "libcrypto.so.35",
+      "libdl.so.1",
+      "libexpat.so.1",
+      "libffi.so.8",
+      "libintl.so.8",
+      "liblzma.so.5",
+      "libm.so.5",
+      "libmpdec.so.4",
+      "libncursesw.so.9",
+      "libpanelw.so.6",
+      "libreadline.so.8",
+      "libssl.so.35",
+      "libthr.so.3",
+      "libtinfow.so.9",
+      "libutil.so.10",
+      "libz.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:09:14+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:python:python:3.12.16:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "readline",
+    "version": "8.3.6_1",
+    "origin": "devel/readline",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "GPLv3"
+    ],
+    "deps": {
+      "indexinfo": {
+        "origin": "print/indexinfo",
+        "version": "0.3.1_1"
+      }
+    },
+    "options": {
+      "BRACKETEDPASTE": "on",
+      "DOCS": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libtinfow.so.9"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:07:16+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:gnu:readline:8.3:6:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "sqlite3",
+    "version": "3.54.1_1,1",
+    "origin": "databases/sqlite3",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PD"
+    ],
+    "deps": {
+      "libedit": {
+        "origin": "devel/libedit",
+        "version": "3.1.20260512_1,1"
+      }
+    },
+    "options": {
+      "ARMOR": "off",
+      "DBPAGE": "on",
+      "DBSTAT": "on",
+      "DIRECT_READ": "on",
+      "DQS": "off",
+      "EXAMPLES": "on",
+      "EXTENSION": "on",
+      "FTS3_TOKEN": "on",
+      "FTS4": "on",
+      "FTS5": "on",
+      "GEOPOLY": "off",
+      "ICU": "off",
+      "LIBEDIT": "on",
+      "LIKENOTBLOB": "off",
+      "MEMMAN": "off",
+      "METADATA": "on",
+      "NORMALIZE": "off",
+      "NULL_TRIM": "off",
+      "OFFSET": "off",
+      "RBU": "off",
+      "READLINE": "off",
+      "RTREE": "on",
+      "RTREE_INT": "off",
+      "SECURE_DELETE": "on",
+      "SESSION": "on",
+      "SORT_REF": "off",
+      "SOUNDEX": "off",
+      "STAT3": "off",
+      "STAT4": "off",
+      "STATIC": "off",
+      "STMT": "off",
+      "TCL": "off",
+      "THREADS": "on",
+      "TRUSTED_SCHEMA": "off",
+      "TS0": "off",
+      "TS1": "on",
+      "TS2": "off",
+      "TS3": "off",
+      "UNICODE61": "on",
+      "UNKNOWN_SQL": "off",
+      "UNLOCK_NOTIFY": "on",
+      "UPDATE_LIMIT": "off",
+      "URI": "on",
+      "URI_AUTHORITY": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libedit.so.8",
+      "libm.so.5",
+      "libncursesw.so.9",
+      "libthr.so.3",
+      "libz.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:08:34+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:sqlite:sqlite:3.54.1:*:*:*:*:freebsd15:x64:1",
+      "flavor": "default",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "tiff",
+    "version": "4.7.2_1",
+    "origin": "graphics/tiff",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "BSD3CLAUSE"
+    ],
+    "deps": {
+      "jbigkit": {
+        "origin": "graphics/jbigkit",
+        "version": "2.1_3"
+      },
+      "jpeg-turbo": {
+        "origin": "graphics/jpeg-turbo",
+        "version": "3.2.1"
+      },
+      "lerc": {
+        "origin": "graphics/lerc",
+        "version": "4.2.0"
+      },
+      "libdeflate": {
+        "origin": "archivers/libdeflate",
+        "version": "1.26"
+      },
+      "zstd": {
+        "origin": "archivers/zstd",
+        "version": "1.5.7_3"
+      }
+    },
+    "options": {
+      "DOCS": "on"
+    },
+    "shlibs_required": [
+      "libLerc.so.4",
+      "libc++.so.1",
+      "libc.so.7",
+      "libcxxrt.so.1",
+      "libdeflate.so.0",
+      "libgcc_s.so.1",
+      "libjbig.so.2",
+      "libjpeg.so.8",
+      "liblzma.so.5",
+      "libm.so.5",
+      "libz.so.6",
+      "libzstd.so.1"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:19:37+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:libtiff:libtiff:4.7.2:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "valkey",
+    "version": "9.1.3_1",
+    "origin": "databases/valkey",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "BSD3CLAUSE"
+    ],
+    "deps": null,
+    "options": {
+      "JEMALLOC": "off",
+      "TLS": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libcrypto.so.35",
+      "libexecinfo.so.1",
+      "libm.so.5",
+      "libssl.so.35",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-30T09:51:01+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:lfprojects:valkey:9.1.3:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "webp",
+    "version": "1.6.0",
+    "origin": "graphics/webp",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "BSD3CLAUSE"
+    ],
+    "deps": {
+      "giflib": {
+        "origin": "graphics/giflib",
+        "version": "6.1.3_1"
+      },
+      "jpeg-turbo": {
+        "origin": "graphics/jpeg-turbo",
+        "version": "3.2.1"
+      },
+      "png": {
+        "origin": "graphics/png",
+        "version": "1.6.58_1"
+      },
+      "tiff": {
+        "origin": "graphics/tiff",
+        "version": "4.7.2_1"
+      }
+    },
+    "options": {
+      "IMGCONV": "on",
+      "X11": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libgif.so.7",
+      "libjpeg.so.8",
+      "libm.so.5",
+      "libpng16.so.16",
+      "libthr.so.3",
+      "libtiff.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:20:29+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "zstd",
+    "version": "1.5.7_3",
+    "origin": "archivers/zstd",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "or",
+    "licenses": [
+      "BSD3CLAUSE",
+      "GPLv2"
+    ],
+    "deps": {
+      "liblz4": {
+        "origin": "archivers/liblz4",
+        "version": "1.10.0_3,1"
+      }
+    },
+    "options": {
+      "LZ4": "on",
+      "OPTIMIZED_CFLAGS": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "liblz4.so.1",
+      "liblzma.so.5",
+      "libthr.so.3",
+      "libz.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:10:18+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:facebook:zstandard:1.5.7:*:*:*:*:freebsd15:x64:3",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "brotli",
+    "version": "1.2.1_1,1",
+    "origin": "archivers/brotli",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": {
+      "STATIC": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libm.so.5"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:18:13+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:google:brotli:1.2.1:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "c-ares",
+    "version": "1.34.8",
+    "origin": "dns/c-ares",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": {
+      "STATIC": "off",
+      "TEST": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T02:28:07+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "c-ares",
+    "version": "1.34.8",
+    "origin": "dns/c-ares",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": {
+      "STATIC": "off",
+      "TEST": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T02:28:07+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "corepack",
+    "version": "0.36.0",
+    "origin": "www/corepack",
+    "abi": "FreeBSD:15:*",
+    "arch": "freebsd:15:*",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": null,
+    "annotations": {
+      "build_timestamp": "2026-11-19T01:11:58+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "corepack",
+    "version": "0.36.0",
+    "origin": "www/corepack",
+    "abi": "FreeBSD:15:*",
+    "arch": "freebsd:15:*",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": null,
+    "annotations": {
+      "build_timestamp": "2026-11-19T01:11:58+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "expat",
+    "version": "2.10.0_1",
+    "origin": "textproc/expat2",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": {
+      "DOCS": "on",
+      "STATIC": "off",
+      "TEST": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libm.so.5"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:07:16+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:libexpat_project:libexpat:2.10.0:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "gettext-runtime",
+    "version": "1.0_2",
+    "origin": "devel/gettext-runtime",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "and",
+    "licenses": [
+      "GPLv3+",
+      "LGPL21+"
+    ],
+    "deps": {
+      "indexinfo": {
+        "origin": "print/indexinfo",
+        "version": "0.3.1_1"
+      }
+    },
+    "options": {
+      "DOCS": "on"
+    },
+    "shlibs_required": [
+      "libc++.so.1",
+      "libc.so.7",
+      "libcxxrt.so.1",
+      "libgcc_s.so.1",
+      "libm.so.5",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:07:16+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:gnu:gettext:1.0:*:*:*:*:freebsd15:x64:2",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "gmake",
+    "version": "4.4.1_1",
+    "origin": "devel/gmake",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "GPLv3"
+    ],
+    "deps": {
+      "gettext-runtime": {
+        "origin": "devel/gettext-runtime",
+        "version": "1.0_2"
+      },
+      "indexinfo": {
+        "origin": "print/indexinfo",
+        "version": "0.3.1_1"
+      }
+    },
+    "options": {
+      "NLS": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libintl.so.8"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:09:13+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:gnu:make:4.4.1:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "gmake",
+    "version": "4.4.1_1",
+    "origin": "devel/gmake",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "GPLv3"
+    ],
+    "deps": {
+      "gettext-runtime": {
+        "origin": "devel/gettext-runtime",
+        "version": "1.0_2"
+      },
+      "indexinfo": {
+        "origin": "print/indexinfo",
+        "version": "0.3.1_1"
+      }
+    },
+    "options": {
+      "NLS": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libintl.so.8"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:09:13+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:gnu:make:4.4.1:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "googletest",
+    "version": "1.16.0",
+    "origin": "devel/googletest",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "BSD3CLAUSE"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc++.so.1",
+      "libc.so.7",
+      "libcxxrt.so.1",
+      "libgcc_s.so.1",
+      "libm.so.5",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T02:26:21+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "googletest",
+    "version": "1.16.0",
+    "origin": "devel/googletest",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "BSD3CLAUSE"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc++.so.1",
+      "libc.so.7",
+      "libcxxrt.so.1",
+      "libgcc_s.so.1",
+      "libm.so.5",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T02:26:21+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "hdr_histogram",
+    "version": "0.11.10",
+    "origin": "graphics/hdr_histogram",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "and",
+    "licenses": [
+      "BSD2CLAUSE",
+      "CC0-1.0"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libm.so.5",
+      "librt.so.1",
+      "libthr.so.3",
+      "libz.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T02:28:23+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "hdr_histogram",
+    "version": "0.11.10",
+    "origin": "graphics/hdr_histogram",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "and",
+    "licenses": [
+      "BSD2CLAUSE",
+      "CC0-1.0"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libm.so.5",
+      "librt.so.1",
+      "libthr.so.3",
+      "libz.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T02:28:23+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "icu",
+    "version": "76.1_1,1",
+    "origin": "devel/icu",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "ICU"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc++.so.1",
+      "libc.so.7",
+      "libcxxrt.so.1",
+      "libgcc_s.so.1",
+      "libm.so.5",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:22:10+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:icu-project:international_components_for_unicode:76.1:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "indexinfo",
+    "version": "0.3.1_1",
+    "origin": "print/indexinfo",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "BSD2CLAUSE"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libz.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T01:11:55+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "libada",
+    "version": "3.4.4",
+    "origin": "devel/libada",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "or",
+    "licenses": [
+      "APACHE20",
+      "MIT"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc++.so.1",
+      "libc.so.7",
+      "libcxxrt.so.1",
+      "libgcc_s.so.1",
+      "libm.so.5"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T02:28:20+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "libada",
+    "version": "3.4.4",
+    "origin": "devel/libada",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "or",
+    "licenses": [
+      "APACHE20",
+      "MIT"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc++.so.1",
+      "libc.so.7",
+      "libcxxrt.so.1",
+      "libgcc_s.so.1",
+      "libm.so.5"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T02:28:20+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "libedit",
+    "version": "3.1.20260512_1,1",
+    "origin": "devel/libedit",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "BSD2CLAUSE"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libncursesw.so.9",
+      "libtinfow.so.9"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:07:16+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:libedit_project:libedit:3.1.20260512:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "libffi",
+    "version": "3.8.0_1",
+    "origin": "devel/libffi",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": {
+      "indexinfo": {
+        "origin": "print/indexinfo",
+        "version": "0.3.1_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:07:16+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:libffi_project:libffi:3.8.0:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "liblz4",
+    "version": "1.10.0_3,1",
+    "origin": "archivers/liblz4",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "and",
+    "licenses": [
+      "BSD2CLAUSE",
+      "GPLv2"
+    ],
+    "deps": null,
+    "options": {
+      "TEST": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:09:47+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:lz4_project:lz4:1.10.0:*:*:*:*:freebsd15:x64:3",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "libnghttp2",
+    "version": "1.70.0_1",
+    "origin": "www/libnghttp2",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:07:31+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:nghttp2:nghttp2:1.70.0:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "libnghttp3",
+    "version": "1.18.0",
+    "origin": "www/libnghttp3",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T01:13:42+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "libnghttp3",
+    "version": "1.18.0",
+    "origin": "www/libnghttp3",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T01:13:42+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "libngtcp2",
+    "version": "1.25.0",
+    "origin": "net/libngtcp2",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T01:13:44+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "libngtcp2",
+    "version": "1.25.0",
+    "origin": "net/libngtcp2",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T01:13:44+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "libuv",
+    "version": "1.52.1_1",
+    "origin": "devel/libuv",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:07:30+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:libuv:libuv:1.52.1:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "libuv",
+    "version": "1.52.1_1",
+    "origin": "devel/libuv",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:07:30+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:libuv:libuv:1.52.1:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "llhttp",
+    "version": "9.4.3_1",
+    "origin": "www/llhttp",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": {
+      "STATIC": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:18:18+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:llhttp:llhttp:9.4.3:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "llhttp",
+    "version": "9.4.3_1",
+    "origin": "www/llhttp",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": {
+      "STATIC": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:18:18+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:llhttp:llhttp:9.4.3:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "mpdecimal",
+    "version": "4.0.1",
+    "origin": "math/mpdecimal",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "BSD2CLAUSE"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc++.so.1",
+      "libc.so.7",
+      "libcxxrt.so.1",
+      "libgcc_s.so.1",
+      "libm.so.5",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T01:13:57+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "nbytes",
+    "version": "0.1.4",
+    "origin": "www/nbytes",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc++.so.1",
+      "libc.so.7",
+      "libcxxrt.so.1",
+      "libgcc_s.so.1",
+      "libm.so.5"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T02:28:12+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "nbytes",
+    "version": "0.1.4",
+    "origin": "www/nbytes",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc++.so.1",
+      "libc.so.7",
+      "libcxxrt.so.1",
+      "libgcc_s.so.1",
+      "libm.so.5"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T02:28:12+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "node24",
+    "version": "24.22.3",
+    "origin": "www/node24",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": {
+      "brotli": {
+        "origin": "archivers/brotli",
+        "version": "1.2.1_1,1"
+      },
+      "c-ares": {
+        "origin": "dns/c-ares",
+        "version": "1.34.8"
+      },
+      "corepack": {
+        "origin": "www/corepack",
+        "version": "0.36.0"
+      },
+      "googletest": {
+        "origin": "devel/googletest",
+        "version": "1.16.0"
+      },
+      "hdr_histogram": {
+        "origin": "graphics/hdr_histogram",
+        "version": "0.11.10"
+      },
+      "icu": {
+        "origin": "devel/icu",
+        "version": "76.1_1,1"
+      },
+      "libada": {
+        "origin": "devel/libada",
+        "version": "3.4.4"
+      },
+      "libnghttp2": {
+        "origin": "www/libnghttp2",
+        "version": "1.70.0_1"
+      },
+      "libnghttp3": {
+        "origin": "www/libnghttp3",
+        "version": "1.18.0"
+      },
+      "libngtcp2": {
+        "origin": "net/libngtcp2",
+        "version": "1.25.0"
+      },
+      "libuv": {
+        "origin": "devel/libuv",
+        "version": "1.52.1_1"
+      },
+      "llhttp": {
+        "origin": "www/llhttp",
+        "version": "9.4.3_1"
+      },
+      "nbytes": {
+        "origin": "www/nbytes",
+        "version": "0.1.4"
+      },
+      "simdjson": {
+        "origin": "devel/simdjson",
+        "version": "5.0.5"
+      },
+      "sqlite3": {
+        "origin": "databases/sqlite3",
+        "version": "3.54.1_1,1"
+      },
+      "uvwasi": {
+        "origin": "devel/uvwasi",
+        "version": "0.0.23"
+      },
+      "zstd": {
+        "origin": "archivers/zstd",
+        "version": "1.5.7_3"
+      }
+    },
+    "options": {
+      "BUNDLED_SSL": "off",
+      "DOCS": "on",
+      "JIT": "on"
+    },
+    "shlibs_required": [
+      "libada.so.3",
+      "libbrotlidec.so.1",
+      "libbrotlienc.so.1",
+      "libc++.so.1",
+      "libc.so.7",
+      "libcares.so.2",
+      "libcrypto.so.35",
+      "libcxxrt.so.1",
+      "libexecinfo.so.1",
+      "libgtest.so.1.16.0",
+      "libhdr_histogram.so.6",
+      "libicui18n.so.76",
+      "libicuuc.so.76",
+      "libkvm.so.7",
+      "libllhttp.so.9.4",
+      "libm.so.5",
+      "libnbytes.so",
+      "libnghttp2.so.14",
+      "libnghttp3.so.9",
+      "libngtcp2.so.16",
+      "libsimdjson.so.34",
+      "libsqlite3.so.0",
+      "libssl.so.35",
+      "libthr.so.3",
+      "libutil.so.10",
+      "libuv.so.1",
+      "libuvwasi.so",
+      "libz.so.6",
+      "libzstd.so.1"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:19:36+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "94bfacf81d34d807938bd582d14b9f851d733beb",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "node24",
+    "version": "24.22.3",
+    "origin": "www/node24",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": {
+      "brotli": {
+        "origin": "archivers/brotli",
+        "version": "1.2.1_1,1"
+      },
+      "c-ares": {
+        "origin": "dns/c-ares",
+        "version": "1.34.8"
+      },
+      "corepack": {
+        "origin": "www/corepack",
+        "version": "0.36.0"
+      },
+      "googletest": {
+        "origin": "devel/googletest",
+        "version": "1.16.0"
+      },
+      "hdr_histogram": {
+        "origin": "graphics/hdr_histogram",
+        "version": "0.11.10"
+      },
+      "icu": {
+        "origin": "devel/icu",
+        "version": "76.1_1,1"
+      },
+      "libada": {
+        "origin": "devel/libada",
+        "version": "3.4.4"
+      },
+      "libnghttp2": {
+        "origin": "www/libnghttp2",
+        "version": "1.70.0_1"
+      },
+      "libnghttp3": {
+        "origin": "www/libnghttp3",
+        "version": "1.18.0"
+      },
+      "libngtcp2": {
+        "origin": "net/libngtcp2",
+        "version": "1.25.0"
+      },
+      "libuv": {
+        "origin": "devel/libuv",
+        "version": "1.52.1_1"
+      },
+      "llhttp": {
+        "origin": "www/llhttp",
+        "version": "9.4.3_1"
+      },
+      "nbytes": {
+        "origin": "www/nbytes",
+        "version": "0.1.4"
+      },
+      "simdjson": {
+        "origin": "devel/simdjson",
+        "version": "5.0.5"
+      },
+      "sqlite3": {
+        "origin": "databases/sqlite3",
+        "version": "3.54.1_1,1"
+      },
+      "uvwasi": {
+        "origin": "devel/uvwasi",
+        "version": "0.0.23"
+      },
+      "zstd": {
+        "origin": "archivers/zstd",
+        "version": "1.5.7_3"
+      }
+    },
+    "options": {
+      "BUNDLED_SSL": "off",
+      "DOCS": "on",
+      "JIT": "on"
+    },
+    "shlibs_required": [
+      "libada.so.3",
+      "libbrotlidec.so.1",
+      "libbrotlienc.so.1",
+      "libc++.so.1",
+      "libc.so.7",
+      "libcares.so.2",
+      "libcrypto.so.35",
+      "libcxxrt.so.1",
+      "libexecinfo.so.1",
+      "libgtest.so.1.16.0",
+      "libhdr_histogram.so.6",
+      "libicui18n.so.76",
+      "libicuuc.so.76",
+      "libkvm.so.7",
+      "libllhttp.so.9.4",
+      "libm.so.5",
+      "libnbytes.so",
+      "libnghttp2.so.14",
+      "libnghttp3.so.9",
+      "libngtcp2.so.16",
+      "libsimdjson.so.34",
+      "libsqlite3.so.0",
+      "libssl.so.35",
+      "libthr.so.3",
+      "libutil.so.10",
+      "libuv.so.1",
+      "libuvwasi.so",
+      "libz.so.6",
+      "libzstd.so.1"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:19:36+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "94bfacf81d34d807938bd582d14b9f851d733beb",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "npm-node24",
+    "version": "12.0.2_1",
+    "origin": "www/npm-node24",
+    "abi": "FreeBSD:15:*",
+    "arch": "freebsd:15:*",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "ART20"
+    ],
+    "deps": {
+      "gmake": {
+        "origin": "devel/gmake",
+        "version": "4.4.1_1"
+      },
+      "node24": {
+        "origin": "www/node24",
+        "version": "24.22.3"
+      },
+      "python312": {
+        "origin": "lang/python312",
+        "version": "3.12.16_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": null,
+    "annotations": {
+      "build_timestamp": "2026-11-28T08:56:41+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:npmjs:npm:12.0.2:*:*:*:*:freebsd15:*:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "npm-node24",
+    "version": "12.0.2_1",
+    "origin": "www/npm-node24",
+    "abi": "FreeBSD:15:*",
+    "arch": "freebsd:15:*",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "ART20"
+    ],
+    "deps": {
+      "gmake": {
+        "origin": "devel/gmake",
+        "version": "4.4.1_1"
+      },
+      "node24": {
+        "origin": "www/node24",
+        "version": "24.22.3"
+      },
+      "python312": {
+        "origin": "lang/python312",
+        "version": "3.12.16_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": null,
+    "annotations": {
+      "build_timestamp": "2026-11-28T08:56:41+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:npmjs:npm:12.0.2:*:*:*:*:freebsd15:*:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "python312",
+    "version": "3.12.16_1",
+    "origin": "lang/python312",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PSFL"
+    ],
+    "deps": {
+      "expat": {
+        "origin": "textproc/expat2",
+        "version": "2.10.0_1"
+      },
+      "gettext-runtime": {
+        "origin": "devel/gettext-runtime",
+        "version": "1.0_2"
+      },
+      "libffi": {
+        "origin": "devel/libffi",
+        "version": "3.8.0_1"
+      },
+      "mpdecimal": {
+        "origin": "math/mpdecimal",
+        "version": "4.0.1"
+      },
+      "readline": {
+        "origin": "devel/readline",
+        "version": "8.3.6_1"
+      }
+    },
+    "options": {
+      "DEBUG": "off",
+      "FNV": "off",
+      "IPV6": "on",
+      "LIBMPDEC": "on",
+      "LTO": "on",
+      "NLS": "on",
+      "PYMALLOC": "on",
+      "SIPHASH": "off"
+    },
+    "shlibs_required": [
+      "libbz2.so.4",
+      "libc.so.7",
+      "libcrypt.so.5",
+      "libcrypto.so.35",
+      "libdl.so.1",
+      "libexpat.so.1",
+      "libffi.so.8",
+      "libintl.so.8",
+      "liblzma.so.5",
+      "libm.so.5",
+      "libmpdec.so.4",
+      "libncursesw.so.9",
+      "libpanelw.so.6",
+      "libreadline.so.8",
+      "libssl.so.35",
+      "libthr.so.3",
+      "libtinfow.so.9",
+      "libutil.so.10",
+      "libz.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:09:14+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:python:python:3.12.16:*:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "readline",
+    "version": "8.3.6_1",
+    "origin": "devel/readline",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "GPLv3"
+    ],
+    "deps": {
+      "indexinfo": {
+        "origin": "print/indexinfo",
+        "version": "0.3.1_1"
+      }
+    },
+    "options": {
+      "BRACKETEDPASTE": "on",
+      "DOCS": "on"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libtinfow.so.9"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:07:16+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:gnu:readline:8.3:6:*:*:*:freebsd15:x64:1",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "simdjson",
+    "version": "5.0.5",
+    "origin": "devel/simdjson",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "or",
+    "licenses": [
+      "APACHE20",
+      "MIT"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc++.so.1",
+      "libc.so.7",
+      "libcxxrt.so.1",
+      "libgcc_s.so.1",
+      "libm.so.5",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T02:28:37+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "926a2306f4cbefd0e0cb6ade446ba108ad2213cd",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "simdjson",
+    "version": "5.0.5",
+    "origin": "devel/simdjson",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "or",
+    "licenses": [
+      "APACHE20",
+      "MIT"
+    ],
+    "deps": null,
+    "options": null,
+    "shlibs_required": [
+      "libc++.so.1",
+      "libc.so.7",
+      "libcxxrt.so.1",
+      "libgcc_s.so.1",
+      "libm.so.5",
+      "libthr.so.3"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-19T02:28:37+0000",
+      "built_by": "poudriere-git-3.4.8-17-g835f702e",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "926a2306f4cbefd0e0cb6ade446ba108ad2213cd",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "d3544cd05a5fbd09efb21a1f3a33c9911c574ae9"
+    }
+  },
+  {
+    "name": "sqlite3",
+    "version": "3.54.1_1,1",
+    "origin": "databases/sqlite3",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "PD"
+    ],
+    "deps": {
+      "libedit": {
+        "origin": "devel/libedit",
+        "version": "3.1.20260512_1,1"
+      }
+    },
+    "options": {
+      "ARMOR": "off",
+      "DBPAGE": "on",
+      "DBSTAT": "on",
+      "DIRECT_READ": "on",
+      "DQS": "off",
+      "EXAMPLES": "on",
+      "EXTENSION": "on",
+      "FTS3_TOKEN": "on",
+      "FTS4": "on",
+      "FTS5": "on",
+      "GEOPOLY": "off",
+      "ICU": "off",
+      "LIBEDIT": "on",
+      "LIKENOTBLOB": "off",
+      "MEMMAN": "off",
+      "METADATA": "on",
+      "NORMALIZE": "off",
+      "NULL_TRIM": "off",
+      "OFFSET": "off",
+      "RBU": "off",
+      "READLINE": "off",
+      "RTREE": "on",
+      "RTREE_INT": "off",
+      "SECURE_DELETE": "on",
+      "SESSION": "on",
+      "SORT_REF": "off",
+      "SOUNDEX": "off",
+      "STAT3": "off",
+      "STAT4": "off",
+      "STATIC": "off",
+      "STMT": "off",
+      "TCL": "off",
+      "THREADS": "on",
+      "TRUSTED_SCHEMA": "off",
+      "TS0": "off",
+      "TS1": "on",
+      "TS2": "off",
+      "TS3": "off",
+      "UNICODE61": "on",
+      "UNKNOWN_SQL": "off",
+      "UNLOCK_NOTIFY": "on",
+      "UPDATE_LIMIT": "off",
+      "URI": "on",
+      "URI_AUTHORITY": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "libedit.so.8",
+      "libm.so.5",
+      "libncursesw.so.9",
+      "libthr.so.3",
+      "libz.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:08:34+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:sqlite:sqlite:3.54.1:*:*:*:*:freebsd15:x64:1",
+      "flavor": "default",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "uvwasi",
+    "version": "0.0.23",
+    "origin": "devel/uvwasi",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": {
+      "libuv": {
+        "origin": "devel/libuv",
+        "version": "1.52.1_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libuv.so.1"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:19:19+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "uvwasi",
+    "version": "0.0.23",
+    "origin": "devel/uvwasi",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "single",
+    "licenses": [
+      "MIT"
+    ],
+    "deps": {
+      "libuv": {
+        "origin": "devel/libuv",
+        "version": "1.52.1_1"
+      }
+    },
+    "options": null,
+    "shlibs_required": [
+      "libc.so.7",
+      "libuv.so.1"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T02:19:19+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "46cf3d9696491c61d91ecd22db11c7f7c1e62c24",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  },
+  {
+    "name": "zstd",
+    "version": "1.5.7_3",
+    "origin": "archivers/zstd",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "licenselogic": "or",
+    "licenses": [
+      "BSD3CLAUSE",
+      "GPLv2"
+    ],
+    "deps": {
+      "liblz4": {
+        "origin": "archivers/liblz4",
+        "version": "1.10.0_3,1"
+      }
+    },
+    "options": {
+      "LZ4": "on",
+      "OPTIMIZED_CFLAGS": "off"
+    },
+    "shlibs_required": [
+      "libc.so.7",
+      "liblz4.so.1",
+      "liblzma.so.5",
+      "libthr.so.3",
+      "libz.so.6"
+    ],
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-11-28T01:10:18+0000",
+      "built_by": "poudriere-git-3.4.8-18-gc8f55cef",
+      "cpe": "cpe:2.3:a:facebook:zstandard:1.5.7:*:*:*:*:freebsd15:x64:3",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "43a930d1935447a3b8fc24edbdf8d04b6f569682",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "9df6256f4f67035b1c1adadaafdb0e2e6493bc1e"
+    }
+  }
+]

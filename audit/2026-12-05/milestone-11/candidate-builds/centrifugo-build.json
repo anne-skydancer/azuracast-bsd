@@ -1,0 +1,39 @@
+{
+  "command": [
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/toolchain/go/bin/go",
+    "build",
+    "-mod=readonly",
+    "-trimpath",
+    "-buildvcs=false",
+    "-p",
+    "2",
+    "-ldflags",
+    "-s -w",
+    "-o",
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/artifacts/bin/centrifugo",
+    "."
+  ],
+  "exit": 0,
+  "seconds": 36.128394726023544,
+  "pin": {
+    "repository": "https://github.com/centrifugal/centrifugo",
+    "tag": "v6.10.4",
+    "commit": "92e02bd5ef29d2684f41c40e9e5bd8cac2865575",
+    "published": "2026-11-30T19:12:59Z",
+    "files": {
+      "go.mod": {
+        "url": "https://raw.githubusercontent.com/centrifugal/centrifugo/92e02bd5ef29d2684f41c40e9e5bd8cac2865575/go.mod",
+        "sha256": "7bb619d1ebd91d9bdc36db78d227a82a417b2743156ffd4fd62af7792d3f721c"
+      },
+      "LICENSE": {
+        "url": "https://raw.githubusercontent.com/centrifugal/centrifugo/92e02bd5ef29d2684f41c40e9e5bd8cac2865575/LICENSE",
+        "sha256": "59f0b33f92b56bdb4739c83181de8e56af2bc26b682aeed7fbdf87061b5376b0"
+      }
+    },
+    "qualification": "candidate only, not qualified"
+  },
+  "archive_url": "https://codeload.github.com/centrifugal/centrifugo/tar.gz/92e02bd5ef29d2684f41c40e9e5bd8cac2865575",
+  "archive_sha256": "310a2a536ea7d3f2ea46a0a03539e9f5a80de40deeb35d47c380fd29755adfc1",
+  "system_packages_modified": false,
+  "sha256": "a7aa7bb2477d1321a1ff281126a3c5731d0d570a8d82c03a870ee8bb432d3fd5"
+}

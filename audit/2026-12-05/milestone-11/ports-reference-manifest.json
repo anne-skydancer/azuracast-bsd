@@ -1,0 +1,38 @@
+{
+  "snapshot": "4213135db583e4cec375affcc888a3a1d7e0b5be",
+  "source": "https://git.FreeBSD.org/ports.git",
+  "files": {
+    "ftp/sftpgo/Makefile": {
+      "sha256": "c773ff701d4cf8127ae215986cdf8baa31297a865d730a4a76a6dc9b9e003b3c",
+      "bytes": 2218
+    },
+    "ftp/sftpgo/distinfo": {
+      "sha256": "57e2f3a33d455560cd79013a11ca3a4239247b2ea6efe34eb2bb855e93fc2179",
+      "bytes": 187
+    },
+    "ftp/sftpgo/files/sftpgo.in": {
+      "sha256": "b44d6583a80b36a802cd724ba475efa81ca801fc4ca9642626ec4818c9fedb69",
+      "bytes": 1923
+    },
+    "lang/go127/Makefile": {
+      "sha256": "4dfec43b02b303b7253025828b9e4840a25ff04803136def27f95965ee058e08",
+      "bytes": 82
+    },
+    "audio/icecast/Makefile": {
+      "sha256": "b9d539e255de30b3f94d94f55cfba9e1e1fd9f334feb617f29c4be562f753d84",
+      "bytes": 1202
+    },
+    "audio/icecast/distinfo": {
+      "sha256": "4e00776911a34193c7abb8c31b2c2f5028296e46cebef382a356284eb8ab3f4b",
+      "bytes": 304
+    },
+    "UIDs": {
+      "sha256": "bacd518655818dabb0a9ddc0ab80cf34f19469b041ac895716d3e6c7b1bd4c8b",
+      "bytes": 51068
+    },
+    "GIDs": {
+      "sha256": "102bf9507a7d59961630eb13ac8fc4efa80397f5f16e894409e9dcf22d88f0a6",
+      "bytes": 13453
+    }
+  }
+}

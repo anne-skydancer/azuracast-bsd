@@ -1,0 +1,26 @@
+{
+  "sftpgo-release.json": {
+    "url": "https://api.github.com/repos/drakkan/sftpgo/releases/latest",
+    "sha256": "52fee2b6b5c4a8e81a4f11f23f5a453c451969f0dcfa381df5e314dd18c91227",
+    "bytes": 37399,
+    "status": "fetched"
+  },
+  "sftpgo-advisories.json": {
+    "url": "https://api.github.com/repos/drakkan/sftpgo/security-advisories?per_page=100",
+    "sha256": "b8ec1412ab9665b1d86dfdd2cada1bc5f2be44dbcbe81bda6dd0c1c6ad636349",
+    "bytes": 58187,
+    "status": "fetched"
+  },
+  "centrifugo-release.json": {
+    "url": "https://api.github.com/repos/centrifugal/centrifugo/releases/latest",
+    "sha256": "32dae9e1ab6f498cbfe4b50a7ad93c56bdfafe14612e0c43f2ee108a37743819",
+    "bytes": 50384,
+    "status": "fetched"
+  },
+  "centrifugo-advisories.json": {
+    "url": "https://api.github.com/repos/centrifugal/centrifugo/security-advisories?per_page=100",
+    "sha256": "cd94a73bbb7e8a1382e39180cf132099aca89aefea964f006c559d49cfe24900",
+    "bytes": 120921,
+    "status": "fetched"
+  }
+}

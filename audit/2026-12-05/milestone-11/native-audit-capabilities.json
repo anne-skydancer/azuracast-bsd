@@ -1,0 +1,55 @@
+{
+  "accepted_base": "552507d786a666011aab35f4f50504243ad15298",
+  "uid": 1001,
+  "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+  "native_pkg": {
+    "command": [
+      "/usr/local/sbin/pkg",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "2.9.2\n",
+    "stderr": ""
+  },
+  "system_packages": {
+    "command": [
+      "/usr/local/sbin/pkg",
+      "query",
+      "-a",
+      "%n|%v|%o|%L"
+    ],
+    "exit": 0,
+    "stdout": "brotli|1.2.1_1,1|archivers/brotli|MIT\ncmake|3.31.12|devel/cmake|NA\ncmake-core|3.31.12_4|devel/cmake-core|BSD3CLAUSE\ncmake-doc|3.31.12|devel/cmake-doc|BSD3CLAUSE\ncmake-man|3.31.12|devel/cmake-man|BSD3CLAUSE\ncurl|8.23.0_1|ftp/curl|MIT\nexpat|2.10.0_1|textproc/expat2|MIT\nfortune-mod-epictetus|0.2|misc/fortune-mod-epictetus|BSD2CLAUSE\nfortune-mod-freebsd-classic|g20171128|misc/fortune-mod-freebsd-classic|\nfortune-mod-futurama|0.2_4|misc/fortune-mod-futurama|\ngettext-runtime|1.0_2|devel/gettext-runtime|GPLv3+, LGPL21+\ngit|2.56.1_1|devel/git|GPLv2\ngmake|4.4.1_1|devel/gmake|GPLv3\nindexinfo|0.3.1_1|print/indexinfo|BSD2CLAUSE\njsoncpp|1.9.8_1|devel/jsoncpp|MIT\nlibffi|3.8.0_1|devel/libffi|MIT\nlibiconv|1.18_1|converters/libiconv|GPLv3\nlibidn2|2.3.8|dns/libidn2|GPLv3\nliblz4|1.10.0_3,1|archivers/liblz4|BSD2CLAUSE, GPLv2\nlibnghttp2|1.70.0_1|www/libnghttp2|MIT\nlibpsl|0.23.3|dns/libpsl|MIT\nlibssh2|1.11.1_2,3|security/libssh2|BSD3CLAUSE\nlibunistring|1.4.2_1|devel/libunistring|GPLv2, GFDL, LGPL3+\nlibuv|1.52.1_1|devel/libuv|MIT\nmpdecimal|4.0.1|math/mpdecimal|BSD2CLAUSE\nnano|9.2|editors/nano|GPLv3\nninja|1.13.2,4|devel/ninja|APACHE20\np5-Authen-SASL|2.2100|security/p5-Authen-SASL|ART10, GPLv1+\np5-Crypt-URandom|0.55|security/p5-Crypt-URandom|ART10, GPLv1+\np5-Digest-HMAC|1.05|security/p5-Digest-HMAC|ART10, GPLv1+\np5-Error|0.17030|lang/p5-Error|ART10, GPLv1+\np5-IO-Socket-SSL|2.099|security/p5-IO-Socket-SSL|ART10, GPLv1+\np5-MIME-Base32|1.303|converters/p5-MIME-Base32|ART10, GPLv1+\np5-MIME-Base64|3.16|converters/p5-MIME-Base64|ART10, GPLv1+\np5-Mozilla-CA|20261105|www/p5-Mozilla-CA|MPL20\np5-Net-SSLeay|1.94|security/p5-Net-SSLeay|OpenSSL\np5-URI|5.34|net/p5-URI|ART10, GPLv1+\npcre2|10.49_1|devel/pcre2|BSD3CLAUSE\nperl5|5.42.3_1|lang/perl5.42|ART10, GPLv1+\npkg|2.9.2|ports-mgmt/pkg|BSD2CLAUSE\npkgconf|3.0.7_1,1|devel/pkgconf|ISCL\npython312|3.12.16_1|lang/python312|PSFL\nreadline|8.3.6_1|devel/readline|GPLv3\nrhash|1.4.6_1|security/rhash|BSD0CLAUSE\nrsync|3.5.1_2|net/rsync|GPLv3+\nrust|1.98.1_1|lang/rust|MIT, APACHE20\nxxhash|0.8.4|devel/xxhash|BSD2CLAUSE\nzsh|5.9.2_1|shells/zsh|ZSH\nzsh-autosuggestions|0.7.1|shells/zsh-autosuggestions|MIT\nzsh-completions|0.36.0|shells/zsh-completions|ZSH\nzsh-fast-syntax-highlighting|1.56_1|shells/zsh-fast-syntax-highlighting|BSD3CLAUSE\nzsh-navigation-tools|2.2.7|shells/zsh-navigation-tools|MIT, GPLv3\nzsh-you-should-use|1.11.1|shells/zsh-you-should-use|GPLv3\nzstd|1.5.7_3|archivers/zstd|BSD3CLAUSE, GPLv2\n",
+    "stderr": ""
+  },
+  "php_modules": {
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "-m"
+    ],
+    "exit": 0,
+    "stdout": "[PHP Modules]\nCore\nctype\ncurl\ndate\ndom\nFFI\nfileinfo\nfilter\ngd\ngmp\nhash\niconv\nintl\njson\nlexbor\nlibxml\nmaxminddb\nmbstring\nmysqlnd\nopenssl\npcre\nPDO\npdo_pgsql\npdo_sqlite\nPhar\nrandom\nredis\nReflection\nsession\nSimpleXML\nSPL\nsqlite3\nstandard\ntokenizer\nuri\nxml\nxmlreader\nxmlwriter\nZend OPcache\n\n[Zend Modules]\nZend OPcache\n\n",
+    "stderr": ""
+  },
+  "ports_snapshot": "4213135db583e4cec375affcc888a3a1d7e0b5be",
+  "ports_sparse": {
+    "command": [
+      "git",
+      "sparse-checkout",
+      "list"
+    ],
+    "exit": 0,
+    "stdout": "audio/icecast\n",
+    "stderr": ""
+  },
+  "pkg_base_capabilities": {
+    "command": [
+      "/usr/local/sbin/pkg",
+      "create",
+      "--help"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "pkg: unrecognized option `--help'\nUsage: pkg create [-ehnqv] [-f format] [-l level] [-o outdir] [-p plist] [-r rootdir] [-t timestamp] [-T threads] -m metadatadir\nUsage: pkg create [-ehnqv] [-f format] [-l level] [-o outdir] [-r rootdir] [-t timestamp] [-T threads] -M manifest\n       pkg create [-eghnqvx] [-f format] [-l level] [-o outdir] [-r rootdir] [-t timestamp] [-T threads] pkg-name ...\n       pkg create [-ehnqv] [-f format] [-l level] [-o outdir] [-r rootdir] [-t timestamp] [-T threads] -a\n\nFor more information see 'pkg help create'.\n"
+  }
+}

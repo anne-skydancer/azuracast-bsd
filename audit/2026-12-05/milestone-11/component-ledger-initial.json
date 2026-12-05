@@ -1,0 +1,110 @@
+{
+  "php": {
+    "class": "existing runtime package",
+    "qualified": "8.5.13",
+    "origin": "lang/php85",
+    "license": "PHP301",
+    "note": "Required extensions from Composer plus qualified FPM/CLI; no development tools at installation."
+  },
+  "composer": {
+    "class": "build-only",
+    "qualified": "exact lockfile",
+    "license": "Per-package identities in composer.lock",
+    "note": "M10 no-dev tree; Supervisor and XML-RPC remain development-only."
+  },
+  "engine": {
+    "class": "application package component",
+    "qualified": "accepted M9 binary",
+    "license": "Project license and Cargo dependencies",
+    "note": "No source changes authorized without demonstrated installed-runtime defect."
+  },
+  "helper": {
+    "class": "application package component",
+    "qualified": "accepted M10 closefrom/daemon boundary",
+    "license": "Project license",
+    "note": "Build native, non-setuid; verify installed owner/mode."
+  },
+  "ffmpeg": {
+    "class": "existing runtime package",
+    "qualified": "9.0.2",
+    "origin": "multimedia/ffmpeg",
+    "license": "GPL-compatible configured build; inspect package options",
+    "note": "Actual MP3/Vorbis/AAC encoders and HLS; stock package equivalence not assumed."
+  },
+  "icecast": {
+    "class": "separately packaged corrected native dependency",
+    "qualified": "2.5.0 with accepted listener-lock patch",
+    "origin": "audio/icecast overlay",
+    "license": "GPLv2",
+    "note": "New reproducible patched package and shutdown regression required."
+  },
+  "postgresql": {
+    "class": "runtime client / administrator-provided capability",
+    "qualified": "18.7",
+    "license": "PostgreSQL",
+    "note": "Local or external; app package must never initialize/destroy a server cluster."
+  },
+  "valkey": {
+    "class": "runtime dependency / administrator-managed service",
+    "qualified": "9.1.3",
+    "license": "BSD3CLAUSE",
+    "note": "Retain authenticated readiness; local/external configuration."
+  },
+  "nginx": {
+    "class": "existing runtime package",
+    "qualified": "1.30.8",
+    "license": "BSD2CLAUSE",
+    "note": "Application-owned instance, not competing stock rc owner; TLS/reverse proxy qualification required."
+  },
+  "sftpgo": {
+    "class": "mandatory native SFTP capability, administrator-disableable listener",
+    "qualified": null,
+    "legacy_pin": "2.6.4",
+    "origin": "ftp/sftpgo",
+    "license": "Review selected source license",
+    "note": "Existing app credentials/ownership/storage retained. Legacy pin is not a qualified safe target; advisory and callback compatibility review required."
+  },
+  "centrifugo": {
+    "class": "retained parity dependency, feature qualification required",
+    "qualified": null,
+    "legacy_pin": "6.9.0",
+    "license": "Review selected source license",
+    "note": "Actual service hardcodes loopback publish API 6025; legacy config exposes insecure admin/internal listeners, not an installed production template."
+  },
+  "go": {
+    "class": "build-only",
+    "qualified": null,
+    "origin": "lang/go127 or selected compatible toolchain",
+    "license": "BSD3CLAUSE",
+    "note": "Build SFTPGo/Centrifugo only. No interpreter/orchestration layer or Rust port."
+  },
+  "frontend": {
+    "class": "application package build artifact",
+    "qualified": "accepted npm lockfile; native type check only at M10",
+    "license": "Project and npm dependency licenses",
+    "note": "Actual Vite production build must be constructed; Node/npm build-only."
+  },
+  "zstd": {
+    "class": "corrected runtime dependency",
+    "qualified": "1.6.0 private build",
+    "license": "BSD3CLAUSE/GPLv2 alternative",
+    "note": "Private replaced library is not a reproducible package. Preserve accepted correction in a native dependency package."
+  },
+  "python": {
+    "class": "qualification/build unless actual runtime dependency requires it",
+    "qualified": "3.12.16 with accepted imap/pop backports in private profile",
+    "license": "Python-2.0",
+    "note": "No Supervisor production requirement; derive whether packaged runtime still needs Python transitively before declaring it required."
+  },
+  "base": {
+    "class": "base system",
+    "qualified": "FreeBSD 15.1-RELEASE-p7",
+    "license": "FreeBSD base licenses",
+    "note": "rc.subr/service/sysrc, daemon, ps/procstat/sockstat, cron/newsyslog. No new resident controller."
+  },
+  "obsolete": {
+    "class": "obsolete upstream/install dependencies",
+    "qualified": null,
+    "note": "No MySQL/MariaDB, SHOUTcast, Stereo Tool, Docker, Linuxulator, runtime compilers, production Supervisor or installation-time source downloads."
+  }
+}

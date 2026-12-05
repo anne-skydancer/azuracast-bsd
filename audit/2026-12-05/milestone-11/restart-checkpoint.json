@@ -1,0 +1,22 @@
+{
+  "time_utc": "2026-12-05T17:37:51.875555+00:00",
+  "accepted_base": "552507d786a666011aab35f4f50504243ad15298",
+  "branch": "milestone11/native-distribution",
+  "private_workspace": "/home/anne/.cache/azuracast-qualification/application/milestone11",
+  "candidate_binaries": {
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/artifacts/bin/sftpgo": "ab4610fd67165f1d7bbb2df16fb3d6257e0fef76efb0b831d457c28135166464",
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/artifacts/bin/centrifugo": "a7aa7bb2477d1321a1ff281126a3c5731d0d570a8d82c03a870ee8bb432d3fd5"
+  },
+  "active_own_uid_process_names": [
+    "ps",
+    "python3.12",
+    "sshd-session"
+  ],
+  "no_build_or_qualification_service_remains": true,
+  "accepted_trees_committed_diff": "",
+  "m9_evidence_and_fixtures_untouched": true,
+  "system_packages_modified_by_agent": false,
+  "extra_privileges_obtained": false,
+  "pushed": false,
+  "qualification_status": "M11 incomplete. Audit/source pins and successful candidate builds only, not package or installed qualification."
+}

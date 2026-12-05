@@ -1,0 +1,569 @@
+[
+  {
+    "component": "sftpgo",
+    "ghsa_id": "GHSA-5jhj-cjcp-jr8r",
+    "url": "https://github.com/drakkan/sftpgo/security/advisories/GHSA-5jhj-cjcp-jr8r",
+    "summary": "Share links were not revoked when the owning account was disabled or expired",
+    "severity": "medium",
+    "published": "2026-09-19T07:04:41Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "github.com/drakkan/sftpgo/v2"
+        },
+        "vulnerable_version_range": "<= 2.7.5",
+        "patched_versions": "2.7.6",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "sftpgo",
+    "ghsa_id": "GHSA-j4w8-6gjf-fqvg",
+    "url": "https://github.com/drakkan/sftpgo/security/advisories/GHSA-j4w8-6gjf-fqvg",
+    "summary": "Unbounded memory allocation when parsing SCP protocol records",
+    "severity": "medium",
+    "published": "2026-09-19T07:03:27Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "github.com/drakkan/sftpgo/v2"
+        },
+        "vulnerable_version_range": "2.7.5 ",
+        "patched_versions": "2.7.6",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "sftpgo",
+    "ghsa_id": "GHSA-f9qc-3v4f-32w3",
+    "url": "https://github.com/drakkan/sftpgo/security/advisories/GHSA-f9qc-3v4f-32w3",
+    "summary": "Stored cross-site scripting through directory names in the WebClient",
+    "severity": "high",
+    "published": "2026-09-19T07:04:03Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "sftpgo"
+        },
+        "vulnerable_version_range": "<= 2.7.5",
+        "patched_versions": "2.7.6",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "sftpgo",
+    "ghsa_id": "GHSA-wwv9-g5x4-966q",
+    "url": "https://github.com/drakkan/sftpgo/security/advisories/GHSA-wwv9-g5x4-966q",
+    "summary": "File pattern filters were not evaluated on the source of a copy",
+    "severity": "medium",
+    "published": "2026-09-19T07:04:34Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "github.com/drakkan/sftpgo/v2"
+        },
+        "vulnerable_version_range": ">= 2.5.0, <= 2.7.5",
+        "patched_versions": "2.7.6",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "sftpgo",
+    "ghsa_id": "GHSA-q7pc-356p-hggc",
+    "url": "https://github.com/drakkan/sftpgo/security/advisories/GHSA-q7pc-356p-hggc",
+    "summary": "Improper handling of malformed SSH channel requests",
+    "severity": "medium",
+    "published": "2026-07-17T17:01:12Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "github.com/drakkan/sftpgo/v2"
+        },
+        "vulnerable_version_range": "<= 2.7.4",
+        "patched_versions": "2.7.5",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "sftpgo",
+    "ghsa_id": "GHSA-fj9v-mxr3-w75w",
+    "url": "https://github.com/drakkan/sftpgo/security/advisories/GHSA-fj9v-mxr3-w75w",
+    "summary": "Folder Permission Bypass via Symlink Dereference",
+    "severity": "medium",
+    "published": "2026-06-29T10:14:21Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "github.com/drakkan/sftpgo/v2"
+        },
+        "vulnerable_version_range": "<= 2.7.3",
+        "patched_versions": "2.7.4",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "sftpgo",
+    "ghsa_id": "GHSA-3vcg-pv95-pq54",
+    "url": "https://github.com/drakkan/sftpgo/security/advisories/GHSA-3vcg-pv95-pq54",
+    "summary": "Stored XSS via inline parameter on public shares and user file download",
+    "severity": "low",
+    "published": "2026-05-30T20:35:13Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "github.com/drakkan/sftpgo/v2"
+        },
+        "vulnerable_version_range": ">= 2.2.0 <= 2.7.1",
+        "patched_versions": "2.7.3",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "sftpgo",
+    "ghsa_id": "GHSA-h64p-8h4r-6gfh",
+    "url": "https://github.com/drakkan/sftpgo/security/advisories/GHSA-h64p-8h4r-6gfh",
+    "summary": "Path confinement bypass in public browsable share partial ZIP download",
+    "severity": "medium",
+    "published": "2026-05-30T20:35:45Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "drakkan",
+          "name": "sftpgo"
+        },
+        "vulnerable_version_range": ">= 2.2.0 <= 2.7.1",
+        "patched_versions": "2.7.3",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "sftpgo",
+    "ghsa_id": "GHSA-m83q-5wr4-4gfp",
+    "url": "https://github.com/drakkan/sftpgo/security/advisories/GHSA-m83q-5wr4-4gfp",
+    "summary": "Improper sanitization of placeholders in group home directories/key prefixes",
+    "severity": "medium",
+    "published": "2026-03-13T18:26:30Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "sftpgo"
+        },
+        "vulnerable_version_range": ">= 2.3.0 <= 2.7.0",
+        "patched_versions": "2.7.1",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "sftpgo",
+    "ghsa_id": "GHSA-x8qh-7475-c5mp",
+    "url": "https://github.com/drakkan/sftpgo/security/advisories/GHSA-x8qh-7475-c5mp",
+    "summary": "Path Traversal and Permission Bypass via Path Normalization Discrepancy",
+    "severity": "medium",
+    "published": "2026-03-13T18:28:00Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "sftpgo"
+        },
+        "vulnerable_version_range": "<= 2.7.0",
+        "patched_versions": "2.7.1",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "sftpgo",
+    "ghsa_id": "GHSA-vj7w-3m8c-6vpx",
+    "url": "https://github.com/drakkan/sftpgo/security/advisories/GHSA-vj7w-3m8c-6vpx",
+    "summary": "Insufficient sanitization of user provided rsync command",
+    "severity": "high",
+    "published": "2025-02-07T19:34:34Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "sftpgo"
+        },
+        "vulnerable_version_range": ">= 0.9.5, <= 2.6.4",
+        "patched_versions": "2.6.5",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "sftpgo",
+    "ghsa_id": "GHSA-6943-qr24-82vx",
+    "url": "https://github.com/drakkan/sftpgo/security/advisories/GHSA-6943-qr24-82vx",
+    "summary": "Brute force takeover of OpenID Connect session cookies",
+    "severity": "medium",
+    "published": "2024-11-28T06:33:02Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "sftpgo"
+        },
+        "vulnerable_version_range": ">= 2.3.0, < 2.6.4",
+        "patched_versions": "2.6.4",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "sftpgo",
+    "ghsa_id": "GHSA-49cc-xrjf-9qf7",
+    "url": "https://github.com/drakkan/sftpgo/security/advisories/GHSA-49cc-xrjf-9qf7",
+    "summary": "Restrict command execution from the EventManager",
+    "severity": "medium",
+    "published": "2024-11-21T04:36:13Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "sftpgo"
+        },
+        "vulnerable_version_range": ">= 2.4.0, < 2.6.3",
+        "patched_versions": "2.6.3",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "sftpgo",
+    "ghsa_id": "GHSA-hw5f-6wvv-xcrh",
+    "url": "https://github.com/drakkan/sftpgo/security/advisories/GHSA-hw5f-6wvv-xcrh",
+    "summary": "Insufficient access control for password reset",
+    "severity": "medium",
+    "published": "2024-06-20T11:17:58Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "sftpgo"
+        },
+        "vulnerable_version_range": ">= v2.2.0, < v2.6.1",
+        "patched_versions": "v2.6.1",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "sftpgo",
+    "ghsa_id": "GHSA-cf7g-cm7q-rq7f",
+    "url": "https://github.com/drakkan/sftpgo/security/advisories/GHSA-cf7g-cm7q-rq7f",
+    "summary": "XSS Vulnerabilities in WebClient",
+    "severity": "medium",
+    "published": "2022-09-17T15:52:39Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "sftpgo"
+        },
+        "vulnerable_version_range": "< v2.3.5",
+        "patched_versions": "v2.3.5",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "sftpgo",
+    "ghsa_id": "GHSA-54qx-8p8w-xhg8",
+    "url": "https://github.com/drakkan/sftpgo/security/advisories/GHSA-54qx-8p8w-xhg8",
+    "summary": "Recovery codes abuse",
+    "severity": "medium",
+    "published": "2022-09-01T15:12:18Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "sftpgo"
+        },
+        "vulnerable_version_range": ">= v2.2.0, < v2.3.4",
+        "patched_versions": "v2.3.4",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "centrifugo",
+    "ghsa_id": "GHSA-xcch-wm46-g65g",
+    "url": "https://github.com/centrifugal/centrifugo/security/advisories/GHSA-xcch-wm46-g65g",
+    "summary": "Deadlock between recovery buffer and hub shard lock lets a client stop a hub shard (denial of service)",
+    "severity": "medium",
+    "published": "2026-09-29T04:25:30Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "github.com/centrifugal/centrifuge"
+        },
+        "vulnerable_version_range": "<= 0.39.2",
+        "patched_versions": "0.39.3",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "centrifugo",
+    "ghsa_id": "GHSA-98cg-m2cg-6xpr",
+    "url": "https://github.com/centrifugal/centrifugo/security/advisories/GHSA-98cg-m2cg-6xpr",
+    "summary": "Malicious/compromised server crashes any embedding application via malformed Reply frame (centrifugal/centrifuge-go dependency)",
+    "severity": "low",
+    "published": "2026-08-18T05:25:20Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "github.com/centrifugal/centrifuge-go"
+        },
+        "vulnerable_version_range": "<= 0.12.0",
+        "patched_versions": "0.12.1",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "centrifugo",
+    "ghsa_id": "GHSA-4r3x-2rwr-6w65",
+    "url": "https://github.com/centrifugal/centrifugo/security/advisories/GHSA-4r3x-2rwr-6w65",
+    "summary": "Unauthenticated remote crash via unbounded length-prefix in protobuf stream decoder (centrifugal/protocol dependency)",
+    "severity": "critical",
+    "published": "2026-08-18T05:21:44Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "github.com/centrifugal/protocol"
+        },
+        "vulnerable_version_range": "<= 0.19.2",
+        "patched_versions": "0.21.0",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "centrifugo",
+    "ghsa_id": "GHSA-8w47-3f5r-h9xm",
+    "url": "https://github.com/centrifugal/centrifugo/security/advisories/GHSA-8w47-3f5r-h9xm",
+    "summary": "No rate limiting or lockout on admin password authentication endpoint (POST /admin/auth)",
+    "severity": "medium",
+    "published": "2026-08-18T05:37:30Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "github.com/centrifugal/centrifugo"
+        },
+        "vulnerable_version_range": "<= 6.9.1",
+        "patched_versions": "6.9.2",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "centrifugo",
+    "ghsa_id": "GHSA-v4h4-9j4c-ghgp",
+    "url": "https://github.com/centrifugal/centrifugo/security/advisories/GHSA-v4h4-9j4c-ghgp",
+    "summary": "Administrator tokens are transmitted via URL query parameters, posing a risk of credential leakage",
+    "severity": "low",
+    "published": "2026-07-13T06:23:53Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "https://github.com/centrifugal/centrifugo"
+        },
+        "vulnerable_version_range": "<=6.9.0",
+        "patched_versions": "6.9.1",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "centrifugo",
+    "ghsa_id": "GHSA-9468-v6mj-fppw",
+    "url": "https://github.com/centrifugal/centrifugo/security/advisories/GHSA-9468-v6mj-fppw",
+    "summary": "Client-forgeable headers emulation lets any client spoof headers forwarded to proxy backends",
+    "severity": "high",
+    "published": "2026-07-07T06:45:19Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "github.com/centrifugal/centrifugo"
+        },
+        "vulnerable_version_range": "<= 6.8.4",
+        "patched_versions": "6.9.0",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "centrifugo",
+    "ghsa_id": "GHSA-q6mr-3g59-5m8x",
+    "url": "https://github.com/centrifugal/centrifugo/security/advisories/GHSA-q6mr-3g59-5m8x",
+    "summary": "Decompression bomb DoS via permessage-deflate in unidirectional WebSocket transport",
+    "severity": "high",
+    "published": "2026-06-30T05:09:15Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "github.com/centrifugal/centrifugo"
+        },
+        "vulnerable_version_range": "<= 6.8.3",
+        "patched_versions": "6.8.4",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "centrifugo",
+    "ghsa_id": "GHSA-g6vg-wj8f-48cj",
+    "url": "https://github.com/centrifugal/centrifugo/security/advisories/GHSA-g6vg-wj8f-48cj",
+    "summary": "Dynamic JWKS key cache keyed only by `kid` allows cross-issuer JWT authentication bypass",
+    "severity": "high",
+    "published": "2026-05-27T18:20:58Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "github.com/centrifugal/centrifugo/v6"
+        },
+        "vulnerable_version_range": "<= 6.8.0",
+        "patched_versions": "6.8.1",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "centrifugo",
+    "ghsa_id": "GHSA-q926-c743-49qj",
+    "url": "https://github.com/centrifugal/centrifugo/security/advisories/GHSA-q926-c743-49qj",
+    "summary": "InsecureSkipTokenSignatureVerify flag silently disables JWT verification with no warning",
+    "severity": "low",
+    "published": "2026-03-12T20:34:42Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "github.com/centrifugal/centrifugo"
+        },
+        "vulnerable_version_range": "<= 6.6.2",
+        "patched_versions": "6.7.0",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "centrifugo",
+    "ghsa_id": "GHSA-j77h-rr39-c552",
+    "url": "https://github.com/centrifugal/centrifugo/security/advisories/GHSA-j77h-rr39-c552",
+    "summary": "SSRF via unverified JWT claims interpolated into dynamic JWKS endpoint URL",
+    "severity": "critical",
+    "published": "2026-03-12T20:34:16Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "github.com/centrifugal/centrifugo"
+        },
+        "vulnerable_version_range": "<= 6.6.2",
+        "patched_versions": "6.7.0",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  },
+  {
+    "component": "centrifugo",
+    "ghsa_id": "GHSA-j9wf-6r2x-hqmx",
+    "url": "https://github.com/centrifugal/centrifugo/security/advisories/GHSA-j9wf-6r2x-hqmx",
+    "summary": "Centrifugo v6.6.0 dependency vulnerabilities",
+    "severity": "medium",
+    "published": "2026-02-19T20:36:34Z",
+    "withdrawn": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "github.com/centrifugal/centrifugo/v6"
+        },
+        "vulnerable_version_range": "<6.6.1",
+        "patched_versions": "6.6.1",
+        "vulnerable_functions": []
+      }
+    ],
+    "disposition": "Pending exact-version applicability and native enabled-feature review; no clean-parity claim."
+  }
+]

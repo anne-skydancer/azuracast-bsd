@@ -1,0 +1,36 @@
+{
+  "sftpgo": {
+    "repository": "https://github.com/drakkan/sftpgo",
+    "tag": "v2.7.6",
+    "commit": "62ae9ba3957e9ed52b44a4f885e805e2d7b35972",
+    "published": "2026-09-19T07:01:05Z",
+    "files": {
+      "go.mod": {
+        "url": "https://raw.githubusercontent.com/drakkan/sftpgo/62ae9ba3957e9ed52b44a4f885e805e2d7b35972/go.mod",
+        "sha256": "bcd12f8a9f84ea237ec27599fea4de812636798eef49c035eb1d639a485359f9"
+      },
+      "LICENSE": {
+        "url": "https://raw.githubusercontent.com/drakkan/sftpgo/62ae9ba3957e9ed52b44a4f885e805e2d7b35972/LICENSE",
+        "sha256": "20b067f86de375aae6db0f283ab2e65de24d537733b89bd58432c101259d84cf"
+      }
+    },
+    "qualification": "candidate only, not qualified"
+  },
+  "centrifugo": {
+    "repository": "https://github.com/centrifugal/centrifugo",
+    "tag": "v6.10.4",
+    "commit": "92e02bd5ef29d2684f41c40e9e5bd8cac2865575",
+    "published": "2026-11-30T19:12:59Z",
+    "files": {
+      "go.mod": {
+        "url": "https://raw.githubusercontent.com/centrifugal/centrifugo/92e02bd5ef29d2684f41c40e9e5bd8cac2865575/go.mod",
+        "sha256": "7bb619d1ebd91d9bdc36db78d227a82a417b2743156ffd4fd62af7792d3f721c"
+      },
+      "LICENSE": {
+        "url": "https://raw.githubusercontent.com/centrifugal/centrifugo/92e02bd5ef29d2684f41c40e9e5bd8cac2865575/LICENSE",
+        "sha256": "59f0b33f92b56bdb4739c83181de8e56af2bc26b682aeed7fbdf87061b5376b0"
+      }
+    },
+    "qualification": "candidate only, not qualified"
+  }
+}

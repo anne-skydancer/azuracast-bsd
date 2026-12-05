@@ -1,0 +1,39 @@
+{
+  "command": [
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/toolchain/go/bin/go",
+    "build",
+    "-mod=vendor",
+    "-trimpath",
+    "-buildvcs=false",
+    "-p",
+    "2",
+    "-ldflags",
+    "-s -w -X github.com/drakkan/sftpgo/v2/internal/version.commit=62ae9ba3957e9ed52b44a4f885e805e2d7b35972",
+    "-o",
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/artifacts/bin/sftpgo",
+    "."
+  ],
+  "exit": 0,
+  "seconds": 0.2671122900210321,
+  "pin": {
+    "repository": "https://github.com/drakkan/sftpgo",
+    "tag": "v2.7.6",
+    "commit": "62ae9ba3957e9ed52b44a4f885e805e2d7b35972",
+    "published": "2026-09-19T07:01:05Z",
+    "files": {
+      "go.mod": {
+        "url": "https://raw.githubusercontent.com/drakkan/sftpgo/62ae9ba3957e9ed52b44a4f885e805e2d7b35972/go.mod",
+        "sha256": "bcd12f8a9f84ea237ec27599fea4de812636798eef49c035eb1d639a485359f9"
+      },
+      "LICENSE": {
+        "url": "https://raw.githubusercontent.com/drakkan/sftpgo/62ae9ba3957e9ed52b44a4f885e805e2d7b35972/LICENSE",
+        "sha256": "20b067f86de375aae6db0f283ab2e65de24d537733b89bd58432c101259d84cf"
+      }
+    },
+    "qualification": "candidate only, not qualified"
+  },
+  "go_version": "go version go1.27.4 freebsd/amd64",
+  "installed_system_packages": false,
+  "sha256": "ab4610fd67165f1d7bbb2df16fb3d6257e0fef76efb0b831d457c28135166464",
+  "version": "SFTPGo 2.7.6-62ae9ba3957e9ed52b44a4f885e805e2d7b35972 +metrics +azblob +gcs +s3 +bolt +mysql +pgsql +sqlite -unixcrypt +portable"
+}
