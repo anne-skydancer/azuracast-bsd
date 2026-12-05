@@ -6,6 +6,7 @@ namespace App\Radio\AutoDJ;
 
 use App\Container\EntityManagerAwareTrait;
 use App\Container\LoggerAwareTrait;
+use App\Container\SettingsAwareTrait;
 use App\Entity\Api\StationPlaylistQueue;
 use App\Entity\Enums\PlaylistOrders;
 use App\Entity\Enums\PlaylistRemoteTypes;
@@ -21,7 +22,9 @@ use App\Entity\StationPlaylistMedia;
 use App\Entity\StationQueue;
 use App\Event\Radio\BuildQueue;
 use App\Radio\PlaylistParser;
+use App\Service\ExternalHttp;
 use DateTimeImmutable;
+use GuzzleHttp\Client;
 use Psr\SimpleCache\CacheInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
@@ -31,6 +34,7 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 final class QueueBuilder implements EventSubscriberInterface
 {
     use LoggerAwareTrait;
+    use SettingsAwareTrait;
     use EntityManagerAwareTrait;
 
     public function __construct(
@@ -39,7 +43,8 @@ final class QueueBuilder implements EventSubscriberInterface
         private readonly CacheInterface $cache,
         private readonly StationPlaylistMediaRepository $spmRepo,
         private readonly StationRequestRepository $requestRepo,
-        private readonly StationQueueRepository $queueRepo
+        private readonly StationQueueRepository $queueRepo,
+        private readonly Client $httpClient
     ) {
     }
 
@@ -320,6 +325,7 @@ final class QueueBuilder implements EventSubscriberInterface
         if (PlaylistRemoteTypes::Stream === $remoteType) {
             // Annotate a hard-coded "duration" parameter to avoid infinite play for scheduled playlists.
             $duration = $this->scheduler->getPlaylistScheduleDuration($playlist);
+            ExternalHttp::validate((string)$playlist->remote_url, $this->readSettings()->filter_local_user_urls);
             return [$playlist->remote_url, $duration];
         }
 
@@ -332,9 +338,13 @@ final class QueueBuilder implements EventSubscriberInterface
 
             $playlistRemoteUrl = $playlist->remote_url;
             if (null !== $playlistRemoteUrl) {
-                $playlistRaw = file_get_contents($playlistRemoteUrl);
-                if (false !== $playlistRaw) {
-                    $mediaQueue = PlaylistParser::getSongs($playlistRaw);
+                $client = ExternalHttp::client(
+                    $this->httpClient,
+                    fn() => $this->readSettings()->filter_local_user_urls
+                );
+                $response = $client->get($playlistRemoteUrl);
+                if ($response->getStatusCode() === 200) {
+                    $mediaQueue = PlaylistParser::getSongs((string)$response->getBody());
                 }
             }
         }
@@ -347,9 +357,11 @@ final class QueueBuilder implements EventSubscriberInterface
         // Save the modified cache, sans the now-missing entry.
         $this->cache->set($queueCacheKey, $mediaQueue, 6000);
 
-        return ($mediaId)
-            ? [$mediaId, 0]
-            : null;
+        if ($mediaId) {
+            ExternalHttp::validate($mediaId, $this->readSettings()->filter_local_user_urls);
+            return [$mediaId, 0];
+        }
+        return null;
     }
 
     private function getRandomMediaIdFromPlaylist(

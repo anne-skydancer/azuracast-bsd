@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Middleware;
 
+use App\Enums\StationPermissions;
 use App\Exception\NotFoundException;
 use App\Http\ServerRequest;
 use Exception;
@@ -19,12 +20,12 @@ final class StationPublicApi extends RequireLogin
     {
         try {
             $station = $request->getStation();
-
-            if (!$station->enable_public_api) {
-                return parent::__invoke($request, $handler);
-            }
         } catch (Exception) {
             throw NotFoundException::station();
+        }
+
+        if (!$station->enable_public_api) {
+            return (new Permissions(StationPermissions::View, true))($request, $handler);
         }
 
         return $handler->handle($request);

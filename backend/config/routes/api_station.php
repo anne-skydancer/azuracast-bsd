@@ -338,12 +338,14 @@ return static function (RouteCollectorProxy $group) {
                         '/waveform/{media_id:[a-zA-Z0-9\-]+}[-{timestamp}.json]',
                         Controller\Api\Stations\Waveform\GetWaveformAction::class
                     )->setName('api:stations:media:waveform')
+                        ->add(new Middleware\Permissions(StationPermissions::Media, true))
                         ->add(new Middleware\Cache\SetStaticFileCache());
 
                     $group->post(
                         '/waveform/{media_id:[a-zA-Z0-9\-]+}',
                         Controller\Api\Stations\Waveform\PostCacheWaveformAction::class
-                    )->setName('api:stations:media:waveform-cache');
+                    )->setName('api:stations:media:waveform-cache')
+                        ->add(new Middleware\Permissions(StationPermissions::Media, true));
 
                     $group->post('/art/{media_id:[a-zA-Z0-9]+}', Controller\Api\Stations\Art\PostArtAction::class)
                         ->add(new Middleware\Permissions(StationPermissions::Media, true));

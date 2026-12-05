@@ -149,6 +149,13 @@ final class Settings implements Stringable
     public bool $enable_all_webhooks = true;
 
     #[
+        OA\Property(description: "Prevent station-controlled HTTP requests to local or reserved addresses."),
+        ORM\Column(options: ['default' => true]),
+        Serializer\Groups(self::GROUP_GENERAL)
+    ]
+    public bool $filter_local_user_urls = true;
+
+    #[
         OA\Property(
             description: "Whether to use high-performance static JSON for Now Playing data updates.",
             example: "false"

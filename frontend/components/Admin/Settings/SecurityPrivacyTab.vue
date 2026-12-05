@@ -86,6 +86,16 @@
                         }}
                     </template>
                 </form-group-checkbox>
+                <form-group-checkbox
+                    id="edit_form_filter_local_user_urls"
+                    class="col-md-12"
+                    :field="r$.filter_local_user_urls"
+                    :label="$gettext('Block Local HTTP Destinations')"
+                >
+                    <template #description>
+                        {{ $gettext('Keep enabled to block station-controlled requests to private or reserved addresses. Disabling permits access to private network services. HTTP redirects remain disabled.') }}
+                    </template>
+                </form-group-checkbox>
             </div>
         </form-fieldset>
     </tab>

@@ -12,6 +12,7 @@ use App\Entity\StationMediaMetadata;
 use App\Http\Response;
 use App\Http\ServerRequest;
 use App\OpenApi;
+use League\Csv\EscapeFormula;
 use League\Csv\Writer;
 use OpenApi\Attributes as OA;
 use Psr\Http\Message\ResponseInterface;
@@ -120,6 +121,7 @@ final class DownloadAction implements SingleActionInterface
             throw new RuntimeException('Could not create temp file.');
         }
         $csv = Writer::from($tempFile);
+        $csv->addFormatter((new EscapeFormula())->escapeRecord(...));
 
         $extraMetadataFields = StationMediaMetadata::getFields();
 

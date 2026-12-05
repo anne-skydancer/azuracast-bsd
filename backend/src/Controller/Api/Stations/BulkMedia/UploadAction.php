@@ -21,6 +21,7 @@ use App\Http\ServerRequest;
 use App\OpenApi;
 use App\Service\Flow;
 use App\Utilities\Types;
+use League\Csv\EscapeFormula;
 use League\Csv\Reader;
 use OpenApi\Attributes as OA;
 use Psr\Http\Message\ResponseInterface;
@@ -154,7 +155,7 @@ final class UploadAction implements SingleActionInterface
         $batchSize = 50;
 
         foreach ($reader->getRecords() as $row) {
-            $row = (array)$row;
+            $row = (new EscapeFormula())->unescapeRecord((array)$row);
             if (isset($row['unique_id'], $mediaByUniqueId[$row['unique_id']])) {
                 $mediaId = $mediaByUniqueId[$row['unique_id']];
             } elseif (isset($row['path'], $mediaByPath[md5($row['path'])])) {

@@ -143,10 +143,10 @@ final class BatchUtilities
                 SELECT sm
                 FROM App\Entity\StationMedia sm
                 WHERE sm.storage_location = :storageLocation
-                AND sm.path LIKE :path
+                AND sm.path LIKE :path ESCAPE '!'
             DQL
         )->setParameter('storageLocation', $storageLocation)
-            ->setParameter('path', $dir . '/%');
+            ->setParameter('path', strtr(trim($dir, '/'), ['!' => '!!', '%' => '!%', '_' => '!_']) . '/%');
 
         return ReadWriteBatchIteratorAggregate::fromQuery($query, 25);
     }
@@ -185,10 +185,10 @@ final class BatchUtilities
                 SELECT upm
                 FROM App\Entity\UnprocessableMedia upm
                 WHERE upm.storage_location = :storageLocation
-                AND upm.path LIKE :path
+                AND upm.path LIKE :path ESCAPE '!'
             DQL
         )->setParameter('storageLocation', $storageLocation)
-            ->setParameter('path', $dir . '/%');
+            ->setParameter('path', strtr(trim($dir, '/'), ['!' => '!!', '%' => '!%', '_' => '!_']) . '/%');
 
         return ReadWriteBatchIteratorAggregate::fromQuery($query, 25);
     }
@@ -211,10 +211,14 @@ final class BatchUtilities
                   SELECT s FROM App\Entity\Station s
                   WHERE s.media_storage_location = :storageLocation
                 )
-                AND spf.path LIKE :path
+                AND (spf.path = :exactPath OR spf.path LIKE :path ESCAPE '!')
             DQL
         )->setParameter('storageLocation', $storageLocation)
-            ->setParameter('path', $dir . '%');
+            ->setParameter('exactPath', trim($dir, '/'))
+            ->setParameter(
+                'path',
+                $dir === '' ? '%' : strtr(trim($dir, '/'), ['!' => '!!', '%' => '!%', '_' => '!_']) . '/%'
+            );
 
         return ReadWriteBatchIteratorAggregate::fromQuery($query, 25);
     }

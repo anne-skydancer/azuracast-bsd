@@ -227,13 +227,18 @@ final class Station implements Stringable, IdentifiableEntityInterface
     public function getFilteredPasswords(): array
     {
         $frontendConfig = $this->frontend_config;
-        return array_filter([
+        $passwords = [
             $this->adapter_api_key,
             $frontendConfig->admin_pw,
             $frontendConfig->relay_pw,
             $frontendConfig->source_pw,
             $frontendConfig->streamer_pw,
-        ]);
+        ];
+        foreach ($this->remotes as $remote) {
+            $passwords[] = $remote->source_password;
+            $passwords[] = $remote->admin_password;
+        }
+        return array_filter($passwords);
     }
 
     #[
@@ -441,6 +446,7 @@ final class Station implements Stringable, IdentifiableEntityInterface
             example: "UTC"
         ),
         ORM\Column(length: 100, nullable: false),
+        Assert\Timezone,
         Serializer\Groups([EntityGroupsInterface::GROUP_GENERAL, EntityGroupsInterface::GROUP_ALL])
     ]
     public string $timezone = 'UTC';

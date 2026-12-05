@@ -8,6 +8,7 @@ use App\Controller\Api\Traits\CanSearchResults;
 use App\Controller\Api\Traits\CanSortResults;
 use App\Entity\Repository\StationMountRepository;
 use App\Entity\StationMount;
+use App\Enums\StationPermissions;
 use App\Exception\ValidationException;
 use App\Http\Response;
 use App\Http\Router;
@@ -187,6 +188,9 @@ final class MountsController extends AbstractStationApiCrudController
     protected function viewRecord(object $record, ServerRequest $request): mixed
     {
         $return = parent::viewRecord($record, $request);
+        if (!$request->getAcl()->isAllowed(StationPermissions::Broadcasting, $request->getStation()->id)) {
+            unset($return['frontend_config']);
+        }
 
         $station = $request->getStation();
         $router = $request->getRouter();
@@ -208,6 +212,27 @@ final class MountsController extends AbstractStationApiCrudController
         }
 
         return $return;
+    }
+
+    private function filterMountInput(ServerRequest $request): ServerRequest
+    {
+        $data = (array)$request->getParsedBody();
+        unset($data['intro_path']);
+        if (!$request->getAcl()->isAllowed(StationPermissions::Broadcasting, $request->getStation()->id)) {
+            unset($data['frontend_config']);
+        }
+        // Slim reparses an empty array from the original stream; an object preserves an intentionally empty body.
+        return $request->withParsedBody((object)$data);
+    }
+
+    public function createAction(ServerRequest $request, Response $response, array $params): ResponseInterface
+    {
+        return parent::createAction($this->filterMountInput($request), $response, $params);
+    }
+
+    public function editAction(ServerRequest $request, Response $response, array $params): ResponseInterface
+    {
+        return parent::editAction($this->filterMountInput($request), $response, $params);
     }
 
     protected function createRecord(ServerRequest $request, array $data): object

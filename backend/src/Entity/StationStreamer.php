@@ -59,7 +59,8 @@ final class StationStreamer implements
     #[
         OA\Property(example: "dj_test"),
         ORM\Column(length: 50),
-        Assert\NotBlank
+        Assert\NotBlank,
+        Assert\Regex(pattern: '/^[A-Za-z0-9_.@-]+$/D')
     ]
     public string $streamer_username {
         set => $this->truncateString($value, 50);

@@ -35,8 +35,9 @@ final class CustomUrls
         ];
 
         foreach ($specialPaths as $diskPath => $nginxPath) {
-            if (str_starts_with($path, $diskPath)) {
-                return str_replace($diskPath, $nginxPath, $path);
+            if ($path === $diskPath || str_starts_with($path, $diskPath . '/')) {
+                $relative = substr($path, strlen($diskPath));
+                return $nginxPath . implode('/', array_map(rawurlencode(...), explode('/', $relative)));
             }
         }
 

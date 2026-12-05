@@ -1857,6 +1857,7 @@ export interface Settings {
      * @example "true"
      */
     enable_all_webhooks?: boolean;
+    filter_local_user_urls?: boolean;
     /**
      * Whether to use high-performance static JSON for Now Playing data updates.
      * @example "false"

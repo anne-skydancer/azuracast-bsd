@@ -85,6 +85,15 @@ final readonly class PlaylistAction implements SingleActionInterface
             }
         }
 
+        // Playlist formats use CR/LF as record separators, never as display-name data.
+        $singleLine = static fn(string $value): string => str_replace(["\r", "\n"], '', $value);
+        $streamUrls = array_map($singleLine, $streamUrls);
+        foreach ($streams as &$stream) {
+            $stream['name'] = $singleLine($stream['name']);
+            $stream['url'] = $singleLine((string)$stream['url']);
+        }
+        unset($stream);
+
         $format = strtolower($format);
         switch ($format) {
             // M3U Playlist Format

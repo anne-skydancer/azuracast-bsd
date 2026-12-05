@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace App\Middleware;
 
 use App\Http\ServerRequest;
-use App\Utilities\Types;
+use GuzzleHttp\Psr7\Uri;
+use InvalidArgumentException;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
@@ -16,41 +17,34 @@ final class ApplyXForwarded extends AbstractMiddleware
 {
     public function __invoke(ServerRequest $request, RequestHandlerInterface $handler): ResponseInterface
     {
+        $peer = (string)($request->getServerParams()['REMOTE_ADDR'] ?? '');
+        $trusted = array_filter(array_map('trim', explode(',', (string)getenv('TRUSTED_PROXY_IPS'))));
+        if (!in_array($peer, $trusted, true) || !filter_var($peer, FILTER_VALIDATE_IP)) {
+            return $handler->handle($request);
+        }
+
         $uri = $request->getUri();
-
-        $hasXForwardedHeader = false;
-
-        if ($request->hasHeader('X-Forwarded-For')) {
-            $hasXForwardedHeader = true;
+        // Header chains are ordered by the administrator's trusted edge proxy.
+        $first = static fn(string $value): string => trim(explode(',', $value)[0]);
+        $scheme = strtolower($first($request->getHeaderLine('X-Forwarded-Proto')));
+        if (in_array($scheme, ['http', 'https'], true)) {
+            $uri = $uri->withScheme($scheme);
         }
-
-        if ($request->hasHeader('X-Forwarded-Proto')) {
-            $hasXForwardedHeader = true;
-            $xfProto = Types::stringOrNull($request->getHeaderLine('X-Forwarded-Proto'), true);
-            if (null !== $xfProto) {
-                $uri = $uri->withScheme($xfProto);
+        $host = $first($request->getHeaderLine('X-Forwarded-Host'));
+        if ($host !== '' && !preg_match('/[\s\/\\\\?#@]/', $host)) {
+            try {
+                $forwarded = new Uri($uri->getScheme() . '://' . $host);
+                if ($forwarded->getHost() !== '') {
+                    $uri = $uri->withHost($forwarded->getHost())->withPort($forwarded->getPort());
+                }
+            } catch (InvalidArgumentException) {
+                // Ignore malformed forwarded values, retaining the functioning request URI.
             }
         }
-
-        if ($request->hasHeader('X-Forwarded-Host')) {
-            $hasXForwardedHeader = true;
-            $xfHost = Types::stringOrNull($request->getHeaderLine('X-Forwarded-Host'), true);
-            if (null !== $xfHost) {
-                $uri = $uri->withHost($xfHost);
-            }
+        $port = $first($request->getHeaderLine('X-Forwarded-Port'));
+        if (ctype_digit($port) && (int)$port > 0 && (int)$port <= 65535) {
+            $uri = $uri->withPort((int)$port);
         }
-
-        if ($request->hasHeader('X-Forwarded-Port')) {
-            $xfPort = Types::intOrNull($request->getHeaderLine('X-Forwarded-Port'));
-            if (null !== $xfPort) {
-                $uri = $uri->withPort($xfPort);
-            }
-        } elseif ($hasXForwardedHeader) {
-            // A vast majority of reverse proxies will be proxying to the default web ports, so
-            // if *any* X-Forwarded-* value is set, unset the port in the request.
-            $uri = $uri->withPort(null);
-        }
-
         $request = $request->withUri($uri);
 
         return $handler->handle($request);

@@ -1,0 +1,14 @@
+<?php
+// Folder operations must use directory boundaries and literal LIKE characters.
+$station=$em->find(App\Entity\Station::class,$manifest['a']['station_id']);$playlist=$em->find(App\Entity\StationPlaylist::class,$manifest['a']['playlist_id']);
+foreach(['mix','mix/sub','mixes','a_b','axb'] as $path){$em->persist(new App\Entity\StationPlaylistFolder($station,$playlist,$path));}$em->flush();
+foreach(['mix'=>['mix','mix/sub'],'a_b'=>['a_b']] as $path=>$expected){$found=[];foreach($di->get(App\Media\BatchUtilities::class)->iteratePlaylistFoldersInDirectory($station->media_storage_location,$path) as $folder)$found[]=$folder->path;sort($found);sort($expected);probe('folder_boundary_'.$path,$found===$expected);$station=$em->find(App\Entity\Station::class,$manifest['a']['station_id']);}
+// Entity identity survives a batch flush/clear, but foreign ownership remains denied.
+$oldStation=$station;$em->clear();$repo=$di->get(App\Entity\Repository\StationMountRepository::class);probe('detached_station_identity_preserved',$repo->findForStation($manifest['security']['mount_id'],$oldStation)!==null);$other=$em->find(App\Entity\Station::class,$manifest['b']['station_id']);probe('foreign_station_identity_denied',$repo->findForStation($manifest['security']['mount_id'],$other)===null);
+// Existing local normalization must reject escaping writes without creating an outside file.
+$root=$run.'/path-probe';mkdir($root);file_put_contents($run.'/path-input','safe-canary');$fs=new App\Flysystem\LocalFilesystem(new App\Flysystem\Adapter\LocalFilesystemAdapter($root));$blocked=false;try{$fs->upload($run.'/path-input','../outside-canary');}catch(Throwable){$blocked=true;}probe('local_upload_traversal_denied',$blocked&&!file_exists($run.'/outside-canary'));$fs->upload($run.'/path-input','valid/nested.txt');probe('local_upload_valid',file_get_contents($root.'/valid/nested.txt')==='safe-canary');
+probe('xaccel_segments_encoded',App\Nginx\CustomUrls::getXAccelPath('/var/azuracast/storage/music/100%2fother #1.wav')==='/internal/storage/music/100%252fother%20%231.wav');probe('xaccel_sibling_denied',App\Nginx\CustomUrls::getXAccelPath('/var/azuracast/storage-other/secret')===null);
+// Newline metadata remains data; it must not introduce another line in a downloadable playlist.
+$station=$em->find(App\Entity\Station::class,$manifest['a']['station_id']);$station->enable_public_page=true;$station->mounts->first()->display_name="Valid\nFile99=https://injected.invalid/";
+$req=(new App\Http\HttpFactory())->createServerRequest('GET','http://qualification.invalid/')->withAttribute(App\Http\ServerRequest::ATTR_STATION,$station);$res=(new App\Http\HttpFactory())->createResponse();$res=$di->get(App\Controller\Frontend\PublicPages\PlaylistAction::class)($req,$res,['format'=>'pls']);probe('pls_literal_metadata',!str_contains((string)$res->getBody(),"\nFile99="));
+file_put_contents($run.'/direct-security-results.json',json_encode($checks,JSON_PRETTY_PRINT));

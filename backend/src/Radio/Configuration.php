@@ -13,6 +13,7 @@ use App\Entity\StationPlaylist;
 use App\Exception;
 use App\Radio\Enums\BackendAdapters;
 use App\Radio\Enums\FrontendAdapters;
+use InvalidArgumentException;
 use RuntimeException;
 use Supervisor\Exception\SupervisorException;
 use Supervisor\SupervisorInterface;
@@ -540,6 +541,11 @@ final class Configuration
 
     protected static function buildEnvironment(array $values): string
     {
+        foreach ($values as $key => $value) {
+            if (!preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/D', $key) || preg_match('/[\x00-\x1f\x7f"]/u', (string)$value)) {
+                throw new InvalidArgumentException('Unsafe service environment value.');
+            }
+        }
         return implode(
             ',',
             array_map(

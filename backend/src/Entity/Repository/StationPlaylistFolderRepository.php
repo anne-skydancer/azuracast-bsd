@@ -38,10 +38,10 @@ final class StationPlaylistFolderRepository extends AbstractStationBasedReposito
                 SELECT sm.id
                 FROM App\Entity\StationMedia sm
                 WHERE sm.storage_location = :storageLocation
-                AND sm.path LIKE :path
+                AND sm.path LIKE :path ESCAPE '!'
             DQL
         )->setParameter('storageLocation', $location)
-            ->setParameter('path', $path . '/%')
+            ->setParameter('path', strtr($path, ['!' => '!!', '%' => '!%', '_' => '!_']) . '/%')
             ->getArrayResult();
 
         return array_column($mediaInFolderRaw, 'id', 'id');

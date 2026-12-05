@@ -6,9 +6,12 @@ namespace App\Radio\Remote;
 
 use App\Container\EntityManagerAwareTrait;
 use App\Container\LoggerAwareTrait;
+use App\Container\SettingsAwareTrait;
 use App\Entity\StationRemote;
+use App\Service\ExternalHttp;
 use GuzzleHttp\Client;
 use GuzzleHttp\Promise\PromiseInterface;
+use GuzzleHttp\Psr7\HttpFactory;
 use NowPlaying\AdapterFactory;
 use NowPlaying\Enums\AdapterTypes;
 use NowPlaying\Result\Result;
@@ -16,6 +19,7 @@ use NowPlaying\Result\Result;
 abstract class AbstractRemote
 {
     use LoggerAwareTrait;
+    use SettingsAwareTrait;
     use EntityManagerAwareTrait;
 
     public function __construct(
@@ -30,7 +34,15 @@ abstract class AbstractRemote
     ): PromiseInterface {
         $adapterType = $this->getAdapterType();
 
-        $npAdapter = $this->adapterFactory->getAdapter(
+        // Keep internal/local adapter traffic on its separate existing client.
+        $factory = new HttpFactory();
+        $externalAdapters = new AdapterFactory(
+            $factory,
+            $factory,
+            ExternalHttp::client($this->httpClient, fn() => $this->readSettings()->filter_local_user_urls),
+            $this->logger
+        );
+        $npAdapter = $externalAdapters->getAdapter(
             $adapterType,
             $remote->url
         );

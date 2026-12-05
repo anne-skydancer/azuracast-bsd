@@ -159,7 +159,8 @@ final class CheckMediaTask extends AbstractTask
                         <<<'TEXT'
                         Storage location "%s" shows no music files while media is still in DB. Skipping media cleanup.
                         Check that the storage is mounted and reachable.
-                        If it was emptied on purpose, run "azuracast:media:sync <station> --allow-empty-storage" on the command line.
+                        If it was emptied on purpose, run the following command:
+                        azuracast:media:sync <station> --allow-empty-storage
                         TEXT,
                         $storageLocation
                     )
@@ -201,7 +202,7 @@ final class CheckMediaTask extends AbstractTask
         $storageLocation = $this->em->refetch($storageLocation);
 
         // Loop through currently unprocessable media.
-        $this->processUnprocessableMediaRows($storageLocation, $musicFiles, $stats);
+        $this->processUnprocessableMediaRows($storageLocation, $musicFiles, $coverFiles, $stats);
 
         $storageLocation = $this->em->refetch($storageLocation);
 
@@ -240,6 +241,18 @@ final class CheckMediaTask extends AbstractTask
         }
 
         foreach ($coverFiles as $folderHash => $coverFile) {
+            $failed = $this->unprocessableMediaRepo->findByPath(
+                $coverFile[StorageAttributes::ATTRIBUTE_PATH],
+                $storageLocation
+            );
+            if (
+                $failed !== null && !UnprocessableMedia::needsReprocessing(
+                    $coverFile[StorageAttributes::ATTRIBUTE_LAST_MODIFIED],
+                    $failed->mtime
+                )
+            ) {
+                continue;
+            }
             $message = new ProcessCoverArtMessage();
             $message->storage_location_id = $storageLocation->id;
             $message->path = $coverFile[StorageAttributes::ATTRIBUTE_PATH];
@@ -301,8 +314,10 @@ final class CheckMediaTask extends AbstractTask
     private function processUnprocessableMediaRows(
         StorageLocation $storageLocation,
         array &$musicFiles,
+        array $coverFiles,
         array &$stats
     ): void {
+        $coverPaths = array_flip(array_column($coverFiles, StorageAttributes::ATTRIBUTE_PATH));
         $unprocessableMediaQuery = $this->em->createQuery(
             <<<'DQL'
                 SELECT upm.id, upm.path, upm.mtime
@@ -333,7 +348,7 @@ final class CheckMediaTask extends AbstractTask
                 }
 
                 unset($musicFiles[$pathHash]);
-            } else {
+            } elseif (!isset($coverPaths[$unprocessableRow['path']])) {
                 $this->unprocessableMediaRepo->clearForPath($storageLocation, $unprocessableRow['path']);
             }
         }

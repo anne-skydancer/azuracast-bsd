@@ -7,6 +7,7 @@ namespace App\Controller\Api\Stations\Vue;
 use App\Container\EntityManagerAwareTrait;
 use App\Controller\SingleActionInterface;
 use App\Entity\Api\Stations\Vue\ProfileProps;
+use App\Enums\StationPermissions;
 use App\Http\Response;
 use App\Http\ServerRequest;
 use App\Radio\Adapters;
@@ -37,6 +38,7 @@ final class ProfileAction implements SingleActionInterface
 
         $frontend = $this->adapters->getFrontendAdapter($station);
         $frontendConfig = $station->frontend_config;
+        $canBroadcast = $request->getAcl()->isAllowed(StationPermissions::Broadcasting, $station->id);
 
         $router = $request->getRouter();
 
@@ -75,9 +77,9 @@ final class ProfileAction implements SingleActionInterface
                     absolute: true
                 ),
                 frontendAdminUri: (string)$frontend?->getAdminUrl($station, $router->getBaseUrl()),
-                frontendAdminPassword: $frontendConfig->admin_pw,
-                frontendSourcePassword: $frontendConfig->source_pw,
-                frontendRelayPassword: $frontendConfig->relay_pw,
+                frontendAdminPassword: $canBroadcast ? $frontendConfig->admin_pw : '',
+                frontendSourcePassword: $canBroadcast ? $frontendConfig->source_pw : '',
+                frontendRelayPassword: $canBroadcast ? $frontendConfig->relay_pw : '',
                 frontendPort: $frontendConfig->port
             )
         );

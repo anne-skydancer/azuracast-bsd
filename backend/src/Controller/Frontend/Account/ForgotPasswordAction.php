@@ -17,6 +17,7 @@ use App\RateLimit;
 use App\Service\Mail;
 use App\Utilities\Types;
 use Psr\Http\Message\ResponseInterface;
+use RuntimeException;
 
 final readonly class ForgotPasswordAction implements SingleActionInterface
 {
@@ -73,12 +74,17 @@ final readonly class ForgotPasswordAction implements SingleActionInterface
                 $router = $request->getRouter();
 
                 // Force this URL to use the settings-defined base URL.
+                $baseUrl = $request->getSettings()->getBaseUrlAsUri();
+                if ($baseUrl === null || $baseUrl->getHost() === '') {
+                    throw new RuntimeException('Configure the public base URL before sending account recovery links.');
+                }
                 $url = (string)Router::resolveUri(
-                    $router->buildBaseUrl(false),
+                    $baseUrl,
                     $router->named(
                         routeName: 'account:login-token',
                         routeParams: ['token' => $token]
-                    )
+                    ),
+                    true
                 );
 
                 $email->text(

@@ -11,6 +11,7 @@ use App\Entity\ApiGenerator\PodcastApiGenerator;
 use App\Entity\Podcast;
 use App\Entity\PodcastCategory;
 use App\Entity\Repository\PodcastRepository;
+use App\Exception\ValidationException;
 use App\Http\Response;
 use App\Http\ServerRequest;
 use App\OpenApi;
@@ -299,6 +300,13 @@ final class PodcastsController extends AbstractApiCrudController
         }
 
         $record = parent::fromArray($data, $record, $context);
+
+        if (
+            $record->playlist !== null
+            && $record->playlist->station->podcasts_storage_location->id !== $record->storage_location->id
+        ) {
+            throw new ValidationException('Cannot associate a playlist from an independent podcast storage location.');
+        }
 
         if (null !== $newCategories) {
             $categories = $record->categories;

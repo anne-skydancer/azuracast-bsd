@@ -5,26 +5,29 @@ declare(strict_types=1);
 namespace App\Webhook\Connector;
 
 use App\Container\LoggerAwareTrait;
+use App\Container\SettingsAwareTrait;
 use App\Entity\Api\NowPlaying\NowPlaying;
 use App\Entity\StationWebhook;
+use App\Service\ExternalHttp;
 use App\Utilities\Arrays;
 use App\Utilities\Types;
 use App\Utilities\Urls;
 use GuzzleHttp\Client;
 use InvalidArgumentException;
-use PhpIP\IP;
 use Psr\Http\Message\ResponseInterface;
-use Throwable;
+use RuntimeException;
 
 abstract class AbstractConnector implements ConnectorInterface
 {
     use LoggerAwareTrait;
+    use SettingsAwareTrait;
 
     public const string RATE_LIMIT_KEY = 'rate_limit';
 
     public function __construct(
         protected Client $httpClient
     ) {
+        $this->httpClient = ExternalHttp::client($httpClient, fn() => $this->readSettings()->filter_local_user_urls);
     }
 
     /**
@@ -119,25 +122,10 @@ abstract class AbstractConnector implements ConnectorInterface
             return null;
         }
 
-        // Special protections for certain internal IPs.
         try {
-            $ip = IP::create($uri->getHost());
-        } catch (Throwable) {
-            $ip = null;
-        }
-
-        if ($ip instanceof IP) {
-            // Prohibit link-local IP addresses.
-            if ($ip->isLinkLocal()) {
-                $this->logger->error(
-                    sprintf(
-                        'Webhook uses prohibited link-local IP: "%s"',
-                        $ip
-                    )
-                );
-
-                return null;
-            }
+            ExternalHttp::addresses($uri, $this->readSettings()->filter_local_user_urls);
+        } catch (RuntimeException) {
+            return null;
         }
 
         return (string)$uri;

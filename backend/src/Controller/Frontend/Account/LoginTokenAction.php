@@ -72,7 +72,6 @@ final class LoginTokenAction implements SingleActionInterface
                 }
 
                 $user->setNewPassword($data['password']);
-                $user->two_factor_secret = null;
 
                 $this->em->persist($user);
                 $this->em->flush();

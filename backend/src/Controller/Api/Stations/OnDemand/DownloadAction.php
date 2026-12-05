@@ -60,9 +60,10 @@ final readonly class DownloadAction implements SingleActionInterface
         // Check if the media is associated with an on-demand playlist.
         $isValid = array_any(
             $media->playlists->toArray(),
-            function (StationPlaylistMedia $spm) {
+            function (StationPlaylistMedia $spm) use ($station) {
                 $playlist = $spm->playlist;
-                return $playlist->is_enabled && $playlist->include_in_on_demand;
+                return $playlist->station->id === $station->id
+                    && $playlist->is_enabled && $playlist->include_in_on_demand;
             }
         );
 

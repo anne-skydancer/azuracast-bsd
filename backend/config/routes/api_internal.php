@@ -50,7 +50,7 @@ return static function (RouteCollectorProxy $group) {
                 ->add(Middleware\RequireLogin::class);
 
             $group->post('/relays', Controller\Api\Internal\RelaysController::class . ':updateAction')
-                ->add(Middleware\RequireLogin::class);
+                ->add(new Middleware\Permissions(\App\Enums\GlobalPermissions::Stations));
         }
     );
 };

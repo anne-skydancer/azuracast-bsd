@@ -36,7 +36,7 @@ abstract class AbstractSearchableListAction implements SingleActionInterface
         $searchPhrase = trim($queryParams['searchPhrase'] ?? '');
 
         $sortField = (string)($queryParams['sort'] ?? '');
-        $sortDirection = strtolower($queryParams['sortOrder'] ?? 'asc');
+        $sortDirection = strtolower((string)($queryParams['sortOrder'] ?? 'asc')) === 'desc' ? 'DESC' : 'ASC';
 
         $qb = $this->em->createQueryBuilder();
         $qb->select('sm, spm, sp')
