@@ -491,5 +491,9 @@
   "synchronization/receiving-12fe4685e/mirror-verification.json": "479a85b2932cc799f3bf45b6fa22a24a0c3a286b41885eeb2db9e2bf01047e9a",
   "synchronization/receiving-12fe4685e/applied.txt": "c8691031f1c0bb4fcba404ac5b94611c5ac596c49fd3ee73e3f45a240c3eb199",
   "synchronization/receiving-12fe4685e/preview.txt": "d3da70255837ff1fc0dd5190b2d0c2be7bb6371dfb580638b5b676f49f3c50c4",
-  "synchronization/receiving-12fe4685e/source-manifest.json": "06bcaa4cc250c718966351507c0d94a5f42ad2865fa56b67934f62aa7efef069"
+  "synchronization/receiving-12fe4685e/source-manifest.json": "06bcaa4cc250c718966351507c0d94a5f42ad2865fa56b67934f62aa7efef069",
+  "synchronization/receiving-a06819dc9/applied.txt": "dbfe5ed81e10f81e93759dc34f9cfff84cb7865de2ff469a34a85a81e2386351",
+  "synchronization/receiving-a06819dc9/preview.txt": "20efcb2ac70e173b402bfa704a08d686eddd755b95b73232c4a8d8957cd7b512",
+  "synchronization/receiving-a06819dc9/mirror-verification.json": "0a03e02439b571a9d2b91fba596cd265e4a9924fbe124bfb363fa2baf14db452",
+  "synchronization/receiving-a06819dc9/source-manifest.json": "584b3d77253ff31f00fe4b3c715a6488c0805ceef28974b3d38ef4a9872a684e"
 }
