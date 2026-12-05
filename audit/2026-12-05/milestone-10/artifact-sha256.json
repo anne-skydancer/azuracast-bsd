@@ -6,7 +6,7 @@
   "PHASE-A-AUDIT.md": "14e3e1abb901a10de64e2a2a4a9891072d028d43fba769e0ceef4c3fe9a2c72a",
   "PHASE-B-DESIGN.md": "101d0ac93d05e46aad6a74486d213549ab136b3b77488920e5bf2b59c28c2f3e",
   "REPRODUCTION.md": "4c6a9b3d20b618f2ad93ae41a01af8f56eb63fe8b4041469c7fac0093a1dfdca",
-  "REVIEW.md": "2c0d9c9d9a02a962334cbc3db70ab4383558ebd1dd71cd7f42cc5840300e6903",
+  "REVIEW.md": "7e3d7df81163ca27ebebe448e0d80e84ade6157c92f747a22e6013cf64e15b5a",
   "SUPERVISOR-RETIREMENT.md": "8001f80f4bef555c13fc9948f72c24f9c695c5d31f23f2cd7f1ca5012761ad22",
   "accepted-control-summary.json": "6dbaa357252eedcaa68a6ed958ea3eed844622daff61b58d53f944b4dabd479d",
   "accepted-regressions/5b/binary.json": "b93b09095e8c31b42b52502cb255968a42bbdb4b00bd6a8cf2fd76e4041272aa",
@@ -225,5 +225,10 @@
   "reproduce/production-vendor.py": "61df28e183c8519b725c9bf3741e0524772c63656ca2a97d13d0984b098eefe0",
   "reproduce/static.py": "56fd4754887fa013d47863240a9a03ed333d750bcf1a19be07a7577d0ffac625",
   "runtime-supervisor-inventory.txt": "79593810740a8770356ae01e34ccd4befcfd0cedfa402db8a424e2fcebc9052f",
-  "supervisor-file-inventory.json": "ff96cfcc4e40d3fb5c3df9a18257b9e5cf6c33b0dbc8613d0b3931bf9134c38a"
+  "supervisor-file-inventory.json": "ff96cfcc4e40d3fb5c3df9a18257b9e5cf6c33b0dbc8613d0b3931bf9134c38a",
+  "sync/README.md": "5c08937447d9d830dc3c6b8e86b42f26d8afb33fe5752691c4e7aedb33642a04",
+  "sync/applied.txt": "61681bec8b4baab9803d53229fe06a8beefcf0137089f299e19b20114fb88a81",
+  "sync/preview.txt": "d7e94956db6a5b56829a17809ee1102614d4c7b3874bf8491f65ea78f0f1e6d0",
+  "sync/source-manifest.json": "3fb3ec6f7c519623c89d7bde30bc9f84f3ed4622917b34c67f213a349b5c17e0",
+  "sync/verification.json": "5d6bc624e76568891fe10522853e9d75846d321676050c3d2181d875e0b293a4"
 }

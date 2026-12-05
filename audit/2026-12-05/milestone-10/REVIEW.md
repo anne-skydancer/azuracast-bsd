@@ -58,7 +58,7 @@ Four focused native snapshots each observed 31 managed processes. Aggregate RSS 
 - Retain native live recording, bounded decoded PCM preparation/memory, actual UFS/remote-provider compatibility, representative long-form mixed-codec/resource qualification and the feature-complete frozen candidate's separate seven-day run as outstanding work. No endurance run was performed.
 - Icecast preflight validates structure and ports, not a complete schema. Source/controller failure still reports degraded/capped state where a runtime condition cannot be preflighted. Recovery of a process is distinct from application correctness and actual decoded audio.
 
-The evidence supports review of M10's native lifecycle and focused application/broadcasting scope. It does not establish production installation or final production readiness. FreeBSD remains authoritative; Windows receives only committed, previewed, hash-verified content. See the synchronization receipt for the exact final receiving revision and clean-status verification. Stop here pending user review.
+The evidence supports review of M10's native lifecycle and focused application/broadcasting scope. It does not establish production installation or final production readiness. FreeBSD remains authoritative; Windows receives only committed, previewed, hash-verified content. See `sync/verification.json` and `sync/README.md` for payload delivery and the subsequent receipt-only delivery procedure. The final receiving revision is the Git commit containing that receipt; the final session verification confirms it. Stop here pending user review.
 
 ## Deliverable map
 
