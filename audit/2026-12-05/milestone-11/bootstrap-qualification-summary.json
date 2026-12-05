@@ -1,0 +1,20 @@
+{
+  "source_revision": "4c6cfd1f764b15be3dd4f7eed5f0b3a6d35b21e1",
+  "source_unchanged_during_native_run": true,
+  "environment": "FreeBSD 15.1-RELEASE-p8; unchanged accepted private dependency/binary hashes recorded at resume",
+  "focused_configuration_contracts": 21,
+  "accepted_native_lifecycle_controls": 57,
+  "all_passed": true,
+  "decoded_listener_artifacts": 9,
+  "owned_residue": {
+    "surviving_known_native_members": [],
+    "surviving_native_launch_markers": [],
+    "supervisor_processes": [],
+    "unavailable_environment_vectors": 3,
+    "scope": "Same-UID metadata and private launch associations only. Unrelated processes were neither signalled nor classified as application residue."
+  },
+  "installed_package_qualification": false,
+  "poudriere_package_build_invoked_by_agent": false,
+  "administrator_batch_1": "Awaiting administrator execution/result",
+  "limitations": "Source regression evidence only. No package installation, boot/privilege-drop, SFTP functional qualification, production deployment, Lua or endurance claim."
+}

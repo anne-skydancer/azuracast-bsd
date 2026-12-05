@@ -1,0 +1,1014 @@
+{
+  "native_application_start_authenticated_dependencies": {
+    "passed": true,
+    "observed_at": 1796506428.006631,
+    "detail": {
+      "dependencies": {
+        "postgresql": true,
+        "valkey": true
+      },
+      "application_http_ready": true,
+      "stations": {
+        "1": [
+          {
+            "desired": "running",
+            "phase": "alive",
+            "processes": [
+              {
+                "pid": 67501,
+                "ppid": 1,
+                "uid": 1001,
+                "jail": 0,
+                "group": 67501,
+                "session": 67501,
+                "started": "Sat Dec  5 21:33:47 2026",
+                "state": "SsJ",
+                "name": "daemon"
+              },
+              {
+                "pid": 67866,
+                "ppid": 67501,
+                "uid": 1001,
+                "jail": 0,
+                "group": 67501,
+                "session": 67501,
+                "started": "Sat Dec  5 21:33:47 2026",
+                "state": "SJ",
+                "name": "sh"
+              },
+              {
+                "pid": 69849,
+                "ppid": 67866,
+                "uid": 1001,
+                "jail": 0,
+                "group": 67501,
+                "session": 67501,
+                "started": "Sat Dec  5 21:33:47 2026",
+                "state": "SJ",
+                "name": "php"
+              }
+            ],
+            "owner_pid": 67501,
+            "child_pid": 67866,
+            "attempts": 0,
+            "normal_cycles": 0,
+            "resume": false,
+            "generation": "ba91fb22735b9c0659a573dcd52c5b2f032c04d80586a7994b981193c40901f3",
+            "ready": null,
+            "observation_complete": true
+          },
+          {
+            "desired": "running",
+            "phase": "alive",
+            "processes": [
+              {
+                "pid": 92477,
+                "ppid": 1,
+                "uid": 1001,
+                "jail": 0,
+                "group": 92477,
+                "session": 92477,
+                "started": "Sat Dec  5 21:33:47 2026",
+                "state": "SsJ",
+                "name": "daemon"
+              },
+              {
+                "pid": 92669,
+                "ppid": 92477,
+                "uid": 1001,
+                "jail": 0,
+                "group": 92477,
+                "session": 92477,
+                "started": "Sat Dec  5 21:33:47 2026",
+                "state": "SJ",
+                "name": "sh"
+              },
+              {
+                "pid": 93677,
+                "ppid": 92669,
+                "uid": 1001,
+                "jail": 0,
+                "group": 92477,
+                "session": 92477,
+                "started": "Sat Dec  5 21:33:47 2026",
+                "state": "RJ",
+                "name": "php"
+              }
+            ],
+            "owner_pid": 92477,
+            "child_pid": 92669,
+            "attempts": 0,
+            "normal_cycles": 0,
+            "resume": false,
+            "generation": "f59248443445335f9e23b1b9c1e80b2d1205a34d1e98915dd8aff779b76144d3",
+            "ready": null,
+            "observation_complete": true
+          }
+        ],
+        "2": [
+          {
+            "desired": "running",
+            "phase": "alive",
+            "processes": [
+              {
+                "pid": 40211,
+                "ppid": 1,
+                "uid": 1001,
+                "jail": 0,
+                "group": 40211,
+                "session": 40211,
+                "started": "Sat Dec  5 21:33:47 2026",
+                "state": "SsJ",
+                "name": "daemon"
+              },
+              {
+                "pid": 40693,
+                "ppid": 40211,
+                "uid": 1001,
+                "jail": 0,
+                "group": 40211,
+                "session": 40211,
+                "started": "Sat Dec  5 21:33:47 2026",
+                "state": "SJ",
+                "name": "sh"
+              },
+              {
+                "pid": 42063,
+                "ppid": 40693,
+                "uid": 1001,
+                "jail": 0,
+                "group": 40211,
+                "session": 40211,
+                "started": "Sat Dec  5 21:33:47 2026",
+                "state": "SJ",
+                "name": "php"
+              }
+            ],
+            "owner_pid": 40211,
+            "child_pid": 40693,
+            "attempts": 0,
+            "normal_cycles": 0,
+            "resume": false,
+            "generation": "07615362aaaef2d603d617066ac961439425f8046ad8f22813271ac645914c5a",
+            "ready": null,
+            "observation_complete": true
+          },
+          {
+            "desired": "running",
+            "phase": "alive",
+            "processes": [
+              {
+                "pid": 67886,
+                "ppid": 1,
+                "uid": 1001,
+                "jail": 0,
+                "group": 67886,
+                "session": 67886,
+                "started": "Sat Dec  5 21:33:47 2026",
+                "state": "SsJ",
+                "name": "daemon"
+              },
+              {
+                "pid": 68260,
+                "ppid": 67886,
+                "uid": 1001,
+                "jail": 0,
+                "group": 67886,
+                "session": 67886,
+                "started": "Sat Dec  5 21:33:47 2026",
+                "state": "SJ",
+                "name": "sh"
+              },
+              {
+                "pid": 69200,
+                "ppid": 68260,
+                "uid": 1001,
+                "jail": 0,
+                "group": 67886,
+                "session": 67886,
+                "started": "Sat Dec  5 21:33:47 2026",
+                "state": "SJ",
+                "name": "php"
+              }
+            ],
+            "owner_pid": 67886,
+            "child_pid": 68260,
+            "attempts": 0,
+            "normal_cycles": 0,
+            "resume": false,
+            "generation": "a4730d54cd91ac4396510d5cbe2a98eb98ceb4c2aa52ebd2f9e4dddb87e0bebe",
+            "ready": null,
+            "observation_complete": true
+          }
+        ]
+      }
+    }
+  },
+  "native_http_readiness": {
+    "passed": true,
+    "observed_at": 1796506428.0068681,
+    "detail": null
+  },
+  "explicit_administrative_owned_readiness_probe": {
+    "passed": true,
+    "observed_at": 1796506428.2382784,
+    "detail": null
+  },
+  "repeated_application_start_preserves_generations": {
+    "passed": true,
+    "observed_at": 1796506429.0854473,
+    "detail": null
+  },
+  "both_stations_decode_mp3_ogg_aac_aac_hls": {
+    "passed": true,
+    "observed_at": 1796506433.694686,
+    "detail": {
+      "a-mp3": 54,
+      "a-ogg": 30,
+      "a-aac": 55,
+      "a-hls": 20,
+      "b-mp3": 53,
+      "b-ogg": 31,
+      "b-aac": 54,
+      "b-hls": 20
+    }
+  },
+  "authenticated_engine_readiness": {
+    "passed": true,
+    "observed_at": 1796506434.3151693,
+    "detail": null
+  },
+  "invalid_frontend_configuration_preserves_functioning_service": {
+    "passed": true,
+    "observed_at": 1796506434.6674714,
+    "detail": {
+      "http": 500,
+      "phase": "alive"
+    }
+  },
+  "invalid_backend_configuration_preserves_functioning_service": {
+    "passed": true,
+    "observed_at": 1796506435.0652933,
+    "detail": {
+      "http": 500,
+      "phase": "alive"
+    }
+  },
+  "concurrent_authenticated_start_is_idempotent": {
+    "passed": true,
+    "observed_at": 1796506435.482967,
+    "detail": null
+  },
+  "station_operator_cannot_restart_shared_services": {
+    "passed": true,
+    "observed_at": 1796506435.7848947,
+    "detail": {
+      "http": 403
+    }
+  },
+  "invalid_shared_service_selector_denied": {
+    "passed": true,
+    "observed_at": 1796506435.7919674,
+    "detail": null
+  },
+  "admin_service_diagnostics_without_supervisor": {
+    "passed": true,
+    "observed_at": 1796506435.900658,
+    "detail": {
+      "http": 200
+    }
+  },
+  "body_identifiers_and_commands_cannot_redirect_station_control": {
+    "passed": true,
+    "observed_at": 1796506436.3023925,
+    "detail": null
+  },
+  "view_only_profile_preserves_sensitive_diagnostics_boundary": {
+    "passed": true,
+    "observed_at": 1796506436.350229,
+    "detail": null
+  },
+  "view_only_user_cannot_restart_station": {
+    "passed": true,
+    "observed_at": 1796506436.4499135,
+    "detail": null
+  },
+  "http_runtime_requires_administrator_cli_restart": {
+    "passed": true,
+    "observed_at": 1796506436.7516003,
+    "detail": null
+  },
+  "administrative_initial_station_activation_persists_metadata": {
+    "passed": true,
+    "observed_at": 1796506436.974373,
+    "detail": null
+  },
+  "dynamically_started_station_decodes_its_own_audio": {
+    "passed": true,
+    "observed_at": 1796506466.382068,
+    "detail": null
+  },
+  "dynamic_station_generated_proxy_route_is_active": {
+    "passed": true,
+    "observed_at": 1796506466.6944203,
+    "detail": null
+  },
+  "application_deletion_stops_all_registered_station_roles": {
+    "passed": true,
+    "observed_at": 1796506468.6625702,
+    "detail": {
+      "http": 200
+    }
+  },
+  "station_deletion_removes_active_proxy_configuration": {
+    "passed": true,
+    "observed_at": 1796506468.6633236,
+    "detail": {
+      "http": 404
+    }
+  },
+  "existing_stations_continue_through_dynamic_deletion": {
+    "passed": true,
+    "observed_at": 1796506469.4649112,
+    "detail": null
+  },
+  "occupied_real_http_port_rejects_auxiliary_startup": {
+    "passed": true,
+    "observed_at": 1796506480.1992226,
+    "detail": {
+      "exit": 1,
+      "seconds": 10.341359567000836,
+      "stderr": "azuractl: Owned listener/application readiness failed; new components are being rolled back.\n"
+    }
+  },
+  "partial_startup_rolls_back_only_new_generations": {
+    "passed": true,
+    "observed_at": 1796506480.2302144,
+    "detail": {
+      "admission_open": true,
+      "components": {
+        "nginx": {
+          "desired": "stopped",
+          "phase": "stopped",
+          "processes": [],
+          "owner_pid": null,
+          "child_pid": null,
+          "attempts": 3,
+          "normal_cycles": 0,
+          "resume": false,
+          "generation": "cc8cce2500bf063242296d919508039aa5771dc62f704d167f8753c07cb9c971",
+          "ready": null,
+          "observation_complete": true
+        },
+        "php_fpm": {
+          "desired": "stopped",
+          "phase": "stopped",
+          "processes": [],
+          "owner_pid": null,
+          "child_pid": null,
+          "attempts": 1,
+          "normal_cycles": 0,
+          "resume": false,
+          "generation": "5d533c3d9e934f6b95690f50bd5e09eb0520893c2cfa9f954a765c35e66e7c77",
+          "ready": null,
+          "observation_complete": true
+        }
+      }
+    }
+  },
+  "failed_auxiliary_startup_preserves_original_owners": {
+    "passed": true,
+    "observed_at": 1796506480.3866189,
+    "detail": null
+  },
+  "both_stations_audible_through_port_conflict": {
+    "passed": true,
+    "observed_at": 1796506480.3875413,
+    "detail": null
+  },
+  "invalid_bearer_denied_without_process_mutation": {
+    "passed": true,
+    "observed_at": 1796506480.6108475,
+    "detail": {
+      "http": 403
+    }
+  },
+  "cross_station_control_denied_without_mutation": {
+    "passed": true,
+    "observed_at": 1796506480.710599,
+    "detail": {
+      "http": 403
+    }
+  },
+  "application_station_a_stops": {
+    "passed": true,
+    "observed_at": 1796506481.750968,
+    "detail": {
+      "http": 200
+    }
+  },
+  "intentional_stop_does_not_resurrect": {
+    "passed": true,
+    "observed_at": 1796506484.309467,
+    "detail": null
+  },
+  "station_b_remains_audible_when_a_stops": {
+    "passed": true,
+    "observed_at": 1796506484.3103664,
+    "detail": null
+  },
+  "application_station_a_restart_request": {
+    "passed": true,
+    "observed_at": 1796506484.3456795,
+    "detail": {
+      "http": 200
+    }
+  },
+  "station_a_returns_to_own_decoded_audio": {
+    "passed": true,
+    "observed_at": 1796506487.3508224,
+    "detail": null
+  },
+  "native_station_crash_recovery_admitted": {
+    "passed": true,
+    "observed_at": 1796506489.900316,
+    "detail": {
+      "terminated_pid": 61137,
+      "terminated_at": 1796506487.4451284,
+      "admission_observed_at": 1796506489.8078275,
+      "elapsed_seconds": 2.362699031829834,
+      "state": {
+        "desired": "running",
+        "phase": "alive",
+        "processes": [
+          {
+            "pid": 16049,
+            "ppid": 60822,
+            "uid": 1001,
+            "jail": 0,
+            "group": 60822,
+            "session": 60822,
+            "started": "Sat Dec  5 21:34:49 2026",
+            "state": "SJ",
+            "name": "azuracast-engine"
+          },
+          {
+            "pid": 26427,
+            "ppid": 16049,
+            "uid": 1001,
+            "jail": 0,
+            "group": 60822,
+            "session": 60822,
+            "started": "Sat Dec  5 21:34:49 2026",
+            "state": "SJ",
+            "name": "ffmpeg"
+          },
+          {
+            "pid": 52452,
+            "ppid": 16049,
+            "uid": 1001,
+            "jail": 0,
+            "group": 60822,
+            "session": 60822,
+            "started": "Sat Dec  5 21:34:49 2026",
+            "state": "SJ",
+            "name": "ffmpeg"
+          },
+          {
+            "pid": 52827,
+            "ppid": 16049,
+            "uid": 1001,
+            "jail": 0,
+            "group": 60822,
+            "session": 60822,
+            "started": "Sat Dec  5 21:34:49 2026",
+            "state": "SJ",
+            "name": "ffmpeg"
+          },
+          {
+            "pid": 60822,
+            "ppid": 1,
+            "uid": 1001,
+            "jail": 0,
+            "group": 60822,
+            "session": 60822,
+            "started": "Sat Dec  5 21:34:44 2026",
+            "state": "SsJ",
+            "name": "daemon"
+          },
+          {
+            "pid": 76410,
+            "ppid": 16049,
+            "uid": 1001,
+            "jail": 0,
+            "group": 60822,
+            "session": 60822,
+            "started": "Sat Dec  5 21:34:49 2026",
+            "state": "SJ",
+            "name": "ffmpeg"
+          }
+        ],
+        "owner_pid": 60822,
+        "child_pid": 16049,
+        "attempts": 2,
+        "normal_cycles": 0,
+        "resume": false,
+        "generation": "6d37c966dc6110f41484971905ad3d0e2727c49a1916cbdd169f39eca247eb17",
+        "ready": null,
+        "observation_complete": true
+      }
+    }
+  },
+  "station_a_audible_after_crash": {
+    "passed": true,
+    "observed_at": 1796506492.9054568,
+    "detail": {
+      "terminated_at": 1796506487.4451284,
+      "decoded_observation_at": 1796506492.9054525,
+      "elapsed_seconds": 5.46032452583313,
+      "meaning": "Expected-frequency decoded listener data observed after engine recovery; HLS arrival time is not acoustic elapsed time."
+    }
+  },
+  "station_b_audible_through_a_recovery": {
+    "passed": true,
+    "observed_at": 1796506493.1426337,
+    "detail": null
+  },
+  "persisted_history_attributed_to_station_libraries": {
+    "passed": true,
+    "observed_at": 1796506493.1484509,
+    "detail": [
+      {
+        "id": 1,
+        "station_id": 1,
+        "media_id": 1,
+        "playlist_id": 1,
+        "storage_location_id": 1
+      },
+      {
+        "id": 2,
+        "station_id": 2,
+        "media_id": 5,
+        "playlist_id": 2,
+        "storage_location_id": 4
+      },
+      {
+        "id": 3,
+        "station_id": 1,
+        "media_id": 2,
+        "playlist_id": 1,
+        "storage_location_id": 1
+      },
+      {
+        "id": 4,
+        "station_id": 2,
+        "media_id": 6,
+        "playlist_id": 2,
+        "storage_location_id": 4
+      },
+      {
+        "id": 5,
+        "station_id": 1,
+        "media_id": 3,
+        "playlist_id": 1,
+        "storage_location_id": 1
+      },
+      {
+        "id": 6,
+        "station_id": 2,
+        "media_id": 7,
+        "playlist_id": 2,
+        "storage_location_id": 4
+      },
+      {
+        "id": 7,
+        "station_id": 1,
+        "media_id": 4,
+        "playlist_id": 1,
+        "storage_location_id": 1
+      },
+      {
+        "id": 8,
+        "station_id": 2,
+        "media_id": 5,
+        "playlist_id": 2,
+        "storage_location_id": 4
+      },
+      {
+        "id": 9,
+        "station_id": 1,
+        "media_id": 1,
+        "playlist_id": 1,
+        "storage_location_id": 1
+      },
+      {
+        "id": 10,
+        "station_id": 2,
+        "media_id": 6,
+        "playlist_id": 2,
+        "storage_location_id": 4
+      },
+      {
+        "id": 12,
+        "station_id": 1,
+        "media_id": 2,
+        "playlist_id": 1,
+        "storage_location_id": 1
+      },
+      {
+        "id": 13,
+        "station_id": 2,
+        "media_id": 7,
+        "playlist_id": 2,
+        "storage_location_id": 4
+      },
+      {
+        "id": 14,
+        "station_id": 1,
+        "media_id": 3,
+        "playlist_id": 1,
+        "storage_location_id": 1
+      },
+      {
+        "id": 15,
+        "station_id": 2,
+        "media_id": 5,
+        "playlist_id": 2,
+        "storage_location_id": 4
+      },
+      {
+        "id": 16,
+        "station_id": 2,
+        "media_id": 6,
+        "playlist_id": 2,
+        "storage_location_id": 4
+      },
+      {
+        "id": 17,
+        "station_id": 1,
+        "media_id": 4,
+        "playlist_id": 1,
+        "storage_location_id": 1
+      },
+      {
+        "id": 18,
+        "station_id": 1,
+        "media_id": 1,
+        "playlist_id": 1,
+        "storage_location_id": 1
+      },
+      {
+        "id": 19,
+        "station_id": 2,
+        "media_id": 7,
+        "playlist_id": 2,
+        "storage_location_id": 4
+      }
+    ]
+  },
+  "disabling_role_stops_previously_registered_engine": {
+    "passed": true,
+    "observed_at": 1796506495.6621542,
+    "detail": null
+  },
+  "station_b_independent_during_role_configuration_change": {
+    "passed": true,
+    "observed_at": 1796506495.6631942,
+    "detail": null
+  },
+  "restored_role_returns_to_own_audio": {
+    "passed": true,
+    "observed_at": 1796506501.043984,
+    "detail": null
+  },
+  "real_background_workers_running": {
+    "passed": true,
+    "observed_at": 1796506501.201008,
+    "detail": {
+      "php_worker": {
+        "desired": "running",
+        "phase": "alive",
+        "processes": [
+          {
+            "pid": 31894,
+            "ppid": 1,
+            "uid": 1001,
+            "jail": 0,
+            "group": 31894,
+            "session": 31894,
+            "started": "Sat Dec  5 21:33:47 2026",
+            "state": "SsJ",
+            "name": "daemon"
+          },
+          {
+            "pid": 32724,
+            "ppid": 31894,
+            "uid": 1001,
+            "jail": 0,
+            "group": 31894,
+            "session": 31894,
+            "started": "Sat Dec  5 21:33:47 2026",
+            "state": "IJ",
+            "name": "sh"
+          },
+          {
+            "pid": 54472,
+            "ppid": 32724,
+            "uid": 1001,
+            "jail": 0,
+            "group": 31894,
+            "session": 31894,
+            "started": "Sat Dec  5 21:33:47 2026",
+            "state": "SJ",
+            "name": "php"
+          }
+        ],
+        "owner_pid": 31894,
+        "child_pid": 32724,
+        "attempts": 1,
+        "normal_cycles": 0,
+        "resume": false,
+        "generation": "3691ef650cef3b4c662fb56f47471bd7f41d240554dd7901a91b5d5992dee3be",
+        "ready": null,
+        "observation_complete": true
+      },
+      "php_nowplaying": {
+        "desired": "running",
+        "phase": "alive",
+        "processes": [
+          {
+            "pid": 77640,
+            "ppid": 1,
+            "uid": 1001,
+            "jail": 0,
+            "group": 77640,
+            "session": 77640,
+            "started": "Sat Dec  5 21:33:47 2026",
+            "state": "SsJ",
+            "name": "daemon"
+          },
+          {
+            "pid": 77864,
+            "ppid": 77640,
+            "uid": 1001,
+            "jail": 0,
+            "group": 77640,
+            "session": 77640,
+            "started": "Sat Dec  5 21:33:47 2026",
+            "state": "IJ",
+            "name": "sh"
+          },
+          {
+            "pid": 92518,
+            "ppid": 77864,
+            "uid": 1001,
+            "jail": 0,
+            "group": 77640,
+            "session": 77640,
+            "started": "Sat Dec  5 21:33:47 2026",
+            "state": "SJ",
+            "name": "php"
+          }
+        ],
+        "owner_pid": 77640,
+        "child_pid": 77864,
+        "attempts": 1,
+        "normal_cycles": 0,
+        "resume": false,
+        "generation": "d47b750461e41b4ba2c711de5b34b8a08cf22f1c25adf258a7794c7d14fe086c",
+        "ready": null,
+        "observation_complete": true
+      }
+    }
+  },
+  "nowplaying_worker_postgresql_query_executes": {
+    "passed": true,
+    "observed_at": 1796506501.4911764,
+    "detail": {
+      "query_exit": 0,
+      "log_bytes": 42910
+    }
+  },
+  "production_vendor_has_no_supervisor_or_xmlrpc": {
+    "passed": true,
+    "observed_at": 1796506501.4936395,
+    "detail": null
+  },
+  "native_cron_command_uses_shared_ownership": {
+    "passed": true,
+    "observed_at": 1796506501.8943684,
+    "detail": null
+  },
+  "periodic_task_has_no_crash_respawn_loop": {
+    "passed": true,
+    "observed_at": 1796506502.0574558,
+    "detail": null
+  },
+  "real_scheduler_persisted_successful_completion": {
+    "passed": true,
+    "observed_at": 1796506502.1068037,
+    "detail": null
+  },
+  "private_postgresql_interrupted": {
+    "passed": true,
+    "observed_at": 1796506502.2163029,
+    "detail": null
+  },
+  "private_valkey_interrupted": {
+    "passed": true,
+    "observed_at": 1796506502.2215278,
+    "detail": null
+  },
+  "dependency_authentication_probes_fail": {
+    "passed": true,
+    "observed_at": 1796506502.2560117,
+    "detail": null
+  },
+  "prepared_audio_observed_during_dependency_loss": {
+    "passed": true,
+    "observed_at": 1796506503.0580287,
+    "detail": null
+  },
+  "native_shutdown_without_database_or_cache": {
+    "passed": true,
+    "observed_at": 1796506507.6459281,
+    "detail": {
+      "seconds": 4.587260442000115,
+      "states": {
+        "station_1_backend": {
+          "desired": "stopped",
+          "phase": "stopped",
+          "processes": [],
+          "owner_pid": null,
+          "child_pid": null,
+          "attempts": 1,
+          "normal_cycles": 0,
+          "resume": true,
+          "generation": "470e57f51d45311e7cb22b79439a57e0551bddca2c0368a74b7c0a1307ce3ebf",
+          "ready": null,
+          "observation_complete": true
+        },
+        "station_2_backend": {
+          "desired": "stopped",
+          "phase": "stopped",
+          "processes": [],
+          "owner_pid": null,
+          "child_pid": null,
+          "attempts": 1,
+          "normal_cycles": 0,
+          "resume": true,
+          "generation": "a4730d54cd91ac4396510d5cbe2a98eb98ceb4c2aa52ebd2f9e4dddb87e0bebe",
+          "ready": null,
+          "observation_complete": true
+        },
+        "station_4_backend": {
+          "desired": "stopped",
+          "phase": "stopped",
+          "processes": [],
+          "owner_pid": null,
+          "child_pid": null,
+          "attempts": 1,
+          "normal_cycles": 0,
+          "resume": false,
+          "generation": "9f5c76dd3754ffa5f8a0176301ff6d510e39a3f85e7524bce59cac56a29792a8",
+          "ready": null,
+          "observation_complete": true
+        },
+        "station_1_frontend": {
+          "desired": "stopped",
+          "phase": "stopped",
+          "processes": [],
+          "owner_pid": null,
+          "child_pid": null,
+          "attempts": 1,
+          "normal_cycles": 0,
+          "resume": true,
+          "generation": "ef2a1233353a7fbd0ee0be69799f3ea0b9e1b943e2db1c9fb4766ed8d2aacd09",
+          "ready": null,
+          "observation_complete": true
+        },
+        "station_2_frontend": {
+          "desired": "stopped",
+          "phase": "stopped",
+          "processes": [],
+          "owner_pid": null,
+          "child_pid": null,
+          "attempts": 1,
+          "normal_cycles": 0,
+          "resume": true,
+          "generation": "07615362aaaef2d603d617066ac961439425f8046ad8f22813271ac645914c5a",
+          "ready": null,
+          "observation_complete": true
+        },
+        "station_4_frontend": {
+          "desired": "stopped",
+          "phase": "stopped",
+          "processes": [],
+          "owner_pid": null,
+          "child_pid": null,
+          "attempts": 1,
+          "normal_cycles": 0,
+          "resume": false,
+          "generation": "a21325cad6f72f84c5ffdbc32d1b7d11a90724ea11999923b6e054b3b2775a09",
+          "ready": null,
+          "observation_complete": true
+        },
+        "php_nowplaying": {
+          "desired": "stopped",
+          "phase": "stopped",
+          "processes": [],
+          "owner_pid": null,
+          "child_pid": null,
+          "attempts": 1,
+          "normal_cycles": 0,
+          "resume": true,
+          "generation": "d47b750461e41b4ba2c711de5b34b8a08cf22f1c25adf258a7794c7d14fe086c",
+          "ready": null,
+          "observation_complete": true
+        },
+        "php_scheduler": {
+          "desired": "stopped",
+          "phase": "stopped",
+          "processes": [],
+          "owner_pid": null,
+          "child_pid": null,
+          "attempts": 1,
+          "normal_cycles": 0,
+          "resume": true,
+          "generation": "f744083151958f3f6897213235a05ff5b74294016b49700fe9fa92de230c8587",
+          "ready": null,
+          "observation_complete": true
+        },
+        "php_worker": {
+          "desired": "stopped",
+          "phase": "stopped",
+          "processes": [],
+          "owner_pid": null,
+          "child_pid": null,
+          "attempts": 1,
+          "normal_cycles": 0,
+          "resume": true,
+          "generation": "3691ef650cef3b4c662fb56f47471bd7f41d240554dd7901a91b5d5992dee3be",
+          "ready": null,
+          "observation_complete": true
+        },
+        "nginx": {
+          "desired": "stopped",
+          "phase": "stopped",
+          "processes": [],
+          "owner_pid": null,
+          "child_pid": null,
+          "attempts": 1,
+          "normal_cycles": 0,
+          "resume": true,
+          "generation": "482094180a1b2aa6f425e9536380c71939e90954e17b29a76242c878fe60b37d",
+          "ready": null,
+          "observation_complete": true
+        },
+        "php_fpm": {
+          "desired": "stopped",
+          "phase": "stopped",
+          "processes": [],
+          "owner_pid": null,
+          "child_pid": null,
+          "attempts": 1,
+          "normal_cycles": 0,
+          "resume": true,
+          "generation": "9fe09305bcd48bc8d1a124d9f9fd51bfc546db8ba435abe60518ace0d3d9e38b",
+          "ready": null,
+          "observation_complete": true
+        }
+      }
+    }
+  },
+  "repeated_shutdown_without_dependencies_is_safe": {
+    "passed": true,
+    "observed_at": 1796506507.7297354,
+    "detail": null
+  },
+  "private_postgresql_valkey_restore_authenticated": {
+    "passed": true,
+    "observed_at": 1796506507.769536,
+    "detail": null
+  },
+  "application_resumes_after_dependency_restoration": {
+    "passed": true,
+    "observed_at": 1796506508.533889,
+    "detail": null
+  },
+  "all_codecs_audible_after_application_restart": {
+    "passed": true,
+    "observed_at": 1796506511.540201,
+    "detail": null
+  },
+  "database_history_preserved_after_restart": {
+    "passed": true,
+    "observed_at": 1796506511.5460873,
+    "detail": null
+  },
+  "feedback_replayed_after_process_restart": {
+    "passed": true,
+    "observed_at": 1796506511.5469024,
+    "detail": null
+  }
+}

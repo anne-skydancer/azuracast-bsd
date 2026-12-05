@@ -1,0 +1,10 @@
+
+Fatal error: Uncaught Symfony\Component\Finder\Exception\DirectoryNotFoundException: The "/home/anne/.cache/azuracast-qualification/application/milestone11/layout-fixed-t5w1w3j4/package/usr/local/share/azuracast-bsd/plugins" directory does not exist. in /home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/symfony/finder/Finder.php:663
+Stack trace:
+#0 /repos/azuracast-bsd/backend/src/Plugins.php(33): Symfony\Component\Finder\Finder->in('/home/anne/.cac...')
+#1 /repos/azuracast-bsd/backend/src/Plugins.php(24): App\Plugins->loadDirectory('/home/anne/.cac...')
+#2 /home/anne/.cache/azuracast-qualification/application/milestone11/layout-fixed-t5w1w3j4/package/usr/local/share/azuracast-bsd/backend/src/AppFactory.php(102): App\Plugins->__construct('/home/anne/.cac...')
+#3 /home/anne/.cache/azuracast-qualification/application/milestone11/layout-fixed-t5w1w3j4/package/usr/local/share/azuracast-bsd/backend/src/AppFactory.php(35): App\AppFactory::createContainerBuilder(Object(App\Environment))
+#4 /repos/azuracast-bsd/tests/NativeDistribution/environment.php(21): App\AppFactory::createApp(Array)
+#5 {main}
+  thrown in /home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/symfony/finder/Finder.php on line 663

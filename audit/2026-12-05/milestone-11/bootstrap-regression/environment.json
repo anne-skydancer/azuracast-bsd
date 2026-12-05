@@ -1,0 +1,9 @@
+{
+  "platform": "FreeBSD-15.1-RELEASE-p8-amd64-64bit-ELF",
+  "uid": 1001,
+  "port": 64783,
+  "head": "4c6cfd1f764b15be3dd4f7eed5f0b3a6d35b21e1",
+  "dirty": " M tests/Broadcast/.gitignore\n",
+  "server_exit": 0,
+  "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+}

@@ -1,0 +1,67 @@
+{
+    "staged_code_is_read_only": {
+        "passed": true,
+        "detail": null
+    },
+    "external_config_selected": {
+        "passed": true,
+        "detail": null
+    },
+    "data_root_is_separate_from_package_code": {
+        "passed": true,
+        "detail": {
+            "parent": "/home/anne/.cache/azuracast-qualification/application/milestone11/layout-fixed-f3bpgmbw/data",
+            "stations": "/home/anne/.cache/azuracast-qualification/application/milestone11/layout-fixed-f3bpgmbw/data/stations"
+        }
+    },
+    "factory_uses_same_selected_file": {
+        "passed": true,
+        "detail": null
+    },
+    "zero_disables_mandatory_capability_listener": {
+        "passed": true,
+        "detail": null
+    },
+    "explicit_empty_database_password_is_preserved": {
+        "passed": true,
+        "detail": null
+    },
+    "legacy_zero_listener_setting_is_preserved": {
+        "passed": true,
+        "detail": null
+    },
+    "file_selector_cannot_be_retargeted_by_file_contents": {
+        "passed": true,
+        "detail": null
+    },
+    "legacy_defaults_remain_compatible": {
+        "passed": true,
+        "detail": null
+    },
+    "missing_configuration_status_is_explicit": {
+        "passed": true,
+        "detail": {
+            "status": "missing",
+            "path": "/home/anne/.cache/azuracast-qualification/application/milestone11/layout-fixed-f3bpgmbw/missing.env"
+        }
+    },
+    "missing_application_rejected_before_container_or_database": {
+        "passed": true,
+        "detail": null
+    },
+    "invalid_configuration_status_is_explicit": {
+        "passed": false,
+        "detail": {
+            "status": "loaded",
+            "path": "/home/anne/.cache/azuracast-qualification/application/milestone11/layout-fixed-f3bpgmbw/invalid.env"
+        }
+    },
+    "invalid_application_rejected_before_container_or_database": {
+        "passed": false,
+        "detail": null
+    },
+    "relative_data_root_rejected": {
+        "passed": true,
+        "detail": null
+    }
+}
