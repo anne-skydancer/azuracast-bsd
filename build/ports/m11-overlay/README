@@ -1,0 +1,7 @@
+M11 dependency inputs, not an installed distribution.
+
+Base ports are pinned by overlay-inputs.json. The custom Icecast package preserves the accepted listener-lock patch and uses a distinct package name/origin. It intentionally conflicts with stock Icecast because both own the same files; it does not conflict with unrelated packages.
+
+SFTPGo is mandatory production capability but remains functionally unqualified. zstd uses the pinned stock 1.6.0 port. Neither native package installation nor service enablement is performed by this input tree. AzuraCast-owned Icecast/SFTPGo instances must use azuractl; do not enable competing standalone rc owners.
+
+Use native Poudriere 3.4.8 and the administrator-controlled dependency batch. No root privileges are granted to the engineering account. No application deployment or actual installed qualification is claimed.

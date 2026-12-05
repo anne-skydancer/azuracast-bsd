@@ -1,0 +1,39 @@
+{
+  "checked_at_utc": "2026-12-05T21:14:14.219597+00:00",
+  "uid": 1001,
+  "gid": 1001,
+  "groups": [
+    1001
+  ],
+  "head": "d74cb6a14be73026cda6160ad0b746d545f11bb1",
+  "status": " M tests/Broadcast/.gitignore\n",
+  "archive_artifact_mismatches": [],
+  "candidate_binaries_verified": {
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/artifacts/bin/sftpgo": true,
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/artifacts/bin/centrifugo": true
+  },
+  "accepted_private_binaries_verified": {
+    "/home/anne/.cache/azuracast-qualification/application/milestone9/engine-target/release/azuracast-engine": true,
+    "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast": true,
+    "/home/anne/.cache/azuracast-qualification/application/milestone10/bin/daemon-launch": true,
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/bin/php": true,
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/sbin/php-fpm": true,
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/sbin/nginx": true,
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/bin/postgres": true,
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/bin/valkey-server": true,
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/runtime/usr/local/bin/ffmpeg": true
+  },
+  "accepted_private_security_patches_verified": {
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/lib/libzstd.so.1.6.0": true,
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/runtime/usr/local/lib/libzstd.so.1.6.0": true,
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/lib/python3.12/poplib.py": true,
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/lib/python3.12/imaplib.py": true
+  },
+  "kernel_before": "15.1-RELEASE-p7",
+  "kernel_after": "15.1-RELEASE-p8",
+  "poudriere_version": "poudriere-git-3.4.8",
+  "poudriere_jails": "JAILNAME         VERSION         ARCH  METHOD TIMESTAMP           PATH\nfreebsd151-amd64 15.1-RELEASE-p8 amd64 http   2026-12-05 18:05:39 /usr/local/poudriere/jails/freebsd151-amd64\n",
+  "poudriere_ports": "PORTSTREE METHOD    TIMESTAMP           PATH\ndefault   git+https 2026-12-05 19:10:55 /usr/local/poudriere/ports/default\n",
+  "package_construction": "Administrator controlled; no privileged build invoked",
+  "git_push_authorized": false
+}

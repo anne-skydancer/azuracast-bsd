@@ -1,0 +1,48 @@
+{
+  "check": {
+    "command": [
+      "/usr/bin/patch",
+      "-C",
+      "-p0",
+      "-d",
+      "/home/anne/.cache/azuracast-qualification/application/milestone11/icecast-patch-check-30s79cfk/icecast-2.5.0",
+      "-i",
+      "/repos/azuracast-bsd/build/ports/m11-overlay/audio/icecast-azuracast/files/patch-src_admin_listener-locks"
+    ],
+    "exit": 0,
+    "stdout": "Hmm...  Looks like a unified diff to me...\nThe text leading up to this was:\n--------------------------\n|--- src/admin.c.orig\n|+++ src/admin.c\n--------------------------\nPatching file src/admin.c using Plan A...\nHunk #1 succeeded at 964.\ndone\n",
+    "stderr": ""
+  },
+  "apply": {
+    "command": [
+      "/usr/bin/patch",
+      "-p0",
+      "-d",
+      "/home/anne/.cache/azuracast-qualification/application/milestone11/icecast-patch-check-30s79cfk/icecast-2.5.0",
+      "-i",
+      "/repos/azuracast-bsd/build/ports/m11-overlay/audio/icecast-azuracast/files/patch-src_admin_listener-locks"
+    ],
+    "exit": 0,
+    "stdout": "Hmm...  Looks like a unified diff to me...\nThe text leading up to this was:\n--------------------------\n|--- src/admin.c.orig\n|+++ src/admin.c\n--------------------------\nPatching file src/admin.c using Plan A...\nHunk #1 succeeded at 964.\ndone\n",
+    "stderr": ""
+  },
+  "result_sha256": "5b3070fd4ecae2b6742e8763be7383b0aa9ffd0499f307ef061de3ab14dcc878",
+  "accepted_sha256": "5b3070fd4ecae2b6742e8763be7383b0aa9ffd0499f307ef061de3ab14dcc878",
+  "accepted_source_identical": true,
+  "native_metadata": {
+    "command": [
+      "make",
+      "-C",
+      "/repos/azuracast-bsd/build/ports/m11-overlay/audio/icecast-azuracast",
+      "PORTSDIR=/usr/local/poudriere/ports/default",
+      "-V",
+      "PKGNAME",
+      "-V",
+      "PKGORIGIN",
+      "-V",
+      "CONFLICTS_INSTALL"
+    ],
+    "output": "icecast-azuracast-2.5.0_2,1\naudio/icecast-azuracast\nicecast-[0-9]* icecast-kh\n"
+  },
+  "scope": "Unprivileged metadata and patch applicability only. No package construction or privileged operation."
+}

@@ -1,0 +1,7 @@
+{
+  "file": "/home/anne/.cache/azuracast-qualification/application/milestone11/m11-dependency-overlay.tar.gz",
+  "sha256": "a2ee41842445cd84cd555a7c7332095b6bcf769c153767e8938fede2c00f209f",
+  "size": 5284,
+  "input_archive_repeat_bytes_identical": true,
+  "scope": "Ports input archive only, not package construction. Package builds remain administrator-controlled."
+}

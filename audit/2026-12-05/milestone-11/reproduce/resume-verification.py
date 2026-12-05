@@ -1,0 +1,13 @@
+from pathlib import Path
+import subprocess,json,hashlib,os,datetime
+r=Path('/repos/azuracast-bsd');c=Path.home()/'.cache/azuracast-qualification/application';d=c/'milestone11';a=r/'audit/2026-12-05/milestone-11';checkpoint=json.loads((a/'restart-checkpoint.json').read_text());mismatch=[]
+for name,expected in json.loads((a/'artifact-sha256.json').read_text()).items():
+ p=a/name
+ if not p.is_file()or hashlib.sha256(p.read_bytes()).hexdigest()!=expected:mismatch.append(name)
+assert not mismatch,mismatch
+candidates={name:hashlib.sha256(Path(name).read_bytes()).hexdigest()==expected for name,expected in checkpoint['candidate_binaries'].items()};assert all(candidates.values()),candidates
+accepted=json.loads((r/'audit/2026-12-05/milestone-10/native-final/dependency-versions-hashes.json').read_text())['sha256'];identities={name:hashlib.sha256(Path(name).read_bytes()).hexdigest()==expected for name,expected in accepted.items()if name.startswith(str(c))};assert all(identities.values()),identities
+profile=json.loads((r/'audit/2026-12-05/milestone-6/dependency-profile-hashes.json').read_text());patches={name:hashlib.sha256(Path(name).read_bytes()).hexdigest()==expected for name,expected in profile.items()};assert all(patches.values())
+report={'checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'uid':os.getuid(),'gid':os.getgid(),'groups':os.getgroups(),'head':subprocess.check_output(['git','rev-parse','HEAD'],cwd=r,text=True).strip(),'status':subprocess.check_output(['git','status','--short'],cwd=r,text=True),'archive_artifact_mismatches':mismatch,'candidate_binaries_verified':candidates,'accepted_private_binaries_verified':identities,'accepted_private_security_patches_verified':patches,'kernel_before':'15.1-RELEASE-p7','kernel_after':subprocess.check_output(['uname','-r'],text=True).strip(),'poudriere_version':subprocess.check_output(['poudriere','version'],text=True).strip(),'poudriere_jails':subprocess.check_output(['poudriere','jail','-l'],text=True),'poudriere_ports':subprocess.check_output(['poudriere','ports','-l'],text=True),'package_construction':'Administrator controlled; no privileged build invoked','git_push_authorized':False}
+assert report['head']=='d74cb6a14be73026cda6160ad0b746d545f11bb1';assert report['uid']==1001 and report['groups']==[1001]
+(a/'resume-verification.json').write_text(json.dumps(report,indent=2)+'\n');print('Checkpoint and archive verified; candidate binaries',len(candidates),'accepted private identities',len(identities),'accepted security patch files',len(patches));print('Kernel deviation:',report['kernel_before'],'->',report['kernel_after']);print(report['poudriere_version']);print('No additional group privileges; no package build invoked')
