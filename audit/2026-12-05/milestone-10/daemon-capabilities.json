@@ -1,0 +1,87 @@
+{
+  "run": "/home/anne/.cache/azuracast-qualification/application/milestone10/daemon-probe-uesjs8b3",
+  "uid": 1001,
+  "daemon_sha256": "f197a294c50f5e839264dea6904c2bdfdaa21483d0296d3afea49c114ba9d00b",
+  "uname": "FreeBSD bsdbuild.skydancerfamily.net 15.1-RELEASE-p7 FreeBSD 15.1-RELEASE-p7 releng/15.1-n283696-bb03631fe3b7 GENERIC amd64",
+  "finite_restart": {
+    "command": [
+      "/usr/sbin/daemon",
+      "-f",
+      "-r",
+      "-R",
+      "1",
+      "-C",
+      "2",
+      "-P",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/daemon-probe-uesjs8b3/cap.parent",
+      "-p",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/daemon-probe-uesjs8b3/cap.child",
+      "-o",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/daemon-probe-uesjs8b3/cap.log",
+      "-t",
+      "ac-m10-daemon-probe-uesjs8b3-cap",
+      "/usr/local/bin/python3.12",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/daemon-probe-uesjs8b3/child.py",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/daemon-probe-uesjs8b3/cap.events",
+      "fail"
+    ],
+    "events": [
+      {
+        "pid": 66676,
+        "ppid": 66489,
+        "uid": 1001,
+        "at": 1796478654.2758634
+      },
+      {
+        "pid": 66863,
+        "ppid": 66489,
+        "uid": 1001,
+        "at": 1796478655.2885911
+      },
+      {
+        "pid": 67494,
+        "ppid": 66489,
+        "uid": 1001,
+        "at": 1796478656.3008568
+      }
+    ],
+    "parent_pidfile_removed": true
+  },
+  "duplicate_stale_and_ownership": {
+    "command": [
+      "/usr/sbin/daemon",
+      "-f",
+      "-r",
+      "-R",
+      "1",
+      "-C",
+      "2",
+      "-P",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/daemon-probe-uesjs8b3/live.parent",
+      "-p",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/daemon-probe-uesjs8b3/live.child",
+      "-o",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/daemon-probe-uesjs8b3/live.log",
+      "-t",
+      "ac-m10-daemon-probe-uesjs8b3-live",
+      "/usr/local/bin/python3.12",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/daemon-probe-uesjs8b3/child.py",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/daemon-probe-uesjs8b3/live.events",
+      "wait"
+    ],
+    "parent_pid": 68305,
+    "child_pid": 68702,
+    "pidfiles_locked": [
+      true,
+      true
+    ],
+    "duplicate_exit": 3,
+    "processes": "  PID  PPID  UID JID STARTED                  COMMAND\n68305     1 1001   0 Sat Dec  5 13:50:57 2026 daemon: ac-m10-daemon-probe-uesjs8b3-live[68702] (daemon)\n68702 68305 1001   0 Sat Dec  5 13:50:57 2026 /usr/local/bin/python3.12 /home/anne/.cache/azuracast-qualification/application/milestone10/daemon-probe-uesjs8b3/child.py /home/anne/.cache/azuracast-qualification/application/milestone10/daemon-probe-uesjs8b3/live.events wait\n",
+    "stale_pidfile_did_not_target_live_unrelated_probe": true
+  },
+  "intentional_parent_stop": {
+    "latency_seconds": 1.3500574180507101,
+    "starts_after_stop": 1,
+    "pidfiles_removed": true
+  }
+}

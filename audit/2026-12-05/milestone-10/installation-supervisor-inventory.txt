@@ -1,0 +1,303 @@
+INSTALL.md:38:  Icecast — inside **one** jail. No cross-jail nullfs mounts, no remote supervisord, station
+INSTALL.md:65:  lifecycle via supervisord.
+INSTALL.md:116:(`10-centrifugo.sh`/`11-sftpgo.sh`), supervisord install (`20-supervisor.sh`), nginx/rc.d/crontab
+INSTALL.md:118:git, composer, ffmpeg, Valkey, Centrifugo, SFTPGo, supervisord) but does **not** deploy the
+INSTALL.md:193:path the PHP application expects. **Without this step, no station can start** — supervisord will
+INSTALL.md:204:migration/initialization), then starts supervisord, which brings up nginx, php-fpm, Centrifugo,
+INSTALL.md:211:jail's Icecast process lifecycle remotely via supervisord, follow
+INSTALL.md:237:  the station backends: `supervisorctl restart station_<id>_backend` per station (or
+INSTALL.md:246:  may come up `STOPPED` — `azuracast:radio:restart` races the jail's freshly-booting supervisord
+INSTALL.md:247:  and its start can silently miss. Fix: `jexec <station-jail> supervisorctl start
+freebsd/POSTGRESQL.md:49:when changing host/port. PostgreSQL runs as a native service, outside Supervisor.
+freebsd/POSTGRESQL.md:50:Supervisor remains temporary for application/engine integration qualification.
+freebsd/README.md:58:| `webapp` (name configurable via `WEBAPP_JAIL_NAME`) | value of `WEBAPP_JAIL_IP`/`WEBAPP_JAIL_IP6` in `env.conf` | nginx, php-fpm, Valkey, Centrifugo, SFTPGo, cron, supervisord | [`freebsd/webapp/`](webapp/README.md) |
+freebsd/README.md:59:| one jail per station | (existing, per-station, whatever you've named them) | Audio frontend (Icecast) | Stock `audio/icecast` from ports works — the custom Icecast-KH fork Docker used is not needed (see "Known open items" below). [`freebsd/icecast/`](icecast/README.md) is a *template* (not a fixed single jail like the two rows above) that makes an already-running Icecast jail's supervisord remotely manageable by AzuraCast's PHP side — it does not install or build Icecast itself. |
+freebsd/README.md:172:  remotely manageable by AzuraCast's PHP side via a supervisord
+freebsd/README.md:176:  supervisord config is the canonical way Icecast starts/stops/restarts
+freebsd/icecast/00-install-supervisor.sh:3:# freebsd/icecast/00-install-supervisor.sh
+freebsd/icecast/00-install-supervisor.sh:5:# Installs supervisord into an EXISTING, already-running Icecast jail so
+freebsd/icecast/00-install-supervisor.sh:13:# Unlike freebsd/webapp/20-supervisor.sh (which uses `pip install
+freebsd/icecast/00-install-supervisor.sh:14:# supervisor` to mirror Docker's own supervisor.sh), this installs the
+freebsd/icecast/00-install-supervisor.sh:15:# FreeBSD PORT (sysutils/py-supervisor) instead -- deliberately:
+freebsd/icecast/00-install-supervisor.sh:17:#   - The port ships a native rc.d service (/usr/local/etc/rc.d/supervisord,
+freebsd/icecast/00-install-supervisor.sh:18:#     enabled via `sysrc supervisord_enable=YES`), so supervisord starts at
+freebsd/icecast/00-install-supervisor.sh:20:#     /usr/local/etc/supervisord.conf -- exactly where README.md's apply
+freebsd/icecast/00-install-supervisor.sh:22:#     (sysutils/py-supervisor is a per-Python-flavor port; py312-supervisor
+freebsd/icecast/00-install-supervisor.sh:25:#     default Python differs: `pkg search supervisor` shows what's current.)
+freebsd/icecast/00-install-supervisor.sh:27:#     owns supervisord's start there (MariaDB-wait + migrations first),
+freebsd/icecast/00-install-supervisor.sh:28:#     and an independently-enabled supervisord service alongside it means
+freebsd/icecast/00-install-supervisor.sh:29:#     two supervisords fighting over the same programs -- a failure mode
+freebsd/icecast/00-install-supervisor.sh:33:# If this jail previously had the pip-installed supervisor (an earlier
+freebsd/icecast/00-install-supervisor.sh:36:# /usr/local/bin/supervisord` shows it in the shebang):
+freebsd/icecast/00-install-supervisor.sh:37:#   python3.12 -m pip uninstall -y supervisor
+freebsd/icecast/00-install-supervisor.sh:41:pkg install -y py312-supervisor
+freebsd/icecast/00-install-supervisor.sh:54:sysrc supervisord_enable=YES
+freebsd/icecast/00-install-supervisor.sh:56:mkdir -p /usr/local/etc/supervisor.d
+freebsd/icecast/00-install-supervisor.sh:61:# supervisord.frontend.conf sets `user = azuracast` on the Icecast
+freebsd/icecast/00-install-supervisor.sh:62:# program, and supervisord refuses to even START if any loaded program
+freebsd/icecast/00-install-supervisor.sh:74:# is exactly what's needed (supervisord resolves the NAME, the nullfs
+freebsd/icecast/00-install-supervisor.sh:85:# JUDGMENT CALL: unlike freebsd/webapp/20-supervisor.sh (which chowns this
+freebsd/icecast/00-install-supervisor.sh:93:echo "Installed: $(supervisord --version 2>&1)"
+freebsd/icecast/00-install-supervisor.sh:94:echo "Next: sh freebsd/icecast/render-supervisord-conf.sh to render supervisord.conf.tmpl,"
+freebsd/icecast/00-install-supervisor.sh:95:echo "  then copy the rendered freebsd/icecast/supervisord.conf to /usr/local/etc/supervisord.conf"
+freebsd/icecast/README.md:1:# Icecast jail supervisord template (FreeBSD, native)
+freebsd/icecast/README.md:24:AzuraCast's PHP side, by exposing its supervisord over TCP.
+freebsd/icecast/README.md:28:Read `backend/src/Radio/RemoteSupervisorClientFactory.php` and
+freebsd/icecast/README.md:29:`backend/src/Radio/Frontend/Icecast.php` (`getSupervisor()`,
+freebsd/icecast/README.md:30:`DEFAULT_SUPERVISOR_PORT`) for the authoritative source, but in short:
+freebsd/icecast/README.md:34:(`supervisor_username` / `supervisor_password`), defaulting to port
+freebsd/icecast/README.md:35:`9002` (`Icecast::DEFAULT_SUPERVISOR_PORT`) if `supervisor_port` is unset.
+freebsd/icecast/README.md:36:Everything in this directory exists to put a supervisord on the other end
+freebsd/icecast/README.md:43:| `00-install-supervisor.sh` | Installs supervisord (via `pip`, mirroring `freebsd/webapp/20-supervisor.sh` exactly) into the target Icecast jail. Does not touch Icecast. |
+freebsd/icecast/README.md:44:| `supervisord.conf.tmpl` | Template (mirroring `freebsd/webapp/supervisord.conf`'s structure) with a new `[inet_http_server]` section for remote management, plus `[unix_http_server]`, `[supervisord]`, `[rpcinterface:supervisor]`, `[supervisorctl]`, and an `[include]` for this station's frontend program stanza. No `[program:icecast]` stanza — see "What this template deliberately does not contain" below. |
+freebsd/icecast/README.md:45:| `icecast.env.example` | Tracked placeholder for the per-jail values `render-supervisord-conf.sh` needs (IP, port, username, password). Copy to `icecast.env` and fill in real values per jail — `icecast.env` itself is `.gitignore`d. |
+freebsd/icecast/README.md:46:| `render-supervisord-conf.sh` | Renders `supervisord.conf.tmpl` into a concrete `supervisord.conf`, substituting `@@TOKEN@@` placeholders via `sed` (same mechanism `freebsd/mariadb/00-install.sh` uses for `my.cnf.tmpl`). |
+freebsd/icecast/README.md:47:| `watchdog.sh` | Wedge watchdog: probes Icecast's HTTP side every minute from cron and restarts the frontend program via supervisord after two consecutive failures. Exists because the FreeBSD port's Icecast 2.5 beta was observed (twice, on a real install) freezing its request pipeline while the process stayed alive — a state supervisord's autorestart cannot detect. See the file's header comment for install instructions. |
+freebsd/icecast/README.md:56:1. **Install supervisord into the jail** (it isn't there yet, since this
+freebsd/icecast/README.md:57:   jail was never set up by `freebsd/webapp/20-supervisor.sh`):
+freebsd/icecast/README.md:61:   jexec skydancer sh -c "$(cat freebsd/icecast/00-install-supervisor.sh)"
+freebsd/icecast/README.md:64:   (or copy `00-install-supervisor.sh` into the jail and run it there
+freebsd/icecast/README.md:75:   address, leave `ICECAST_SUPERVISOR_PORT` at `9002` unless you have a
+freebsd/icecast/README.md:76:   reason to change it, set `ICECAST_SUPERVISOR_USERNAME`, and set
+freebsd/icecast/README.md:77:   `ICECAST_SUPERVISOR_PASSWORD` to a real, strong password (the script
+freebsd/icecast/README.md:81:3. **Render `supervisord.conf`:**
+freebsd/icecast/README.md:84:   sh freebsd/icecast/render-supervisord-conf.sh
+freebsd/icecast/README.md:98:   cp freebsd/icecast/supervisord.conf /usr/local/etc/supervisord.conf   # inside the jail
+freebsd/icecast/README.md:101:5. **Set up the shared mount** so this jail's supervisord can see the
+freebsd/icecast/README.md:102:   station's dynamically-generated `supervisord.frontend.conf` — see
+freebsd/icecast/README.md:103:   "Shared mount requirement" below. Do this before starting supervisord,
+freebsd/icecast/README.md:107:6. **Start supervisord in the jail.** `00-install-supervisor.sh` installs
+freebsd/icecast/README.md:108:   the FreeBSD port (`py312-supervisor`), which ships a native rc.d
+freebsd/icecast/README.md:109:   service, and enables it (`sysrc supervisord_enable=YES`) — so:
+freebsd/icecast/README.md:112:   service supervisord start   # inside the jail
+freebsd/icecast/README.md:116:   rc.d default config path is `/usr/local/etc/supervisord.conf`, exactly
+freebsd/icecast/README.md:122:   - `supervisor_port` = same value as `ICECAST_SUPERVISOR_PORT` (9002
+freebsd/icecast/README.md:124:   - `supervisor_username` / `supervisor_password` = same values as
+freebsd/icecast/README.md:125:     `ICECAST_SUPERVISOR_USERNAME` / `ICECAST_SUPERVISOR_PASSWORD`
+freebsd/icecast/README.md:127:   These four fields are exactly what `Icecast::getSupervisor()` reads
+freebsd/icecast/README.md:129:   won't be able to reach this jail's supervisord.
+freebsd/icecast/README.md:203:  via `buildAdapterSupervisorConfig()`, and writes it to
+freebsd/icecast/README.md:204:  `supervisord.frontend.conf` (see `Configuration::getSupervisorConfPath()`)
+freebsd/icecast/README.md:206:  at making that file visible to this jail's supervisord (see `[include]`
+freebsd/icecast/README.md:207:  in `supervisord.conf.tmpl`, and "Shared mount requirement" below).
+freebsd/icecast/README.md:216:`supervisord.frontend.conf` is visible to this jail's supervisord (via
+freebsd/icecast/README.md:217:the `[include]` glob + shared mount), **supervisord becomes the thing
+freebsd/icecast/README.md:223:integration, and not something supervisord or AzuraCast will detect or
+freebsd/icecast/README.md:230:supervisord approach (see the comment block in
+freebsd/icecast/README.md:231:`freebsd/webapp/supervisord.conf` about `supervisord.{backend,frontend}.conf`
+freebsd/icecast/README.md:236:station's `supervisord.frontend.conf` to
+freebsd/icecast/README.md:237:`<station radio_base_dir>/config/supervisord.frontend.conf` — by default
+freebsd/icecast/README.md:238:`/var/azuracast/stations/<short_name>/config/supervisord.frontend.conf`
+freebsd/icecast/README.md:242:jail's supervisord (via the `[include]` glob in `supervisord.conf.tmpl`)
+freebsd/icecast/README.md:292:  another station's files. `supervisord.conf.tmpl`'s `[include]` glob
+freebsd/icecast/README.md:305:  `supervisord.frontend.conf` sets `user = azuracast` on the Icecast
+freebsd/icecast/README.md:306:  program, and supervisord refuses to start at all if any loaded program
+freebsd/icecast/README.md:307:  names an unknown user. `00-install-supervisor.sh` therefore now creates
+freebsd/icecast/README.md:311:- **rc.d comes from the port, not this template.** `00-install-supervisor.sh`
+freebsd/icecast/README.md:312:  installs `py312-supervisor` from ports specifically because it ships a
+freebsd/icecast/README.md:313:  native `rc.d/supervisord` service (enabled by the script via
+freebsd/icecast/README.md:314:  `sysrc supervisord_enable=YES`). This deliberately differs from
+freebsd/icecast/README.md:315:  `webapp/20-supervisor.sh`'s pip install: the webapp jail must NOT have
+freebsd/icecast/README.md:316:  an independently-enabled supervisord service, because its own
+freebsd/icecast/README.md:317:  `rc.d/azuracast` owns supervisord's lifecycle there (MariaDB-wait +
+freebsd/icecast/README.md:318:  migrations first) — two services starting the same supervisord means
+freebsd/icecast/README.md:328:  supervisord-manageable" problem. Unlike earlier drafts of this
+freebsd/icecast/icecast.env.example:11:#   sh freebsd/icecast/render-supervisord-conf.sh
+freebsd/icecast/icecast.env.example:21:# TCP port for supervisord's [inet_http_server]. Matches
+freebsd/icecast/icecast.env.example:22:# Frontend\Icecast::DEFAULT_SUPERVISOR_PORT (9002) -- override here (and to
+freebsd/icecast/icecast.env.example:23:# a matching value in this station's frontend_config.supervisor_port) only
+freebsd/icecast/icecast.env.example:26:ICECAST_SUPERVISOR_PORT=9002
+freebsd/icecast/icecast.env.example:28:# HTTP Basic auth credentials RemoteSupervisorClientFactory sends on every
+freebsd/icecast/icecast.env.example:29:# XML-RPC call (see backend/src/Radio/RemoteSupervisorClientFactory.php).
+freebsd/icecast/icecast.env.example:31:# supervisor_username / supervisor_password fields exactly, as configured
+freebsd/icecast/icecast.env.example:33:ICECAST_SUPERVISOR_USERNAME=azuracast
+freebsd/icecast/icecast.env.example:34:ICECAST_SUPERVISOR_PASSWORD=CHANGE_ME_SET_VIA_ENV
+freebsd/icecast/render-supervisord-conf.sh:3:# freebsd/icecast/render-supervisord-conf.sh
+freebsd/icecast/render-supervisord-conf.sh:5:# Renders supervisord.conf.tmpl (in this directory) into a concrete
+freebsd/icecast/render-supervisord-conf.sh:6:# supervisord.conf for ONE existing station's Icecast jail, substituting
+freebsd/icecast/render-supervisord-conf.sh:7:# the @@ICECAST_JAIL_IP@@ / @@ICECAST_SUPERVISOR_PORT@@ /
+freebsd/icecast/render-supervisord-conf.sh:8:# @@ICECAST_SUPERVISOR_USERNAME@@ / @@ICECAST_SUPERVISOR_PASSWORD@@ tokens
+freebsd/icecast/render-supervisord-conf.sh:27:#   sh freebsd/icecast/render-supervisord-conf.sh
+freebsd/icecast/render-supervisord-conf.sh:30:#   sh freebsd/icecast/render-supervisord-conf.sh <icecast-jail-ip> <supervisor-port> <supervisor-username> <supervisor-password>
+freebsd/icecast/render-supervisord-conf.sh:32:# Writes freebsd/icecast/supervisord.conf (concrete, rendered,
+freebsd/icecast/render-supervisord-conf.sh:33:# .gitignore'd) -- copy that file to /usr/local/etc/supervisord.conf on
+freebsd/icecast/render-supervisord-conf.sh:59:    ICECAST_SUPERVISOR_PORT="${ARG_PORT}"
+freebsd/icecast/render-supervisord-conf.sh:62:    ICECAST_SUPERVISOR_USERNAME="${ARG_USERNAME}"
+freebsd/icecast/render-supervisord-conf.sh:65:    ICECAST_SUPERVISOR_PASSWORD="${ARG_PASSWORD}"
+freebsd/icecast/render-supervisord-conf.sh:68:# Default port matches Frontend\Icecast::DEFAULT_SUPERVISOR_PORT.
+freebsd/icecast/render-supervisord-conf.sh:69:ICECAST_SUPERVISOR_PORT="${ICECAST_SUPERVISOR_PORT:-9002}"
+freebsd/icecast/render-supervisord-conf.sh:72:: "${ICECAST_SUPERVISOR_USERNAME:?Set ICECAST_SUPERVISOR_USERNAME via a CLI arg, icecast.env, or the environment.}"
+freebsd/icecast/render-supervisord-conf.sh:77:if [ -z "${ICECAST_SUPERVISOR_PASSWORD}" ] || [ "${ICECAST_SUPERVISOR_PASSWORD}" = "CHANGE_ME_SET_VIA_ENV" ]; then
+freebsd/icecast/render-supervisord-conf.sh:78:    echo "ERROR: ICECAST_SUPERVISOR_PASSWORD is unset or left at its placeholder value." >&2
+freebsd/icecast/render-supervisord-conf.sh:83:OUT="${SCRIPT_DIR}/supervisord.conf"
+freebsd/icecast/render-supervisord-conf.sh:86:    -e "s|@@ICECAST_SUPERVISOR_PORT@@|${ICECAST_SUPERVISOR_PORT}|g" \
+freebsd/icecast/render-supervisord-conf.sh:87:    -e "s|@@ICECAST_SUPERVISOR_USERNAME@@|${ICECAST_SUPERVISOR_USERNAME}|g" \
+freebsd/icecast/render-supervisord-conf.sh:88:    -e "s|@@ICECAST_SUPERVISOR_PASSWORD@@|${ICECAST_SUPERVISOR_PASSWORD}|g" \
+freebsd/icecast/render-supervisord-conf.sh:89:    "${SCRIPT_DIR}/supervisord.conf.tmpl" >"${OUT}"
+freebsd/icecast/render-supervisord-conf.sh:92:echo "Next: copy this file to /usr/local/etc/supervisord.conf on the target Icecast jail,"
+freebsd/icecast/render-supervisord-conf.sh:93:echo "then set matching host/supervisor_port/supervisor_username/supervisor_password"
+freebsd/icecast/supervisord.conf.tmpl:1:; freebsd/icecast/supervisord.conf.tmpl
+freebsd/icecast/supervisord.conf.tmpl:9:; Rendered by render-supervisord-conf.sh (sed-based @@TOKEN@@ substitution,
+freebsd/icecast/supervisord.conf.tmpl:12:; concrete supervisord.conf. Install the rendered file to:
+freebsd/icecast/supervisord.conf.tmpl:13:;   /usr/local/etc/supervisord.conf
+freebsd/icecast/supervisord.conf.tmpl:19:;     itself, only makes its supervisord remotely reachable. The custom
+freebsd/icecast/supervisord.conf.tmpl:23:;   - Everything freebsd/webapp/supervisord.conf manages (nginx, php-fpm,
+freebsd/icecast/supervisord.conf.tmpl:31:;     Configuration::writeConfiguration() / buildAdapterSupervisorConfig()
+freebsd/icecast/supervisord.conf.tmpl:32:;     into supervisord.frontend.conf, pulled in below via [include], not
+freebsd/icecast/supervisord.conf.tmpl:36:; Local socket, kept for the same reason freebsd/webapp/supervisord.conf
+freebsd/icecast/supervisord.conf.tmpl:37:; keeps one: lets an operator run `supervisorctl` directly on this jail for
+freebsd/icecast/supervisord.conf.tmpl:39:file = /var/run/supervisor.sock
+freebsd/icecast/supervisord.conf.tmpl:44:; THE NEW PART: exposes supervisord's XML-RPC interface over TCP so
+freebsd/icecast/supervisord.conf.tmpl:45:; AzuraCast's PHP side (backend/src/Radio/RemoteSupervisorClientFactory.php)
+freebsd/icecast/supervisord.conf.tmpl:47:; Frontend\Icecast::getSupervisor() -- which builds this exact
+freebsd/icecast/supervisord.conf.tmpl:49:; frontend_config.supervisor_port / _username / _password fields. Those
+freebsd/icecast/supervisord.conf.tmpl:52:port = @@ICECAST_JAIL_IP@@:@@ICECAST_SUPERVISOR_PORT@@
+freebsd/icecast/supervisord.conf.tmpl:53:username = @@ICECAST_SUPERVISOR_USERNAME@@
+freebsd/icecast/supervisord.conf.tmpl:54:password = @@ICECAST_SUPERVISOR_PASSWORD@@
+freebsd/icecast/supervisord.conf.tmpl:56:[supervisord]
+freebsd/icecast/supervisord.conf.tmpl:58:logfile = /var/log/azuracast/supervisord.log
+freebsd/icecast/supervisord.conf.tmpl:62:pidfile = /var/run/supervisord.pid
+freebsd/icecast/supervisord.conf.tmpl:66:[rpcinterface:supervisor]
+freebsd/icecast/supervisord.conf.tmpl:67:supervisor.rpcinterface_factory = supervisor.rpcinterface:make_main_rpcinterface
+freebsd/icecast/supervisord.conf.tmpl:69:[supervisorctl]
+freebsd/icecast/supervisord.conf.tmpl:70:serverurl = unix:///var/run/supervisor.sock
+freebsd/icecast/supervisord.conf.tmpl:74:; Configuration::getSupervisorConfPath() / Station::getRadioConfigDir()) to
+freebsd/icecast/supervisord.conf.tmpl:75:; <station radio_base_dir>/config/supervisord.frontend.conf -- by default
+freebsd/icecast/supervisord.conf.tmpl:76:; /var/azuracast/stations/<short_name>/config/supervisord.frontend.conf.
+freebsd/icecast/supervisord.conf.tmpl:78:; freebsd/webapp/supervisord.conf also matches) -- this jail is Icecast-only
+freebsd/icecast/supervisord.conf.tmpl:89:files = /var/azuracast/stations/*/config/supervisord.frontend.conf
+freebsd/icecast/watchdog.sh:5:# Wedge watchdog for Icecast running under supervisord in a station's
+freebsd/icecast/watchdog.sh:29:# Because the process stays alive, supervisord's autorestart never fires;
+freebsd/icecast/watchdog.sh:31:# failed probes (>= ~2 minutes of catatonia) trigger one supervisord
+freebsd/icecast/watchdog.sh:39:#   WATCHDOG_PROGRAM   -- supervisord program name for this station's
+freebsd/icecast/watchdog.sh:48:SUPERVISORCTL="/usr/local/bin/supervisorctl"
+freebsd/icecast/watchdog.sh:49:SUPERVISORD_CONF="/usr/local/etc/supervisord.conf"
+freebsd/icecast/watchdog.sh:52:# if supervisord reports anything but RUNNING (stopped by an operator,
+freebsd/icecast/watchdog.sh:53:# FATAL from a real crash, supervisord itself down), stay out of the way
+freebsd/icecast/watchdog.sh:54:# and let supervisord/the operator own the situation.
+freebsd/icecast/watchdog.sh:55:prog_state=$("$SUPERVISORCTL" -c "$SUPERVISORD_CONF" status "$WATCHDOG_PROGRAM" 2>/dev/null | awk '{print $2}')
+freebsd/icecast/watchdog.sh:81:"$SUPERVISORCTL" -c "$SUPERVISORD_CONF" restart "$WATCHDOG_PROGRAM"
+freebsd/install.sh:221:    msg "[${_j}] installing supervisord (20-supervisor.sh) + base config"
+freebsd/install.sh:222:    in_jail_sh "$_j" "sh ${_setup}/webapp/20-supervisor.sh"
+freebsd/install.sh:223:    in_jail_sh "$_j" "cp ${_setup}/webapp/supervisord.conf /usr/local/etc/supervisord.conf"
+freebsd/install.sh:303:    # In this topology the SAME supervisord runs the station frontend
+freebsd/install.sh:307:    msg "[${_j}] widening supervisord include for co-located Icecast frontends"
+freebsd/install.sh:309:        f=/usr/local/etc/supervisord.conf
+freebsd/install.sh:310:        want="/var/azuracast/stations/*/config/supervisord.frontend.conf"
+freebsd/install.sh:311:        if grep -q "supervisord.frontend.conf" "$f"; then
+freebsd/install.sh:313:        elif grep -q "supervisord.backend.conf" "$f"; then
+freebsd/install.sh:314:            sed -i "" "s|supervisord.backend.conf|supervisord.backend.conf ${want}|" "$f"
+freebsd/install.sh:315:            grep -q "supervisord.frontend.conf" "$f" || { echo "sed failed to widen include" >&2; exit 1; }
+freebsd/install.sh:317:            echo "unexpected supervisord.conf include line -- widen it by hand" >&2
+freebsd/webapp/00-packages.sh:7:# nginx, php-fpm, Valkey, Centrifugo, SFTPGo, cron, and supervisord. It does
+freebsd/webapp/00-packages.sh:211:# root-owned. supervisord launches php-fpm as root (see
+freebsd/webapp/00-packages.sh:212:# freebsd/webapp/supervisord.conf's `[supervisord] user = root`), but
+freebsd/webapp/00-packages.sh:215:# root the way supervisord itself does. Confirmed during a real install:
+freebsd/webapp/11-sftpgo.sh:37:# or directory"), fatal, permanent supervisord restart loop. So this
+freebsd/webapp/20-supervisor.sh:3:# freebsd/webapp/20-supervisor.sh
+freebsd/webapp/20-supervisor.sh:5:# Installs supervisord (process manager for nginx/php-fpm/centrifugo/
+freebsd/webapp/20-supervisor.sh:11:#   util/docker/supervisor/supervisor/supervisord.conf uses:
+freebsd/webapp/20-supervisor.sh:13:#     file = /var/run/supervisor.sock
+freebsd/webapp/20-supervisor.sh:16:#     CURLOPT_UNIX_SOCKET_PATH => '/var/run/supervisor.sock',
+freebsd/webapp/20-supervisor.sh:18:#   MUST stay exactly `/var/run/supervisor.sock` on the FreeBSD box too —
+freebsd/webapp/20-supervisor.sh:22:# Option A (used below): pip install supervisor.
+freebsd/webapp/20-supervisor.sh:23:#   Docker's own util/docker/supervisor/setup/supervisor.sh does exactly
+freebsd/webapp/20-supervisor.sh:25:#   setuptools supervisor git+https://.../supervisor-stdout`), so this
+freebsd/webapp/20-supervisor.sh:28:# Option B (alternative, not used below): `pkg install -y py312-supervisor`
+freebsd/webapp/20-supervisor.sh:29:#   FreeBSD ports carries supervisor as a per-Python-version port
+freebsd/webapp/20-supervisor.sh:30:#   (sysutils/py-supervisor, generated as e.g. py312-supervisor for the
+freebsd/webapp/20-supervisor.sh:33:#   exactly why freebsd/icecast/00-install-supervisor.sh DOES use it. It
+freebsd/webapp/20-supervisor.sh:34:#   is deliberately NOT used here: this jail's supervisord lifecycle is
+freebsd/webapp/20-supervisor.sh:36:#   an independently-enabled supervisord service alongside it means two
+freebsd/webapp/20-supervisor.sh:37:#   supervisords fighting over the same programs -- confirmed the hard
+freebsd/webapp/20-supervisor.sh:44:python3.12 -m pip install --no-cache-dir supervisor
+freebsd/webapp/20-supervisor.sh:46:# supervisor-stdout (used by Docker's [eventlistener:stdout] to fold
+freebsd/webapp/20-supervisor.sh:49:# on purpose. See supervisord.conf in this directory: logs go to
+freebsd/webapp/20-supervisor.sh:52:mkdir -p /usr/local/etc/supervisor.d
+freebsd/webapp/20-supervisor.sh:58:echo "Installed: $(supervisord --version 2>&1)"
+freebsd/webapp/20-supervisor.sh:59:echo "Next: copy freebsd/webapp/supervisord.conf to /usr/local/etc/supervisord.conf"
+freebsd/webapp/README.md:11:Valkey, Centrifugo, SFTPGo, cron, and supervisord (which also manages
+freebsd/webapp/README.md:36:| `20-supervisor.sh` | Installs supervisord (via `pip`) and creates its socket/log directories. |
+freebsd/webapp/README.md:37:| `supervisord.conf` | Base (non-station) supervisord config — install to `/usr/local/etc/supervisord.conf`. |
+freebsd/webapp/README.md:39:| `rc.d/azuracast` | rc.d script — waits for MariaDB, runs one-time setup/migrations, then starts supervisord. Install to `/usr/local/etc/rc.d/azuracast`. |
+freebsd/webapp/README.md:78:4. `sh freebsd/webapp/20-supervisor.sh`
+freebsd/webapp/README.md:79:   Then copy the base supervisord config:
+freebsd/webapp/README.md:81:   cp freebsd/webapp/supervisord.conf /usr/local/etc/supervisord.conf
+freebsd/webapp/README.md:154:   fail to start, since supervisord will try to exec a binary that doesn't
+freebsd/webapp/README.md:159:    supervisord, which brings up nginx/php-fpm/centrifugo/sftpgo).
+freebsd/webapp/README.md:164:but is **not** managed by supervisord — it runs as its own native
+freebsd/webapp/README.md:275:- **supervisord install method**: `20-supervisor.sh` uses `pip install
+freebsd/webapp/README.md:276:  supervisor` to mirror the Docker build exactly; `sysutils/py-supervisor`
+freebsd/webapp/README.md:277:  (e.g. `py312-supervisor`) is a `pkg`-only alternative noted in that
+freebsd/webapp/README.md:288:  php-fpm/nginx/supervisord socket and PID ownership, a self-signed cert
+freebsd/webapp/build-engine.sh:9:# Unlike 00-packages.sh/10-centrifugo.sh/11-sftpgo.sh/20-supervisor.sh (OS
+freebsd/webapp/centrifugo-config.toml:3:# Install to /var/azuracast/centrifugo/config.toml (started by supervisord
+freebsd/webapp/centrifugo-config.toml:5:# /var/azuracast/centrifugo -- see [program:centrifugo] in supervisord.conf).
+freebsd/webapp/php-fpm.d/www.conf:25:; The php-fpm *master* is started as root by supervisord (see
+freebsd/webapp/php-fpm.d/www.conf:26:; freebsd/webapp/supervisord.conf), which is what allows it to create
+freebsd/webapp/php-fpm.d/www.conf:52:; Pass supervisord/rc.d environment through to workers rather than
+freebsd/webapp/rc.d/azuracast:13:# collapses it: app_startup ran *inside* an already-running supervisord
+freebsd/webapp/rc.d/azuracast:14:# (started with everything at autostart=false) and used supervisorctl to
+freebsd/webapp/rc.d/azuracast:18:# network), and every program in supervisord.conf is autostart=true
+freebsd/webapp/rc.d/azuracast:21:# supervisord starts anything at all:
+freebsd/webapp/rc.d/azuracast:26:# Then it starts supervisord, which brings up nginx/php-fpm/centrifugo/
+freebsd/webapp/rc.d/azuracast:28:# programs) per supervisord.conf's own priorities.
+freebsd/webapp/rc.d/azuracast:70:# collision silently ran supervisord itself (and therefore every child
+freebsd/webapp/rc.d/azuracast:75:# supervisord.conf's "user = root" failing with "Can't drop privilege as
+freebsd/webapp/rc.d/azuracast:84:supervisord_bin="/usr/local/bin/supervisord"
+freebsd/webapp/rc.d/azuracast:85:supervisord_conf="/usr/local/etc/supervisord.conf"
+freebsd/webapp/rc.d/azuracast:95:pidfile="/var/run/supervisord.pid"
+freebsd/webapp/rc.d/azuracast:96:command="${supervisord_bin}"
+freebsd/webapp/rc.d/azuracast:97:command_args="-c ${supervisord_conf}"
+freebsd/webapp/rc.d/azuracast:191:# Station programs are autostart=false in their generated supervisord
+freebsd/webapp/rc.d/azuracast:194:# restart itself, but supervisord isn't running yet at that point, so it
+freebsd/webapp/rc.d/azuracast:195:# only produces harmless "cURL error 7 ... /var/run/supervisor.sock"
+freebsd/webapp/rc.d/azuracast:197:# supervisord is up is what actually brings broadcasts back at boot.
+freebsd/webapp/rc.d/azuracast:207:    while ! /usr/local/bin/supervisorctl -c "${supervisord_conf}" status >/dev/null 2>&1; do
+freebsd/webapp/rc.d/azuracast:210:            echo "WARNING: supervisord not answering after 15s; start stations from the web UI." 1>&2
+freebsd/webapp/rc.d/azuracast:225:    if [ -f "${pidfile}" ] && /usr/local/bin/supervisorctl -c "${supervisord_conf}" status >/dev/null 2>&1; then
+freebsd/webapp/rc.d/azuracast:226:        supervisord_pid=$(cat "${pidfile}" 2>/dev/null)
+freebsd/webapp/rc.d/azuracast:228:        /usr/local/bin/supervisorctl -c "${supervisord_conf}" shutdown
+freebsd/webapp/rc.d/azuracast:230:        # `supervisorctl shutdown` only REQUESTS shutdown and returns
+freebsd/webapp/rc.d/azuracast:232:        # races its own start phase against the dying supervisord and
+freebsd/webapp/rc.d/azuracast:235:        if [ -n "${supervisord_pid}" ]; then
+freebsd/webapp/rc.d/azuracast:237:            while kill -0 "${supervisord_pid}" 2>/dev/null; do
+freebsd/webapp/rc.d/azuracast:240:                    echo "WARNING: supervisord (pid ${supervisord_pid}) still running after 30s." 1>&2
+freebsd/webapp/rc.d/azuracast:247:        echo "supervisord does not appear to be running."
+freebsd/webapp/rc.d/azuracast:253:    /usr/local/bin/supervisorctl -c "${supervisord_conf}" status
+freebsd/webapp/sftpgo.json:2:  "_comment": "freebsd/webapp/sftpgo.json -- install to /var/azuracast/sftpgo/sftpgo.json (directory=/var/azuracast/sftpgo in the [program:sftpgo] supervisord stanza, so relative host_keys paths below resolve from there). Adapted from util/docker/web/sftpgo/sftpgo.json -- content is unchanged from the Docker version except this comment; none of its paths were Debian-specific.",
+freebsd/webapp/supervisord.conf:1:; freebsd/webapp/supervisord.conf
+freebsd/webapp/supervisord.conf:3:; Base (non-station) supervisord config for the `webapp` jail. Install to:
+freebsd/webapp/supervisord.conf:4:;   /usr/local/etc/supervisord.conf
+freebsd/webapp/supervisord.conf:6:; Translated from util/docker/supervisor/supervisor/supervisord.conf +
+freebsd/webapp/supervisord.conf:12:;     supervisord program for it.
+freebsd/webapp/supervisord.conf:22:;     /var/azuracast/stations/*/config/supervisord.{backend,frontend}.conf
+freebsd/webapp/supervisord.conf:24:;     combined supervisord.conf so a station's frontend/backend can each
+freebsd/webapp/supervisord.conf:27:;     buildAdapterSupervisorConfig()); not managed by this file.
+freebsd/webapp/supervisord.conf:28:;   - [program:redis]/valkey — NOT managed by supervisord here. Valkey
+freebsd/webapp/supervisord.conf:32:;     duplicating that under supervisord as Docker's minimal.conf.d does.
+freebsd/webapp/supervisord.conf:36:; supervisord starts life with everything at autostart=false and a
+freebsd/webapp/supervisord.conf:37:; dedicated "startup" program drives the sequence via supervisorctl.
+freebsd/webapp/supervisord.conf:39:; runs one-time setup/migrations *before* supervisord is even started, so
+freebsd/webapp/supervisord.conf:41:; is autostart=true and supervisord's own ascending-priority start order
+freebsd/webapp/supervisord.conf:48:; hardcodes /var/run/supervisor.sock (CURLOPT_UNIX_SOCKET_PATH) for the
+freebsd/webapp/supervisord.conf:49:; local supervisor XML-RPC client -- moving it (as an earlier workaround
+freebsd/webapp/supervisord.conf:51:; ran supervisord as non-root and /var/run was unwritable) silently
+freebsd/webapp/supervisord.conf:53:; supervisor.sock" in the app log. supervisord runs as root now, so the
+freebsd/webapp/supervisord.conf:57:file = /var/run/supervisor.sock
+freebsd/webapp/supervisord.conf:61:[supervisord]
+freebsd/webapp/supervisord.conf:62:; supervisord itself now genuinely starts as root under rc.d (the
+freebsd/webapp/supervisord.conf:73:; rc.d starts supervisord with the base-system PATH, which does NOT
+freebsd/webapp/supervisord.conf:80:; every program and subprocess supervisord manages.
+freebsd/webapp/supervisord.conf:82:logfile = /var/log/azuracast/supervisord.log
+freebsd/webapp/supervisord.conf:86:pidfile = /var/run/supervisord.pid
+freebsd/webapp/supervisord.conf:90:[rpcinterface:supervisor]
+freebsd/webapp/supervisord.conf:91:supervisor.rpcinterface_factory = supervisor.rpcinterface:make_main_rpcinterface
+freebsd/webapp/supervisord.conf:93:[supervisorctl]
+freebsd/webapp/supervisord.conf:94:serverurl = unix:///var/run/supervisor.sock
+freebsd/webapp/supervisord.conf:97:; Deliberately matches ONLY supervisord.backend.conf -- the frontend
+freebsd/webapp/supervisord.conf:99:; its supervisord.frontend.conf is consumed by THAT jail's supervisord
+freebsd/webapp/supervisord.conf:100:; (freebsd/icecast/supervisord.conf.tmpl) via the shared nullfs mount.
+freebsd/webapp/supervisord.conf:101:; A wildcard supervisord.*.conf here (as an earlier revision had) makes
+freebsd/webapp/supervisord.conf:102:; THIS jail's supervisord also load the frontend program and try to exec
+freebsd/webapp/supervisord.conf:106:files = /usr/local/etc/supervisor.d/*.conf /var/azuracast/stations/*/config/supervisord.backend.conf

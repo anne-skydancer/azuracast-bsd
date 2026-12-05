@@ -1,0 +1,256 @@
+SYSRC(8)                FreeBSD System Manager's Manual               SYSRC(8)
+
+NNAAMMEE
+     ssyyssrrcc – safely edit system rc files
+
+SSYYNNOOPPSSIISS
+     ssyyssrrcc [--ccddDDeeEEFFhhiinnNNqqvvxx] [--ss _n_a_m_e] [--ff _f_i_l_e] [--jj _j_a_i_l | --RR _d_i_r]
+           _n_a_m_e[[+|-]=_v_a_l_u_e] _._._.
+     ssyyssrrcc [--ccddDDeeEEFFhhiinnNNqqvvxx] [--ss _n_a_m_e] [--ff _f_i_l_e] [--jj _j_a_i_l | --RR _d_i_r] --aa | --AA
+     ssyyssrrcc [--EE] [--ss _n_a_m_e] [--ff _f_i_l_e] --ll
+     ssyyssrrcc [--eeEEqqvv] --LL [_n_a_m_e _._._.]
+
+DDEESSCCRRIIPPTTIIOONN
+     The ssyyssrrcc utility retrieves rc.conf(5) variables from the collection of
+     system rc files and allows processes with appropriate privilege to change
+     values in a safe and effective manner.
+
+     The following options are available:
+
+     --aa       Dump a list of all non-default configuration variables.
+
+     --AA       Dump a list of all configuration variables (incl. defaults).
+
+     --cc       Check only.  For querying, return success if all requested
+              variables are set (even if NULL), otherwise return error status.
+              For assignments, return success if no changes are required,
+              otherwise failure.  If verbose (see “--vv”) prints a message
+              stating whether variables are set and/or changes are required.
+
+     --dd       Print a description of the given variable.
+
+     --DD       Show default value(s) only (this is the same as setting RC_CONFS
+              to NULL or passing `-f' with a NULL file-argument).
+
+     --ee       Print query results as sh(1) compatible syntax (for example,
+              ‘var=value’).  Ignored if either ‘--nn’ or ‘--FF’ is specified.
+
+     --EE       When given ‘--ll’ or ‘--LL’ to list configuration files, only list
+              those that exist.  When changing a setting, prefer to modify
+              existing files.
+
+     --ff _f_i_l_e  Operate on the specified file(s) instead of the files obtained
+              by reading the ‘rc_conf_files’ entry in the RC_DEFAULTS file.
+              This option can be specified multiple times for additional
+              files.
+
+     --FF       Show only the last rc.conf(5) file each directive is in.
+
+     --hh       Print a short usage message to stderr and exit.
+
+     ----hheellpp   Print a full usage statement to stderr and exit.
+
+     --ii       Ignore unknown variables.
+
+     --jj _j_a_i_l  The _j_i_d or name of the _j_a_i_l to operate within (overrides ‘--RR
+              _d_i_r’; requires jexec(8)).
+
+     --ll       List configuration files used at startup on stdout and exit.
+
+     --LL       List all configuration files including rc.conf.d entries on
+              stdout and exit.  Can be combined with ‘--vv’ or ‘--ee’ to show
+              service names.  ssyyssrrcc exits with success if all named services
+              are installed, failure otherwise.
+
+     --nn       Show only variable values, not their names.
+
+     --NN       Show only variable names, not their values.
+
+     --qq       Quiet.  Disable verbose and hide certain errors.  When combined
+              with ‘--LL’ and one or more _n_a_m_e arguments, provide only exit
+              status and no output.
+
+     --RR _d_i_r   Operate within the root directory ‘_d_i_r’ rather than ‘/’.
+
+     --ss _n_a_m_e  If an rc.d script of _n_a_m_e exists (in “/etc/rc.d” or
+              local_startup directories), process its “rc.conf.d” entries as
+              potential overrides to ‘rc_conf_files’.  See rc.subr(8) for
+              additional information on “rc.conf.d”.  Can be combined with
+              ‘--ll’ to list configuration files used by service at startup.
+
+     --vv       Verbose.  Print the pathname of the specific rc.conf(5) file
+              where the directive was found.
+
+     ----vveerrssiioonn
+              Print version information to stdout and exit.
+
+     --xx       Remove variable(s) from specified file(s).
+
+     This utility has a similar syntax to sysctl(8).  It shares the `-e' and
+     `-n' options (detailed above) and also has the same ‘name[=value]’ syntax
+     for making queries/assignments.  In addition (but unlike sysctl(8)),
+     ‘name+=value’ is supported for adding items to values (see APPENDING
+     VALUES) and ‘name-=value’ is supported for removing items from values
+     (see SUBTRACTING VALUES).
+
+     However, while sysctl(8) serves to query/modify MIBs in the entrant
+     kernel, ssyyssrrcc instead works on values in the system rc.conf(5)
+     configuration files.
+
+     The list of system configuration files is configured in the file
+     ‘/etc/defaults/rc.conf’ within the variable ‘rc_conf_files’, which by-
+     default contains a space-separated list of pathnames.  On all FreeBSD
+     systems, this defaults to the value "/etc/rc.conf /etc/rc.conf.local".
+     Each pathname is sourced in-order upon startup.  It is in the same
+     fashion that ssyyssrrcc sources the configuration files before returning the
+     value of the given variable.
+
+     When supplied a variable name, ssyyssrrcc will return the value of the
+     variable.  If the variable does not appear in any of the configured
+     ‘rc_conf_files’, an error is printed and error status is returned.
+
+     When changing values of a given variable, it does not matter if the
+     variable appears in any of the ‘rc_conf_files’ or not.  If the variable
+     does not appear in any of the files, it is appended to the end of the
+     first pathname in the ‘rc_conf_files’ variable.  Otherwise, ssyyssrrcc will
+     replace only the last-occurrence in the last-file found to contain the
+     variable.  This gets the value to take effect next boot without heavily
+     modifying these integral files (yet taking care not to allow the file to
+     grow unwieldy should ssyyssrrcc be called repeatedly).
+
+AAPPPPEENNDDIINNGG VVAALLUUEESS
+     When using the ‘key+=value’ syntax to add items to existing values, the
+     first character of the value is taken as the delimiter separating items
+     (usually " " or ",").  For example, in the following statement:
+
+           ssyyssrrcc cloned_interfaces+=" gif0"
+
+     the first character is a space, informing ssyyssrrcc that existing values are
+     to be considered separated by whitespace.  If ‘gif0’ is not found in the
+     existing value for _c_l_o_n_e_d___i_n_t_e_r_f_a_c_e_s, it is added (with delimiter only if
+     existing value is non-NULL).
+
+     For convenience, if the first character is alpha-numeric (letters A-Z,
+     a-z, or numbers 0-9), dot (.), or slash (/), ssyyssrrcc uses the default
+     setting of whitespace as separator.  For example, the above and below
+     statements are equivalent since “gif0” starts with an alpha-numeric
+     character (the letter g):
+
+           ssyyssrrcc cloned_interfaces+=gif0
+
+     Take the following sequence for example:
+
+           ssyyssrrcc cloned_interfaces= # start with NULL
+
+           ssyyssrrcc cloned_interfaces+=gif0
+                 # NULL -> `gif0' (NB: no preceding delimiter)
+
+           ssyyssrrcc cloned_interfaces+=gif0 # no change
+
+           ssyyssrrcc cloned_interfaces+="tun0 gif0"
+                 # `gif0' -> `gif0 tun0' (NB: no duplication)
+
+     ssyyssrrcc prevents the same value from being added if already there.
+
+SSUUBBTTRRAACCTTIINNGG VVAALLUUEESS
+     When using the ‘key-=value’ syntax to remove items from existing values,
+     the first character of the value is taken as the delimiter separating
+     items (usually " " or ",").  For example, in the following statement:
+
+           cclloonneedd__iinntteerrffaacceess--=="" ggiiff00""
+
+     the first character is a space, informing ssyyssrrcc that existing values are
+     to be considered separated by whitespace.  If ‘gif0’ is found in the
+     existing value for _c_l_o_n_e_d___i_n_t_e_r_f_a_c_e_s, it is removed (extra delimiters
+     removed).
+
+     For convenience, if the first character is alpha-numeric (letters A-Z,
+     a-z, or numbers 0-9), dot (.), or slash (/), ssyyssrrcc uses the default
+     setting of whitespace as separator.  For example, the above and below
+     statements are equivalent since “gif0” starts with an alpha-numeric
+     character (the letter g):
+
+           ssyyssrrcc cloned_interfaces-=gif0
+
+     Take the following sequence for example:
+
+           ssyyssrrcc foo="bar baz" # start
+
+           ssyyssrrcc foo-=bar # `bar baz' -> `baz'
+
+           ssyyssrrcc foo-=baz # `baz' -> NULL
+
+     ssyyssrrcc removes all occurrences of all items provided and collapses extra
+     delimiters between items.
+
+EENNVVIIRROONNMMEENNTT
+     The following environment variables are referenced by ssyyssrrcc:
+
+     RC_CONFS     Override default ‘rc_conf_files’ (even if set to NULL).
+
+     RC_DEFAULTS  Location of ‘/etc/defaults/rc.conf’ file.
+
+DDEEPPEENNDDEENNCCIIEESS
+     The following standard commands are required by ssyyssrrcc:
+
+     awk(1), cat(1), chmod(1), env(1), grep(1), mktemp(1), mv(1), rm(1),
+     sh(1), stat(1), tail(1), chown(8), chroot(8), jls(8), and jexec(8).
+
+FFIILLEESS
+     _/_e_t_c_/_d_e_f_a_u_l_t_s_/_r_c_._c_o_n_f
+     _/_e_t_c_/_r_c_._c_o_n_f
+     _/_e_t_c_/_r_c_._c_o_n_f_._l_o_c_a_l
+     _/_e_t_c_/_r_c_._c_o_n_f_._d_/_n_a_m_e
+     _/_e_t_c_/_r_c_._c_o_n_f_._d_/_n_a_m_e_/_*
+     _/_u_s_r_/_l_o_c_a_l_/_e_t_c_/_r_c_._c_o_n_f_._d_/_n_a_m_e
+     _/_u_s_r_/_l_o_c_a_l_/_e_t_c_/_r_c_._c_o_n_f_._d_/_n_a_m_e_/_*
+
+EEXXAAMMPPLLEESS
+   WWoorrkkiinngg wwiitthh rrcc..ccoonnff ffiilleess
+     Ask the value of sssshhdd__eennaabbllee, usually YES or NO:
+           sysrc sshd_enable
+
+     Return the IP address of default router (if configured):
+           sysrc defaultrouter
+
+   WWoorrkkiinngg wwiitthh ootthheerr ffiilleess
+     Return the value of the MAILTO setting, if configured, from crontab(5):
+           sysrc -f /etc/crontab MAILTO
+
+     Append “gif0” to $cloned_interfaces (see _A_P_P_E_N_D_I_N_G _V_A_L_U_E_S):
+           sysrc cloned_interfaces+=gif0
+
+     Remove “gif0” from $cloned_interfaces (see _S_U_B_T_R_A_C_T_I_N_G _V_A_L_U_E_S):
+           sysrc cloned_interfaces-=gif0
+
+   IInnlliinnee sshheellll ppaarraammeetteerr eexxppaannssiioonn
+     Return $hostname up to, but not including, first ‘.’:
+           sysrc 'hostname%%.*'
+
+     Return first word of $network_interfaces:
+           sysrc 'network_interfaces%%[$IFS]*'
+
+     Return last word of $ntpdate_flags (time server address):
+           sysrc 'ntpdate_flags##*[$IFS]'
+
+     Return $usbd_flags or “default” if unset or NULL:
+           sysrc usbd_flags-"default"
+
+     Return “alternate” if $cloned_interfaces is set:
+           sysrc cloned_interfaces+"alternate"
+
+SSEEEE AALLSSOO
+     rc.conf(5), jail(8), jexec(8), jls(8), rc(8), rc.subr(8), sysctl(8)
+
+HHIISSTTOORRYY
+     A ssyyssrrcc utility first appeared in FreeBSD 9.2.
+
+AAUUTTHHOORRSS
+     Devin Teske <_d_t_e_s_k_e_@_F_r_e_e_B_S_D_._o_r_g>
+
+TTHHAANNKKSS TTOO
+     Brandon Gooch, Enji Cooper, Julian Elischer, Pawel Jakub Dawidek, Cyrille
+     Lefevre, Ross West, Stefan Esser, Marco Steinbach, Jilles Tjoelker, Allan
+     Jude, and Lars Engels for suggestions, help, and testing.
+
+FreeBSD 15.1-RELEASE-p7          April 3, 2022                        SYSRC(8)

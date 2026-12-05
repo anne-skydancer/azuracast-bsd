@@ -1,0 +1,264 @@
+backend/config/services.php:507:    // Supervisor manager
+backend/config/services.php:508:    Supervisor\SupervisorInterface::class => static fn(
+backend/config/services.php:511:    ) => new Supervisor\Supervisor(
+backend/config/services.php:518:                        CURLOPT_UNIX_SOCKET_PATH => $environment->getSupervisorSocket(),
+backend/src/Console/Command/RestartRadioCommand.php:38:                'no-supervisor-restart',
+backend/src/Console/Command/RestartRadioCommand.php:41:                'Do not reload Supervisord immediately with changes.'
+backend/src/Console/Command/RestartRadioCommand.php:50:        $noSupervisorRestart = Types::bool($input->getOption('no-supervisor-restart'));
+backend/src/Console/Command/RestartRadioCommand.php:73:                    reloadSupervisor: !$noSupervisorRestart,
+backend/src/Console/Command/RestartRadioCommand.php:90:        if (!$noSupervisorRestart) {
+backend/src/Console/Command/SetupCommand.php:99:            $restartArgs['--no-supervisor-restart'] = true;
+backend/src/Controller/Api/Admin/LogsAction.php:227:                'supervisord',
+backend/src/Controller/Api/Admin/LogsAction.php:228:                __('Supervisord Log'),
+backend/src/Controller/Api/Admin/LogsAction.php:229:                $tempDir . '/supervisord.log',
+backend/src/Controller/Api/Admin/StationsController.php:409:        // Unlink the old path's supervisor config files (the split per-adapter files, plus any
+backend/src/Controller/Api/Admin/StationsController.php:411:        @unlink(Configuration::getSupervisorConfPath($originalPath, 'backend'));
+backend/src/Controller/Api/Admin/StationsController.php:412:        @unlink(Configuration::getSupervisorConfPath($originalPath, 'frontend'));
+backend/src/Controller/Api/Admin/StationsController.php:413:        @unlink(Configuration::getLegacySupervisorConfPath($originalPath));
+backend/src/Controller/Api/Admin/StationsController.php:415:        // Force a reload of supervisor services and stop all for this station.
+backend/src/Controller/Api/Stations/ProfileEditController.php:92:                'host', 'port', 'supervisor_port', 'supervisor_username', 'supervisor_password'],
+backend/src/Controller/Api/Stations/ServicesController.php:11:use App\Exception\Supervisor\NotRunningException;
+backend/src/Controller/Api/Stations/ServicesController.php:147:                $process = $backend->resolveSupervisor($station)
+backend/src/Controller/Api/Stations/ServicesController.php:148:                    ->getProcess($backend->getSupervisorFullName($station))->getPayload();
+backend/src/Controller/Api/Stations/ServicesController.php:152:                // An unavailable supervisor is not proof of process death.
+backend/src/Entity/StationFrontendConfiguration.php:33:     * The remote host/address where this station's Icecast process (and its supervisord
+backend/src/Entity/StationFrontendConfiguration.php:37:     * supervisor and local `getLocalUri()` polling behavior is used, unchanged.
+backend/src/Entity/StationFrontendConfiguration.php:45:     * The TCP port of the remote supervisord's `inet_http_server`, when `$host` is set.
+backend/src/Entity/StationFrontendConfiguration.php:47:     * Defaults to 9002 when unset; consumers should read this via `$supervisor_port ?? 9002`
+backend/src/Entity/StationFrontendConfiguration.php:52:    public ?int $supervisor_port = null {
+backend/src/Entity/StationFrontendConfiguration.php:57:    public ?string $supervisor_username = null {
+backend/src/Entity/StationFrontendConfiguration.php:62:    public ?string $supervisor_password = null {
+backend/src/Entity/StationFrontendConfiguration.php:81:        // The remote supervisor password is only auto-assigned when this station is actually
+backend/src/Entity/StationFrontendConfiguration.php:83:        if (null !== $this->host && empty($this->supervisor_password)) {
+backend/src/Entity/StationFrontendConfiguration.php:84:            $this->supervisor_password = Strings::generatePassword();
+backend/src/Environment.php:245:    public function getSupervisorSocket(): string
+backend/src/Environment.php:247:        return Types::string($this->data['SUPERVISOR_SOCKET'] ?? null, '/var/run/supervisor.sock', true);
+backend/src/Exception/Supervisor/AlreadyRunningException.php:5:namespace App\Exception\Supervisor;
+backend/src/Exception/Supervisor/AlreadyRunningException.php:7:use App\Exception\SupervisorException;
+backend/src/Exception/Supervisor/AlreadyRunningException.php:11:final class AlreadyRunningException extends SupervisorException
+backend/src/Exception/Supervisor/BadNameException.php:5:namespace App\Exception\Supervisor;
+backend/src/Exception/Supervisor/BadNameException.php:7:use App\Exception\SupervisorException;
+backend/src/Exception/Supervisor/BadNameException.php:9:final class BadNameException extends SupervisorException
+backend/src/Exception/Supervisor/NotRunningException.php:5:namespace App\Exception\Supervisor;
+backend/src/Exception/Supervisor/NotRunningException.php:7:use App\Exception\SupervisorException;
+backend/src/Exception/Supervisor/NotRunningException.php:11:final class NotRunningException extends SupervisorException
+backend/src/Exception/SupervisorException.php:8:use App\Exception\Supervisor\AlreadyRunningException;
+backend/src/Exception/SupervisorException.php:9:use App\Exception\Supervisor\BadNameException;
+backend/src/Exception/SupervisorException.php:10:use App\Exception\Supervisor\NotRunningException;
+backend/src/Exception/SupervisorException.php:11:use Supervisor\Exception\Fault\AlreadyStartedException;
+backend/src/Exception/SupervisorException.php:12:use Supervisor\Exception\Fault\BadNameException as SupervisorBadNameException;
+backend/src/Exception/SupervisorException.php:13:use Supervisor\Exception\Fault\NotRunningException as SupervisorNotRunningException;
+backend/src/Exception/SupervisorException.php:14:use Supervisor\Exception\SupervisorException as SupervisorLibException;
+backend/src/Exception/SupervisorException.php:16:class SupervisorException extends Exception
+backend/src/Exception/SupervisorException.php:18:    public static function fromSupervisorLibException(
+backend/src/Exception/SupervisorException.php:19:        SupervisorLibException $e,
+backend/src/Exception/SupervisorException.php:27:        if ($e instanceof SupervisorBadNameException) {
+backend/src/Exception/SupervisorException.php:32:            $body = __('It may not be registered with Supervisor yet. Restarting broadcasting may help.');
+backend/src/Exception/SupervisorException.php:51:        } elseif ($e instanceof SupervisorNotRunningException) {
+backend/src/Nginx/Nginx.php:10:use Supervisor\SupervisorInterface;
+backend/src/Nginx/Nginx.php:18:        private readonly SupervisorInterface $supervisor,
+backend/src/Nginx/Nginx.php:62:        $this->supervisor->signalProcess(self::PROCESS_NAME, 'HUP');
+backend/src/Nginx/Nginx.php:67:        $this->supervisor->signalProcess(self::PROCESS_NAME, 'USR1');
+backend/src/Radio/AbstractLocalAdapter.php:12:use App\Exception\Supervisor\AlreadyRunningException;
+backend/src/Radio/AbstractLocalAdapter.php:13:use App\Exception\Supervisor\NotRunningException;
+backend/src/Radio/AbstractLocalAdapter.php:14:use App\Exception\SupervisorException;
+backend/src/Radio/AbstractLocalAdapter.php:19:use Supervisor\Exception\Fault;
+backend/src/Radio/AbstractLocalAdapter.php:20:use Supervisor\Exception\SupervisorException as SupervisorLibException;
+backend/src/Radio/AbstractLocalAdapter.php:21:use Supervisor\ProcessStates;
+backend/src/Radio/AbstractLocalAdapter.php:22:use Supervisor\SupervisorInterface;
+backend/src/Radio/AbstractLocalAdapter.php:33:        protected SupervisorInterface $supervisor,
+backend/src/Radio/AbstractLocalAdapter.php:96:     * Resolve the Supervisor client to use for a given station.
+backend/src/Radio/AbstractLocalAdapter.php:99:     * supervisor instance. Subclasses (e.g. Icecast) may override this to build a client
+backend/src/Radio/AbstractLocalAdapter.php:100:     * pointed at a remote supervisord when the station's frontend runs in a different jail/host.
+backend/src/Radio/AbstractLocalAdapter.php:102:    protected function getSupervisor(Station $station): SupervisorInterface
+backend/src/Radio/AbstractLocalAdapter.php:104:        return $this->supervisor;
+backend/src/Radio/AbstractLocalAdapter.php:108:     * Public accessor for {@see getSupervisor()}.
+backend/src/Radio/AbstractLocalAdapter.php:110:     * Configuration manages the supervisord config files/groups/reloads for both the backend
+backend/src/Radio/AbstractLocalAdapter.php:112:     * resolve each adapter's own (possibly remote) Supervisor client from the outside.
+backend/src/Radio/AbstractLocalAdapter.php:113:     * getSupervisor() itself stays protected -- this is a thin public wrapper around it, not a
+backend/src/Radio/AbstractLocalAdapter.php:116:    public function resolveSupervisor(Station $station): SupervisorInterface
+backend/src/Radio/AbstractLocalAdapter.php:118:        return $this->getSupervisor($station);
+backend/src/Radio/AbstractLocalAdapter.php:150:        $programName = $this->getSupervisorFullName($station);
+backend/src/Radio/AbstractLocalAdapter.php:153:            $process = $this->getSupervisor($station)->getProcess($programName);
+backend/src/Radio/AbstractLocalAdapter.php:196:     * Return the program's fully qualified supervisord name.
+backend/src/Radio/AbstractLocalAdapter.php:200:    abstract public function getSupervisorProgramName(Station $station): string;
+backend/src/Radio/AbstractLocalAdapter.php:202:    public function getSupervisorFullName(Station $station): string
+backend/src/Radio/AbstractLocalAdapter.php:204:        // Each adapter (backend/frontend) has its own single-program supervisord group, named
+backend/src/Radio/AbstractLocalAdapter.php:205:        // identically to its program -- a common supervisord convention for single-program
+backend/src/Radio/AbstractLocalAdapter.php:207:        // supervisord instances, which backend and frontend now may do (e.g. a remote frontend
+backend/src/Radio/AbstractLocalAdapter.php:210:        $programName = $this->getSupervisorProgramName($station);
+backend/src/Radio/AbstractLocalAdapter.php:241:     * @throws SupervisorException
+backend/src/Radio/AbstractLocalAdapter.php:247:            $programName = $this->getSupervisorFullName($station);
+backend/src/Radio/AbstractLocalAdapter.php:250:                $this->getSupervisor($station)->stopProcess($programName);
+backend/src/Radio/AbstractLocalAdapter.php:255:            } catch (SupervisorLibException $e) {
+backend/src/Radio/AbstractLocalAdapter.php:256:                $this->handleSupervisorException($e, $programName, $station);
+backend/src/Radio/AbstractLocalAdapter.php:266:     * @throws SupervisorException
+backend/src/Radio/AbstractLocalAdapter.php:272:            $programName = $this->getSupervisorFullName($station);
+backend/src/Radio/AbstractLocalAdapter.php:275:                $this->getSupervisor($station)->startProcess($programName);
+backend/src/Radio/AbstractLocalAdapter.php:280:            } catch (SupervisorLibException $e) {
+backend/src/Radio/AbstractLocalAdapter.php:281:                $this->handleSupervisorException($e, $programName, $station);
+backend/src/Radio/AbstractLocalAdapter.php:287:     * Internal handling of any Supervisor-related exception, to add richer data to it.
+backend/src/Radio/AbstractLocalAdapter.php:289:     * @param SupervisorLibException $e
+backend/src/Radio/AbstractLocalAdapter.php:293:     * @throws SupervisorException
+backend/src/Radio/AbstractLocalAdapter.php:295:    protected function handleSupervisorException(
+backend/src/Radio/AbstractLocalAdapter.php:296:        SupervisorLibException $e,
+backend/src/Radio/AbstractLocalAdapter.php:300:        $eNew = SupervisorException::fromSupervisorLibException($e, $programName);
+backend/src/Radio/Adapters.php:67:     *         resolveSupervisor) and implements BackendInterface (for the backend-specific
+backend/src/Radio/Backend/BackendInterface.php:117:    public function getSupervisorProgramName(Station $station): string;
+backend/src/Radio/Backend/StreamEngine.php:24:use Supervisor\SupervisorInterface;
+backend/src/Radio/Backend/StreamEngine.php:49:        SupervisorInterface $supervisor,
+backend/src/Radio/Backend/StreamEngine.php:54:        parent::__construct($supervisor, $dispatcher, $router, $httpClient);
+backend/src/Radio/Backend/StreamEngine.php:591:    public function getSupervisorProgramName(Station $station): string
+backend/src/Radio/Backend/StreamEngine.php:593:        return Configuration::getSupervisorProgramName($station, 'backend');
+backend/src/Radio/Configuration.php:18:use Supervisor\Exception\SupervisorException;
+backend/src/Radio/Configuration.php:19:use Supervisor\SupervisorInterface;
+backend/src/Radio/Configuration.php:29:    /** Per-adapter supervisord config file names, one per station config dir. */
+backend/src/Radio/Configuration.php:30:    public const string SUPERVISOR_CONF_BACKEND = 'supervisord.backend.conf';
+backend/src/Radio/Configuration.php:31:    public const string SUPERVISOR_CONF_FRONTEND = 'supervisord.frontend.conf';
+backend/src/Radio/Configuration.php:38:    public const string LEGACY_SUPERVISOR_CONF = 'supervisord.conf';
+backend/src/Radio/Configuration.php:93:     * Write all configuration changes to the filesystem and reload supervisord.
+backend/src/Radio/Configuration.php:95:     * Each adapter (backend/frontend) gets its own independent supervisord group and config
+backend/src/Radio/Configuration.php:96:     * file -- see getSupervisorConfPath() and buildAdapterSupervisorConfig(). This is required
+backend/src/Radio/Configuration.php:97:     * because backend and frontend may run under different (local vs. remote) supervisord
+backend/src/Radio/Configuration.php:98:     * instances; a single group spanning two supervisord instances isn't a real concept, and
+backend/src/Radio/Configuration.php:102:     * supervisord instance.
+backend/src/Radio/Configuration.php:106:        bool $reloadSupervisor = true,
+backend/src/Radio/Configuration.php:127:            $this->removeLocalServices($station, $reloadSupervisor, true);
+backend/src/Radio/Configuration.php:132:            $this->removeLocalServices($station, $reloadSupervisor);
+backend/src/Radio/Configuration.php:137:            $this->removeLocalServices($station, $reloadSupervisor);
+backend/src/Radio/Configuration.php:144:        // Build and write each adapter's own supervisord config (or remove any stale file for
+backend/src/Radio/Configuration.php:146:        $backendConfigContent = $this->buildAdapterSupervisorConfig($station, $backend);
+backend/src/Radio/Configuration.php:147:        $frontendConfigContent = $this->buildAdapterSupervisorConfig($station, $frontend);
+backend/src/Radio/Configuration.php:150:            self::getSupervisorConfPath($station, 'backend'),
+backend/src/Radio/Configuration.php:154:            self::getSupervisorConfPath($station, 'frontend'),
+backend/src/Radio/Configuration.php:160:        @unlink(self::getLegacySupervisorConfPath($station));
+backend/src/Radio/Configuration.php:168:        // Reload Supervisord and process groups, once per adapter that has a command, each
+backend/src/Radio/Configuration.php:169:        // through that adapter's own resolved (possibly remote) Supervisor client. For the
+backend/src/Radio/Configuration.php:171:        // reloads against the same supervisord -- that's fine and correct, not a bug to
+backend/src/Radio/Configuration.php:173:        if ($reloadSupervisor) {
+backend/src/Radio/Configuration.php:192:     * Build the supervisord config content (one `[group:]` + one `[program:]` block) for a
+backend/src/Radio/Configuration.php:198:    private function buildAdapterSupervisorConfig(
+backend/src/Radio/Configuration.php:207:        // AbstractLocalAdapter::getSupervisorFullName(), which relies on this exact naming to
+backend/src/Radio/Configuration.php:209:        $programName = $adapter->getSupervisorProgramName($station);
+backend/src/Radio/Configuration.php:224:            // supervisord share one host and one lifetime (Docker). In the split-jail
+backend/src/Radio/Configuration.php:225:            // deployment each supervisord has its own boot timeline, and cold host boots
+backend/src/Radio/Configuration.php:227:            // real power cuts): the frontend's supervisord loads this config long after
+backend/src/Radio/Configuration.php:230:            // supervisord refuses its XML-RPC connection -- observed leaving the BACKEND
+backend/src/Radio/Configuration.php:232:            // supervisord brings its own programs up with zero cross-jail choreography.
+backend/src/Radio/Configuration.php:246:        $supervisorConfig = [
+backend/src/Radio/Configuration.php:254:            $supervisorConfig[] = $configKey . '=' . $configValue;
+backend/src/Radio/Configuration.php:256:        $supervisorConfig[] = '';
+backend/src/Radio/Configuration.php:258:        return implode("\n", $supervisorConfig);
+backend/src/Radio/Configuration.php:272:     * Reload supervisord for the given adapter's own group, using its own resolved (possibly
+backend/src/Radio/Configuration.php:273:     * remote) Supervisor client, and force-restart it if requested and the reload sweep didn't
+backend/src/Radio/Configuration.php:282:        $groupName = $adapter->getSupervisorProgramName($station);
+backend/src/Radio/Configuration.php:283:        $supervisor = $adapter->resolveSupervisor($station);
+backend/src/Radio/Configuration.php:285:        $affectedGroups = $this->reloadSupervisor($supervisor);
+backend/src/Radio/Configuration.php:296:                $supervisor->stopProcessGroup($groupName);
+backend/src/Radio/Configuration.php:297:                $supervisor->startProcessGroup($groupName);
+backend/src/Radio/Configuration.php:299:        } catch (SupervisorException) {
+backend/src/Radio/Configuration.php:305:        bool $reloadSupervisor = true,
+backend/src/Radio/Configuration.php:316:        $this->removeConfiguration($station, $reloadSupervisor);
+backend/src/Radio/Configuration.php:331:     * Trigger a supervisord reload (on the given Supervisor client) and restart all relevant
+backend/src/Radio/Configuration.php:334:     * @return string[] The names of the groups supervisord's own reload sweep added/changed.
+backend/src/Radio/Configuration.php:336:    private function reloadSupervisor(SupervisorInterface $supervisor): array
+backend/src/Radio/Configuration.php:338:        return $supervisor->reloadAndApplyConfig()->getAffected();
+backend/src/Radio/Configuration.php:484:     * Remove configuration (i.e. prior to station removal) and trigger a Supervisor refresh.
+backend/src/Radio/Configuration.php:487:     * removed, and reloaded independently via its own resolved Supervisor client.
+backend/src/Radio/Configuration.php:493:        bool $reloadSupervisor = true
+backend/src/Radio/Configuration.php:502:        $this->removeAdapterConfiguration($station, $backend, 'backend', $reloadSupervisor);
+backend/src/Radio/Configuration.php:503:        $this->removeAdapterConfiguration($station, $frontend, 'frontend', $reloadSupervisor);
+backend/src/Radio/Configuration.php:507:        @unlink(self::getLegacySupervisorConfPath($station));
+backend/src/Radio/Configuration.php:514:        bool $reloadSupervisor
+backend/src/Radio/Configuration.php:516:        $configPath = self::getSupervisorConfPath($station, $category);
+backend/src/Radio/Configuration.php:523:        $groupName = $adapter->getSupervisorProgramName($station);
+backend/src/Radio/Configuration.php:524:        $supervisor = $adapter->resolveSupervisor($station);
+backend/src/Radio/Configuration.php:527:        if ($reloadSupervisor) {
+backend/src/Radio/Configuration.php:529:                $supervisor->stopProcessGroup($groupName);
+backend/src/Radio/Configuration.php:530:                $supervisor->removeProcessGroup($groupName);
+backend/src/Radio/Configuration.php:531:            } catch (SupervisorException) {
+backend/src/Radio/Configuration.php:537:        if ($reloadSupervisor) {
+backend/src/Radio/Configuration.php:538:            $this->reloadSupervisor($supervisor);
+backend/src/Radio/Configuration.php:564:     * Path to a single adapter's own supervisord config file within a station's config dir.
+backend/src/Radio/Configuration.php:569:    public static function getSupervisorConfPath(
+backend/src/Radio/Configuration.php:578:            ? self::SUPERVISOR_CONF_FRONTEND
+backend/src/Radio/Configuration.php:579:            : self::SUPERVISOR_CONF_BACKEND;
+backend/src/Radio/Configuration.php:587:    public static function getLegacySupervisorConfPath(Station|string $configDir): string
+backend/src/Radio/Configuration.php:593:        return $configDir . '/' . self::LEGACY_SUPERVISOR_CONF;
+backend/src/Radio/Configuration.php:620:     * supervisord group split. No longer used internally (each adapter now has its own group,
+backend/src/Radio/Configuration.php:621:     * named via its own getSupervisorProgramName() -- see AbstractLocalAdapter::
+backend/src/Radio/Configuration.php:622:     * getSupervisorFullName()); kept for any external callers that still want a single
+backend/src/Radio/Configuration.php:623:     * per-station identifier that isn't tied to a specific adapter/supervisord group.
+backend/src/Radio/Configuration.php:625:    public static function getSupervisorGroupName(Station $station): string
+backend/src/Radio/Configuration.php:630:    public static function getSupervisorProgramName(Station $station, string $category): string
+backend/src/Radio/Frontend/AbstractFrontend.php:25:use Supervisor\SupervisorInterface;
+backend/src/Radio/Frontend/AbstractFrontend.php:34:        SupervisorInterface $supervisor,
+backend/src/Radio/Frontend/AbstractFrontend.php:39:        parent::__construct($supervisor, $dispatcher, $router, $httpClient);
+backend/src/Radio/Frontend/AbstractFrontend.php:45:    public function getSupervisorProgramName(Station $station): string
+backend/src/Radio/Frontend/AbstractFrontend.php:47:        return Configuration::getSupervisorProgramName($station, 'frontend');
+backend/src/Radio/Frontend/Icecast.php:13:use App\Radio\RemoteSupervisorClientFactory;
+backend/src/Radio/Frontend/Icecast.php:25:use Supervisor\Exception\SupervisorException as SupervisorLibException;
+backend/src/Radio/Frontend/Icecast.php:26:use Supervisor\SupervisorInterface;
+backend/src/Radio/Frontend/Icecast.php:40:    /** Default supervisord `inet_http_server` TCP port for remote stations. */
+backend/src/Radio/Frontend/Icecast.php:41:    public const int DEFAULT_SUPERVISOR_PORT = 9002;
+backend/src/Radio/Frontend/Icecast.php:44:        protected RemoteSupervisorClientFactory $remoteSupervisorFactory,
+backend/src/Radio/Frontend/Icecast.php:47:        SupervisorInterface $supervisor,
+backend/src/Radio/Frontend/Icecast.php:52:        parent::__construct($adapterFactory, $stationMountRepo, $supervisor, $dispatcher, $router, $httpClient);
+backend/src/Radio/Frontend/Icecast.php:58:    protected function getSupervisor(Station $station): SupervisorInterface
+backend/src/Radio/Frontend/Icecast.php:63:            return parent::getSupervisor($station);
+backend/src/Radio/Frontend/Icecast.php:66:        return $this->remoteSupervisorFactory->getClient(
+backend/src/Radio/Frontend/Icecast.php:68:            $feConfig->supervisor_port ?? self::DEFAULT_SUPERVISOR_PORT,
+backend/src/Radio/Frontend/Icecast.php:69:            $feConfig->supervisor_username,
+backend/src/Radio/Frontend/Icecast.php:70:            $feConfig->supervisor_password
+backend/src/Radio/Frontend/Icecast.php:302:                // Docker wanted stderr so supervisord could capture it, but
+backend/src/Radio/RemoteSupervisorClientFactory.php:11:use Supervisor\Supervisor;
+backend/src/Radio/RemoteSupervisorClientFactory.php:12:use Supervisor\SupervisorInterface;
+backend/src/Radio/RemoteSupervisorClientFactory.php:15: * Builds a Supervisor XML-RPC client pointed at a remote supervisord instance exposing its
+backend/src/Radio/RemoteSupervisorClientFactory.php:20: * (`Supervisor\SupervisorInterface::class`) exactly -- same fXmlRpc\Client +
+backend/src/Radio/RemoteSupervisorClientFactory.php:24:final class RemoteSupervisorClientFactory
+backend/src/Radio/RemoteSupervisorClientFactory.php:31:    ): SupervisorInterface {
+backend/src/Radio/RemoteSupervisorClientFactory.php:46:        return new Supervisor($client);
+backend/src/Service/ServiceControl.php:9:use App\Exception\SupervisorException;
+backend/src/Service/ServiceControl.php:11:use Supervisor\Exception\Fault\BadNameException;
+backend/src/Service/ServiceControl.php:12:use Supervisor\Exception\Fault\NotRunningException;
+backend/src/Service/ServiceControl.php:13:use Supervisor\Exception\SupervisorException as SupervisorLibException;
+backend/src/Service/ServiceControl.php:14:use Supervisor\ProcessStates;
+backend/src/Service/ServiceControl.php:15:use Supervisor\SupervisorInterface;
+backend/src/Service/ServiceControl.php:22:        private readonly SupervisorInterface $supervisor,
+backend/src/Service/ServiceControl.php:35:                    $this->supervisor->getProcess($name)->getState(),
+backend/src/Service/ServiceControl.php:66:            $this->supervisor->stopProcess($service);
+backend/src/Service/ServiceControl.php:71:            $this->supervisor->startProcess($service);
+backend/src/Service/ServiceControl.php:72:        } catch (SupervisorLibException $e) {
+backend/src/Service/ServiceControl.php:73:            throw SupervisorException::fromSupervisorLibException($e, $service);
+backend/src/Service/ServiceControl.php:106:        // rather than supervisord programs, so the supervisord-backed
+composer.json:78:    "supervisorphp/supervisor": "dev-main",
+composer.lock:6433:            "name": "supervisorphp/supervisor",
+composer.lock:6437:                "url": "https://github.com/supervisorphp/supervisor.git",
+composer.lock:6442:                "url": "https://api.github.com/repos/supervisorphp/supervisor/zipball/ef53807601bd1d69072e5fe13726616b04b03d7f",
+composer.lock:6464:                "supervisorphp/configuration": "^0.3"
+composer.lock:6470:                    "Supervisor\\": "src/"
+composer.lock:6487:            "description": "PHP library for managing Supervisor through XML-RPC API",
+composer.lock:6488:            "homepage": "http://supervisorphp.com",
+composer.lock:6491:                "supervisor"
+composer.lock:6494:                "issues": "https://github.com/supervisorphp/supervisor/issues",
+composer.lock:6495:                "source": "https://github.com/supervisorphp/supervisor/tree/main"
+composer.lock:14986:        "supervisorphp/supervisor": 20,
+frontend/components/Admin/Stations/Form/FrontendForm.vue:140:                        id="edit_form_frontend_supervisor_port"
+frontend/components/Admin/Stations/Form/FrontendForm.vue:142:                        :field="r$.frontend_config.supervisor_port"
+frontend/components/Admin/Stations/Form/FrontendForm.vue:145:                        :label="$gettext('Remote Supervisor Port')"
+frontend/components/Admin/Stations/Form/FrontendForm.vue:146:                        :description="$gettext('The TCP port of the remote supervisord instance. Leave blank to use the default (9002).')"
+frontend/components/Admin/Stations/Form/FrontendForm.vue:150:                        id="edit_form_frontend_supervisor_username"
+frontend/components/Admin/Stations/Form/FrontendForm.vue:152:                        :field="r$.frontend_config.supervisor_username"
+frontend/components/Admin/Stations/Form/FrontendForm.vue:153:                        :label="$gettext('Remote Supervisor Username')"
+frontend/components/Admin/Stations/Form/FrontendForm.vue:158:                        id="edit_form_frontend_supervisor_password"
+frontend/components/Admin/Stations/Form/FrontendForm.vue:160:                        :field="r$.frontend_config.supervisor_password"
+frontend/components/Admin/Stations/Form/FrontendForm.vue:162:                        :label="$gettext('Remote Supervisor Password')"
+frontend/components/Admin/Stations/Form/form.ts:52:            supervisor_port: null,
+frontend/components/Admin/Stations/Form/form.ts:53:            supervisor_username: null,
+frontend/components/Admin/Stations/Form/form.ts:54:            supervisor_password: null,
+frontend/components/Admin/Stations/Form/form.ts:148:                    fields.frontend_config.supervisor_port,
+frontend/components/Admin/Stations/Form/form.ts:149:                    fields.frontend_config.supervisor_username,
+frontend/components/Admin/Stations/Form/form.ts:150:                    fields.frontend_config.supervisor_password,
+frontend/entities/ApiInterfaces.ts:2256:    supervisor_port?: number | null;
+frontend/entities/ApiInterfaces.ts:2257:    supervisor_username?: string | null;
+frontend/entities/ApiInterfaces.ts:2258:    supervisor_password?: string | null;
