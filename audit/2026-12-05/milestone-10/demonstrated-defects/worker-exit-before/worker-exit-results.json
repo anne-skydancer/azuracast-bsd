@@ -1,0 +1,10 @@
+{
+    "normal": {
+        "exit": 0,
+        "rejected": 0
+    },
+    "failure_limit": {
+        "exit": 0,
+        "rejected": 5
+    }
+}

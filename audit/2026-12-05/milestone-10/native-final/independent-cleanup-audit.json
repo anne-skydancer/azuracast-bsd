@@ -1,0 +1,7 @@
+{
+  "surviving_known_native_members": [],
+  "surviving_native_launch_markers": [],
+  "supervisor_processes": [],
+  "unavailable_environment_vectors": 2,
+  "scope": "Same-UID metadata and private launch associations only. Unrelated processes were neither signalled nor classified as application residue."
+}

@@ -1,0 +1,131 @@
+{
+  "controls": {
+    "m4": {
+      "name": "m4",
+      "command": [
+        "python3.12",
+        "tests/NativeStorage/regressions.py",
+        "m4"
+      ],
+      "exit": 0,
+      "seconds": 75.02462872600881
+    },
+    "5b": {
+      "name": "5b",
+      "command": [
+        "python3.12",
+        "tests/NativeLifecycle/comparison.py",
+        "5b",
+        "--timeline-contract"
+      ],
+      "exit": 0,
+      "seconds": 62.62270527804503
+    },
+    "5c": {
+      "name": "5c",
+      "command": [
+        "python3.12",
+        "tests/NativeLifecycle/comparison.py",
+        "5c",
+        "--timeline-contract",
+        "--order",
+        "sequential"
+      ],
+      "exit": 0,
+      "seconds": 112.0305105149746
+    },
+    "readiness": {
+      "name": "readiness",
+      "command": [
+        "python3.12",
+        "tests/NativeLifecycle/comparison.py",
+        "readiness"
+      ],
+      "exit": 0,
+      "seconds": 7.9651301330304705
+    },
+    "local_atomic": {
+      "name": "local_atomic",
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+        "/repos/azuracast-bsd/tests/NativeStorage/local_atomic.php",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+        "/home/anne/.cache/azuracast-qualification/application/milestone10/accepted-regressions/local_atomic"
+      ],
+      "exit": 0,
+      "seconds": 0.031669834977947176
+    },
+    "staging": {
+      "name": "staging",
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+        "/repos/azuracast-bsd/tests/NativeStorage/staging.php",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+        "/home/anne/.cache/azuracast-qualification/application/milestone10/accepted-regressions/staging"
+      ],
+      "exit": 0,
+      "seconds": 0.03159448102815077
+    },
+    "catalogue": {
+      "name": "catalogue",
+      "command": [
+        "python3.12",
+        "tests/NativeStorage/run.py",
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+        "--engine",
+        "/home/anne/.cache/azuracast-qualification/application/milestone9/engine-target/release/azuracast-engine",
+        "--icecast",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast",
+        "--vendor",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+        "--checks",
+        "catalogue"
+      ],
+      "exit": 0,
+      "seconds": 13.265767449978739
+    },
+    "feedback-protocol": {
+      "name": "feedback-protocol",
+      "command": [
+        "python3.12",
+        "tests/DurableFeedback/run.py",
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+        "--engine",
+        "/home/anne/.cache/azuracast-qualification/application/milestone9/engine-target/release/azuracast-engine",
+        "--icecast",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast",
+        "--vendor",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+        "--checks",
+        "protocol"
+      ],
+      "exit": 0,
+      "seconds": 10.115341497992631
+    },
+    "nested": {
+      "name": "nested",
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+        "/repos/azuracast-bsd/tests/NativeStorage/nested.php",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/storage-deps/autoload.json",
+        "/repos/azuracast-bsd"
+      ],
+      "exit": 0,
+      "seconds": 0.031698770995717496
+    },
+    "storage": {
+      "name": "storage",
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+        "/repos/azuracast-bsd/tests/Storage/run.php",
+        "/home/anne/.cache/azuracast-qualification/application/milestone5e/storage-deps/autoload.json",
+        "/repos/azuracast-bsd"
+      ],
+      "exit": 0,
+      "seconds": 0.015580089995637536
+    }
+  },
+  "original_assertions_preserved": true,
+  "intermediate_failures_retained": true,
+  "notes": "M4 and 5B were not needlessly repeated after successful controls; later changes affect only fixture environment/content negotiation and observation recording, not protected engine or assertions."
+}

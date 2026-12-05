@@ -1,0 +1,65 @@
+{
+    "untagged_child_anchored_to_verified_native_session": {
+        "passed": true,
+        "detail": {
+            "desired": "running",
+            "phase": "alive",
+            "processes": [
+                {
+                    "pid": 68371,
+                    "ppid": 1,
+                    "uid": 1001,
+                    "jail": 0,
+                    "group": 68371,
+                    "session": 68371,
+                    "started": "Sat Dec  5 16:18:52 2026",
+                    "state": "SsJ",
+                    "name": "daemon"
+                },
+                {
+                    "pid": 68973,
+                    "ppid": 68371,
+                    "uid": 1001,
+                    "jail": 0,
+                    "group": 68371,
+                    "session": 68371,
+                    "started": "Sat Dec  5 16:18:52 2026",
+                    "state": "SCJ",
+                    "name": "sleep"
+                }
+            ],
+            "owner_pid": 68371,
+            "child_pid": 68973,
+            "attempts": 1,
+            "normal_cycles": 0,
+            "resume": false,
+            "generation": "58dc11635382b9818e29e816bfa95af32ba0a2dfcd11b63e0555bbb9c32ae9db",
+            "ready": null,
+            "observation_complete": true
+        }
+    },
+    "unrelated_same_uid_process_excluded": {
+        "passed": true,
+        "detail": null
+    },
+    "foreign_child_pid_cannot_redirect_reload": {
+        "passed": true,
+        "detail": null
+    },
+    "recorded_root_supports_orphan_shutdown_without_environment": {
+        "passed": true,
+        "detail": {
+            "desired": "stopped",
+            "phase": "stopped",
+            "processes": [],
+            "owner_pid": null,
+            "child_pid": null,
+            "attempts": 1,
+            "normal_cycles": 0,
+            "resume": false,
+            "generation": "58dc11635382b9818e29e816bfa95af32ba0a2dfcd11b63e0555bbb9c32ae9db",
+            "ready": null,
+            "observation_complete": true
+        }
+    }
+}

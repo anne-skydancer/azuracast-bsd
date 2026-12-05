@@ -1,0 +1,46 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/broadcast-runs/slice-neh3t1vf
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000100
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000400
+PASS upgrade from accepted 5A schema preserves existing user
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+ [OK] Database is already up to date!
+SCHEDULER QUEUE 18
+
+Traceback (most recent call last):
+  File "/repos/azuracast-bsd/tests/NativeStorage/regressions.py", line 37, in <module>
+    exec(compile(adapted(script),str(script),'exec'),{'__file__':str(script),'__name__':'__main__'})
+  File "/repos/azuracast-bsd/tests/AudioTiming/regressions.py", line 37, in <module>
+    sys.path.insert(0,str(script.parent));sys.argv=[str(script),*args];runpy.run_path(str(script),run_name='__main__')
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/run_application_control.py", line 18, in <module>
+    exec(compile(script,str(directory/'run.py'),'exec'),{'__file__':str(directory/'run.py'),'__name__':'__main__'})
+  File "/repos/azuracast-bsd/tests/ApplicationBroadcast/run.py", line 128, in <module>
+    qualify(root, cache, run, env, vendor,args.expect_unrepaired)
+  File "/repos/azuracast-bsd/tests/ApplicationBroadcast/broadcast.py", line 89, in qualify
+    time.sleep(.1)
+        ^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/ApplicationBroadcast/broadcast.py", line 26, in request
+    except urllib.error.HTTPError as res:return res.code,json.loads(res.read())
+                                                         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/AudioTiming/regressions.py", line 9, in diagnostic_loads
+    try:return loads(value,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

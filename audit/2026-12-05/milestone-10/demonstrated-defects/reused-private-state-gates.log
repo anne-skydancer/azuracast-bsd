@@ -1,0 +1,6 @@
+
+Fatal error: Uncaught RuntimeException: Application shutdown is in progress; new launches are disabled. in /repos/azuracast-bsd/backend/src/Service/Native/ProcessManager.php:50
+Stack trace:
+#0 /repos/azuracast-bsd/tests/NativeServices/gates.php(6): App\Service\Native\ProcessManager->start('station_a', Array, '/repos/azuracas...')
+#1 {main}
+  thrown in /repos/azuracast-bsd/backend/src/Service/Native/ProcessManager.php on line 50

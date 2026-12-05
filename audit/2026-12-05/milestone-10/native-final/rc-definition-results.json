@@ -1,0 +1,61 @@
+{
+  "scope": "Direct unprivileged rc definition status; sysrc edits a disposable private file only. No service installation, host enablement, privileged branch or boot qualification.",
+  "results": {
+    "disabled": {
+      "command": [
+        "/usr/sbin/sysrc",
+        "-f",
+        "/home/anne/.cache/azuracast-qualification/application/milestone10/rc-definition-1vh4535a/rc.conf",
+        "-n",
+        "azuracast_enable"
+      ],
+      "exit": 0,
+      "stdout": "NO\n",
+      "stderr": ""
+    },
+    "enable": {
+      "command": [
+        "/usr/sbin/sysrc",
+        "-f",
+        "/home/anne/.cache/azuracast-qualification/application/milestone10/rc-definition-1vh4535a/rc.conf",
+        "azuracast_enable=YES"
+      ],
+      "exit": 0,
+      "stdout": "azuracast_enable: NO -> YES\n",
+      "stderr": ""
+    },
+    "enabled": {
+      "command": [
+        "/usr/sbin/sysrc",
+        "-f",
+        "/home/anne/.cache/azuracast-qualification/application/milestone10/rc-definition-1vh4535a/rc.conf",
+        "-n",
+        "azuracast_enable"
+      ],
+      "exit": 0,
+      "stdout": "YES\n",
+      "stderr": ""
+    },
+    "disable": {
+      "command": [
+        "/usr/sbin/sysrc",
+        "-f",
+        "/home/anne/.cache/azuracast-qualification/application/milestone10/rc-definition-1vh4535a/rc.conf",
+        "azuracast_enable=NO"
+      ],
+      "exit": 0,
+      "stdout": "azuracast_enable: YES -> NO\n",
+      "stderr": ""
+    },
+    "private_rc_status": {
+      "command": [
+        "/bin/sh",
+        "/repos/azuracast-bsd/freebsd/webapp/rc.d/azuracast",
+        "onestatus"
+      ],
+      "exit": 1,
+      "stdout": "{\n    \"admission_open\": true,\n    \"components\": []\n}\n",
+      "stderr": ""
+    }
+  }
+}

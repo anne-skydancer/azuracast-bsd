@@ -1,0 +1,65 @@
+
+FILE: backend/bin/azuractl
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 2 WARNINGS AFFECTING 2 LINES
+----------------------------------------------------------------------
+ 221 | WARNING | Line exceeds 120 characters; contains 121 characters
+ 235 | WARNING | Line exceeds 120 characters; contains 170 characters
+----------------------------------------------------------------------
+
+
+FILE: backend/src/Controller/Api/Stations/ServicesController.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 1 WARNING AFFECTING 1 LINE
+----------------------------------------------------------------------
+ 154 | WARNING | Line exceeds 120 characters; contains 125 characters
+----------------------------------------------------------------------
+
+
+FILE: backend/src/Radio/AbstractLocalAdapter.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 2 WARNINGS AFFECTING 2 LINES
+----------------------------------------------------------------------
+ 327 | WARNING | Line exceeds 120 characters; contains 124 characters
+ 362 | WARNING | Line exceeds 120 characters; contains 124 characters
+----------------------------------------------------------------------
+
+
+FILE: backend/src/Radio/Configuration.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 2 WARNINGS AFFECTING 2 LINES
+----------------------------------------------------------------------
+ 241 | WARNING | Line exceeds 120 characters; contains 131 characters
+ 572 | WARNING | Line exceeds 120 characters; contains 124 characters
+----------------------------------------------------------------------
+
+
+FILE: backend/src/Service/Native/Application.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 4 WARNINGS AFFECTING 4 LINES
+----------------------------------------------------------------------
+  76 | WARNING | Line exceeds 120 characters; contains 127 characters
+ 105 | WARNING | Line exceeds 120 characters; contains 125 characters
+ 107 | WARNING | Line exceeds 120 characters; contains 121 characters
+ 187 | WARNING | Line exceeds 120 characters; contains 121 characters
+----------------------------------------------------------------------
+
+
+FILE: backend/src/Service/Native/ProcessManager.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 3 WARNINGS AFFECTING 3 LINES
+----------------------------------------------------------------------
+  63 | WARNING | Line exceeds 120 characters; contains 122 characters
+  87 | WARNING | Line exceeds 120 characters; contains 128 characters
+ 182 | WARNING | Line exceeds 120 characters; contains 144 characters
+----------------------------------------------------------------------
+
+
+FILE: backend/src/Service/ServiceControl.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 1 WARNING AFFECTING 1 LINE
+----------------------------------------------------------------------
+ 89 | WARNING | Line exceeds 120 characters; contains 124 characters
+----------------------------------------------------------------------
+
+Time: 481ms; Memory: 18MB

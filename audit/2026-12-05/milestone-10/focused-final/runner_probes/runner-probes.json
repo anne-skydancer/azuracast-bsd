@@ -1,0 +1,7 @@
+{
+    "expired_task_still_running": false,
+    "deadline_exception": null,
+    "poll_wall_seconds": 0.400123557,
+    "poll_cpu_seconds": 0.000113,
+    "poll_cpu_ratio": 0.00028241276481504436
+}

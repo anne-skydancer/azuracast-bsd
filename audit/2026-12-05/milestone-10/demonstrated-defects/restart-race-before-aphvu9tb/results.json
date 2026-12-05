@@ -1,0 +1,53 @@
+{
+  "stop_response": {
+    "desired": "stopped",
+    "phase": "stopped",
+    "processes": [],
+    "owner_pid": null,
+    "child_pid": null,
+    "attempts": 1,
+    "normal_cycles": 0,
+    "resume": false,
+    "generation": "0b3bed058912e1a8edb8f28b9572d2c88a944c1b126a3812abc82cc7d537c8c9",
+    "ready": null,
+    "observation_complete": true
+  },
+  "state_after_earlier_restart_request_completes": {
+    "desired": "running",
+    "phase": "alive",
+    "processes": [
+      {
+        "pid": 13896,
+        "ppid": 1,
+        "uid": 1001,
+        "jail": 0,
+        "group": 13896,
+        "session": 13896,
+        "started": "Sat Dec  5 15:42:52 2026",
+        "state": "SsJ",
+        "name": "daemon"
+      },
+      {
+        "pid": 13956,
+        "ppid": 13896,
+        "uid": 1001,
+        "jail": 0,
+        "group": 13896,
+        "session": 13896,
+        "started": "Sat Dec  5 15:42:52 2026",
+        "state": "SCJ",
+        "name": "sleep"
+      }
+    ],
+    "owner_pid": 13896,
+    "child_pid": 13956,
+    "attempts": 0,
+    "normal_cycles": 0,
+    "resume": false,
+    "generation": "dc1732297188de876196e1da634b5ff40c9605df6e876a807bd19db8f9e94ac9",
+    "ready": null,
+    "observation_complete": true
+  },
+  "demonstrated_stale_restart_resurrection": true,
+  "scope": "Real native controller with the original separate stop/start sequence and a controlled inter-call scheduling barrier."
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "5b",
+    "command": [
+      "python3.12",
+      "tests/NativeLifecycle/comparison.py",
+      "5b",
+      "--timeline-contract"
+    ],
+    "exit": 0,
+    "seconds": 62.62270527804503
+  },
+  {
+    "name": "5c",
+    "command": [
+      "python3.12",
+      "tests/NativeLifecycle/comparison.py",
+      "5c",
+      "--timeline-contract",
+      "--order",
+      "sequential"
+    ],
+    "exit": 1,
+    "seconds": 10.265416869020555
+  }
+]

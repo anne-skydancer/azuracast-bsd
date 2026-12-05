@@ -1,0 +1,126 @@
+[
+  {
+    "time": 1796487618.2073224,
+    "offset_samples": 0,
+    "samples": 800,
+    "rms": 0.0,
+    "frequency": null,
+    "spectral_ratio": 0.0
+  },
+  {
+    "time": 1796487618.2074904,
+    "offset_samples": 800,
+    "samples": 800,
+    "rms": 0.0
+  },
+  {
+    "time": 1796487618.207509,
+    "offset_samples": 1600,
+    "samples": 800,
+    "rms": 0.0
+  },
+  {
+    "time": 1796487618.2075255,
+    "offset_samples": 2400,
+    "samples": 800,
+    "rms": 0.0
+  },
+  {
+    "time": 1796487618.2075422,
+    "offset_samples": 3200,
+    "samples": 800,
+    "rms": 0.0
+  },
+  {
+    "time": 1796487618.2075593,
+    "offset_samples": 4000,
+    "samples": 800,
+    "rms": 0.0
+  },
+  {
+    "time": 1796487618.207576,
+    "offset_samples": 4800,
+    "samples": 800,
+    "rms": 0.0
+  },
+  {
+    "time": 1796487618.2075925,
+    "offset_samples": 5600,
+    "samples": 800,
+    "rms": 0.0
+  },
+  {
+    "time": 1796487618.2076185,
+    "offset_samples": 6400,
+    "samples": 800,
+    "rms": 5803.8319698066725
+  },
+  {
+    "time": 1796487618.2076473,
+    "offset_samples": 7200,
+    "samples": 800,
+    "rms": 6716.830418992279
+  },
+  {
+    "time": 1796487618.2076752,
+    "offset_samples": 8000,
+    "samples": 800,
+    "rms": 6716.667782464754,
+    "frequency": 330,
+    "spectral_ratio": 0.9999999994967073
+  },
+  {
+    "time": 1796487618.2078876,
+    "offset_samples": 8800,
+    "samples": 800,
+    "rms": 6717.006956319906
+  },
+  {
+    "time": 1796487618.2079155,
+    "offset_samples": 9600,
+    "samples": 800,
+    "rms": 6716.928290241753
+  },
+  {
+    "time": 1796487618.2488031,
+    "offset_samples": 10400,
+    "samples": 800,
+    "rms": 6717.106429296769
+  },
+  {
+    "time": 1796487618.346336,
+    "offset_samples": 11200,
+    "samples": 800,
+    "rms": 6716.8590559501845
+  },
+  {
+    "time": 1796487618.548827,
+    "offset_samples": 12000,
+    "samples": 800,
+    "rms": 6716.758102127841
+  },
+  {
+    "time": 1796487618.548888,
+    "offset_samples": 12800,
+    "samples": 800,
+    "rms": 6716.614488899895
+  },
+  {
+    "time": 1796487618.7508395,
+    "offset_samples": 13600,
+    "samples": 800,
+    "rms": 6716.914334815504
+  },
+  {
+    "time": 1796487618.7509062,
+    "offset_samples": 14400,
+    "samples": 800,
+    "rms": 6716.589090081364
+  },
+  {
+    "time": 1796487620.6108966,
+    "offset_samples": 15200,
+    "samples": 265,
+    "rms": 6704.954729491341
+  }
+]

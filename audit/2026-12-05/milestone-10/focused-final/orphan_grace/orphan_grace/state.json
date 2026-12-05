@@ -1,0 +1,1 @@
+{"desired":"stopped","launch":"6cddf634d1415760516aa9a25fb16b1f","phase":"stop_pending","attempts":1,"cycles":0,"resume":false,"session":31091,"restart_limit":0,"registered_at":1796487532,"root":{"pid":31195,"ppid":31091,"uid":1001,"jail":0,"group":31091,"session":31091,"started":"Sat Dec  5 16:18:52 2026","state":"SJ","name":"sh"}}

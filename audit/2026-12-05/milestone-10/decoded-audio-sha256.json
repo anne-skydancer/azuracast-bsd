@@ -1,0 +1,47 @@
+{
+  "native-final/a-aac.pcm.gz": {
+    "raw_sha256": "69ff213e56dff696a21e49397983da539b3aed2a5d6a655ea1ef4fa2d89ca367",
+    "raw_bytes": 1082982,
+    "compressed_sha256": "ef124fd17234d6d09c2792a4eb9ef96143571e772fb1eaf780fd1e4c6b955425"
+  },
+  "native-final/a-hls.pcm.gz": {
+    "raw_sha256": "f04a31005f28496cfe8110338a486a6c12b1ddcfab3d62dd3f4cbcefbe265444",
+    "raw_bytes": 1469360,
+    "compressed_sha256": "da14b158e6806917b37cd71a62134262c2900b8bd1e87c528d33b72d5885389f"
+  },
+  "native-final/a-mp3.pcm.gz": {
+    "raw_sha256": "9055a4424230af0856d475236333d4cd61e556c3b40360674cdff792ab2dd1e3",
+    "raw_bytes": 1080010,
+    "compressed_sha256": "1aa54dad7db1a3d27d3b445e2ae40677f1b42e7b9b0dc08cca8c524ac5999172"
+  },
+  "native-final/a-ogg.pcm.gz": {
+    "raw_sha256": "29909f3c94d311a13bdc8e54ec3db5462c35076e620de808c81f65224aa9a646",
+    "raw_bytes": 944206,
+    "compressed_sha256": "4bb1ba744a4e82ea63de30439f70985246ba833d1af2df6ef4efbf59cb2d3812"
+  },
+  "native-final/b-aac.pcm.gz": {
+    "raw_sha256": "ab0de7cba8bf466a2323651cfdf469403ad71fd5d71e396330e72b7d4eb65e1f",
+    "raw_bytes": 1281742,
+    "compressed_sha256": "a5de7effb4512389d54eff8d1e605bdc311e3ce8e4197d21e72c0359d9c4da0c"
+  },
+  "native-final/b-hls.pcm.gz": {
+    "raw_sha256": "32b7e59a5902aa1808c69bdef399973a4644932bc75457fa8b132a22cf0b8a1e",
+    "raw_bytes": 1344528,
+    "compressed_sha256": "3e68b0b9e2e4a408ce382309570d9febf3db837a4f07312618b591502cb35cf8"
+  },
+  "native-final/b-mp3.pcm.gz": {
+    "raw_sha256": "56f0c13331ecef275db92145c76b5c411767a746c00428354379a8b7b09599d1",
+    "raw_bytes": 1281046,
+    "compressed_sha256": "9ff6164f9bd0a154a7dbe53f57cbf0282f945abdc1103bb5635c5b291415f550"
+  },
+  "native-final/b-ogg.pcm.gz": {
+    "raw_sha256": "342a713b4820e2e34c622e970a441c6c5985b6042ec33d0ce9167a086b73c162",
+    "raw_bytes": 1239360,
+    "compressed_sha256": "e94e09afdc4ac9e91efb1ec086dfd0bca7fa689d9971ffe55547bb7f4ab97c5b"
+  },
+  "native-final/dynamic-mp3.pcm.gz": {
+    "raw_sha256": "f462cdb32969d379ec3f666faa2c7c62e51be6dc143523b4a902db840b78d3bf",
+    "raw_bytes": 30930,
+    "compressed_sha256": "e019cef9e35c49dc5850195b271fe8d8f83fd5ffe8ba9e37d616698e95dfa190"
+  }
+}

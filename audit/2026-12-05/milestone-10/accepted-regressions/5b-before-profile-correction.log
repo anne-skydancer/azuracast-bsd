@@ -1,0 +1,28 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/broadcast-runs/slice-uzhc34ut
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000100
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000400
+PASS upgrade from accepted 5A schema preserves existing user
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+ [OK] Database is already up to date!
+
+Fatal error: Uncaught RuntimeException: Invalid or production-ineligible service lifecycle profile. in /repos/azuracast-bsd/backend/src/Environment.php:253
+Stack trace:
+#0 /repos/azuracast-bsd/backend/src/Service/Native/Lifecycle.php(25): App\Environment->getLifecycleDriver()
+#1 /repos/azuracast-bsd/backend/src/Radio/AbstractLocalAdapter.php(134): App\Service\Native\Lifecycle->isNative()
+#2 /repos/azuracast-bsd/backend/src/Radio/AbstractLocalAdapter.php(234): App\Radio\AbstractLocalAdapter->usesNativeLifecycle()
+#3 /repos/azuracast-bsd/backend/src/Radio/Configuration.php(270): App\Radio\AbstractLocalAdapter->hasCommand(Object(App\Entity\Station))
+#4 [internal function]: App\Radio\Configuration->buildAdapterSupervisorConfig(Object(App\Entity\Station), Object(App\Radio\Backend\StreamEngine))
+#5 /repos/azuracast-bsd/tests/ApplicationBroadcast/setup.php(63): ReflectionMethod->invoke(Object(App\Radio\Configuration), Object(App\Entity\Station), Object(App\Radio\Backend\StreamEngine))
+#6 {main}
+  thrown in /repos/azuracast-bsd/backend/src/Environment.php on line 253
+

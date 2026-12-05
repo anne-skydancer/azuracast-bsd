@@ -1,0 +1,104 @@
+{
+    "first_native_start_has_owner": {
+        "passed": true,
+        "detail": {
+            "desired": "running",
+            "phase": "alive",
+            "processes": [
+                {
+                    "pid": 56570,
+                    "ppid": 1,
+                    "uid": 1001,
+                    "jail": 0,
+                    "group": 56570,
+                    "session": 56570,
+                    "started": "Sat Dec  5 16:18:42 2026",
+                    "state": "SsJ",
+                    "name": "daemon"
+                },
+                {
+                    "pid": 56955,
+                    "ppid": 56570,
+                    "uid": 1001,
+                    "jail": 0,
+                    "group": 56570,
+                    "session": 56570,
+                    "started": "Sat Dec  5 16:18:42 2026",
+                    "state": "SJ",
+                    "name": "sh"
+                },
+                {
+                    "pid": 57484,
+                    "ppid": 56955,
+                    "uid": 1001,
+                    "jail": 0,
+                    "group": 56570,
+                    "session": 56570,
+                    "started": "Sat Dec  5 16:18:42 2026",
+                    "state": "SJ",
+                    "name": "php"
+                }
+            ],
+            "owner_pid": 56570,
+            "child_pid": 56955,
+            "attempts": 0,
+            "normal_cycles": 0,
+            "resume": false,
+            "generation": "b827ae44ec8982453ae898086e84b9f995c33894df93d657a8203efed45b0a6d",
+            "ready": null,
+            "observation_complete": true
+        }
+    },
+    "registered_child_launches_without_optional_php_extensions": {
+        "passed": true,
+        "detail": null
+    },
+    "repeated_start_does_not_duplicate_owner": {
+        "passed": true,
+        "detail": null
+    },
+    "independent_service_has_distinct_owner": {
+        "passed": true,
+        "detail": null
+    },
+    "intentional_stop_cleans_owned_processes": {
+        "passed": true,
+        "detail": {
+            "desired": "stopped",
+            "phase": "stopped",
+            "processes": [],
+            "owner_pid": null,
+            "child_pid": null,
+            "attempts": 1,
+            "normal_cycles": 0,
+            "resume": false,
+            "generation": "b827ae44ec8982453ae898086e84b9f995c33894df93d657a8203efed45b0a6d",
+            "ready": null,
+            "observation_complete": true
+        }
+    },
+    "intentional_stop_does_not_resurrect_and_other_service_survives": {
+        "passed": true,
+        "detail": null
+    },
+    "traversal_service_identifier_denied": {
+        "passed": true,
+        "detail": null
+    },
+    "native_crash_budget_exhausts": {
+        "passed": true,
+        "detail": {
+            "desired": "running",
+            "phase": "restart_limit_reached",
+            "processes": [],
+            "owner_pid": null,
+            "child_pid": null,
+            "attempts": 3,
+            "normal_cycles": 0,
+            "resume": false,
+            "generation": "8c26d727414df2507fd0e256b2aa0b2f922ed6cd802e7d464adda156d8fb2756",
+            "ready": null,
+            "observation_complete": true
+        }
+    }
+}

@@ -1,0 +1,30 @@
+{
+  "restart_exit": 0,
+  "stop_response": {
+    "desired": "stopped",
+    "phase": "stopped",
+    "processes": [],
+    "owner_pid": null,
+    "child_pid": null,
+    "attempts": 1,
+    "normal_cycles": 0,
+    "resume": false,
+    "generation": "54c3499c1c0655d41008f2dcfc0cb3b094e2489129a24b94df24d335f3fbc2dc",
+    "ready": null,
+    "observation_complete": true
+  },
+  "state_after_both_requests": {
+    "desired": "stopped",
+    "phase": "stopped",
+    "processes": [],
+    "owner_pid": null,
+    "child_pid": null,
+    "attempts": 1,
+    "normal_cycles": 0,
+    "resume": false,
+    "generation": "54c3499c1c0655d41008f2dcfc0cb3b094e2489129a24b94df24d335f3fbc2dc",
+    "ready": null,
+    "observation_complete": true
+  },
+  "intentional_stop_not_overtaken": true
+}

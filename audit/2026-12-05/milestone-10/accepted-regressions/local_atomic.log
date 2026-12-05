@@ -1,0 +1,6 @@
+
+Warning: mkdir(): File exists in /repos/azuracast-bsd/tests/NativeStorage/local_atomic.php on line 10
+PASS interrupted local upload preserves original complete destination
+PASS complete local upload is atomically published
+PASS empty generic local uploads remain valid
+PASS empty generic remote download is allowed while empty playback media is denied

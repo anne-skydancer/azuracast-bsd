@@ -1,0 +1,13 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-hq55m_jy
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000400
+
+PASS native_application_start_authenticated_dependencies
+PASS native_http_readiness
+PASS explicit_administrative_owned_readiness_probe
+PASS repeated_application_start_preserves_generations
+PASS both_stations_decode_mp3_ogg_aac_aac_hls
+PASS demonstrated_initial_cli_start_does_not_activate_station_metadata

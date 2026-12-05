@@ -1,0 +1,9 @@
+{
+  "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+  "uid": 1001,
+  "port": 49201,
+  "head": "c93b363e819e7abb90f0af102906eb73bdbb1d8a",
+  "dirty": " M tests/Broadcast/.gitignore\n?? audit/2026-12-05/milestone-10/DEFECTS-AND-CORRECTIONS.md\n?? audit/2026-12-05/milestone-10/REPRODUCTION.md\n?? audit/2026-12-05/milestone-10/SUPERVISOR-RETIREMENT.md\n?? audit/2026-12-05/milestone-10/accepted-regressions/\n?? audit/2026-12-05/milestone-10/decoded-audio-sha256.json\n?? audit/2026-12-05/milestone-10/demonstrated-defects/\n?? audit/2026-12-05/milestone-10/focused-final/\n?? audit/2026-12-05/milestone-10/native-final/\n?? audit/2026-12-05/milestone-10/qualification-summary.json\n",
+  "server_exit": 0,
+  "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+}

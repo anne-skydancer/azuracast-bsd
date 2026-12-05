@@ -1,0 +1,28 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-irdl4_73
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000400
+
+PASS native_application_start_authenticated_dependencies
+PASS native_http_readiness
+PASS explicit_administrative_owned_readiness_probe
+PASS repeated_application_start_preserves_generations
+PASS both_stations_decode_mp3_ogg_aac_aac_hls
+PASS authenticated_engine_readiness
+PASS invalid_frontend_configuration_preserves_functioning_service
+PASS invalid_backend_configuration_preserves_functioning_service
+PASS concurrent_authenticated_start_is_idempotent
+PASS station_operator_cannot_restart_shared_services
+PASS invalid_shared_service_selector_denied
+PASS admin_service_diagnostics_without_supervisor
+PASS body_identifiers_and_commands_cannot_redirect_station_control
+PASS view_only_profile_preserves_sensitive_diagnostics_boundary
+PASS view_only_user_cannot_restart_station
+PASS http_runtime_requires_administrator_cli_restart
+PASS administrative_initial_station_activation_persists_metadata
+PASS dynamically_started_station_decodes_its_own_audio
+PASS dynamic_station_generated_proxy_route_is_active
+PASS application_deletion_stops_all_registered_station_roles
+PASS demonstrated_deleted_station_proxy_remains_active

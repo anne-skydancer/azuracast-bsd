@@ -1,0 +1,484 @@
+{
+  "admission_open": true,
+  "components": {
+    "nginx": {
+      "desired": "running",
+      "phase": "alive",
+      "processes": [
+        {
+          "pid": 8420,
+          "ppid": 47112,
+          "uid": 1001,
+          "jail": 0,
+          "group": 46737,
+          "session": 46737,
+          "started": "Sat Dec  5 16:20:50 2026",
+          "state": "SJ",
+          "name": "nginx"
+        },
+        {
+          "pid": 46737,
+          "ppid": 1,
+          "uid": 1001,
+          "jail": 0,
+          "group": 46737,
+          "session": 46737,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "IsJ",
+          "name": "daemon"
+        },
+        {
+          "pid": 47112,
+          "ppid": 46737,
+          "uid": 1001,
+          "jail": 0,
+          "group": 46737,
+          "session": 46737,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "SJ",
+          "name": "nginx"
+        }
+      ],
+      "owner_pid": 46737,
+      "child_pid": 47112,
+      "attempts": 1,
+      "normal_cycles": 0,
+      "resume": false,
+      "generation": "00e9c3027f6c4c4a6131decb2128f7bc7a9b2a08f2172d702dad1033e8e87217",
+      "ready": null,
+      "observation_complete": true
+    },
+    "php_fpm": {
+      "desired": "running",
+      "phase": "alive",
+      "processes": [
+        {
+          "pid": 26031,
+          "ppid": 1,
+          "uid": 1001,
+          "jail": 0,
+          "group": 26031,
+          "session": 26031,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "IsJ",
+          "name": "daemon"
+        },
+        {
+          "pid": 26500,
+          "ppid": 26031,
+          "uid": 1001,
+          "jail": 0,
+          "group": 26500,
+          "session": 26500,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "SsJ",
+          "name": "php-fpm"
+        },
+        {
+          "pid": 37649,
+          "ppid": 26500,
+          "uid": 1001,
+          "jail": 0,
+          "group": 26500,
+          "session": 26500,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "SJ",
+          "name": "php-fpm"
+        },
+        {
+          "pid": 37775,
+          "ppid": 26500,
+          "uid": 1001,
+          "jail": 0,
+          "group": 26500,
+          "session": 26500,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "SJ",
+          "name": "php-fpm"
+        },
+        {
+          "pid": 38353,
+          "ppid": 26500,
+          "uid": 1001,
+          "jail": 0,
+          "group": 26500,
+          "session": 26500,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "SJ",
+          "name": "php-fpm"
+        },
+        {
+          "pid": 38830,
+          "ppid": 26500,
+          "uid": 1001,
+          "jail": 0,
+          "group": 26500,
+          "session": 26500,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "SJ",
+          "name": "php-fpm"
+        }
+      ],
+      "owner_pid": 26031,
+      "child_pid": 26500,
+      "attempts": 1,
+      "normal_cycles": 0,
+      "resume": false,
+      "generation": "2406104e3ca236290cba1381991377f3fd0eb7872d4fc0681e93013b8a258fc1",
+      "ready": null,
+      "observation_complete": true
+    },
+    "php_nowplaying": {
+      "desired": "running",
+      "phase": "alive",
+      "processes": [
+        {
+          "pid": 4157,
+          "ppid": 1,
+          "uid": 1001,
+          "jail": 0,
+          "group": 4157,
+          "session": 4157,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "SsJ",
+          "name": "daemon"
+        },
+        {
+          "pid": 4791,
+          "ppid": 4157,
+          "uid": 1001,
+          "jail": 0,
+          "group": 4157,
+          "session": 4157,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "IJ",
+          "name": "sh"
+        },
+        {
+          "pid": 12882,
+          "ppid": 4791,
+          "uid": 1001,
+          "jail": 0,
+          "group": 4157,
+          "session": 4157,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "SJ",
+          "name": "php"
+        }
+      ],
+      "owner_pid": 4157,
+      "child_pid": 4791,
+      "attempts": 1,
+      "normal_cycles": 0,
+      "resume": false,
+      "generation": "ae4c5dcb07f45a86ed2c4dca776302ec917333f54fd512dca759a0a5ab242a04",
+      "ready": null,
+      "observation_complete": true
+    },
+    "php_worker": {
+      "desired": "running",
+      "phase": "alive",
+      "processes": [
+        {
+          "pid": 84743,
+          "ppid": 1,
+          "uid": 1001,
+          "jail": 0,
+          "group": 84743,
+          "session": 84743,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "SsJ",
+          "name": "daemon"
+        },
+        {
+          "pid": 84885,
+          "ppid": 84743,
+          "uid": 1001,
+          "jail": 0,
+          "group": 84743,
+          "session": 84743,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "IJ",
+          "name": "sh"
+        },
+        {
+          "pid": 94826,
+          "ppid": 84885,
+          "uid": 1001,
+          "jail": 0,
+          "group": 84743,
+          "session": 84743,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "SJ",
+          "name": "php"
+        }
+      ],
+      "owner_pid": 84743,
+      "child_pid": 84885,
+      "attempts": 1,
+      "normal_cycles": 0,
+      "resume": false,
+      "generation": "ad2d260ec2f63d04ac03bc8238d18f1d414bd61e68dc690637312f716602fc36",
+      "ready": null,
+      "observation_complete": true
+    },
+    "station_1_backend": {
+      "desired": "running",
+      "phase": "alive",
+      "processes": [
+        {
+          "pid": 5690,
+          "ppid": 88345,
+          "uid": 1001,
+          "jail": 0,
+          "group": 87450,
+          "session": 87450,
+          "started": "Sat Dec  5 16:20:50 2026",
+          "state": "SJ",
+          "name": "ffmpeg"
+        },
+        {
+          "pid": 9954,
+          "ppid": 88345,
+          "uid": 1001,
+          "jail": 0,
+          "group": 87450,
+          "session": 87450,
+          "started": "Sat Dec  5 16:20:50 2026",
+          "state": "SJ",
+          "name": "ffmpeg"
+        },
+        {
+          "pid": 10744,
+          "ppid": 88345,
+          "uid": 1001,
+          "jail": 0,
+          "group": 87450,
+          "session": 87450,
+          "started": "Sat Dec  5 16:20:50 2026",
+          "state": "SJ",
+          "name": "ffmpeg"
+        },
+        {
+          "pid": 11890,
+          "ppid": 88345,
+          "uid": 1001,
+          "jail": 0,
+          "group": 87450,
+          "session": 87450,
+          "started": "Sat Dec  5 16:20:50 2026",
+          "state": "SJ",
+          "name": "ffmpeg"
+        },
+        {
+          "pid": 87450,
+          "ppid": 1,
+          "uid": 1001,
+          "jail": 0,
+          "group": 87450,
+          "session": 87450,
+          "started": "Sat Dec  5 16:20:50 2026",
+          "state": "SsJ",
+          "name": "daemon"
+        },
+        {
+          "pid": 88345,
+          "ppid": 87450,
+          "uid": 1001,
+          "jail": 0,
+          "group": 87450,
+          "session": 87450,
+          "started": "Sat Dec  5 16:20:50 2026",
+          "state": "SJ",
+          "name": "azuracast-engine"
+        }
+      ],
+      "owner_pid": 87450,
+      "child_pid": 88345,
+      "attempts": 1,
+      "normal_cycles": 0,
+      "resume": false,
+      "generation": "85439667432117ae942803d833a6e321b186704dc34f5621525bc3991502c3d3",
+      "ready": null,
+      "observation_complete": true
+    },
+    "station_1_frontend": {
+      "desired": "running",
+      "phase": "alive",
+      "processes": [
+        {
+          "pid": 71585,
+          "ppid": 1,
+          "uid": 1001,
+          "jail": 0,
+          "group": 71585,
+          "session": 71585,
+          "started": "Sat Dec  5 16:20:50 2026",
+          "state": "SsJ",
+          "name": "daemon"
+        },
+        {
+          "pid": 72338,
+          "ppid": 71585,
+          "uid": 1001,
+          "jail": 0,
+          "group": 71585,
+          "session": 71585,
+          "started": "Sat Dec  5 16:20:50 2026",
+          "state": "SJ",
+          "name": "icecast"
+        }
+      ],
+      "owner_pid": 71585,
+      "child_pid": 72338,
+      "attempts": 1,
+      "normal_cycles": 0,
+      "resume": false,
+      "generation": "98835c4426f75ef270cef979a54befb1d58e9b874f2d11d1c9ec81bc762d9570",
+      "ready": null,
+      "observation_complete": true
+    },
+    "station_2_backend": {
+      "desired": "running",
+      "phase": "alive",
+      "processes": [
+        {
+          "pid": 18827,
+          "ppid": 73272,
+          "uid": 1001,
+          "jail": 0,
+          "group": 72761,
+          "session": 72761,
+          "started": "Sat Dec  5 16:20:47 2026",
+          "state": "SJ",
+          "name": "ffmpeg"
+        },
+        {
+          "pid": 40568,
+          "ppid": 73272,
+          "uid": 1001,
+          "jail": 0,
+          "group": 72761,
+          "session": 72761,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "SJ",
+          "name": "ffmpeg"
+        },
+        {
+          "pid": 72761,
+          "ppid": 1,
+          "uid": 1001,
+          "jail": 0,
+          "group": 72761,
+          "session": 72761,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "SsJ",
+          "name": "daemon"
+        },
+        {
+          "pid": 73272,
+          "ppid": 72761,
+          "uid": 1001,
+          "jail": 0,
+          "group": 72761,
+          "session": 72761,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "SJ",
+          "name": "azuracast-engine"
+        },
+        {
+          "pid": 90286,
+          "ppid": 73272,
+          "uid": 1001,
+          "jail": 0,
+          "group": 72761,
+          "session": 72761,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "SJ",
+          "name": "ffmpeg"
+        },
+        {
+          "pid": 91183,
+          "ppid": 73272,
+          "uid": 1001,
+          "jail": 0,
+          "group": 72761,
+          "session": 72761,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "SJ",
+          "name": "ffmpeg"
+        }
+      ],
+      "owner_pid": 72761,
+      "child_pid": 73272,
+      "attempts": 1,
+      "normal_cycles": 0,
+      "resume": false,
+      "generation": "b42989007f91aea64e8f0938a28db1ac792caa41fb1609b5a5cc4b63c47f05ac",
+      "ready": null,
+      "observation_complete": true
+    },
+    "station_2_frontend": {
+      "desired": "running",
+      "phase": "alive",
+      "processes": [
+        {
+          "pid": 55655,
+          "ppid": 1,
+          "uid": 1001,
+          "jail": 0,
+          "group": 55655,
+          "session": 55655,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "IsJ",
+          "name": "daemon"
+        },
+        {
+          "pid": 56018,
+          "ppid": 55655,
+          "uid": 1001,
+          "jail": 0,
+          "group": 55655,
+          "session": 55655,
+          "started": "Sat Dec  5 16:20:07 2026",
+          "state": "SJ",
+          "name": "icecast"
+        }
+      ],
+      "owner_pid": 55655,
+      "child_pid": 56018,
+      "attempts": 1,
+      "normal_cycles": 0,
+      "resume": false,
+      "generation": "8566a9d413f43d6accd7edb38f4c307d606cd19ba8fdecbcb4e91317b7ebbc8f",
+      "ready": null,
+      "observation_complete": true
+    },
+    "station_4_backend": {
+      "desired": "stopped",
+      "phase": "stopped",
+      "processes": [],
+      "owner_pid": null,
+      "child_pid": null,
+      "attempts": 1,
+      "normal_cycles": 0,
+      "resume": false,
+      "generation": "65c680fa0e1e06a20a8dbdd49f0d4adaf5b2f14e5af3e009b83296706f45405d",
+      "ready": null,
+      "observation_complete": true
+    },
+    "station_4_frontend": {
+      "desired": "stopped",
+      "phase": "stopped",
+      "processes": [],
+      "owner_pid": null,
+      "child_pid": null,
+      "attempts": 1,
+      "normal_cycles": 0,
+      "resume": false,
+      "generation": "677936c2c3a483e6e83dc9ea1204528b9f24496cc6dac79a72d9445a14489d4a",
+      "ready": null,
+      "observation_complete": true
+    }
+  }
+}

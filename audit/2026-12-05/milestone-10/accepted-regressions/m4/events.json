@@ -1,0 +1,3603 @@
+[
+  {
+    "seconds": 0.084,
+    "kind": "process_started",
+    "name": "icecast-a",
+    "pid": 77577
+  },
+  {
+    "seconds": 0.185,
+    "kind": "process_started",
+    "name": "icecast-b",
+    "pid": 77702
+  },
+  {
+    "seconds": 0.287,
+    "kind": "process_started",
+    "name": "engine-1",
+    "pid": 78476
+  },
+  {
+    "seconds": 0.288,
+    "kind": "nonreading_receiver_connected"
+  },
+  {
+    "seconds": 0.292,
+    "kind": "process_started",
+    "name": "engine-2",
+    "pid": 80194
+  },
+  {
+    "seconds": 0.433,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796486996064.6cf31fb586d917f242970d3b1098f0e4.1",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:1",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 0,
+          "position_frames": 0,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796486996064
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:1",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 0,
+        "position_frames": 0,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796486996064
+      },
+      "song_id": "1-1",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 1"
+    }
+  },
+  {
+    "seconds": 0.454,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796486996066.e2887aec3cb3ed758e996cb2155e0289.1",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:1",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 0,
+          "position_frames": 0,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796486996066
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:1",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 0,
+        "position_frames": 0,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796486996066
+      },
+      "song_id": "2-1",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 1"
+    }
+  },
+  {
+    "seconds": 1.523,
+    "kind": "process_started",
+    "name": "listen-mp3",
+    "pid": 82733
+  },
+  {
+    "seconds": 1.524,
+    "kind": "process_started",
+    "name": "listen-aac",
+    "pid": 83390
+  },
+  {
+    "seconds": 1.525,
+    "kind": "process_started",
+    "name": "listen-ogg",
+    "pid": 84005
+  },
+  {
+    "seconds": 1.526,
+    "kind": "process_started",
+    "name": "listen-hls",
+    "pid": 84365
+  },
+  {
+    "seconds": 1.527,
+    "kind": "process_started",
+    "name": "listen-station2",
+    "pid": 85069
+  },
+  {
+    "seconds": 5.611,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796486996064.6cf31fb586d917f242970d3b1098f0e4.1",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:1",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 0,
+          "position_frames": 0,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796486996064
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:1",
+        "kind": "metadata",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 233730,
+        "position_frames": 233730,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487001262
+      },
+      "song_id": "1-1",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Milestone4 Override"
+    }
+  },
+  {
+    "seconds": 6.171,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487001762.6cf31fb586d917f242970d3b1098f0e4.3",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:2",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 251371,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487001762
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:2",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 251371,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487001762
+      },
+      "song_id": "1-2",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 2"
+    }
+  },
+  {
+    "seconds": 6.195,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487001767.e2887aec3cb3ed758e996cb2155e0289.2",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:2",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 251371,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487001767
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:2",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 251371,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487001767
+      },
+      "song_id": "2-2",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 2"
+    }
+  },
+  {
+    "seconds": 6.311,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796486996064.6cf31fb586d917f242970d3b1098f0e4.1",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:1",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 0,
+          "position_frames": 0,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796486996064
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:1",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 264600,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487001962
+      },
+      "song_id": "1-1",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Milestone4 Override"
+    }
+  },
+  {
+    "seconds": 6.317,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796486996066.e2887aec3cb3ed758e996cb2155e0289.1",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:1",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 0,
+          "position_frames": 0,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796486996066
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:1",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 264600,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487001968
+      },
+      "song_id": "2-1",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 1"
+    }
+  },
+  {
+    "seconds": 9.511,
+    "kind": "process_started",
+    "name": "live-source",
+    "pid": 97950
+  },
+  {
+    "seconds": 9.544,
+    "kind": "callback",
+    "station": 1,
+    "action": "djon",
+    "body": {
+      "user": "fixture"
+    }
+  },
+  {
+    "seconds": 9.811,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487005362.6cf31fb586d917f242970d3b1098f0e4.5",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:3",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 410130,
+          "position_frames": 0,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487005362
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:3",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 410130,
+        "position_frames": 0,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487005362
+      },
+      "song_id": "1-3",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 3"
+    }
+  },
+  {
+    "seconds": 9.951,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487001762.6cf31fb586d917f242970d3b1098f0e4.3",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:2",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 251371,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487001762
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:2",
+        "kind": "interrupted",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 410130,
+        "position_frames": 158760,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487005362
+      },
+      "song_id": "1-2",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 2"
+    }
+  },
+  {
+    "seconds": 10.378,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "reporting": {
+        "version": 2,
+        "original": {
+          "event_id": "v1.1796487001767.e2887aec3cb3ed758e996cb2155e0289.2",
+          "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+          "payload": {
+            "station_id": 2,
+            "evidence": {
+              "event_id": "v1.1796487001767.e2887aec3cb3ed758e996cb2155e0289.2",
+              "playback": {
+                "version": 2,
+                "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:2",
+                "kind": "started",
+                "source": "autodj",
+                "sample_rate": 44100,
+                "output_frame": 251371,
+                "position_frames": 1,
+                "duration_frames": 264600,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796487001767
+              }
+            },
+            "playback": {
+              "version": 2,
+              "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:2",
+              "kind": "started",
+              "source": "autodj",
+              "sample_rate": 44100,
+              "output_frame": 251371,
+              "position_frames": 1,
+              "duration_frames": 264600,
+              "cue_in_frames": 0,
+              "observed_at_ms": 1796487001767
+            },
+            "song_id": "2-2",
+            "media_id": "2",
+            "artist": "Fixture",
+            "title": "Station 2 Track 2"
+          }
+        },
+        "terminated": false,
+        "start": null,
+        "checkpoint": {
+          "source_active": true,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:2",
+          "position_frames": 189630,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487005967,
+          "output_frame": 441000
+        },
+        "loss": {
+          "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+          "first_sequence": 0,
+          "last_sequence": 0,
+          "unadmitted_events": 0,
+          "expired_events": 0,
+          "capacity_compactions": 0,
+          "evicted_occurrences": 0,
+          "unknown_older_history": false
+        },
+        "executions": [
+          {
+            "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+            "last_durable_sequence": 3,
+            "unknown_tail": false,
+            "clean": false,
+            "reported": false,
+            "loss": {
+              "instance": "",
+              "first_sequence": 0,
+              "last_sequence": 0,
+              "unadmitted_events": 0,
+              "expired_events": 0,
+              "capacity_compactions": 0,
+              "evicted_occurrences": 0,
+              "unknown_older_history": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seconds": 11.916,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487007468.e2887aec3cb3ed758e996cb2155e0289.5",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:3",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 502741,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487007468
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:3",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 502741,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487007468
+      },
+      "song_id": "2-3",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 3"
+    }
+  },
+  {
+    "seconds": 12.056,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487001767.e2887aec3cb3ed758e996cb2155e0289.2",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:2",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 251371,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487001767
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:2",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 515970,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487007668
+      },
+      "song_id": "2-2",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 2"
+    }
+  },
+  {
+    "seconds": 15.678,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487005362.6cf31fb586d917f242970d3b1098f0e4.5",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:3",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 410130,
+          "position_frames": 0,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487005362
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:3",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 674730,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487011261
+      },
+      "song_id": "1-3",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 3"
+    }
+  },
+  {
+    "seconds": 15.818,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487011289.6cf31fb586d917f242970d3b1098f0e4.8",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:4",
+          "kind": "started",
+          "source": "live",
+          "sample_rate": 44100,
+          "output_frame": 674731,
+          "position_frames": 1,
+          "duration_frames": null,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487011289
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:4",
+        "kind": "started",
+        "source": "live",
+        "sample_rate": 44100,
+        "output_frame": 674731,
+        "position_frames": 1,
+        "duration_frames": null,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487011289
+      }
+    }
+  },
+  {
+    "seconds": 17.075,
+    "kind": "live_source_finished",
+    "returncode": 0
+  },
+  {
+    "seconds": 17.516,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487013167.e2887aec3cb3ed758e996cb2155e0289.7",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:4",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 754111,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487013167
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:4",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 754111,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487013167
+      },
+      "song_id": "2-4",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 4"
+    }
+  },
+  {
+    "seconds": 17.796,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487007468.e2887aec3cb3ed758e996cb2155e0289.5",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:3",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 502741,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487007468
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:3",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 767340,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487013367
+      },
+      "song_id": "2-3",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 3"
+    }
+  },
+  {
+    "seconds": 20.439,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "reporting": {
+        "version": 2,
+        "original": {
+          "event_id": "v1.1796487011289.6cf31fb586d917f242970d3b1098f0e4.8",
+          "instance": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4",
+          "payload": {
+            "station_id": 1,
+            "evidence": {
+              "event_id": "v1.1796487011289.6cf31fb586d917f242970d3b1098f0e4.8",
+              "playback": {
+                "version": 2,
+                "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:4",
+                "kind": "started",
+                "source": "live",
+                "sample_rate": 44100,
+                "output_frame": 674731,
+                "position_frames": 1,
+                "duration_frames": null,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796487011289
+              }
+            },
+            "playback": {
+              "version": 2,
+              "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:4",
+              "kind": "started",
+              "source": "live",
+              "sample_rate": 44100,
+              "output_frame": 674731,
+              "position_frames": 1,
+              "duration_frames": null,
+              "cue_in_frames": 0,
+              "observed_at_ms": 1796487011289
+            }
+          }
+        },
+        "terminated": false,
+        "start": null,
+        "checkpoint": {
+          "source_active": true,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:4",
+          "position_frames": 208512,
+          "duration_frames": null,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487015989,
+          "output_frame": 883242
+        },
+        "loss": {
+          "instance": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4",
+          "first_sequence": 0,
+          "last_sequence": 0,
+          "unadmitted_events": 0,
+          "expired_events": 0,
+          "capacity_compactions": 0,
+          "evicted_occurrences": 0,
+          "unknown_older_history": false
+        },
+        "executions": [
+          {
+            "instance": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4",
+            "last_durable_sequence": 8,
+            "unknown_tail": false,
+            "clean": false,
+            "reported": false,
+            "loss": {
+              "instance": "",
+              "first_sequence": 0,
+              "last_sequence": 0,
+              "unadmitted_events": 0,
+              "expired_events": 0,
+              "capacity_compactions": 0,
+              "evicted_occurrences": 0,
+              "unknown_older_history": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seconds": 20.456,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "reporting": {
+        "version": 2,
+        "original": {
+          "event_id": "v1.1796487013167.e2887aec3cb3ed758e996cb2155e0289.7",
+          "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+          "payload": {
+            "station_id": 2,
+            "evidence": {
+              "event_id": "v1.1796487013167.e2887aec3cb3ed758e996cb2155e0289.7",
+              "playback": {
+                "version": 2,
+                "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:4",
+                "kind": "started",
+                "source": "autodj",
+                "sample_rate": 44100,
+                "output_frame": 754111,
+                "position_frames": 1,
+                "duration_frames": 264600,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796487013167
+              }
+            },
+            "playback": {
+              "version": 2,
+              "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:4",
+              "kind": "started",
+              "source": "autodj",
+              "sample_rate": 44100,
+              "output_frame": 754111,
+              "position_frames": 1,
+              "duration_frames": 264600,
+              "cue_in_frames": 0,
+              "observed_at_ms": 1796487013167
+            },
+            "song_id": "2-4",
+            "media_id": "2",
+            "artist": "Fixture",
+            "title": "Station 2 Track 4"
+          }
+        },
+        "terminated": false,
+        "start": null,
+        "checkpoint": {
+          "source_active": true,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:4",
+          "position_frames": 127890,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487015968,
+          "output_frame": 882000
+        },
+        "loss": {
+          "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+          "first_sequence": 0,
+          "last_sequence": 0,
+          "unadmitted_events": 0,
+          "expired_events": 0,
+          "capacity_compactions": 0,
+          "evicted_occurrences": 0,
+          "unknown_older_history": false
+        },
+        "executions": [
+          {
+            "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+            "last_durable_sequence": 8,
+            "unknown_tail": false,
+            "clean": false,
+            "reported": true,
+            "loss": {
+              "instance": "",
+              "first_sequence": 0,
+              "last_sequence": 0,
+              "unadmitted_events": 0,
+              "expired_events": 0,
+              "capacity_compactions": 0,
+              "evicted_occurrences": 0,
+              "unknown_older_history": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seconds": 21.912,
+    "kind": "callback",
+    "station": 1,
+    "action": "djoff",
+    "body": {
+      "user": "fixture"
+    }
+  },
+  {
+    "seconds": 22.106,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487011289.6cf31fb586d917f242970d3b1098f0e4.8",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:4",
+          "kind": "started",
+          "source": "live",
+          "sample_rate": 44100,
+          "output_frame": 674731,
+          "position_frames": 1,
+          "duration_frames": null,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487011289
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:4",
+        "kind": "interrupted",
+        "source": "live",
+        "sample_rate": 44100,
+        "output_frame": 955818,
+        "position_frames": 281088,
+        "duration_frames": null,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487017637
+      }
+    }
+  },
+  {
+    "seconds": 22.245,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487017637.6cf31fb586d917f242970d3b1098f0e4.11",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:248",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 954667,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487017637
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:248",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 954667,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487017637
+      },
+      "song_id": "1-4",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 4"
+    }
+  },
+  {
+    "seconds": 23.256,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487018867.e2887aec3cb3ed758e996cb2155e0289.10",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:5",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 1005481,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487018867
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:5",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 1005481,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487018867
+      },
+      "song_id": "2-5",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 5"
+    }
+  },
+  {
+    "seconds": 23.536,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487013167.e2887aec3cb3ed758e996cb2155e0289.7",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:4",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 754111,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487013167
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:4",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 1018710,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487019067
+      },
+      "song_id": "2-4",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 4"
+    }
+  },
+  {
+    "seconds": 27.839,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487023410.6cf31fb586d917f242970d3b1098f0e4.12",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:249",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 1206037,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487023410
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:249",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 1206037,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487023410
+      },
+      "song_id": "1-5",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 5"
+    }
+  },
+  {
+    "seconds": 27.978,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487017637.6cf31fb586d917f242970d3b1098f0e4.11",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:248",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 954667,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487017637
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:248",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 1219266,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487023609
+      },
+      "song_id": "1-4",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 4"
+    }
+  },
+  {
+    "seconds": 28.996,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487024567.e2887aec3cb3ed758e996cb2155e0289.12",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:6",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 1256851,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487024567
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:6",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 1256851,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487024567
+      },
+      "song_id": "2-6",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 6"
+    }
+  },
+  {
+    "seconds": 29.135,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487018867.e2887aec3cb3ed758e996cb2155e0289.10",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:5",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 1005481,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487018867
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:5",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 1270080,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487024766
+      },
+      "song_id": "2-5",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 5"
+    }
+  },
+  {
+    "seconds": 30.359,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "reporting": {
+        "version": 2,
+        "original": {
+          "event_id": "v1.1796487023410.6cf31fb586d917f242970d3b1098f0e4.12",
+          "instance": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4",
+          "payload": {
+            "station_id": 1,
+            "evidence": {
+              "event_id": "v1.1796487023410.6cf31fb586d917f242970d3b1098f0e4.12",
+              "playback": {
+                "version": 2,
+                "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:249",
+                "kind": "started",
+                "source": "autodj",
+                "sample_rate": 44100,
+                "output_frame": 1206037,
+                "position_frames": 1,
+                "duration_frames": 264600,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796487023410
+              }
+            },
+            "playback": {
+              "version": 2,
+              "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:249",
+              "kind": "started",
+              "source": "autodj",
+              "sample_rate": 44100,
+              "output_frame": 1206037,
+              "position_frames": 1,
+              "duration_frames": 264600,
+              "cue_in_frames": 0,
+              "observed_at_ms": 1796487023410
+            },
+            "song_id": "1-5",
+            "media_id": "1",
+            "artist": "Fixture",
+            "title": "Station 1 Track 5"
+          }
+        },
+        "terminated": false,
+        "start": null,
+        "checkpoint": {
+          "source_active": true,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:249",
+          "position_frames": 74970,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487025011,
+          "output_frame": 1281006
+        },
+        "loss": {
+          "instance": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4",
+          "first_sequence": 0,
+          "last_sequence": 0,
+          "unadmitted_events": 0,
+          "expired_events": 0,
+          "capacity_compactions": 0,
+          "evicted_occurrences": 0,
+          "unknown_older_history": false
+        },
+        "executions": [
+          {
+            "instance": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4",
+            "last_durable_sequence": 13,
+            "unknown_tail": false,
+            "clean": false,
+            "reported": true,
+            "loss": {
+              "instance": "",
+              "first_sequence": 0,
+              "last_sequence": 0,
+              "unadmitted_events": 0,
+              "expired_events": 0,
+              "capacity_compactions": 0,
+              "evicted_occurrences": 0,
+              "unknown_older_history": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seconds": 30.395,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "reporting": {
+        "version": 2,
+        "original": {
+          "event_id": "v1.1796487024567.e2887aec3cb3ed758e996cb2155e0289.12",
+          "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+          "payload": {
+            "station_id": 2,
+            "evidence": {
+              "event_id": "v1.1796487024567.e2887aec3cb3ed758e996cb2155e0289.12",
+              "playback": {
+                "version": 2,
+                "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:6",
+                "kind": "started",
+                "source": "autodj",
+                "sample_rate": 44100,
+                "output_frame": 1256851,
+                "position_frames": 1,
+                "duration_frames": 264600,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796487024567
+              }
+            },
+            "playback": {
+              "version": 2,
+              "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:6",
+              "kind": "started",
+              "source": "autodj",
+              "sample_rate": 44100,
+              "output_frame": 1256851,
+              "position_frames": 1,
+              "duration_frames": 264600,
+              "cue_in_frames": 0,
+              "observed_at_ms": 1796487024567
+            },
+            "song_id": "2-6",
+            "media_id": "2",
+            "artist": "Fixture",
+            "title": "Station 2 Track 6"
+          }
+        },
+        "terminated": false,
+        "start": null,
+        "checkpoint": {
+          "source_active": true,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:6",
+          "position_frames": 66150,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487025967,
+          "output_frame": 1323000
+        },
+        "loss": {
+          "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+          "first_sequence": 0,
+          "last_sequence": 0,
+          "unadmitted_events": 0,
+          "expired_events": 0,
+          "capacity_compactions": 0,
+          "evicted_occurrences": 0,
+          "unknown_older_history": false
+        },
+        "executions": [
+          {
+            "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+            "last_durable_sequence": 13,
+            "unknown_tail": false,
+            "clean": false,
+            "reported": true,
+            "loss": {
+              "instance": "",
+              "first_sequence": 0,
+              "last_sequence": 0,
+              "unadmitted_events": 0,
+              "expired_events": 0,
+              "capacity_compactions": 0,
+              "evicted_occurrences": 0,
+              "unknown_older_history": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seconds": 31.017,
+    "kind": "process_started",
+    "name": "fault-independent",
+    "pid": 17026
+  },
+  {
+    "seconds": 31.019,
+    "kind": "process_started",
+    "name": "fault-hls",
+    "pid": 17531
+  },
+  {
+    "seconds": 31.019,
+    "kind": "icecast_a_stop"
+  },
+  {
+    "seconds": 33.579,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487029111.6cf31fb586d917f242970d3b1098f0e4.15",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:250",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 1457407,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487029111
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:250",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 1457407,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487029111
+      },
+      "song_id": "1-6",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 6"
+    }
+  },
+  {
+    "seconds": 33.718,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487023410.6cf31fb586d917f242970d3b1098f0e4.12",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:249",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 1206037,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487023410
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:249",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 1470636,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487029309
+      },
+      "song_id": "1-5",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 5"
+    }
+  },
+  {
+    "seconds": 34.736,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487030267.e2887aec3cb3ed758e996cb2155e0289.15",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:7",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 1508221,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487030267
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:7",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 1508221,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487030267
+      },
+      "song_id": "2-7",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 7"
+    }
+  },
+  {
+    "seconds": 34.875,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487024567.e2887aec3cb3ed758e996cb2155e0289.12",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:6",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 1256851,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487024567
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:6",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 1521450,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487030466
+      },
+      "song_id": "2-6",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 6"
+    }
+  },
+  {
+    "seconds": 35.534,
+    "kind": "process_started",
+    "name": "icecast-a-restarted",
+    "pid": 20715
+  },
+  {
+    "seconds": 36.258,
+    "kind": "process_started",
+    "name": "recovered-mp3",
+    "pid": 22215
+  },
+  {
+    "seconds": 39.178,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487034809.6cf31fb586d917f242970d3b1098f0e4.17",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:251",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 1708777,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487034809
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:251",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 1708777,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487034809
+      },
+      "song_id": "1-7",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 7"
+    }
+  },
+  {
+    "seconds": 39.457,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487029111.6cf31fb586d917f242970d3b1098f0e4.15",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:250",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 1457407,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487029111
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:250",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 1722006,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487035009
+      },
+      "song_id": "1-6",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 6"
+    }
+  },
+  {
+    "seconds": 40.335,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487035966.e2887aec3cb3ed758e996cb2155e0289.17",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:8",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 1759591,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487035966
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:8",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 1759591,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487035966
+      },
+      "song_id": "2-8",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 8"
+    }
+  },
+  {
+    "seconds": 40.438,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "reporting": {
+        "version": 2,
+        "original": {
+          "event_id": "v1.1796487034809.6cf31fb586d917f242970d3b1098f0e4.17",
+          "instance": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4",
+          "payload": {
+            "station_id": 1,
+            "evidence": {
+              "event_id": "v1.1796487034809.6cf31fb586d917f242970d3b1098f0e4.17",
+              "playback": {
+                "version": 2,
+                "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:251",
+                "kind": "started",
+                "source": "autodj",
+                "sample_rate": 44100,
+                "output_frame": 1708777,
+                "position_frames": 1,
+                "duration_frames": 264600,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796487034809
+              }
+            },
+            "playback": {
+              "version": 2,
+              "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:251",
+              "kind": "started",
+              "source": "autodj",
+              "sample_rate": 44100,
+              "output_frame": 1708777,
+              "position_frames": 1,
+              "duration_frames": 264600,
+              "cue_in_frames": 0,
+              "observed_at_ms": 1796487034809
+            },
+            "song_id": "1-7",
+            "media_id": "1",
+            "artist": "Fixture",
+            "title": "Station 1 Track 7"
+          }
+        },
+        "terminated": false,
+        "start": null,
+        "checkpoint": {
+          "source_active": true,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:251",
+          "position_frames": 57330,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487036011,
+          "output_frame": 1766106
+        },
+        "loss": {
+          "instance": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4",
+          "first_sequence": 0,
+          "last_sequence": 0,
+          "unadmitted_events": 0,
+          "expired_events": 0,
+          "capacity_compactions": 0,
+          "evicted_occurrences": 0,
+          "unknown_older_history": false
+        },
+        "executions": [
+          {
+            "instance": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4",
+            "last_durable_sequence": 18,
+            "unknown_tail": false,
+            "clean": false,
+            "reported": true,
+            "loss": {
+              "instance": "",
+              "first_sequence": 0,
+              "last_sequence": 0,
+              "unadmitted_events": 0,
+              "expired_events": 0,
+              "capacity_compactions": 0,
+              "evicted_occurrences": 0,
+              "unknown_older_history": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seconds": 40.475,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "reporting": {
+        "version": 2,
+        "original": {
+          "event_id": "v1.1796487030267.e2887aec3cb3ed758e996cb2155e0289.15",
+          "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+          "payload": {
+            "station_id": 2,
+            "evidence": {
+              "event_id": "v1.1796487030267.e2887aec3cb3ed758e996cb2155e0289.15",
+              "playback": {
+                "version": 2,
+                "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:7",
+                "kind": "started",
+                "source": "autodj",
+                "sample_rate": 44100,
+                "output_frame": 1508221,
+                "position_frames": 1,
+                "duration_frames": 264600,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796487030267
+              }
+            },
+            "playback": {
+              "version": 2,
+              "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:7",
+              "kind": "started",
+              "source": "autodj",
+              "sample_rate": 44100,
+              "output_frame": 1508221,
+              "position_frames": 1,
+              "duration_frames": 264600,
+              "cue_in_frames": 0,
+              "observed_at_ms": 1796487030267
+            },
+            "song_id": "2-7",
+            "media_id": "2",
+            "artist": "Fixture",
+            "title": "Station 2 Track 7"
+          }
+        },
+        "terminated": false,
+        "start": null,
+        "checkpoint": {
+          "source_active": true,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:7",
+          "position_frames": 260191,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487036068,
+          "output_frame": 1768411
+        },
+        "loss": {
+          "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+          "first_sequence": 0,
+          "last_sequence": 0,
+          "unadmitted_events": 0,
+          "expired_events": 0,
+          "capacity_compactions": 0,
+          "evicted_occurrences": 0,
+          "unknown_older_history": false
+        },
+        "executions": [
+          {
+            "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+            "last_durable_sequence": 17,
+            "unknown_tail": false,
+            "clean": false,
+            "reported": true,
+            "loss": {
+              "instance": "",
+              "first_sequence": 0,
+              "last_sequence": 0,
+              "unadmitted_events": 0,
+              "expired_events": 0,
+              "capacity_compactions": 0,
+              "evicted_occurrences": 0,
+              "unknown_older_history": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seconds": 40.614,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487030267.e2887aec3cb3ed758e996cb2155e0289.15",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:7",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 1508221,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487030267
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:7",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 1772820,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487036166
+      },
+      "song_id": "2-7",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 7"
+    }
+  },
+  {
+    "seconds": 44.918,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487040509.6cf31fb586d917f242970d3b1098f0e4.20",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:252",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 1960147,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487040509
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:252",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 1960147,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487040509
+      },
+      "song_id": "1-8",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 8"
+    }
+  },
+  {
+    "seconds": 45.058,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487034809.6cf31fb586d917f242970d3b1098f0e4.17",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:251",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 1708777,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487034809
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:251",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 1973376,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487040709
+      },
+      "song_id": "1-7",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 7"
+    }
+  },
+  {
+    "seconds": 45.552,
+    "kind": "process_started",
+    "name": "hls-fault-mp3",
+    "pid": 34745
+  },
+  {
+    "seconds": 45.553,
+    "kind": "hls_storage_fault"
+  },
+  {
+    "seconds": 46.075,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487041666.e2887aec3cb3ed758e996cb2155e0289.20",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:9",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 2010961,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487041666
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:9",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 2010961,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487041666
+      },
+      "song_id": "2-9",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 9"
+    }
+  },
+  {
+    "seconds": 46.336,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487035966.e2887aec3cb3ed758e996cb2155e0289.17",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:8",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 1759591,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487035966
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:8",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 2024190,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487041867
+      },
+      "song_id": "2-8",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 8"
+    }
+  },
+  {
+    "seconds": 50.379,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "reporting": {
+        "version": 2,
+        "original": {
+          "event_id": "v1.1796487040509.6cf31fb586d917f242970d3b1098f0e4.20",
+          "instance": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4",
+          "payload": {
+            "station_id": 1,
+            "evidence": {
+              "event_id": "v1.1796487040509.6cf31fb586d917f242970d3b1098f0e4.20",
+              "playback": {
+                "version": 2,
+                "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:252",
+                "kind": "started",
+                "source": "autodj",
+                "sample_rate": 44100,
+                "output_frame": 1960147,
+                "position_frames": 1,
+                "duration_frames": 264600,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796487040509
+              }
+            },
+            "playback": {
+              "version": 2,
+              "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:252",
+              "kind": "started",
+              "source": "autodj",
+              "sample_rate": 44100,
+              "output_frame": 1960147,
+              "position_frames": 1,
+              "duration_frames": 264600,
+              "cue_in_frames": 0,
+              "observed_at_ms": 1796487040509
+            },
+            "song_id": "1-8",
+            "media_id": "1",
+            "artist": "Fixture",
+            "title": "Station 1 Track 8"
+          }
+        },
+        "terminated": false,
+        "start": null,
+        "checkpoint": {
+          "source_active": true,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:252",
+          "position_frames": 202860,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487045011,
+          "output_frame": 2163006
+        },
+        "loss": {
+          "instance": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4",
+          "first_sequence": 0,
+          "last_sequence": 0,
+          "unadmitted_events": 0,
+          "expired_events": 0,
+          "capacity_compactions": 0,
+          "evicted_occurrences": 0,
+          "unknown_older_history": false
+        },
+        "executions": [
+          {
+            "instance": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4",
+            "last_durable_sequence": 21,
+            "unknown_tail": false,
+            "clean": false,
+            "reported": true,
+            "loss": {
+              "instance": "",
+              "first_sequence": 0,
+              "last_sequence": 0,
+              "unadmitted_events": 0,
+              "expired_events": 0,
+              "capacity_compactions": 0,
+              "evicted_occurrences": 0,
+              "unknown_older_history": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seconds": 50.396,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "reporting": {
+        "version": 2,
+        "original": {
+          "event_id": "v1.1796487041666.e2887aec3cb3ed758e996cb2155e0289.20",
+          "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+          "payload": {
+            "station_id": 2,
+            "evidence": {
+              "event_id": "v1.1796487041666.e2887aec3cb3ed758e996cb2155e0289.20",
+              "playback": {
+                "version": 2,
+                "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:9",
+                "kind": "started",
+                "source": "autodj",
+                "sample_rate": 44100,
+                "output_frame": 2010961,
+                "position_frames": 1,
+                "duration_frames": 264600,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796487041666
+              }
+            },
+            "playback": {
+              "version": 2,
+              "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:9",
+              "kind": "started",
+              "source": "autodj",
+              "sample_rate": 44100,
+              "output_frame": 2010961,
+              "position_frames": 1,
+              "duration_frames": 264600,
+              "cue_in_frames": 0,
+              "observed_at_ms": 1796487041666
+            },
+            "song_id": "2-9",
+            "media_id": "2",
+            "artist": "Fixture",
+            "title": "Station 2 Track 9"
+          }
+        },
+        "terminated": false,
+        "start": null,
+        "checkpoint": {
+          "source_active": true,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:9",
+          "position_frames": 154350,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487045067,
+          "output_frame": 2165310
+        },
+        "loss": {
+          "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+          "first_sequence": 0,
+          "last_sequence": 0,
+          "unadmitted_events": 0,
+          "expired_events": 0,
+          "capacity_compactions": 0,
+          "evicted_occurrences": 0,
+          "unknown_older_history": false
+        },
+        "executions": [
+          {
+            "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+            "last_durable_sequence": 21,
+            "unknown_tail": false,
+            "clean": false,
+            "reported": true,
+            "loss": {
+              "instance": "",
+              "first_sequence": 0,
+              "last_sequence": 0,
+              "unadmitted_events": 0,
+              "expired_events": 0,
+              "capacity_compactions": 0,
+              "evicted_occurrences": 0,
+              "unknown_older_history": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seconds": 50.658,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487046209.6cf31fb586d917f242970d3b1098f0e4.23",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:253",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 2211517,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487046209
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:253",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 2211517,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487046209
+      },
+      "song_id": "1-9",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 9"
+    }
+  },
+  {
+    "seconds": 50.798,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487040509.6cf31fb586d917f242970d3b1098f0e4.20",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:252",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 1960147,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487040509
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:252",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 2224746,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487046410
+      },
+      "song_id": "1-8",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 8"
+    }
+  },
+  {
+    "seconds": 51.553,
+    "kind": "hls_storage_restored"
+  },
+  {
+    "seconds": 51.796,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487047367.e2887aec3cb3ed758e996cb2155e0289.23",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:10",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 2262331,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487047367
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:10",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 2262331,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487047367
+      },
+      "song_id": "2-10",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 10"
+    }
+  },
+  {
+    "seconds": 51.936,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487041666.e2887aec3cb3ed758e996cb2155e0289.20",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:9",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 2010961,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487041666
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:9",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 2275560,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487047567
+      },
+      "song_id": "2-9",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 9"
+    }
+  },
+  {
+    "seconds": 52.755,
+    "kind": "process_started",
+    "name": "hls-recovered",
+    "pid": 42217
+  },
+  {
+    "seconds": 56.259,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487051910.6cf31fb586d917f242970d3b1098f0e4.25",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:254",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 2462887,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487051910
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:254",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 2462887,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487051910
+      },
+      "song_id": "1-10",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 10"
+    }
+  },
+  {
+    "seconds": 56.538,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487046209.6cf31fb586d917f242970d3b1098f0e4.23",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:253",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 2211517,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487046209
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:253",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 2476116,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487052110
+      },
+      "song_id": "1-9",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 9"
+    }
+  },
+  {
+    "seconds": 57.535,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487053067.e2887aec3cb3ed758e996cb2155e0289.25",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:11",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 2513701,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487053067
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:11",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 2513701,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487053067
+      },
+      "song_id": "2-11",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 11"
+    }
+  },
+  {
+    "seconds": 57.677,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487047367.e2887aec3cb3ed758e996cb2155e0289.23",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:10",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 2262331,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487047367
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:10",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 2526930,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487053268
+      },
+      "song_id": "2-10",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 10"
+    }
+  },
+  {
+    "seconds": 59.969,
+    "kind": "process_started",
+    "name": "encoder-stall-healthy",
+    "pid": 57363
+  },
+  {
+    "seconds": 59.969,
+    "kind": "process_started",
+    "name": "encoder-stall-same-station",
+    "pid": 58021
+  },
+  {
+    "seconds": 59.969,
+    "kind": "encoder_frozen",
+    "pid": 79346
+  },
+  {
+    "seconds": 60.459,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "reporting": {
+        "version": 2,
+        "original": {
+          "event_id": "v1.1796487051910.6cf31fb586d917f242970d3b1098f0e4.25",
+          "instance": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4",
+          "payload": {
+            "station_id": 1,
+            "evidence": {
+              "event_id": "v1.1796487051910.6cf31fb586d917f242970d3b1098f0e4.25",
+              "playback": {
+                "version": 2,
+                "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:254",
+                "kind": "started",
+                "source": "autodj",
+                "sample_rate": 44100,
+                "output_frame": 2462887,
+                "position_frames": 1,
+                "duration_frames": 264600,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796487051910
+              }
+            },
+            "playback": {
+              "version": 2,
+              "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:254",
+              "kind": "started",
+              "source": "autodj",
+              "sample_rate": 44100,
+              "output_frame": 2462887,
+              "position_frames": 1,
+              "duration_frames": 264600,
+              "cue_in_frames": 0,
+              "observed_at_ms": 1796487051910
+            },
+            "song_id": "1-10",
+            "media_id": "1",
+            "artist": "Fixture",
+            "title": "Station 1 Track 10"
+          }
+        },
+        "terminated": false,
+        "start": null,
+        "checkpoint": {
+          "source_active": true,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:254",
+          "position_frames": 185220,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487056010,
+          "output_frame": 2648106
+        },
+        "loss": {
+          "instance": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4",
+          "first_sequence": 0,
+          "last_sequence": 0,
+          "unadmitted_events": 0,
+          "expired_events": 0,
+          "capacity_compactions": 0,
+          "evicted_occurrences": 0,
+          "unknown_older_history": false
+        },
+        "executions": [
+          {
+            "instance": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4",
+            "last_durable_sequence": 26,
+            "unknown_tail": false,
+            "clean": false,
+            "reported": true,
+            "loss": {
+              "instance": "",
+              "first_sequence": 0,
+              "last_sequence": 0,
+              "unadmitted_events": 0,
+              "expired_events": 0,
+              "capacity_compactions": 0,
+              "evicted_occurrences": 0,
+              "unknown_older_history": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seconds": 60.477,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "reporting": {
+        "version": 2,
+        "original": {
+          "event_id": "v1.1796487053067.e2887aec3cb3ed758e996cb2155e0289.25",
+          "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+          "payload": {
+            "station_id": 2,
+            "evidence": {
+              "event_id": "v1.1796487053067.e2887aec3cb3ed758e996cb2155e0289.25",
+              "playback": {
+                "version": 2,
+                "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:11",
+                "kind": "started",
+                "source": "autodj",
+                "sample_rate": 44100,
+                "output_frame": 2513701,
+                "position_frames": 1,
+                "duration_frames": 264600,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796487053067
+              }
+            },
+            "playback": {
+              "version": 2,
+              "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:11",
+              "kind": "started",
+              "source": "autodj",
+              "sample_rate": 44100,
+              "output_frame": 2513701,
+              "position_frames": 1,
+              "duration_frames": 264600,
+              "cue_in_frames": 0,
+              "observed_at_ms": 1796487053067
+            },
+            "song_id": "2-11",
+            "media_id": "2",
+            "artist": "Fixture",
+            "title": "Station 2 Track 11"
+          }
+        },
+        "terminated": false,
+        "start": null,
+        "checkpoint": {
+          "source_active": true,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:11",
+          "position_frames": 92610,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487055067,
+          "output_frame": 2606310
+        },
+        "loss": {
+          "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+          "first_sequence": 0,
+          "last_sequence": 0,
+          "unadmitted_events": 0,
+          "expired_events": 0,
+          "capacity_compactions": 0,
+          "evicted_occurrences": 0,
+          "unknown_older_history": false
+        },
+        "executions": [
+          {
+            "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+            "last_durable_sequence": 26,
+            "unknown_tail": false,
+            "clean": false,
+            "reported": true,
+            "loss": {
+              "instance": "",
+              "first_sequence": 0,
+              "last_sequence": 0,
+              "unadmitted_events": 0,
+              "expired_events": 0,
+              "capacity_compactions": 0,
+              "evicted_occurrences": 0,
+              "unknown_older_history": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seconds": 61.999,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487057610.6cf31fb586d917f242970d3b1098f0e4.28",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:255",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 2714257,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487057610
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:255",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 2714257,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487057610
+      },
+      "song_id": "1-11",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 11"
+    }
+  },
+  {
+    "seconds": 62.279,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487051910.6cf31fb586d917f242970d3b1098f0e4.25",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:254",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 2462887,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487051910
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:254",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 2727486,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487057810
+      },
+      "song_id": "1-10",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 10"
+    }
+  },
+  {
+    "seconds": 63.136,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487058767.e2887aec3cb3ed758e996cb2155e0289.28",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:12",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 2765071,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487058767
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:12",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 2765071,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487058767
+      },
+      "song_id": "2-12",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 12"
+    }
+  },
+  {
+    "seconds": 63.416,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487053067.e2887aec3cb3ed758e996cb2155e0289.25",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:11",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 2513701,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487053067
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:11",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 2778300,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487058967
+      },
+      "song_id": "2-11",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 11"
+    }
+  },
+  {
+    "seconds": 66.059,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487057610.6cf31fb586d917f242970d3b1098f0e4.28",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:255",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 2714257,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487057610
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:255",
+        "kind": "metadata",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 2899476,
+        "position_frames": 185220,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487061710
+      },
+      "song_id": "1-11",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "During encoder stall"
+    }
+  },
+  {
+    "seconds": 66.071,
+    "kind": "encoder_resumed",
+    "pid": 79346
+  },
+  {
+    "seconds": 67.739,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487063310.6cf31fb586d917f242970d3b1098f0e4.31",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:256",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 2965627,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487063310
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:256",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 2965627,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487063310
+      },
+      "song_id": "1-12",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 12"
+    }
+  },
+  {
+    "seconds": 67.879,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487057610.6cf31fb586d917f242970d3b1098f0e4.28",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:255",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 2714257,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487057610
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:255",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 2978856,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487063511
+      },
+      "song_id": "1-11",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "During encoder stall"
+    }
+  },
+  {
+    "seconds": 68.876,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487064467.e2887aec3cb3ed758e996cb2155e0289.30",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:13",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 3016441,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487064467
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:13",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 3016441,
+        "position_frames": 1,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487064467
+      },
+      "song_id": "2-13",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 13"
+    }
+  },
+  {
+    "seconds": 69.136,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487058767.e2887aec3cb3ed758e996cb2155e0289.28",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:12",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 2765071,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487058767
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:12",
+        "kind": "completed",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 3029670,
+        "position_frames": 264600,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487064668
+      },
+      "song_id": "2-12",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 12"
+    }
+  },
+  {
+    "seconds": 70.397,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "reporting": {
+        "version": 2,
+        "original": {
+          "event_id": "v1.1796487064467.e2887aec3cb3ed758e996cb2155e0289.30",
+          "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+          "payload": {
+            "station_id": 2,
+            "evidence": {
+              "event_id": "v1.1796487064467.e2887aec3cb3ed758e996cb2155e0289.30",
+              "playback": {
+                "version": 2,
+                "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:13",
+                "kind": "started",
+                "source": "autodj",
+                "sample_rate": 44100,
+                "output_frame": 3016441,
+                "position_frames": 1,
+                "duration_frames": 264600,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796487064467
+              }
+            },
+            "playback": {
+              "version": 2,
+              "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:13",
+              "kind": "started",
+              "source": "autodj",
+              "sample_rate": 44100,
+              "output_frame": 3016441,
+              "position_frames": 1,
+              "duration_frames": 264600,
+              "cue_in_frames": 0,
+              "observed_at_ms": 1796487064467
+            },
+            "song_id": "2-13",
+            "media_id": "2",
+            "artist": "Fixture",
+            "title": "Station 2 Track 13"
+          }
+        },
+        "terminated": false,
+        "start": null,
+        "checkpoint": {
+          "source_active": true,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:13",
+          "position_frames": 35280,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487065167,
+          "output_frame": 3051720
+        },
+        "loss": {
+          "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+          "first_sequence": 0,
+          "last_sequence": 0,
+          "unadmitted_events": 0,
+          "expired_events": 0,
+          "capacity_compactions": 0,
+          "evicted_occurrences": 0,
+          "unknown_older_history": false
+        },
+        "executions": [
+          {
+            "instance": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289",
+            "last_durable_sequence": 31,
+            "unknown_tail": false,
+            "clean": false,
+            "reported": true,
+            "loss": {
+              "instance": "",
+              "first_sequence": 0,
+              "last_sequence": 0,
+              "unadmitted_events": 0,
+              "expired_events": 0,
+              "capacity_compactions": 0,
+              "evicted_occurrences": 0,
+              "unknown_older_history": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seconds": 70.4,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "reporting": {
+        "version": 2,
+        "original": {
+          "event_id": "v1.1796487063310.6cf31fb586d917f242970d3b1098f0e4.31",
+          "instance": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4",
+          "payload": {
+            "station_id": 1,
+            "evidence": {
+              "event_id": "v1.1796487063310.6cf31fb586d917f242970d3b1098f0e4.31",
+              "playback": {
+                "version": 2,
+                "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:256",
+                "kind": "started",
+                "source": "autodj",
+                "sample_rate": 44100,
+                "output_frame": 2965627,
+                "position_frames": 1,
+                "duration_frames": 264600,
+                "cue_in_frames": 0,
+                "observed_at_ms": 1796487063310
+              }
+            },
+            "playback": {
+              "version": 2,
+              "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:256",
+              "kind": "started",
+              "source": "autodj",
+              "sample_rate": 44100,
+              "output_frame": 2965627,
+              "position_frames": 1,
+              "duration_frames": 264600,
+              "cue_in_frames": 0,
+              "observed_at_ms": 1796487063310
+            },
+            "song_id": "1-12",
+            "media_id": "1",
+            "artist": "Fixture",
+            "title": "Station 1 Track 12"
+          }
+        },
+        "terminated": false,
+        "start": null,
+        "checkpoint": {
+          "source_active": true,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:256",
+          "position_frames": 83790,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487065111,
+          "output_frame": 3049416
+        },
+        "loss": {
+          "instance": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4",
+          "first_sequence": 0,
+          "last_sequence": 0,
+          "unadmitted_events": 0,
+          "expired_events": 0,
+          "capacity_compactions": 0,
+          "evicted_occurrences": 0,
+          "unknown_older_history": false
+        },
+        "executions": [
+          {
+            "instance": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4",
+            "last_durable_sequence": 32,
+            "unknown_tail": false,
+            "clean": false,
+            "reported": true,
+            "loss": {
+              "instance": "",
+              "first_sequence": 0,
+              "last_sequence": 0,
+              "unadmitted_events": 0,
+              "expired_events": 0,
+              "capacity_compactions": 0,
+              "evicted_occurrences": 0,
+              "unknown_older_history": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seconds": 70.527,
+    "kind": "process_stopped",
+    "name": "encoder-stall-same-station",
+    "pid": 58021,
+    "returncode": 0
+  },
+  {
+    "seconds": 70.527,
+    "kind": "process_stopped",
+    "name": "encoder-stall-healthy",
+    "pid": 57363,
+    "returncode": 0
+  },
+  {
+    "seconds": 70.528,
+    "kind": "process_stopped",
+    "name": "hls-recovered",
+    "pid": 42217,
+    "returncode": 0
+  },
+  {
+    "seconds": 70.528,
+    "kind": "process_stopped",
+    "name": "hls-fault-mp3",
+    "pid": 34745,
+    "returncode": 0
+  },
+  {
+    "seconds": 70.528,
+    "kind": "process_stopped",
+    "name": "recovered-mp3",
+    "pid": 22215,
+    "returncode": 0
+  },
+  {
+    "seconds": 72.141,
+    "kind": "process_stopped",
+    "name": "icecast-a-restarted",
+    "pid": 20715,
+    "returncode": 0
+  },
+  {
+    "seconds": 72.141,
+    "kind": "process_stopped",
+    "name": "fault-hls",
+    "pid": 17531,
+    "returncode": 0
+  },
+  {
+    "seconds": 72.141,
+    "kind": "process_stopped",
+    "name": "fault-independent",
+    "pid": 17026,
+    "returncode": 0
+  },
+  {
+    "seconds": 72.141,
+    "kind": "process_stopped",
+    "name": "live-source",
+    "pid": 97950,
+    "returncode": 0
+  },
+  {
+    "seconds": 72.141,
+    "kind": "process_stopped",
+    "name": "listen-station2",
+    "pid": 85069,
+    "returncode": 0
+  },
+  {
+    "seconds": 72.141,
+    "kind": "process_stopped",
+    "name": "listen-hls",
+    "pid": 84365,
+    "returncode": 0
+  },
+  {
+    "seconds": 72.141,
+    "kind": "process_stopped",
+    "name": "listen-ogg",
+    "pid": 84005,
+    "returncode": 0
+  },
+  {
+    "seconds": 72.141,
+    "kind": "process_stopped",
+    "name": "listen-aac",
+    "pid": 83390,
+    "returncode": 0
+  },
+  {
+    "seconds": 72.141,
+    "kind": "process_stopped",
+    "name": "listen-mp3",
+    "pid": 82733,
+    "returncode": 0
+  },
+  {
+    "seconds": 72.216,
+    "kind": "callback",
+    "station": 2,
+    "action": "feedback",
+    "body": {
+      "station_id": 2,
+      "evidence": {
+        "event_id": "v1.1796487064467.e2887aec3cb3ed758e996cb2155e0289.30",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:13",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 3016441,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487064467
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995965.e2887aec3cb3ed758e996cb2155e0289:13",
+        "kind": "interrupted",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 3170790,
+        "position_frames": 154350,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487067868
+      },
+      "song_id": "2-13",
+      "media_id": "2",
+      "artist": "Fixture",
+      "title": "Station 2 Track 13"
+    }
+  },
+  {
+    "seconds": 73.104,
+    "kind": "process_stopped",
+    "name": "engine-2",
+    "pid": 80194,
+    "returncode": 0
+  },
+  {
+    "seconds": 73.198,
+    "kind": "callback",
+    "station": 1,
+    "action": "feedback",
+    "body": {
+      "station_id": 1,
+      "evidence": {
+        "event_id": "v1.1796487063310.6cf31fb586d917f242970d3b1098f0e4.31",
+        "playback": {
+          "version": 2,
+          "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:256",
+          "kind": "started",
+          "source": "autodj",
+          "sample_rate": 44100,
+          "output_frame": 2965627,
+          "position_frames": 1,
+          "duration_frames": 264600,
+          "cue_in_frames": 0,
+          "observed_at_ms": 1796487063310
+        }
+      },
+      "playback": {
+        "version": 2,
+        "occurrence_id": "v1.1796486995960.6cf31fb586d917f242970d3b1098f0e4:256",
+        "kind": "interrupted",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 3212586,
+        "position_frames": 246960,
+        "duration_frames": 264600,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796487068810
+      },
+      "song_id": "1-12",
+      "media_id": "1",
+      "artist": "Fixture",
+      "title": "Station 1 Track 12"
+    }
+  },
+  {
+    "seconds": 74.017,
+    "kind": "process_stopped",
+    "name": "engine-1",
+    "pid": 78476,
+    "returncode": 0
+  },
+  {
+    "seconds": 74.63,
+    "kind": "process_stopped",
+    "name": "icecast-b",
+    "pid": 77702,
+    "returncode": 0
+  },
+  {
+    "seconds": 74.63,
+    "kind": "process_stopped",
+    "name": "icecast-a",
+    "pid": 77577,
+    "returncode": 0
+  }
+]

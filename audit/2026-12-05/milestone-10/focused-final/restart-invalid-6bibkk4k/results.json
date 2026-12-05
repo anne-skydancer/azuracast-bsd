@@ -1,0 +1,63 @@
+{
+  "before": {
+    "desired": "running",
+    "phase": "alive",
+    "processes": [
+      {
+        "pid": 50650,
+        "ppid": 1,
+        "uid": 1001,
+        "jail": 0,
+        "group": 50650,
+        "session": 50650,
+        "started": "Sat Dec  5 15:44:34 2026",
+        "state": "SsJ",
+        "name": "daemon"
+      },
+      {
+        "pid": 50749,
+        "ppid": 50650,
+        "uid": 1001,
+        "jail": 0,
+        "group": 50650,
+        "session": 50650,
+        "started": "Sat Dec  5 15:44:34 2026",
+        "state": "SJ",
+        "name": "sh"
+      },
+      {
+        "pid": 51719,
+        "ppid": 50749,
+        "uid": 1001,
+        "jail": 0,
+        "group": 50650,
+        "session": 50650,
+        "started": "Sat Dec  5 15:44:34 2026",
+        "state": "SJ",
+        "name": "php"
+      }
+    ],
+    "owner_pid": 50650,
+    "child_pid": 50749,
+    "attempts": 0,
+    "normal_cycles": 0,
+    "resume": false,
+    "generation": "f950003f77f91dfd2369ed5152402571b34fb4bfb3ec8d788bee1b886d8c7e06",
+    "ready": null,
+    "observation_complete": true
+  },
+  "after": {
+    "desired": "stopped",
+    "phase": "stopped",
+    "processes": [],
+    "owner_pid": null,
+    "child_pid": null,
+    "attempts": 1,
+    "normal_cycles": 0,
+    "resume": true,
+    "generation": "f950003f77f91dfd2369ed5152402571b34fb4bfb3ec8d788bee1b886d8c7e06",
+    "ready": null,
+    "observation_complete": true
+  },
+  "functioning_generation_preserved": false
+}

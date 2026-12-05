@@ -1,0 +1,86 @@
+{
+  "before": {
+    "desired": "running",
+    "phase": "alive",
+    "processes": [
+      {
+        "pid": 74312,
+        "ppid": 1,
+        "uid": 1001,
+        "jail": 0,
+        "group": 74312,
+        "session": 74312,
+        "started": "Sat Dec  5 16:07:47 2026",
+        "state": "SsJ",
+        "name": "daemon"
+      },
+      {
+        "pid": 74781,
+        "ppid": 74312,
+        "uid": 1001,
+        "jail": 0,
+        "group": 74312,
+        "session": 74312,
+        "started": "Sat Dec  5 16:07:47 2026",
+        "state": "SJ",
+        "name": "sh"
+      },
+      {
+        "pid": 75413,
+        "ppid": 74781,
+        "uid": 1001,
+        "jail": 0,
+        "group": 74312,
+        "session": 74312,
+        "started": "Sat Dec  5 16:07:47 2026",
+        "state": "SJ",
+        "name": "php"
+      }
+    ],
+    "owner_pid": 74312,
+    "child_pid": 74781,
+    "attempts": 0,
+    "normal_cycles": 0,
+    "resume": false,
+    "generation": "08ee262bfd6678972a4b3eb97c485fec9470cfbbadeba755811c156c559f6061",
+    "ready": null,
+    "observation_complete": true
+  },
+  "after": {
+    "desired": "running",
+    "phase": "alive",
+    "processes": [
+      {
+        "pid": 74312,
+        "ppid": 1,
+        "uid": 1001,
+        "jail": 0,
+        "group": 74312,
+        "session": 74312,
+        "started": "Sat Dec  5 16:07:47 2026",
+        "state": "SsJ",
+        "name": "daemon"
+      },
+      {
+        "pid": 74781,
+        "ppid": 74312,
+        "uid": 1001,
+        "jail": 0,
+        "group": 74312,
+        "session": 74312,
+        "started": "Sat Dec  5 16:07:47 2026",
+        "state": "SCJ",
+        "name": "sleep"
+      }
+    ],
+    "owner_pid": 74312,
+    "child_pid": 74781,
+    "attempts": 0,
+    "normal_cycles": 0,
+    "resume": false,
+    "generation": "08ee262bfd6678972a4b3eb97c485fec9470cfbbadeba755811c156c559f6061",
+    "ready": null,
+    "observation_complete": true
+  },
+  "functioning_generation_preserved": true
+}

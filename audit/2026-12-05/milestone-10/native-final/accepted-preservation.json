@@ -1,0 +1,29 @@
+{
+  "base": "38cd7f1fc66a432bba382c69aade89dc1cb9b9b3",
+  "revision": "c93b363e819e7abb90f0af102906eb73bdbb1d8a",
+  "protected_paths": [
+    "engine",
+    "tests/ApplicationLifecycle",
+    "tests/AudioTiming",
+    "tests/DurableFeedback",
+    "tests/NativeStorage",
+    "tests/SecurityParity",
+    "Cargo.lock",
+    "package.json",
+    "package-lock.json",
+    "tests/Application",
+    "tests/ApplicationBroadcast",
+    "tests/ApplicationWorkflows",
+    "tests/Functional",
+    "tests/Unit",
+    "tests/Storage",
+    "audit/2026-12-03",
+    "audit/2026-12-04",
+    "audit/2026-12-05/milestone-6",
+    "audit/2026-12-05/milestone-7",
+    "audit/2026-12-05/milestone-8",
+    "audit/2026-12-05/milestone-9"
+  ],
+  "diff": "",
+  "composer_all_package_versions_sources_and_dist_identical": true
+}

@@ -1,0 +1,71 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-f2ta_jqw
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000100
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000400
+PASS upgrade from accepted 5A schema preserves existing user
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+ [OK] Database is already up to date!
+SCHEDULER QUEUE 18
+MATRIX 58 checks, 0 mismatches
+
+PASS targeted concurrent HTTP claims, feedback replay/conflict and station ownership
+Traceback (most recent call last):
+  File "/repos/azuracast-bsd/tests/NativeLifecycle/comparison.py", line 15, in <module>
+    script=Path(__file__).resolve().parents[1]/'NativeStorage/regressions.py';sys.argv=[str(script),*sys.argv[1:]];runpy.run_path(str(script),run_name='__main__')
+                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/repos/azuracast-bsd/tests/NativeStorage/regressions.py", line 37, in <module>
+    exec(compile(adapted(script),str(script),'exec'),{'__file__':str(script),'__name__':'__main__'})
+  File "/repos/azuracast-bsd/tests/AudioTiming/regressions.py", line 37, in <module>
+    sys.path.insert(0,str(script.parent));sys.argv=[str(script),*args];runpy.run_path(str(script),run_name='__main__')
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/run_application_control.py", line 18, in <module>
+    exec(compile(script,str(directory/'run.py'),'exec'),{'__file__':str(directory/'run.py'),'__name__':'__main__'})
+  File "/repos/azuracast-bsd/tests/ApplicationWorkflows/run.py", line 131, in <module>
+    qualify(root, cache, run, env, vendor,args.diagnostics_only)
+  File "/repos/azuracast-bsd/tests/ApplicationWorkflows/broadcast.py", line 145, in qualify
+    # Starting the actual station adapter uses the generated command under Supervisor.
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/ApplicationWorkflows/workflows.py", line 36, in exercise
+    pair,waiting=overlap(f'SELECT id FROM station WHERE id={probe["station_id"]} FOR UPDATE',[lambda:request(uri(probe,target),{}),lambda:request(uri(probe,target),{})])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/ApplicationWorkflows/workflows.py", line 27, in overlap
+    results=[x.result() for x in futures]
+             ^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/ApplicationWorkflows/workflows.py", line 36, in <lambda>
+    pair,waiting=overlap(f'SELECT id FROM station WHERE id={probe["station_id"]} FOR UPDATE',[lambda:request(uri(probe,target),{}),lambda:request(uri(probe,target),{})])
+                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/ApplicationWorkflows/broadcast.py", line 27, in request
+    except urllib.error.HTTPError as res:return res.code,json.loads(res.read())
+                                                         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/AudioTiming/regressions.py", line 9, in diagnostic_loads
+    try:return loads(value,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

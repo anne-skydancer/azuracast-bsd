@@ -1,0 +1,22 @@
+{
+    "shutdown_admission_fence_prevents_new_owner": {
+        "passed": true,
+        "detail": null
+    },
+    "application_shutdown_retains_resume_intent": {
+        "passed": true,
+        "detail": null
+    },
+    "intentional_stop_clears_resume_intent": {
+        "passed": true,
+        "detail": null
+    },
+    "stale_startup_rollback_cannot_stop_new_generation": {
+        "passed": true,
+        "detail": null
+    },
+    "unrequested_station_remains_stopped": {
+        "passed": true,
+        "detail": null
+    }
+}

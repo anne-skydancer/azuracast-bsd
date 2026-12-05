@@ -1,0 +1,120 @@
+{
+  "source_revision": "c93b363e819e7abb90f0af102906eb73bdbb1d8a",
+  "source_unchanged_during_run": true,
+  "native_checks": 57,
+  "all_passed": true,
+  "run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-hsa_era0",
+  "operations": [
+    {
+      "operation": "start",
+      "components": [],
+      "exit": 0,
+      "seconds": 0.6614991640090011,
+      "time": 1796487607.006944
+    },
+    {
+      "operation": "start",
+      "components": [],
+      "exit": 0,
+      "seconds": 0.554288144048769,
+      "time": 1796487608.0435007
+    },
+    {
+      "operation": "start",
+      "components": [
+        "--station",
+        "4"
+      ],
+      "exit": 0,
+      "seconds": 0.18310761399334297,
+      "time": 1796487616.4198391
+    },
+    {
+      "operation": "start",
+      "components": [],
+      "exit": 0,
+      "seconds": 0.5016064330120571,
+      "time": 1796487634.1279485
+    },
+    {
+      "operation": "schedule",
+      "components": [],
+      "exit": 0,
+      "seconds": 0.051283876004163176,
+      "time": 1796487654.358838
+    },
+    {
+      "operation": "stop",
+      "components": [],
+      "exit": 0,
+      "seconds": 4.341227357042953,
+      "time": 1796487655.9632072
+    },
+    {
+      "operation": "stop",
+      "components": [],
+      "exit": 0,
+      "seconds": 0.08351324201794341,
+      "time": 1796487660.3052335
+    },
+    {
+      "operation": "start",
+      "components": [],
+      "exit": 0,
+      "seconds": 0.7526247669593431,
+      "time": 1796487660.431144
+    },
+    {
+      "operation": "stop",
+      "components": [],
+      "exit": 0,
+      "seconds": 4.469870828033891,
+      "time": 1796487691.2299953
+    },
+    {
+      "operation": "stop",
+      "components": [],
+      "exit": 0,
+      "seconds": 0.08403930999338627,
+      "time": 1796487697.4895823
+    }
+  ],
+  "resource_snapshots": [
+    {
+      "label": "both_stations_decode_mp3_ogg_aac_aac_hls",
+      "managed_processes": 31,
+      "observed_processes": 31,
+      "rss_kib_sum": 1016624,
+      "numeric_fd_sum": 286
+    },
+    {
+      "label": "existing_stations_continue_through_dynamic_deletion",
+      "managed_processes": 31,
+      "observed_processes": 31,
+      "rss_kib_sum": 1046540,
+      "numeric_fd_sum": 280
+    },
+    {
+      "label": "station_a_audible_after_crash",
+      "managed_processes": 31,
+      "observed_processes": 31,
+      "rss_kib_sum": 1043656,
+      "numeric_fd_sum": 286
+    },
+    {
+      "label": "real_background_workers_running",
+      "managed_processes": 31,
+      "observed_processes": 31,
+      "rss_kib_sum": 1045672,
+      "numeric_fd_sum": 291
+    }
+  ],
+  "cleanup": {
+    "surviving_known_native_members": [],
+    "surviving_native_launch_markers": [],
+    "supervisor_processes": [],
+    "unavailable_environment_vectors": 2,
+    "scope": "Same-UID metadata and private launch associations only. Unrelated processes were neither signalled nor classified as application residue."
+  },
+  "claims": "Focused lifecycle observations only; no endurance, acoustic continuity through deliberate engine termination, physical NFS outage or kernel-stall recovery claim."
+}

@@ -1,0 +1,39 @@
+{
+  "start": {
+    "exit": 1,
+    "seconds": 10.260213747969829,
+    "stderr": "azuractl: Owned listener/application readiness failed; new components are being rolled back.\n"
+  },
+  "status": {
+    "admission_open": true,
+    "components": {
+      "nginx": {
+        "desired": "stopped",
+        "phase": "stopped",
+        "processes": [],
+        "owner_pid": null,
+        "child_pid": null,
+        "attempts": 3,
+        "normal_cycles": 0,
+        "resume": false,
+        "generation": "5c46ef7467b4fdf3b76dcafa88892ccd789403ce56800574d5419afe6ddb599a",
+        "ready": null,
+        "observation_complete": true
+      },
+      "php_fpm": {
+        "desired": "stopped",
+        "phase": "stopped",
+        "processes": [],
+        "owner_pid": null,
+        "child_pid": null,
+        "attempts": 1,
+        "normal_cycles": 0,
+        "resume": false,
+        "generation": "01a777d3aaaa64bec6fc504c200d1194b614828573fad816084d05352e7e6894",
+        "ready": null,
+        "observation_complete": true
+      }
+    }
+  },
+  "final_stop_exit": 0
+}

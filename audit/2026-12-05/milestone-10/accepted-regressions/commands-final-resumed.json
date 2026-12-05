@@ -1,0 +1,105 @@
+[
+  {
+    "name": "5c",
+    "command": [
+      "python3.12",
+      "tests/NativeLifecycle/comparison.py",
+      "5c",
+      "--timeline-contract",
+      "--order",
+      "sequential"
+    ],
+    "exit": 0,
+    "seconds": 112.0305105149746
+  },
+  {
+    "name": "readiness",
+    "command": [
+      "python3.12",
+      "tests/NativeLifecycle/comparison.py",
+      "readiness"
+    ],
+    "exit": 0,
+    "seconds": 7.9651301330304705
+  },
+  {
+    "name": "local_atomic",
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/repos/azuracast-bsd/tests/NativeStorage/local_atomic.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/accepted-regressions/local_atomic"
+    ],
+    "exit": 0,
+    "seconds": 0.031669834977947176
+  },
+  {
+    "name": "staging",
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/repos/azuracast-bsd/tests/NativeStorage/staging.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/accepted-regressions/staging"
+    ],
+    "exit": 0,
+    "seconds": 0.03159448102815077
+  },
+  {
+    "name": "catalogue",
+    "command": [
+      "python3.12",
+      "tests/NativeStorage/run.py",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+      "--engine",
+      "/home/anne/.cache/azuracast-qualification/application/milestone9/engine-target/release/azuracast-engine",
+      "--icecast",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast",
+      "--vendor",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+      "--checks",
+      "catalogue"
+    ],
+    "exit": 0,
+    "seconds": 13.265767449978739
+  },
+  {
+    "name": "feedback-protocol",
+    "command": [
+      "python3.12",
+      "tests/DurableFeedback/run.py",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+      "--engine",
+      "/home/anne/.cache/azuracast-qualification/application/milestone9/engine-target/release/azuracast-engine",
+      "--icecast",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast",
+      "--vendor",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+      "--checks",
+      "protocol"
+    ],
+    "exit": 0,
+    "seconds": 10.115341497992631
+  },
+  {
+    "name": "nested",
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/repos/azuracast-bsd/tests/NativeStorage/nested.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/storage-deps/autoload.json",
+      "/repos/azuracast-bsd"
+    ],
+    "exit": 0,
+    "seconds": 0.031698770995717496
+  },
+  {
+    "name": "storage",
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/repos/azuracast-bsd/tests/Storage/run.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/storage-deps/autoload.json",
+      "/repos/azuracast-bsd"
+    ],
+    "exit": 0,
+    "seconds": 0.015580089995637536
+  }
+]

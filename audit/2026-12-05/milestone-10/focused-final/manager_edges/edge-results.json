@@ -1,0 +1,95 @@
+{
+    "successful_worker_rotation_does_not_consume_crash_budget": {
+        "passed": true,
+        "detail": {
+            "desired": "running",
+            "phase": "alive",
+            "processes": [
+                {
+                    "pid": 44118,
+                    "ppid": 1,
+                    "uid": 1001,
+                    "jail": 0,
+                    "group": 44118,
+                    "session": 44118,
+                    "started": "Sat Dec  5 16:18:46 2026",
+                    "state": "SsJ",
+                    "name": "daemon"
+                },
+                {
+                    "pid": 44468,
+                    "ppid": 44118,
+                    "uid": 1001,
+                    "jail": 0,
+                    "group": 44118,
+                    "session": 44118,
+                    "started": "Sat Dec  5 16:18:46 2026",
+                    "state": "SJ",
+                    "name": "sh"
+                },
+                {
+                    "pid": 70379,
+                    "ppid": 44468,
+                    "uid": 1001,
+                    "jail": 0,
+                    "group": 44118,
+                    "session": 44118,
+                    "started": "Sat Dec  5 16:18:50 2026",
+                    "state": "SCJ",
+                    "name": "sleep"
+                }
+            ],
+            "owner_pid": 44118,
+            "child_pid": 44468,
+            "attempts": 1,
+            "normal_cycles": 4,
+            "resume": false,
+            "generation": "5fbc459eddc54987f71a8eacb2a474a60f6f1dd690bf689266ae9f4ff010b00e",
+            "ready": null,
+            "observation_complete": true
+        }
+    },
+    "normal_worker_owner_remains_single_generation": {
+        "passed": true,
+        "detail": null
+    },
+    "paused_fixture_admitted": {
+        "passed": true,
+        "detail": null
+    },
+    "bounded_escalation_cleans_unresponsive_owned_child": {
+        "passed": true,
+        "detail": {
+            "seconds": 0.258641434,
+            "scope": "SIGSTOP userspace fixture, not stalled kernel\/NFS I\/O"
+        }
+    },
+    "orphan_fixture_admitted": {
+        "passed": true,
+        "detail": null
+    },
+    "lost_owner_does_not_hide_surviving_child": {
+        "passed": true,
+        "detail": null
+    },
+    "orphan_fences_overlapping_replacement": {
+        "passed": true,
+        "detail": null
+    },
+    "pid_reuse_fixture_admitted": {
+        "passed": true,
+        "detail": null
+    },
+    "foreign_pid_is_not_treated_as_service_owner": {
+        "passed": true,
+        "detail": null
+    },
+    "foreign_pid_is_never_signalled": {
+        "passed": true,
+        "detail": null
+    },
+    "symlinked_runtime_cannot_redirect_lifecycle_mutations": {
+        "passed": true,
+        "detail": null
+    }
+}
