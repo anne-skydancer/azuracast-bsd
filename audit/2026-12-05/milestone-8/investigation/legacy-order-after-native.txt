@@ -1,0 +1,8 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-0_vygwp2
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000300
+
+CAUSAL COMPLETION PRESERVED True

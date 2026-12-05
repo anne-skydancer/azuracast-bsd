@@ -1,0 +1,76 @@
+{
+  "application_frontend_start": {
+    "passed": true,
+    "detail": null
+  },
+  "application_skip_accepted": {
+    "passed": true,
+    "detail": null
+  },
+  "application_backend_start": {
+    "passed": true,
+    "detail": null
+  },
+  "authoritative_history_occurrences": {
+    "passed": true,
+    "detail": {
+      "rows": 6
+    }
+  },
+  "completed_occurrences_persisted": {
+    "passed": true,
+    "detail": null
+  },
+  "frame_progress_monotonic": {
+    "passed": true,
+    "detail": null
+  },
+  "public_native_timing_available": {
+    "passed": true,
+    "detail": null
+  },
+  "ordinary_transitions_have_no_spurious_resume": {
+    "passed": true,
+    "detail": null
+  },
+  "skipped_history_is_interrupted": {
+    "passed": true,
+    "detail": null
+  },
+  "public_elapsed_uses_engine_frames": {
+    "passed": true,
+    "detail": null
+  },
+  "one_history_per_started_occurrence": {
+    "passed": true,
+    "detail": null
+  },
+  "native_start_replay_is_idempotent": {
+    "passed": true,
+    "detail": null
+  },
+  "callbacks_no_application_errors": {
+    "passed": true,
+    "detail": {
+      "feedback_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ]
+    }
+  },
+  "graceful_stop_closes_emitted_occurrences": {
+    "passed": true,
+    "detail": null
+  }
+}

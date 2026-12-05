@@ -1,0 +1,102 @@
+{
+  "submitted": [
+    {
+      "id": 6,
+      "station_id": 1,
+      "track_id": 6,
+      "timestamp": "2026-12-05T05:22:22.702083",
+      "played_at": null,
+      "skip_delay": false
+    }
+  ],
+  "audible_requests": [
+    {
+      "media_id": 6,
+      "frequency": 880,
+      "playlist_id": null,
+      "request_id": 6,
+      "queue_id": 23,
+      "history_id": 11,
+      "event_id": "v1.1796448198925.86dcf3c0f36372e462f538c65f52ffaa.19",
+      "selection_first_observed_at": 1796448151.837001,
+      "selected_expected_cue_time": "2026-12-05 05:23:11.81461",
+      "selected_expected_play_time": "2026-12-05 05:23:18.925",
+      "claim_response_time": 1796448193.836362,
+      "queue_cue_time": "2026-12-05T05:23:13.835759",
+      "queue_actual_feedback_time": "2026-12-05T05:23:19.077064",
+      "feedback_request_time": 1796448199.069088,
+      "feedback_ack_time": 1796448199.079757,
+      "history_started": "2026-12-05T05:23:18.925",
+      "first_observed_publication": 1796448199.1313117,
+      "classified_audio_windows": [
+        56.0,
+        56.5,
+        57.0,
+        57.5,
+        58.0,
+        58.5,
+        59.0,
+        59.5,
+        60.0,
+        60.5,
+        61.0,
+        61.5,
+        62.0,
+        62.5,
+        63.0
+      ]
+    }
+  ],
+  "schedule": {
+    "playlist_id": 3,
+    "start": "2026-12-05T05:23:00+00:00",
+    "end": "2026-12-05T05:24:00+00:00"
+  },
+  "audible_scheduled": [
+    {
+      "media_id": 7,
+      "frequency": 990,
+      "playlist_id": 3,
+      "request_id": null,
+      "queue_id": 22,
+      "history_id": 10,
+      "event_id": "v1.1796448190925.86dcf3c0f36372e462f538c65f52ffaa.16",
+      "selection_first_observed_at": 1796448143.446954,
+      "selected_expected_cue_time": "2026-12-05 05:23:02.872925",
+      "selected_expected_play_time": "2026-12-05 05:23:10.927",
+      "claim_response_time": 1796448185.835561,
+      "queue_cue_time": "2026-12-05T05:23:05.83492",
+      "queue_actual_feedback_time": "2026-12-05T05:23:11.097208",
+      "feedback_request_time": 1796448191.089453,
+      "feedback_ack_time": 1796448191.100253,
+      "history_started": "2026-12-05T05:23:10.925",
+      "first_observed_publication": 1796448191.7234504,
+      "classified_audio_windows": [
+        48.0,
+        48.5,
+        49.0,
+        49.5,
+        50.0,
+        50.5,
+        51.0,
+        51.5,
+        52.0,
+        52.5,
+        53.0,
+        53.5,
+        54.0,
+        54.5,
+        55.0
+      ]
+    }
+  ],
+  "state_after": [
+    {
+      "id": 6,
+      "station_id": 1,
+      "track_id": 6,
+      "timestamp": "2026-12-05T05:22:22.702083",
+      "played_at": "2026-12-05T05:23:18.925"
+    }
+  ]
+}

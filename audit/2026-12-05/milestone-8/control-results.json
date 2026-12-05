@@ -1,0 +1,317 @@
+{
+  "final-protocol": {
+    "log": "/home/anne/.cache/azuracast-qualification/application/milestone8/final-protocol-native.txt",
+    "passed": true,
+    "pass_lines": 26,
+    "scope": "final M8 feedback tests",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-4lsu11j2",
+    "binary": {
+      "sha256": "22f8fd6e0891dd2707b3048e95ac346c503261c0d7c666c2aec8f49300586f4b",
+      "matches_accepted_m4": false
+    },
+    "environment": {
+      "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+      "uid": 1001,
+      "port": 49678,
+      "head": "2db822bea9019675ea01cee9218706773750d9df",
+      "dirty": " M backend/src/Controller/Api/Stations/ProfileAction.php\n M backend/src/Controller/Api/Stations/ServicesController.php\n M backend/src/Entity/Api/NowPlaying/NowPlaying.php\n M backend/src/Entity/Api/NowPlaying/SongHistory.php\n M backend/src/Entity/Api/StationServiceStatus.php\n M backend/src/Entity/ApiGenerator/NowPlayingApiGenerator.php\n M backend/src/Entity/ApiGenerator/SongHistoryApiGenerator.php\n M backend/src/Entity/EngineFeedbackReceipt.php\n M backend/src/Entity/SongHistory.php\n M backend/src/Entity/Station.php\n M backend/src/Radio/AutoDJ/Annotations.php\n M backend/src/Radio/Backend/Command/FeedbackCommand.php\n M backend/src/Radio/Backend/Command/NextSongCommand.php\n M backend/src/Radio/Backend/StreamEngine.php\n M backend/src/Radio/EngineProtocol.php\n M engine/src/callbacks.rs\n M engine/src/control.rs\n M engine/src/feedback.rs\n M engine/src/main.rs\n M engine/src/pipeline.rs\n M engine/src/server.rs\n M frontend/components/Public/FullPlayer/SongHistory.vue\n M frontend/components/Stations/Profile/BackendPanel.vue\n M frontend/components/Stations/Reports/Timeline.vue\n M frontend/entities/ApiInterfaces.ts\n M tests/Broadcast/.gitignore\n?? audit/2026-12-05/milestone-8/\n?? backend/src/Entity/PostgresMigration/Version20261205000300.php\n?? backend/src/Radio/Backend/Command/NativePlaybackFeedback.php\n?? backend/src/Radio/PlaybackReporting.php\n?? engine/src/reporting.rs\n?? tests/DurableFeedback/\n",
+      "server_exit": 0,
+      "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+    }
+  },
+  "final-recovery": {
+    "log": "/home/anne/.cache/azuracast-qualification/application/milestone8/final-recovery-native.txt",
+    "passed": true,
+    "pass_lines": 29,
+    "scope": "final M8 feedback tests",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-rcav54ng",
+    "binary": {
+      "sha256": "22f8fd6e0891dd2707b3048e95ac346c503261c0d7c666c2aec8f49300586f4b",
+      "matches_accepted_m4": false
+    },
+    "environment": {
+      "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+      "uid": 1001,
+      "port": 29153,
+      "head": "2db822bea9019675ea01cee9218706773750d9df",
+      "dirty": " M backend/src/Controller/Api/Stations/ProfileAction.php\n M backend/src/Controller/Api/Stations/ServicesController.php\n M backend/src/Entity/Api/NowPlaying/NowPlaying.php\n M backend/src/Entity/Api/NowPlaying/SongHistory.php\n M backend/src/Entity/Api/StationServiceStatus.php\n M backend/src/Entity/ApiGenerator/NowPlayingApiGenerator.php\n M backend/src/Entity/ApiGenerator/SongHistoryApiGenerator.php\n M backend/src/Entity/EngineFeedbackReceipt.php\n M backend/src/Entity/SongHistory.php\n M backend/src/Entity/Station.php\n M backend/src/Radio/AutoDJ/Annotations.php\n M backend/src/Radio/Backend/Command/FeedbackCommand.php\n M backend/src/Radio/Backend/Command/NextSongCommand.php\n M backend/src/Radio/Backend/StreamEngine.php\n M backend/src/Radio/EngineProtocol.php\n M engine/src/callbacks.rs\n M engine/src/control.rs\n M engine/src/feedback.rs\n M engine/src/main.rs\n M engine/src/pipeline.rs\n M engine/src/server.rs\n M frontend/components/Public/FullPlayer/SongHistory.vue\n M frontend/components/Stations/Profile/BackendPanel.vue\n M frontend/components/Stations/Reports/Timeline.vue\n M frontend/entities/ApiInterfaces.ts\n M tests/Broadcast/.gitignore\n?? audit/2026-12-05/milestone-8/\n?? backend/src/Entity/PostgresMigration/Version20261205000300.php\n?? backend/src/Radio/Backend/Command/NativePlaybackFeedback.php\n?? backend/src/Radio/PlaybackReporting.php\n?? engine/src/reporting.rs\n?? tests/DurableFeedback/\n",
+      "server_exit": 0,
+      "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+    }
+  },
+  "final-outage": {
+    "log": "/home/anne/.cache/azuracast-qualification/application/milestone8/final-outage-native.txt",
+    "passed": true,
+    "pass_lines": 18,
+    "scope": "final M8 feedback tests",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-nlyjsops",
+    "binary": {
+      "sha256": "22f8fd6e0891dd2707b3048e95ac346c503261c0d7c666c2aec8f49300586f4b",
+      "matches_accepted_m4": false
+    },
+    "environment": {
+      "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+      "uid": 1001,
+      "port": 57709,
+      "head": "2db822bea9019675ea01cee9218706773750d9df",
+      "dirty": " M backend/src/Controller/Api/Stations/ProfileAction.php\n M backend/src/Controller/Api/Stations/ServicesController.php\n M backend/src/Entity/Api/NowPlaying/NowPlaying.php\n M backend/src/Entity/Api/NowPlaying/SongHistory.php\n M backend/src/Entity/Api/StationServiceStatus.php\n M backend/src/Entity/ApiGenerator/NowPlayingApiGenerator.php\n M backend/src/Entity/ApiGenerator/SongHistoryApiGenerator.php\n M backend/src/Entity/EngineFeedbackReceipt.php\n M backend/src/Entity/SongHistory.php\n M backend/src/Entity/Station.php\n M backend/src/Radio/AutoDJ/Annotations.php\n M backend/src/Radio/Backend/Command/FeedbackCommand.php\n M backend/src/Radio/Backend/Command/NextSongCommand.php\n M backend/src/Radio/Backend/StreamEngine.php\n M backend/src/Radio/EngineProtocol.php\n M engine/src/callbacks.rs\n M engine/src/control.rs\n M engine/src/feedback.rs\n M engine/src/main.rs\n M engine/src/pipeline.rs\n M engine/src/server.rs\n M frontend/components/Public/FullPlayer/SongHistory.vue\n M frontend/components/Stations/Profile/BackendPanel.vue\n M frontend/components/Stations/Reports/Timeline.vue\n M frontend/entities/ApiInterfaces.ts\n M tests/Broadcast/.gitignore\n?? audit/2026-12-05/milestone-8/\n?? backend/src/Entity/PostgresMigration/Version20261205000300.php\n?? backend/src/Radio/Backend/Command/NativePlaybackFeedback.php\n?? backend/src/Radio/PlaybackReporting.php\n?? engine/src/reporting.rs\n?? tests/DurableFeedback/\n",
+      "server_exit": 0,
+      "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+    }
+  },
+  "final-timing-normal": {
+    "log": "/home/anne/.cache/azuracast-qualification/application/milestone8/final-timing-normal-native.txt",
+    "passed": true,
+    "pass_lines": 14,
+    "scope": "final M8 feedback tests",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-1f7ima48",
+    "binary": {
+      "sha256": "22f8fd6e0891dd2707b3048e95ac346c503261c0d7c666c2aec8f49300586f4b",
+      "matches_accepted_m4": false
+    },
+    "environment": {
+      "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+      "uid": 1001,
+      "port": 46976,
+      "head": "2db822bea9019675ea01cee9218706773750d9df",
+      "dirty": " M backend/src/Controller/Api/Stations/ProfileAction.php\n M backend/src/Controller/Api/Stations/ServicesController.php\n M backend/src/Entity/Api/NowPlaying/NowPlaying.php\n M backend/src/Entity/Api/NowPlaying/SongHistory.php\n M backend/src/Entity/Api/StationServiceStatus.php\n M backend/src/Entity/ApiGenerator/NowPlayingApiGenerator.php\n M backend/src/Entity/ApiGenerator/SongHistoryApiGenerator.php\n M backend/src/Entity/EngineFeedbackReceipt.php\n M backend/src/Entity/SongHistory.php\n M backend/src/Entity/Station.php\n M backend/src/Radio/AutoDJ/Annotations.php\n M backend/src/Radio/Backend/Command/FeedbackCommand.php\n M backend/src/Radio/Backend/Command/NextSongCommand.php\n M backend/src/Radio/Backend/StreamEngine.php\n M backend/src/Radio/EngineProtocol.php\n M engine/src/callbacks.rs\n M engine/src/control.rs\n M engine/src/feedback.rs\n M engine/src/main.rs\n M engine/src/pipeline.rs\n M engine/src/server.rs\n M frontend/components/Public/FullPlayer/SongHistory.vue\n M frontend/components/Stations/Profile/BackendPanel.vue\n M frontend/components/Stations/Reports/Timeline.vue\n M frontend/entities/ApiInterfaces.ts\n M tests/Broadcast/.gitignore\n?? audit/2026-12-05/milestone-8/\n?? backend/src/Entity/PostgresMigration/Version20261205000300.php\n?? backend/src/Radio/Backend/Command/NativePlaybackFeedback.php\n?? backend/src/Radio/PlaybackReporting.php\n?? engine/src/reporting.rs\n?? tests/DurableFeedback/\n",
+      "server_exit": 0,
+      "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+    }
+  },
+  "final-timing-short": {
+    "log": "/home/anne/.cache/azuracast-qualification/application/milestone8/final-timing-short-native.txt",
+    "passed": true,
+    "pass_lines": 14,
+    "scope": "final M8 feedback tests",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-p49pabot",
+    "binary": {
+      "sha256": "22f8fd6e0891dd2707b3048e95ac346c503261c0d7c666c2aec8f49300586f4b",
+      "matches_accepted_m4": false
+    },
+    "environment": {
+      "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+      "uid": 1001,
+      "port": 61816,
+      "head": "2db822bea9019675ea01cee9218706773750d9df",
+      "dirty": " M backend/src/Controller/Api/Stations/ProfileAction.php\n M backend/src/Controller/Api/Stations/ServicesController.php\n M backend/src/Entity/Api/NowPlaying/NowPlaying.php\n M backend/src/Entity/Api/NowPlaying/SongHistory.php\n M backend/src/Entity/Api/StationServiceStatus.php\n M backend/src/Entity/ApiGenerator/NowPlayingApiGenerator.php\n M backend/src/Entity/ApiGenerator/SongHistoryApiGenerator.php\n M backend/src/Entity/EngineFeedbackReceipt.php\n M backend/src/Entity/SongHistory.php\n M backend/src/Entity/Station.php\n M backend/src/Radio/AutoDJ/Annotations.php\n M backend/src/Radio/Backend/Command/FeedbackCommand.php\n M backend/src/Radio/Backend/Command/NextSongCommand.php\n M backend/src/Radio/Backend/StreamEngine.php\n M backend/src/Radio/EngineProtocol.php\n M engine/src/callbacks.rs\n M engine/src/control.rs\n M engine/src/feedback.rs\n M engine/src/main.rs\n M engine/src/pipeline.rs\n M engine/src/server.rs\n M frontend/components/Public/FullPlayer/SongHistory.vue\n M frontend/components/Stations/Profile/BackendPanel.vue\n M frontend/components/Stations/Reports/Timeline.vue\n M frontend/entities/ApiInterfaces.ts\n M tests/Broadcast/.gitignore\n?? audit/2026-12-05/milestone-8/\n?? backend/src/Entity/PostgresMigration/Version20261205000300.php\n?? backend/src/Radio/Backend/Command/NativePlaybackFeedback.php\n?? backend/src/Radio/PlaybackReporting.php\n?? engine/src/reporting.rs\n?? tests/DurableFeedback/\n",
+      "server_exit": 0,
+      "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+    }
+  },
+  "final-5d": {
+    "log": "/home/anne/.cache/azuracast-qualification/application/milestone8/final-5d-native.txt",
+    "passed": true,
+    "pass_lines": 67,
+    "scope": "final M8 feedback tests",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-opfahofl",
+    "binary": {
+      "sha256": "22f8fd6e0891dd2707b3048e95ac346c503261c0d7c666c2aec8f49300586f4b",
+      "matches_accepted_m4": false
+    },
+    "environment": {
+      "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+      "uid": 1001,
+      "port": 33225,
+      "head": "2db822bea9019675ea01cee9218706773750d9df",
+      "dirty": " M backend/src/Controller/Api/Stations/ProfileAction.php\n M backend/src/Controller/Api/Stations/ServicesController.php\n M backend/src/Entity/Api/NowPlaying/NowPlaying.php\n M backend/src/Entity/Api/NowPlaying/SongHistory.php\n M backend/src/Entity/Api/StationServiceStatus.php\n M backend/src/Entity/ApiGenerator/NowPlayingApiGenerator.php\n M backend/src/Entity/ApiGenerator/SongHistoryApiGenerator.php\n M backend/src/Entity/EngineFeedbackReceipt.php\n M backend/src/Entity/SongHistory.php\n M backend/src/Entity/Station.php\n M backend/src/Radio/AutoDJ/Annotations.php\n M backend/src/Radio/Backend/Command/FeedbackCommand.php\n M backend/src/Radio/Backend/Command/NextSongCommand.php\n M backend/src/Radio/Backend/StreamEngine.php\n M backend/src/Radio/EngineProtocol.php\n M engine/src/callbacks.rs\n M engine/src/control.rs\n M engine/src/feedback.rs\n M engine/src/main.rs\n M engine/src/pipeline.rs\n M engine/src/server.rs\n M frontend/components/Public/FullPlayer/SongHistory.vue\n M frontend/components/Stations/Profile/BackendPanel.vue\n M frontend/components/Stations/Reports/Timeline.vue\n M frontend/entities/ApiInterfaces.ts\n M tests/Broadcast/.gitignore\n?? audit/2026-12-05/milestone-8/\n?? backend/src/Entity/PostgresMigration/Version20261205000300.php\n?? backend/src/Radio/Backend/Command/NativePlaybackFeedback.php\n?? backend/src/Radio/PlaybackReporting.php\n?? engine/src/reporting.rs\n?? tests/DurableFeedback/\n",
+      "server_exit": 0,
+      "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+    }
+  },
+  "5b": {
+    "log": "/home/anne/.cache/azuracast-qualification/application/milestone8/5b-native.txt",
+    "passed": true,
+    "pass_lines": 4,
+    "scope": "accepted relevant regression control",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/broadcast-runs/slice-teoiwyvi",
+    "binary": {
+      "sha256": "5f477290ac5fb68f4eaad820431ebdf812ea28bcb82171def1ffaf24bb6e5c19",
+      "matches_accepted_m4": false,
+      "explicit_candidate": true
+    },
+    "environment": {
+      "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+      "uid": 1001,
+      "port": 54209,
+      "head": "2db822bea9019675ea01cee9218706773750d9df",
+      "dirty": " M backend/src/Controller/Api/Stations/ProfileAction.php\n M backend/src/Controller/Api/Stations/ServicesController.php\n M backend/src/Entity/Api/NowPlaying/NowPlaying.php\n M backend/src/Entity/Api/NowPlaying/SongHistory.php\n M backend/src/Entity/Api/StationServiceStatus.php\n M backend/src/Entity/ApiGenerator/NowPlayingApiGenerator.php\n M backend/src/Entity/ApiGenerator/SongHistoryApiGenerator.php\n M backend/src/Entity/EngineFeedbackReceipt.php\n M backend/src/Entity/SongHistory.php\n M backend/src/Entity/Station.php\n M backend/src/Radio/AutoDJ/Annotations.php\n M backend/src/Radio/Backend/Command/FeedbackCommand.php\n M backend/src/Radio/Backend/Command/NextSongCommand.php\n M backend/src/Radio/Backend/StreamEngine.php\n M backend/src/Radio/EngineProtocol.php\n M engine/src/callbacks.rs\n M engine/src/control.rs\n M engine/src/feedback.rs\n M engine/src/main.rs\n M engine/src/pipeline.rs\n M engine/src/server.rs\n M frontend/components/Public/FullPlayer/SongHistory.vue\n M frontend/components/Stations/Profile/BackendPanel.vue\n M frontend/components/Stations/Reports/Timeline.vue\n M frontend/entities/ApiInterfaces.ts\n M tests/Broadcast/.gitignore\n?? audit/2026-12-05/milestone-8/\n?? backend/src/Entity/PostgresMigration/Version20261205000300.php\n?? backend/src/Radio/Backend/Command/NativePlaybackFeedback.php\n?? backend/src/Radio/PlaybackReporting.php\n?? engine/src/reporting.rs\n?? tests/DurableFeedback/\n",
+      "server_exit": 0,
+      "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+    }
+  },
+  "5c-sequential": {
+    "log": "/home/anne/.cache/azuracast-qualification/application/milestone8/5c-sequential-native.txt",
+    "passed": true,
+    "pass_lines": 5,
+    "scope": "accepted relevant regression control",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-156hk0r3",
+    "binary": {
+      "sha256": "5f477290ac5fb68f4eaad820431ebdf812ea28bcb82171def1ffaf24bb6e5c19",
+      "matches_accepted_m4": false,
+      "explicit_candidate": true
+    },
+    "environment": {
+      "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+      "uid": 1001,
+      "port": 15238,
+      "head": "2db822bea9019675ea01cee9218706773750d9df",
+      "dirty": " M backend/src/Controller/Api/Stations/ProfileAction.php\n M backend/src/Controller/Api/Stations/ServicesController.php\n M backend/src/Entity/Api/NowPlaying/NowPlaying.php\n M backend/src/Entity/Api/NowPlaying/SongHistory.php\n M backend/src/Entity/Api/StationServiceStatus.php\n M backend/src/Entity/ApiGenerator/NowPlayingApiGenerator.php\n M backend/src/Entity/ApiGenerator/SongHistoryApiGenerator.php\n M backend/src/Entity/EngineFeedbackReceipt.php\n M backend/src/Entity/SongHistory.php\n M backend/src/Entity/Station.php\n M backend/src/Radio/AutoDJ/Annotations.php\n M backend/src/Radio/Backend/Command/FeedbackCommand.php\n M backend/src/Radio/Backend/Command/NextSongCommand.php\n M backend/src/Radio/Backend/StreamEngine.php\n M backend/src/Radio/EngineProtocol.php\n M engine/src/callbacks.rs\n M engine/src/control.rs\n M engine/src/feedback.rs\n M engine/src/main.rs\n M engine/src/pipeline.rs\n M engine/src/server.rs\n M frontend/components/Public/FullPlayer/SongHistory.vue\n M frontend/components/Stations/Profile/BackendPanel.vue\n M frontend/components/Stations/Reports/Timeline.vue\n M frontend/entities/ApiInterfaces.ts\n M tests/Broadcast/.gitignore\n?? audit/2026-12-05/milestone-8/\n?? backend/src/Entity/PostgresMigration/Version20261205000300.php\n?? backend/src/Radio/Backend/Command/NativePlaybackFeedback.php\n?? backend/src/Radio/PlaybackReporting.php\n?? engine/src/reporting.rs\n?? tests/DurableFeedback/\n",
+      "server_exit": 0,
+      "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+    }
+  },
+  "5c-shuffle": {
+    "log": "/home/anne/.cache/azuracast-qualification/application/milestone8/5c-shuffle-native.txt",
+    "passed": true,
+    "pass_lines": 5,
+    "scope": "accepted relevant regression control",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-qvor_7pf",
+    "binary": {
+      "sha256": "22f8fd6e0891dd2707b3048e95ac346c503261c0d7c666c2aec8f49300586f4b",
+      "matches_accepted_m4": false,
+      "explicit_candidate": true
+    },
+    "environment": {
+      "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+      "uid": 1001,
+      "port": 57294,
+      "head": "2db822bea9019675ea01cee9218706773750d9df",
+      "dirty": " M backend/src/Controller/Api/Stations/ProfileAction.php\n M backend/src/Controller/Api/Stations/ServicesController.php\n M backend/src/Entity/Api/NowPlaying/NowPlaying.php\n M backend/src/Entity/Api/NowPlaying/SongHistory.php\n M backend/src/Entity/Api/StationServiceStatus.php\n M backend/src/Entity/ApiGenerator/NowPlayingApiGenerator.php\n M backend/src/Entity/ApiGenerator/SongHistoryApiGenerator.php\n M backend/src/Entity/EngineFeedbackReceipt.php\n M backend/src/Entity/SongHistory.php\n M backend/src/Entity/Station.php\n M backend/src/Radio/AutoDJ/Annotations.php\n M backend/src/Radio/Backend/Command/FeedbackCommand.php\n M backend/src/Radio/Backend/Command/NextSongCommand.php\n M backend/src/Radio/Backend/StreamEngine.php\n M backend/src/Radio/EngineProtocol.php\n M engine/src/callbacks.rs\n M engine/src/control.rs\n M engine/src/feedback.rs\n M engine/src/main.rs\n M engine/src/pipeline.rs\n M engine/src/server.rs\n M frontend/components/Public/FullPlayer/SongHistory.vue\n M frontend/components/Stations/Profile/BackendPanel.vue\n M frontend/components/Stations/Reports/Timeline.vue\n M frontend/entities/ApiInterfaces.ts\n M tests/Broadcast/.gitignore\n?? audit/2026-12-05/milestone-8/\n?? backend/src/Entity/PostgresMigration/Version20261205000300.php\n?? backend/src/Radio/Backend/Command/NativePlaybackFeedback.php\n?? backend/src/Radio/PlaybackReporting.php\n?? engine/src/reporting.rs\n?? tests/DurableFeedback/\n",
+      "server_exit": 0,
+      "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+    }
+  },
+  "5c-random": {
+    "log": "/home/anne/.cache/azuracast-qualification/application/milestone8/5c-random-native.txt",
+    "passed": true,
+    "pass_lines": 5,
+    "scope": "accepted relevant regression control",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/workflow-runs/workflow-tir7apw6",
+    "binary": {
+      "sha256": "22f8fd6e0891dd2707b3048e95ac346c503261c0d7c666c2aec8f49300586f4b",
+      "matches_accepted_m4": false,
+      "explicit_candidate": true
+    },
+    "environment": {
+      "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+      "uid": 1001,
+      "port": 54139,
+      "head": "2db822bea9019675ea01cee9218706773750d9df",
+      "dirty": " M backend/src/Controller/Api/Stations/ProfileAction.php\n M backend/src/Controller/Api/Stations/ServicesController.php\n M backend/src/Entity/Api/NowPlaying/NowPlaying.php\n M backend/src/Entity/Api/NowPlaying/SongHistory.php\n M backend/src/Entity/Api/StationServiceStatus.php\n M backend/src/Entity/ApiGenerator/NowPlayingApiGenerator.php\n M backend/src/Entity/ApiGenerator/SongHistoryApiGenerator.php\n M backend/src/Entity/EngineFeedbackReceipt.php\n M backend/src/Entity/SongHistory.php\n M backend/src/Entity/Station.php\n M backend/src/Radio/AutoDJ/Annotations.php\n M backend/src/Radio/Backend/Command/FeedbackCommand.php\n M backend/src/Radio/Backend/Command/NextSongCommand.php\n M backend/src/Radio/Backend/StreamEngine.php\n M backend/src/Radio/EngineProtocol.php\n M engine/src/callbacks.rs\n M engine/src/control.rs\n M engine/src/feedback.rs\n M engine/src/main.rs\n M engine/src/pipeline.rs\n M engine/src/server.rs\n M frontend/components/Public/FullPlayer/SongHistory.vue\n M frontend/components/Stations/Profile/BackendPanel.vue\n M frontend/components/Stations/Reports/Timeline.vue\n M frontend/entities/ApiInterfaces.ts\n M tests/Broadcast/.gitignore\n?? audit/2026-12-05/milestone-8/\n?? backend/src/Entity/PostgresMigration/Version20261205000300.php\n?? backend/src/Radio/Backend/Command/NativePlaybackFeedback.php\n?? backend/src/Radio/PlaybackReporting.php\n?? engine/src/reporting.rs\n?? tests/DurableFeedback/\n",
+      "server_exit": 0,
+      "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+    }
+  },
+  "baseline-m4": {
+    "log": "/home/anne/.cache/azuracast-qualification/application/milestone8/baseline-m4-native.txt",
+    "passed": true,
+    "pass_lines": 0,
+    "scope": "accepted relevant regression control",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/run-20261205-052546",
+    "environment": {
+      "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+      "uid": 1001,
+      "revision": "2db822bea9019675ea01cee9218706773750d9df",
+      "dirty": " M backend/src/Controller/Api/Stations/ProfileAction.php\n M backend/src/Controller/Api/Stations/ServicesController.php\n M backend/src/Entity/Api/NowPlaying/NowPlaying.php\n M backend/src/Entity/Api/NowPlaying/SongHistory.php\n M backend/src/Entity/Api/StationServiceStatus.php\n M backend/src/Entity/ApiGenerator/NowPlayingApiGenerator.php\n M backend/src/Entity/ApiGenerator/SongHistoryApiGenerator.php\n M backend/src/Entity/EngineFeedbackReceipt.php\n M backend/src/Entity/SongHistory.php\n M backend/src/Entity/Station.php\n M backend/src/Radio/AutoDJ/Annotations.php\n M backend/src/Radio/Backend/Command/FeedbackCommand.php\n M backend/src/Radio/Backend/Command/NextSongCommand.php\n M backend/src/Radio/Backend/StreamEngine.php\n M backend/src/Radio/EngineProtocol.php\n M engine/src/callbacks.rs\n M engine/src/control.rs\n M engine/src/feedback.rs\n M engine/src/main.rs\n M engine/src/pipeline.rs\n M engine/src/server.rs\n M frontend/components/Public/FullPlayer/SongHistory.vue\n M frontend/components/Stations/Profile/BackendPanel.vue\n M frontend/components/Stations/Reports/Timeline.vue\n M frontend/entities/ApiInterfaces.ts\n M tests/Broadcast/.gitignore\n?? audit/2026-12-05/milestone-8/\n?? backend/src/Entity/PostgresMigration/Version20261205000300.php\n?? backend/src/Radio/Backend/Command/NativePlaybackFeedback.php\n?? backend/src/Radio/PlaybackReporting.php\n?? engine/src/reporting.rs\n?? tests/DurableFeedback/\n",
+      "binary_sha256": "f458d3941b76fd083dd568992b807afd3c85962ff006dc35f37715ef6832b224",
+      "cargo_lock_sha256": "6da9da3c2db8c607b8c8bc953e09e73bfc2b7a16a3cb12800835324106c258a3",
+      "scope": "Real native Rust/FFmpeg/Icecast/HLS clients; fixture HTTP callbacks, not PHP scheduler/authentication"
+    }
+  },
+  "m4": {
+    "log": "/home/anne/.cache/azuracast-qualification/application/milestone8/m4-native.txt",
+    "passed": true,
+    "pass_lines": 0,
+    "scope": "accepted relevant regression control",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/broadcast-profile/run-20261205-052700",
+    "environment": {
+      "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+      "uid": 1001,
+      "revision": "2db822bea9019675ea01cee9218706773750d9df",
+      "dirty": " M backend/src/Controller/Api/Stations/ProfileAction.php\n M backend/src/Controller/Api/Stations/ServicesController.php\n M backend/src/Entity/Api/NowPlaying/NowPlaying.php\n M backend/src/Entity/Api/NowPlaying/SongHistory.php\n M backend/src/Entity/Api/StationServiceStatus.php\n M backend/src/Entity/ApiGenerator/NowPlayingApiGenerator.php\n M backend/src/Entity/ApiGenerator/SongHistoryApiGenerator.php\n M backend/src/Entity/EngineFeedbackReceipt.php\n M backend/src/Entity/SongHistory.php\n M backend/src/Entity/Station.php\n M backend/src/Radio/AutoDJ/Annotations.php\n M backend/src/Radio/Backend/Command/FeedbackCommand.php\n M backend/src/Radio/Backend/Command/NextSongCommand.php\n M backend/src/Radio/Backend/StreamEngine.php\n M backend/src/Radio/EngineProtocol.php\n M engine/src/callbacks.rs\n M engine/src/control.rs\n M engine/src/feedback.rs\n M engine/src/main.rs\n M engine/src/pipeline.rs\n M engine/src/server.rs\n M frontend/components/Public/FullPlayer/SongHistory.vue\n M frontend/components/Stations/Profile/BackendPanel.vue\n M frontend/components/Stations/Reports/Timeline.vue\n M frontend/entities/ApiInterfaces.ts\n M tests/Broadcast/.gitignore\n?? audit/2026-12-05/milestone-8/\n?? backend/src/Entity/PostgresMigration/Version20261205000300.php\n?? backend/src/Radio/Backend/Command/NativePlaybackFeedback.php\n?? backend/src/Radio/PlaybackReporting.php\n?? engine/src/reporting.rs\n?? tests/DurableFeedback/\n",
+      "binary_sha256": "22f8fd6e0891dd2707b3048e95ac346c503261c0d7c666c2aec8f49300586f4b",
+      "cargo_lock_sha256": "6da9da3c2db8c607b8c8bc953e09e73bfc2b7a16a3cb12800835324106c258a3",
+      "scope": "Real native Rust/FFmpeg/Icecast/HLS clients; fixture HTTP callbacks, not PHP scheduler/authentication"
+    }
+  },
+  "readiness": {
+    "log": "/home/anne/.cache/azuracast-qualification/application/milestone8/readiness-native.txt",
+    "passed": true,
+    "pass_lines": 26,
+    "scope": "accepted relevant regression control",
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runs/app-j0ap4nt4",
+    "environment": {
+      "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+      "uid": 1001,
+      "port": 13413,
+      "head": "2db822bea9019675ea01cee9218706773750d9df",
+      "dirty": " M backend/src/Controller/Api/Stations/ProfileAction.php\n M backend/src/Controller/Api/Stations/ServicesController.php\n M backend/src/Entity/Api/NowPlaying/NowPlaying.php\n M backend/src/Entity/Api/NowPlaying/SongHistory.php\n M backend/src/Entity/Api/StationServiceStatus.php\n M backend/src/Entity/ApiGenerator/NowPlayingApiGenerator.php\n M backend/src/Entity/ApiGenerator/SongHistoryApiGenerator.php\n M backend/src/Entity/EngineFeedbackReceipt.php\n M backend/src/Entity/SongHistory.php\n M backend/src/Entity/Station.php\n M backend/src/Radio/AutoDJ/Annotations.php\n M backend/src/Radio/Backend/Command/FeedbackCommand.php\n M backend/src/Radio/Backend/Command/NextSongCommand.php\n M backend/src/Radio/Backend/StreamEngine.php\n M backend/src/Radio/EngineProtocol.php\n M engine/src/callbacks.rs\n M engine/src/control.rs\n M engine/src/feedback.rs\n M engine/src/main.rs\n M engine/src/pipeline.rs\n M engine/src/server.rs\n M frontend/components/Public/FullPlayer/SongHistory.vue\n M frontend/components/Stations/Profile/BackendPanel.vue\n M frontend/components/Stations/Reports/Timeline.vue\n M frontend/entities/ApiInterfaces.ts\n M tests/Broadcast/.gitignore\n?? audit/2026-12-05/milestone-8/\n?? backend/src/Entity/PostgresMigration/Version20261205000300.php\n?? backend/src/Radio/Backend/Command/NativePlaybackFeedback.php\n?? backend/src/Radio/PlaybackReporting.php\n?? engine/src/reporting.rs\n?? tests/DurableFeedback/\n",
+      "server_exit": 0,
+      "scope": "socket-only disposable PostgreSQL; non-superuser application role; no production services"
+    }
+  },
+  "m7-ordinary-none": {
+    "passed": true,
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-d6g9vv2t",
+    "binary": {
+      "sha256": "5f477290ac5fb68f4eaad820431ebdf812ea28bcb82171def1ffaf24bb6e5c19",
+      "matches_accepted_m4": false
+    },
+    "scope": "M8 timing sweep; actual binary hash and working-source hashes retained; representative final-candidate timing repeats are separately named final-timing-*"
+  },
+  "m7-ordinary-normal": {
+    "passed": true,
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-ktvnaiks",
+    "binary": {
+      "sha256": "5f477290ac5fb68f4eaad820431ebdf812ea28bcb82171def1ffaf24bb6e5c19",
+      "matches_accepted_m4": false
+    },
+    "scope": "M8 timing sweep; actual binary hash and working-source hashes retained; representative final-candidate timing repeats are separately named final-timing-*"
+  },
+  "m7-ordinary-smart": {
+    "passed": true,
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-e_f2gh2m",
+    "binary": {
+      "sha256": "5f477290ac5fb68f4eaad820431ebdf812ea28bcb82171def1ffaf24bb6e5c19",
+      "matches_accepted_m4": false
+    },
+    "scope": "M8 timing sweep; actual binary hash and working-source hashes retained; representative final-candidate timing repeats are separately named final-timing-*"
+  },
+  "m7-cue-normal": {
+    "passed": true,
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-ulp8n3mm",
+    "binary": {
+      "sha256": "22f8fd6e0891dd2707b3048e95ac346c503261c0d7c666c2aec8f49300586f4b",
+      "matches_accepted_m4": false
+    },
+    "scope": "M8 timing sweep; actual binary hash and working-source hashes retained; representative final-candidate timing repeats are separately named final-timing-*"
+  },
+  "m7-repeat-none": {
+    "passed": true,
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-7v0pfk80",
+    "binary": {
+      "sha256": "22f8fd6e0891dd2707b3048e95ac346c503261c0d7c666c2aec8f49300586f4b",
+      "matches_accepted_m4": false
+    },
+    "scope": "M8 timing sweep; actual binary hash and working-source hashes retained; representative final-candidate timing repeats are separately named final-timing-*"
+  },
+  "m7-skip-none": {
+    "passed": true,
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-n23xcgiv",
+    "binary": {
+      "sha256": "22f8fd6e0891dd2707b3048e95ac346c503261c0d7c666c2aec8f49300586f4b",
+      "matches_accepted_m4": false
+    },
+    "scope": "M8 timing sweep; actual binary hash and working-source hashes retained; representative final-candidate timing repeats are separately named final-timing-*"
+  },
+  "m7-short-normal": {
+    "passed": true,
+    "private_run": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-vbc7i9nn",
+    "binary": {
+      "sha256": "22f8fd6e0891dd2707b3048e95ac346c503261c0d7c666c2aec8f49300586f4b",
+      "matches_accepted_m4": false
+    },
+    "scope": "M8 timing sweep; actual binary hash and working-source hashes retained; representative final-candidate timing repeats are separately named final-timing-*"
+  }
+}

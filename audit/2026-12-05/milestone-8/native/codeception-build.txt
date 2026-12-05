@@ -1,0 +1,5 @@
+Building Actor classes for suites: Functional, Unit
+ -> FunctionalTesterActions.php generated successfully. 135 methods added
+\FunctionalTester includes modules: \App\Tests\Module, Doctrine, REST, Cli
+ -> UnitTesterActions.php generated successfully. 69 methods added
+\UnitTester includes modules: \App\Tests\Module

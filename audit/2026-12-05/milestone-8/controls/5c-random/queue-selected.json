@@ -1,0 +1,182 @@
+[
+    {
+        "id": 1,
+        "station_id": 1,
+        "media_id": 1,
+        "playlist_id": 1,
+        "sent_to_autodj": false,
+        "is_played": false,
+        "timestamp_cued": "2026-12-05 05:23:55.752261",
+        "timestamp_played": "2026-12-05 05:23:55.752261"
+    },
+    {
+        "id": 2,
+        "station_id": 1,
+        "media_id": 7,
+        "playlist_id": 3,
+        "sent_to_autodj": false,
+        "is_played": false,
+        "timestamp_cued": "2026-12-05 05:24:03.752261",
+        "timestamp_played": "2026-12-05 05:24:03.752261"
+    },
+    {
+        "id": 3,
+        "station_id": 1,
+        "media_id": 3,
+        "playlist_id": 1,
+        "sent_to_autodj": false,
+        "is_played": false,
+        "timestamp_cued": "2026-12-05 05:24:11.752261",
+        "timestamp_played": "2026-12-05 05:24:11.752261"
+    },
+    {
+        "id": 4,
+        "station_id": 1,
+        "media_id": 5,
+        "playlist_id": 1,
+        "sent_to_autodj": false,
+        "is_played": false,
+        "timestamp_cued": "2026-12-05 05:24:19.752261",
+        "timestamp_played": "2026-12-05 05:24:19.752261"
+    },
+    {
+        "id": 5,
+        "station_id": 1,
+        "media_id": 4,
+        "playlist_id": 1,
+        "sent_to_autodj": false,
+        "is_played": false,
+        "timestamp_cued": "2026-12-05 05:24:27.752261",
+        "timestamp_played": "2026-12-05 05:24:27.752261"
+    },
+    {
+        "id": 6,
+        "station_id": 1,
+        "media_id": 2,
+        "playlist_id": 1,
+        "sent_to_autodj": false,
+        "is_played": false,
+        "timestamp_cued": "2026-12-05 05:24:35.752261",
+        "timestamp_played": "2026-12-05 05:24:35.752261"
+    },
+    {
+        "id": 7,
+        "station_id": 2,
+        "media_id": 8,
+        "playlist_id": 4,
+        "sent_to_autodj": false,
+        "is_played": false,
+        "timestamp_cued": "2026-12-05 05:23:55.798455",
+        "timestamp_played": "2026-12-05 05:23:55.798455"
+    },
+    {
+        "id": 8,
+        "station_id": 2,
+        "media_id": 9,
+        "playlist_id": 4,
+        "sent_to_autodj": false,
+        "is_played": false,
+        "timestamp_cued": "2026-12-05 05:24:03.798455",
+        "timestamp_played": "2026-12-05 05:24:03.798455"
+    },
+    {
+        "id": 9,
+        "station_id": 2,
+        "media_id": 10,
+        "playlist_id": 4,
+        "sent_to_autodj": false,
+        "is_played": false,
+        "timestamp_cued": "2026-12-05 05:24:11.798455",
+        "timestamp_played": "2026-12-05 05:24:11.798455"
+    },
+    {
+        "id": 10,
+        "station_id": 2,
+        "media_id": 11,
+        "playlist_id": 4,
+        "sent_to_autodj": false,
+        "is_played": false,
+        "timestamp_cued": "2026-12-05 05:24:19.798455",
+        "timestamp_played": "2026-12-05 05:24:19.798455"
+    },
+    {
+        "id": 11,
+        "station_id": 2,
+        "media_id": 12,
+        "playlist_id": 4,
+        "sent_to_autodj": false,
+        "is_played": false,
+        "timestamp_cued": "2026-12-05 05:24:27.798455",
+        "timestamp_played": "2026-12-05 05:24:27.798455"
+    },
+    {
+        "id": 12,
+        "station_id": 2,
+        "media_id": 13,
+        "playlist_id": 4,
+        "sent_to_autodj": false,
+        "is_played": false,
+        "timestamp_cued": "2026-12-05 05:24:35.798455",
+        "timestamp_played": "2026-12-05 05:24:35.798455"
+    },
+    {
+        "id": 13,
+        "station_id": 3,
+        "media_id": 15,
+        "playlist_id": 5,
+        "sent_to_autodj": false,
+        "is_played": false,
+        "timestamp_cued": "2026-12-05 05:23:55.826903",
+        "timestamp_played": "2026-12-05 05:23:55.826903"
+    },
+    {
+        "id": 14,
+        "station_id": 3,
+        "media_id": 16,
+        "playlist_id": 5,
+        "sent_to_autodj": false,
+        "is_played": false,
+        "timestamp_cued": "2026-12-05 05:24:03.826903",
+        "timestamp_played": "2026-12-05 05:24:03.826903"
+    },
+    {
+        "id": 15,
+        "station_id": 3,
+        "media_id": 17,
+        "playlist_id": 5,
+        "sent_to_autodj": false,
+        "is_played": false,
+        "timestamp_cued": "2026-12-05 05:24:11.826903",
+        "timestamp_played": "2026-12-05 05:24:11.826903"
+    },
+    {
+        "id": 16,
+        "station_id": 3,
+        "media_id": 18,
+        "playlist_id": 5,
+        "sent_to_autodj": false,
+        "is_played": false,
+        "timestamp_cued": "2026-12-05 05:24:19.826903",
+        "timestamp_played": "2026-12-05 05:24:19.826903"
+    },
+    {
+        "id": 17,
+        "station_id": 3,
+        "media_id": 19,
+        "playlist_id": 5,
+        "sent_to_autodj": false,
+        "is_played": false,
+        "timestamp_cued": "2026-12-05 05:24:27.826903",
+        "timestamp_played": "2026-12-05 05:24:27.826903"
+    },
+    {
+        "id": 18,
+        "station_id": 3,
+        "media_id": 20,
+        "playlist_id": 5,
+        "sent_to_autodj": false,
+        "is_played": false,
+        "timestamp_cued": "2026-12-05 05:24:35.826903",
+        "timestamp_played": "2026-12-05 05:24:35.826903"
+    }
+]

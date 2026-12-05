@@ -1,0 +1,280 @@
+{
+  "engine_sha256": "22f8fd6e0891dd2707b3048e95ac346c503261c0d7c666c2aec8f49300586f4b",
+  "cases": [
+    {
+      "case": "resample",
+      "source_rate": 8000,
+      "source_channels": 1,
+      "source_frames": 1,
+      "output_frames": 179,
+      "expected_frames": 179,
+      "passed": true,
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/engine-target/release/azuracast-engine",
+        "--crossfade-test",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-8000-1-1.wav",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/tail.wav",
+        "--duration",
+        "0",
+        "--mode",
+        "disabled",
+        "--output",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-8000-1-1-decoded.wav"
+      ]
+    },
+    {
+      "case": "resample",
+      "source_rate": 11025,
+      "source_channels": 2,
+      "source_frames": 17,
+      "output_frames": 241,
+      "expected_frames": 241,
+      "passed": true,
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/engine-target/release/azuracast-engine",
+        "--crossfade-test",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-11025-2-17.wav",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/tail.wav",
+        "--duration",
+        "0",
+        "--mode",
+        "disabled",
+        "--output",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-11025-2-17-decoded.wav"
+      ]
+    },
+    {
+      "case": "resample",
+      "source_rate": 22050,
+      "source_channels": 1,
+      "source_frames": 1023,
+      "output_frames": 2219,
+      "expected_frames": 2219,
+      "passed": true,
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/engine-target/release/azuracast-engine",
+        "--crossfade-test",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-22050-1-1023.wav",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/tail.wav",
+        "--duration",
+        "0",
+        "--mode",
+        "disabled",
+        "--output",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-22050-1-1023-decoded.wav"
+      ]
+    },
+    {
+      "case": "resample",
+      "source_rate": 32000,
+      "source_channels": 2,
+      "source_frames": 1025,
+      "output_frames": 1586,
+      "expected_frames": 1586,
+      "passed": true,
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/engine-target/release/azuracast-engine",
+        "--crossfade-test",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-32000-2-1025.wav",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/tail.wav",
+        "--duration",
+        "0",
+        "--mode",
+        "disabled",
+        "--output",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-32000-2-1025-decoded.wav"
+      ]
+    },
+    {
+      "case": "resample",
+      "source_rate": 44100,
+      "source_channels": 1,
+      "source_frames": 44117,
+      "output_frames": 44290,
+      "expected_frames": 44290,
+      "passed": true,
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/engine-target/release/azuracast-engine",
+        "--crossfade-test",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-44100-1-44117.wav",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/tail.wav",
+        "--duration",
+        "0",
+        "--mode",
+        "disabled",
+        "--output",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-44100-1-44117-decoded.wav"
+      ]
+    },
+    {
+      "case": "resample",
+      "source_rate": 47999,
+      "source_channels": 2,
+      "source_frames": 49153,
+      "output_frames": 45333,
+      "expected_frames": 45333,
+      "passed": true,
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/engine-target/release/azuracast-engine",
+        "--crossfade-test",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-47999-2-49153.wav",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/tail.wav",
+        "--duration",
+        "0",
+        "--mode",
+        "disabled",
+        "--output",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-47999-2-49153-decoded.wav"
+      ]
+    },
+    {
+      "case": "resample",
+      "source_rate": 48000,
+      "source_channels": 1,
+      "source_frames": 48017,
+      "output_frames": 44289,
+      "expected_frames": 44289,
+      "passed": true,
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/engine-target/release/azuracast-engine",
+        "--crossfade-test",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-48000-1-48017.wav",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/tail.wav",
+        "--duration",
+        "0",
+        "--mode",
+        "disabled",
+        "--output",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-48000-1-48017-decoded.wav"
+      ]
+    },
+    {
+      "case": "resample",
+      "source_rate": 88200,
+      "source_channels": 2,
+      "source_frames": 88217,
+      "output_frames": 44282,
+      "expected_frames": 44282,
+      "passed": true,
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/engine-target/release/azuracast-engine",
+        "--crossfade-test",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-88200-2-88217.wav",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/tail.wav",
+        "--duration",
+        "0",
+        "--mode",
+        "disabled",
+        "--output",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-88200-2-88217-decoded.wav"
+      ]
+    },
+    {
+      "case": "resample",
+      "source_rate": 96000,
+      "source_channels": 1,
+      "source_frames": 96001,
+      "output_frames": 44273,
+      "expected_frames": 44273,
+      "passed": true,
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/engine-target/release/azuracast-engine",
+        "--crossfade-test",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-96000-1-96001.wav",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/tail.wav",
+        "--duration",
+        "0",
+        "--mode",
+        "disabled",
+        "--output",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-96000-1-96001-decoded.wav"
+      ]
+    },
+    {
+      "case": "resample",
+      "source_rate": 32000,
+      "source_channels": 1,
+      "source_frames": 1920137,
+      "output_frames": 2646362,
+      "expected_frames": 2646362,
+      "passed": true,
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/engine-target/release/azuracast-engine",
+        "--crossfade-test",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-32000-1-1920137.wav",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/tail.wav",
+        "--duration",
+        "0",
+        "--mode",
+        "disabled",
+        "--output",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/source-32000-1-1920137-decoded.wav"
+      ]
+    },
+    {
+      "case": "transition",
+      "mode": "disabled",
+      "fade_seconds": 0.01,
+      "output_frames": 174,
+      "incoming_gain_offset_frames": 101,
+      "first_nonzero_gain_frame": 101,
+      "passed": true,
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/engine-target/release/azuracast-engine",
+        "--crossfade-test",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/boundary-old.wav",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/boundary-new.wav",
+        "--duration",
+        "0.01",
+        "--mode",
+        "disabled",
+        "--output",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/boundary-disabled-0.01.wav"
+      ]
+    },
+    {
+      "case": "transition",
+      "mode": "normal",
+      "fade_seconds": 0,
+      "output_frames": 174,
+      "incoming_gain_offset_frames": 101,
+      "first_nonzero_gain_frame": 101,
+      "passed": true,
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/engine-target/release/azuracast-engine",
+        "--crossfade-test",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/boundary-old.wav",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/boundary-new.wav",
+        "--duration",
+        "0",
+        "--mode",
+        "normal",
+        "--output",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/boundary-normal-0.wav"
+      ]
+    },
+    {
+      "case": "transition",
+      "mode": "normal",
+      "fade_seconds": 0.000997732426303855,
+      "output_frames": 130,
+      "incoming_gain_offset_frames": 57,
+      "first_nonzero_gain_frame": 58,
+      "passed": true,
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/engine-target/release/azuracast-engine",
+        "--crossfade-test",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/boundary-old.wav",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/boundary-new.wav",
+        "--duration",
+        "0.000997732426303855",
+        "--mode",
+        "normal",
+        "--output",
+        "/home/anne/.cache/azuracast-qualification/application/milestone8/offline/boundary-normal-0.000997732426303855.wav"
+      ]
+    }
+  ],
+  "longest_fixture_seconds": 60.00428125,
+  "equivalent_real_time_run_performed": false
+}

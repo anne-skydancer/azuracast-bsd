@@ -1,0 +1,48 @@
+
+FILE: backend/src/Controller/Api/Stations/ServicesController.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 1 WARNING AFFECTING 1 LINE
+----------------------------------------------------------------------
+ 157 | WARNING | Line exceeds 120 characters; contains 125 characters
+----------------------------------------------------------------------
+
+
+FILE: backend/src/Entity/ApiGenerator/SongHistoryApiGenerator.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 1 WARNING AFFECTING 1 LINE
+----------------------------------------------------------------------
+ 74 | WARNING | Line exceeds 120 characters; contains 134 characters
+----------------------------------------------------------------------
+
+
+FILE: backend/src/Radio/Backend/Command/NativePlaybackFeedback.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 7 WARNINGS AFFECTING 7 LINES
+----------------------------------------------------------------------
+  23 | WARNING | Line exceeds 120 characters; contains 126 characters
+  32 | WARNING | Line exceeds 120 characters; contains 123 characters
+  41 | WARNING | Line exceeds 120 characters; contains 121 characters
+ 180 | WARNING | Line exceeds 120 characters; contains 131 characters
+ 268 | WARNING | Line exceeds 120 characters; contains 129 characters
+ 308 | WARNING | Line exceeds 120 characters; contains 124 characters
+ 314 | WARNING | Line exceeds 120 characters; contains 133 characters
+----------------------------------------------------------------------
+
+
+FILE: backend/src/Radio/EngineProtocol.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 1 WARNING AFFECTING 1 LINE
+----------------------------------------------------------------------
+ 94 | WARNING | Line exceeds 120 characters; contains 127 characters
+----------------------------------------------------------------------
+
+
+FILE: backend/src/Radio/PlaybackReporting.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 2 WARNINGS AFFECTING 2 LINES
+----------------------------------------------------------------------
+ 50 | WARNING | Line exceeds 120 characters; contains 124 characters
+ 85 | WARNING | Line exceeds 120 characters; contains 122 characters
+----------------------------------------------------------------------
+
+Time: 332ms; Memory: 14MB

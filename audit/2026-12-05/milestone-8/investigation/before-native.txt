@@ -1,0 +1,20 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-nf_37i76
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000200
+
+CAUSAL COMPLETION PRESERVED False
+Traceback (most recent call last):
+  File "/home/anne/.cache/azuracast-qualification/application/milestone8/before_run.py", line 6, in <module>
+    sys.argv=[str(source),str(c/'milestone6/profile'),'--scenario','faults','--engine',str(c/'milestone7/engine-target/release/azuracast-engine'),'--icecast',str(c/'milestone5d/icecast-source/icecast-2.5.0/src/icecast'),'--vendor',str(c/'milestone5e/vendor/autoload.php')];exec(compile(source.read_text(),str(source),'exec'),{'__file__':str(source),'__name__':'__main__'})
+                                                                                                                                                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/run.py", line 138, in <module>
+    qualify(root, cache, run, env, vendor)
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/broadcast.py", line 98, in qualify
+    execute(root,cache,run,env,vendor,fixture,php,request,rows,sql,listeners,restarted,pool,gateway)
+  File "/home/anne/.cache/azuracast-qualification/application/milestone8/before.py", line 14, in execute
+    assert result['completion_preserved'],'late interruption overwrote already completed playback'
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: late interruption overwrote already completed playback

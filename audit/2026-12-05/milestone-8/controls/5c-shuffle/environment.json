@@ -1,0 +1,9 @@
+{
+  "platform": "FreeBSD-15.1-RELEASE-p7-amd64-64bit-ELF",
+  "uid": 1001,
+  "port": 57294,
+  "head": "2db822bea9019675ea01cee9218706773750d9df",
+  "dirty": " M backend/src/Controller/Api/Stations/ProfileAction.php\n M backend/src/Controller/Api/Stations/ServicesController.php\n M backend/src/Entity/Api/NowPlaying/NowPlaying.php\n M backend/src/Entity/Api/NowPlaying/SongHistory.php\n M backend/src/Entity/Api/StationServiceStatus.php\n M backend/src/Entity/ApiGenerator/NowPlayingApiGenerator.php\n M backend/src/Entity/ApiGenerator/SongHistoryApiGenerator.php\n M backend/src/Entity/EngineFeedbackReceipt.php\n M backend/src/Entity/SongHistory.php\n M backend/src/Entity/Station.php\n M backend/src/Radio/AutoDJ/Annotations.php\n M backend/src/Radio/Backend/Command/FeedbackCommand.php\n M backend/src/Radio/Backend/Command/NextSongCommand.php\n M backend/src/Radio/Backend/StreamEngine.php\n M backend/src/Radio/EngineProtocol.php\n M engine/src/callbacks.rs\n M engine/src/control.rs\n M engine/src/feedback.rs\n M engine/src/main.rs\n M engine/src/pipeline.rs\n M engine/src/server.rs\n M frontend/components/Public/FullPlayer/SongHistory.vue\n M frontend/components/Stations/Profile/BackendPanel.vue\n M frontend/components/Stations/Reports/Timeline.vue\n M frontend/entities/ApiInterfaces.ts\n M tests/Broadcast/.gitignore\n?? audit/2026-12-05/milestone-8/\n?? backend/src/Entity/PostgresMigration/Version20261205000300.php\n?? backend/src/Radio/Backend/Command/NativePlaybackFeedback.php\n?? backend/src/Radio/PlaybackReporting.php\n?? engine/src/reporting.rs\n?? tests/DurableFeedback/\n",
+  "server_exit": 0,
+  "scope": "one real application-to-engine broadcasting slice; socket-only private PostgreSQL; no production services"
+}

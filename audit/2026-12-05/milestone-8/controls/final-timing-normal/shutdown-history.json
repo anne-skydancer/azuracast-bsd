@@ -1,0 +1,260 @@
+[
+  {
+    "id": 1,
+    "engine_playback_id": "v1.1796448593388.643b5f45a333c2eb5f2e8ef6b17601db:1",
+    "engine_playback": {
+      "version": 2,
+      "occurrence_id": "v1.1796448593388.643b5f45a333c2eb5f2e8ef6b17601db:1",
+      "kind": "completed",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 187441,
+      "position_frames": 187441,
+      "duration_frames": 187441,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796448597641,
+      "event_sequence": 3,
+      "metadata": {
+        "title": "Tone 330",
+        "artist": "Native"
+      },
+      "reporting_version": 2,
+      "calendar_observation_uncertain": false,
+      "out_of_order_seen": false,
+      "start": {
+        "version": 2,
+        "occurrence_id": "v1.1796448593388.643b5f45a333c2eb5f2e8ef6b17601db:1",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 0,
+        "position_frames": 0,
+        "duration_frames": 187441,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796448593490
+      },
+      "start_known": true,
+      "reconciled": false,
+      "final_position_known": true,
+      "end_time_known": true,
+      "reporting_active": false,
+      "reporting_state": "confirmed_endpoints"
+    },
+    "timestamp_end": "2026-12-05T05:29:57.641"
+  },
+  {
+    "id": 2,
+    "engine_playback_id": "v1.1796448593388.643b5f45a333c2eb5f2e8ef6b17601db:2",
+    "engine_playback": {
+      "version": 2,
+      "occurrence_id": "v1.1796448593388.643b5f45a333c2eb5f2e8ef6b17601db:2",
+      "kind": "completed",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 354237,
+      "position_frames": 188846,
+      "duration_frames": 188846,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796448601424,
+      "event_sequence": 5,
+      "metadata": {
+        "title": "Tone 440",
+        "artist": "Native"
+      },
+      "reporting_version": 2,
+      "calendar_observation_uncertain": false,
+      "out_of_order_seen": false,
+      "start": {
+        "version": 2,
+        "occurrence_id": "v1.1796448593388.643b5f45a333c2eb5f2e8ef6b17601db:2",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 165392,
+        "position_frames": 1,
+        "duration_frames": 188846,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796448597240
+      },
+      "start_known": true,
+      "reconciled": false,
+      "final_position_known": true,
+      "end_time_known": true,
+      "reporting_active": false,
+      "reporting_state": "confirmed_endpoints"
+    },
+    "timestamp_end": "2026-12-05T05:30:01.424"
+  },
+  {
+    "id": 3,
+    "engine_playback_id": "v1.1796448593388.643b5f45a333c2eb5f2e8ef6b17601db:3",
+    "engine_playback": {
+      "version": 2,
+      "occurrence_id": "v1.1796448593388.643b5f45a333c2eb5f2e8ef6b17601db:3",
+      "kind": "completed",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 519613,
+      "position_frames": 187426,
+      "duration_frames": 187426,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796448605173,
+      "event_sequence": 8,
+      "metadata": {
+        "title": "Tone 550",
+        "artist": "Native"
+      },
+      "reporting_version": 2,
+      "calendar_observation_uncertain": false,
+      "out_of_order_seen": false,
+      "start": {
+        "version": 2,
+        "occurrence_id": "v1.1796448593388.643b5f45a333c2eb5f2e8ef6b17601db:3",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 332188,
+        "position_frames": 1,
+        "duration_frames": 187426,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796448601024
+      },
+      "start_known": true,
+      "reconciled": true,
+      "final_position_known": true,
+      "end_time_known": true,
+      "reporting_active": false,
+      "reporting_state": "confirmed_endpoints"
+    },
+    "timestamp_end": "2026-12-05T05:30:05.173"
+  },
+  {
+    "id": 4,
+    "engine_playback_id": "v1.1796448593388.643b5f45a333c2eb5f2e8ef6b17601db:4",
+    "engine_playback": {
+      "version": 2,
+      "occurrence_id": "v1.1796448593388.643b5f45a333c2eb5f2e8ef6b17601db:4",
+      "kind": "completed",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 685143,
+      "position_frames": 187580,
+      "duration_frames": 187580,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796448608927,
+      "event_sequence": 10,
+      "metadata": {
+        "title": "Tone 660",
+        "artist": "Native"
+      },
+      "reporting_version": 2,
+      "calendar_observation_uncertain": false,
+      "out_of_order_seen": false,
+      "start": {
+        "version": 2,
+        "occurrence_id": "v1.1796448593388.643b5f45a333c2eb5f2e8ef6b17601db:4",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 497564,
+        "position_frames": 1,
+        "duration_frames": 187580,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796448604773
+      },
+      "start_known": true,
+      "reconciled": false,
+      "final_position_known": true,
+      "end_time_known": true,
+      "reporting_active": false,
+      "reporting_state": "confirmed_endpoints"
+    },
+    "timestamp_end": "2026-12-05T05:30:08.927"
+  },
+  {
+    "id": 5,
+    "engine_playback_id": "v1.1796448593388.643b5f45a333c2eb5f2e8ef6b17601db:5",
+    "engine_playback": {
+      "version": 2,
+      "occurrence_id": "v1.1796448593388.643b5f45a333c2eb5f2e8ef6b17601db:5",
+      "kind": "completed",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 850534,
+      "position_frames": 187441,
+      "duration_frames": 187441,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796448612677,
+      "event_sequence": 12,
+      "metadata": {
+        "title": "Tone 330",
+        "artist": "Native"
+      },
+      "reporting_version": 2,
+      "calendar_observation_uncertain": false,
+      "out_of_order_seen": false,
+      "start": {
+        "version": 2,
+        "occurrence_id": "v1.1796448593388.643b5f45a333c2eb5f2e8ef6b17601db:5",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 663094,
+        "position_frames": 1,
+        "duration_frames": 187441,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796448608527
+      },
+      "start_known": true,
+      "reconciled": false,
+      "final_position_known": true,
+      "end_time_known": true,
+      "reporting_active": false,
+      "reporting_state": "confirmed_endpoints"
+    },
+    "timestamp_end": "2026-12-05T05:30:12.677"
+  },
+  {
+    "id": 6,
+    "engine_playback_id": "v1.1796448593388.643b5f45a333c2eb5f2e8ef6b17601db:6",
+    "engine_playback": {
+      "version": 2,
+      "occurrence_id": "v1.1796448593388.643b5f45a333c2eb5f2e8ef6b17601db:6",
+      "kind": "interrupted",
+      "source": "autodj",
+      "sample_rate": 44100,
+      "output_frame": 890224,
+      "position_frames": 61740,
+      "duration_frames": 188846,
+      "cue_in_frames": 0,
+      "observed_at_ms": 1796448613577,
+      "event_sequence": 14,
+      "metadata": {
+        "title": "Tone 440",
+        "artist": "Native"
+      },
+      "reporting_version": 2,
+      "calendar_observation_uncertain": false,
+      "out_of_order_seen": false,
+      "start": {
+        "version": 2,
+        "occurrence_id": "v1.1796448593388.643b5f45a333c2eb5f2e8ef6b17601db:6",
+        "kind": "started",
+        "source": "autodj",
+        "sample_rate": 44100,
+        "output_frame": 828485,
+        "position_frames": 1,
+        "duration_frames": 188846,
+        "cue_in_frames": 0,
+        "observed_at_ms": 1796448612276
+      },
+      "start_known": true,
+      "reconciled": true,
+      "final_position_known": true,
+      "end_time_known": true,
+      "reporting_active": false,
+      "reporting_state": "confirmed_endpoints"
+    },
+    "timestamp_end": "2026-12-05T05:30:13.577"
+  }
+]

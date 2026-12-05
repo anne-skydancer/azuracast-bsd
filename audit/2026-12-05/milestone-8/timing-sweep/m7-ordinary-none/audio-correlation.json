@@ -1,0 +1,150 @@
+{
+  "paced_audio_seconds": 19.63612244897959,
+  "observed_monotonic_seconds": 19.646840670495294,
+  "pacing_difference_seconds": -0.010718221515702453,
+  "pacing_tolerance_seconds": 0.1204423864884302,
+  "pacing_observation": "HTTP snapshot midpoint; 100 ms emission quantum plus request bracket and 20 ms scheduling allowance",
+  "passed": true,
+  "mode": "none",
+  "fade_seconds": 0,
+  "occurrences": [
+    {
+      "history_id": 1,
+      "occurrence_id": "v1.1796447960975.6958d0c802d6c58dd63cf56467fd13e1:1",
+      "media_id": 1,
+      "playlist_id": 1,
+      "frequency": 330,
+      "start_frame": 0,
+      "end_frame": 187441,
+      "duration_frames": 187441,
+      "played_frames": 187441,
+      "kind": "completed"
+    },
+    {
+      "history_id": 2,
+      "occurrence_id": "v1.1796447960975.6958d0c802d6c58dd63cf56467fd13e1:2",
+      "media_id": 2,
+      "playlist_id": 1,
+      "frequency": 440,
+      "start_frame": 187441,
+      "end_frame": 376287,
+      "duration_frames": 188846,
+      "played_frames": 188846,
+      "kind": "completed"
+    },
+    {
+      "history_id": 3,
+      "occurrence_id": "v1.1796447960975.6958d0c802d6c58dd63cf56467fd13e1:3",
+      "media_id": 3,
+      "playlist_id": 1,
+      "frequency": 550,
+      "start_frame": 376287,
+      "end_frame": 563713,
+      "duration_frames": 187426,
+      "played_frames": 187426,
+      "kind": "completed"
+    },
+    {
+      "history_id": 4,
+      "occurrence_id": "v1.1796447960975.6958d0c802d6c58dd63cf56467fd13e1:4",
+      "media_id": 4,
+      "playlist_id": 1,
+      "frequency": 660,
+      "start_frame": 563713,
+      "end_frame": 751293,
+      "duration_frames": 187580,
+      "played_frames": 187580,
+      "kind": "completed"
+    },
+    {
+      "history_id": 5,
+      "occurrence_id": "v1.1796447960975.6958d0c802d6c58dd63cf56467fd13e1:5",
+      "media_id": 1,
+      "playlist_id": 1,
+      "frequency": 330,
+      "start_frame": 751293,
+      "end_frame": 901233,
+      "duration_frames": 187441,
+      "played_frames": 149940,
+      "kind": "interrupted"
+    }
+  ],
+  "listeners": {
+    "pipeline": {
+      "frames": 901233,
+      "decoded_seconds": 20.436122448979592,
+      "tone_order": [
+        330,
+        440,
+        550,
+        660,
+        330
+      ]
+    },
+    "icecast": {
+      "frames": 884736,
+      "decoded_seconds": 20.06204081632653,
+      "tone_order": [
+        330,
+        440,
+        550,
+        660,
+        330
+      ],
+      "transition_intervals": [
+        {
+          "frequency": 440,
+          "decoded_interval_seconds": 4.3,
+          "expected_seconds": 4.282222222222222,
+          "tolerance_seconds": 0.16
+        },
+        {
+          "frequency": 550,
+          "decoded_interval_seconds": 4.2,
+          "expected_seconds": 4.250022675736961,
+          "tolerance_seconds": 0.16
+        },
+        {
+          "frequency": 660,
+          "decoded_interval_seconds": 4.3,
+          "expected_seconds": 4.253514739229025,
+          "tolerance_seconds": 0.16
+        }
+      ]
+    },
+    "hls": {
+      "frames": 851968,
+      "decoded_seconds": 19.319002267573698,
+      "tone_order": [
+        330,
+        440,
+        550,
+        660,
+        330
+      ],
+      "transition_intervals": [
+        {
+          "frequency": 440,
+          "decoded_interval_seconds": 4.3,
+          "expected_seconds": 4.282222222222222,
+          "tolerance_seconds": 0.16
+        },
+        {
+          "frequency": 550,
+          "decoded_interval_seconds": 4.2,
+          "expected_seconds": 4.250022675736961,
+          "tolerance_seconds": 0.16
+        },
+        {
+          "frequency": 660,
+          "decoded_interval_seconds": 4.3,
+          "expected_seconds": 4.253514739229025,
+          "tolerance_seconds": 0.16
+        }
+      ]
+    }
+  },
+  "analysis_window_frames": 4410,
+  "onset_resolution_seconds": 0.1,
+  "note": "PCM-relative intervals; encoder priming and capture offset are not acoustic wall-clock latency."
+}

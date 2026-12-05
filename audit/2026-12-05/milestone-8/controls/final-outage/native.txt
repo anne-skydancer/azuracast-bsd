@@ -1,0 +1,25 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-nlyjsops
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000300
+
+PASS frontend_start_a
+PASS frontend_start_b
+PASS skip_responsive_during_feedback_outage
+PASS backend_start_0
+PASS backend_start_1
+PASS full_outbox_uses_bounded_recovery_evidence
+PASS unavailable_feedback_does_not_create_false_history
+PASS other_station_acknowledges_independently
+PASS backlog_recovers_after_application_feedback_returns
+PASS backend_stop_a
+PASS backend_stop_b
+PASS reconciliation_creates_distinct_confirmed_occurrences
+PASS retained_endpoints_close_without_fabricated_positions
+PASS independent_station_media_ownership
+PASS decoded_audio_continues_a-mp3
+PASS decoded_audio_continues_a-hls
+PASS decoded_audio_continues_b-mp3
+PASS decoded_audio_continues_b-hls

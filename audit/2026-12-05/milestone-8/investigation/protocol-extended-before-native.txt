@@ -1,0 +1,44 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-361gygrt
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000300
+
+PASS completion_before_commencement_ack
+PASS unknown_start_is_not_fabricated
+PASS late_commencement_fills_start_only
+PASS identical_replay_idempotent
+PASS conflicting_identity_rejected_without_mutation
+PASS completed_occurrence_never_reopened
+PASS foreign_station_body_rejected
+PASS foreign_media_rejected
+PASS same_millisecond_distinct_occurrences
+PASS stale_checkpoint_does_not_block_completed_evidence
+PASS open_occurrence_persisted
+PASS terminated_open_position_remains_unknown
+PASS expired_transport_rejected
+PASS fresh_reconciliation_preserves_old_observation
+PASS transaction_failure_rolls_back_history_and_receipt
+PASS retry_after_rollback_commits_once
+PASS receipt_expiration_advances_causal_fence
+PASS retired_replay_cannot_mutate_history
+PASS database_feedback_bookkeeping_bounded
+PASS unrecoverable_reference_has_committed_disposition
+PASS production_receipt_cap_enforced_transactionally
+PASS clock_rollback_restart_uses_explicit_previous_execution
+PASS retired_execution_cannot_reclaim_station
+FAIL metadata_does_not_resume_interrupted_audio
+PASS emitted_resume_explicitly_reopens_interrupted_occurrence
+Traceback (most recent call last):
+  File "/repos/azuracast-bsd/tests/DurableFeedback/run.py", line 9, in <module>
+    sys.argv=[str(original),a.cache,'--scenario','faults','--script',('tests/DurableFeedback/setup.php' if a.checks in ['checks','protocol'] else 'tests/DurableFeedback/recovery_setup.php'),'--engine',str(a.engine),'--icecast',str(a.icecast),'--vendor',str(a.vendor)];source=original.read_text().replace("'tests/ApplicationLifecycle/','build/patches/'","'tests/ApplicationLifecycle/','tests/DurableFeedback/','build/patches/'");exec(compile(source,str(original),'exec'),{'__file__':str(original),'__name__':'__main__'})
+                                                                                                                                                                                                                                                                                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/run.py", line 138, in <module>
+    qualify(root, cache, run, env, vendor)
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/broadcast.py", line 98, in qualify
+    execute(root,cache,run,env,vendor,fixture,php,request,rows,sql,listeners,restarted,pool,gateway)
+  File "/repos/azuracast-bsd/tests/DurableFeedback/protocol.py", line 75, in execute
+    if not all(x['passed'] for x in report.values()):raise AssertionError([k for k,v in report.items() if not v['passed']])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['metadata_does_not_resume_interrupted_audio']

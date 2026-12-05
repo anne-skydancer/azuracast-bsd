@@ -1,0 +1,159 @@
+{
+  "frontend_start_a": {
+    "passed": true,
+    "detail": null
+  },
+  "frontend_start_b": {
+    "passed": true,
+    "detail": null
+  },
+  "skip_responsive_during_feedback_outage": {
+    "passed": true,
+    "detail": {
+      "elapsed_seconds": 0.011178062995895743
+    }
+  },
+  "backend_start_0": {
+    "passed": true,
+    "detail": null
+  },
+  "backend_start_1": {
+    "passed": true,
+    "detail": null
+  },
+  "full_outbox_uses_bounded_recovery_evidence": {
+    "passed": true,
+    "detail": {
+      "initialized": true,
+      "durable": true,
+      "recovery_pending": false,
+      "pending_events": 64,
+      "retained_occurrences": 47,
+      "oldest_pending_ms": 1796448654249,
+      "last_acknowledged_ms": null,
+      "last_durable_sequence": 93,
+      "unadmitted_events": 0,
+      "expired_events": 0,
+      "capacity_compactions": 29,
+      "evicted_occurrences": 0,
+      "storage_failures": 0,
+      "error": null,
+      "resource_observation": {
+        "journal_bytes": 127480,
+        "rss_kib_and_cpu_percent": ",%cpu=\n 25144",
+        "descriptor_rows": 19,
+        "scope": "single bounded-outage observation, not a stability/endurance claim"
+      }
+    }
+  },
+  "unavailable_feedback_does_not_create_false_history": {
+    "passed": true,
+    "detail": null
+  },
+  "other_station_acknowledges_independently": {
+    "passed": true,
+    "detail": {
+      "initialized": true,
+      "durable": true,
+      "recovery_pending": false,
+      "pending_events": 0,
+      "retained_occurrences": 1,
+      "oldest_pending_ms": null,
+      "last_acknowledged_ms": 1796448684255,
+      "last_durable_sequence": 9,
+      "unadmitted_events": 0,
+      "expired_events": 0,
+      "capacity_compactions": 0,
+      "evicted_occurrences": 0,
+      "storage_failures": 0,
+      "error": null,
+      "resource_observation": {
+        "journal_bytes": 2251,
+        "rss_kib_and_cpu_percent": ",%cpu=\n 40764",
+        "descriptor_rows": 19,
+        "scope": "single bounded-outage observation, not a stability/endurance claim"
+      }
+    }
+  },
+  "backlog_recovers_after_application_feedback_returns": {
+    "passed": true,
+    "detail": {
+      "seconds": 20.634115934954025,
+      "state": {
+        "initialized": true,
+        "durable": true,
+        "recovery_pending": false,
+        "pending_events": 0,
+        "retained_occurrences": 1,
+        "oldest_pending_ms": null,
+        "last_acknowledged_ms": 1796448704960,
+        "last_durable_sequence": 172,
+        "unadmitted_events": 0,
+        "expired_events": 0,
+        "capacity_compactions": 31,
+        "evicted_occurrences": 0,
+        "storage_failures": 0,
+        "error": null
+      }
+    }
+  },
+  "backend_stop_a": {
+    "passed": true,
+    "detail": null
+  },
+  "backend_stop_b": {
+    "passed": true,
+    "detail": null
+  },
+  "reconciliation_creates_distinct_confirmed_occurrences": {
+    "passed": true,
+    "detail": {
+      "a_rows": 79,
+      "b_rows": 7
+    }
+  },
+  "retained_endpoints_close_without_fabricated_positions": {
+    "passed": true,
+    "detail": null
+  },
+  "independent_station_media_ownership": {
+    "passed": true,
+    "detail": null
+  },
+  "decoded_audio_continues_a-mp3": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 50.677625,
+      "during_outage_windows": 201,
+      "maximum_silent_decoded_seconds": 0,
+      "decoded_format": "s16le mono 8000 Hz; arrival time is not HLS acoustic duration"
+    }
+  },
+  "decoded_audio_continues_a-hls": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 50.01375,
+      "during_outage_windows": 200,
+      "maximum_silent_decoded_seconds": 0,
+      "decoded_format": "s16le mono 8000 Hz; arrival time is not HLS acoustic duration"
+    }
+  },
+  "decoded_audio_continues_b-mp3": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 51.7225,
+      "during_outage_windows": 201,
+      "maximum_silent_decoded_seconds": 0,
+      "decoded_format": "s16le mono 8000 Hz; arrival time is not HLS acoustic duration"
+    }
+  },
+  "decoded_audio_continues_b-hls": {
+    "passed": true,
+    "detail": {
+      "decoded_seconds": 50.01375,
+      "during_outage_windows": 200,
+      "maximum_silent_decoded_seconds": 0,
+      "decoded_format": "s16le mono 8000 Hz; arrival time is not HLS acoustic duration"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+EVIDENCE /home/anne/.cache/azuracast-qualification/application/milestone6/profile/lifecycle-runs/lifecycle-9qz0xk3d
+CREATE ROLE
+CREATE DATABASE
+[OK] Metadata storage synchronized
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000300
+
+PASS frontend_start_a
+PASS frontend_start_b
+PASS two_actual_listener_streams
+PASS application_backend_start
+PASS two_actual_hls_streams
+PASS native_process_payloads
+PASS authenticated_control_readiness
+PASS startup_status_matches_audio
+PASS legacy_receipt_created_before_upgrade
+PASS concurrent_identical_claim_is_idempotent
+PASS repeated_claim_does_not_mutate_cue
+PASS concurrent_distinct_claims_are_distinct
+PASS versioned_feedback_commits_and_acknowledges
+PASS versioned_feedback_replay_is_idempotent
+PASS conflicting_feedback_identity_rejected
+PASS different_identity_cannot_repeat_queue_history
+PASS late_feedback_is_historical_without_rewind
+PASS feedback_expired_rejected
+PASS feedback_future_rejected
+PASS foreign_queue_and_media_rejected
+PASS foreign_station_key_rejected
+PASS legacy_receipt_growth_fenced_after_upgrade
+PASS existing_legacy_receipt_still_acknowledges
+PASS concurrent_request_admission_remains_unique
+PASS concurrent_scheduler_request_consumption_remains_unique
+PASS empty_storage_preserves_catalog
+PASS restored_storage_inventory
+PASS lost_feedback_ack_observed
+PASS lost_ack_deduplicated
+Traceback (most recent call last):
+  File "/repos/azuracast-bsd/tests/DurableFeedback/regressions.py", line 30, in <module>
+    exec(compile(adapted(script),str(script),'exec'),{'__file__':str(script),'__name__':'__main__'})
+  File "/repos/azuracast-bsd/tests/AudioTiming/regressions.py", line 37, in <module>
+    sys.path.insert(0,str(script.parent));sys.argv=[str(script),*args];runpy.run_path(str(script),run_name='__main__')
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/run.py", line 138, in <module>
+    qualify(root, cache, run, env, vendor)
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/broadcast.py", line 98, in qualify
+    execute(root,cache,run,env,vendor,fixture,php,request,rows,sql,listeners,restarted,pool,gateway)
+  File "/repos/azuracast-bsd/tests/ApplicationLifecycle/faults.py", line 138, in execute
+    pending_ids={int(json.loads(p.read_text())['payload']['sq_id']) for p in (Path(f['a']['config_dir']).parent/'temp/feedback').glob('*.json')}
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+KeyError: 'payload'

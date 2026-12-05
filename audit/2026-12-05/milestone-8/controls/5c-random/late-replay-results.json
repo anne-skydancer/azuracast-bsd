@@ -1,0 +1,36 @@
+{
+  "event_id": "v1.1796448254710.2f0a22b39e694a74a09bca1e6d745c11.1",
+  "requests": [
+    [
+      200,
+      true
+    ],
+    [
+      200,
+      true
+    ]
+  ],
+  "blocked_queries": [
+    {
+      "wait_event_type": "Lock",
+      "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+    },
+    {
+      "wait_event_type": "Lock",
+      "query": "SELECT id FROM station WHERE id = $1 FOR UPDATE"
+    }
+  ],
+  "current_song_before": [
+    {
+      "current_song_id": 13
+    }
+  ],
+  "current_song_after": [
+    {
+      "current_song_id": 13
+    }
+  ],
+  "history_count": 10,
+  "receipt_count": 26,
+  "public_history_id": 13
+}

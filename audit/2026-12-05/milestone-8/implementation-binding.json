@@ -1,0 +1,37 @@
+{
+  "implementation_revision": "0d0abed92b7c2e7b1aa33a5f3c4f9ebd883050fa",
+  "qualified_run_HEAD": "2db822bea9019675ea01cee9218706773750d9df plus recorded working-source hashes",
+  "final_controls": {
+    "final-protocol": {
+      "core_files_verified_against_implementation": 76,
+      "core_mismatches": {},
+      "binary_matches_final": true
+    },
+    "final-recovery": {
+      "core_files_verified_against_implementation": 76,
+      "core_mismatches": {},
+      "binary_matches_final": true
+    },
+    "final-outage": {
+      "core_files_verified_against_implementation": 76,
+      "core_mismatches": {},
+      "binary_matches_final": true
+    },
+    "final-timing-normal": {
+      "core_files_verified_against_implementation": 76,
+      "core_mismatches": {},
+      "binary_matches_final": true
+    },
+    "final-timing-short": {
+      "core_files_verified_against_implementation": 76,
+      "core_mismatches": {},
+      "binary_matches_final": true
+    },
+    "final-5d": {
+      "core_files_verified_against_implementation": 76,
+      "core_mismatches": {},
+      "binary_matches_final": true
+    }
+  },
+  "test_only_followup": "Resource ps column format corrected and probed natively; trailing EOF whitespace and generated-cache exclusion do not alter broadcasting assertions. Original resource observation includes RSS but no usable CPU percentage."
+}

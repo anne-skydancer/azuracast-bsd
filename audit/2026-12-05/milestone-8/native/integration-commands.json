@@ -1,0 +1,100 @@
+[
+  {
+    "name": "protocol-qualified",
+    "command": [
+      "python3.12",
+      "tests/DurableFeedback/run.py",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+      "--engine",
+      "/home/anne/.cache/azuracast-qualification/application/milestone8/engine-target/release/azuracast-engine",
+      "--icecast",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5d/icecast-source/icecast-2.5.0/src/icecast",
+      "--vendor",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/autoload.php",
+      "--checks",
+      "protocol"
+    ],
+    "exit": 0,
+    "seconds": 10.113253831863403
+  },
+  {
+    "name": "5b",
+    "command": [
+      "python3.12",
+      "tests/DurableFeedback/regressions.py",
+      "5b",
+      "--timeline-contract"
+    ],
+    "exit": 0,
+    "seconds": 62.65493822097778
+  },
+  {
+    "name": "5c-sequential",
+    "command": [
+      "python3.12",
+      "tests/DurableFeedback/regressions.py",
+      "5c",
+      "--timeline-contract",
+      "--order",
+      "sequential"
+    ],
+    "exit": 0,
+    "seconds": 111.7997772693634
+  },
+  {
+    "name": "5c-shuffle",
+    "command": [
+      "python3.12",
+      "tests/DurableFeedback/regressions.py",
+      "5c",
+      "--timeline-contract",
+      "--order",
+      "shuffle"
+    ],
+    "exit": 0,
+    "seconds": 111.91172504425049
+  },
+  {
+    "name": "5c-random",
+    "command": [
+      "python3.12",
+      "tests/DurableFeedback/regressions.py",
+      "5c",
+      "--timeline-contract",
+      "--order",
+      "random"
+    ],
+    "exit": 0,
+    "seconds": 112.37571096420288
+  },
+  {
+    "name": "baseline-m4",
+    "command": [
+      "python3.12",
+      "tests/DurableFeedback/regressions.py",
+      "baseline-m4"
+    ],
+    "exit": 0,
+    "seconds": 73.65334177017212
+  },
+  {
+    "name": "m4",
+    "command": [
+      "python3.12",
+      "tests/DurableFeedback/regressions.py",
+      "m4"
+    ],
+    "exit": 0,
+    "seconds": 75.41254258155823
+  },
+  {
+    "name": "readiness",
+    "command": [
+      "python3.12",
+      "tests/DurableFeedback/regressions.py",
+      "readiness"
+    ],
+    "exit": 0,
+    "seconds": 7.847465753555298
+  }
+]

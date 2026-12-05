@@ -1,0 +1,38 @@
+{
+  "implementation_revision": "0d0abed92b7c2e7b1aa33a5f3c4f9ebd883050fa",
+  "final_engine_sha256": "22f8fd6e0891dd2707b3048e95ac346c503261c0d7c666c2aec8f49300586f4b",
+  "rust_unit_passed": 139,
+  "native_codec_controls_passed": 2,
+  "offline_cases_passed": 13,
+  "storage_controls_passed": 19,
+  "legacy_php_tests_passed": 7,
+  "legacy_php_assertions": 22,
+  "focused_check_counts": {
+    "final-protocol": 26,
+    "final-recovery": 29,
+    "final-outage": 18,
+    "final-5d": 67
+  },
+  "qualified_controls": 20,
+  "retained_decoded_audio_files": 67,
+  "saturated_outage": {
+    "seconds": 30,
+    "peak_pending": 64,
+    "retained_occurrences_at_outage_end": 47,
+    "compactions_at_outage_end": 29,
+    "journal_bytes_a": 127480,
+    "journal_bytes_b": 2251,
+    "descriptor_rows_each": [
+      19,
+      19
+    ],
+    "recovery_seconds": 20.634115934954025,
+    "confirmed_history_rows_a": 79,
+    "confirmed_history_rows_b": 7
+  },
+  "review_recommendation": "accept within documented bounded implementation and focused native qualification scope",
+  "release_candidate_soak": false,
+  "m9_started": false,
+  "lua_started": false,
+  "pushed": false
+}

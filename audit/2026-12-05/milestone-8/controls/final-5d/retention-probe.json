@@ -1,0 +1,18 @@
+{
+  "station_id": 3,
+  "instance": "v1.1796448389326.aec147152c586f68a22669dd952915b6",
+  "event_id": "v1.1796448389470.aec147152c586f68a22669dd952915b6.1",
+  "body": {
+    "media_id": "2",
+    "sq_id": "14",
+    "playlist_id": "3"
+  },
+  "legacy_event": "legacy-retained-probe",
+  "legacy_body": {
+    "media_id": "1",
+    "sq_id": "13",
+    "playlist_id": "3"
+  },
+  "history_count": 3,
+  "created_at": 1796448390.0778272
+}
