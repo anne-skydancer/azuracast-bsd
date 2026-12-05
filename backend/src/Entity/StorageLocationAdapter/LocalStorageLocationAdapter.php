@@ -26,7 +26,7 @@ final class LocalStorageLocationAdapter extends AbstractStorageLocationLocationA
     {
         $filteredPath = self::filterPath($this->storageLocation->path);
 
-        return new LocalFilesystemAdapter($filteredPath);
+        return new LocalFilesystemAdapter($filteredPath, requiredMounts: $this->storageLocation->requiredMounts);
     }
 
     public function getFilesystem(): ExtendedFilesystemInterface

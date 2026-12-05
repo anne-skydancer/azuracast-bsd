@@ -7,6 +7,7 @@ namespace App\Radio\Backend\Command;
 use App\Entity\Station;
 use App\Flysystem\StationFilesystems;
 use InvalidArgumentException;
+use RuntimeException;
 
 final class CopyCommand extends AbstractCommand
 {
@@ -26,6 +27,9 @@ final class CopyCommand extends AbstractCommand
         $mediaFs = $this->stationFilesystems->getMediaFilesystem($station);
         $localPath = $mediaFs->getLocalPath($uri);
 
+        if (!is_file($localPath) || !is_readable($localPath) || filesize($localPath) === 0) {
+            throw new RuntimeException('Media storage file is missing, empty or unreadable');
+        }
         return [
             'uri' => $localPath,
             'isTemp' => !$mediaFs->isLocal(),

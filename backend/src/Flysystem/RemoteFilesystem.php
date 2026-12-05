@@ -41,23 +41,24 @@ final class RemoteFilesystem extends AbstractFilesystem
     /** @inheritDoc */
     public function getLocalPath(string $path): string
     {
-        $tempLocalPath = $this->localPath->prefixPath(
-            substr(md5($path), 0, 10) . '_' . basename($path),
-        );
-
-        $this->download($path, $tempLocalPath);
-        return $tempLocalPath;
+        return (new StagingFiles($this->localPath->prefixPath('')))->receive($this, $path);
     }
 
     /** @inheritDoc */
     public function withLocalFile(string $path, callable $function): mixed
     {
         $localPath = $this->getLocalPath($path);
-
+        $lease = fopen($localPath, 'rb');
+        if ($lease === false || !flock($lease, LOCK_SH | LOCK_NB)) {
+            throw new RuntimeException('Staged media lease is unavailable');
+        }
         try {
             $returnVal = $function($localPath);
         } finally {
-            unlink($localPath);
+            fclose($lease);
+            if (is_file($localPath)) {
+                unlink($localPath);
+            }
         }
 
         return $returnVal;
@@ -84,21 +85,15 @@ final class RemoteFilesystem extends AbstractFilesystem
     /** @inheritDoc */
     public function download(string $from, string $localPath): void
     {
-        if (is_file($localPath)) {
-            if (filemtime($localPath) >= $this->lastModified($from)) {
-                touch($localPath);
-                return;
+        $staged = (new StagingFiles(dirname($localPath), allowEmpty: true))->receive($this, $from);
+        try {
+            if (!@rename($staged, $localPath)) {
+                throw new RuntimeException('Cannot atomically publish download; destination must be on the staging filesystem');
             }
-
-            unlink($localPath);
-        }
-
-        $stream = $this->readStream($from);
-
-        file_put_contents($localPath, $stream);
-
-        if (is_resource($stream)) {
-            fclose($stream);
+        } finally {
+            if (is_file($staged)) {
+                unlink($staged);
+            }
         }
     }
 }

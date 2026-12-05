@@ -127,6 +127,7 @@ final class CheckMediaTask extends AbstractTask
                 if (MimeType::isPathProcessable($file->path())) {
                     $pathHash = md5($file->path());
                     $musicFiles[$pathHash] = [
+                        'observed_size' => $size,
                         StorageAttributes::ATTRIBUTE_PATH => $file->path(),
                         StorageAttributes::ATTRIBUTE_LAST_MODIFIED => $file->lastModified(),
                     ];
@@ -180,6 +181,17 @@ final class CheckMediaTask extends AbstractTask
         }
 
         try {
+            $completeParents = $this->hasCompleteParents($storageLocation, $musicFiles, $fs, $allowEmptyStorage);
+        } catch (FilesystemException $exception) {
+            $this->logger->error('Storage changed during synchronization; catalogue retained.', ['exception' => $exception]);
+            return null;
+        }
+        if (!$completeParents) {
+            $this->logger->warning('Media synchronization is incomplete: a directory is unexpectedly empty or observed media changed during the scan. Catalogue retained; verify nested mounts or explicitly accept intentional empty storage.');
+            return null;
+        }
+
+        try {
             $this->processCoverArt($storageLocation, $fs, $coverFiles);
         } catch (FilesystemException $exception) {
             $this->logger->error(
@@ -197,7 +209,15 @@ final class CheckMediaTask extends AbstractTask
         $stats['total_files'] = count($musicFiles);
 
         // Check queue for existing pending processing entries.
-        $this->processExistingMediaRows($storageLocation, $musicFiles, $stats);
+        try {
+            $complete = $this->processExistingMediaRows($storageLocation, $musicFiles, $stats, $fs);
+        } catch (FilesystemException $exception) {
+            $this->logger->error('Storage became unavailable during reconciliation; remaining catalogue retained.', ['exception' => $exception]);
+            return null;
+        }
+        if (!$complete) {
+            return null;
+        }
 
         $storageLocation = $this->em->refetch($storageLocation);
 
@@ -211,6 +231,43 @@ final class CheckMediaTask extends AbstractTask
         $this->logger->debug(sprintf('Media processed for "%s".', $storageLocation), $stats);
 
         return $stats;
+    }
+
+    private function hasCompleteParents(StorageLocation $storageLocation, array $musicFiles, ExtendedFilesystemInterface $fs, bool $allowEmptyStorage): bool
+    {
+        if ($fs->isLocal()) {
+            $fs->getLocalPath('');
+            clearstatcache();
+            foreach ($musicFiles as $info) {
+                if (
+                    $fs->fileSize($info[StorageAttributes::ATTRIBUTE_PATH]) !== $info['observed_size']
+                    || $fs->lastModified($info[StorageAttributes::ATTRIBUTE_PATH]) !== $info[StorageAttributes::ATTRIBUTE_LAST_MODIFIED]
+                ) {
+                    return false;
+                }
+            }
+        }
+        $visible = [];
+        foreach ($musicFiles as $info) {
+            $parent = dirname($info[StorageAttributes::ATTRIBUTE_PATH]);
+            while (true) {
+                $visible[$parent] = true;
+                if ($parent === '.' || $parent === '/') {
+                    break;
+                }$parent = dirname($parent);
+            }
+        }
+        $rows = $this->em->createQuery('SELECT sm.path FROM App\Entity\StationMedia sm WHERE sm.storage_location = :storageLocation')
+            ->setParameter('storageLocation', $storageLocation)->toIterable([], AbstractQuery::HYDRATE_ARRAY);
+        foreach ($rows as $row) {
+            if (
+                !isset($musicFiles[md5($row['path'])])
+                && ($fs->fileExists($row['path']) || (!$allowEmptyStorage && !isset($visible[dirname($row['path'])]) && $fs->directoryExists(dirname($row['path']))))
+            ) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private function hasMedia(StorageLocation $storageLocation): bool
@@ -265,8 +322,9 @@ final class CheckMediaTask extends AbstractTask
     private function processExistingMediaRows(
         StorageLocation $storageLocation,
         array &$musicFiles,
-        array &$stats
-    ): void {
+        array &$stats,
+        ExtendedFilesystemInterface $fs
+    ): bool {
         $existingMediaQuery = $this->em->createQuery(
             <<<'DQL'
                 SELECT sm.id, sm.path, sm.mtime, sm.unique_id
@@ -299,6 +357,11 @@ final class CheckMediaTask extends AbstractTask
 
                 unset($musicFiles[$pathHash]);
             } else {
+                if ($fs->fileExists($path)) {
+                    $this->logger->warning('Media appeared after the inventory snapshot; catalogue retained and scan reported incomplete.', ['path' => $path]);
+                    $this->em->clear();
+                    return false;
+                }
                 $media = $this->em->find(StationMedia::class, $mediaRow['id']);
                 if ($media instanceof StationMedia) {
                     $this->mediaRepo->remove($media);
@@ -309,6 +372,7 @@ final class CheckMediaTask extends AbstractTask
         }
 
         $this->em->clear();
+        return true;
     }
 
     private function processUnprocessableMediaRows(

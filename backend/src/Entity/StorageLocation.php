@@ -61,6 +61,12 @@ class StorageLocation implements Stringable, IdentifiableEntityInterface
         set => $this->truncateString(Path::canonicalize($value));
     }
 
+    #[ORM\Column(name: 'required_mounts', type: 'text', options: ['default' => '']), OA\Property(
+        description: 'Required local mount boundaries, one relative path per line; use . for the root. Optional path|volume-id validates .azuracast-volume-id when mount visibility is restricted.'
+    )]
+    #[\Symfony\Component\Validator\Constraints\Length(max: 4096)]
+    public string $requiredMounts = '';
+
     #[
         ORM\Column(name: 's3_credential_key', length: 255, nullable: true),
         OA\Property(

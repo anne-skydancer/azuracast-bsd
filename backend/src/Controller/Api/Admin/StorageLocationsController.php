@@ -6,8 +6,11 @@ namespace App\Controller\Api\Admin;
 
 use App\Controller\Api\AbstractApiCrudController;
 use App\Entity\Api\Admin\StorageLocation as ApiStorageLocation;
+use App\Entity\Enums\StorageLocationAdapters;
 use App\Entity\Repository\StorageLocationRepository;
 use App\Entity\StorageLocation;
+use App\Flysystem\LocalStorageGuard;
+use App\Flysystem\StagingFiles;
 use App\Http\Response;
 use App\Http\ServerRequest;
 use App\OpenApi;
@@ -16,6 +19,7 @@ use Psr\Http\Message\ResponseInterface;
 use RuntimeException;
 use Symfony\Component\Serializer\Serializer;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
+use Throwable;
 
 /** @extends AbstractApiCrudController<StorageLocation> */
 #[
@@ -187,7 +191,20 @@ final class StorageLocationsController extends AbstractApiCrudController
         $return->stations = $stations;
         $return->links = $original['links'];
 
+        $availability = $record->adapter === StorageLocationAdapters::Local
+            ? (new LocalStorageGuard($record->path, $record->requiredMounts))->status()
+            : ['available' => null,'reason' => 'Remote availability is established by adapter operations'];
+        $staging = [];
+        foreach ($stationsRaw as $station) {
+            try {
+                $staging[(string)$station->id] = (new StagingFiles($station->getRadioTempDir()))->inspect();
+            } catch (Throwable $error) {
+                $staging[(string)$station->id] = ['error' => $error->getMessage()];
+            }
+        }
         return [
+            'availability' => $availability,
+            'staging' => $staging,
             ...$original,
             ...get_object_vars($return),
         ];

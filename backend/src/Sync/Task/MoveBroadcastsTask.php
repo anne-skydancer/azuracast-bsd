@@ -77,28 +77,19 @@ final class MoveBroadcastsTask extends AbstractTask
                 $recordingPath = $file->getRelativePathname();
 
                 if (!$storageLocation->canHoldFile($file->getSize())) {
-                    // Delete any file that isn't the latest if we're at storage capacity.
-                    if ($i > 1) {
-                        $this->logger->critical(
-                            'Storage location full; removing temporary broadcast.',
-                            [
-                                'storageLocation' => (string)$storageLocation,
-                                'path' => $recordingPath,
-                            ]
-                        );
-
-                        @unlink($file->getPathname());
-                    } else {
-                        $this->logger->error(
-                            'Storage location full; broadcast not moved to storage location. '
-                            . 'Check temporary directory at path to recover file.',
-                            [
-                                'storageLocation' => (string)$storageLocation,
-                                'path' => $recordingPath,
-                            ]
-                        );
-                    }
+                    $this->logger->error(
+                        'Recording storage capacity is insufficient; temporary recording retained for recovery.',
+                        ['storageLocation' => (string)$storageLocation,'path' => $recordingPath]
+                    );
                     break;
+                }
+
+                if ($fs->fileExists($recordingPath)) {
+                    $this->logger->warning(
+                        'Recording destination already exists; source retained rather than overwriting evidence.',
+                        ['path' => $recordingPath,'storageLocation' => (string)$storageLocation]
+                    );
+                    continue;
                 }
 
                 $broadcast = $this->broadcastRepo->getOrCreateFromPath($station, $recordingPath);
@@ -124,10 +115,8 @@ final class MoveBroadcastsTask extends AbstractTask
                         ]
                     );
                 } else {
-                    @unlink($file->getPathname());
-
-                    $this->logger->info(
-                        'Could not find a corresponding broadcast.',
+                    $this->logger->warning(
+                        'Could not find a corresponding broadcast; recording retained for recovery.',
                         [
                             'path' => $recordingPath,
                         ]

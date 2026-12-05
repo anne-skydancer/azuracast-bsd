@@ -23,6 +23,15 @@
             />
 
             <form-group-field
+                v-if="r$.adapter.$value === 'local'"
+                id="form_edit_requiredMounts"
+                class="col-md-12"
+                :field="r$.requiredMounts"
+                input-type="textarea"
+                :label="$gettext('Required Mount Boundaries')"
+                :description="$gettext('One path relative to the storage root per line; use . for the root itself. Declare externally mounted storage here. Missing mounts block access and catalogue cleanup. Ordinary local directories need no declaration. Mounts are provisioned by the administrator. In jails with restricted mount visibility, use path|volume-id and provision .azuracast-volume-id on the mounted source.')"
+            />
+            <form-group-field
                 id="form_edit_storageQuota"
                 class="col-md-12"
                 :field="r$.storageQuota"

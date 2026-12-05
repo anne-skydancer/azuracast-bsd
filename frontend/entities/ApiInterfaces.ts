@@ -518,6 +518,8 @@ export interface ApiAdminStereoToolStatus {
 }
 
 export type ApiAdminStorageLocation = HasLinks & {
+    availability?: {available: boolean | null; read_only?: boolean; reason: string; free_bytes?: number | null};
+    staging?: Record<string, {pending?: number; ready?: number; bytes?: number; total_limit?: number; error?: string}>;
     /** @example "75" */
     storageUsedPercent?: number | null;
     /** @example "true" */
@@ -2500,6 +2502,7 @@ export type StationWebhook = HasAutoIncrementId & {
 };
 
 export type StorageLocation = HasAutoIncrementId & {
+    requiredMounts?: string;
     type?: StorageLocationTypes;
     adapter?: StorageLocationAdapters;
     /**

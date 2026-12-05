@@ -16,6 +16,7 @@ export const useAdminStorageLocationsForm = defineStore(
         const form = ref<StorageLocationRecord>({
             adapter: StorageLocationAdapters.Local,
             path: "",
+            requiredMounts: "",
             storageQuota: "",
             dropboxAppKey: null,
             dropboxAppSecret: null,
@@ -78,6 +79,7 @@ export const useAdminStorageLocationsForm = defineStore(
                     generalTab: [
                         fields.adapter,
                         fields.path,
+                        fields.requiredMounts,
                         fields.storageQuota,
                     ],
                     dropboxTab: [

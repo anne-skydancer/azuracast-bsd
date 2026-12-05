@@ -6,8 +6,12 @@ namespace App\Flysystem\Adapter;
 
 use App\Flysystem\Attributes\DirectoryAttributes;
 use App\Flysystem\Attributes\FileAttributes;
+use App\Flysystem\LocalFilesystem;
+use App\Flysystem\LocalStorageGuard;
+use App\Flysystem\StagingFiles;
 use DirectoryIterator;
 use FilesystemIterator;
+use League\Flysystem\Config;
 use League\Flysystem\Local\LocalFilesystemAdapter as LeagueLocalFilesystemAdapter;
 use League\Flysystem\PathPrefixer;
 use League\Flysystem\StorageAttributes;
@@ -35,7 +39,8 @@ final class LocalFilesystemAdapter extends LeagueLocalFilesystemAdapter implemen
         ?VisibilityConverter $visibility = null,
         int $writeFlags = LOCK_EX,
         private readonly int $linkHandling = self::DISALLOW_LINKS,
-        ?MimeTypeDetector $mimeTypeDetector = null
+        ?MimeTypeDetector $mimeTypeDetector = null,
+        private readonly string $requiredMounts = ''
     ) {
         $this->pathPrefixer = new PathPrefixer($location, DIRECTORY_SEPARATOR);
 
@@ -46,6 +51,7 @@ final class LocalFilesystemAdapter extends LeagueLocalFilesystemAdapter implemen
 
     public function getLocalPath(string $path): string
     {
+        $this->checkMounts();
         return $this->pathPrefixer->prefixPath($path);
     }
 
@@ -55,6 +61,9 @@ final class LocalFilesystemAdapter extends LeagueLocalFilesystemAdapter implemen
         $location = $this->pathPrefixer->prefixPath($path);
 
         try {
+            $this->checkMounts();
+            clearstatcache(true, $location);
+            $identity = @stat($location);
             if (!is_dir($location)) {
                 // An absent optional subdirectory (e.g. .covers) is normal. The
                 // storage root itself must be present before any cleanup is safe.
@@ -85,6 +94,12 @@ final class LocalFilesystemAdapter extends LeagueLocalFilesystemAdapter implemen
                     yield $item;
                 }
             }
+            $this->checkMounts();
+            clearstatcache(true, $location);
+            $after = @stat($location);
+            if ($identity !== false && ($after === false || $identity['dev'] !== $after['dev'] || $identity['ino'] !== $after['ino'])) {
+                throw new RuntimeException('Storage directory changed during enumeration');
+            }
         } catch (Throwable $exception) {
             throw UnableToListContents::atLocation($path, $deep, $exception);
         }
@@ -92,6 +107,7 @@ final class LocalFilesystemAdapter extends LeagueLocalFilesystemAdapter implemen
 
     public function getMetadata(string $path): StorageAttributes
     {
+        $this->checkMounts();
         $location = $this->pathPrefixer->prefixPath($path);
 
         if (!file_exists($location)) {
@@ -150,9 +166,7 @@ final class LocalFilesystemAdapter extends LeagueLocalFilesystemAdapter implemen
             $this->visibility->defaultForDirectories()
         );
 
-        if (!@copy($localPath, $destPath)) {
-            throw UnableToCopyFile::fromLocationTo($localPath, $destPath);
-        }
+        $this->copyComplete($localPath, $destPath);
     }
 
     /** @inheritDoc */
@@ -165,8 +179,96 @@ final class LocalFilesystemAdapter extends LeagueLocalFilesystemAdapter implemen
             $this->visibility->defaultForDirectories()
         );
 
-        if (!@copy($sourcePath, $localPath)) {
-            throw UnableToCopyFile::fromLocationTo($sourcePath, $localPath);
+        $this->copyComplete($sourcePath, $localPath);
+    }
+
+    private function copyComplete(string $source, string $destination): void
+    {
+        $staged = null;
+        try {
+            $sourceFs = new LocalFilesystem(new self(dirname($source)));
+            $staged = (new StagingFiles(dirname($destination), allowEmpty: true))->receive($sourceFs, basename($source));
+            $this->checkMounts();
+            $mode = is_file($destination) ? (fileperms($destination) & 0777) : (0666 & ~umask());
+            if (!chmod($staged, $mode)) {
+                throw new RuntimeException('Cannot preserve local file permissions');
+            }
+            if (!@rename($staged, $destination)) {
+                throw new RuntimeException('Atomic local copy publication failed');
+            }
+        } catch (Throwable $error) {
+            throw UnableToCopyFile::fromLocationTo($source, $destination, $error);
+        } finally {
+            if ($staged !== null && is_file($staged)) {
+                unlink($staged);
+            }
         }
+    }
+
+    private function checkMounts(): void
+    {
+        if (trim($this->requiredMounts) !== '') {
+            (new LocalStorageGuard($this->pathPrefixer->prefixPath(''), $this->requiredMounts))->assertAvailable();
+        }
+    }
+    public function fileExists(string $path): bool
+    {
+        $this->checkMounts();
+        return parent::fileExists($path);
+    }
+    public function directoryExists(string $path): bool
+    {
+        $this->checkMounts();
+        return parent::directoryExists($path);
+    }
+    public function read(string $path): string
+    {
+        $this->checkMounts();
+        return parent::read($path);
+    }
+    public function readStream(string $path)
+    {
+        $this->checkMounts();
+        return parent::readStream($path);
+    }
+    public function write(string $path, string $contents, Config $config): void
+    {
+        $this->checkMounts();
+        parent::write($path, $contents, $config);
+    }
+    public function writeStream(string $path, $contents, Config $config): void
+    {
+        $this->checkMounts();
+        parent::writeStream($path, $contents, $config);
+    }
+    public function delete(string $path): void
+    {
+        $this->checkMounts();
+        parent::delete($path);
+    }
+    public function deleteDirectory(string $path): void
+    {
+        $this->checkMounts();
+        parent::deleteDirectory($path);
+    }
+    public function createDirectory(string $path, Config $config): void
+    {
+        $this->checkMounts();
+        parent::createDirectory($path, $config);
+    }
+    public function setVisibility(string $path, string $visibility): void
+    {
+        $this->checkMounts();
+        parent::setVisibility($path, $visibility);
+    }
+    public function move(string $source, string $destination, Config $config): void
+    {
+        $this->checkMounts();
+        parent::move($source, $destination, $config);
+    }
+    public function copy(string $source, string $destination, Config $config): void
+    {
+        $this->checkMounts();
+        parent::copy($source, $destination, $config);
     }
 }

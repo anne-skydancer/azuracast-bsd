@@ -30,7 +30,8 @@ final class SftpStorageLocationAdapter extends AbstractStorageLocationLocationAd
             $this->storageLocation->sftpPassword,
             $this->storageLocation->sftpPrivateKey,
             $this->storageLocation->sftpPrivateKeyPassPhrase,
-            $this->storageLocation->sftpPort ?? 22
+            $this->storageLocation->sftpPort ?? 22,
+            timeout: 20
         );
     }
 }

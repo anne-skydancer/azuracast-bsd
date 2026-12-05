@@ -7,7 +7,10 @@ namespace App\Sync\Task;
 use App\Entity\Enums\StorageLocationTypes;
 use App\Entity\Repository\StorageLocationRepository;
 use App\Entity\Station;
+use App\Entity\StationStreamerBroadcast;
 use App\Entity\StorageLocation;
+use App\Flysystem\ExtendedFilesystemInterface;
+use App\Flysystem\StagingFiles;
 use App\Flysystem\StationFilesystems;
 use Exception;
 use League\Flysystem\StorageAttributes;
@@ -50,16 +53,46 @@ final class CleanupStorageTask extends AbstractTask
                 ]);
             }
         }
+        foreach ([StorageLocationTypes::StationRecordings, StorageLocationTypes::StationPodcasts] as $type) {
+            foreach ($this->iterateStorageLocations($type) as $storageLocation) {
+                try {
+                    $this->cleanLocalStaging($this->storageLocationRepo->getAdapter($storageLocation)->getFilesystem());
+                } catch (Throwable $error) {
+                    $this->logger->error($error->getMessage(), ['storageLocation' => (string)$storageLocation]);
+                }
+            }
+        }
+    }
+
+    private function cleanLocalStaging(ExtendedFilesystemInterface $fs): void
+    {
+        if (!$fs->isLocal()) {
+            return;
+        }
+        $parents = [''];
+        // Complete the guarded listing before deleting anything. Never follow links or infer an absent mount.
+        foreach ($fs->listContents('', true) as $entry) {
+            if ($entry->isDir() && basename($entry->path()) === '.media-staging') {
+                $parent = dirname($entry->path());
+                $parents[] = $parent === '.' ? '' : $parent;
+            }
+        }
+        foreach (array_unique($parents) as $parent) {
+            (new StagingFiles($fs->getLocalPath($parent)))->cleanOrphans();
+        }
     }
 
     private function cleanStationTempFiles(Station $station): void
     {
         $tempDir = $station->getRadioTempDir();
+        (new StagingFiles($tempDir))->cleanOrphans();
         $finder = new Finder();
 
         $finder
             ->files()
             ->in($tempDir)
+            ->exclude(['feedback', '.media-staging'])
+            ->notName(StationStreamerBroadcast::PATH_PREFIX . '_*')
             ->date('before 2 days ago');
 
         foreach ($finder as $file) {
@@ -73,6 +106,8 @@ final class CleanupStorageTask extends AbstractTask
     private function cleanMediaStorageLocation(StorageLocation $storageLocation): void
     {
         $fs = $this->storageLocationRepo->getAdapter($storageLocation)->getFilesystem();
+
+        $this->cleanLocalStaging($fs);
 
         $allUniqueIdsRaw = $this->em->createQuery(
             <<<'DQL'

@@ -37,6 +37,17 @@ impl ResolvedMedia {
     /// already removed (errors are logged, not propagated — a missing temp
     /// file at cleanup time isn't a reason to fail playback that already
     /// happened).
+    pub fn acquire_lease(&self) -> Result<Option<std::fs::File>, String> {
+        if !self.is_temp {
+            return Ok(None);
+        }
+        let file = std::fs::File::open(&self.local_path)
+            .map_err(|e| format!("staged media unavailable: {e}"))?;
+        file.try_lock_shared()
+            .map_err(|e| format!("staged media is being reclaimed: {e}"))?;
+        Ok(Some(file))
+    }
+
     pub fn cleanup(&self) {
         if self.is_temp {
             if let Err(e) = std::fs::remove_file(&self.local_path) {
@@ -70,4 +81,26 @@ pub async fn resolve_media(client: &CallbackClient, uri: &str) -> Result<Resolve
         local_path: PathBuf::from(resp.uri),
         is_temp: resp.is_temp,
     })
+}
+
+#[cfg(test)]
+mod storage_lease_tests {
+    use super::*;
+    #[test]
+    fn staged_reader_holds_a_shared_native_lease_until_decode_finishes() {
+        let path = std::env::temp_dir().join(format!("m9-lease-{}", std::process::id()));
+        std::fs::write(&path, b"fixture").unwrap();
+        let media = ResolvedMedia {
+            local_path: path.clone(),
+            is_temp: true,
+        };
+        let lease = media.acquire_lease().unwrap();
+        let janitor = std::fs::OpenOptions::new().write(true).open(&path).unwrap();
+        assert!(janitor.try_lock().is_err());
+        drop(lease);
+        janitor.try_lock().unwrap();
+        drop(janitor);
+        media.cleanup();
+        assert!(!path.exists());
+    }
 }

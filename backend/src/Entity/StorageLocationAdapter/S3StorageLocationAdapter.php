@@ -46,7 +46,7 @@ final class S3StorageLocationAdapter extends AbstractStorageLocationLocationAdap
         $client->listObjectsV2(
             [
                 'Bucket' => $this->storageLocation->s3Bucket,
-                'max-keys' => 1,
+                'MaxKeys' => 1,
             ]
         );
 
@@ -66,6 +66,7 @@ final class S3StorageLocationAdapter extends AbstractStorageLocationLocationAdap
                 'endpoint' => $this->storageLocation->s3Endpoint,
                 'use_path_style_endpoint' => $this->storageLocation->s3UsePathStyle,
                 'request_checksum_calculation' => 'when_required',
+                'http' => ['connect_timeout' => 5, 'timeout' => 20, 'read_timeout' => 20],
             ]
         );
         return new S3Client($s3Options);

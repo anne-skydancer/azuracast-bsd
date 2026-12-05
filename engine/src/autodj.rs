@@ -134,7 +134,9 @@ async fn resolve_and_prepare(
     }
     let resolved = resolve_media(client, &annotations.path).await?;
     tokio::task::spawn_blocking(move || {
+        let lease = resolved.acquire_lease()?;
         let decoded = decode_to_pcm(&resolved.local_path);
+        drop(lease);
         resolved.cleanup();
         Ok(prepare_track(decoded?, &annotations, prepare_cfg))
     })

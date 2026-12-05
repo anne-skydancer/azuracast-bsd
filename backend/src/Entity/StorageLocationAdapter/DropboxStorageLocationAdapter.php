@@ -9,6 +9,8 @@ use App\Entity\StorageLocation;
 use App\Flysystem\Adapter\DropboxAdapter;
 use App\Flysystem\Adapter\ExtendedAdapterInterface;
 use App\Service\Dropbox\OAuthAdapter;
+use GrahamCampbell\GuzzleFactory\GuzzleFactory;
+use GuzzleHttp\Client as GuzzleClient;
 use Spatie\Dropbox\Client;
 
 final class DropboxStorageLocationAdapter extends AbstractStorageLocationLocationAdapter
@@ -32,7 +34,14 @@ final class DropboxStorageLocationAdapter extends AbstractStorageLocationLocatio
 
     private function getClient(): Client
     {
-        return new Client($this->oauthAdapter->withStorageLocation($this->storageLocation));
+        return new Client(
+            $this->oauthAdapter->withStorageLocation($this->storageLocation),
+            new GuzzleClient(['handler' => GuzzleFactory::handler(),
+            'stream' => true,
+            'connect_timeout' => 5,
+            'timeout' => 20,
+            'read_timeout' => 20])
+        );
     }
 
     public function validate(): void

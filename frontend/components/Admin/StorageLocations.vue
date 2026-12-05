@@ -70,6 +70,21 @@
                 {{ item.stations?.join(', ') }}
             </template>
             <template #cell(space)="{item}">
+                <p v-if="item.availability" class="small">
+                    {{ item.availability.available === false ? $gettext('Unavailable')
+                        : item.availability.read_only ? $gettext('Read-only')
+                        : item.availability.available === true ? $gettext('Available') : $gettext('Remote') }}:
+                    {{ item.availability.reason }}
+                </p>
+                <p v-for="(stage, station) in item.staging" :key="station" class="small">
+                    {{ $gettext('Station') }} {{ station }} —
+                    <template v-if="stage.error">{{ stage.error }}</template>
+                    <template v-else>
+                        {{ $gettext('Pending transfers') }}: {{ stage.pending }};
+                        {{ $gettext('Staged files') }}: {{ stage.ready }} ({{ stage.bytes }} / {{ stage.total_limit }} bytes)
+                    </template>
+                </p>
+
                 <template v-if="item.storageAvailable">
                     <div
                         class="progress h-20 mb-3"
