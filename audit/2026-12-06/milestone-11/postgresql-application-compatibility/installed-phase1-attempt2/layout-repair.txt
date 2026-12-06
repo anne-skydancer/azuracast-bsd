@@ -1,0 +1,2 @@
+Restored exact empty plugins/.gitkeep from source2e531489a26d. No application code or assertion changed.
+SHA256 (/var/tmp/m11-pg-app-inputs.cd34cAdD/m11-pg-app-batch-v1/application/plugins/.gitkeep) = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855

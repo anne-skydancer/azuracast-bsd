@@ -1,0 +1,7 @@
+{
+    "version": "PostgreSQL 18.7 on x86_64-portbld-freebsd15.1, compiled by FreeBSD clang version 19.1.7 (https:\/\/github.com\/llvm\/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2), 64-bit",
+    "current_user": "app_qualification",
+    "current_database": "m11_fresh",
+    "port": "15432",
+    "tcp_address": null
+}

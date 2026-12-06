@@ -1,0 +1,20 @@
+{
+  "resume_script": "/repos/azuracast-bsd/build/qualification/m11-pg-application/resume-backup-directory.sh",
+  "sha256": "1ca97b32ccb0db0bd5e675e0ff4d93e5b20ff698c3c7188419dc704ea03f089c",
+  "upgrade_runner_sha256": "90f67107f97a018da2ba8d19f7e0e40d293e78f813254e03a59d3b26e90abe2d",
+  "checks": {
+    "resume-backup-directory.sh": {
+      "syntax_exit": 0
+    },
+    "run-upgrade-installed.sh": {
+      "syntax_exit": 0
+    },
+    "unprivileged_denied": true
+  },
+  "original_php_assertions_unchanged": true,
+  "original_runner_unchanged": true,
+  "fresh_branch_not_repeated": true,
+  "packages_not_reinstalled": true,
+  "administrator_changes": "Create /var/azuracast only if absent, root-owned0755; create empty /var/azuracast/backups only if absent, m11pgqual-owned0700. Existing unexpected state aborts without recursive chown, deletion or restore. Run upgrade-only with a new private cluster.",
+  "standard_backup_path_relocation": "Current application uses a fixed migration backup path despite test AZURACAST_DATA_DIR; native installed path/configuration/recovery integration remains a separate M11 gate."
+}

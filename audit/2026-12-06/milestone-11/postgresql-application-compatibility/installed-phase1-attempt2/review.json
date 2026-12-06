@@ -1,0 +1,26 @@
+{
+  "archive_sha256": "726799f9efb748e29a777b8893983df4da0faa90a1791b7cd23b9b1e03f795ab",
+  "archive_bytes": 17695949,
+  "installed_inventory_unchanged": true,
+  "fresh_distinct_assertion_labels": 20,
+  "fresh_all_passed": true,
+  "fresh_catalog": {
+    "mappings": 36,
+    "migrations": 8,
+    "tables": 38,
+    "constraints": 363,
+    "indexes": 125,
+    "extensions": 1
+  },
+  "upgrade_failed_assertions": [
+    "command azuracast:setup:migrate []"
+  ],
+  "upgrade_cause": "Existing AbstractDatabaseCommand::saveOrRestoreDatabase uses StorageLocation::DEFAULT_BACKUPS_PATH /var/azuracast/backups as cwd. Disposable fixture did not prepare that directory.",
+  "installer_preparation_source": "freebsd/integrated/05-local-storage.sh already prepares backups for an installation.",
+  "jit_available": false,
+  "native_bootstrap_path_relocation_not_qualified": true,
+  "clean_shutdown": true,
+  "postmaster_pid_absent": true,
+  "postgresql_incompatibility_demonstrated": false,
+  "next_scope": "Prepare only the existing standard backup directory for the disposable fixture, then rerun the unchanged upgrade assertions with the same installed packages. Do not rerun the passing fresh branch."
+}

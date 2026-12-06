@@ -1,0 +1,6 @@
+[06-Dec-2026 23:23:19 UTC] PHP Fatal error:  Uncaught RuntimeException: command azuracast:setup:migrate [] in /var/tmp/m11-pg-app-inputs.cd34cAdD/m11-pg-app-batch-v1/compatibility.php:35
+Stack trace:
+#0 /var/tmp/m11-pg-app-inputs.cd34cAdD/m11-pg-app-batch-v1/compatibility.php(41): check('command azuraca...', false)
+#1 /var/tmp/m11-pg-app-inputs.cd34cAdD/m11-pg-app-batch-v1/compatibility.php(68): command('azuracast:setup...')
+#2 {main}
+  thrown in /var/tmp/m11-pg-app-inputs.cd34cAdD/m11-pg-app-batch-v1/compatibility.php on line 35

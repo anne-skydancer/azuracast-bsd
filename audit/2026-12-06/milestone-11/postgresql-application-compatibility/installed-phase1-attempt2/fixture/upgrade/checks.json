@@ -1,0 +1,11 @@
+{
+    "real PostgreSQL DBAL platform": true,
+    "application role is non-superuser": true,
+    "installed server has no JIT": true,
+    "database initially empty": true,
+    "baseline refuses existing schema": true,
+    "command migrations:sync-metadata-storage []": true,
+    "command migrations:migrate {\"version\":\"App\\\\Entity\\\\PostgresMigration\\\\Version20261204000100\"}": true,
+    "ORM user persisted": true,
+    "command azuracast:setup:migrate []": false
+}
