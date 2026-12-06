@@ -1,0 +1,67 @@
+{
+  "exact_source_revision": "d6fe04f042c88dc5c97b941fa1b958a9be4b2ab7",
+  "scope": "Shared core and Console presentation with fault-injected infrastructure operations; original configuration controls; NOT complete installed CLI qualification.",
+  "source_before_after_equal": true,
+  "source_sha256": {
+    "backend/src/Bootstrap/Operations.php": "640ca9cf1c40f8b4865ff0c8bc448366a2a7f6a815529ae8c6afb431b38648ac",
+    "backend/src/Bootstrap/Configuration.php": "3014098ab77cebf7a8811fb4984dda2d91034913136792abc3b5dd5ec849e73a",
+    "backend/src/Bootstrap/ConsoleCommand.php": "8cfc5848c89673cc7c3a4c9ba23fd0185aaf50e6c0562b01a603e92307f39811",
+    "backend/src/Bootstrap/InterfaceSelection.php": "000ec82c56c3ffb6d54d90669feec95278dbf5145b53b13e9945be3c4651007e",
+    "backend/src/Bootstrap/Installation.php": "6c217d21b95a3240773abc3289ba17bd290968067494f2366b42a8f10f792d95",
+    "backend/src/Bootstrap/Bootstrap.php": "18b42bbb8bb6e03665587b60a668af60683a17bbb1f51cbe911ef2add058bcd5",
+    "backend/src/Utilities/EnvironmentFile.php": "b5fabb6e9d45e3dbebde393552ab695b11793b2dedcd25034a8a383deb24892d",
+    "backend/src/Utilities/Strings.php": "656c1e63724ea378a756babc3e64a33c0c62e923fc5c781cf83a9d38ec19da0c",
+    "backend/src/Console/Command/SetupCommand.php": "60a69655c0b6611bd59d220d91b3683d6ea6dfcb0282eee470624599a0390843",
+    "backend/src/Environment.php": "fe9b8d77bb1678af3c72e3f1e6bb60f5039b9e807d9629a7b998188e1f5d05a5",
+    "tests/NativeDistribution/bootstrap_core.php": "76629736c46e31ad52491cea1e3c29bc46aee5437083f0396808231194d4f4e9",
+    "tests/NativeDistribution/bootstrap_failures.php": "b9a76810ca642aeb67d36c86d4c56974c974e859063b5afb35b00b36bdc80648"
+  },
+  "commands": {
+    "core": {
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+        "/repos/azuracast-bsd/tests/NativeDistribution/bootstrap_core.php",
+        "/home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/autoload.php",
+        "/home/anne/.cache/azuracast-qualification/application/milestone11/bootstrap-exact-d6fe04f04-5d9d92/core",
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php"
+      ],
+      "exit": 0,
+      "stdout": "PASS upstream_native_questionnaire_defaults\nPASS denied_invalid_configuration_0\nPASS denied_invalid_configuration_1\nPASS denied_invalid_configuration_2\nPASS denied_invalid_configuration_3\nPASS denied_invalid_configuration_4\nPASS denied_invalid_configuration_5\nPASS denied_invalid_configuration_6\nPASS denied_invalid_configuration_7\nPASS denied_invalid_configuration_8\nPASS denied_invalid_configuration_9\nPASS dotenv_roundtrip_zero_false_empty_quotes_dollars_multiline\nPASS private_config_mode\nPASS invalid_write_leaves_prior_file_unchanged\nPASS replacement_has_private_exact_backup\nPASS unterminated_configuration_is_denied\nPASS fresh_state_has_no_mutations\nPASS journal_write_requires_invocation_lock\nPASS migration_failure_does_not_complete_bootstrap\nPASS fresh_credential_is_generated_once\nPASS journal_excludes_credentials\nPASS successful_commands_without_http_readiness_do_not_complete\nPASS retry_reuses_credentials_and_completes_only_after_all_checks\nPASS unconfirmed_reinstall_preserves_all_bytes_and_calls_no_operations\nPASS explicit_reinstall_preserves_config_and_data\nPASS missing_config_with_completed_installation_is_repair_not_fresh\nPASS unknown_persistent_data_is_never_fresh\nPASS even_empty_existing_cluster_path_is_not_fresh\nPASS real_process_death_leaves_incomplete_durable_progress\nPASS process_death_retry_retains_credential_and_recovers_lock\nPASS concurrent_invocation_is_denied\nPASS interface_selection_0\nPASS interface_selection_1\nPASS interface_selection_2\nPASS interface_selection_3\nPASS interface_selection_4\nPASS interface_selection_5\nPASS console_interactive_uses_shared_configuration_and_readiness\nPASS console_interactive_decline_does_not_initialize_operations\nPASS console_interactive_status_is_read_only\nPASS console_interactive_explicit_reinstall_preserves_credentials\nPASS console_unattended_uses_shared_configuration_and_readiness\nPASS console_unattended_decline_does_not_initialize_operations\nPASS console_unattended_status_is_read_only\nPASS console_unattended_explicit_reinstall_preserves_credentials\n",
+      "stderr": ""
+    },
+    "repaired_failures": {
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+        "/repos/azuracast-bsd/tests/NativeDistribution/bootstrap_failures.php",
+        "/home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/autoload.php",
+        "fixed"
+      ],
+      "exit": 0,
+      "stdout": "{\n    \"mode\": \"fixed\",\n    \"checks\": {\n        \"credentials_not_reproducible_from_mt_seed\": true,\n        \"credential_length_and_alphabet_preserved\": true,\n        \"outer_setup_preserves_migration_failure_exit\": true,\n        \"outer_setup_does_not_run_later_mutations\": true\n    },\n    \"child_commands_observed\": [\n        \"azuracast:setup:migrate\"\n    ]\n}\n",
+      "stderr": ""
+    },
+    "original_configuration": {
+      "command": [
+        "python3.12",
+        "/repos/azuracast-bsd/tests/NativeDistribution/environment.py",
+        "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+        "--vendor",
+        "/home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/autoload.php",
+        "--launcher",
+        "/home/anne/.cache/azuracast-qualification/application/milestone10/bin/daemon-launch",
+        "--output",
+        "/home/anne/.cache/azuracast-qualification/application/milestone11/bootstrap-exact-d6fe04f04-5d9d92/environment"
+      ],
+      "exit": 0,
+      "stdout": "PASS staged_code_is_read_only\nPASS external_config_selected\nPASS data_root_is_separate_from_package_code\nPASS factory_uses_same_selected_file\nPASS trusted_lifecycle_state_cannot_be_retargeted_by_file_contents\nPASS zero_disables_mandatory_capability_listener\nPASS explicit_empty_database_password_is_preserved\nPASS legacy_zero_listener_setting_is_preserved\nPASS valid_multiline_configuration_is_preserved\nPASS file_selector_cannot_be_retargeted_by_file_contents\nPASS legacy_defaults_remain_compatible\nPASS missing_configuration_status_is_explicit\nPASS missing_application_rejected_before_container_or_database\nPASS invalid_configuration_status_is_explicit\nPASS invalid_application_rejected_before_container_or_database\nPASS unreadable_configuration_status_is_explicit\nPASS unreadable_application_rejected_before_container_or_database\nPASS invalid_configuration_start_rejected_before_dependency_probes\nPASS malformed_config_does_not_prevent_verified_owned_stop\nPASS malformed_config_still_allows_database_independent_status\nPASS relative_data_root_rejected\n",
+      "stderr": ""
+    }
+  },
+  "passed_checks": {
+    "shared_core_and_console": 45,
+    "repaired_failure_contracts": 4,
+    "original_configuration": 21
+  },
+  "recorded_at_utc": "2026-12-06T00:21:51.866064+00:00",
+  "untouched_native_status": " M tests/Broadcast/.gitignore\n"
+}

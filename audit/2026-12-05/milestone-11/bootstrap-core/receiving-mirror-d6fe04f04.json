@@ -1,0 +1,19 @@
+{
+  "m11_in_progress": true,
+  "composer_package_identities_preserved": true,
+  "verified_at_utc": "2026-12-06T00:20:34.500485+00:00",
+  "authoritative_source": "FreeBSD bsdbuild:/repos/azuracast-bsd",
+  "receiving_mirror": "C:\\Users\\annes\\source\\repos\\azuracast-bsd",
+  "source_and_mirror_revision": "d6fe04f042c88dc5c97b941fa1b958a9be4b2ab7",
+  "preview_file": "11-bootstrap-sync-preview.txt",
+  "applied_file": "11-bootstrap-sync-applied.txt",
+  "preview_authorized_files": 23,
+  "sha256_verified_files": 23,
+  "sha256_mismatches": [],
+  "windows_status": "",
+  "native_status": " M tests/Broadcast/.gitignore\n",
+  "accepted_trees_unchanged": true,
+  "preexisting_native_line_ending_difference_preserved": true,
+  "next_engineering_milestone_started": false,
+  "pushed": false
+}
