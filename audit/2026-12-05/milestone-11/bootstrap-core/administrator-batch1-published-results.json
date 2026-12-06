@@ -1,0 +1,222 @@
+{
+  "observed_at_utc": "2026-12-06T00:23:41.118812+00:00",
+  "scope": "Read-only inspection of administrator-produced published artifacts; not package installation or functional qualification.",
+  "log_directory": "/usr/local/poudriere/data/logs/bulk/freebsd151-amd64-default-m11deps/2026-12-05_21h26m04s",
+  "repository_directory": "/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11deps",
+  "status": {
+    ".poudriere.status": "stopped:done:",
+    ".poudriere.stats_built": "66",
+    ".poudriere.stats_failed": "0",
+    ".poudriere.stats_skipped": "0",
+    ".poudriere.stats_ignored": "0",
+    ".poudriere.ended": "1796507211"
+  },
+  "packages": {
+    "icecast-azuracast-2.5.0_2,1.pkg": {
+      "path": "/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11deps/.real_1796507211/All/icecast-azuracast-2.5.0_2,1.pkg",
+      "sha256": "01d21996f81da963340033b17ca8c5e5196185254f6996d4bf59004a350f8807",
+      "size": 648198,
+      "manifest": {
+        "name": "icecast-azuracast",
+        "origin": "audio/icecast-azuracast",
+        "version": "2.5.0_2,1",
+        "comment": "Streaming mp3/ogg-vorbis audio server",
+        "maintainer": "sunpoet@FreeBSD.org",
+        "www": "https://icecast.org/",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 2082910,
+        "licenselogic": "single",
+        "licenses": [
+          "GPLv2"
+        ],
+        "desc": "Icecast is a streaming mp3/ogg-vorbis audio server.\n\nIcecast provides nearly all the functionality of the Shoutcast server.\nIt will accept encoding streams from encoders like winamp, shout and ices.\nIt can also add itself to a directory server such as our own\nicecast.linuxpower.org or Nullsoft's yp.shoutcast.com.",
+        "deps": {
+          "curl": {
+            "origin": "ftp/curl",
+            "version": "8.23.0_1"
+          },
+          "libigloo": {
+            "origin": "devel/libigloo",
+            "version": "0.9.5"
+          },
+          "libogg": {
+            "origin": "audio/libogg",
+            "version": "1.3.6,4"
+          },
+          "libtheora": {
+            "origin": "multimedia/libtheora",
+            "version": "1.2.0_1"
+          },
+          "libvorbis": {
+            "origin": "audio/libvorbis",
+            "version": "1.3.7_3,3"
+          },
+          "libxml2": {
+            "origin": "textproc/libxml2",
+            "version": "2.15.4_1"
+          },
+          "libxslt": {
+            "origin": "textproc/libxslt",
+            "version": "1.1.45_1"
+          },
+          "rhash": {
+            "origin": "security/rhash",
+            "version": "1.4.6_1"
+          },
+          "speex": {
+            "origin": "audio/speex",
+            "version": "1.2.1_2,1"
+          }
+        },
+        "categories": [
+          "audio",
+          "net"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libcrypt.so.5",
+          "libcrypto.so.35",
+          "libcurl.so.4",
+          "libigloo.so.0",
+          "libogg.so.0",
+          "librhash.so.1",
+          "libspeex.so.1",
+          "libssl.so.35",
+          "libtheora.so.1",
+          "libthr.so.3",
+          "libvorbis.so.0",
+          "libxml2.so.16",
+          "libxslt.so.1"
+        ],
+        "options": {
+          "DOCS": "on"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:46:40+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:xiph:icecast:2.5.0:*:*:*:*:freebsd15:x64:2",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        },
+        "messages": [
+          {
+            "message": "To start icecast at system boot, copy\n/usr/local/etc/icecast.xml.sample to /usr/local/etc/icecast.xml, customize\nto your environment as desired and add:\n\nicecast_enable=\"yes\"\n\nto /etc/rc.conf. See the icecast -h command for optional additional\nflags. To specify an alternative config file for example add:\n\nicecast_flags=\"-c /path/to/your/configuration.xml\"\n\n**********************************************************************\n**  Make sure the <changeowner> section in your configuration file  **\n**     is NOT commented out. Icecast will refuse to run as root.    **\n**                                                                  **\n** Also make sure that the user you choose is able to write to your **\n**  configured log directory, otherwise icecast will refuse to run. **\n**********************************************************************",
+            "type": "install"
+          }
+        ]
+      }
+    },
+    "sftpgo-2.7.6_3.pkg": {
+      "path": "/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11deps/.real_1796507211/All/sftpgo-2.7.6_3.pkg",
+      "sha256": "4e7de6e3b3e8f2aa1dec29160f53c9ce40b10d4cc57220f7c8d9133f820d3b14",
+      "size": 19667176,
+      "manifest": {
+        "name": "sftpgo",
+        "origin": "ftp/sftpgo",
+        "version": "2.7.6_3",
+        "comment": "Fully featured and highly configurable SFTP, FTP/S, and WebDAV server",
+        "maintainer": "skozlov@FreeBSD.org",
+        "www": "https://github.com/drakkan/sftpgo",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 81239770,
+        "licenselogic": "single",
+        "licenses": [
+          "AGPLv3"
+        ],
+        "desc": "Fully featured and highly configurable SFTP server with optional FTP/S and\nWebDAV support, written in Go. Several storage backends are supported:\nlocal filesystem, encrypted local filesystem, S3 (compatible) Object Storage,\nGoogle Cloud Storage, Azure Blob Storage, SFTP.",
+        "categories": [
+          "ftp",
+          "www"
+        ],
+        "users": [
+          "sftpgo"
+        ],
+        "groups": [
+          "sftpgo"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libthr.so.3"
+        ],
+        "options": {
+          "BASH": "on",
+          "FISH": "on",
+          "MANPAGES": "on",
+          "ZSH": "on"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:37:08+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:sftpgo_project:sftpgo:2.7.6:*:*:*:*:freebsd15:x64:3",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      }
+    },
+    "zstd-1.6.0.pkg": {
+      "path": "/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11deps/.real_1796507211/All/zstd-1.6.0.pkg",
+      "sha256": "01d3d2d25af6b3b4aa2f032d7a4925c29eab635e767b496946c21311faf9db88",
+      "size": 500202,
+      "manifest": {
+        "name": "zstd",
+        "origin": "archivers/zstd",
+        "version": "1.6.0",
+        "comment": "Fast real-time compression algorithm",
+        "maintainer": "sunpoet@FreeBSD.org",
+        "www": "https://meta.github.io/zstd/",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 2889525,
+        "licenselogic": "or",
+        "licenses": [
+          "BSD3CLAUSE",
+          "GPLv2"
+        ],
+        "desc": "Zstandard, or zstd as short version, is a fast compression algorithm, providing\nhigh compression ratios. It also offers a special mode for small data, called\ndictionary compression. The reference library offers a very wide range of speed\n/ compression trade-off, and is backed by an extremely fast decoder. Zstandard\nlibrary is provided as open source software using a BSD license. Its format is\nstable and published as IETF RFC 8878.",
+        "deps": {
+          "liblz4": {
+            "origin": "archivers/liblz4",
+            "version": "1.11.1_1,1"
+          }
+        },
+        "categories": [
+          "archivers"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "liblz4.so.1",
+          "liblzma.so.5",
+          "libthr.so.3",
+          "libz.so.6"
+        ],
+        "shlibs_provided": [
+          "libzstd.so.1"
+        ],
+        "options": {
+          "LEGACY": "off",
+          "LZ4": "on",
+          "OPTIMIZED_CFLAGS": "on"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:31:53+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:facebook:zstandard:1.6.0:*:*:*:*:freebsd15:x64:*",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      }
+    }
+  }
+}
