@@ -1,0 +1,1 @@
+gatekeeper/jails/azuracast-test /			zfs	rw,noatime,nfsv4acls 	0 0

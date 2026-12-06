@@ -1,0 +1,442 @@
+{
+  "reviewed_at_utc": "2026-12-06T00:55:18.302724+00:00",
+  "archive_path": "/repos/m11-prerequisites-evidence.tar.gz",
+  "archive_sha256": "5c813507b309c0c7cb1abe2f5a19a7ca592f6fd7b7520b0d55724e44369386aa",
+  "archive_bytes": 41214812,
+  "read_method": "Inspected regular members in memory; copied only bounded text records. No privileged extraction, execution of archived code, package installation or change to original evidence permissions.",
+  "checks": {
+    "both_batches_report_exit_zero": true,
+    "preflight_scope_is_prerequisites_only": true,
+    "installation_scope_is_prerequisites_only": true,
+    "before_package_inventory_empty": true,
+    "installed_exact_26_identities": true,
+    "both_archive_ledgers_match": true,
+    "all_26_staged_archives_hash_match": true,
+    "package_manager_binary_hash_matches": true,
+    "package_manager_version_matches": true,
+    "before_after_process_records_identical": false,
+    "before_after_command_records_identical": true,
+    "config_disables_rc_service_handling": true,
+    "config_disables_repository_autoupdate": true,
+    "recorded_file_modes_private": true
+  },
+  "archive_member_metadata": {
+    "m11-cli-qualification.TEuPCAjS": {
+      "size": 0,
+      "mode": "0o700",
+      "uid": 0,
+      "gid": 0,
+      "type": "directory"
+    },
+    "m11-cli-qualification.TEuPCAjS/result.txt": {
+      "size": 14,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.TEuPCAjS/processes-before.txt": {
+      "size": 113,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.TEuPCAjS/jail-mount-table.txt": {
+      "size": 66,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.TEuPCAjS/run.log": {
+      "size": 658,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.TEuPCAjS/verified-archives.sha256": {
+      "size": 2232,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.TEuPCAjS/commands-before.txt": {
+      "size": 43,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.TEuPCAjS/scope.txt": {
+      "size": 79,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX": {
+      "size": 0,
+      "mode": "0o700",
+      "uid": 0,
+      "gid": 0,
+      "type": "directory"
+    },
+    "m11-cli-qualification.pRf216SX/pkg-before-diagnostic.txt": {
+      "size": 42,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/result.txt": {
+      "size": 14,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/processes-before.txt": {
+      "size": 113,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/jail-mount-table.txt": {
+      "size": 66,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/commands-after.txt": {
+      "size": 43,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/cache": {
+      "size": 0,
+      "mode": "0o700",
+      "uid": 0,
+      "gid": 0,
+      "type": "directory"
+    },
+    "m11-cli-qualification.pRf216SX/packages-after.txt": {
+      "size": 855,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/scope.txt": {
+      "size": 83,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/verified-archives.sha256": {
+      "size": 2232,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/commands-before.txt": {
+      "size": 43,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/pkg-static": {
+      "size": 11772240,
+      "mode": "0o500",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/pkg.conf": {
+      "size": 189,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/processes-after.txt": {
+      "size": 113,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/empty-repositories": {
+      "size": 0,
+      "mode": "0o700",
+      "uid": 0,
+      "gid": 0,
+      "type": "directory"
+    },
+    "m11-cli-qualification.pRf216SX/packages": {
+      "size": 0,
+      "mode": "0o700",
+      "uid": 0,
+      "gid": 0,
+      "type": "directory"
+    },
+    "m11-cli-qualification.pRf216SX/run.log": {
+      "size": 6181,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages-before.txt": {
+      "size": 0,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/package-manager-version.txt": {
+      "size": 6,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/gettext-runtime-1.0_2.pkg": {
+      "size": 308381,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/indexinfo-0.3.1_1.pkg": {
+      "size": 6243,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/libpsl-0.23.3.pkg": {
+      "size": 69267,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/zstd-1.6.0.pkg": {
+      "size": 500202,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/libunistring-1.5.pkg": {
+      "size": 770432,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/libigloo-0.9.5.pkg": {
+      "size": 57573,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/libidn2-2.3.8.pkg": {
+      "size": 165559,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/libnghttp2-1.71.0_1.pkg": {
+      "size": 144104,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/pkg-2.9.4.pkg": {
+      "size": 6362406,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/speexdsp-1.2.1.pkg": {
+      "size": 84126,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/libvorbis-1.3.7_3,3.pkg": {
+      "size": 406052,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/libogg-1.3.6,4.pkg": {
+      "size": 203380,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/libssh2-1.11.1_2,3.pkg": {
+      "size": 256434,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/libtheora-1.2.0_1.pkg": {
+      "size": 202973,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/brotli-1.2.1_2,1.pkg": {
+      "size": 397126,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/libgcrypt-1.12.4_1.pkg": {
+      "size": 1234729,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/libxml2-2.15.4_1.pkg": {
+      "size": 928928,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/liblz4-1.11.1_1,1.pkg": {
+      "size": 202346,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/rhash-1.4.6_1.pkg": {
+      "size": 246742,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/sftpgo-2.7.6_3.pkg": {
+      "size": 19667176,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/speex-1.2.1_2,1.pkg": {
+      "size": 120536,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/readline-8.3.6_1.pkg": {
+      "size": 489535,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/libgpg-error-1.62.pkg": {
+      "size": 400963,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/icecast-azuracast-2.5.0_2,1.pkg": {
+      "size": 648198,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/curl-8.23.0_1.pkg": {
+      "size": 1963011,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "m11-cli-qualification.pRf216SX/packages/libxslt-1.1.45_1.pkg": {
+      "size": 300054,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    },
+    "azuracast-test-m11-host.jfIbSpA4": {
+      "size": 292,
+      "mode": "0o600",
+      "uid": 0,
+      "gid": 0,
+      "type": "file"
+    }
+  },
+  "staged_archive_sha256": {
+    "gettext-runtime-1.0_2.pkg": "e3b69b3622d13030fa4177e650560f70ae02c07dbfc1968290452d0592620d25",
+    "indexinfo-0.3.1_1.pkg": "7684938c5416fc86df717c7b0275c4cba5d7512eefd02b4e0508d1384c42f015",
+    "libpsl-0.23.3.pkg": "b431aa202895b162dd8bcdacdc3052519e6d89bb88df235fb25b4379c56a41fe",
+    "zstd-1.6.0.pkg": "01d3d2d25af6b3b4aa2f032d7a4925c29eab635e767b496946c21311faf9db88",
+    "libunistring-1.5.pkg": "0102d6267adf05e727a8c16c4bd9d8e3810f84cfdf3101ea85926e73ceb920c6",
+    "libigloo-0.9.5.pkg": "f6992b2306bbac06b28d8edb07fc836c0d1ef95725882a27b51bc0950f163885",
+    "libidn2-2.3.8.pkg": "8f19ffaa1c2b20faa4180dd6c943326a6df7ad79969d2999cbde683d5eab3867",
+    "libnghttp2-1.71.0_1.pkg": "53bc2b3db74a49d6b08d55c97fad74124b18e3a1f46829cb652d0c6631a548e5",
+    "pkg-2.9.4.pkg": "f90cb66a1a6b6130b37425d351274da53a45944228402238837f770f874fcf6d",
+    "speexdsp-1.2.1.pkg": "fdba97b39b83b67e41ea052230c9d70c0bd0f735c735ca05fd88fced24ea679f",
+    "libvorbis-1.3.7_3,3.pkg": "14186fbf9c1d5eded7af9b85e4dedb2c3cad31a8b6692cddcfc27ee3c73fc28b",
+    "libogg-1.3.6,4.pkg": "2710d5e0ededa1df1823e04f53aaba947fab31d8fb196f5d2e7364d3bcf89a7e",
+    "libssh2-1.11.1_2,3.pkg": "33ec89fac1ff9a006bd9c35eae5158958dad5f50354c179719cb8d6587da46ed",
+    "libtheora-1.2.0_1.pkg": "c75d88a5b32b0c2ee42873fe439963b17676b6ca00484eef38d98f3850e7b998",
+    "brotli-1.2.1_2,1.pkg": "ba8868e73f8003d775cabc8dea5befc67b2c525892d9b35abbb8c83ceb5a1a99",
+    "libgcrypt-1.12.4_1.pkg": "1bd30ee8b28d268250d0321cba469ebcd98b86c232355d18a5c1eb4ea4ee0e40",
+    "libxml2-2.15.4_1.pkg": "bfe4bf3f6c86a6cceabfafbea1bb95a0140cb1d2e8b0c0163c2913ffd2b5ce24",
+    "liblz4-1.11.1_1,1.pkg": "ffe95fb2c1c23fb31cf96056dad66ddd285bab02a028be477a0da2ba7ef652ef",
+    "rhash-1.4.6_1.pkg": "252ab917a6603ea3a861456661929c05b262d7d5faf1de323a6e2c86c61a06f9",
+    "sftpgo-2.7.6_3.pkg": "4e7de6e3b3e8f2aa1dec29160f53c9ce40b10d4cc57220f7c8d9133f820d3b14",
+    "speex-1.2.1_2,1.pkg": "ddec063a2a11dd0255d52340002df82c05d6d487dc00e87baef1e76d3cef6f0d",
+    "readline-8.3.6_1.pkg": "b73d778d6c9e465c906ae71649ef8521d5a977b279bdef5e6c4ad51970e880fe",
+    "libgpg-error-1.62.pkg": "0c9bd99e5c914cac672926e161ab716dc6e07e1006ace698c846399ae814f509",
+    "icecast-azuracast-2.5.0_2,1.pkg": "01d21996f81da963340033b17ca8c5e5196185254f6996d4bf59004a350f8807",
+    "curl-8.23.0_1.pkg": "667c23ef9c650313647de092bee6cad2e7327fef69ffb8d40e8d1fa9a74b9840",
+    "libxslt-1.1.45_1.pkg": "24340e36a14227eb56fe13074b3d9ab23c339458fc6201ff8d7745e51bcaf288"
+  },
+  "scope": "Dependency prerequisite package installation evidence only; not complete application/CLI/native-service qualification.",
+  "original_locations": {
+    "preflight": "/root/m11-cli-qualification.TEuPCAjS",
+    "installation": "/root/m11-cli-qualification.pRf216SX",
+    "host": "/root/azuracast-test-m11-host.jfIbSpA4"
+  },
+  "limitations": [
+    "pkg check result is represented by the batch final status; individual quiet check exit statuses are not separately logged.",
+    "Original root evidence and target-jail state were not accessed directly by the engineer.",
+    "No complete main application package, actual CLI bootstrap, service startup, TLS, reboot or application SFTP workflow is qualified by this packet."
+  ]
+}

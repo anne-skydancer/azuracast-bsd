@@ -1,0 +1,113 @@
+
+Command: /usr/bin/uname -a
+FreeBSD azuracast-test.skydancerfamily.net 15.1-RELEASE-p8 FreeBSD 15.1-RELEASE-p8 releng/15.1-n283714-3eb35a58c777 GENERIC amd64
+
+Command: /bin/freebsd-version -u
+15.1-RELEASE-p8
+
+Command: /sbin/sysctl net.inet.ip.portrange.reservedhigh
+net.inet.ip.portrange.reservedhigh: 1023
+
+Command: /bin/df -k /root /usr/local /var/db
+Filesystem                      1024-blocks   Used      Avail Capacity  Mounted on
+gatekeeper/jails/azuracast-test  3625369716 381184 3624988532     0%    /
+gatekeeper/jails/azuracast-test  3625369716 381184 3624988532     0%    /
+gatekeeper/jails/azuracast-test  3625369716 381184 3624988532     0%    /
+[azuracast-test.skydancerfamily.net] Installing pkg-2.9.4...
+[azuracast-test.skydancerfamily.net] Extracting pkg-2.9.4: .......... done
+[azuracast-test.skydancerfamily.net] Installing brotli-1.2.1_2,1...
+[azuracast-test.skydancerfamily.net] Extracting brotli-1.2.1_2,1: .......... done
+[azuracast-test.skydancerfamily.net] Installing indexinfo-0.3.1_1...
+[azuracast-test.skydancerfamily.net] Extracting indexinfo-0.3.1_1: ..... done
+[azuracast-test.skydancerfamily.net] Installing libunistring-1.5...
+[azuracast-test.skydancerfamily.net] Extracting libunistring-1.5: .......... done
+[azuracast-test.skydancerfamily.net] Installing libidn2-2.3.8...
+[azuracast-test.skydancerfamily.net] Extracting libidn2-2.3.8: .......... done
+[azuracast-test.skydancerfamily.net] Installing libnghttp2-1.71.0_1...
+[azuracast-test.skydancerfamily.net] Extracting libnghttp2-1.71.0_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing libpsl-0.23.3...
+[azuracast-test.skydancerfamily.net] Extracting libpsl-0.23.3: .......... done
+[azuracast-test.skydancerfamily.net] Installing libssh2-1.11.1_2,3...
+[azuracast-test.skydancerfamily.net] Extracting libssh2-1.11.1_2,3: .......... done
+[azuracast-test.skydancerfamily.net] Installing liblz4-1.11.1_1,1...
+[azuracast-test.skydancerfamily.net] Extracting liblz4-1.11.1_1,1: .......... done
+[azuracast-test.skydancerfamily.net] Installing zstd-1.6.0...
+[azuracast-test.skydancerfamily.net] Extracting zstd-1.6.0: .......... done
+[azuracast-test.skydancerfamily.net] Installing curl-8.23.0_1...
+[azuracast-test.skydancerfamily.net] Extracting curl-8.23.0_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing gettext-runtime-1.0_2...
+[azuracast-test.skydancerfamily.net] Extracting gettext-runtime-1.0_2: .......... done
+[azuracast-test.skydancerfamily.net] Installing rhash-1.4.6_1...
+[azuracast-test.skydancerfamily.net] Extracting rhash-1.4.6_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing libigloo-0.9.5...
+[azuracast-test.skydancerfamily.net] Extracting libigloo-0.9.5: .......... done
+=====
+Message from libigloo-0.9.5:
+
+--
+===>   NOTICE:
+
+The libigloo port currently does not have a maintainer. As a result, it is
+more likely to have unresolved issues, not be up-to-date, or even be removed in
+the future. To volunteer to maintain this port, please create an issue at:
+
+https://bugs.freebsd.org/bugzilla
+
+More information about port maintainership is available at:
+
+https://docs.freebsd.org/en/articles/contributing/#ports-contributing
+[azuracast-test.skydancerfamily.net] Installing libogg-1.3.6,4...
+[azuracast-test.skydancerfamily.net] Extracting libogg-1.3.6,4: .......... done
+[azuracast-test.skydancerfamily.net] Installing libtheora-1.2.0_1...
+[azuracast-test.skydancerfamily.net] Extracting libtheora-1.2.0_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing libvorbis-1.3.7_3,3...
+[azuracast-test.skydancerfamily.net] Extracting libvorbis-1.3.7_3,3: .......... done
+[azuracast-test.skydancerfamily.net] Installing readline-8.3.6_1...
+[azuracast-test.skydancerfamily.net] Extracting readline-8.3.6_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing libxml2-2.15.4_1...
+[azuracast-test.skydancerfamily.net] Extracting libxml2-2.15.4_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing libgpg-error-1.62...
+[azuracast-test.skydancerfamily.net] Extracting libgpg-error-1.62: .......... done
+[azuracast-test.skydancerfamily.net] Installing libgcrypt-1.12.4_1...
+[azuracast-test.skydancerfamily.net] Extracting libgcrypt-1.12.4_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing libxslt-1.1.45_1...
+[azuracast-test.skydancerfamily.net] Extracting libxslt-1.1.45_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing speexdsp-1.2.1...
+[azuracast-test.skydancerfamily.net] Extracting speexdsp-1.2.1: .......... done
+[azuracast-test.skydancerfamily.net] Installing speex-1.2.1_2,1...
+[azuracast-test.skydancerfamily.net] Extracting speex-1.2.1_2,1: .......... done
+[azuracast-test.skydancerfamily.net] Installing icecast-azuracast-2.5.0_2,1...
+[azuracast-test.skydancerfamily.net] Extracting icecast-azuracast-2.5.0_2,1: .......... done
+=====
+Message from icecast-azuracast-2.5.0_2,1:
+
+--
+To start icecast at system boot, copy
+/usr/local/etc/icecast.xml.sample to /usr/local/etc/icecast.xml, customize
+to your environment as desired and add:
+
+icecast_enable="yes"
+
+to /etc/rc.conf. See the icecast -h command for optional additional
+flags. To specify an alternative config file for example add:
+
+icecast_flags="-c /path/to/your/configuration.xml"
+
+**********************************************************************
+**  Make sure the <changeowner> section in your configuration file  **
+**     is NOT commented out. Icecast will refuse to run as root.    **
+**                                                                  **
+** Also make sure that the user you choose is able to write to your **
+**  configured log directory, otherwise icecast will refuse to run. **
+**********************************************************************
+[azuracast-test.skydancerfamily.net] Installing sftpgo-2.7.6_3...
+===> Creating groups
+Creating group 'sftpgo' with gid '292'
+===> Creating users
+Creating user 'sftpgo' with uid '292'
+[azuracast-test.skydancerfamily.net] Extracting sftpgo-2.7.6_3: .......... done
+Checking all packages: .......... done
+Checking all packages: .......... done
+
+Command: /usr/bin/id sftpgo
+uid=292(sftpgo) gid=292(sftpgo) groups=292(sftpgo)

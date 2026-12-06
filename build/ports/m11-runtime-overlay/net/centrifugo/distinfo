@@ -1,0 +1,5 @@
+TIMESTAMP = 1796065979
+SHA256 (go/net_centrifugo/centrifugo-v6.10.4/v6.10.4.mod) = 7bb619d1ebd91d9bdc36db78d227a82a417b2743156ffd4fd62af7792d3f721c
+SIZE (go/net_centrifugo/centrifugo-v6.10.4/v6.10.4.mod) = 6432
+SHA256 (go/net_centrifugo/centrifugo-v6.10.4/v6.10.4.zip) = c9fed9453011a6beb27335a522d987a02006a901891490ea402d5c7d6e925cee
+SIZE (go/net_centrifugo/centrifugo-v6.10.4/v6.10.4.zip) = 6516175

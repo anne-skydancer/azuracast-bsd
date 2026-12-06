@@ -1,0 +1,7 @@
+COMMAND
+cron
+syslogd
+syslogd
+syslogd
+sh
+ps

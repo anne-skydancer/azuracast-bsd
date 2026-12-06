@@ -1,0 +1,20 @@
+{
+  "pinned_source_commit": "92e02bd5ef29d2684f41c40e9e5bd8cac2865575",
+  "tag": "v6.10.4",
+  "files": {
+    "v6.10.4.mod": {
+      "url": "https://proxy.golang.org/github.com/centrifugal/centrifugo/v6/@v/v6.10.4.mod",
+      "sha256": "7bb619d1ebd91d9bdc36db78d227a82a417b2743156ffd4fd62af7792d3f721c",
+      "size": 6432
+    },
+    "v6.10.4.zip": {
+      "url": "https://proxy.golang.org/github.com/centrifugal/centrifugo/v6/@v/v6.10.4.zip",
+      "sha256": "c9fed9453011a6beb27335a522d987a02006a901891490ea402d5c7d6e925cee",
+      "size": 6516175
+    }
+  },
+  "all_module_zip_files_match_preserved_commit_archive": 559,
+  "go_mod_sha256": "7bb619d1ebd91d9bdc36db78d227a82a417b2743156ffd4fd62af7792d3f721c",
+  "release_epoch": 1796065979,
+  "package_build_executed": false
+}

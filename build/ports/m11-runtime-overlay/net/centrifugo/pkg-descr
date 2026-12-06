@@ -1,0 +1,4 @@
+Centrifugo provides real-time delivery for AzuraCast now-playing updates.
+This native build uses the preserved upstream source and release-version
+linker variables. It installs no competing standalone service owner.
+Application integration is controlled by the existing azuractl lifecycle.

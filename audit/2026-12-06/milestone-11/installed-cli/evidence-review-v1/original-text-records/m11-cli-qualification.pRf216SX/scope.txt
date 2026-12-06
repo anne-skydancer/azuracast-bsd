@@ -1,0 +1,1 @@
+DEPENDENCY_PREREQUISITES_ONLY: stop before application installation or activation.

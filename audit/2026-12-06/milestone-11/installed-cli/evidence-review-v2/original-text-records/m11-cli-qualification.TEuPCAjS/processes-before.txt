@@ -1,0 +1,7 @@
+  PID UID COMMAND
+ 5402   0 cron
+48401   0 syslogd
+50033   0 syslogd
+50824   0 syslogd
+30476   0 sh
+50872   0 ps

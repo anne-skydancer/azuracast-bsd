@@ -1,0 +1,25 @@
+{
+  "archive": "/home/anne/.cache/azuracast-qualification/application/milestone11/m11-runtime-overlay-v1.tar.gz",
+  "sha256": "68acfb13750df0dc88f4c5ad9f447ec0c50041e86e80e0254fb70ac027cfbd93",
+  "bytes": 11126,
+  "files": {
+    "PORTS-COPYRIGHT": "e8cd052848926fc843d4c9c58fcab7b7d9151b3c85e804bdd1bf173f0590c281",
+    "README": "8bbef69cfdb4f20010449903ab85d497777cf60f5f76c63059bbf070c6fde32a",
+    "audio/icecast-azuracast/Makefile": "7b073e6691997234edb1f9d282cf5729e85ab3fd73337978ef71de71d00d6883",
+    "audio/icecast-azuracast/distinfo": "4e00776911a34193c7abb8c31b2c2f5028296e46cebef382a356284eb8ab3f4b",
+    "audio/icecast-azuracast/files/icecast.in": "d928cf830b44767eee1c708a0a06d63acb7150030dbec916f75bfc6d6eb6c93b",
+    "audio/icecast-azuracast/files/patch-conf-Makefile.in": "c7fc5361bad0ceb29f02e86fd2b77fc4a9d674ae08a1422cf8327c50d8511e6e",
+    "audio/icecast-azuracast/files/patch-src_admin_listener-locks": "3d3a618405856f33bb6ef6e2282c119bee55226c48613fb97f1cfea4df57da5d",
+    "audio/icecast-azuracast/files/pkg-message.in": "bd75cad0fe4d15361ff23ff2b2bf220e41df50bd709d44cfaf83e14575e16821",
+    "audio/icecast-azuracast/pkg-descr": "215d42f9cac284d458935fc19610b02906bef814cd1cc5aaabc50f5df0a441f2",
+    "audio/icecast-azuracast/pkg-plist": "d755a0cbc03867c47c0436eff2c27a2e412e4fa8dc5b2e7129008d91335576c8",
+    "m11runtime-make.conf": "d3dadf1a9cfa236b200e946e17e49f768cc34ca6b507e737449908885a51d3c2",
+    "net/centrifugo/Makefile": "d107fd5025939ce2c6e71686f75df667266a1f4f899278d7fb78a8e85e359018",
+    "net/centrifugo/distinfo": "347169f9d4985c46c8d00d2788fe156b89a56957e1f31cd17994a55379f77968",
+    "net/centrifugo/pkg-descr": "b88b6bfd38f692a7fb1daaf4ecda69040280bb6ac2692a9af8cc8485fbe9e6b4",
+    "runtime-inputs.json": "d58faeafa99409dea4f16fe5de4dd98748e4cb1f4305935d7a018f14c86703f1",
+    "runtime-origins": "f9c410581c6aae915071d6d1b6586e90f13d589041e14bf7cc827be820804d8c"
+  },
+  "two_generations_identical": true,
+  "package_build_executed": false
+}

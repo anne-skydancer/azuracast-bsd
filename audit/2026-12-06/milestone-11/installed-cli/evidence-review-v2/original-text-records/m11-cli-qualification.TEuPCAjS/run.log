@@ -1,0 +1,15 @@
+
+Command: /usr/bin/uname -a
+FreeBSD azuracast-test.skydancerfamily.net 15.1-RELEASE-p8 FreeBSD 15.1-RELEASE-p8 releng/15.1-n283714-3eb35a58c777 GENERIC amd64
+
+Command: /bin/freebsd-version -u
+15.1-RELEASE-p8
+
+Command: /sbin/sysctl net.inet.ip.portrange.reservedhigh
+net.inet.ip.portrange.reservedhigh: 1023
+
+Command: /bin/df -k /root /usr/local /var/db
+Filesystem                      1024-blocks   Used      Avail Capacity  Mounted on
+gatekeeper/jails/azuracast-test  3625369724 381088 3624988636     0%    /
+gatekeeper/jails/azuracast-test  3625369724 381088 3624988636     0%    /
+gatekeeper/jails/azuracast-test  3625369724 381088 3624988636     0%    /

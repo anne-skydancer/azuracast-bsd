@@ -1,0 +1,41 @@
+{
+  "shell_syntax": {
+    "command": [
+      "/bin/sh",
+      "-n",
+      "/repos/azuracast-bsd/build/ports/m11-administrator-runtime.sh"
+    ],
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "help": {
+    "command": [
+      "/bin/sh",
+      "/repos/azuracast-bsd/build/ports/m11-administrator-runtime.sh",
+      "--help"
+    ],
+    "exit_status": 0,
+    "stdout": "Administrator-only M11 runtime candidate build; no installation or activation.\n",
+    "stderr": ""
+  },
+  "unprivileged_execution_denied": {
+    "command": [
+      "/bin/sh",
+      "/repos/azuracast-bsd/build/ports/m11-administrator-runtime.sh"
+    ],
+    "exit_status": 1,
+    "stdout": "",
+    "stderr": "Administrator execution is required.\n"
+  },
+  "runtime_archive_and_every_member_verified": true,
+  "icecast_port_identical_to_first_overlay": true,
+  "source_archive_and_all_1819_members_verified": true,
+  "administrator_script_sha256": "dd38af2eb848536e7e6d23900a32027d770ececc97a32c63c6b24bf7e7b7a137",
+  "dependency_evidence_archive_sha256": "5c813507b309c0c7cb1abe2f5a19a7ca592f6fd7b7520b0d55724e44369386aa",
+  "packages_built_or_installed": false,
+  "services_modified": false,
+  "privileges_elevated": false,
+  "pushed": false,
+  "whitespace_check": "Passed outside byte-identical accepted Icecast port copy. Existing patch context and rc comment whitespace retained to preserve exact qualified input."
+}

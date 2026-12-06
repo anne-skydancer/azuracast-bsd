@@ -1,0 +1,2 @@
+jid=24 name=azuracast-test path=/jails/azuracast-test host.hostname=azuracast-test.skydancerfamily.net ip4.addr= sysvshm=new sysvsem=new sysvmsg=new vnet=new
+/jails/build-bsd/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11deps /jails/azuracast-test/packages/m11 nullfs	ro		0 0

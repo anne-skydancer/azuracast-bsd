@@ -1,0 +1,7 @@
+M11 runtime candidate ports inputs only. No package is installed or service enabled.
+
+Use the pinned base ports commit and this set-specific make.conf. Preserve the previous m11deps repository and installed evidence. The custom Icecast port is copied unchanged; Centrifugo is packaged from the exact published module matching the preserved commit with upstream release-version variables. No standalone Centrifugo rc owner is added.
+
+Valkey9.2.1 is an explicitly unqualified candidate, not a silent replacement of accepted9.1.3. nginx port revision and FFmpeg nox11 flavor deviations also require qualification. All existing dependency/security and functional gates remain.
+
+Main PHP application/vendor/frontend payloads, engine/helper source packaging, installed bootstrap/service/TLS wiring and root-owned installation procedures remain separate engineering work. This tree is not a complete AzuraCast distribution.

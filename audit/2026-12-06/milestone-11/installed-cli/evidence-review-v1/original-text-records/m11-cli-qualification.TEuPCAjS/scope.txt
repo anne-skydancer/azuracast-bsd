@@ -1,0 +1,1 @@
+PREFLIGHT_ONLY: no packages installed; no application or database initialized.
