@@ -1,0 +1,2535 @@
+{
+    "mappings": 36,
+    "migrations": [
+        {
+            "version": "App\\Entity\\PostgresMigration\\Version20261204000100",
+            "executed_at": "2026-12-06 23:27:56.291839",
+            "execution_time": 33
+        },
+        {
+            "version": "App\\Entity\\PostgresMigration\\Version20261204000200",
+            "executed_at": "2026-12-06 23:27:56.476066",
+            "execution_time": 2
+        },
+        {
+            "version": "App\\Entity\\PostgresMigration\\Version20261204000300",
+            "executed_at": "2026-12-06 23:27:56.478328",
+            "execution_time": 1
+        },
+        {
+            "version": "App\\Entity\\PostgresMigration\\Version20261204000400",
+            "executed_at": "2026-12-06 23:27:56.47934",
+            "execution_time": 1
+        },
+        {
+            "version": "App\\Entity\\PostgresMigration\\Version20261205000100",
+            "executed_at": "2026-12-06 23:27:56.480893",
+            "execution_time": 0
+        },
+        {
+            "version": "App\\Entity\\PostgresMigration\\Version20261205000200",
+            "executed_at": "2026-12-06 23:27:56.481354",
+            "execution_time": 0
+        },
+        {
+            "version": "App\\Entity\\PostgresMigration\\Version20261205000300",
+            "executed_at": "2026-12-06 23:27:56.481908",
+            "execution_time": 0
+        },
+        {
+            "version": "App\\Entity\\PostgresMigration\\Version20261205000400",
+            "executed_at": "2026-12-06 23:27:56.482453",
+            "execution_time": 0
+        }
+    ],
+    "tables": [
+        "analytics",
+        "api_keys",
+        "app_migrations",
+        "audit_log",
+        "custom_field",
+        "engine_feedback_receipt",
+        "listener",
+        "podcast",
+        "podcast_category",
+        "podcast_episode",
+        "podcast_media",
+        "relays",
+        "role",
+        "role_permissions",
+        "settings",
+        "sftp_user",
+        "song_history",
+        "station",
+        "station_hls_streams",
+        "station_media",
+        "station_media_custom_field",
+        "station_mounts",
+        "station_playlist_folders",
+        "station_playlist_media",
+        "station_playlists",
+        "station_queue",
+        "station_remotes",
+        "station_requests",
+        "station_schedules",
+        "station_streamer_broadcasts",
+        "station_streamers",
+        "station_webhooks",
+        "storage_location",
+        "unprocessable_media",
+        "user_has_role",
+        "user_login_tokens",
+        "user_passkeys",
+        "users"
+    ],
+    "constraints": [
+        {
+            "relation": "analytics",
+            "conname": "analytics_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "analytics",
+            "conname": "analytics_moment_not_null",
+            "definition": "NOT NULL moment"
+        },
+        {
+            "relation": "analytics",
+            "conname": "analytics_number_avg_not_null",
+            "definition": "NOT NULL number_avg"
+        },
+        {
+            "relation": "analytics",
+            "conname": "analytics_number_max_not_null",
+            "definition": "NOT NULL number_max"
+        },
+        {
+            "relation": "analytics",
+            "conname": "analytics_number_min_not_null",
+            "definition": "NOT NULL number_min"
+        },
+        {
+            "relation": "analytics",
+            "conname": "analytics_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "analytics",
+            "conname": "analytics_type_not_null",
+            "definition": "NOT NULL type"
+        },
+        {
+            "relation": "analytics",
+            "conname": "fk_eac2e68821bdb235",
+            "definition": "FOREIGN KEY (station_id) REFERENCES station(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "api_keys",
+            "conname": "api_keys_comment_not_null",
+            "definition": "NOT NULL comment"
+        },
+        {
+            "relation": "api_keys",
+            "conname": "api_keys_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "api_keys",
+            "conname": "api_keys_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "api_keys",
+            "conname": "api_keys_user_id_not_null",
+            "definition": "NOT NULL user_id"
+        },
+        {
+            "relation": "api_keys",
+            "conname": "api_keys_verifier_not_null",
+            "definition": "NOT NULL verifier"
+        },
+        {
+            "relation": "api_keys",
+            "conname": "fk_9579321fa76ed395",
+            "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "app_migrations",
+            "conname": "app_migrations_pkey",
+            "definition": "PRIMARY KEY (version)"
+        },
+        {
+            "relation": "app_migrations",
+            "conname": "app_migrations_version_not_null",
+            "definition": "NOT NULL version"
+        },
+        {
+            "relation": "audit_log",
+            "conname": "audit_log_changes_not_null",
+            "definition": "NOT NULL changes"
+        },
+        {
+            "relation": "audit_log",
+            "conname": "audit_log_class_not_null",
+            "definition": "NOT NULL class"
+        },
+        {
+            "relation": "audit_log",
+            "conname": "audit_log_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "audit_log",
+            "conname": "audit_log_identifier_not_null",
+            "definition": "NOT NULL identifier"
+        },
+        {
+            "relation": "audit_log",
+            "conname": "audit_log_operation_not_null",
+            "definition": "NOT NULL operation"
+        },
+        {
+            "relation": "audit_log",
+            "conname": "audit_log_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "audit_log",
+            "conname": "audit_log_timestamp_not_null",
+            "definition": "NOT NULL \"timestamp\""
+        },
+        {
+            "relation": "custom_field",
+            "conname": "custom_field_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "custom_field",
+            "conname": "custom_field_name_not_null",
+            "definition": "NOT NULL name"
+        },
+        {
+            "relation": "custom_field",
+            "conname": "custom_field_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "custom_field",
+            "conname": "custom_field_short_name_not_null",
+            "definition": "NOT NULL short_name"
+        },
+        {
+            "relation": "engine_feedback_receipt",
+            "conname": "engine_feedback_receipt_acknowledged_at_not_null",
+            "definition": "NOT NULL acknowledged_at"
+        },
+        {
+            "relation": "engine_feedback_receipt",
+            "conname": "engine_feedback_receipt_event_key_not_null",
+            "definition": "NOT NULL event_key"
+        },
+        {
+            "relation": "engine_feedback_receipt",
+            "conname": "engine_feedback_receipt_payload_hash_not_null",
+            "definition": "NOT NULL payload_hash"
+        },
+        {
+            "relation": "engine_feedback_receipt",
+            "conname": "engine_feedback_receipt_pkey",
+            "definition": "PRIMARY KEY (station_id, event_key)"
+        },
+        {
+            "relation": "engine_feedback_receipt",
+            "conname": "engine_feedback_receipt_protocol_version_not_null",
+            "definition": "NOT NULL protocol_version"
+        },
+        {
+            "relation": "engine_feedback_receipt",
+            "conname": "engine_feedback_receipt_station_id_not_null",
+            "definition": "NOT NULL station_id"
+        },
+        {
+            "relation": "engine_feedback_receipt",
+            "conname": "fk_feedback_history",
+            "definition": "FOREIGN KEY (history_id) REFERENCES song_history(id) ON DELETE SET NULL"
+        },
+        {
+            "relation": "engine_feedback_receipt",
+            "conname": "fk_feedback_queue",
+            "definition": "FOREIGN KEY (queue_id) REFERENCES station_queue(id) ON DELETE SET NULL"
+        },
+        {
+            "relation": "engine_feedback_receipt",
+            "conname": "fk_feedback_station",
+            "definition": "FOREIGN KEY (station_id) REFERENCES station(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "listener",
+            "conname": "fk_959c342221bdb235",
+            "definition": "FOREIGN KEY (station_id) REFERENCES station(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "listener",
+            "conname": "fk_959c34222a3e9c94",
+            "definition": "FOREIGN KEY (remote_id) REFERENCES station_remotes(id) ON DELETE SET NULL"
+        },
+        {
+            "relation": "listener",
+            "conname": "fk_959c3422538228b8",
+            "definition": "FOREIGN KEY (mount_id) REFERENCES station_mounts(id) ON DELETE SET NULL"
+        },
+        {
+            "relation": "listener",
+            "conname": "fk_959c34226fe7d59f",
+            "definition": "FOREIGN KEY (hls_stream_id) REFERENCES station_hls_streams(id) ON DELETE SET NULL"
+        },
+        {
+            "relation": "listener",
+            "conname": "listener_device_client_not_null",
+            "definition": "NOT NULL device_client"
+        },
+        {
+            "relation": "listener",
+            "conname": "listener_device_is_bot_not_null",
+            "definition": "NOT NULL device_is_bot"
+        },
+        {
+            "relation": "listener",
+            "conname": "listener_device_is_browser_not_null",
+            "definition": "NOT NULL device_is_browser"
+        },
+        {
+            "relation": "listener",
+            "conname": "listener_device_is_mobile_not_null",
+            "definition": "NOT NULL device_is_mobile"
+        },
+        {
+            "relation": "listener",
+            "conname": "listener_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "listener",
+            "conname": "listener_listener_hash_not_null",
+            "definition": "NOT NULL listener_hash"
+        },
+        {
+            "relation": "listener",
+            "conname": "listener_listener_ip_not_null",
+            "definition": "NOT NULL listener_ip"
+        },
+        {
+            "relation": "listener",
+            "conname": "listener_listener_uid_not_null",
+            "definition": "NOT NULL listener_uid"
+        },
+        {
+            "relation": "listener",
+            "conname": "listener_listener_user_agent_not_null",
+            "definition": "NOT NULL listener_user_agent"
+        },
+        {
+            "relation": "listener",
+            "conname": "listener_location_description_not_null",
+            "definition": "NOT NULL location_description"
+        },
+        {
+            "relation": "listener",
+            "conname": "listener_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "listener",
+            "conname": "listener_station_id_not_null",
+            "definition": "NOT NULL station_id"
+        },
+        {
+            "relation": "listener",
+            "conname": "listener_timestamp_start_not_null",
+            "definition": "NOT NULL timestamp_start"
+        },
+        {
+            "relation": "podcast",
+            "conname": "fk_d7e805bd6bbd148",
+            "definition": "FOREIGN KEY (playlist_id) REFERENCES station_playlists(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "podcast",
+            "conname": "fk_d7e805bdcddd8af",
+            "definition": "FOREIGN KEY (storage_location_id) REFERENCES storage_location(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "podcast",
+            "conname": "podcast_art_updated_at_not_null",
+            "definition": "NOT NULL art_updated_at"
+        },
+        {
+            "relation": "podcast",
+            "conname": "podcast_author_not_null",
+            "definition": "NOT NULL author"
+        },
+        {
+            "relation": "podcast",
+            "conname": "podcast_description_not_null",
+            "definition": "NOT NULL description"
+        },
+        {
+            "relation": "podcast",
+            "conname": "podcast_email_not_null",
+            "definition": "NOT NULL email"
+        },
+        {
+            "relation": "podcast",
+            "conname": "podcast_explicit_not_null",
+            "definition": "NOT NULL explicit"
+        },
+        {
+            "relation": "podcast",
+            "conname": "podcast_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "podcast",
+            "conname": "podcast_is_enabled_not_null",
+            "definition": "NOT NULL is_enabled"
+        },
+        {
+            "relation": "podcast",
+            "conname": "podcast_language_not_null",
+            "definition": "NOT NULL language"
+        },
+        {
+            "relation": "podcast",
+            "conname": "podcast_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "podcast",
+            "conname": "podcast_playlist_auto_publish_not_null",
+            "definition": "NOT NULL playlist_auto_publish"
+        },
+        {
+            "relation": "podcast",
+            "conname": "podcast_source_not_null",
+            "definition": "NOT NULL source"
+        },
+        {
+            "relation": "podcast",
+            "conname": "podcast_storage_location_id_not_null",
+            "definition": "NOT NULL storage_location_id"
+        },
+        {
+            "relation": "podcast",
+            "conname": "podcast_title_not_null",
+            "definition": "NOT NULL title"
+        },
+        {
+            "relation": "podcast_category",
+            "conname": "fk_e633b1e8786136ab",
+            "definition": "FOREIGN KEY (podcast_id) REFERENCES podcast(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "podcast_category",
+            "conname": "podcast_category_category_not_null",
+            "definition": "NOT NULL category"
+        },
+        {
+            "relation": "podcast_category",
+            "conname": "podcast_category_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "podcast_category",
+            "conname": "podcast_category_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "podcast_category",
+            "conname": "podcast_category_podcast_id_not_null",
+            "definition": "NOT NULL podcast_id"
+        },
+        {
+            "relation": "podcast_episode",
+            "conname": "fk_77eb2bd017421b18",
+            "definition": "FOREIGN KEY (playlist_media_id) REFERENCES station_media(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "podcast_episode",
+            "conname": "fk_77eb2bd0786136ab",
+            "definition": "FOREIGN KEY (podcast_id) REFERENCES podcast(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "podcast_episode",
+            "conname": "podcast_episode_art_updated_at_not_null",
+            "definition": "NOT NULL art_updated_at"
+        },
+        {
+            "relation": "podcast_episode",
+            "conname": "podcast_episode_created_at_not_null",
+            "definition": "NOT NULL created_at"
+        },
+        {
+            "relation": "podcast_episode",
+            "conname": "podcast_episode_description_not_null",
+            "definition": "NOT NULL description"
+        },
+        {
+            "relation": "podcast_episode",
+            "conname": "podcast_episode_explicit_not_null",
+            "definition": "NOT NULL explicit"
+        },
+        {
+            "relation": "podcast_episode",
+            "conname": "podcast_episode_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "podcast_episode",
+            "conname": "podcast_episode_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "podcast_episode",
+            "conname": "podcast_episode_podcast_id_not_null",
+            "definition": "NOT NULL podcast_id"
+        },
+        {
+            "relation": "podcast_episode",
+            "conname": "podcast_episode_publish_at_not_null",
+            "definition": "NOT NULL publish_at"
+        },
+        {
+            "relation": "podcast_episode",
+            "conname": "podcast_episode_title_not_null",
+            "definition": "NOT NULL title"
+        },
+        {
+            "relation": "podcast_media",
+            "conname": "fk_15ad8829362b62a0",
+            "definition": "FOREIGN KEY (episode_id) REFERENCES podcast_episode(id) ON DELETE SET NULL"
+        },
+        {
+            "relation": "podcast_media",
+            "conname": "fk_15ad8829cddd8af",
+            "definition": "FOREIGN KEY (storage_location_id) REFERENCES storage_location(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "podcast_media",
+            "conname": "podcast_media_art_updated_at_not_null",
+            "definition": "NOT NULL art_updated_at"
+        },
+        {
+            "relation": "podcast_media",
+            "conname": "podcast_media_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "podcast_media",
+            "conname": "podcast_media_length_not_null",
+            "definition": "NOT NULL length"
+        },
+        {
+            "relation": "podcast_media",
+            "conname": "podcast_media_length_text_not_null",
+            "definition": "NOT NULL length_text"
+        },
+        {
+            "relation": "podcast_media",
+            "conname": "podcast_media_mime_type_not_null",
+            "definition": "NOT NULL mime_type"
+        },
+        {
+            "relation": "podcast_media",
+            "conname": "podcast_media_modified_time_not_null",
+            "definition": "NOT NULL modified_time"
+        },
+        {
+            "relation": "podcast_media",
+            "conname": "podcast_media_original_name_not_null",
+            "definition": "NOT NULL original_name"
+        },
+        {
+            "relation": "podcast_media",
+            "conname": "podcast_media_path_not_null",
+            "definition": "NOT NULL path"
+        },
+        {
+            "relation": "podcast_media",
+            "conname": "podcast_media_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "podcast_media",
+            "conname": "podcast_media_storage_location_id_not_null",
+            "definition": "NOT NULL storage_location_id"
+        },
+        {
+            "relation": "relays",
+            "conname": "relays_base_url_not_null",
+            "definition": "NOT NULL base_url"
+        },
+        {
+            "relation": "relays",
+            "conname": "relays_created_at_not_null",
+            "definition": "NOT NULL created_at"
+        },
+        {
+            "relation": "relays",
+            "conname": "relays_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "relays",
+            "conname": "relays_is_visible_on_public_pages_not_null",
+            "definition": "NOT NULL is_visible_on_public_pages"
+        },
+        {
+            "relation": "relays",
+            "conname": "relays_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "relays",
+            "conname": "relays_updated_at_not_null",
+            "definition": "NOT NULL updated_at"
+        },
+        {
+            "relation": "role",
+            "conname": "role_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "role",
+            "conname": "role_name_not_null",
+            "definition": "NOT NULL name"
+        },
+        {
+            "relation": "role",
+            "conname": "role_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "role_permissions",
+            "conname": "fk_1fba94e621bdb235",
+            "definition": "FOREIGN KEY (station_id) REFERENCES station(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "role_permissions",
+            "conname": "fk_1fba94e6d60322ac",
+            "definition": "FOREIGN KEY (role_id) REFERENCES role(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "role_permissions",
+            "conname": "role_permissions_action_name_not_null",
+            "definition": "NOT NULL action_name"
+        },
+        {
+            "relation": "role_permissions",
+            "conname": "role_permissions_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "role_permissions",
+            "conname": "role_permissions_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "role_permissions",
+            "conname": "role_permissions_role_id_not_null",
+            "definition": "NOT NULL role_id"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_always_use_ssl_not_null",
+            "definition": "NOT NULL always_use_ssl"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_app_unique_identifier_not_null",
+            "definition": "NOT NULL app_unique_identifier"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_backup_enabled_not_null",
+            "definition": "NOT NULL backup_enabled"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_backup_exclude_media_not_null",
+            "definition": "NOT NULL backup_exclude_media"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_backup_keep_copies_not_null",
+            "definition": "NOT NULL backup_keep_copies"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_backup_last_run_not_null",
+            "definition": "NOT NULL backup_last_run"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_check_for_updates_not_null",
+            "definition": "NOT NULL check_for_updates"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_enable_all_webhooks_not_null",
+            "definition": "NOT NULL enable_all_webhooks"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_enable_static_nowplaying_not_null",
+            "definition": "NOT NULL enable_static_nowplaying"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_filter_local_user_urls_not_null",
+            "definition": "NOT NULL filter_local_user_urls"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_geolite_last_run_not_null",
+            "definition": "NOT NULL geolite_last_run"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_hide_album_art_not_null",
+            "definition": "NOT NULL hide_album_art"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_hide_product_name_not_null",
+            "definition": "NOT NULL hide_product_name"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_history_keep_days_not_null",
+            "definition": "NOT NULL history_keep_days"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_mail_enabled_not_null",
+            "definition": "NOT NULL mail_enabled"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_mail_smtp_port_not_null",
+            "definition": "NOT NULL mail_smtp_port"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_mail_smtp_secure_not_null",
+            "definition": "NOT NULL mail_smtp_secure"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_pkey",
+            "definition": "PRIMARY KEY (app_unique_identifier)"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_prefer_browser_url_not_null",
+            "definition": "NOT NULL prefer_browser_url"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_setup_complete_time_not_null",
+            "definition": "NOT NULL setup_complete_time"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_sync_disabled_not_null",
+            "definition": "NOT NULL sync_disabled"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_sync_last_run_not_null",
+            "definition": "NOT NULL sync_last_run"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_update_last_run_not_null",
+            "definition": "NOT NULL update_last_run"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_use_external_album_art_in_apis_not_null",
+            "definition": "NOT NULL use_external_album_art_in_apis"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_use_external_album_art_when_processing_media_not_null",
+            "definition": "NOT NULL use_external_album_art_when_processing_media"
+        },
+        {
+            "relation": "settings",
+            "conname": "settings_use_radio_proxy_not_null",
+            "definition": "NOT NULL use_radio_proxy"
+        },
+        {
+            "relation": "sftp_user",
+            "conname": "fk_3c32ea3421bdb235",
+            "definition": "FOREIGN KEY (station_id) REFERENCES station(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "sftp_user",
+            "conname": "sftp_user_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "sftp_user",
+            "conname": "sftp_user_password_not_null",
+            "definition": "NOT NULL password"
+        },
+        {
+            "relation": "sftp_user",
+            "conname": "sftp_user_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "sftp_user",
+            "conname": "sftp_user_station_id_not_null",
+            "definition": "NOT NULL station_id"
+        },
+        {
+            "relation": "sftp_user",
+            "conname": "sftp_user_username_not_null",
+            "definition": "NOT NULL username"
+        },
+        {
+            "relation": "song_history",
+            "conname": "fk_2ad1616421bdb235",
+            "definition": "FOREIGN KEY (station_id) REFERENCES station(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "song_history",
+            "conname": "fk_2ad1616425f432ad",
+            "definition": "FOREIGN KEY (streamer_id) REFERENCES station_streamers(id) ON DELETE SET NULL"
+        },
+        {
+            "relation": "song_history",
+            "conname": "fk_2ad16164427eb8a5",
+            "definition": "FOREIGN KEY (request_id) REFERENCES station_requests(id) ON DELETE SET NULL"
+        },
+        {
+            "relation": "song_history",
+            "conname": "fk_2ad161646bbd148",
+            "definition": "FOREIGN KEY (playlist_id) REFERENCES station_playlists(id) ON DELETE SET NULL"
+        },
+        {
+            "relation": "song_history",
+            "conname": "fk_2ad16164ea9fdd75",
+            "definition": "FOREIGN KEY (media_id) REFERENCES station_media(id) ON DELETE SET NULL"
+        },
+        {
+            "relation": "song_history",
+            "conname": "song_history_delta_negative_not_null",
+            "definition": "NOT NULL delta_negative"
+        },
+        {
+            "relation": "song_history",
+            "conname": "song_history_delta_positive_not_null",
+            "definition": "NOT NULL delta_positive"
+        },
+        {
+            "relation": "song_history",
+            "conname": "song_history_delta_total_not_null",
+            "definition": "NOT NULL delta_total"
+        },
+        {
+            "relation": "song_history",
+            "conname": "song_history_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "song_history",
+            "conname": "song_history_is_visible_not_null",
+            "definition": "NOT NULL is_visible"
+        },
+        {
+            "relation": "song_history",
+            "conname": "song_history_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "song_history",
+            "conname": "song_history_song_id_not_null",
+            "definition": "NOT NULL song_id"
+        },
+        {
+            "relation": "song_history",
+            "conname": "song_history_station_id_not_null",
+            "definition": "NOT NULL station_id"
+        },
+        {
+            "relation": "song_history",
+            "conname": "song_history_timestamp_start_not_null",
+            "definition": "NOT NULL timestamp_start"
+        },
+        {
+            "relation": "station",
+            "conname": "fk_9f39f8b123303cd0",
+            "definition": "FOREIGN KEY (podcasts_storage_location_id) REFERENCES storage_location(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station",
+            "conname": "fk_9f39f8b15c7361be",
+            "definition": "FOREIGN KEY (recordings_storage_location_id) REFERENCES storage_location(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station",
+            "conname": "fk_9f39f8b19b209974",
+            "definition": "FOREIGN KEY (current_streamer_id) REFERENCES station_streamers(id) ON DELETE SET NULL"
+        },
+        {
+            "relation": "station",
+            "conname": "fk_9f39f8b1ab03776",
+            "definition": "FOREIGN KEY (current_song_id) REFERENCES song_history(id) ON DELETE SET NULL"
+        },
+        {
+            "relation": "station",
+            "conname": "fk_9f39f8b1c896abc5",
+            "definition": "FOREIGN KEY (media_storage_location_id) REFERENCES storage_location(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station",
+            "conname": "station_api_history_items_not_null",
+            "definition": "NOT NULL api_history_items"
+        },
+        {
+            "relation": "station",
+            "conname": "station_backend_type_not_null",
+            "definition": "NOT NULL backend_type"
+        },
+        {
+            "relation": "station",
+            "conname": "station_enable_hls_not_null",
+            "definition": "NOT NULL enable_hls"
+        },
+        {
+            "relation": "station",
+            "conname": "station_enable_on_demand_download_not_null",
+            "definition": "NOT NULL enable_on_demand_download"
+        },
+        {
+            "relation": "station",
+            "conname": "station_enable_on_demand_not_null",
+            "definition": "NOT NULL enable_on_demand"
+        },
+        {
+            "relation": "station",
+            "conname": "station_enable_public_api_not_null",
+            "definition": "NOT NULL enable_public_api"
+        },
+        {
+            "relation": "station",
+            "conname": "station_enable_public_page_not_null",
+            "definition": "NOT NULL enable_public_page"
+        },
+        {
+            "relation": "station",
+            "conname": "station_enable_requests_not_null",
+            "definition": "NOT NULL enable_requests"
+        },
+        {
+            "relation": "station",
+            "conname": "station_enable_streamers_not_null",
+            "definition": "NOT NULL enable_streamers"
+        },
+        {
+            "relation": "station",
+            "conname": "station_engine_feedback_cutoff_ms_not_null",
+            "definition": "NOT NULL engine_feedback_cutoff_ms"
+        },
+        {
+            "relation": "station",
+            "conname": "station_frontend_type_not_null",
+            "definition": "NOT NULL frontend_type"
+        },
+        {
+            "relation": "station",
+            "conname": "station_has_started_not_null",
+            "definition": "NOT NULL has_started"
+        },
+        {
+            "relation": "station",
+            "conname": "station_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "station",
+            "conname": "station_is_enabled_not_null",
+            "definition": "NOT NULL is_enabled"
+        },
+        {
+            "relation": "station",
+            "conname": "station_is_streamer_live_not_null",
+            "definition": "NOT NULL is_streamer_live"
+        },
+        {
+            "relation": "station",
+            "conname": "station_max_bitrate_not_null",
+            "definition": "NOT NULL max_bitrate"
+        },
+        {
+            "relation": "station",
+            "conname": "station_max_hls_streams_not_null",
+            "definition": "NOT NULL max_hls_streams"
+        },
+        {
+            "relation": "station",
+            "conname": "station_max_mounts_not_null",
+            "definition": "NOT NULL max_mounts"
+        },
+        {
+            "relation": "station",
+            "conname": "station_media_storage_location_id_not_null",
+            "definition": "NOT NULL media_storage_location_id"
+        },
+        {
+            "relation": "station",
+            "conname": "station_name_not_null",
+            "definition": "NOT NULL name"
+        },
+        {
+            "relation": "station",
+            "conname": "station_needs_restart_not_null",
+            "definition": "NOT NULL needs_restart"
+        },
+        {
+            "relation": "station",
+            "conname": "station_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "station",
+            "conname": "station_podcasts_storage_location_id_not_null",
+            "definition": "NOT NULL podcasts_storage_location_id"
+        },
+        {
+            "relation": "station",
+            "conname": "station_radio_base_dir_not_null",
+            "definition": "NOT NULL radio_base_dir"
+        },
+        {
+            "relation": "station",
+            "conname": "station_recordings_storage_location_id_not_null",
+            "definition": "NOT NULL recordings_storage_location_id"
+        },
+        {
+            "relation": "station",
+            "conname": "station_short_name_not_null",
+            "definition": "NOT NULL short_name"
+        },
+        {
+            "relation": "station",
+            "conname": "station_timezone_not_null",
+            "definition": "NOT NULL timezone"
+        },
+        {
+            "relation": "station_hls_streams",
+            "conname": "fk_9ecc9cd021bdb235",
+            "definition": "FOREIGN KEY (station_id) REFERENCES station(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_hls_streams",
+            "conname": "station_hls_streams_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "station_hls_streams",
+            "conname": "station_hls_streams_listeners_not_null",
+            "definition": "NOT NULL listeners"
+        },
+        {
+            "relation": "station_hls_streams",
+            "conname": "station_hls_streams_name_not_null",
+            "definition": "NOT NULL name"
+        },
+        {
+            "relation": "station_hls_streams",
+            "conname": "station_hls_streams_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "station_hls_streams",
+            "conname": "station_hls_streams_station_id_not_null",
+            "definition": "NOT NULL station_id"
+        },
+        {
+            "relation": "station_media",
+            "conname": "fk_32aade3acddd8af",
+            "definition": "FOREIGN KEY (storage_location_id) REFERENCES storage_location(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_media",
+            "conname": "station_media_art_updated_at_not_null",
+            "definition": "NOT NULL art_updated_at"
+        },
+        {
+            "relation": "station_media",
+            "conname": "station_media_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "station_media",
+            "conname": "station_media_length_not_null",
+            "definition": "NOT NULL length"
+        },
+        {
+            "relation": "station_media",
+            "conname": "station_media_mtime_not_null",
+            "definition": "NOT NULL mtime"
+        },
+        {
+            "relation": "station_media",
+            "conname": "station_media_path_not_null",
+            "definition": "NOT NULL path"
+        },
+        {
+            "relation": "station_media",
+            "conname": "station_media_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "station_media",
+            "conname": "station_media_song_id_not_null",
+            "definition": "NOT NULL song_id"
+        },
+        {
+            "relation": "station_media",
+            "conname": "station_media_storage_location_id_not_null1",
+            "definition": "NOT NULL storage_location_id"
+        },
+        {
+            "relation": "station_media",
+            "conname": "station_media_unique_id_not_null",
+            "definition": "NOT NULL unique_id"
+        },
+        {
+            "relation": "station_media",
+            "conname": "station_media_uploaded_at_not_null",
+            "definition": "NOT NULL uploaded_at"
+        },
+        {
+            "relation": "station_media_custom_field",
+            "conname": "fk_35dc02aa443707b0",
+            "definition": "FOREIGN KEY (field_id) REFERENCES custom_field(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_media_custom_field",
+            "conname": "fk_35dc02aaea9fdd75",
+            "definition": "FOREIGN KEY (media_id) REFERENCES station_media(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_media_custom_field",
+            "conname": "station_media_custom_field_field_id_not_null",
+            "definition": "NOT NULL field_id"
+        },
+        {
+            "relation": "station_media_custom_field",
+            "conname": "station_media_custom_field_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "station_media_custom_field",
+            "conname": "station_media_custom_field_media_id_not_null",
+            "definition": "NOT NULL media_id"
+        },
+        {
+            "relation": "station_media_custom_field",
+            "conname": "station_media_custom_field_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "station_mounts",
+            "conname": "fk_4ddf64ad21bdb235",
+            "definition": "FOREIGN KEY (station_id) REFERENCES station(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_mounts",
+            "conname": "station_mounts_display_name_not_null",
+            "definition": "NOT NULL display_name"
+        },
+        {
+            "relation": "station_mounts",
+            "conname": "station_mounts_enable_autodj_not_null",
+            "definition": "NOT NULL enable_autodj"
+        },
+        {
+            "relation": "station_mounts",
+            "conname": "station_mounts_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "station_mounts",
+            "conname": "station_mounts_is_default_not_null",
+            "definition": "NOT NULL is_default"
+        },
+        {
+            "relation": "station_mounts",
+            "conname": "station_mounts_is_public_not_null",
+            "definition": "NOT NULL is_public"
+        },
+        {
+            "relation": "station_mounts",
+            "conname": "station_mounts_is_visible_on_public_pages_not_null",
+            "definition": "NOT NULL is_visible_on_public_pages"
+        },
+        {
+            "relation": "station_mounts",
+            "conname": "station_mounts_listeners_total_not_null",
+            "definition": "NOT NULL listeners_total"
+        },
+        {
+            "relation": "station_mounts",
+            "conname": "station_mounts_listeners_unique_not_null",
+            "definition": "NOT NULL listeners_unique"
+        },
+        {
+            "relation": "station_mounts",
+            "conname": "station_mounts_max_listener_duration_not_null",
+            "definition": "NOT NULL max_listener_duration"
+        },
+        {
+            "relation": "station_mounts",
+            "conname": "station_mounts_name_not_null",
+            "definition": "NOT NULL name"
+        },
+        {
+            "relation": "station_mounts",
+            "conname": "station_mounts_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "station_mounts",
+            "conname": "station_mounts_station_id_not_null",
+            "definition": "NOT NULL station_id"
+        },
+        {
+            "relation": "station_playlist_folders",
+            "conname": "fk_15190ae921bdb235",
+            "definition": "FOREIGN KEY (station_id) REFERENCES station(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_playlist_folders",
+            "conname": "fk_15190ae96bbd148",
+            "definition": "FOREIGN KEY (playlist_id) REFERENCES station_playlists(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_playlist_folders",
+            "conname": "station_playlist_folders_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "station_playlist_folders",
+            "conname": "station_playlist_folders_path_not_null",
+            "definition": "NOT NULL path"
+        },
+        {
+            "relation": "station_playlist_folders",
+            "conname": "station_playlist_folders_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "station_playlist_folders",
+            "conname": "station_playlist_folders_playlist_id_not_null",
+            "definition": "NOT NULL playlist_id"
+        },
+        {
+            "relation": "station_playlist_folders",
+            "conname": "station_playlist_folders_station_id_not_null",
+            "definition": "NOT NULL station_id"
+        },
+        {
+            "relation": "station_playlist_media",
+            "conname": "fk_ea70d779162cb942",
+            "definition": "FOREIGN KEY (folder_id) REFERENCES station_playlist_folders(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_playlist_media",
+            "conname": "fk_ea70d7796bbd148",
+            "definition": "FOREIGN KEY (playlist_id) REFERENCES station_playlists(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_playlist_media",
+            "conname": "fk_ea70d779ea9fdd75",
+            "definition": "FOREIGN KEY (media_id) REFERENCES station_media(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_playlist_media",
+            "conname": "station_playlist_media_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "station_playlist_media",
+            "conname": "station_playlist_media_is_queued_not_null",
+            "definition": "NOT NULL is_queued"
+        },
+        {
+            "relation": "station_playlist_media",
+            "conname": "station_playlist_media_last_played_not_null",
+            "definition": "NOT NULL last_played"
+        },
+        {
+            "relation": "station_playlist_media",
+            "conname": "station_playlist_media_media_id_not_null",
+            "definition": "NOT NULL media_id"
+        },
+        {
+            "relation": "station_playlist_media",
+            "conname": "station_playlist_media_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "station_playlist_media",
+            "conname": "station_playlist_media_playlist_id_not_null",
+            "definition": "NOT NULL playlist_id"
+        },
+        {
+            "relation": "station_playlist_media",
+            "conname": "station_playlist_media_weight_not_null",
+            "definition": "NOT NULL weight"
+        },
+        {
+            "relation": "station_playlists",
+            "conname": "fk_dc827f7421bdb235",
+            "definition": "FOREIGN KEY (station_id) REFERENCES station(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_playlists",
+            "conname": "station_playlists_avoid_duplicates_not_null",
+            "definition": "NOT NULL avoid_duplicates"
+        },
+        {
+            "relation": "station_playlists",
+            "conname": "station_playlists_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "station_playlists",
+            "conname": "station_playlists_include_in_on_demand_not_null",
+            "definition": "NOT NULL include_in_on_demand"
+        },
+        {
+            "relation": "station_playlists",
+            "conname": "station_playlists_include_in_requests_not_null",
+            "definition": "NOT NULL include_in_requests"
+        },
+        {
+            "relation": "station_playlists",
+            "conname": "station_playlists_is_enabled_not_null",
+            "definition": "NOT NULL is_enabled"
+        },
+        {
+            "relation": "station_playlists",
+            "conname": "station_playlists_is_jingle_not_null",
+            "definition": "NOT NULL is_jingle"
+        },
+        {
+            "relation": "station_playlists",
+            "conname": "station_playlists_name_not_null",
+            "definition": "NOT NULL name"
+        },
+        {
+            "relation": "station_playlists",
+            "conname": "station_playlists_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "station_playlists",
+            "conname": "station_playlists_play_per_hour_minute_not_null",
+            "definition": "NOT NULL play_per_hour_minute"
+        },
+        {
+            "relation": "station_playlists",
+            "conname": "station_playlists_play_per_minutes_not_null",
+            "definition": "NOT NULL play_per_minutes"
+        },
+        {
+            "relation": "station_playlists",
+            "conname": "station_playlists_play_per_songs_not_null",
+            "definition": "NOT NULL play_per_songs"
+        },
+        {
+            "relation": "station_playlists",
+            "conname": "station_playlists_playback_order_not_null",
+            "definition": "NOT NULL playback_order"
+        },
+        {
+            "relation": "station_playlists",
+            "conname": "station_playlists_remote_timeout_not_null",
+            "definition": "NOT NULL remote_timeout"
+        },
+        {
+            "relation": "station_playlists",
+            "conname": "station_playlists_source_not_null",
+            "definition": "NOT NULL source"
+        },
+        {
+            "relation": "station_playlists",
+            "conname": "station_playlists_station_id_not_null",
+            "definition": "NOT NULL station_id"
+        },
+        {
+            "relation": "station_playlists",
+            "conname": "station_playlists_type_not_null",
+            "definition": "NOT NULL type"
+        },
+        {
+            "relation": "station_playlists",
+            "conname": "station_playlists_weight_not_null",
+            "definition": "NOT NULL weight"
+        },
+        {
+            "relation": "station_queue",
+            "conname": "fk_277b005521bdb235",
+            "definition": "FOREIGN KEY (station_id) REFERENCES station(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_queue",
+            "conname": "fk_277b0055427eb8a5",
+            "definition": "FOREIGN KEY (request_id) REFERENCES station_requests(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_queue",
+            "conname": "fk_277b00556bbd148",
+            "definition": "FOREIGN KEY (playlist_id) REFERENCES station_playlists(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_queue",
+            "conname": "fk_277b0055ea9fdd75",
+            "definition": "FOREIGN KEY (media_id) REFERENCES station_media(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_queue",
+            "conname": "station_queue_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "station_queue",
+            "conname": "station_queue_is_played_not_null",
+            "definition": "NOT NULL is_played"
+        },
+        {
+            "relation": "station_queue",
+            "conname": "station_queue_is_visible_not_null",
+            "definition": "NOT NULL is_visible"
+        },
+        {
+            "relation": "station_queue",
+            "conname": "station_queue_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "station_queue",
+            "conname": "station_queue_sent_to_autodj_not_null",
+            "definition": "NOT NULL sent_to_autodj"
+        },
+        {
+            "relation": "station_queue",
+            "conname": "station_queue_song_id_not_null",
+            "definition": "NOT NULL song_id"
+        },
+        {
+            "relation": "station_queue",
+            "conname": "station_queue_station_id_not_null",
+            "definition": "NOT NULL station_id"
+        },
+        {
+            "relation": "station_queue",
+            "conname": "station_queue_timestamp_cued_not_null",
+            "definition": "NOT NULL timestamp_cued"
+        },
+        {
+            "relation": "station_remotes",
+            "conname": "fk_779d0e8a21bdb235",
+            "definition": "FOREIGN KEY (station_id) REFERENCES station(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_remotes",
+            "conname": "fk_779d0e8a68a482e",
+            "definition": "FOREIGN KEY (relay_id) REFERENCES relays(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_remotes",
+            "conname": "station_remotes_display_name_not_null",
+            "definition": "NOT NULL display_name"
+        },
+        {
+            "relation": "station_remotes",
+            "conname": "station_remotes_enable_autodj_not_null",
+            "definition": "NOT NULL enable_autodj"
+        },
+        {
+            "relation": "station_remotes",
+            "conname": "station_remotes_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "station_remotes",
+            "conname": "station_remotes_is_public_not_null",
+            "definition": "NOT NULL is_public"
+        },
+        {
+            "relation": "station_remotes",
+            "conname": "station_remotes_is_visible_on_public_pages_not_null",
+            "definition": "NOT NULL is_visible_on_public_pages"
+        },
+        {
+            "relation": "station_remotes",
+            "conname": "station_remotes_listeners_total_not_null",
+            "definition": "NOT NULL listeners_total"
+        },
+        {
+            "relation": "station_remotes",
+            "conname": "station_remotes_listeners_unique_not_null",
+            "definition": "NOT NULL listeners_unique"
+        },
+        {
+            "relation": "station_remotes",
+            "conname": "station_remotes_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "station_remotes",
+            "conname": "station_remotes_station_id_not_null",
+            "definition": "NOT NULL station_id"
+        },
+        {
+            "relation": "station_remotes",
+            "conname": "station_remotes_type_not_null",
+            "definition": "NOT NULL type"
+        },
+        {
+            "relation": "station_remotes",
+            "conname": "station_remotes_url_not_null",
+            "definition": "NOT NULL url"
+        },
+        {
+            "relation": "station_requests",
+            "conname": "fk_f71f0c0721bdb235",
+            "definition": "FOREIGN KEY (station_id) REFERENCES station(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_requests",
+            "conname": "fk_f71f0c075ed23c43",
+            "definition": "FOREIGN KEY (track_id) REFERENCES station_media(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_requests",
+            "conname": "station_requests_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "station_requests",
+            "conname": "station_requests_ip_not_null",
+            "definition": "NOT NULL ip"
+        },
+        {
+            "relation": "station_requests",
+            "conname": "station_requests_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "station_requests",
+            "conname": "station_requests_skip_delay_not_null",
+            "definition": "NOT NULL skip_delay"
+        },
+        {
+            "relation": "station_requests",
+            "conname": "station_requests_station_id_not_null",
+            "definition": "NOT NULL station_id"
+        },
+        {
+            "relation": "station_requests",
+            "conname": "station_requests_timestamp_not_null",
+            "definition": "NOT NULL \"timestamp\""
+        },
+        {
+            "relation": "station_requests",
+            "conname": "station_requests_track_id_not_null",
+            "definition": "NOT NULL track_id"
+        },
+        {
+            "relation": "station_schedules",
+            "conname": "fk_b3bfb29525f432ad",
+            "definition": "FOREIGN KEY (streamer_id) REFERENCES station_streamers(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_schedules",
+            "conname": "fk_b3bfb2956bbd148",
+            "definition": "FOREIGN KEY (playlist_id) REFERENCES station_playlists(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_schedules",
+            "conname": "station_schedules_end_time_not_null",
+            "definition": "NOT NULL end_time"
+        },
+        {
+            "relation": "station_schedules",
+            "conname": "station_schedules_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "station_schedules",
+            "conname": "station_schedules_loop_once_not_null",
+            "definition": "NOT NULL loop_once"
+        },
+        {
+            "relation": "station_schedules",
+            "conname": "station_schedules_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "station_schedules",
+            "conname": "station_schedules_start_time_not_null",
+            "definition": "NOT NULL start_time"
+        },
+        {
+            "relation": "station_streamer_broadcasts",
+            "conname": "fk_76169d6621bdb235",
+            "definition": "FOREIGN KEY (station_id) REFERENCES station(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_streamer_broadcasts",
+            "conname": "fk_76169d6625f432ad",
+            "definition": "FOREIGN KEY (streamer_id) REFERENCES station_streamers(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_streamer_broadcasts",
+            "conname": "station_streamer_broadcasts_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "station_streamer_broadcasts",
+            "conname": "station_streamer_broadcasts_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "station_streamer_broadcasts",
+            "conname": "station_streamer_broadcasts_station_id_not_null",
+            "definition": "NOT NULL station_id"
+        },
+        {
+            "relation": "station_streamer_broadcasts",
+            "conname": "station_streamer_broadcasts_streamer_id_not_null",
+            "definition": "NOT NULL streamer_id"
+        },
+        {
+            "relation": "station_streamer_broadcasts",
+            "conname": "station_streamer_broadcasts_timestamp_start_not_null",
+            "definition": "NOT NULL timestamp_start"
+        },
+        {
+            "relation": "station_streamers",
+            "conname": "fk_5170063e21bdb235",
+            "definition": "FOREIGN KEY (station_id) REFERENCES station(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_streamers",
+            "conname": "station_streamers_art_updated_at_not_null",
+            "definition": "NOT NULL art_updated_at"
+        },
+        {
+            "relation": "station_streamers",
+            "conname": "station_streamers_display_name_not_null",
+            "definition": "NOT NULL display_name"
+        },
+        {
+            "relation": "station_streamers",
+            "conname": "station_streamers_enforce_schedule_not_null",
+            "definition": "NOT NULL enforce_schedule"
+        },
+        {
+            "relation": "station_streamers",
+            "conname": "station_streamers_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "station_streamers",
+            "conname": "station_streamers_is_active_not_null",
+            "definition": "NOT NULL is_active"
+        },
+        {
+            "relation": "station_streamers",
+            "conname": "station_streamers_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "station_streamers",
+            "conname": "station_streamers_station_id_not_null",
+            "definition": "NOT NULL station_id"
+        },
+        {
+            "relation": "station_streamers",
+            "conname": "station_streamers_streamer_password_not_null",
+            "definition": "NOT NULL streamer_password"
+        },
+        {
+            "relation": "station_streamers",
+            "conname": "station_streamers_streamer_username_not_null",
+            "definition": "NOT NULL streamer_username"
+        },
+        {
+            "relation": "station_webhooks",
+            "conname": "fk_1516958b21bdb235",
+            "definition": "FOREIGN KEY (station_id) REFERENCES station(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "station_webhooks",
+            "conname": "station_webhooks_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "station_webhooks",
+            "conname": "station_webhooks_is_enabled_not_null",
+            "definition": "NOT NULL is_enabled"
+        },
+        {
+            "relation": "station_webhooks",
+            "conname": "station_webhooks_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "station_webhooks",
+            "conname": "station_webhooks_station_id_not_null",
+            "definition": "NOT NULL station_id"
+        },
+        {
+            "relation": "station_webhooks",
+            "conname": "station_webhooks_type_not_null",
+            "definition": "NOT NULL type"
+        },
+        {
+            "relation": "storage_location",
+            "conname": "storage_location_adapter_not_null",
+            "definition": "NOT NULL adapter"
+        },
+        {
+            "relation": "storage_location",
+            "conname": "storage_location_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "storage_location",
+            "conname": "storage_location_path_not_null",
+            "definition": "NOT NULL path"
+        },
+        {
+            "relation": "storage_location",
+            "conname": "storage_location_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "storage_location",
+            "conname": "storage_location_required_mounts_not_null",
+            "definition": "NOT NULL required_mounts"
+        },
+        {
+            "relation": "storage_location",
+            "conname": "storage_location_type_not_null",
+            "definition": "NOT NULL type"
+        },
+        {
+            "relation": "unprocessable_media",
+            "conname": "fk_dcb6b9edcddd8af",
+            "definition": "FOREIGN KEY (storage_location_id) REFERENCES storage_location(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "unprocessable_media",
+            "conname": "unprocessable_media_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "unprocessable_media",
+            "conname": "unprocessable_media_mtime_not_null",
+            "definition": "NOT NULL mtime"
+        },
+        {
+            "relation": "unprocessable_media",
+            "conname": "unprocessable_media_path_not_null",
+            "definition": "NOT NULL path"
+        },
+        {
+            "relation": "unprocessable_media",
+            "conname": "unprocessable_media_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "unprocessable_media",
+            "conname": "unprocessable_media_storage_location_id_not_null",
+            "definition": "NOT NULL storage_location_id"
+        },
+        {
+            "relation": "user_has_role",
+            "conname": "fk_eab8b535a76ed395",
+            "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "user_has_role",
+            "conname": "fk_eab8b535d60322ac",
+            "definition": "FOREIGN KEY (role_id) REFERENCES role(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "user_has_role",
+            "conname": "user_has_role_pkey",
+            "definition": "PRIMARY KEY (user_id, role_id)"
+        },
+        {
+            "relation": "user_has_role",
+            "conname": "user_has_role_role_id_not_null",
+            "definition": "NOT NULL role_id"
+        },
+        {
+            "relation": "user_has_role",
+            "conname": "user_has_role_user_id_not_null",
+            "definition": "NOT NULL user_id"
+        },
+        {
+            "relation": "user_login_tokens",
+            "conname": "fk_ddf24a16a76ed395",
+            "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "user_login_tokens",
+            "conname": "user_login_tokens_created_at_not_null",
+            "definition": "NOT NULL created_at"
+        },
+        {
+            "relation": "user_login_tokens",
+            "conname": "user_login_tokens_expires_at_not_null",
+            "definition": "NOT NULL expires_at"
+        },
+        {
+            "relation": "user_login_tokens",
+            "conname": "user_login_tokens_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "user_login_tokens",
+            "conname": "user_login_tokens_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "user_login_tokens",
+            "conname": "user_login_tokens_type_not_null",
+            "definition": "NOT NULL type"
+        },
+        {
+            "relation": "user_login_tokens",
+            "conname": "user_login_tokens_user_id_not_null",
+            "definition": "NOT NULL user_id"
+        },
+        {
+            "relation": "user_login_tokens",
+            "conname": "user_login_tokens_verifier_not_null",
+            "definition": "NOT NULL verifier"
+        },
+        {
+            "relation": "user_passkeys",
+            "conname": "fk_a2309328a76ed395",
+            "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+        },
+        {
+            "relation": "user_passkeys",
+            "conname": "user_passkeys_created_at_not_null",
+            "definition": "NOT NULL created_at"
+        },
+        {
+            "relation": "user_passkeys",
+            "conname": "user_passkeys_full_id_not_null",
+            "definition": "NOT NULL full_id"
+        },
+        {
+            "relation": "user_passkeys",
+            "conname": "user_passkeys_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "user_passkeys",
+            "conname": "user_passkeys_name_not_null",
+            "definition": "NOT NULL name"
+        },
+        {
+            "relation": "user_passkeys",
+            "conname": "user_passkeys_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "user_passkeys",
+            "conname": "user_passkeys_public_key_pem_not_null",
+            "definition": "NOT NULL public_key_pem"
+        },
+        {
+            "relation": "user_passkeys",
+            "conname": "user_passkeys_user_id_not_null",
+            "definition": "NOT NULL user_id"
+        },
+        {
+            "relation": "users",
+            "conname": "users_auth_password_not_null",
+            "definition": "NOT NULL auth_password"
+        },
+        {
+            "relation": "users",
+            "conname": "users_created_at_not_null",
+            "definition": "NOT NULL created_at"
+        },
+        {
+            "relation": "users",
+            "conname": "users_email_not_null",
+            "definition": "NOT NULL email"
+        },
+        {
+            "relation": "users",
+            "conname": "users_id_not_null",
+            "definition": "NOT NULL id"
+        },
+        {
+            "relation": "users",
+            "conname": "users_pkey",
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "relation": "users",
+            "conname": "users_updated_at_not_null",
+            "definition": "NOT NULL updated_at"
+        }
+    ],
+    "indexes": [
+        {
+            "tablename": "analytics",
+            "indexname": "analytics_pkey",
+            "indexdef": "CREATE UNIQUE INDEX analytics_pkey ON public.analytics USING btree (id)"
+        },
+        {
+            "tablename": "analytics",
+            "indexname": "analytics_search_idx",
+            "indexdef": "CREATE INDEX analytics_search_idx ON public.analytics USING btree (type, moment)"
+        },
+        {
+            "tablename": "analytics",
+            "indexname": "analytics_stats_unique_idx",
+            "indexdef": "CREATE UNIQUE INDEX analytics_stats_unique_idx ON public.analytics USING btree (station_id, type, moment)"
+        },
+        {
+            "tablename": "analytics",
+            "indexname": "idx_eac2e68821bdb235",
+            "indexdef": "CREATE INDEX idx_eac2e68821bdb235 ON public.analytics USING btree (station_id)"
+        },
+        {
+            "tablename": "api_keys",
+            "indexname": "api_keys_pkey",
+            "indexdef": "CREATE UNIQUE INDEX api_keys_pkey ON public.api_keys USING btree (id)"
+        },
+        {
+            "tablename": "api_keys",
+            "indexname": "idx_9579321fa76ed395",
+            "indexdef": "CREATE INDEX idx_9579321fa76ed395 ON public.api_keys USING btree (user_id)"
+        },
+        {
+            "tablename": "app_migrations",
+            "indexname": "app_migrations_pkey",
+            "indexdef": "CREATE UNIQUE INDEX app_migrations_pkey ON public.app_migrations USING btree (version)"
+        },
+        {
+            "tablename": "audit_log",
+            "indexname": "audit_log_idx_search",
+            "indexdef": "CREATE INDEX audit_log_idx_search ON public.audit_log USING btree (class, \"user\", identifier)"
+        },
+        {
+            "tablename": "audit_log",
+            "indexname": "audit_log_pkey",
+            "indexdef": "CREATE UNIQUE INDEX audit_log_pkey ON public.audit_log USING btree (id)"
+        },
+        {
+            "tablename": "custom_field",
+            "indexname": "custom_field_pkey",
+            "indexdef": "CREATE UNIQUE INDEX custom_field_pkey ON public.custom_field USING btree (id)"
+        },
+        {
+            "tablename": "engine_feedback_receipt",
+            "indexname": "engine_feedback_receipt_pkey",
+            "indexdef": "CREATE UNIQUE INDEX engine_feedback_receipt_pkey ON public.engine_feedback_receipt USING btree (station_id, event_key)"
+        },
+        {
+            "tablename": "engine_feedback_receipt",
+            "indexname": "idx_feedback_expiry",
+            "indexdef": "CREATE INDEX idx_feedback_expiry ON public.engine_feedback_receipt USING btree (station_id, expires_at_ms)"
+        },
+        {
+            "tablename": "engine_feedback_receipt",
+            "indexname": "idx_feedback_history",
+            "indexdef": "CREATE INDEX idx_feedback_history ON public.engine_feedback_receipt USING btree (history_id)"
+        },
+        {
+            "tablename": "engine_feedback_receipt",
+            "indexname": "uniq_feedback_queue",
+            "indexdef": "CREATE UNIQUE INDEX uniq_feedback_queue ON public.engine_feedback_receipt USING btree (queue_id)"
+        },
+        {
+            "tablename": "listener",
+            "indexname": "idx_959c342221bdb235",
+            "indexdef": "CREATE INDEX idx_959c342221bdb235 ON public.listener USING btree (station_id)"
+        },
+        {
+            "tablename": "listener",
+            "indexname": "idx_959c34222a3e9c94",
+            "indexdef": "CREATE INDEX idx_959c34222a3e9c94 ON public.listener USING btree (remote_id)"
+        },
+        {
+            "tablename": "listener",
+            "indexname": "idx_959c3422538228b8",
+            "indexdef": "CREATE INDEX idx_959c3422538228b8 ON public.listener USING btree (mount_id)"
+        },
+        {
+            "tablename": "listener",
+            "indexname": "idx_959c34226fe7d59f",
+            "indexdef": "CREATE INDEX idx_959c34226fe7d59f ON public.listener USING btree (hls_stream_id)"
+        },
+        {
+            "tablename": "listener",
+            "indexname": "listener_idx_station_timestamps_hash",
+            "indexdef": "CREATE INDEX listener_idx_station_timestamps_hash ON public.listener USING btree (station_id, timestamp_end, timestamp_start, listener_hash)"
+        },
+        {
+            "tablename": "listener",
+            "indexname": "listener_idx_statistics_browser",
+            "indexdef": "CREATE INDEX listener_idx_statistics_browser ON public.listener USING btree (device_browser_family)"
+        },
+        {
+            "tablename": "listener",
+            "indexname": "listener_idx_statistics_country",
+            "indexdef": "CREATE INDEX listener_idx_statistics_country ON public.listener USING btree (location_country)"
+        },
+        {
+            "tablename": "listener",
+            "indexname": "listener_idx_statistics_os",
+            "indexdef": "CREATE INDEX listener_idx_statistics_os ON public.listener USING btree (device_os_family)"
+        },
+        {
+            "tablename": "listener",
+            "indexname": "listener_idx_timestamp_start",
+            "indexdef": "CREATE INDEX listener_idx_timestamp_start ON public.listener USING btree (timestamp_start)"
+        },
+        {
+            "tablename": "listener",
+            "indexname": "listener_idx_timestamps",
+            "indexdef": "CREATE INDEX listener_idx_timestamps ON public.listener USING btree (timestamp_end, timestamp_start)"
+        },
+        {
+            "tablename": "listener",
+            "indexname": "listener_pkey",
+            "indexdef": "CREATE UNIQUE INDEX listener_pkey ON public.listener USING btree (id)"
+        },
+        {
+            "tablename": "podcast",
+            "indexname": "idx_d7e805bd6bbd148",
+            "indexdef": "CREATE INDEX idx_d7e805bd6bbd148 ON public.podcast USING btree (playlist_id)"
+        },
+        {
+            "tablename": "podcast",
+            "indexname": "idx_d7e805bdcddd8af",
+            "indexdef": "CREATE INDEX idx_d7e805bdcddd8af ON public.podcast USING btree (storage_location_id)"
+        },
+        {
+            "tablename": "podcast",
+            "indexname": "podcast_pkey",
+            "indexdef": "CREATE UNIQUE INDEX podcast_pkey ON public.podcast USING btree (id)"
+        },
+        {
+            "tablename": "podcast_category",
+            "indexname": "idx_e633b1e8786136ab",
+            "indexdef": "CREATE INDEX idx_e633b1e8786136ab ON public.podcast_category USING btree (podcast_id)"
+        },
+        {
+            "tablename": "podcast_category",
+            "indexname": "podcast_category_pkey",
+            "indexdef": "CREATE UNIQUE INDEX podcast_category_pkey ON public.podcast_category USING btree (id)"
+        },
+        {
+            "tablename": "podcast_episode",
+            "indexname": "idx_77eb2bd017421b18",
+            "indexdef": "CREATE INDEX idx_77eb2bd017421b18 ON public.podcast_episode USING btree (playlist_media_id)"
+        },
+        {
+            "tablename": "podcast_episode",
+            "indexname": "idx_77eb2bd0786136ab",
+            "indexdef": "CREATE INDEX idx_77eb2bd0786136ab ON public.podcast_episode USING btree (podcast_id)"
+        },
+        {
+            "tablename": "podcast_episode",
+            "indexname": "podcast_episode_pkey",
+            "indexdef": "CREATE UNIQUE INDEX podcast_episode_pkey ON public.podcast_episode USING btree (id)"
+        },
+        {
+            "tablename": "podcast_media",
+            "indexname": "idx_15ad8829cddd8af",
+            "indexdef": "CREATE INDEX idx_15ad8829cddd8af ON public.podcast_media USING btree (storage_location_id)"
+        },
+        {
+            "tablename": "podcast_media",
+            "indexname": "podcast_media_pkey",
+            "indexdef": "CREATE UNIQUE INDEX podcast_media_pkey ON public.podcast_media USING btree (id)"
+        },
+        {
+            "tablename": "podcast_media",
+            "indexname": "uniq_15ad8829362b62a0",
+            "indexdef": "CREATE UNIQUE INDEX uniq_15ad8829362b62a0 ON public.podcast_media USING btree (episode_id)"
+        },
+        {
+            "tablename": "relays",
+            "indexname": "relays_pkey",
+            "indexdef": "CREATE UNIQUE INDEX relays_pkey ON public.relays USING btree (id)"
+        },
+        {
+            "tablename": "role",
+            "indexname": "role_pkey",
+            "indexdef": "CREATE UNIQUE INDEX role_pkey ON public.role USING btree (id)"
+        },
+        {
+            "tablename": "role_permissions",
+            "indexname": "idx_1fba94e621bdb235",
+            "indexdef": "CREATE INDEX idx_1fba94e621bdb235 ON public.role_permissions USING btree (station_id)"
+        },
+        {
+            "tablename": "role_permissions",
+            "indexname": "idx_1fba94e6d60322ac",
+            "indexdef": "CREATE INDEX idx_1fba94e6d60322ac ON public.role_permissions USING btree (role_id)"
+        },
+        {
+            "tablename": "role_permissions",
+            "indexname": "role_permissions_pkey",
+            "indexdef": "CREATE UNIQUE INDEX role_permissions_pkey ON public.role_permissions USING btree (id)"
+        },
+        {
+            "tablename": "role_permissions",
+            "indexname": "role_permissions_role_permission_unique_idx",
+            "indexdef": "CREATE UNIQUE INDEX role_permissions_role_permission_unique_idx ON public.role_permissions USING btree (role_id, action_name, station_id)"
+        },
+        {
+            "tablename": "settings",
+            "indexname": "settings_pkey",
+            "indexdef": "CREATE UNIQUE INDEX settings_pkey ON public.settings USING btree (app_unique_identifier)"
+        },
+        {
+            "tablename": "sftp_user",
+            "indexname": "idx_3c32ea3421bdb235",
+            "indexdef": "CREATE INDEX idx_3c32ea3421bdb235 ON public.sftp_user USING btree (station_id)"
+        },
+        {
+            "tablename": "sftp_user",
+            "indexname": "sftp_user_pkey",
+            "indexdef": "CREATE UNIQUE INDEX sftp_user_pkey ON public.sftp_user USING btree (id)"
+        },
+        {
+            "tablename": "sftp_user",
+            "indexname": "sftp_user_username_idx",
+            "indexdef": "CREATE UNIQUE INDEX sftp_user_username_idx ON public.sftp_user USING btree (username)"
+        },
+        {
+            "tablename": "song_history",
+            "indexname": "idx_2ad1616421bdb235",
+            "indexdef": "CREATE INDEX idx_2ad1616421bdb235 ON public.song_history USING btree (station_id)"
+        },
+        {
+            "tablename": "song_history",
+            "indexname": "idx_2ad1616425f432ad",
+            "indexdef": "CREATE INDEX idx_2ad1616425f432ad ON public.song_history USING btree (streamer_id)"
+        },
+        {
+            "tablename": "song_history",
+            "indexname": "idx_2ad16164427eb8a5",
+            "indexdef": "CREATE INDEX idx_2ad16164427eb8a5 ON public.song_history USING btree (request_id)"
+        },
+        {
+            "tablename": "song_history",
+            "indexname": "idx_2ad161646bbd148",
+            "indexdef": "CREATE INDEX idx_2ad161646bbd148 ON public.song_history USING btree (playlist_id)"
+        },
+        {
+            "tablename": "song_history",
+            "indexname": "idx_2ad16164ea9fdd75",
+            "indexdef": "CREATE INDEX idx_2ad16164ea9fdd75 ON public.song_history USING btree (media_id)"
+        },
+        {
+            "tablename": "song_history",
+            "indexname": "song_history_idx_is_visible",
+            "indexdef": "CREATE INDEX song_history_idx_is_visible ON public.song_history USING btree (is_visible)"
+        },
+        {
+            "tablename": "song_history",
+            "indexname": "song_history_idx_station_visible_id",
+            "indexdef": "CREATE INDEX song_history_idx_station_visible_id ON public.song_history USING btree (station_id, is_visible, id)"
+        },
+        {
+            "tablename": "song_history",
+            "indexname": "song_history_idx_timestamp_end",
+            "indexdef": "CREATE INDEX song_history_idx_timestamp_end ON public.song_history USING btree (timestamp_end)"
+        },
+        {
+            "tablename": "song_history",
+            "indexname": "song_history_idx_timestamp_start",
+            "indexdef": "CREATE INDEX song_history_idx_timestamp_start ON public.song_history USING btree (timestamp_start)"
+        },
+        {
+            "tablename": "song_history",
+            "indexname": "song_history_pkey",
+            "indexdef": "CREATE UNIQUE INDEX song_history_pkey ON public.song_history USING btree (id)"
+        },
+        {
+            "tablename": "song_history",
+            "indexname": "uniq_history_engine_playback",
+            "indexdef": "CREATE UNIQUE INDEX uniq_history_engine_playback ON public.song_history USING btree (station_id, engine_playback_id)"
+        },
+        {
+            "tablename": "station",
+            "indexname": "idx_9f39f8b123303cd0",
+            "indexdef": "CREATE INDEX idx_9f39f8b123303cd0 ON public.station USING btree (podcasts_storage_location_id)"
+        },
+        {
+            "tablename": "station",
+            "indexname": "idx_9f39f8b15c7361be",
+            "indexdef": "CREATE INDEX idx_9f39f8b15c7361be ON public.station USING btree (recordings_storage_location_id)"
+        },
+        {
+            "tablename": "station",
+            "indexname": "idx_9f39f8b19b209974",
+            "indexdef": "CREATE INDEX idx_9f39f8b19b209974 ON public.station USING btree (current_streamer_id)"
+        },
+        {
+            "tablename": "station",
+            "indexname": "idx_9f39f8b1ab03776",
+            "indexdef": "CREATE INDEX idx_9f39f8b1ab03776 ON public.station USING btree (current_song_id)"
+        },
+        {
+            "tablename": "station",
+            "indexname": "idx_9f39f8b1c896abc5",
+            "indexdef": "CREATE INDEX idx_9f39f8b1c896abc5 ON public.station USING btree (media_storage_location_id)"
+        },
+        {
+            "tablename": "station",
+            "indexname": "station_idx_short_name",
+            "indexdef": "CREATE INDEX station_idx_short_name ON public.station USING btree (short_name)"
+        },
+        {
+            "tablename": "station",
+            "indexname": "station_pkey",
+            "indexdef": "CREATE UNIQUE INDEX station_pkey ON public.station USING btree (id)"
+        },
+        {
+            "tablename": "station_hls_streams",
+            "indexname": "idx_9ecc9cd021bdb235",
+            "indexdef": "CREATE INDEX idx_9ecc9cd021bdb235 ON public.station_hls_streams USING btree (station_id)"
+        },
+        {
+            "tablename": "station_hls_streams",
+            "indexname": "station_hls_streams_pkey",
+            "indexdef": "CREATE UNIQUE INDEX station_hls_streams_pkey ON public.station_hls_streams USING btree (id)"
+        },
+        {
+            "tablename": "station_media",
+            "indexname": "idx_32aade3acddd8af",
+            "indexdef": "CREATE INDEX idx_32aade3acddd8af ON public.station_media USING btree (storage_location_id)"
+        },
+        {
+            "tablename": "station_media",
+            "indexname": "station_media_path_unique_idx",
+            "indexdef": "CREATE UNIQUE INDEX station_media_path_unique_idx ON public.station_media USING btree (path, storage_location_id)"
+        },
+        {
+            "tablename": "station_media",
+            "indexname": "station_media_pkey",
+            "indexdef": "CREATE UNIQUE INDEX station_media_pkey ON public.station_media USING btree (id)"
+        },
+        {
+            "tablename": "station_media",
+            "indexname": "station_media_search_idx",
+            "indexdef": "CREATE INDEX station_media_search_idx ON public.station_media USING btree (title, artist, album)"
+        },
+        {
+            "tablename": "station_media_custom_field",
+            "indexname": "idx_35dc02aa443707b0",
+            "indexdef": "CREATE INDEX idx_35dc02aa443707b0 ON public.station_media_custom_field USING btree (field_id)"
+        },
+        {
+            "tablename": "station_media_custom_field",
+            "indexname": "idx_35dc02aaea9fdd75",
+            "indexdef": "CREATE INDEX idx_35dc02aaea9fdd75 ON public.station_media_custom_field USING btree (media_id)"
+        },
+        {
+            "tablename": "station_media_custom_field",
+            "indexname": "station_media_custom_field_pkey",
+            "indexdef": "CREATE UNIQUE INDEX station_media_custom_field_pkey ON public.station_media_custom_field USING btree (id)"
+        },
+        {
+            "tablename": "station_mounts",
+            "indexname": "idx_4ddf64ad21bdb235",
+            "indexdef": "CREATE INDEX idx_4ddf64ad21bdb235 ON public.station_mounts USING btree (station_id)"
+        },
+        {
+            "tablename": "station_mounts",
+            "indexname": "station_mounts_pkey",
+            "indexdef": "CREATE UNIQUE INDEX station_mounts_pkey ON public.station_mounts USING btree (id)"
+        },
+        {
+            "tablename": "station_playlist_folders",
+            "indexname": "idx_15190ae921bdb235",
+            "indexdef": "CREATE INDEX idx_15190ae921bdb235 ON public.station_playlist_folders USING btree (station_id)"
+        },
+        {
+            "tablename": "station_playlist_folders",
+            "indexname": "idx_15190ae96bbd148",
+            "indexdef": "CREATE INDEX idx_15190ae96bbd148 ON public.station_playlist_folders USING btree (playlist_id)"
+        },
+        {
+            "tablename": "station_playlist_folders",
+            "indexname": "station_playlist_folders_pkey",
+            "indexdef": "CREATE UNIQUE INDEX station_playlist_folders_pkey ON public.station_playlist_folders USING btree (id)"
+        },
+        {
+            "tablename": "station_playlist_media",
+            "indexname": "idx_ea70d779162cb942",
+            "indexdef": "CREATE INDEX idx_ea70d779162cb942 ON public.station_playlist_media USING btree (folder_id)"
+        },
+        {
+            "tablename": "station_playlist_media",
+            "indexname": "idx_ea70d7796bbd148",
+            "indexdef": "CREATE INDEX idx_ea70d7796bbd148 ON public.station_playlist_media USING btree (playlist_id)"
+        },
+        {
+            "tablename": "station_playlist_media",
+            "indexname": "idx_ea70d779ea9fdd75",
+            "indexdef": "CREATE INDEX idx_ea70d779ea9fdd75 ON public.station_playlist_media USING btree (media_id)"
+        },
+        {
+            "tablename": "station_playlist_media",
+            "indexname": "station_playlist_media_pkey",
+            "indexdef": "CREATE UNIQUE INDEX station_playlist_media_pkey ON public.station_playlist_media USING btree (id)"
+        },
+        {
+            "tablename": "station_playlists",
+            "indexname": "idx_dc827f7421bdb235",
+            "indexdef": "CREATE INDEX idx_dc827f7421bdb235 ON public.station_playlists USING btree (station_id)"
+        },
+        {
+            "tablename": "station_playlists",
+            "indexname": "station_playlists_pkey",
+            "indexdef": "CREATE UNIQUE INDEX station_playlists_pkey ON public.station_playlists USING btree (id)"
+        },
+        {
+            "tablename": "station_queue",
+            "indexname": "idx_277b005521bdb235",
+            "indexdef": "CREATE INDEX idx_277b005521bdb235 ON public.station_queue USING btree (station_id)"
+        },
+        {
+            "tablename": "station_queue",
+            "indexname": "idx_277b00556bbd148",
+            "indexdef": "CREATE INDEX idx_277b00556bbd148 ON public.station_queue USING btree (playlist_id)"
+        },
+        {
+            "tablename": "station_queue",
+            "indexname": "idx_277b0055ea9fdd75",
+            "indexdef": "CREATE INDEX idx_277b0055ea9fdd75 ON public.station_queue USING btree (media_id)"
+        },
+        {
+            "tablename": "station_queue",
+            "indexname": "station_queue_engine_claim_unique",
+            "indexdef": "CREATE UNIQUE INDEX station_queue_engine_claim_unique ON public.station_queue USING btree (station_id, engine_claim_key)"
+        },
+        {
+            "tablename": "station_queue",
+            "indexname": "station_queue_idx_is_played",
+            "indexdef": "CREATE INDEX station_queue_idx_is_played ON public.station_queue USING btree (is_played)"
+        },
+        {
+            "tablename": "station_queue",
+            "indexname": "station_queue_idx_sent_to_autodj",
+            "indexdef": "CREATE INDEX station_queue_idx_sent_to_autodj ON public.station_queue USING btree (sent_to_autodj)"
+        },
+        {
+            "tablename": "station_queue",
+            "indexname": "station_queue_idx_timestamp_cued",
+            "indexdef": "CREATE INDEX station_queue_idx_timestamp_cued ON public.station_queue USING btree (timestamp_cued)"
+        },
+        {
+            "tablename": "station_queue",
+            "indexname": "station_queue_idx_timestamp_played",
+            "indexdef": "CREATE INDEX station_queue_idx_timestamp_played ON public.station_queue USING btree (timestamp_played)"
+        },
+        {
+            "tablename": "station_queue",
+            "indexname": "station_queue_pkey",
+            "indexdef": "CREATE UNIQUE INDEX station_queue_pkey ON public.station_queue USING btree (id)"
+        },
+        {
+            "tablename": "station_queue",
+            "indexname": "station_queue_request_unique",
+            "indexdef": "CREATE UNIQUE INDEX station_queue_request_unique ON public.station_queue USING btree (request_id)"
+        },
+        {
+            "tablename": "station_remotes",
+            "indexname": "idx_779d0e8a21bdb235",
+            "indexdef": "CREATE INDEX idx_779d0e8a21bdb235 ON public.station_remotes USING btree (station_id)"
+        },
+        {
+            "tablename": "station_remotes",
+            "indexname": "idx_779d0e8a68a482e",
+            "indexdef": "CREATE INDEX idx_779d0e8a68a482e ON public.station_remotes USING btree (relay_id)"
+        },
+        {
+            "tablename": "station_remotes",
+            "indexname": "station_remotes_pkey",
+            "indexdef": "CREATE UNIQUE INDEX station_remotes_pkey ON public.station_remotes USING btree (id)"
+        },
+        {
+            "tablename": "station_requests",
+            "indexname": "idx_f71f0c0721bdb235",
+            "indexdef": "CREATE INDEX idx_f71f0c0721bdb235 ON public.station_requests USING btree (station_id)"
+        },
+        {
+            "tablename": "station_requests",
+            "indexname": "idx_f71f0c075ed23c43",
+            "indexdef": "CREATE INDEX idx_f71f0c075ed23c43 ON public.station_requests USING btree (track_id)"
+        },
+        {
+            "tablename": "station_requests",
+            "indexname": "station_requests_pending_unique",
+            "indexdef": "CREATE UNIQUE INDEX station_requests_pending_unique ON public.station_requests USING btree (station_id, track_id) WHERE (played_at IS NULL)"
+        },
+        {
+            "tablename": "station_requests",
+            "indexname": "station_requests_pkey",
+            "indexdef": "CREATE UNIQUE INDEX station_requests_pkey ON public.station_requests USING btree (id)"
+        },
+        {
+            "tablename": "station_schedules",
+            "indexname": "idx_b3bfb29525f432ad",
+            "indexdef": "CREATE INDEX idx_b3bfb29525f432ad ON public.station_schedules USING btree (streamer_id)"
+        },
+        {
+            "tablename": "station_schedules",
+            "indexname": "idx_b3bfb2956bbd148",
+            "indexdef": "CREATE INDEX idx_b3bfb2956bbd148 ON public.station_schedules USING btree (playlist_id)"
+        },
+        {
+            "tablename": "station_schedules",
+            "indexname": "station_schedules_pkey",
+            "indexdef": "CREATE UNIQUE INDEX station_schedules_pkey ON public.station_schedules USING btree (id)"
+        },
+        {
+            "tablename": "station_streamer_broadcasts",
+            "indexname": "idx_76169d6621bdb235",
+            "indexdef": "CREATE INDEX idx_76169d6621bdb235 ON public.station_streamer_broadcasts USING btree (station_id)"
+        },
+        {
+            "tablename": "station_streamer_broadcasts",
+            "indexname": "idx_76169d6625f432ad",
+            "indexdef": "CREATE INDEX idx_76169d6625f432ad ON public.station_streamer_broadcasts USING btree (streamer_id)"
+        },
+        {
+            "tablename": "station_streamer_broadcasts",
+            "indexname": "station_streamer_broadcasts_pkey",
+            "indexdef": "CREATE UNIQUE INDEX station_streamer_broadcasts_pkey ON public.station_streamer_broadcasts USING btree (id)"
+        },
+        {
+            "tablename": "station_streamers",
+            "indexname": "idx_5170063e21bdb235",
+            "indexdef": "CREATE INDEX idx_5170063e21bdb235 ON public.station_streamers USING btree (station_id)"
+        },
+        {
+            "tablename": "station_streamers",
+            "indexname": "station_streamers_pkey",
+            "indexdef": "CREATE UNIQUE INDEX station_streamers_pkey ON public.station_streamers USING btree (id)"
+        },
+        {
+            "tablename": "station_streamers",
+            "indexname": "station_streamers_username_unique_idx",
+            "indexdef": "CREATE UNIQUE INDEX station_streamers_username_unique_idx ON public.station_streamers USING btree (station_id, streamer_username)"
+        },
+        {
+            "tablename": "station_webhooks",
+            "indexname": "idx_1516958b21bdb235",
+            "indexdef": "CREATE INDEX idx_1516958b21bdb235 ON public.station_webhooks USING btree (station_id)"
+        },
+        {
+            "tablename": "station_webhooks",
+            "indexname": "station_webhooks_pkey",
+            "indexdef": "CREATE UNIQUE INDEX station_webhooks_pkey ON public.station_webhooks USING btree (id)"
+        },
+        {
+            "tablename": "storage_location",
+            "indexname": "storage_location_pkey",
+            "indexdef": "CREATE UNIQUE INDEX storage_location_pkey ON public.storage_location USING btree (id)"
+        },
+        {
+            "tablename": "unprocessable_media",
+            "indexname": "idx_dcb6b9edcddd8af",
+            "indexdef": "CREATE INDEX idx_dcb6b9edcddd8af ON public.unprocessable_media USING btree (storage_location_id)"
+        },
+        {
+            "tablename": "unprocessable_media",
+            "indexname": "unprocessable_media_path_unique_idx",
+            "indexdef": "CREATE UNIQUE INDEX unprocessable_media_path_unique_idx ON public.unprocessable_media USING btree (path, storage_location_id)"
+        },
+        {
+            "tablename": "unprocessable_media",
+            "indexname": "unprocessable_media_pkey",
+            "indexdef": "CREATE UNIQUE INDEX unprocessable_media_pkey ON public.unprocessable_media USING btree (id)"
+        },
+        {
+            "tablename": "user_has_role",
+            "indexname": "idx_eab8b535a76ed395",
+            "indexdef": "CREATE INDEX idx_eab8b535a76ed395 ON public.user_has_role USING btree (user_id)"
+        },
+        {
+            "tablename": "user_has_role",
+            "indexname": "idx_eab8b535d60322ac",
+            "indexdef": "CREATE INDEX idx_eab8b535d60322ac ON public.user_has_role USING btree (role_id)"
+        },
+        {
+            "tablename": "user_has_role",
+            "indexname": "user_has_role_pkey",
+            "indexdef": "CREATE UNIQUE INDEX user_has_role_pkey ON public.user_has_role USING btree (user_id, role_id)"
+        },
+        {
+            "tablename": "user_login_tokens",
+            "indexname": "idx_ddf24a16a76ed395",
+            "indexdef": "CREATE INDEX idx_ddf24a16a76ed395 ON public.user_login_tokens USING btree (user_id)"
+        },
+        {
+            "tablename": "user_login_tokens",
+            "indexname": "user_login_tokens_pkey",
+            "indexdef": "CREATE UNIQUE INDEX user_login_tokens_pkey ON public.user_login_tokens USING btree (id)"
+        },
+        {
+            "tablename": "user_passkeys",
+            "indexname": "idx_a2309328a76ed395",
+            "indexdef": "CREATE INDEX idx_a2309328a76ed395 ON public.user_passkeys USING btree (user_id)"
+        },
+        {
+            "tablename": "user_passkeys",
+            "indexname": "user_passkeys_pkey",
+            "indexdef": "CREATE UNIQUE INDEX user_passkeys_pkey ON public.user_passkeys USING btree (id)"
+        },
+        {
+            "tablename": "users",
+            "indexname": "users_email_idx",
+            "indexdef": "CREATE UNIQUE INDEX users_email_idx ON public.users USING btree (email)"
+        },
+        {
+            "tablename": "users",
+            "indexname": "users_pkey",
+            "indexdef": "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)"
+        }
+    ],
+    "extensions": [
+        {
+            "extname": "plpgsql",
+            "extversion": "1.0"
+        }
+    ]
+}

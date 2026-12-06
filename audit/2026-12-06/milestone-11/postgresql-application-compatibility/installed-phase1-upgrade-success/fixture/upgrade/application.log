@@ -1,0 +1,100 @@
+PASS real PostgreSQL DBAL platform
+PASS application role is non-superuser
+PASS installed server has no JIT
+PASS database initially empty
+PASS baseline refuses existing schema
+[OK] Metadata storage synchronized
+PASS command migrations:sync-metadata-storage []
+[OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261204000100
+PASS command migrations:migrate {"version":"App\\Entity\\PostgresMigration\\Version20261204000100"}
+PASS ORM user persisted
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+Backing up initial database state...
+------------------------------------
+
+Running database migrations...
+------------------------------
+
+
+ [OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000400                        
+
+
+
+ [OK] Database migration completed!
+PASS command azuracast:setup:migrate []
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+ [OK] Database is already up to date!
+PASS command azuracast:setup:migrate []
+PASS ORM mappings valid
+PASS current schema matches all ORM mappings
+PASS upgrade and repeated migration retain user
+PASS bound scalar and JSON ingestion
+PASS conflict-ignore is idempotent
+PASS constraint failure rolls back preceding application mutation
+PASS connection works after rollback
+AzuraCast Setup
+===============
+
+Welcome to AzuraCast. Please wait while some key dependencies of AzuraCast are set up...
+
+Running Database Migrations
+---------------------------
+
+
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+ [OK] Database is already up to date!                                           
+
+
+Reload System Data
+------------------
+
+
+ [OK] Local cache flushed.
+PASS command azuracast:setup {"--bootstrap":true}
+PASS repeated application setup retains user
+PASS repeated application setup retains onboarding
+AzuraCast Setup
+===============
+
+Welcome to AzuraCast. Please wait while some key dependencies of AzuraCast are set up...
+
+Running Database Migrations
+---------------------------
+
+
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+ [OK] Database is already up to date!                                           
+
+
+Reload System Data
+------------------
+
+
+ [OK] Local cache flushed.
+PASS command azuracast:setup {"--bootstrap":true}
+PASS default storage setup is repeatable
+PASS application dump and restore retain sentinel user
+PASS invalid restore is atomic
+COMPLETE installed schema/ORM/application-setup phase; concurrent queue, feedback/reconciliation and complete native bootstrap remain separate.

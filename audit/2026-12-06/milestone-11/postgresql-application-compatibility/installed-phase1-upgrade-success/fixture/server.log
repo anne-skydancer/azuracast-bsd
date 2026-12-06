@@ -1,0 +1,16 @@
+2026-12-06 23:27:56.131 UTC [59161] LOG:  starting PostgreSQL 18.7 on x86_64-portbld-freebsd15.1, compiled by FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2), 64-bit
+2026-12-06 23:27:56.131 UTC [59161] LOG:  listening on Unix socket "/var/tmp/m11-pg-app-batch.cgyGIP6C/home/run.M4wc0WwY/socket/.s.PGSQL.15432"
+2026-12-06 23:27:56.133 UTC [62826] LOG:  database system was shut down at 2026-12-06 23:27:56 UTC
+2026-12-06 23:27:56.134 UTC [59161] LOG:  database system is ready to accept connections
+2026-12-06 23:27:56.524 UTC [68929] ERROR:  duplicate key value violates unique constraint "m11_types_pkey"
+2026-12-06 23:27:56.524 UTC [68929] DETAIL:  Key (id)=(1) already exists.
+2026-12-06 23:27:56.524 UTC [68929] STATEMENT:  INSERT INTO m11_types (id) VALUES (1)
+2026-12-06 23:27:56.641 UTC [84912] ERROR:  relation "m11_deliberately_absent" does not exist at character 15
+2026-12-06 23:27:56.641 UTC [84912] STATEMENT:  SELECT * FROM m11_deliberately_absent;
+2026-12-06 23:27:56.653 UTC [59161] LOG:  received fast shutdown request
+2026-12-06 23:27:56.653 UTC [59161] LOG:  aborting any active transactions
+2026-12-06 23:27:56.653 UTC [59161] LOG:  background worker "logical replication launcher" (PID 64502) exited with exit code 1
+2026-12-06 23:27:56.654 UTC [61261] LOG:  shutting down
+2026-12-06 23:27:56.654 UTC [61261] LOG:  checkpoint starting: shutdown immediate
+2026-12-06 23:27:56.780 UTC [61261] LOG:  checkpoint complete: wrote 1232 buffers (7.5%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.121 s, total=0.126 s; sync files=780, longest=0.002 s, average=0.001 s; distance=8041 kB, estimate=8041 kB; lsn=0/1F748A8, redo lsn=0/1F748A8
+2026-12-06 23:27:56.782 UTC [59161] LOG:  database system is shut down

@@ -1,0 +1,33 @@
+{
+  "archive_sha256": "dadd5ce247c978de1ac5956ee5b94035f4e971cda3825b0c735e93bffc7bb0c4",
+  "archive_bytes": 25793733,
+  "upgrade_distinct_assertion_labels": 22,
+  "upgrade_all_passed": true,
+  "fresh_all_20_labels_previously_passed": true,
+  "fresh_upgrade_catalog_semantics_equal": {
+    "mappings": true,
+    "tables": true,
+    "constraints": true,
+    "indexes": true,
+    "extensions": true
+  },
+  "migration_version_lists_equal": true,
+  "mapping_count": 36,
+  "migration_count": 8,
+  "upgraded_user_retained": true,
+  "repeat_setup_user_onboarding_storage_retained": true,
+  "bound_type_and_atomic_restore_controls_passed": true,
+  "installed_inventory_unchanged": true,
+  "clean_shutdown": true,
+  "postmaster_pid_absent": true,
+  "pre_migration_backup_removed_on_success": true,
+  "complete_postgresql_application_qualification": false,
+  "remaining": [
+    "concurrent queue claims and application mutations",
+    "feedback retries/deduplication/reconciliation",
+    "connection outage/recovery",
+    "recovery of an actually incomplete application setup checkpoint",
+    "native bootstrap and installed path/identity/service integration separate M11 gate",
+    "representative application performance separate gate"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "administrator_script": "/repos/azuracast-bsd/build/qualification/m11-pg-application/administrator-workflows.sh",
+  "sha256": "56b6fb094e132ede0c8fcd60ba08769dbd835925c494830c93752f8c1f4e7a37",
+  "workflow_php_sha256": "47ba79dac20206b6a33eaa4199b73987a09375864d4e14568e533ad8756a8885",
+  "runner_sha256": "f4252a2d92b7b1117aa755f631e727ea3ecaad3123b995bcb77ec6f4457dde43",
+  "checks": {
+    "administrator-workflows.sh": {
+      "syntax_exit": 0
+    },
+    "run-workflows.sh": {
+      "syntax_exit": 0
+    },
+    "php_syntax": {
+      "exit": 0,
+      "stdout": "No syntax errors detected in /repos/azuracast-bsd/build/qualification/m11-pg-application/workflows.php\n"
+    },
+    "unprivileged_administrator_denied": true,
+    "wrong_jail_php_denied": true,
+    "native_protocol_smoke": {
+      "exit": 0,
+      "stdout": "PASS current protocol identity and native frame shape; invalid endpoint denied; no database connection\n",
+      "stderr": ""
+    }
+  },
+  "installed_execution": false,
+  "packages_reinstalled": false,
+  "services_enabled": false,
+  "scope": [
+    "actual scheduler queue persistence and separate-process claim concurrency",
+    "duplicate claims, rolled-back claim and valid retry",
+    "separate-process concurrent feedback and replay, conflict/foreign-ID rejection",
+    "expired feedback and bounded current-protocol reconciliation",
+    "native azuractl database readiness/negative probes",
+    "owned PostgreSQL interruption/restart and logical state persistence",
+    "clone of actual earlier failed setup checkpoint; real setup/migration recovery; original byte hashes preserved"
+  ],
+  "limits": [
+    "application command boundary, not HTTP middleware or actual decoded playback",
+    "private local-trust sockets; does not qualify SCRAM password authentication",
+    "fresh PHP process after restart, not an automatic in-process transaction retry implementation",
+    "logical replay comparisons allow legitimate retention-clock advancement; denied mutations include cutoff checks",
+    "native bootstrap/service/boot/security/performance gates remain separate"
+  ]
+}
