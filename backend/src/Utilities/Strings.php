@@ -52,7 +52,7 @@ final class Strings
 
         for ($i = 0; $i < $length; ++$i) {
             /** @noinspection RandomApiMigrationInspection */
-            $str .= $keyspace[rand(0, $max)];
+            $str .= $keyspace[random_int(0, $max)];
         }
 
         return $str;

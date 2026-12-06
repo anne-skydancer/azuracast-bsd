@@ -1,0 +1,13 @@
+{
+  "source_head": "99d941009ab42398c46eba99a6446258e6b6ff72",
+  "command": [
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+    "/repos/azuracast-bsd/tests/NativeDistribution/bootstrap_failures.php",
+    "/home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/autoload.php",
+    "before"
+  ],
+  "exit": 0,
+  "stdout": "\nWarning: Undefined array key \"LANG\" in /repos/azuracast-bsd/backend/src/Environment.php on line 404\n{\n    \"mode\": \"before\",\n    \"checks\": {\n        \"credentials_not_reproducible_from_mt_seed\": false,\n        \"credential_length_and_alphabet_preserved\": true,\n        \"outer_setup_preserves_migration_failure_exit\": false,\n        \"outer_setup_does_not_run_later_mutations\": false\n    },\n    \"child_commands_observed\": [\n        \"azuracast:setup:migrate\",\n        \"cache:clear\"\n    ]\n}\n",
+  "stderr": "Error: Typed property App\\Doctrine\\Repository::$repository must not be accessed before initialization\n",
+  "scope": "Actual native PHP helpers and SetupCommand; deliberately failing Console migration command, no database or services accessed."
+}

@@ -1,0 +1,44 @@
+{
+  "phpcbf": {
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/bin/phpcbf",
+      "backend/src/Bootstrap",
+      "backend/src/Utilities/EnvironmentFile.php",
+      "backend/src/Utilities/Strings.php",
+      "backend/src/Console/Command/SetupCommand.php",
+      "backend/src/Environment.php"
+    ],
+    "exit": 0
+  },
+  "phpcs": {
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/bin/phpcs",
+      "--no-colors",
+      "backend/src/Bootstrap",
+      "backend/src/Utilities/EnvironmentFile.php",
+      "backend/src/Utilities/Strings.php",
+      "backend/src/Console/Command/SetupCommand.php",
+      "backend/src/Environment.php"
+    ],
+    "exit": 0
+  },
+  "phpstan": {
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone5e/vendor/bin/phpstan",
+      "analyze",
+      "-c",
+      "/home/anne/.cache/azuracast-qualification/application/milestone11/phpstan-bootstrap.neon",
+      "--level=6",
+      "--no-progress",
+      "backend/src/Bootstrap",
+      "backend/src/Utilities/EnvironmentFile.php",
+      "backend/src/Utilities/Strings.php",
+      "backend/src/Console/Command/SetupCommand.php",
+      "backend/src/Environment.php"
+    ],
+    "exit": 0
+  }
+}

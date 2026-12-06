@@ -1,0 +1,29 @@
+{
+  "failures": {
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/repos/azuracast-bsd/tests/NativeDistribution/bootstrap_failures.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/autoload.php",
+      "fixed"
+    ],
+    "exit": 0,
+    "stdout": "{\n    \"mode\": \"fixed\",\n    \"checks\": {\n        \"credentials_not_reproducible_from_mt_seed\": true,\n        \"credential_length_and_alphabet_preserved\": true,\n        \"outer_setup_preserves_migration_failure_exit\": true,\n        \"outer_setup_does_not_run_later_mutations\": true\n    },\n    \"child_commands_observed\": [\n        \"azuracast:setup:migrate\"\n    ]\n}\n",
+    "stderr": ""
+  },
+  "environment": {
+    "command": [
+      "python3.12",
+      "/repos/azuracast-bsd/tests/NativeDistribution/environment.py",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+      "--vendor",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/autoload.php",
+      "--launcher",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/bin/daemon-launch",
+      "--output",
+      "/home/anne/.cache/azuracast-qualification/application/milestone11/environment-bootstrap-regression-62aadf56"
+    ],
+    "exit": 0,
+    "stdout": "PASS staged_code_is_read_only\nPASS external_config_selected\nPASS data_root_is_separate_from_package_code\nPASS factory_uses_same_selected_file\nPASS trusted_lifecycle_state_cannot_be_retargeted_by_file_contents\nPASS zero_disables_mandatory_capability_listener\nPASS explicit_empty_database_password_is_preserved\nPASS legacy_zero_listener_setting_is_preserved\nPASS valid_multiline_configuration_is_preserved\nPASS file_selector_cannot_be_retargeted_by_file_contents\nPASS legacy_defaults_remain_compatible\nPASS missing_configuration_status_is_explicit\nPASS missing_application_rejected_before_container_or_database\nPASS invalid_configuration_status_is_explicit\nPASS invalid_application_rejected_before_container_or_database\nPASS unreadable_configuration_status_is_explicit\nPASS unreadable_application_rejected_before_container_or_database\nPASS invalid_configuration_start_rejected_before_dependency_probes\nPASS malformed_config_does_not_prevent_verified_owned_stop\nPASS malformed_config_still_allows_database_independent_status\nPASS relative_data_root_rejected\n",
+    "stderr": ""
+  }
+}

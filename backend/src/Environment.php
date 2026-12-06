@@ -9,9 +9,9 @@ use App\Enums\ReleaseChannel;
 use App\Installer\EnvFiles\AzuraCastEnvFile;
 use App\Radio\Configuration;
 use App\Traits\AvailableStaticallyTrait;
+use App\Utilities\EnvironmentFile;
 use App\Utilities\File;
 use App\Utilities\Types;
-use Dotenv\Dotenv;
 use Exception;
 use GuzzleHttp\Psr7\Uri;
 use Psr\Http\Message\UriInterface;
@@ -111,15 +111,8 @@ final class Environment
                     if ($contents === false) {
                         throw new RuntimeException('The application configuration cannot be read.');
                     }
-                    // Preserve explicit zero/empty values. Never load a second file selected by its contents.
-                    // The pinned parser can silently drop an unfinished final multiline value.
-                    // A unique final entry proves it consumed the complete input without replacing its grammar.
-                    $endMarker = '__AZURACAST_CONFIG_END_' . bin2hex(random_bytes(12));
-                    $parsed = Dotenv::parse($contents . "\n" . $endMarker . "=1\n");
-                    if (($parsed[$endMarker] ?? null) !== '1') {
-                        throw new RuntimeException('The application configuration is incomplete.');
-                    }
-                    unset($parsed[$endMarker], $parsed[self::ENV_FILE], $parsed[self::DATA_DIR]);
+                    $parsed = EnvironmentFile::parse($contents);
+                    unset($parsed[self::ENV_FILE], $parsed[self::DATA_DIR]);
                     $data = array_merge($elements, $parsed);
                     $status = 'loaded';
                 } catch (Exception) {
@@ -160,7 +153,8 @@ final class Environment
     {
         if ($this->explicitEnvironmentFile && $this->environmentFileStatus !== 'loaded') {
             throw new RuntimeException(
-                'The selected application configuration is missing or invalid; complete local configuration before startup.'
+                'The selected application configuration is missing or invalid; '
+                . 'complete local configuration before startup.'
             );
         }
     }

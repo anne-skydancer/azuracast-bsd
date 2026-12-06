@@ -1,0 +1,62 @@
+{
+  "checked_at_utc": "2026-12-06T00:20:15.112942+00:00",
+  "preexisting_head": "99d941009ab42398c46eba99a6446258e6b6ff72",
+  "uname": "FreeBSD bsdbuild.skydancerfamily.net 15.1-RELEASE-p8 FreeBSD 15.1-RELEASE-p8 releng/15.1-n283714-3eb35a58c777 GENERIC amd64",
+  "php": "PHP 8.5.13 (cli) (built: Nov 28 2026 02:44:44) (NTS)\nCopyright (c) The PHP Group\nZend Engine v4.5.13, Copyright (c) Zend Technologies\n    with Zend OPcache v8.5.13, Copyright (c), by Zend Technologies",
+  "php_binary": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/bin/php",
+  "php_binary_sha256": "3bcbea3f085f044fb6c40b0a3bceb599f69b6ff51e81908f5c238d6375b721ec",
+  "composer_lock_sha256": "5b0dbd8575859872a9a9133741e4c7b6031bacb89caf2e02819d8171f8dcbc4b",
+  "production_installed_json_sha256": "3f7410e69f6e7ee61df15b8ec95e4e9198866e1ceb350bddfa9e48097fa77041",
+  "source_files": {
+    "backend/src/Bootstrap/Operations.php": {
+      "sha256": "640ca9cf1c40f8b4865ff0c8bc448366a2a7f6a815529ae8c6afb431b38648ac",
+      "lines": 21
+    },
+    "backend/src/Bootstrap/Configuration.php": {
+      "sha256": "3014098ab77cebf7a8811fb4984dda2d91034913136792abc3b5dd5ec849e73a",
+      "lines": 100
+    },
+    "backend/src/Bootstrap/ConsoleCommand.php": {
+      "sha256": "8cfc5848c89673cc7c3a4c9ba23fd0185aaf50e6c0562b01a603e92307f39811",
+      "lines": 113
+    },
+    "backend/src/Bootstrap/InterfaceSelection.php": {
+      "sha256": "000ec82c56c3ffb6d54d90669feec95278dbf5145b53b13e9945be3c4651007e",
+      "lines": 31
+    },
+    "backend/src/Bootstrap/Installation.php": {
+      "sha256": "6c217d21b95a3240773abc3289ba17bd290968067494f2366b42a8f10f792d95",
+      "lines": 139
+    },
+    "backend/src/Bootstrap/Bootstrap.php": {
+      "sha256": "18b42bbb8bb6e03665587b60a668af60683a17bbb1f51cbe911ef2add058bcd5",
+      "lines": 114
+    },
+    "backend/src/Utilities/EnvironmentFile.php": {
+      "sha256": "b5fabb6e9d45e3dbebde393552ab695b11793b2dedcd25034a8a383deb24892d",
+      "lines": 126
+    },
+    "backend/src/Utilities/Strings.php": {
+      "sha256": "656c1e63724ea378a756babc3e64a33c0c62e923fc5c781cf83a9d38ec19da0c",
+      "lines": 177
+    },
+    "backend/src/Console/Command/SetupCommand.php": {
+      "sha256": "60a69655c0b6611bd59d220d91b3683d6ea6dfcb0282eee470624599a0390843",
+      "lines": 158
+    },
+    "backend/src/Environment.php": {
+      "sha256": "fe9b8d77bb1678af3c72e3f1e6bb60f5039b9e807d9629a7b998188e1f5d05a5",
+      "lines": 629
+    },
+    "tests/NativeDistribution/bootstrap_core.php": {
+      "sha256": "76629736c46e31ad52491cea1e3c29bc46aee5437083f0396808231194d4f4e9",
+      "lines": 171
+    },
+    "tests/NativeDistribution/bootstrap_failures.php": {
+      "sha256": "b9a76810ca642aeb67d36c86d4c56974c974e859063b5afb35b00b36bdc80648",
+      "lines": 55
+    }
+  },
+  "core_checks": 45,
+  "scope": "Shared-core and console-presentation contracts plus original configuration controls; not installed CLI or package qualification."
+}

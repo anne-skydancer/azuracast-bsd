@@ -35,7 +35,8 @@ final class SetupCommand extends CommandAbstract
         $this->addOption('update', null, InputOption::VALUE_NONE)
             ->addOption('load-fixtures', null, InputOption::VALUE_NONE)
             ->addOption('release', null, InputOption::VALUE_NONE)
-            ->addOption('init', null, InputOption::VALUE_NONE);
+            ->addOption('init', null, InputOption::VALUE_NONE)
+            ->addOption('bootstrap', null, InputOption::VALUE_NONE);
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -46,7 +47,8 @@ final class SetupCommand extends CommandAbstract
         $loadFixtures = (bool)$input->getOption('load-fixtures');
         $isInit = (bool)$input->getOption('init');
 
-        if ($isInit) {
+        $bootstrap = (bool)$input->getOption('bootstrap');
+        if ($isInit || $bootstrap) {
             $update = true;
             $loadFixtures = false;
         }
@@ -68,42 +70,56 @@ final class SetupCommand extends CommandAbstract
 
         $io->section(__('Running Database Migrations'));
 
-        $this->runCommand(
-            $output,
-            'azuracast:setup:migrate'
-        );
+        $status = $this->runCommand($output, 'azuracast:setup:migrate');
+        if ($status !== 0) {
+            return $status;
+        }
 
         $io->newLine();
         $io->section(__('Reload System Data'));
 
-        $this->runCommand($output, 'cache:clear');
+        $status = $this->runCommand($output, 'cache:clear');
+        if ($status !== 0) {
+            return $status;
+        }
 
         // Ensure default storage locations exist.
         $this->storageLocationRepo->createDefaultStorageLocations();
+
+        if ($bootstrap) {
+            // Infrastructure initialization must not purge queues, load fixtures or reset onboarding.
+            // Station activation/refresh belongs to the existing native lifecycle start operation.
+            return self::SUCCESS;
+        }
 
         $io->newLine();
 
         if ($loadFixtures) {
             $io->section(__('Installing Data Fixtures'));
 
-            $this->runCommand($output, 'azuracast:setup:fixtures');
+            $status = $this->runCommand($output, 'azuracast:setup:fixtures');
+            if ($status !== 0) {
+                return $status;
+            }
             $io->newLine();
         }
 
         $io->section(__('Refreshing All Stations'));
 
-        $this->runCommand($output, 'azuracast:station-queues:clear');
+        $status = $this->runCommand($output, 'azuracast:station-queues:clear');
+        if ($status !== 0) {
+            return $status;
+        }
 
         $restartArgs = [];
         if ($this->environment->isDocker()) {
             $restartArgs['--no-service-restart'] = true;
         }
 
-        $this->runCommand(
-            $output,
-            'azuracast:radio:restart',
-            $restartArgs
-        );
+        $status = $this->runCommand($output, 'azuracast:radio:restart', $restartArgs);
+        if ($status !== 0) {
+            return $status;
+        }
 
         if ($isInit) {
             $io->success('App initialization completed successfully.');
