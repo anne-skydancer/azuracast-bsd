@@ -1,0 +1,45 @@
+[PHP Modules]
+Core
+ctype
+curl
+date
+dom
+FFI
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+intl
+json
+lexbor
+libxml
+maxminddb
+mbstring
+mysqlnd
+openssl
+pcre
+PDO
+pdo_pgsql
+random
+redis
+Reflection
+session
+SimpleXML
+sockets
+sodium
+SPL
+standard
+tokenizer
+uri
+xml
+xmlreader
+xmlwriter
+Zend OPcache
+zip
+zlib
+
+[Zend Modules]
+Zend OPcache
+

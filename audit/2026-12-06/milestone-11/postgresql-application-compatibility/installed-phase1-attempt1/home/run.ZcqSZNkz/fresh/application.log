@@ -1,0 +1,9 @@
+
+Fatal error: Uncaught Symfony\Component\Finder\Exception\DirectoryNotFoundException: The "/var/tmp/m11-pg-app-inputs.cd34cAdD/m11-pg-app-batch-v1/application/plugins" directory does not exist. in /var/tmp/m11-pg-app-inputs.cd34cAdD/m11-pg-app-batch-v1/application/vendor/symfony/finder/Finder.php:663
+Stack trace:
+#0 /var/tmp/m11-pg-app-inputs.cd34cAdD/m11-pg-app-batch-v1/application/backend/src/Plugins.php(33): Symfony\Component\Finder\Finder->in('/var/tmp/m11-pg...')
+#1 /var/tmp/m11-pg-app-inputs.cd34cAdD/m11-pg-app-batch-v1/application/backend/src/Plugins.php(24): App\Plugins->loadDirectory('/var/tmp/m11-pg...')
+#2 /var/tmp/m11-pg-app-inputs.cd34cAdD/m11-pg-app-batch-v1/application/backend/src/AppFactory.php(102): App\Plugins->__construct('/var/tmp/m11-pg...')
+#3 /var/tmp/m11-pg-app-inputs.cd34cAdD/m11-pg-app-batch-v1/compatibility.php(23): App\AppFactory::createContainerBuilder(Object(App\Environment))
+#4 {main}
+  thrown in /var/tmp/m11-pg-app-inputs.cd34cAdD/m11-pg-app-batch-v1/application/vendor/symfony/finder/Finder.php on line 663

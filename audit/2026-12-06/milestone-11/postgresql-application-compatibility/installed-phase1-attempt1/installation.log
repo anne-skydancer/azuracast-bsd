@@ -1,0 +1,709 @@
+[azuracast-test.skydancerfamily.net] Installing brotli-1.2.1_2,1...
+package brotli is already installed, forced install
+[azuracast-test.skydancerfamily.net] Extracting brotli-1.2.1_2,1: .......... done
+[azuracast-test.skydancerfamily.net] Installing indexinfo-0.3.1_1...
+package indexinfo is already installed, forced install
+[azuracast-test.skydancerfamily.net] Extracting indexinfo-0.3.1_1: ..... done
+[azuracast-test.skydancerfamily.net] Installing libunistring-1.5...
+package libunistring is already installed, forced install
+[azuracast-test.skydancerfamily.net] Extracting libunistring-1.5: .......... done
+[azuracast-test.skydancerfamily.net] Installing libidn2-2.3.8...
+package libidn2 is already installed, forced install
+[azuracast-test.skydancerfamily.net] Extracting libidn2-2.3.8: .......... done
+[azuracast-test.skydancerfamily.net] Installing libnghttp2-1.71.0_1...
+package libnghttp2 is already installed, forced install
+[azuracast-test.skydancerfamily.net] Extracting libnghttp2-1.71.0_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing libpsl-0.23.3...
+package libpsl is already installed, forced install
+[azuracast-test.skydancerfamily.net] Extracting libpsl-0.23.3: .......... done
+[azuracast-test.skydancerfamily.net] Installing libssh2-1.11.1_2,3...
+package libssh2 is already installed, forced install
+[azuracast-test.skydancerfamily.net] Extracting libssh2-1.11.1_2,3: .......... done
+[azuracast-test.skydancerfamily.net] Installing liblz4-1.11.1_1,1...
+package liblz4 is already installed, forced install
+[azuracast-test.skydancerfamily.net] Extracting liblz4-1.11.1_1,1: .......... done
+[azuracast-test.skydancerfamily.net] Installing zstd-1.6.0...
+package zstd is already installed, forced install
+[azuracast-test.skydancerfamily.net] Extracting zstd-1.6.0: .......... done
+[azuracast-test.skydancerfamily.net] Installing curl-8.23.0_1...
+package curl is already installed, forced install
+[azuracast-test.skydancerfamily.net] Extracting curl-8.23.0_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing expat-2.11.0_1...
+[azuracast-test.skydancerfamily.net] Extracting expat-2.11.0_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing png-1.6.59_2...
+[azuracast-test.skydancerfamily.net] Extracting png-1.6.59_2: .......... done
+[azuracast-test.skydancerfamily.net] Installing freetype2-2.14.3_1...
+[azuracast-test.skydancerfamily.net] Extracting freetype2-2.14.3_1: .......... done
+=====
+Message from freetype2-2.14.3_1:
+
+--
+The 2.7.x series now uses the new subpixel hinting mode (V40 port's option) as
+the default, emulating a modern version of ClearType. This change inevitably
+leads to different rendering results, and you might change port's options to
+adapt it to your taste (or use the new "FREETYPE_PROPERTIES" environment
+variable).
+
+The environment variable "FREETYPE_PROPERTIES" can be used to control the
+driver properties. Example:
+
+FREETYPE_PROPERTIES=truetype:interpreter-version=35 \
+	cff:no-stem-darkening=1 \
+	autofitter:warping=1
+
+This allows to select, say, the subpixel hinting mode at runtime for a given
+application.
+
+If LONG_PCF_NAMES port's option was enabled, the PCF family names may include
+the foundry and information whether they contain wide characters. For example,
+"Sony Fixed" or "Misc Fixed Wide", instead of "Fixed". This can be disabled at
+run time with using pcf:no-long-family-names property, if needed. Example:
+
+FREETYPE_PROPERTIES=pcf:no-long-family-names=1
+
+How to recreate fontconfig cache with using such environment variable,
+if needed:
+# env FREETYPE_PROPERTIES=pcf:no-long-family-names=1 fc-cache -fsv
+
+The controllable properties are listed in the section "Controlling FreeType
+Modules" in the reference's table of contents
+(/usr/local/share/doc/freetype2/reference/index.html, if documentation was installed).
+[azuracast-test.skydancerfamily.net] Installing gettext-runtime-1.0_2...
+package gettext-runtime is already installed, forced install
+[azuracast-test.skydancerfamily.net] Extracting gettext-runtime-1.0_2: .......... done
+[azuracast-test.skydancerfamily.net] Installing fontconfig-2.18.4,1...
+[azuracast-test.skydancerfamily.net] Extracting fontconfig-2.18.4,1: .......... done
+==> Running trigger: fontconfig.ucl
+Running fc-cache to build fontconfig cache...
+[azuracast-test.skydancerfamily.net] Installing giflib-6.1.3_1...
+[azuracast-test.skydancerfamily.net] Extracting giflib-6.1.3_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing gmp-6.3.0_1...
+[azuracast-test.skydancerfamily.net] Extracting gmp-6.3.0_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing icu-76.1_1,1...
+[azuracast-test.skydancerfamily.net] Extracting icu-76.1_1,1: .......... done
+[azuracast-test.skydancerfamily.net] Installing jbigkit-2.1_3...
+[azuracast-test.skydancerfamily.net] Extracting jbigkit-2.1_3: .......... done
+[azuracast-test.skydancerfamily.net] Installing jpeg-turbo-3.2.1_1...
+[azuracast-test.skydancerfamily.net] Extracting jpeg-turbo-3.2.1_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing lerc-4.3.0...
+[azuracast-test.skydancerfamily.net] Extracting lerc-4.3.0: ......... done
+[azuracast-test.skydancerfamily.net] Installing libdeflate-1.26...
+[azuracast-test.skydancerfamily.net] Extracting libdeflate-1.26: .......... done
+[azuracast-test.skydancerfamily.net] Installing libffi-3.8.2...
+[azuracast-test.skydancerfamily.net] Extracting libffi-3.8.2: .......... done
+[azuracast-test.skydancerfamily.net] Installing tiff-4.7.2_1...
+[azuracast-test.skydancerfamily.net] Extracting tiff-4.7.2_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing webp-1.6.0...
+[azuracast-test.skydancerfamily.net] Extracting webp-1.6.0: .......... done
+[azuracast-test.skydancerfamily.net] Installing libgd-2.3.3_14,1...
+[azuracast-test.skydancerfamily.net] Extracting libgd-2.3.3_14,1: .......... done
+[azuracast-test.skydancerfamily.net] Installing libiconv-1.18_1...
+[azuracast-test.skydancerfamily.net] Extracting libiconv-1.18_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing libmaxminddb-1.14.1_1...
+[azuracast-test.skydancerfamily.net] Extracting libmaxminddb-1.14.1_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing libsodium-1.0.22...
+[azuracast-test.skydancerfamily.net] Extracting libsodium-1.0.22: .......... done
+[azuracast-test.skydancerfamily.net] Installing readline-8.3.6_1...
+package readline is already installed, forced install
+[azuracast-test.skydancerfamily.net] Extracting readline-8.3.6_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing libxml2-2.15.4_1...
+package libxml2 is already installed, forced install
+[azuracast-test.skydancerfamily.net] Extracting libxml2-2.15.4_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing libzip-1.12.1_1...
+[azuracast-test.skydancerfamily.net] Extracting libzip-1.12.1_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing oniguruma-6.9.10_1...
+[azuracast-test.skydancerfamily.net] Extracting oniguruma-6.9.10_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing pcre2-10.49_1...
+[azuracast-test.skydancerfamily.net] Extracting pcre2-10.49_1: .......... done
+[azuracast-test.skydancerfamily.net] Installing php85-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-8.5.13_1: .......... done
+=====
+Message from php85-8.5.13_1:
+
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-ctype-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-ctype-8.5.13_1: ......... done
+=====
+Message from php85-ctype-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-ctype.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-curl-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-curl-8.5.13_1: .......... done
+=====
+Message from php85-curl-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-curl.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-dom-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-dom-8.5.13_1: .......... done
+=====
+Message from php85-dom-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-dom.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-ffi-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-ffi-8.5.13_1: ......... done
+=====
+Message from php85-ffi-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-ffi.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-fileinfo-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-fileinfo-8.5.13_1: .......... done
+=====
+Message from php85-fileinfo-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-fileinfo.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-filter-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-filter-8.5.13_1: .......... done
+=====
+Message from php85-filter-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-filter.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-gd-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-gd-8.5.13_1: .......... done
+=====
+Message from php85-gd-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-gd.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-gmp-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-gmp-8.5.13_1: .......... done
+=====
+Message from php85-gmp-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-gmp.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-iconv-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-iconv-8.5.13_1: ......... done
+=====
+Message from php85-iconv-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-iconv.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-intl-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-intl-8.5.13_1: .......... done
+=====
+Message from php85-intl-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-intl.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-maxminddb-1.15.0...
+[azuracast-test.skydancerfamily.net] Extracting php85-maxminddb-1.15.0: ........ done
+=====
+Message from php85-maxminddb-1.15.0:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-maxminddb.ini.sample
+[azuracast-test.skydancerfamily.net] Installing php85-mbstring-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-mbstring-8.5.13_1: .......... done
+=====
+Message from php85-mbstring-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-mbstring.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-pdo-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-pdo-8.5.13_1: .......... done
+=====
+Message from php85-pdo-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-pdo.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing postgresql18-client-18.7...
+[azuracast-test.skydancerfamily.net] Extracting postgresql18-client-18.7: .......... done
+=====
+Message from postgresql18-client-18.7:
+
+--
+The PostgreSQL port has a collection of "side orders":
+
+postgresql-docs
+  For all of the html documentation
+
+p5-Pg
+  A perl5 API for client access to PostgreSQL databases.
+
+postgresql-tcltk
+  If you want tcl/tk client support.
+
+postgresql-jdbc
+  For Java JDBC support.
+
+postgresql-odbc
+  For client access from unix applications using ODBC as access
+  method. Not needed to access unix PostgreSQL servers from Win32
+  using ODBC. See below.
+
+ruby-postgres, py-psycopg
+  For client access to PostgreSQL databases using the ruby & python
+  languages.
+
+postgresql-plperl, postgresql-pltcl & postgresql-plruby
+  For using perl5, tcl & ruby as procedural languages.
+
+postgresql-contrib
+  Lots of contributed utilities, postgresql functions and
+  datatypes. There you find pg_standby, pgcrypto and many other cool
+  things.
+
+etc...
+[azuracast-test.skydancerfamily.net] Installing php85-pdo_pgsql-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-pdo_pgsql-8.5.13_1: .......... done
+=====
+Message from php85-pdo_pgsql-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-30-pdo_pgsql.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-session-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-session-8.5.13_1: .......... done
+=====
+Message from php85-session-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-18-session.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-redis-6.3.0...
+[azuracast-test.skydancerfamily.net] Extracting php85-redis-6.3.0: .......... done
+=====
+Message from php85-redis-6.3.0:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-30-redis.ini.sample
+[azuracast-test.skydancerfamily.net] Installing php85-simplexml-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-simplexml-8.5.13_1: .......... done
+=====
+Message from php85-simplexml-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-simplexml.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-sockets-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-sockets-8.5.13_1: .......... done
+=====
+Message from php85-sockets-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-sockets.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-sodium-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-sodium-8.5.13_1: .......... done
+=====
+Message from php85-sodium-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-sodium.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-tokenizer-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-tokenizer-8.5.13_1: .......... done
+=====
+Message from php85-tokenizer-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-tokenizer.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-xml-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-xml-8.5.13_1: .......... done
+=====
+Message from php85-xml-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-xml.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-xmlreader-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-xmlreader-8.5.13_1: ......... done
+=====
+Message from php85-xmlreader-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-30-xmlreader.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-xmlwriter-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-xmlwriter-8.5.13_1: ......... done
+=====
+Message from php85-xmlwriter-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-xmlwriter.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-zip-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-zip-8.5.13_1: ......... done
+=====
+Message from php85-zip-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-zip.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing php85-zlib-8.5.13_1...
+[azuracast-test.skydancerfamily.net] Extracting php85-zlib-8.5.13_1: ......... done
+=====
+Message from php85-zlib-8.5.13_1:
+
+--
+This file has been added to automatically load the installed extension:
+/usr/local/etc/php/ext-20-zlib.ini.sample
+--
+SECURITY: session upload progress (CVE-2026-115560, informational)
+
+php.ini-production and php.ini-development now ship with
+session.upload_progress.enabled = 0 as a temporary mitigation until the
+next regular PHP bugfix release. It only takes effect if you copy one of
+these templates to /usr/local/etc/php.ini. Without a php.ini, the
+compiled-in default (enabled) applies.
+
+Applications that read $_SESSION["upload_progress_*"] (upload progress
+bars) will stop receiving progress data while this is off.
+[azuracast-test.skydancerfamily.net] Installing postgresql18-server-18.7...
+===> Creating groups
+Creating group 'postgres' with gid '770'
+===> Creating users
+Creating user 'postgres' with uid '770'
+===> Creating homedir(s)
+
+  =========== BACKUP YOUR DATA! =============
+  As always, backup your data before
+  upgrading. If the upgrade leads to a higher
+  major revision (e.g. 9.6 -> 10), a dump
+  and restore of all databases is
+  required. This is *NOT* done by the port!
+  See https://www.postgresql.org/docs/current/upgrading.html
+  ===========================================
+[azuracast-test.skydancerfamily.net] Extracting postgresql18-server-18.7: .......... done
+=====
+Message from postgresql18-server-18.7:
+
+--
+For procedural languages and postgresql functions, please note that
+you might have to update them when updating the server.
+
+If you have many tables and many clients running, consider raising
+kern.maxfiles using sysctl(8), or reconfigure your kernel
+appropriately.
+
+The port is set up to use autovacuum for new databases, but you might
+also want to vacuum and perhaps backup your database regularly. There
+is a periodic script, /usr/local/etc/periodic/daily/502.pgsql, that
+you may find useful. You can use it to backup and perform vacuum on all
+databases nightly. Per default, it performs `vacuum analyze'. See the
+script for instructions. For autovacuum settings, please review
+~postgres/data/postgresql.conf.
+
+If you plan to access your PostgreSQL server using ODBC, please
+consider running the SQL script /usr/local/share/postgresql/odbc.sql
+to get the functions required for ODBC compliance.
+
+Please note that if you use the rc script,
+/usr/local/etc/rc.d/postgresql, to initialize the database, unicode
+(UTF-8) will be used to store character data by default.  Set
+postgresql_initdb_flags or use login.conf settings described below to
+alter this behaviour. See the start rc script for more info.
+
+To set limits, environment stuff like locale and collation and other
+things, you can set up a class in /etc/login.conf before initializing
+the database. Add something similar to this to /etc/login.conf:
+---
+postgres:\
+	:lang=en_US.UTF-8:\
+	:setenv=LC_COLLATE=C:\
+	:tc=default:
+---
+and run `cap_mkdb /etc/login.conf'.
+Then add 'postgresql_login_class="postgres"' to /etc/rc.conf, or
+set it as the postgres user's login class in /etc/passwd.
+
+======================================================================
+
+To use PostgreSQL, enable it in rc.conf using
+
+  sysrc postgresql_enable=yes
+
+To initialize the database, run
+
+  service postgresql initdb
+
+You can then start PostgreSQL by running:
+
+  service postgresql start
+
+For postmaster settings, see ~postgres/data/postgresql.conf
+
+NB. FreeBSD's PostgreSQL port logs to syslog by default
+    See ~postgres/data/postgresql.conf for more info
+
+NB. If you're not using a checksumming filesystem like ZFS, you might
+    wish to enable data checksumming. It can be enabled during
+    the initdb phase, by adding the "--data-checksums" flag to
+    the postgresql_initdb_flags rcvar. Otherwise you can enable it later by
+    using pg_checksums.  Check the initdb(1) manpage for more info
+    and make sure you understand the performance implications.
+Checking all packages: .......... done
+Checking all packages: .......... done

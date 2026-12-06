@@ -1,0 +1,32 @@
+{
+  "archive_sha256": "a995887ff83c37c19c142ee64713e9a92cce07d40833b6a757fb8bd622e76e98",
+  "archive_bytes": 6987698,
+  "installation_inventory_matches_expected_union": true,
+  "installed_package_count": 75,
+  "php": "8.5.13_1",
+  "postgresql": "18.7, LLVM-disabled candidate",
+  "private_cluster_initialized": true,
+  "normal_installed_paths": true,
+  "root_result": "initial_application_phase_exit_status=255\ncomplete_native_bootstrap=NOT_QUALIFIED\nqueue_feedback_reconciliation_phase=NOT_RUN\n",
+  "fixture_result": "test_exit_status=255\nshutdown_exit_status=0\npost_shutdown_status=3\n",
+  "clean_shutdown": true,
+  "postmaster_pid_absent": true,
+  "application_database_assertions_executed": false,
+  "cause": "Qualification source export omitted plugins/.gitkeep, so the required empty plugins directory was absent. Application container startup failed before database assertions.",
+  "source_export_omission_not_postgresql_defect": true,
+  "layout_reproduction": {
+    "before": {
+      "exit": 255,
+      "stdout": "\nFatal error: Uncaught Symfony\\Component\\Finder\\Exception\\DirectoryNotFoundException: The \"/home/anne/.cache/azuracast-qualification/application/milestone11/pg-startup-layout.vb5xf4op/application/plugins\" directory does not exist. in /home/anne/.cache/azuracast-qualification/application/milestone11/pg-startup-layout.vb5xf4op/application/vendor/symfony/finder/Finder.php:663\nStack trace:\n#0 /home/anne/.cache/azuracast-qualification/application/milestone11/pg-startup-layout.vb5xf4op/application/backend/src/Plugins.php(33): Symfony\\Component\\Finder\\Finder->in('/home/anne/.cac...')\n#1 /home/anne/.cache/azuracast-qualification/application/milestone11/pg-startup-layout.vb5xf4op/application/backend/src/Plugins.php(24): App\\Plugins->loadDirectory('/home/anne/.cac...')\n#2 /home/anne/.cache/azuracast-qualification/application/milestone11/pg-startup-layout.vb5xf4op/application/backend/src/AppFactory.php(102): App\\Plugins->__construct('/home/anne/.cac...')\n#3 /home/anne/.cache/azuracast-qualification/application/milestone11/pg-startup-precheck.php(15): App\\AppFactory::createContainerBuilder(Object(App\\Environment))\n#4 {main}\n  thrown in /home/anne/.cache/azuracast-qualification/application/milestone11/pg-startup-layout.vb5xf4op/application/vendor/symfony/finder/Finder.php on line 663\n",
+      "stderr": "PHP Fatal error:  Uncaught Symfony\\Component\\Finder\\Exception\\DirectoryNotFoundException: The \"/home/anne/.cache/azuracast-qualification/application/milestone11/pg-startup-layout.vb5xf4op/application/plugins\" directory does not exist. in /home/anne/.cache/azuracast-qualification/application/milestone11/pg-startup-layout.vb5xf4op/application/vendor/symfony/finder/Finder.php:663\nStack trace:\n#0 /home/anne/.cache/azuracast-qualification/application/milestone11/pg-startup-layout.vb5xf4op/application/backend/src/Plugins.php(33): Symfony\\Component\\Finder\\Finder->in('/home/anne/.cac...')\n#1 /home/anne/.cache/azuracast-qualification/application/milestone11/pg-startup-layout.vb5xf4op/application/backend/src/Plugins.php(24): App\\Plugins->loadDirectory('/home/anne/.cac...')\n#2 /home/anne/.cache/azuracast-qualification/application/milestone11/pg-startup-layout.vb5xf4op/application/backend/src/AppFactory.php(102): App\\Plugins->__construct('/home/anne/.cac...')\n#3 /home/anne/.cache/azuracast-qualification/application/milestone11/pg-startup-precheck.php(15): App\\AppFactory::createContainerBuilder(Object(App\\Environment))\n#4 {main}\n  thrown in /home/anne/.cache/azuracast-qualification/application/milestone11/pg-startup-layout.vb5xf4op/application/vendor/symfony/finder/Finder.php on line 663\n"
+    },
+    "after": {
+      "exit": 0,
+      "stdout": "{\"container\":true,\"application\":true,\"mappings\":36,\"setup_migration_commands_registered\":true,\"database_connected\":false}\n",
+      "stderr": ""
+    }
+  },
+  "local_precheck_fixture": "/home/anne/.cache/azuracast-qualification/application/milestone11/pg-startup-layout.vb5xf4op",
+  "existing_packages_reinstall_required": false,
+  "production_or_infrastructure_changes": false
+}

@@ -1,0 +1,26 @@
+{
+  "resume_script": "/repos/azuracast-bsd/build/qualification/m11-pg-application/resume-layout.sh",
+  "sha256": "bb717cbc752d8b499eea4dd7d478a3e9c8e420a691ca6353f92160d90018791c",
+  "checks": {
+    "syntax": {
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "help": {
+      "exit_status": 0,
+      "stdout": "Administrator-only reviewed plugins layout repair and installed test resume.\n",
+      "stderr": ""
+    },
+    "unprivileged_denied": {
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "Administrator execution is required.\n"
+    }
+  },
+  "installed_inventory_sha256": "9160a705fb09780d56620926e35ef8493fce5bcad64b36c1e692e08a20a000ea",
+  "operation": "Restore missing empty source plugins/.gitkeep in the dedicated qualification input only; rerun unchanged PHP assertions against a fresh private cluster using existing installed packages and fixture identity.",
+  "no_package_installation": true,
+  "previous_evidence_preserved": true,
+  "target_resume_executed": false
+}

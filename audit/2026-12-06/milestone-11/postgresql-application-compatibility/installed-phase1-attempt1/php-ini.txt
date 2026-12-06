@@ -1,0 +1,29 @@
+Configuration File (php.ini) Path: "/usr/local/etc"
+Loaded Configuration File:         (none)
+Scan for additional .ini files in: "/usr/local/etc/php"
+Additional .ini files parsed:      /usr/local/etc/php/ext-18-session.ini,
+/usr/local/etc/php/ext-20-ctype.ini,
+/usr/local/etc/php/ext-20-curl.ini,
+/usr/local/etc/php/ext-20-dom.ini,
+/usr/local/etc/php/ext-20-ffi.ini,
+/usr/local/etc/php/ext-20-fileinfo.ini,
+/usr/local/etc/php/ext-20-filter.ini,
+/usr/local/etc/php/ext-20-gd.ini,
+/usr/local/etc/php/ext-20-gmp.ini,
+/usr/local/etc/php/ext-20-iconv.ini,
+/usr/local/etc/php/ext-20-intl.ini,
+/usr/local/etc/php/ext-20-maxminddb.ini,
+/usr/local/etc/php/ext-20-mbstring.ini,
+/usr/local/etc/php/ext-20-pdo.ini,
+/usr/local/etc/php/ext-20-simplexml.ini,
+/usr/local/etc/php/ext-20-sockets.ini,
+/usr/local/etc/php/ext-20-sodium.ini,
+/usr/local/etc/php/ext-20-tokenizer.ini,
+/usr/local/etc/php/ext-20-xml.ini,
+/usr/local/etc/php/ext-20-xmlwriter.ini,
+/usr/local/etc/php/ext-20-zip.ini,
+/usr/local/etc/php/ext-20-zlib.ini,
+/usr/local/etc/php/ext-30-pdo_pgsql.ini,
+/usr/local/etc/php/ext-30-redis.ini,
+/usr/local/etc/php/ext-30-xmlreader.ini
+
