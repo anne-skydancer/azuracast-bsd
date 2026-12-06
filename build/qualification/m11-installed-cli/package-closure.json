@@ -1,0 +1,1740 @@
+{
+  "scope": "Offline administrator dependency prerequisite only, not a main application package or completed CLI installer.",
+  "frozen_source_directory": "/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11deps/.real_1796507211/All",
+  "target_repository": "/packages/m11/All",
+  "package_count_total": 66,
+  "runtime_plus_pkg_count": 26,
+  "total_archive_bytes": 36136476,
+  "total_installed_flatsize_bytes": 151873387,
+  "roots": [
+    "pkg",
+    "icecast-azuracast",
+    "sftpgo",
+    "zstd"
+  ],
+  "packages": [
+    {
+      "name": "pkg",
+      "version": "2.9.4",
+      "origin": "ports-mgmt/pkg",
+      "filename": "pkg-2.9.4.pkg",
+      "sha256": "f90cb66a1a6b6130b37425d351274da53a45944228402238837f770f874fcf6d",
+      "size": 6362406,
+      "manifest": {
+        "name": "pkg",
+        "origin": "ports-mgmt/pkg",
+        "version": "2.9.4",
+        "comment": "Package manager",
+        "maintainer": "pkg@FreeBSD.org",
+        "www": "https://github.com/freebsd/pkg",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 25012726,
+        "licenselogic": "single",
+        "licenses": [
+          "BSD2CLAUSE"
+        ],
+        "desc": "Package management tool",
+        "categories": [
+          "ports-mgmt"
+        ],
+        "shlibs_required": [
+          "libarchive.so.7",
+          "libc.so.7",
+          "libcrypto.so.35",
+          "libelf.so.2",
+          "libjail.so.1",
+          "libm.so.5",
+          "libssl.so.35",
+          "libthr.so.3",
+          "libutil.so.10"
+        ],
+        "shlibs_provided": [
+          "libpkg.so.4"
+        ],
+        "options": {
+          "DOCS": "on"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:26:05+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi"
+        },
+        "lua_scripts": {
+          "post-install": [
+            "-- args: etc/pkg.conf.sample\n  args = {}\n  for arg in string.gmatch(\"etc/pkg.conf.sample\", \"%S+\") do\n    table.insert(args, arg)\n  end\n  sample_file = pkg.prefixed_path(args[1])\n  if args[2] == nil then\n    target_file = string.gsub(sample_file,'%.sample$', \"\")\n  else\n    target_file = pkg.prefixed_path(args[2])\n  end\n  if not pkg.stat(target_file) then\n    pkg.copy(sample_file, target_file)\n    if pkg_metalog ~= nil and pkg.metalog_copy ~= nil then\n      pkg.metalog_copy(sample_file, target_file)\n    end\n  end"
+          ],
+          "pre-deinstall": [
+            "-- args: etc/pkg.conf.sample\n  args = {}\n  for arg in string.gmatch(\"etc/pkg.conf.sample\", \"%S+\") do\n    table.insert(args, arg)\n  end\n  sample_file = pkg.prefixed_path(args[1])\n  if args[2] == nil then\n    target_file = string.gsub(sample_file,'%.sample$', \"\")\n  else\n    target_file = pkg.prefixed_path(args[2])\n  end\n  if pkg.filecmp(sample_file, target_file) == 0 then\n    os.remove(target_file)\n  else\n    if not pkg.pkg_upgrade then\n      pkg.print_msg(\"You may need to manually remove \" .. target_file .. \" if it is no longer needed.\")\n    end\n  end"
+          ]
+        }
+      }
+    },
+    {
+      "name": "brotli",
+      "version": "1.2.1_2,1",
+      "origin": "archivers/brotli",
+      "filename": "brotli-1.2.1_2,1.pkg",
+      "sha256": "ba8868e73f8003d775cabc8dea5befc67b2c525892d9b35abbb8c83ceb5a1a99",
+      "size": 397126,
+      "manifest": {
+        "name": "brotli",
+        "origin": "archivers/brotli",
+        "version": "1.2.1_2,1",
+        "comment": "Generic-purpose lossless compression algorithm",
+        "maintainer": "osa@FreeBSD.org",
+        "www": "https://github.com/google/brotli",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 972605,
+        "licenselogic": "single",
+        "licenses": [
+          "MIT"
+        ],
+        "desc": "Brotli is a generic-purpose lossless compression algorithm that compresses data\nusing a combination of a modern variant of the LZ77 algorithm, Huffman coding\nand 2nd order context modeling, with a compression ratio comparable to the best\ncurrently available general-purpose compression methods. It is similar in speed\nwith deflate but offers more dense compression.\n\nThe specification of the Brotli Compressed Data Format is defined in RFC 7932.",
+        "categories": [
+          "archivers",
+          "devel"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libm.so.5"
+        ],
+        "shlibs_provided": [
+          "libbrotlicommon.so.1",
+          "libbrotlidec.so.1",
+          "libbrotlienc.so.1"
+        ],
+        "options": {
+          "STATIC": "off"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:45:24+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:google:brotli:1.2.1:*:*:*:*:freebsd15:x64:2",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi"
+        }
+      }
+    },
+    {
+      "name": "indexinfo",
+      "version": "0.3.1_1",
+      "origin": "print/indexinfo",
+      "filename": "indexinfo-0.3.1_1.pkg",
+      "sha256": "7684938c5416fc86df717c7b0275c4cba5d7512eefd02b4e0508d1384c42f015",
+      "size": 6243,
+      "manifest": {
+        "name": "indexinfo",
+        "origin": "print/indexinfo",
+        "version": "0.3.1_1",
+        "comment": "Utility to regenerate the GNU info page index",
+        "maintainer": "bapt@FreeBSD.org",
+        "www": "https://codeberg.org/bapt/indexinfo",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 12144,
+        "licenselogic": "single",
+        "licenses": [
+          "BSD2CLAUSE"
+        ],
+        "desc": "Small utility designed to regenerate the GNU info page indexes",
+        "categories": [
+          "ports-mgmt",
+          "print"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libz.so.6"
+        ],
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:26:27+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {}
+    },
+    {
+      "name": "libunistring",
+      "version": "1.5",
+      "origin": "devel/libunistring",
+      "filename": "libunistring-1.5.pkg",
+      "sha256": "0102d6267adf05e727a8c16c4bd9d8e3810f84cfdf3101ea85926e73ceb920c6",
+      "size": 770432,
+      "manifest": {
+        "name": "libunistring",
+        "origin": "devel/libunistring",
+        "version": "1.5",
+        "comment": "Unicode string library",
+        "maintainer": "takefu@airport.fm",
+        "www": "https://www.gnu.org/software/libunistring/",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 3450150,
+        "licenselogic": "and",
+        "licenses": [
+          "GFDL",
+          "GPLv2",
+          "LGPL3+"
+        ],
+        "desc": "GNU LIBUNISTRING - Unicode string library\n\nThis library provides functions for manipulating Unicode strings and\nfor manipulating C strings according to the Unicode standard.",
+        "deps": {
+          "indexinfo": {
+            "origin": "print/indexinfo",
+            "version": "0.3.1_1"
+          }
+        },
+        "categories": [
+          "devel"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libthr.so.3"
+        ],
+        "shlibs_provided": [
+          "libunistring.so.5"
+        ],
+        "options": {
+          "DOCS": "on"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:27:37+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:gnu:libunistring:1.5:*:*:*:*:freebsd15:x64:*",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi\n  case \"/usr/local/share/info/libunistring.info\" in\n  /*) file=\"/usr/local/share/info/libunistring.info\" ;;\n   *) file=\"/usr/local//usr/local/share/info/libunistring.info\" ;;\n  esac\n  indexinfo ${PKG_ROOTDIR}${file%25/*}",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi\n  case \"/usr/local/share/info/libunistring.info\" in\n  /*) file=\"/usr/local/share/info/libunistring.info\" ;;\n   *) file=\"/usr/local//usr/local/share/info/libunistring.info\" ;;\n  esac\n  indexinfo ${PKG_ROOTDIR}${file%25/*}"
+        }
+      }
+    },
+    {
+      "name": "libidn2",
+      "version": "2.3.8",
+      "origin": "dns/libidn2",
+      "filename": "libidn2-2.3.8.pkg",
+      "sha256": "8f19ffaa1c2b20faa4180dd6c943326a6df7ad79969d2999cbde683d5eab3867",
+      "size": 165559,
+      "manifest": {
+        "name": "libidn2",
+        "origin": "dns/libidn2",
+        "version": "2.3.8",
+        "comment": "Implementation of IDNA2008 internationalized domain names",
+        "maintainer": "sunpoet@FreeBSD.org",
+        "www": "https://www.gnu.org/software/libidn/#libidn2",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 647109,
+        "licenselogic": "single",
+        "licenses": [
+          "GPLv3"
+        ],
+        "desc": "Libidn2 is an implementation of IDNA2008 internationalized domain names.",
+        "deps": {
+          "indexinfo": {
+            "origin": "print/indexinfo",
+            "version": "0.3.1_1"
+          },
+          "libunistring": {
+            "origin": "devel/libunistring",
+            "version": "1.5"
+          }
+        },
+        "categories": [
+          "dns"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libunistring.so.5"
+        ],
+        "shlibs_provided": [
+          "libidn2.so.0"
+        ],
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:33:02+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:gnu:libidn2:2.3.8:*:*:*:*:freebsd15:x64:*",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi\n  case \"/usr/local/share/info/libidn2.info\" in\n  /*) file=\"/usr/local/share/info/libidn2.info\" ;;\n   *) file=\"/usr/local//usr/local/share/info/libidn2.info\" ;;\n  esac\n  indexinfo ${PKG_ROOTDIR}${file%25/*}",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi\n  case \"/usr/local/share/info/libidn2.info\" in\n  /*) file=\"/usr/local/share/info/libidn2.info\" ;;\n   *) file=\"/usr/local//usr/local/share/info/libidn2.info\" ;;\n  esac\n  indexinfo ${PKG_ROOTDIR}${file%25/*}"
+        }
+      }
+    },
+    {
+      "name": "libnghttp2",
+      "version": "1.71.0_1",
+      "origin": "www/libnghttp2",
+      "filename": "libnghttp2-1.71.0_1.pkg",
+      "sha256": "53bc2b3db74a49d6b08d55c97fad74124b18e3a1f46829cb652d0c6631a548e5",
+      "size": 144104,
+      "manifest": {
+        "name": "libnghttp2",
+        "origin": "www/libnghttp2",
+        "version": "1.71.0_1",
+        "comment": "HTTP/2 C Library",
+        "maintainer": "sunpoet@FreeBSD.org",
+        "www": "https://nghttp2.org/",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 773591,
+        "licenselogic": "single",
+        "licenses": [
+          "MIT"
+        ],
+        "desc": "nghttp2 is an implementation of HTTP/2 and its header compression algorithm\nHPACK in C.",
+        "categories": [
+          "net",
+          "www"
+        ],
+        "shlibs_required": [
+          "libc.so.7"
+        ],
+        "shlibs_provided": [
+          "libnghttp2.so.14"
+        ],
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:31:45+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:nghttp2:nghttp2:1.71.0:*:*:*:*:freebsd15:x64:1",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi"
+        }
+      }
+    },
+    {
+      "name": "libpsl",
+      "version": "0.23.3",
+      "origin": "dns/libpsl",
+      "filename": "libpsl-0.23.3.pkg",
+      "sha256": "b431aa202895b162dd8bcdacdc3052519e6d89bb88df235fb25b4379c56a41fe",
+      "size": 69267,
+      "manifest": {
+        "name": "libpsl",
+        "origin": "dns/libpsl",
+        "version": "0.23.3",
+        "comment": "C library to handle the Public Suffix List",
+        "maintainer": "sunpoet@FreeBSD.org",
+        "www": "https://github.com/rockdaboot/libpsl",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 172266,
+        "licenselogic": "single",
+        "licenses": [
+          "MIT"
+        ],
+        "desc": "A \"public suffix\" is a domain name under which Internet users can directly\nregister own names.\n\nBrowsers and other web clients can use it to\n- avoid privacy-leaking \"supercookies\"\n- avoid privacy-leaking \"super domain\" certificates [1]\n- domain highlighting parts of the domain in a user interface\n- sorting domain lists by site\n\nLibpsl...\n- has built-in PSL data for fast access\n- allows to load PSL data from files\n- checks if a given domain is a \"public suffix\"\n- provides immediate cookie domain verification\n- finds the longest public part of a given domain\n- finds the shortest private part of a given domain\n- works with international domains (UTF-8 and IDNA2008 Punycode)\n- is thread-safe\n- handles IDNA2008 UTS#46 (libicu is used by psl2c if installed)\n\n[1] http://lists.gnu.org/archive/html/bug-wget/2014-03/msg00093.html",
+        "deps": {
+          "libidn2": {
+            "origin": "dns/libidn2",
+            "version": "2.3.8"
+          },
+          "libunistring": {
+            "origin": "devel/libunistring",
+            "version": "1.5"
+          }
+        },
+        "categories": [
+          "dns"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libidn2.so.0",
+          "libunistring.so.5"
+        ],
+        "shlibs_provided": [
+          "libpsl.so.5"
+        ],
+        "options": {
+          "ICU": "off",
+          "IDN": "off",
+          "IDN2": "on"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:33:48+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi"
+        }
+      }
+    },
+    {
+      "name": "libssh2",
+      "version": "1.11.1_2,3",
+      "origin": "security/libssh2",
+      "filename": "libssh2-1.11.1_2,3.pkg",
+      "sha256": "33ec89fac1ff9a006bd9c35eae5158958dad5f50354c179719cb8d6587da46ed",
+      "size": 256434,
+      "manifest": {
+        "name": "libssh2",
+        "origin": "security/libssh2",
+        "version": "1.11.1_2,3",
+        "comment": "Library implementing the SSH2 protocol",
+        "maintainer": "sbz@FreeBSD.org",
+        "www": "https://www.libssh2.org/",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 487498,
+        "licenselogic": "single",
+        "licenses": [
+          "BSD3CLAUSE"
+        ],
+        "desc": "libssh2 is a client-side C library implementing the SSH2 protocol. It supports\nregular terminal, SCP and SFTP sessions; port forwarding; password, key-based\nand keyboard-interactive authentication.",
+        "categories": [
+          "devel",
+          "security"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libcrypto.so.35",
+          "libz.so.6"
+        ],
+        "shlibs_provided": [
+          "libssh2.so.1"
+        ],
+        "options": {
+          "GCRYPT": "off",
+          "OPENSSL": "on",
+          "STATIC": "off",
+          "TRACE": "off"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:45:24+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:libssh2:libssh2:1.11.1:*:*:*:*:freebsd15:x64:2",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi"
+        }
+      }
+    },
+    {
+      "name": "liblz4",
+      "version": "1.11.1_1,1",
+      "origin": "archivers/liblz4",
+      "filename": "liblz4-1.11.1_1,1.pkg",
+      "sha256": "ffe95fb2c1c23fb31cf96056dad66ddd285bab02a028be477a0da2ba7ef652ef",
+      "size": 202346,
+      "manifest": {
+        "name": "liblz4",
+        "origin": "archivers/liblz4",
+        "version": "1.11.1_1,1",
+        "comment": "LZ4 compression library, lossless and very fast",
+        "maintainer": "sunpoet@FreeBSD.org",
+        "www": "https://lz4.org/",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 828158,
+        "licenselogic": "and",
+        "licenses": [
+          "BSD2CLAUSE",
+          "GPLv2"
+        ],
+        "desc": "LZ4 is lossless compression algorithm, providing compression speed > 500 MB/s\nper core, scalable with multi-cores CPU. It features an extremely fast decoder,\nwith speed in multiple GB/s per core, typically reaching RAM speed limits on\nmulti-core systems.\n\nSpeed can be tuned dynamically, selecting an \"acceleration\" factor which trades\ncompression ratio for faster speed. On the other end, a high compression\nderivative, LZ4_HC, is also provided, trading CPU time for improved compression\nratio. All versions feature the same decompression speed.\n\nLZ4 is also compatible with dictionary compression, both at API and CLI levels.\nIt can ingest any input file as dictionary, though only the final 64KB are used.\nThis capability can be combined with the Zstandard Dictionary Builder, in order\nto drastically improve compression performance on small files.",
+        "categories": [
+          "archivers"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libthr.so.3"
+        ],
+        "shlibs_provided": [
+          "liblz4.so.1"
+        ],
+        "options": {
+          "TEST": "off"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:31:40+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:lz4_project:lz4:1.11.1:*:*:*:*:freebsd15:x64:1",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi"
+        }
+      }
+    },
+    {
+      "name": "zstd",
+      "version": "1.6.0",
+      "origin": "archivers/zstd",
+      "filename": "zstd-1.6.0.pkg",
+      "sha256": "01d3d2d25af6b3b4aa2f032d7a4925c29eab635e767b496946c21311faf9db88",
+      "size": 500202,
+      "manifest": {
+        "name": "zstd",
+        "origin": "archivers/zstd",
+        "version": "1.6.0",
+        "comment": "Fast real-time compression algorithm",
+        "maintainer": "sunpoet@FreeBSD.org",
+        "www": "https://meta.github.io/zstd/",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 2889525,
+        "licenselogic": "or",
+        "licenses": [
+          "BSD3CLAUSE",
+          "GPLv2"
+        ],
+        "desc": "Zstandard, or zstd as short version, is a fast compression algorithm, providing\nhigh compression ratios. It also offers a special mode for small data, called\ndictionary compression. The reference library offers a very wide range of speed\n/ compression trade-off, and is backed by an extremely fast decoder. Zstandard\nlibrary is provided as open source software using a BSD license. Its format is\nstable and published as IETF RFC 8878.",
+        "deps": {
+          "liblz4": {
+            "origin": "archivers/liblz4",
+            "version": "1.11.1_1,1"
+          }
+        },
+        "categories": [
+          "archivers"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "liblz4.so.1",
+          "liblzma.so.5",
+          "libthr.so.3",
+          "libz.so.6"
+        ],
+        "shlibs_provided": [
+          "libzstd.so.1"
+        ],
+        "options": {
+          "LEGACY": "off",
+          "LZ4": "on",
+          "OPTIMIZED_CFLAGS": "on"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:31:53+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:facebook:zstandard:1.6.0:*:*:*:*:freebsd15:x64:*",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi"
+        }
+      }
+    },
+    {
+      "name": "curl",
+      "version": "8.23.0_1",
+      "origin": "ftp/curl",
+      "filename": "curl-8.23.0_1.pkg",
+      "sha256": "667c23ef9c650313647de092bee6cad2e7327fef69ffb8d40e8d1fa9a74b9840",
+      "size": 1963011,
+      "manifest": {
+        "name": "curl",
+        "origin": "ftp/curl",
+        "version": "8.23.0_1",
+        "comment": "Command line tool and library for transferring data with URLs",
+        "maintainer": "sunpoet@FreeBSD.org",
+        "www": "https://curl.se/",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 5954951,
+        "licenselogic": "single",
+        "licenses": [
+          "MIT"
+        ],
+        "desc": "curl is used in command lines or scripts to transfer data. It is also used in\ncars, television sets, routers, printers, audio equipment, mobile phones,\ntablets, settop boxes, media players and is the internet transfer backbone for\nthousands of software applications affecting billions of humans daily.\n\nIt supports DICT, FILE, FTP, FTPS, Gopher, HTTP, HTTPS, IMAP, IMAPS, LDAP,\nLDAPS, POP3, POP3S, RTMP, RTSP, SCP, SFTP, SMB, SMBS, SMTP, SMTPS, Telnet and\nTFTP. curl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP\nform based upload, proxies, HTTP/2, cookies, user+password authentication\n(Basic, Plain, Digest, CRAM-MD5, NTLM, Negotiate and Kerberos), file transfer\nresume, proxy tunneling and more.",
+        "deps": {
+          "brotli": {
+            "origin": "archivers/brotli",
+            "version": "1.2.1_2,1"
+          },
+          "libidn2": {
+            "origin": "dns/libidn2",
+            "version": "2.3.8"
+          },
+          "libnghttp2": {
+            "origin": "www/libnghttp2",
+            "version": "1.71.0_1"
+          },
+          "libpsl": {
+            "origin": "dns/libpsl",
+            "version": "0.23.3"
+          },
+          "libssh2": {
+            "origin": "security/libssh2",
+            "version": "1.11.1_2,3"
+          },
+          "zstd": {
+            "origin": "archivers/zstd",
+            "version": "1.6.0"
+          }
+        },
+        "categories": [
+          "ftp",
+          "net",
+          "www"
+        ],
+        "shlibs_required": [
+          "libbrotlicommon.so.1",
+          "libbrotlidec.so.1",
+          "libc.so.7",
+          "libcrypto.so.35",
+          "libgssapi_krb5.so.122",
+          "libidn2.so.0",
+          "libkrb5.so.122",
+          "libnghttp2.so.14",
+          "libpsl.so.5",
+          "libssh2.so.1",
+          "libssl.so.35",
+          "libthr.so.3",
+          "libz.so.6",
+          "libzstd.so.1"
+        ],
+        "shlibs_provided": [
+          "libcurl.so.4"
+        ],
+        "options": {
+          "ALTSVC": "on",
+          "BROTLI": "on",
+          "CARES": "off",
+          "COOKIES": "on",
+          "DEBUG": "off",
+          "DICT": "on",
+          "DOCS": "on",
+          "EXAMPLES": "on",
+          "FTP": "on",
+          "GNUTLS": "off",
+          "GOPHER": "on",
+          "GSSAPI_BASE": "on",
+          "GSSAPI_MIT": "off",
+          "GSSAPI_NONE": "off",
+          "HTTP": "on",
+          "HTTP2": "on",
+          "IDN": "on",
+          "IMAP": "on",
+          "IPFS": "on",
+          "IPV6": "on",
+          "LDAP": "off",
+          "LDAPS": "off",
+          "LIBSSH": "off",
+          "LIBSSH2": "on",
+          "LIBUV": "off",
+          "MQTT": "on",
+          "NTLM": "on",
+          "OPENSSL": "on",
+          "POP3": "on",
+          "PROXY": "on",
+          "PSL": "on",
+          "RTSP": "on",
+          "SMTP": "on",
+          "STATIC": "on",
+          "TELNET": "on",
+          "TFTP": "on",
+          "THREADED_RESOLVER": "on",
+          "WEBSOCKET": "on",
+          "WOLFSSL": "off",
+          "ZSTD": "on"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:45:32+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:haxx:curl:8.23.0:*:*:*:*:freebsd15:x64:1",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi"
+        }
+      }
+    },
+    {
+      "name": "gettext-runtime",
+      "version": "1.0_2",
+      "origin": "devel/gettext-runtime",
+      "filename": "gettext-runtime-1.0_2.pkg",
+      "sha256": "e3b69b3622d13030fa4177e650560f70ae02c07dbfc1968290452d0592620d25",
+      "size": 308381,
+      "manifest": {
+        "name": "gettext-runtime",
+        "origin": "devel/gettext-runtime",
+        "version": "1.0_2",
+        "comment": "GNU gettext runtime libraries and programs",
+        "maintainer": "tijl@FreeBSD.org",
+        "www": "https://www.gnu.org/software/gettext/",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 2056261,
+        "licenselogic": "and",
+        "licenses": [
+          "GPLv3+",
+          "LGPL21+"
+        ],
+        "desc": "GNU gettext is a framework of libraries and tools for internationalisation\nand localisation of software.\n\nThis package contains the runtime libraries and programs.",
+        "deps": {
+          "indexinfo": {
+            "origin": "print/indexinfo",
+            "version": "0.3.1_1"
+          }
+        },
+        "categories": [
+          "devel"
+        ],
+        "shlibs_required": [
+          "libc++.so.1",
+          "libc.so.7",
+          "libcxxrt.so.1",
+          "libgcc_s.so.1",
+          "libm.so.5",
+          "libthr.so.3"
+        ],
+        "shlibs_provided": [
+          "libasprintf.so.0",
+          "libintl.so.8"
+        ],
+        "options": {
+          "DOCS": "on"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:26:27+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:gnu:gettext:1.0:*:*:*:*:freebsd15:x64:2",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi\n  case \"/usr/local/share/info/autosprintf.info\" in\n  /*) file=\"/usr/local/share/info/autosprintf.info\" ;;\n   *) file=\"/usr/local//usr/local/share/info/autosprintf.info\" ;;\n  esac\n  indexinfo ${PKG_ROOTDIR}${file%25/*}",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi\n  case \"/usr/local/share/info/autosprintf.info\" in\n  /*) file=\"/usr/local/share/info/autosprintf.info\" ;;\n   *) file=\"/usr/local//usr/local/share/info/autosprintf.info\" ;;\n  esac\n  indexinfo ${PKG_ROOTDIR}${file%25/*}"
+        }
+      }
+    },
+    {
+      "name": "rhash",
+      "version": "1.4.6_1",
+      "origin": "security/rhash",
+      "filename": "rhash-1.4.6_1.pkg",
+      "sha256": "252ab917a6603ea3a861456661929c05b262d7d5faf1de323a6e2c86c61a06f9",
+      "size": 246742,
+      "manifest": {
+        "name": "rhash",
+        "origin": "security/rhash",
+        "version": "1.4.6_1",
+        "comment": "Utility and library for computing and checking of file hashes",
+        "maintainer": "danfe@FreeBSD.org",
+        "www": "https://rhash.sourceforge.io/",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 804002,
+        "licenselogic": "single",
+        "licenses": [
+          "BSD0CLAUSE"
+        ],
+        "desc": "RHash is a console utility and library for computing and verifying hash sums\nof files.  It supports CRC32, MD4, MD5, SHA1, SHA256, SHA512, SHA3, Tiger,\nTTH, Torrent BTIH, AICH, ED2K, GOST R 34.11-94, RIPEMD-160, HAS-160, EDON-R\n256/512, Whirlpool, and Snefru-128/256 hash sums.  Its features are:\n\n  * Can calculate Magnet links\n  * Output in a predefined (SFV, BSD-like) or a user-defined format\n  * Ability to process directories recursively\n  * Updating existing hash-files (adding hash sums of files missing in a\n    hash-file)\n  * Portable, written in pure C, small in size, open source (MIT license)\n\nPerl wrapper is available as `security/p5-Crypt-RHash' port.",
+        "deps": {
+          "gettext-runtime": {
+            "origin": "devel/gettext-runtime",
+            "version": "1.0_2"
+          }
+        },
+        "categories": [
+          "security"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libintl.so.8"
+        ],
+        "shlibs_provided": [
+          "librhash.so.1"
+        ],
+        "options": {
+          "DOCS": "on",
+          "NLS": "on"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:32:25+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:rhash_project:rhash:1.4.6:*:*:*:*:freebsd15:x64:1",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi"
+        },
+        "lua_scripts": {
+          "post-install": [
+            "-- args: etc/rhashrc.sample\n  args = {}\n  for arg in string.gmatch(\"etc/rhashrc.sample\", \"%S+\") do\n    table.insert(args, arg)\n  end\n  sample_file = pkg.prefixed_path(args[1])\n  if args[2] == nil then\n    target_file = string.gsub(sample_file,'%.sample$', \"\")\n  else\n    target_file = pkg.prefixed_path(args[2])\n  end\n  if not pkg.stat(target_file) then\n    pkg.copy(sample_file, target_file)\n    if pkg_metalog ~= nil and pkg.metalog_copy ~= nil then\n      pkg.metalog_copy(sample_file, target_file)\n    end\n  end"
+          ],
+          "pre-deinstall": [
+            "-- args: etc/rhashrc.sample\n  args = {}\n  for arg in string.gmatch(\"etc/rhashrc.sample\", \"%S+\") do\n    table.insert(args, arg)\n  end\n  sample_file = pkg.prefixed_path(args[1])\n  if args[2] == nil then\n    target_file = string.gsub(sample_file,'%.sample$', \"\")\n  else\n    target_file = pkg.prefixed_path(args[2])\n  end\n  if pkg.filecmp(sample_file, target_file) == 0 then\n    os.remove(target_file)\n  else\n    if not pkg.pkg_upgrade then\n      pkg.print_msg(\"You may need to manually remove \" .. target_file .. \" if it is no longer needed.\")\n    end\n  end"
+          ]
+        }
+      }
+    },
+    {
+      "name": "libigloo",
+      "version": "0.9.5",
+      "origin": "devel/libigloo",
+      "filename": "libigloo-0.9.5.pkg",
+      "sha256": "f6992b2306bbac06b28d8edb07fc836c0d1ef95725882a27b51bc0950f163885",
+      "size": 57573,
+      "manifest": {
+        "name": "libigloo",
+        "origin": "devel/libigloo",
+        "version": "0.9.5",
+        "comment": "Generic C framework developed and used by the Icecast project",
+        "maintainer": "ports@FreeBSD.org",
+        "www": "https://gitlab.xiph.org/xiph/icecast-libigloo",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 197852,
+        "licenselogic": "single",
+        "licenses": [
+          "GPLv2"
+        ],
+        "desc": "Abstracts memory allocation, provides high level types (including support\nto define such types), and provides a library for common programming problems.",
+        "deps": {
+          "rhash": {
+            "origin": "security/rhash",
+            "version": "1.4.6_1"
+          }
+        },
+        "categories": [
+          "devel"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libm.so.5",
+          "librhash.so.1",
+          "libthr.so.3"
+        ],
+        "shlibs_provided": [
+          "libigloo.so.0"
+        ],
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:35:31+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        },
+        "messages": [
+          {
+            "message": "===>   NOTICE:\n\nThe libigloo port currently does not have a maintainer. As a result, it is\nmore likely to have unresolved issues, not be up-to-date, or even be removed in\nthe future. To volunteer to maintain this port, please create an issue at:\n\nhttps://bugs.freebsd.org/bugzilla\n\nMore information about port maintainership is available at:\n\nhttps://docs.freebsd.org/en/articles/contributing/#ports-contributing"
+          }
+        ]
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi"
+        }
+      }
+    },
+    {
+      "name": "libogg",
+      "version": "1.3.6,4",
+      "origin": "audio/libogg",
+      "filename": "libogg-1.3.6,4.pkg",
+      "sha256": "2710d5e0ededa1df1823e04f53aaba947fab31d8fb196f5d2e7364d3bcf89a7e",
+      "size": 203380,
+      "manifest": {
+        "name": "libogg",
+        "origin": "audio/libogg",
+        "version": "1.3.6,4",
+        "comment": "Ogg bitstream library",
+        "maintainer": "naddy@FreeBSD.org",
+        "www": "https://www.xiph.org/ogg/",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 476557,
+        "licenselogic": "single",
+        "licenses": [
+          "BSD3CLAUSE"
+        ],
+        "desc": "Ogg is a multimedia container format and the native file and stream\nformat for the Xiph.org multimedia codecs.  It encapsulates raw\ncompressed data and allows the interleaving of audio and video data\ninside a single convenient format.  Ogg is a stream oriented container\nand provides packet framing, error detection, and periodic timestamps\nfor seeking.",
+        "categories": [
+          "audio"
+        ],
+        "shlibs_required": [
+          "libc.so.7"
+        ],
+        "shlibs_provided": [
+          "libogg.so.0"
+        ],
+        "options": {
+          "DOCS": "on"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:32:17+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi"
+        }
+      }
+    },
+    {
+      "name": "libtheora",
+      "version": "1.2.0_1",
+      "origin": "multimedia/libtheora",
+      "filename": "libtheora-1.2.0_1.pkg",
+      "sha256": "c75d88a5b32b0c2ee42873fe439963b17676b6ca00484eef38d98f3850e7b998",
+      "size": 202973,
+      "manifest": {
+        "name": "libtheora",
+        "origin": "multimedia/libtheora",
+        "version": "1.2.0_1",
+        "comment": "Theora video codec for the Ogg multimedia streaming system",
+        "maintainer": "multimedia@FreeBSD.org",
+        "www": "https://www.theora.org/",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 1476642,
+        "licenselogic": "single",
+        "licenses": [
+          "BSD3CLAUSE"
+        ],
+        "desc": "Theora is Xiph.Org's video codec, intended for use within the Ogg\nproject's Ogg multimedia streaming system. Theora is derived\ndirectly from On2's VP3 codec.\n\nThis is alpha testing software; the API will probably change.",
+        "deps": {
+          "libogg": {
+            "origin": "audio/libogg",
+            "version": "1.3.6,4"
+          }
+        },
+        "categories": [
+          "multimedia"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libogg.so.0"
+        ],
+        "shlibs_provided": [
+          "libtheora.so.1",
+          "libtheoradec.so.2",
+          "libtheoraenc.so.2"
+        ],
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:35:19+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi"
+        }
+      }
+    },
+    {
+      "name": "libvorbis",
+      "version": "1.3.7_3,3",
+      "origin": "audio/libvorbis",
+      "filename": "libvorbis-1.3.7_3,3.pkg",
+      "sha256": "14186fbf9c1d5eded7af9b85e4dedb2c3cad31a8b6692cddcfc27ee3c73fc28b",
+      "size": 406052,
+      "manifest": {
+        "name": "libvorbis",
+        "origin": "audio/libvorbis",
+        "version": "1.3.7_3,3",
+        "comment": "Audio compression codec library",
+        "maintainer": "naddy@FreeBSD.org",
+        "www": "https://xiph.org/vorbis/",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 2644027,
+        "licenselogic": "single",
+        "licenses": [
+          "BSD3CLAUSE"
+        ],
+        "desc": "Vorbis is a general purpose audio and music encoding format\ncontemporary to MPEG-4's AAC and TwinVQ, the next generation beyond\nMPEG audio layer 3.  Unlike the MPEG sponsored formats (and other\nproprietary formats such as RealAudio G2 and Windows' flavor of the\nmonth), the Vorbis CODEC specification belongs to the public domain.\nAll the technical details are published and documented, and any\nsoftware entity may make full use of the format without royalty or\npatent concerns.\n\nThis package contains:\n\n- libvorbis, a BSD-license software implementation of the Vorbis\n  specification by the Xiphophorus company.\n\n- libvorbisfile, a BSD-license convenience library built on Vorbis\n  designed to simplify common uses.\n\n- libvorbisenc, a BSD-license library that provides a simple,\n  programmatic encoding setup interface.",
+        "deps": {
+          "libogg": {
+            "origin": "audio/libogg",
+            "version": "1.3.6,4"
+          }
+        },
+        "categories": [
+          "audio"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libm.so.5",
+          "libogg.so.0"
+        ],
+        "shlibs_provided": [
+          "libvorbis.so.0",
+          "libvorbisenc.so.2",
+          "libvorbisfile.so.3"
+        ],
+        "options": {
+          "DOCS": "on"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:32:53+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:xiph.org:libvorbis:1.3.7:*:*:*:*:freebsd15:x64:3",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi"
+        }
+      }
+    },
+    {
+      "name": "readline",
+      "version": "8.3.6_1",
+      "origin": "devel/readline",
+      "filename": "readline-8.3.6_1.pkg",
+      "sha256": "b73d778d6c9e465c906ae71649ef8521d5a977b279bdef5e6c4ad51970e880fe",
+      "size": 489535,
+      "manifest": {
+        "name": "readline",
+        "origin": "devel/readline",
+        "version": "8.3.6_1",
+        "comment": "Library for editing command lines as they are typed",
+        "maintainer": "sunpoet@FreeBSD.org",
+        "www": "https://tiswww.case.edu/php/chet/readline/rltop.html",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 3240433,
+        "licenselogic": "single",
+        "licenses": [
+          "GPLv3"
+        ],
+        "desc": "The GNU Readline library provides a set of functions for use by applications\nthat allow users to edit command lines as they are typed in. Both Emacs and vi\nediting modes are available. The Readline library includes additional functions\nto maintain a list of previously-entered command lines, to recall and perhaps\nreedit those lines, and perform csh-like history expansion on previous commands.",
+        "deps": {
+          "indexinfo": {
+            "origin": "print/indexinfo",
+            "version": "0.3.1_1"
+          }
+        },
+        "categories": [
+          "devel"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libtinfow.so.9"
+        ],
+        "shlibs_provided": [
+          "libhistory.so.8",
+          "libreadline.so.8"
+        ],
+        "options": {
+          "BRACKETEDPASTE": "on",
+          "DOCS": "on"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:26:57+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:gnu:readline:8.3:6:*:*:*:freebsd15:x64:1",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi\n  case \"/usr/local/share/info/history.info\" in\n  /*) file=\"/usr/local/share/info/history.info\" ;;\n   *) file=\"/usr/local//usr/local/share/info/history.info\" ;;\n  esac\n  indexinfo ${PKG_ROOTDIR}${file%25/*}\n  case \"/usr/local/share/info/readline.info\" in\n  /*) file=\"/usr/local/share/info/readline.info\" ;;\n   *) file=\"/usr/local//usr/local/share/info/readline.info\" ;;\n  esac\n  indexinfo ${PKG_ROOTDIR}${file%25/*}\n  case \"/usr/local/share/info/rluserman.info\" in\n  /*) file=\"/usr/local/share/info/rluserman.info\" ;;\n   *) file=\"/usr/local//usr/local/share/info/rluserman.info\" ;;\n  esac\n  indexinfo ${PKG_ROOTDIR}${file%25/*}",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi\n  case \"/usr/local/share/info/history.info\" in\n  /*) file=\"/usr/local/share/info/history.info\" ;;\n   *) file=\"/usr/local//usr/local/share/info/history.info\" ;;\n  esac\n  indexinfo ${PKG_ROOTDIR}${file%25/*}\n  case \"/usr/local/share/info/readline.info\" in\n  /*) file=\"/usr/local/share/info/readline.info\" ;;\n   *) file=\"/usr/local//usr/local/share/info/readline.info\" ;;\n  esac\n  indexinfo ${PKG_ROOTDIR}${file%25/*}\n  case \"/usr/local/share/info/rluserman.info\" in\n  /*) file=\"/usr/local/share/info/rluserman.info\" ;;\n   *) file=\"/usr/local//usr/local/share/info/rluserman.info\" ;;\n  esac\n  indexinfo ${PKG_ROOTDIR}${file%25/*}"
+        }
+      }
+    },
+    {
+      "name": "libxml2",
+      "version": "2.15.4_1",
+      "origin": "textproc/libxml2",
+      "filename": "libxml2-2.15.4_1.pkg",
+      "sha256": "bfe4bf3f6c86a6cceabfafbea1bb95a0140cb1d2e8b0c0163c2913ffd2b5ce24",
+      "size": 928928,
+      "manifest": {
+        "name": "libxml2",
+        "origin": "textproc/libxml2",
+        "version": "2.15.4_1",
+        "comment": "XML parser library for GNOME",
+        "maintainer": "desktop@FreeBSD.org",
+        "www": "http://xmlsoft.org/",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 3891967,
+        "licenselogic": "single",
+        "licenses": [
+          "MIT"
+        ],
+        "desc": "Libxml2 is the XML C parser and toolkit developed for the Gnome project (but\nusable outside of the Gnome platform).  XML itself is a metalanguage to design\nmarkup languages, i.e. text language where semantic and structure are added to\nthe content using extra \"markup\" information enclosed between angle brackets.",
+        "deps": {
+          "readline": {
+            "origin": "devel/readline",
+            "version": "8.3.6_1"
+          }
+        },
+        "categories": [
+          "gnome",
+          "textproc"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libhistory.so.8",
+          "libm.so.5",
+          "libreadline.so.8",
+          "libthr.so.3",
+          "libz.so.6"
+        ],
+        "shlibs_provided": [
+          "libxml2.so.16"
+        ],
+        "options": {
+          "HTTP": "on",
+          "ICU": "off",
+          "MANPAGES": "off",
+          "READLINE": "on",
+          "STATIC": "on",
+          "THREAD_ALLOC": "off",
+          "ZLIB": "on"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:28:29+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:xmlsoft:libxml2:2.15.4:*:*:*:*:freebsd15:x64:1",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi"
+        }
+      }
+    },
+    {
+      "name": "libgpg-error",
+      "version": "1.62",
+      "origin": "security/libgpg-error",
+      "filename": "libgpg-error-1.62.pkg",
+      "sha256": "0c9bd99e5c914cac672926e161ab716dc6e07e1006ace698c846399ae814f509",
+      "size": 400963,
+      "manifest": {
+        "name": "libgpg-error",
+        "origin": "security/libgpg-error",
+        "version": "1.62",
+        "comment": "Common error values for all GnuPG components",
+        "maintainer": "novel@FreeBSD.org",
+        "www": "https://www.gnupg.org/software/libgpg-error/",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 1865490,
+        "licenselogic": "and",
+        "licenses": [
+          "GPLv2",
+          "LGPL21"
+        ],
+        "desc": "libgpg-error is a library that defines common error values\nfor all GnuPG components.  Among these are GPG, GPGSM, GPGME,\nGPG-Agent, libgcrypt, pinentry, SmartCard Daemon\nand possibly more in the future.",
+        "deps": {
+          "gettext-runtime": {
+            "origin": "devel/gettext-runtime",
+            "version": "1.0_2"
+          },
+          "indexinfo": {
+            "origin": "print/indexinfo",
+            "version": "0.3.1_1"
+          }
+        },
+        "categories": [
+          "devel",
+          "security"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libintl.so.8"
+        ],
+        "shlibs_provided": [
+          "libgpg-error.so.0"
+        ],
+        "options": {
+          "DOCS": "on",
+          "NLS": "on",
+          "TEST": "off"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:32:32+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:gnupg:libgpg-error:1.62:*:*:*:*:freebsd15:x64:*",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi\n  case \"/usr/local/share/info/gpgrt.info\" in\n  /*) file=\"/usr/local/share/info/gpgrt.info\" ;;\n   *) file=\"/usr/local//usr/local/share/info/gpgrt.info\" ;;\n  esac\n  indexinfo ${PKG_ROOTDIR}${file%25/*}",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi\n  case \"/usr/local/share/info/gpgrt.info\" in\n  /*) file=\"/usr/local/share/info/gpgrt.info\" ;;\n   *) file=\"/usr/local//usr/local/share/info/gpgrt.info\" ;;\n  esac\n  indexinfo ${PKG_ROOTDIR}${file%25/*}"
+        }
+      }
+    },
+    {
+      "name": "libgcrypt",
+      "version": "1.12.4_1",
+      "origin": "security/libgcrypt",
+      "filename": "libgcrypt-1.12.4_1.pkg",
+      "sha256": "1bd30ee8b28d268250d0321cba469ebcd98b86c232355d18a5c1eb4ea4ee0e40",
+      "size": 1234729,
+      "manifest": {
+        "name": "libgcrypt",
+        "origin": "security/libgcrypt",
+        "version": "1.12.4_1",
+        "comment": "General purpose cryptographic library based on the code from GnuPG",
+        "maintainer": "cy@FreeBSD.org",
+        "www": "https://www.gnupg.org/software/libgcrypt/index.html",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 8376926,
+        "licenselogic": "and",
+        "licenses": [
+          "GPLv2+",
+          "LGPL21+"
+        ],
+        "desc": "Libgcrypt is a general purpose cryptographic library based on the code from\nGnuPG.\n\nIt provides functions for all cryptographic building blocks: symmetric ciphers,\nhash algorithms, MACs, public key algorithms, large integer functions,\nrandom numbers and a lot of supporting functions.",
+        "deps": {
+          "indexinfo": {
+            "origin": "print/indexinfo",
+            "version": "0.3.1_1"
+          },
+          "libgpg-error": {
+            "origin": "security/libgpg-error",
+            "version": "1.62"
+          }
+        },
+        "categories": [
+          "security"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libgpg-error.so.0",
+          "libthr.so.3"
+        ],
+        "shlibs_provided": [
+          "libgcrypt.so.20"
+        ],
+        "options": {
+          "AVX512": "off",
+          "DOCS": "on",
+          "INFO": "on",
+          "STATIC": "on"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:34:31+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:gnupg:libgcrypt:1.12.4:*:*:*:*:freebsd15:x64:1",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi\n  case \"/usr/local/share/info/gcrypt.info\" in\n  /*) file=\"/usr/local/share/info/gcrypt.info\" ;;\n   *) file=\"/usr/local//usr/local/share/info/gcrypt.info\" ;;\n  esac\n  indexinfo ${PKG_ROOTDIR}${file%25/*}",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi\n  case \"/usr/local/share/info/gcrypt.info\" in\n  /*) file=\"/usr/local/share/info/gcrypt.info\" ;;\n   *) file=\"/usr/local//usr/local/share/info/gcrypt.info\" ;;\n  esac\n  indexinfo ${PKG_ROOTDIR}${file%25/*}"
+        }
+      }
+    },
+    {
+      "name": "libxslt",
+      "version": "1.1.45_1",
+      "origin": "textproc/libxslt",
+      "filename": "libxslt-1.1.45_1.pkg",
+      "sha256": "24340e36a14227eb56fe13074b3d9ab23c339458fc6201ff8d7745e51bcaf288",
+      "size": 300054,
+      "manifest": {
+        "name": "libxslt",
+        "origin": "textproc/libxslt",
+        "version": "1.1.45_1",
+        "comment": "XML stylesheet transformation library",
+        "maintainer": "desktop@FreeBSD.org",
+        "www": "https://gitlab.gnome.org/GNOME/libxslt/",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 1541325,
+        "licenselogic": "single",
+        "licenses": [
+          "MIT"
+        ],
+        "desc": "Libxslt is the XSLT C library developed for the GNOME project.  XSLT itself is\na an XML language to define transformation for XML.  Libxslt is based on\nlibxml2, the XML C library developed for the GNOME project.  It also implements\nmost of the EXSLT set of processor-portable extensions functions and some of\nSaxon's evaluate and expressions extensions.\n\nPeople can either embed the library in their application or use xsltproc the\ncommand line processing tool.",
+        "deps": {
+          "libgcrypt": {
+            "origin": "security/libgcrypt",
+            "version": "1.12.4_1"
+          },
+          "libgpg-error": {
+            "origin": "security/libgpg-error",
+            "version": "1.62"
+          },
+          "libxml2": {
+            "origin": "textproc/libxml2",
+            "version": "2.15.4_1"
+          }
+        },
+        "categories": [
+          "gnome",
+          "textproc"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libgcrypt.so.20",
+          "libgpg-error.so.0",
+          "libm.so.5",
+          "libxml2.so.16"
+        ],
+        "shlibs_provided": [
+          "libexslt.so.0",
+          "libxslt.so.1"
+        ],
+        "options": {
+          "CRYPTO": "on",
+          "PLUGINS": "on",
+          "STATIC": "on"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:37:00+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:xmlsoft:libxslt:1.1.45:*:*:*:*:freebsd15:x64:1",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi"
+        }
+      }
+    },
+    {
+      "name": "speexdsp",
+      "version": "1.2.1",
+      "origin": "audio/speexdsp",
+      "filename": "speexdsp-1.2.1.pkg",
+      "sha256": "fdba97b39b83b67e41ea052230c9d70c0bd0f735c735ca05fd88fced24ea679f",
+      "size": 84126,
+      "manifest": {
+        "name": "speexdsp",
+        "origin": "audio/speexdsp",
+        "version": "1.2.1",
+        "comment": "Audio compression format designed for speech",
+        "maintainer": "multimedia@FreeBSD.org",
+        "www": "https://www.speex.org/",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 315817,
+        "licenselogic": "single",
+        "licenses": [
+          "BSD3CLAUSE"
+        ],
+        "desc": "Speex is an Open Source/Free Software patent-free audio compression\nformat designed for speech.",
+        "categories": [
+          "audio"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libm.so.5"
+        ],
+        "shlibs_provided": [
+          "libspeexdsp.so.1"
+        ],
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:32:40+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi"
+        }
+      }
+    },
+    {
+      "name": "speex",
+      "version": "1.2.1_2,1",
+      "origin": "audio/speex",
+      "filename": "speex-1.2.1_2,1.pkg",
+      "sha256": "ddec063a2a11dd0255d52340002df82c05d6d487dc00e87baef1e76d3cef6f0d",
+      "size": 120536,
+      "manifest": {
+        "name": "speex",
+        "origin": "audio/speex",
+        "version": "1.2.1_2,1",
+        "comment": "Audio compression format designed for speech",
+        "maintainer": "multimedia@FreeBSD.org",
+        "www": "https://www.speex.org/",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 462685,
+        "licenselogic": "single",
+        "licenses": [
+          "BSD3CLAUSE"
+        ],
+        "desc": "Speex is an Open Source/Free Software patent-free audio compression\nformat designed for speech.",
+        "deps": {
+          "libogg": {
+            "origin": "audio/libogg",
+            "version": "1.3.6,4"
+          },
+          "speexdsp": {
+            "origin": "audio/speexdsp",
+            "version": "1.2.1"
+          }
+        },
+        "categories": [
+          "audio"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libm.so.5",
+          "libogg.so.0",
+          "libspeexdsp.so.1"
+        ],
+        "shlibs_provided": [
+          "libspeex.so.1"
+        ],
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:32:46+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:xiph:speex:1.2.1:*:*:*:*:freebsd15:x64:2",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "post-install": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi",
+          "post-deinstall": "if ! /usr/sbin/service ldconfig restart >/dev/null; then\n\t\tif [ -z \"${INSTALL_AS_USER}\" ]; then\n\t\t\texit 1\n\t\tfi\n\tfi"
+        }
+      }
+    },
+    {
+      "name": "icecast-azuracast",
+      "version": "2.5.0_2,1",
+      "origin": "audio/icecast-azuracast",
+      "filename": "icecast-azuracast-2.5.0_2,1.pkg",
+      "sha256": "01d21996f81da963340033b17ca8c5e5196185254f6996d4bf59004a350f8807",
+      "size": 648198,
+      "manifest": {
+        "name": "icecast-azuracast",
+        "origin": "audio/icecast-azuracast",
+        "version": "2.5.0_2,1",
+        "comment": "Streaming mp3/ogg-vorbis audio server",
+        "maintainer": "sunpoet@FreeBSD.org",
+        "www": "https://icecast.org/",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 2082910,
+        "licenselogic": "single",
+        "licenses": [
+          "GPLv2"
+        ],
+        "desc": "Icecast is a streaming mp3/ogg-vorbis audio server.\n\nIcecast provides nearly all the functionality of the Shoutcast server.\nIt will accept encoding streams from encoders like winamp, shout and ices.\nIt can also add itself to a directory server such as our own\nicecast.linuxpower.org or Nullsoft's yp.shoutcast.com.",
+        "deps": {
+          "curl": {
+            "origin": "ftp/curl",
+            "version": "8.23.0_1"
+          },
+          "libigloo": {
+            "origin": "devel/libigloo",
+            "version": "0.9.5"
+          },
+          "libogg": {
+            "origin": "audio/libogg",
+            "version": "1.3.6,4"
+          },
+          "libtheora": {
+            "origin": "multimedia/libtheora",
+            "version": "1.2.0_1"
+          },
+          "libvorbis": {
+            "origin": "audio/libvorbis",
+            "version": "1.3.7_3,3"
+          },
+          "libxml2": {
+            "origin": "textproc/libxml2",
+            "version": "2.15.4_1"
+          },
+          "libxslt": {
+            "origin": "textproc/libxslt",
+            "version": "1.1.45_1"
+          },
+          "rhash": {
+            "origin": "security/rhash",
+            "version": "1.4.6_1"
+          },
+          "speex": {
+            "origin": "audio/speex",
+            "version": "1.2.1_2,1"
+          }
+        },
+        "categories": [
+          "audio",
+          "net"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libcrypt.so.5",
+          "libcrypto.so.35",
+          "libcurl.so.4",
+          "libigloo.so.0",
+          "libogg.so.0",
+          "librhash.so.1",
+          "libspeex.so.1",
+          "libssl.so.35",
+          "libtheora.so.1",
+          "libthr.so.3",
+          "libvorbis.so.0",
+          "libxml2.so.16",
+          "libxslt.so.1"
+        ],
+        "options": {
+          "DOCS": "on"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:46:40+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:xiph:icecast:2.5.0:*:*:*:*:freebsd15:x64:2",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        },
+        "messages": [
+          {
+            "message": "To start icecast at system boot, copy\n/usr/local/etc/icecast.xml.sample to /usr/local/etc/icecast.xml, customize\nto your environment as desired and add:\n\nicecast_enable=\"yes\"\n\nto /etc/rc.conf. See the icecast -h command for optional additional\nflags. To specify an alternative config file for example add:\n\nicecast_flags=\"-c /path/to/your/configuration.xml\"\n\n**********************************************************************\n**  Make sure the <changeowner> section in your configuration file  **\n**     is NOT commented out. Icecast will refuse to run as root.    **\n**                                                                  **\n** Also make sure that the user you choose is able to write to your **\n**  configured log directory, otherwise icecast will refuse to run. **\n**********************************************************************",
+            "type": "install"
+          }
+        ]
+      },
+      "additional_install_metadata": {}
+    },
+    {
+      "name": "sftpgo",
+      "version": "2.7.6_3",
+      "origin": "ftp/sftpgo",
+      "filename": "sftpgo-2.7.6_3.pkg",
+      "sha256": "4e7de6e3b3e8f2aa1dec29160f53c9ce40b10d4cc57220f7c8d9133f820d3b14",
+      "size": 19667176,
+      "manifest": {
+        "name": "sftpgo",
+        "origin": "ftp/sftpgo",
+        "version": "2.7.6_3",
+        "comment": "Fully featured and highly configurable SFTP, FTP/S, and WebDAV server",
+        "maintainer": "skozlov@FreeBSD.org",
+        "www": "https://github.com/drakkan/sftpgo",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "flatsize": 81239770,
+        "licenselogic": "single",
+        "licenses": [
+          "AGPLv3"
+        ],
+        "desc": "Fully featured and highly configurable SFTP server with optional FTP/S and\nWebDAV support, written in Go. Several storage backends are supported:\nlocal filesystem, encrypted local filesystem, S3 (compatible) Object Storage,\nGoogle Cloud Storage, Azure Blob Storage, SFTP.",
+        "categories": [
+          "ftp",
+          "www"
+        ],
+        "users": [
+          "sftpgo"
+        ],
+        "groups": [
+          "sftpgo"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libthr.so.3"
+        ],
+        "options": {
+          "BASH": "on",
+          "FISH": "on",
+          "MANPAGES": "on",
+          "ZSH": "on"
+        },
+        "annotations": {
+          "FreeBSD_version": "1501000",
+          "build_timestamp": "2026-12-05T21:37:08+0000",
+          "built_by": "poudriere-git-3.4.8",
+          "cpe": "cpe:2.3:a:sftpgo_project:sftpgo:2.7.6:*:*:*:*:freebsd15:x64:3",
+          "port_checkout_unclean": "no",
+          "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+          "ports_top_checkout_unclean": "no",
+          "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+        }
+      },
+      "additional_install_metadata": {
+        "scripts": {
+          "pre-install": "if [ -n \"${PKG_ROOTDIR}\" ] && [ \"${PKG_ROOTDIR}\" != \"/\" ]; then\n  PW=\"/usr/sbin/pw -R ${PKG_ROOTDIR}\"\nelse\n  PW=/usr/sbin/pw\nfi\necho \"===> Creating groups\"\nif ! ${PW} groupshow sftpgo >/dev/null 2>&1; then\n  echo \"Creating group 'sftpgo' with gid '292'\"\n  ${PW} groupadd sftpgo -g 292 || exit $?\nelse\n  echo \"Using existing group 'sftpgo'\"\nfi\necho \"===> Creating users\"\nif ! ${PW} usershow sftpgo >/dev/null 2>&1; then\n  echo \"Creating user 'sftpgo' with uid '292'\"\n  ${PW} useradd sftpgo -u 292 -g 292  -c \"SFTPGo user\" -d /nonexistent -s /usr/sbin/nologin || exit $?\nelse\n  echo \"Using existing user 'sftpgo'\"\nfi",
+          "post-deinstall": "if [ -n \"${PKG_ROOTDIR}\" ] && [ \"${PKG_ROOTDIR}\" != \"/\" ]; then\n  PW=\"/usr/sbin/pw -R ${PKG_ROOTDIR}\"\nelse\n  PW=/usr/sbin/pw\nfi\nif ${PW} usershow sftpgo >/dev/null 2>&1; then\n  echo \"==> You should manually remove the \\\"sftpgo\\\" user\"\nfi\nif ${PW} groupshow sftpgo >/dev/null 2>&1; then\n  echo \"==> You should manually remove the \\\"sftpgo\\\" group\"\nfi"
+        },
+        "lua_scripts": {
+          "post-install": [
+            "-- args: etc/sftpgo.json.sample\n  args = {}\n  for arg in string.gmatch(\"etc/sftpgo.json.sample\", \"%S+\") do\n    table.insert(args, arg)\n  end\n  sample_file = pkg.prefixed_path(args[1])\n  if args[2] == nil then\n    target_file = string.gsub(sample_file,'%.sample$', \"\")\n  else\n    target_file = pkg.prefixed_path(args[2])\n  end\n  if not pkg.stat(target_file) then\n    pkg.copy(sample_file, target_file)\n    if pkg_metalog ~= nil and pkg.metalog_copy ~= nil then\n      pkg.metalog_copy(sample_file, target_file)\n    end\n  end"
+          ],
+          "pre-deinstall": [
+            "-- args: etc/sftpgo.json.sample\n  args = {}\n  for arg in string.gmatch(\"etc/sftpgo.json.sample\", \"%S+\") do\n    table.insert(args, arg)\n  end\n  sample_file = pkg.prefixed_path(args[1])\n  if args[2] == nil then\n    target_file = string.gsub(sample_file,'%.sample$', \"\")\n  else\n    target_file = pkg.prefixed_path(args[2])\n  end\n  if pkg.filecmp(sample_file, target_file) == 0 then\n    os.remove(target_file)\n  else\n    if not pkg.pkg_upgrade then\n      pkg.print_msg(\"You may need to manually remove \" .. target_file .. \" if it is no longer needed.\")\n    end\n  end"
+          ]
+        }
+      }
+    }
+  ],
+  "pkg_static_member": "/usr/local/sbin/pkg-static",
+  "pkg_static_sha256": "eb1847c865ec77d43775f571603375d4c6b484781287143b53b11aed03002aa5",
+  "pkg_archive": "pkg-2.9.4.pkg"
+}

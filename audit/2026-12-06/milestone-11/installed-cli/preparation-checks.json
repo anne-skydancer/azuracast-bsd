@@ -1,0 +1,65 @@
+{
+  "scope": "Shell syntax, actual wrong-jail denial and private empty-DB pkg-static probe only; no root/target-jail installation executed.",
+  "checks": {
+    "--help": {
+      "command": [
+        "/bin/sh",
+        "/repos/azuracast-bsd/build/qualification/m11-installed-cli/administrator.sh",
+        "--help"
+      ],
+      "exit": 0,
+      "stdout": "Usage: administrator.sh preflight|install-dependencies\nTarget: azuracast-test.skydancerfamily.net only. No application activation.\n",
+      "stderr": ""
+    },
+    "preflight": {
+      "command": [
+        "/bin/sh",
+        "/repos/azuracast-bsd/build/qualification/m11-installed-cli/administrator.sh",
+        "preflight"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "STOP: Wrong hostname; run only inside azuracast-test.\n"
+    },
+    "install-dependencies": {
+      "command": [
+        "/bin/sh",
+        "/repos/azuracast-bsd/build/qualification/m11-installed-cli/administrator.sh",
+        "install-dependencies"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "STOP: Wrong hostname; run only inside azuracast-test.\n"
+    },
+    "pkg -v": {
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-cli-handoff/pkg-tool-probe/pkg-static",
+        "-C",
+        "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-cli-handoff/pkg-tool-probe/pkg.conf",
+        "-R",
+        "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-cli-handoff/pkg-tool-probe/empty-repositories",
+        "-v"
+      ],
+      "exit": 0,
+      "stdout": "2.9.4\n",
+      "stderr": ""
+    },
+    "pkg -N": {
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-cli-handoff/pkg-tool-probe/pkg-static",
+        "-C",
+        "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-cli-handoff/pkg-tool-probe/pkg.conf",
+        "-R",
+        "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-cli-handoff/pkg-tool-probe/empty-repositories",
+        "-N",
+        "query",
+        "-a",
+        "%n|%v|%o"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "pkg-static: package database non-existent\n"
+    }
+  },
+  "empty_probe_db_not_created": true
+}

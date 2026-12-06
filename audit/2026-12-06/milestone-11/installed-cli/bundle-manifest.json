@@ -1,0 +1,28 @@
+{
+  "source_baseline": "3acdb0cb2b0a1eaff0a0d7ae835cd46dd48d3b92",
+  "archive": "/home/anne/.cache/azuracast-qualification/application/milestone11/m11-cli-prerequisites-v1.tar.gz",
+  "sha256": "c3e43627c7fff2279022cdba572d6b309c45cd02f9fa90675e497b2b30a419ce",
+  "repeated_archive_generation_identical": true,
+  "administrator_script_sha256": "a3586aa524dd8e04f08db02e5cfced767706f82611b9ab6da9288f70ef7c5b31",
+  "members": {
+    "administrator.sh": "a3586aa524dd8e04f08db02e5cfced767706f82611b9ab6da9288f70ef7c5b31",
+    "README.md": "448e1f55579a3087a562efd4a10a132e8bd89f486903b572a1040a1e659ac489",
+    "packages.sha256": "2491701cc7ab86db0f992fb2ca66942c38a55984c9b40e36e87df549b4f85909",
+    "packages.list": "a8c3283c917d68cb31ab80c316788b85f692be36ffe44f8d83d47dcbee8ed9ff",
+    "packages.identity": "77f4bcb8447908bc09fd875fad9a61f51d379c7d5b04acfae9d41b6637ba48f8",
+    "package-closure.json": "3803899187ddfa7685d57acfb33ea003502bd711e8195d0977b7309abdb9995d"
+  },
+  "package_count": 26,
+  "all_build_packages": 66,
+  "target": {
+    "name": "azuracast-test",
+    "initial_jid": 24,
+    "host_root": "/jails/azuracast-test",
+    "hostname": "azuracast-test.skydancerfamily.net",
+    "ipv4": "10.8.0.101",
+    "userland": "15.1-RELEASE-p8",
+    "repository": "/packages/m11"
+  },
+  "privileged_execution_performed": false,
+  "qualification_complete": false
+}
