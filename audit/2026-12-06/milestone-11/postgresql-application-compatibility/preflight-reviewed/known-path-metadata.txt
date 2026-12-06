@@ -1,0 +1,11 @@
+/usr/local/lib/postgresql/llvmjit.so|absent
+/usr/local/lib/postgresql/pgxs/src/Makefile.global|absent
+/usr/local/share/postgresql/extension|absent
+/usr/local/share/icu|absent
+/packages/m11|Directory|0|0|755
+/packages/m11runtime2|absent
+/var/db/postgres|absent
+/var/db/postgres/data18|absent
+/var/db/azuracast|absent
+/usr/local/etc/azuracast|absent
+/usr/local/share/azuracast|absent

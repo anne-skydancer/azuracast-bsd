@@ -1,0 +1,2 @@
+kern.ipc.shmmax: 536870912
+kern.ipc.shmall: 131072

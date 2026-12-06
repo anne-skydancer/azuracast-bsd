@@ -1,29 +1,23 @@
-# M11 PostgreSQL application compatibility — prerequisite checkpoint
+# M11 PostgreSQL application compatibility — installed phase1 handoff
 
-## Candidate findings
+## Verified candidate and target prerequisites
 
-No installed application compatibility result is claimed yet. The disposable azuracast-test environment requires administrator-controlled inspection and package preparation; the engineering account has no configured connection to that jail. No infrastructure database or target application database was contacted.
+The target preflight archive SHA-256 is 285900aa8f5b2ba075361ec5d7507a96e3ad45edb3b9e7c58319eb599e0b5d3d and matches the administrator's value. All inventory commands returned zero. azuracast-test is FreeBSD 15.1-RELEASE-p8/amd64; interface 10.8.0.101 is observed. Its 26 installed package identities match the reviewed inventory. PHP/PostgreSQL and known database/application paths are absent. Mount visibility is limited; fstab warnings are recorded without inferring host mount state. Original root-owned evidence permissions are unchanged.
 
-Prepared against authoritative source 3451e27c55455a032a6c866387c4ea833229291b. PostgreSQL application integration is implemented; the native bootstrap's concrete provisioning/service/readiness bindings are a separate unfinished M11 installation gate. They are not a prerequisite for running database compatibility tests in an explicitly administrator-prepared environment.
+The immutable runtime2 snapshot .real_1796595005 contains PostgreSQL 18.7 with server LLVM=off. The 28-root/62-package PostgreSQL/PHP closure is hash-verified. Existing package sets and synthetic comparison evidence remain preserved; no performance acceptance is inferred. Advisory dispositions remain separate.
 
-Verified from the immutable runtime2 snapshot `.real_1796595005`: PostgreSQL 18.7 server LLVM=off, with DOCS/LZ4/NLS/SSL/XML/ZSTD on and other recorded switches unchanged from the prepared profile. The manifest's LLVM setting is server evidence; a client's pg_config is not used to infer it. The selected PostgreSQL/PHP test closure comprises 28 roots and 62 packages. Every archive SHA-256 was recalculated inside build-bsd and matched the existing runtime2 verification ledger. `prepared-inputs.json` records exact versions, options, dependencies, hashes and source-file references. No candidate was installed by this work and no application compatibility test has run in azuracast-test.
+## Prepared, not yet executed
 
-The successful earlier synthetic comparison is preserved and hash-referenced, not reclassified as application testing. Both builds were 18.7; LLVM/JIT availability and reported compiler origin differed. Small synthetic timing differences are not a performance budget or production acceptance result. The test-only ICU relocation adapter must not be used by installed tests: use normal /usr/local binaries, libraries and ICU data with no LD_PRELOAD or private-library path substitution.
+ADMINISTRATOR-INSTALLED-PHASE1.md describes the self-contained offline batch. It refreshes the exact candidate package closure at normal installed paths and runs two isolated databases under a new unprivileged fixture identity. It reuses the real migrations, ORM, ingestion, application setup and backup/restore commands. No ICU relocation adapter, private runtime prefix or Supervisor is used. It neither enables rc services nor implements production provisioning.
 
-## Successful preparation checks
+Shell/PHP syntax, help, denial guards, staged class loading and archive/member checks passed. Target installation and application tests remain NOT RUN. The phase1 harness itself has not yet been executed against the installed target, so failures must be diagnosed as environment, harness or application findings from evidence rather than presumed regressions.
 
-Native shell syntax and help checks pass; attempted preflight invocation inside build-bsd is rejected before evidence creation. The target guard accepts only a jail with hostname azuracast-test.skydancerfamily.net. These are preparation controls, not target qualification. Original package sets, source assertions and prior evidence are preserved.
+## Remaining compatibility qualification
 
-## Failed or incomplete checks
+Review installed phase1 results before proceeding to concurrent queue/transaction controls, feedback/reconciliation, outage/retry and controlled setup interruption/state preservation. Compare actual schema/mappings and database behavior against accepted assertions. The prior synthetic comparison is not application qualification. Runtime2 remains a candidate pending review; representative application performance is separate.
 
-All target database initialization, migration, ORM, concurrency, feedback/reconciliation and setup-recovery checks remain NOT RUN pending target preparation. No application defect has been demonstrated. Target package inventory and any existing local PostgreSQL state are currently unknown; the earlier 26-package installation evidence is not assumed to describe later changes.
+## Separate M11 installation gate
 
-## Separate installation prerequisites
+Concrete recoverable production database provisioning, installation-state integration, installed service/configuration generation, public ports/TLS, aggregate bootstrap readiness, real installed bootstrap recovery and boot qualification remain unfinished. These must connect existing commands, lifecycle facilities, dependency probes and templates without changing ownership: PostgreSQL/Valkey are OS-managed dependencies; application services use the accepted native owner. This test harness is a disposable database fixture, not a second production provisioner.
 
-Administrator-controlled target inventory is the immediate next action; see ADMINISTRATOR-PREFLIGHT.md. Review that evidence before preparing the exact offline package-installation batch. Do not initialize, replace or delete an existing cluster or application database. Subsequent controlled fixtures must use fresh private data/socket directories, TCP disabled and a non-superuser SQL application role; OS identities and writable paths must be explicitly prepared by the administrator. The PostgreSQL candidate must actually be installed at /usr/local, not privately relocated. Use the existing fresh production Composer payload and exact application source under the established testing procedure; application package/boot acceptance is separate.
-
-A recoverable production provisioning adapter, installation-state integration, installed service/configuration generation, privilege-separated public ports/TLS, aggregate readiness and real native bootstrap recovery remain M11 implementation work. Reuse existing setup commands, lifecycle ownership, probes and templates. PostgreSQL/Valkey remain OS-owned dependencies; application services remain under the accepted native owner. No parallel provisioner, supervisor or root PHP control is introduced.
-
-## Next milestone recommendation and boundaries
-
-Finish this installed database/application compatibility gate before promoting runtime2 or treating it as the package baseline. Qualify real application schema/setup operations first, then transactional queue/feedback/reconciliation and controlled retry/recovery cases, following TEST-MATRIX.md. Report compatibility independently of performance, dependency advisories and complete native installation readiness. Runtime2 remains a candidate pending review. No bootstrap GUI, production deployment, additional milestone or Lua work is authorized by this qualification.
+No package was installed, database contacted or service modified by engineering. No additional privileges, push, production deployment, later milestone or Lua work occurred.

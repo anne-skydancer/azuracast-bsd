@@ -1,0 +1,10 @@
+/usr/local/bin/php
+/usr/local/bin/initdb
+/usr/local/bin/postgres
+/usr/local/bin/pg_ctl
+/usr/local/bin/psql
+/usr/local/bin/pg_dump
+/usr/local/bin/pg_restore
+/usr/local/bin/pg_isready
+/usr/local/bin/createdb
+/usr/local/bin/createuser

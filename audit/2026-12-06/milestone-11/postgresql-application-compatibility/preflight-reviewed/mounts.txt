@@ -1,0 +1,3 @@
+fstab: /etc/fstab:0: No such file or directory
+fstab: /etc/fstab:0: No such file or directory
+gatekeeper/jails/azuracast-test /			zfs	rw,noatime,nfsv4acls 	0 0

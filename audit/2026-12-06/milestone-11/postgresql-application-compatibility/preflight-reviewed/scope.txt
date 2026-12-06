@@ -1,0 +1,2 @@
+Read-only PostgreSQL application qualification prerequisite inventory.
+No installation, SQL/database connection, service changes, application execution or infrastructure access.

@@ -1,0 +1,124 @@
+{
+  "archive": "/repos/m11-pg-app-preflight-evidence.tar.gz",
+  "sha256": "285900aa8f5b2ba075361ec5d7507a96e3ad45edb3b9e7c58319eb599e0b5d3d",
+  "bytes": 2640,
+  "expected_26_packages_present": true,
+  "normal_php_postgresql_tools_missing": 10,
+  "known_database_application_paths_absent": true,
+  "interface_10_8_0_101_observed": true,
+  "all_inventory_commands_exit_zero": true,
+  "mount_observation_limit": "mount -p emits fstab warnings and shows only root from this jail; it does not prove host mount layout. No new mount is required by the self-contained batch.",
+  "root_original_modes_preserved": true,
+  "archive_member_metadata": {
+    "m11-pg-app-preflight.fuC2Fomn": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o700",
+      "bytes": 0
+    },
+    "m11-pg-app-preflight.fuC2Fomn/package-manager.txt": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600",
+      "bytes": 6
+    },
+    "m11-pg-app-preflight.fuC2Fomn/scope.txt": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600",
+      "bytes": 178
+    },
+    "m11-pg-app-preflight.fuC2Fomn/known-path-metadata.txt": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600",
+      "bytes": 382
+    },
+    "m11-pg-app-preflight.fuC2Fomn/architecture.txt": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600",
+      "bytes": 6
+    },
+    "m11-pg-app-preflight.fuC2Fomn/jail.txt": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600",
+      "bytes": 24
+    },
+    "m11-pg-app-preflight.fuC2Fomn/result.txt": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600",
+      "bytes": 98
+    },
+    "m11-pg-app-preflight.fuC2Fomn/timestamp.txt": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600",
+      "bytes": 21
+    },
+    "m11-pg-app-preflight.fuC2Fomn/ipc.txt": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600",
+      "bytes": 51
+    },
+    "m11-pg-app-preflight.fuC2Fomn/missing-tools.txt": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600",
+      "bytes": 232
+    },
+    "m11-pg-app-preflight.fuC2Fomn/interfaces.txt": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600",
+      "bytes": 695
+    },
+    "m11-pg-app-preflight.fuC2Fomn/mounts.txt": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600",
+      "bytes": 160
+    },
+    "m11-pg-app-preflight.fuC2Fomn/installed-options.txt": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600",
+      "bytes": 1462
+    },
+    "m11-pg-app-preflight.fuC2Fomn/command-statuses.tsv": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600",
+      "bytes": 155
+    },
+    "m11-pg-app-preflight.fuC2Fomn/installed-identities.txt": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600",
+      "bytes": 855
+    },
+    "m11-pg-app-preflight.fuC2Fomn/hostname.txt": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600",
+      "bytes": 35
+    },
+    "m11-pg-app-preflight.fuC2Fomn/system.txt": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600",
+      "bytes": 130
+    },
+    "m11-pg-app-preflight.fuC2Fomn/processes.txt": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600",
+      "bytes": 113
+    }
+  },
+  "compatibility_tests_run": false,
+  "whitespace_note": "Original installed-options.txt retains trailing tab fields for packages with no options, byte-for-byte from root evidence; excluded only from whitespace style checking."
+}

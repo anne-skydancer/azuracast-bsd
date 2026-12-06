@@ -1,0 +1,4 @@
+preflight_completed=true
+missing_tools=10
+application_tests=NOT_RUN
+compatibility_qualified=false

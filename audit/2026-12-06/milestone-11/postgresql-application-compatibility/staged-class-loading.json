@@ -1,0 +1,7 @@
+{
+  "command_kind": "Private baseline PHP class-loading smoke only; not installed candidate qualification",
+  "exit_status": 0,
+  "stdout": "App\\AppFactory\nApp\\Entity\\User\nApp\\Doctrine\\PostgresIngest\nApp\\Console\\Command\\MigrateDbCommand\nApp\\Console\\Command\\SetupCommand\nDoctrine\\ORM\\Tools\\SchemaTool\nDoctrine\\Migrations\\Exception\\AbortMigration\n",
+  "stderr": "",
+  "database_access": false
+}
