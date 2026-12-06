@@ -1,0 +1,33 @@
+{
+  "shell_syntax": {
+    "command": [
+      "/bin/sh",
+      "-n",
+      "/repos/azuracast-bsd/build/qualification/m11-pg-application/preflight.sh"
+    ],
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "help": {
+    "command": [
+      "/bin/sh",
+      "/repos/azuracast-bsd/build/qualification/m11-pg-application/preflight.sh",
+      "--help"
+    ],
+    "exit_status": 0,
+    "stdout": "Read-only azuracast-test PostgreSQL application qualification preflight.\n",
+    "stderr": ""
+  },
+  "wrong_jail_denied": {
+    "command": [
+      "/bin/sh",
+      "/repos/azuracast-bsd/build/qualification/m11-pg-application/preflight.sh"
+    ],
+    "exit_status": 1,
+    "stdout": "",
+    "stderr": "Wrong target; no work performed.\n"
+  },
+  "preflight_sha256": "f4a7d4159aced2b59a24f3c4a65dc7ccd06e98266bd5382f4b40d86fea27f968",
+  "target_tests_executed": false
+}

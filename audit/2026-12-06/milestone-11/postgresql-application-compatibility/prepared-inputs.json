@@ -1,0 +1,1496 @@
+{
+  "prepared_at_utc": "2026-12-06T22:42:45.742293+00:00",
+  "source_revision": "3451e27c55455a032a6c866387c4ea833229291b",
+  "target_jail": "azuracast-test",
+  "candidate_repository": "/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime2",
+  "frozen_candidate_snapshot": "/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime2/.real_1796595005",
+  "roots": [
+    "php85",
+    "postgresql18-server",
+    "postgresql18-client",
+    "php85-redis",
+    "php85-maxminddb",
+    "php85-pdo",
+    "php85-pdo_pgsql",
+    "php85-session",
+    "php85-filter",
+    "php85-zip",
+    "php85-sockets",
+    "php85-gmp",
+    "php85-ffi",
+    "php85-curl",
+    "php85-fileinfo",
+    "php85-gd",
+    "php85-iconv",
+    "php85-intl",
+    "php85-mbstring",
+    "php85-ctype",
+    "php85-dom",
+    "php85-simplexml",
+    "php85-xml",
+    "php85-xmlreader",
+    "php85-xmlwriter",
+    "php85-zlib",
+    "php85-sodium",
+    "php85-tokenizer"
+  ],
+  "package_count": 62,
+  "packages": [
+    {
+      "filename": "brotli-1.2.1_2,1.pkg",
+      "name": "brotli",
+      "version": "1.2.1_2,1",
+      "origin": "archivers/brotli",
+      "sha256": "84b672bfff249a0c053193fe6f65043332be871b4df4ad5f1424837d2178ce72",
+      "bytes": 397168,
+      "options": {
+        "STATIC": "off"
+      },
+      "deps": {}
+    },
+    {
+      "filename": "curl-8.23.0_1.pkg",
+      "name": "curl",
+      "version": "8.23.0_1",
+      "origin": "ftp/curl",
+      "sha256": "6ff0a10d6cb1c14dc0824ee276f622c5bdc3f20423f699e23d267041228b7f1b",
+      "bytes": 1963499,
+      "options": {
+        "ALTSVC": "on",
+        "BROTLI": "on",
+        "CARES": "off",
+        "COOKIES": "on",
+        "DEBUG": "off",
+        "DICT": "on",
+        "DOCS": "on",
+        "EXAMPLES": "on",
+        "FTP": "on",
+        "GNUTLS": "off",
+        "GOPHER": "on",
+        "GSSAPI_BASE": "on",
+        "GSSAPI_MIT": "off",
+        "GSSAPI_NONE": "off",
+        "HTTP": "on",
+        "HTTP2": "on",
+        "IDN": "on",
+        "IMAP": "on",
+        "IPFS": "on",
+        "IPV6": "on",
+        "LDAP": "off",
+        "LDAPS": "off",
+        "LIBSSH": "off",
+        "LIBSSH2": "on",
+        "LIBUV": "off",
+        "MQTT": "on",
+        "NTLM": "on",
+        "OPENSSL": "on",
+        "POP3": "on",
+        "PROXY": "on",
+        "PSL": "on",
+        "RTSP": "on",
+        "SMTP": "on",
+        "STATIC": "on",
+        "TELNET": "on",
+        "TFTP": "on",
+        "THREADED_RESOLVER": "on",
+        "WEBSOCKET": "on",
+        "WOLFSSL": "off",
+        "ZSTD": "on"
+      },
+      "deps": {
+        "brotli": {
+          "origin": "archivers/brotli",
+          "version": "1.2.1_2,1"
+        },
+        "libidn2": {
+          "origin": "dns/libidn2",
+          "version": "2.3.8"
+        },
+        "libnghttp2": {
+          "origin": "www/libnghttp2",
+          "version": "1.71.0_1"
+        },
+        "libpsl": {
+          "origin": "dns/libpsl",
+          "version": "0.23.3"
+        },
+        "libssh2": {
+          "origin": "security/libssh2",
+          "version": "1.11.1_2,3"
+        },
+        "zstd": {
+          "origin": "archivers/zstd",
+          "version": "1.6.0"
+        }
+      }
+    },
+    {
+      "filename": "expat-2.11.0_1.pkg",
+      "name": "expat",
+      "version": "2.11.0_1",
+      "origin": "textproc/expat2",
+      "sha256": "10aee36db0bcf623d873c75364db98b0b8db9dc0c24522d85644daf8075a4fb6",
+      "bytes": 147521,
+      "options": {
+        "DOCS": "on",
+        "STATIC": "off",
+        "TEST": "off"
+      },
+      "deps": {}
+    },
+    {
+      "filename": "fontconfig-2.18.4,1.pkg",
+      "name": "fontconfig",
+      "version": "2.18.4,1",
+      "origin": "x11-fonts/fontconfig",
+      "sha256": "9b1d1d15bf43ce47d90b0c3c9bb2e4fea3f7e941a96699456b7b5d93346f7ae4",
+      "bytes": 500364,
+      "options": {
+        "BITMAPS": "on",
+        "DOCS": "on",
+        "HINTING_FULL": "off",
+        "HINTING_MEDIUM": "off",
+        "HINTING_NONE": "off",
+        "HINTING_SLIGHT": "on",
+        "NLS": "on",
+        "TEST": "off"
+      },
+      "deps": {
+        "expat": {
+          "origin": "textproc/expat2",
+          "version": "2.11.0_1"
+        },
+        "freetype2": {
+          "origin": "print/freetype2",
+          "version": "2.14.3_1"
+        },
+        "gettext-runtime": {
+          "origin": "devel/gettext-runtime",
+          "version": "1.0_2"
+        }
+      }
+    },
+    {
+      "filename": "freetype2-2.14.3_1.pkg",
+      "name": "freetype2",
+      "version": "2.14.3_1",
+      "origin": "print/freetype2",
+      "sha256": "ea947bba8274a83498d5482f57bd5ba70c46b299625936fff18c95e2a7a45977",
+      "bytes": 1248383,
+      "options": {
+        "BROTLI": "on",
+        "DEBUG": "off",
+        "DOCS": "on",
+        "LONG_PCF_NAMES": "on",
+        "PNG": "on",
+        "SUBPIXEL_RENDERING": "off",
+        "TABLE_VALIDATION": "off"
+      },
+      "deps": {
+        "brotli": {
+          "origin": "archivers/brotli",
+          "version": "1.2.1_2,1"
+        },
+        "png": {
+          "origin": "graphics/png",
+          "version": "1.6.59_2"
+        }
+      }
+    },
+    {
+      "filename": "gettext-runtime-1.0_2.pkg",
+      "name": "gettext-runtime",
+      "version": "1.0_2",
+      "origin": "devel/gettext-runtime",
+      "sha256": "946f4925322b051882408d0e4edd387ece813defa0d933ba0320611290b26596",
+      "bytes": 308359,
+      "options": {
+        "DOCS": "on"
+      },
+      "deps": {
+        "indexinfo": {
+          "origin": "print/indexinfo",
+          "version": "0.3.1_1"
+        }
+      }
+    },
+    {
+      "filename": "giflib-6.1.3_1.pkg",
+      "name": "giflib",
+      "version": "6.1.3_1",
+      "origin": "graphics/giflib",
+      "sha256": "c885e5508bb9217bdffddb8b014367e28c66b556f2f40821d4abcbeafcd0e7e3",
+      "bytes": 244508,
+      "options": {
+        "DOCS": "on"
+      },
+      "deps": {}
+    },
+    {
+      "filename": "gmp-6.3.0_1.pkg",
+      "name": "gmp",
+      "version": "6.3.0_1",
+      "origin": "math/gmp",
+      "sha256": "55722ccd35611e11ff1b52a0bfc6081c5bd30087a76dfa159ef71765230d8f79",
+      "bytes": 515057,
+      "options": {
+        "CPU_OPTS": "off",
+        "INFO": "on"
+      },
+      "deps": {
+        "indexinfo": {
+          "origin": "print/indexinfo",
+          "version": "0.3.1_1"
+        }
+      }
+    },
+    {
+      "filename": "icu-76.1_1,1.pkg",
+      "name": "icu",
+      "version": "76.1_1,1",
+      "origin": "devel/icu",
+      "sha256": "18123f4fa4b9e96f47dde250e2ccd43f9db89457d4e26b7407afa21f8b892064",
+      "bytes": 13629782,
+      "options": {},
+      "deps": {}
+    },
+    {
+      "filename": "indexinfo-0.3.1_1.pkg",
+      "name": "indexinfo",
+      "version": "0.3.1_1",
+      "origin": "print/indexinfo",
+      "sha256": "9c93123d54c9d8eaaa3b548a91ff78de55ad084b37eba60644644272d4cf8dd9",
+      "bytes": 6246,
+      "options": {},
+      "deps": {}
+    },
+    {
+      "filename": "jbigkit-2.1_3.pkg",
+      "name": "jbigkit",
+      "version": "2.1_3",
+      "origin": "graphics/jbigkit",
+      "sha256": "45f65d36832f88eaf55e7cc4920a16dc3fb816855c36602ef7d4817276c6fecc",
+      "bytes": 81201,
+      "options": {
+        "DOCS": "on"
+      },
+      "deps": {}
+    },
+    {
+      "filename": "jpeg-turbo-3.2.1_1.pkg",
+      "name": "jpeg-turbo",
+      "version": "3.2.1_1",
+      "origin": "graphics/jpeg-turbo",
+      "sha256": "3f1939e898c2be43597acd9b263ffd2364b1cb5394035bc12a02a9dee329fc5d",
+      "bytes": 519148,
+      "options": {
+        "DOCS": "on"
+      },
+      "deps": {}
+    },
+    {
+      "filename": "lerc-4.3.0.pkg",
+      "name": "lerc",
+      "version": "4.3.0",
+      "origin": "graphics/lerc",
+      "sha256": "7aad37ed3819b14468a96df21dcf9ca66edee3e5cef2ebe3a2454bd3a1c74037",
+      "bytes": 171839,
+      "options": {},
+      "deps": {}
+    },
+    {
+      "filename": "libdeflate-1.26.pkg",
+      "name": "libdeflate",
+      "version": "1.26",
+      "origin": "archivers/libdeflate",
+      "sha256": "cf9fb822fbde34de7515d030bd91d4b862b177e4096f235d53efe31a2d5da282",
+      "bytes": 89130,
+      "options": {
+        "DOCS": "on"
+      },
+      "deps": {}
+    },
+    {
+      "filename": "libffi-3.8.2.pkg",
+      "name": "libffi",
+      "version": "3.8.2",
+      "origin": "devel/libffi",
+      "sha256": "8a0eb1587ee8b03b5aac3298a4a34e504b81928cc920178ddbfbd72b53b7dece",
+      "bytes": 55447,
+      "options": {},
+      "deps": {
+        "indexinfo": {
+          "origin": "print/indexinfo",
+          "version": "0.3.1_1"
+        }
+      }
+    },
+    {
+      "filename": "libgd-2.3.3_14,1.pkg",
+      "name": "libgd",
+      "version": "2.3.3_14,1",
+      "origin": "graphics/gd",
+      "sha256": "26c46f1cb4b39f13d0e677b2b471ade7d51769b1415eba63e4a4a1780a0b6140",
+      "bytes": 228332,
+      "options": {
+        "AVIF": "off",
+        "FONTCONFIG": "on",
+        "FREETYPE": "on",
+        "HEIF": "off",
+        "ICONV": "on",
+        "JPEG": "on",
+        "LIQ": "off",
+        "PNG": "on",
+        "RAQM": "off",
+        "THREADS": "off",
+        "TIFF": "on",
+        "WEBP": "on",
+        "XPM": "off"
+      },
+      "deps": {
+        "fontconfig": {
+          "origin": "x11-fonts/fontconfig",
+          "version": "2.18.4,1"
+        },
+        "freetype2": {
+          "origin": "print/freetype2",
+          "version": "2.14.3_1"
+        },
+        "jpeg-turbo": {
+          "origin": "graphics/jpeg-turbo",
+          "version": "3.2.1_1"
+        },
+        "png": {
+          "origin": "graphics/png",
+          "version": "1.6.59_2"
+        },
+        "tiff": {
+          "origin": "graphics/tiff",
+          "version": "4.7.2_1"
+        },
+        "webp": {
+          "origin": "graphics/webp",
+          "version": "1.6.0"
+        }
+      }
+    },
+    {
+      "filename": "libiconv-1.18_1.pkg",
+      "name": "libiconv",
+      "version": "1.18_1",
+      "origin": "converters/libiconv",
+      "sha256": "98a53381e94a2ce39021b7afb73208adaee26567d122520b31ba5968567e88e3",
+      "bytes": 757237,
+      "options": {
+        "DOCS": "on",
+        "ENCODINGS": "on"
+      },
+      "deps": {}
+    },
+    {
+      "filename": "libidn2-2.3.8.pkg",
+      "name": "libidn2",
+      "version": "2.3.8",
+      "origin": "dns/libidn2",
+      "sha256": "7d34d8e5778a9893711137e374274873343389a713fea59a3c20b4d3a4819710",
+      "bytes": 165583,
+      "options": {},
+      "deps": {
+        "indexinfo": {
+          "origin": "print/indexinfo",
+          "version": "0.3.1_1"
+        },
+        "libunistring": {
+          "origin": "devel/libunistring",
+          "version": "1.5"
+        }
+      }
+    },
+    {
+      "filename": "liblz4-1.11.1_1,1.pkg",
+      "name": "liblz4",
+      "version": "1.11.1_1,1",
+      "origin": "archivers/liblz4",
+      "sha256": "9755f2872bb26ece769defa7b25bf4dc69cea3f9ed9b3901aeba60dc60b613b5",
+      "bytes": 202349,
+      "options": {
+        "TEST": "off"
+      },
+      "deps": {}
+    },
+    {
+      "filename": "libmaxminddb-1.14.1_1.pkg",
+      "name": "libmaxminddb",
+      "version": "1.14.1_1",
+      "origin": "net/libmaxminddb",
+      "sha256": "1a617ded43f8a2ca4d596175ce533b97111fb09141ef43fa12429f3c9ec25399",
+      "bytes": 42242,
+      "options": {},
+      "deps": {}
+    },
+    {
+      "filename": "libnghttp2-1.71.0_1.pkg",
+      "name": "libnghttp2",
+      "version": "1.71.0_1",
+      "origin": "www/libnghttp2",
+      "sha256": "39d26c85ee39ba548527838e3fd7312c88d6feca56c41887f4352eba72852696",
+      "bytes": 144101,
+      "options": {},
+      "deps": {}
+    },
+    {
+      "filename": "libpsl-0.23.3.pkg",
+      "name": "libpsl",
+      "version": "0.23.3",
+      "origin": "dns/libpsl",
+      "sha256": "37ae56fe6b4b9f12d62ded0991ee2dd61089b5f7e6b7b07b95f25e15beb3d839",
+      "bytes": 69262,
+      "options": {
+        "ICU": "off",
+        "IDN": "off",
+        "IDN2": "on"
+      },
+      "deps": {
+        "libidn2": {
+          "origin": "dns/libidn2",
+          "version": "2.3.8"
+        },
+        "libunistring": {
+          "origin": "devel/libunistring",
+          "version": "1.5"
+        }
+      }
+    },
+    {
+      "filename": "libsodium-1.0.22.pkg",
+      "name": "libsodium",
+      "version": "1.0.22",
+      "origin": "security/libsodium",
+      "sha256": "955d8b1a50c070f71e117eb1343b5d456b5c91fde1abcbc8ce27de557246784d",
+      "bytes": 313983,
+      "options": {
+        "DOCS": "on",
+        "OPTIMIZED_CFLAGS": "on"
+      },
+      "deps": {}
+    },
+    {
+      "filename": "libssh2-1.11.1_2,3.pkg",
+      "name": "libssh2",
+      "version": "1.11.1_2,3",
+      "origin": "security/libssh2",
+      "sha256": "1b7d68363b965a1405b920579e6eac0b7fd66b634053a21eb1c18bcb715f2118",
+      "bytes": 256420,
+      "options": {
+        "GCRYPT": "off",
+        "OPENSSL": "on",
+        "STATIC": "off",
+        "TRACE": "off"
+      },
+      "deps": {}
+    },
+    {
+      "filename": "libunistring-1.5.pkg",
+      "name": "libunistring",
+      "version": "1.5",
+      "origin": "devel/libunistring",
+      "sha256": "695a0255b0b3a4f76fc97c8af28c03f68fd05dad0bf55fa8c696466e07c21e6d",
+      "bytes": 770329,
+      "options": {
+        "DOCS": "on"
+      },
+      "deps": {
+        "indexinfo": {
+          "origin": "print/indexinfo",
+          "version": "0.3.1_1"
+        }
+      }
+    },
+    {
+      "filename": "libxml2-2.15.4_1.pkg",
+      "name": "libxml2",
+      "version": "2.15.4_1",
+      "origin": "textproc/libxml2",
+      "sha256": "81840f421561d0f6d68cf57dd2b283a62b3bf1b58448b4bd02d91599cddbe747",
+      "bytes": 928922,
+      "options": {
+        "HTTP": "on",
+        "ICU": "off",
+        "MANPAGES": "off",
+        "READLINE": "on",
+        "STATIC": "on",
+        "THREAD_ALLOC": "off",
+        "ZLIB": "on"
+      },
+      "deps": {
+        "readline": {
+          "origin": "devel/readline",
+          "version": "8.3.6_1"
+        }
+      }
+    },
+    {
+      "filename": "libzip-1.12.1_1.pkg",
+      "name": "libzip",
+      "version": "1.12.1_1",
+      "origin": "archivers/libzip",
+      "sha256": "3e007f496db9cc03b37f360b9e3753473b1f732f39268d12351d576cbb2673e1",
+      "bytes": 270545,
+      "options": {},
+      "deps": {
+        "zstd": {
+          "origin": "archivers/zstd",
+          "version": "1.6.0"
+        }
+      }
+    },
+    {
+      "filename": "oniguruma-6.9.10_1.pkg",
+      "name": "oniguruma",
+      "version": "6.9.10_1",
+      "origin": "devel/oniguruma",
+      "sha256": "6dc0594dda57514b3952d7a49af13bfa2536d20c60feff8b424343851f3f643c",
+      "bytes": 259410,
+      "options": {
+        "DOCS": "on",
+        "EXAMPLES": "on"
+      },
+      "deps": {}
+    },
+    {
+      "filename": "pcre2-10.49_1.pkg",
+      "name": "pcre2",
+      "version": "10.49_1",
+      "origin": "devel/pcre2",
+      "sha256": "e752fb0618162df05007a301c931191239156095f67971acf1f692201809ef06",
+      "bytes": 1522668,
+      "options": {
+        "DOCS": "on",
+        "LIBBZ2": "off",
+        "LIBEDIT": "off",
+        "LIBZ": "off",
+        "READLINE": "off",
+        "STATIC": "on"
+      },
+      "deps": {}
+    },
+    {
+      "filename": "php85-8.5.13_1.pkg",
+      "name": "php85",
+      "version": "8.5.13_1",
+      "origin": "lang/php85",
+      "sha256": "3f5724200851e3e71bc54a66970e6ccc4f012d73c6555641080dbd38945300b9",
+      "bytes": 13352400,
+      "options": {
+        "CGI": "on",
+        "CLI": "on",
+        "DEBUG": "off",
+        "DTRACE": "on",
+        "EMBED": "on",
+        "FPM": "on",
+        "IPV6": "on",
+        "JIT": "off",
+        "LINKTHR": "on",
+        "MYSQLND": "on",
+        "NOASLR": "off",
+        "PCRE": "on",
+        "PHPDBG": "off",
+        "ZTS": "off"
+      },
+      "deps": {
+        "libxml2": {
+          "origin": "textproc/libxml2",
+          "version": "2.15.4_1"
+        },
+        "pcre2": {
+          "origin": "devel/pcre2",
+          "version": "10.49_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-ctype-8.5.13_1.pkg",
+      "name": "php85-ctype",
+      "version": "8.5.13_1",
+      "origin": "textproc/php85-ctype",
+      "sha256": "49a9c3b62da082e44d5eb33855b5aa465e07f4bdd032f519f3cdea0306e304de",
+      "bytes": 9202,
+      "options": {},
+      "deps": {
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-curl-8.5.13_1.pkg",
+      "name": "php85-curl",
+      "version": "8.5.13_1",
+      "origin": "ftp/php85-curl",
+      "sha256": "81e32b37b5cd11a91e7fbf97cd5a8ab6959d8e6a930b5bc3bbe50faaf5129791",
+      "bytes": 54440,
+      "options": {},
+      "deps": {
+        "curl": {
+          "origin": "ftp/curl",
+          "version": "8.23.0_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-dom-8.5.13_1.pkg",
+      "name": "php85-dom",
+      "version": "8.5.13_1",
+      "origin": "textproc/php85-dom",
+      "sha256": "8b868a86b15a7f2496a6a2321dd66d7d4400a3c8ff90dcd6322f65561fc86a65",
+      "bytes": 165908,
+      "options": {},
+      "deps": {
+        "libxml2": {
+          "origin": "textproc/libxml2",
+          "version": "2.15.4_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-ffi-8.5.13_1.pkg",
+      "name": "php85-ffi",
+      "version": "8.5.13_1",
+      "origin": "devel/php85-ffi",
+      "sha256": "e7d34a5503253bf857b49831ddf35f6cddf7cb456c2a6d1eff4e38ab1a83a865",
+      "bytes": 75221,
+      "options": {},
+      "deps": {
+        "libffi": {
+          "origin": "devel/libffi",
+          "version": "3.8.2"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-fileinfo-8.5.13_1.pkg",
+      "name": "php85-fileinfo",
+      "version": "8.5.13_1",
+      "origin": "sysutils/php85-fileinfo",
+      "sha256": "a266d49c16436d365a5cb4a334184bb4573dad3b69ed4f6500293b9e0d5358ee",
+      "bytes": 409990,
+      "options": {},
+      "deps": {
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-filter-8.5.13_1.pkg",
+      "name": "php85-filter",
+      "version": "8.5.13_1",
+      "origin": "security/php85-filter",
+      "sha256": "c223c73279e6c8e3ad49c62ca666b9ea873c7aa12d91aa6103a9d2ded28d37cb",
+      "bytes": 29636,
+      "options": {},
+      "deps": {
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-gd-8.5.13_1.pkg",
+      "name": "php85-gd",
+      "version": "8.5.13_1",
+      "origin": "graphics/php85-gd",
+      "sha256": "84b5f00db9caf49f1ba4d3eb88a76eef87e1c7030c4adf370d0bdf639f47d559",
+      "bytes": 46525,
+      "options": {
+        "JIS": "off",
+        "WEBP": "off",
+        "X11": "off"
+      },
+      "deps": {
+        "freetype2": {
+          "origin": "print/freetype2",
+          "version": "2.14.3_1"
+        },
+        "jpeg-turbo": {
+          "origin": "graphics/jpeg-turbo",
+          "version": "3.2.1_1"
+        },
+        "libgd": {
+          "origin": "graphics/gd",
+          "version": "2.3.3_14,1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        },
+        "png": {
+          "origin": "graphics/png",
+          "version": "1.6.59_2"
+        }
+      }
+    },
+    {
+      "filename": "php85-gmp-8.5.13_1.pkg",
+      "name": "php85-gmp",
+      "version": "8.5.13_1",
+      "origin": "math/php85-gmp",
+      "sha256": "bfd9039f8b721433a435840398ba38e51ffdee67cd71151eab9663f6dc4b043d",
+      "bytes": 26333,
+      "options": {},
+      "deps": {
+        "gmp": {
+          "origin": "math/gmp",
+          "version": "6.3.0_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-iconv-8.5.13_1.pkg",
+      "name": "php85-iconv",
+      "version": "8.5.13_1",
+      "origin": "converters/php85-iconv",
+      "sha256": "d4adad89a3b6362b1198935e5fb7684bd51a2fdf5dfc7796613910c8c070b97e",
+      "bytes": 23480,
+      "options": {},
+      "deps": {
+        "libiconv": {
+          "origin": "converters/libiconv",
+          "version": "1.18_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-intl-8.5.13_1.pkg",
+      "name": "php85-intl",
+      "version": "8.5.13_1",
+      "origin": "devel/php85-intl",
+      "sha256": "3701b205767f04ce050eb9f17c8ef02b8ee4e5b01232271564b8fe0a0ada5d2a",
+      "bytes": 175756,
+      "options": {},
+      "deps": {
+        "icu": {
+          "origin": "devel/icu",
+          "version": "76.1_1,1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-maxminddb-1.15.0.pkg",
+      "name": "php85-maxminddb",
+      "version": "1.15.0",
+      "origin": "devel/php-maxminddb",
+      "sha256": "9c9ed240be74b199ed86444198af0f61ebf45c17ce287b1fce80ce19eb4c95e4",
+      "bytes": 12773,
+      "options": {},
+      "deps": {
+        "libmaxminddb": {
+          "origin": "net/libmaxminddb",
+          "version": "1.14.1_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-mbstring-8.5.13_1.pkg",
+      "name": "php85-mbstring",
+      "version": "8.5.13_1",
+      "origin": "converters/php85-mbstring",
+      "sha256": "a8824c57e52c8e0b0ec4a1bca67fa6f38a4be397e03ca143060ecbff18a47703",
+      "bytes": 948445,
+      "options": {
+        "REGEX": "on"
+      },
+      "deps": {
+        "oniguruma": {
+          "origin": "devel/oniguruma",
+          "version": "6.9.10_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-pdo-8.5.13_1.pkg",
+      "name": "php85-pdo",
+      "version": "8.5.13_1",
+      "origin": "databases/php85-pdo",
+      "sha256": "b5a24853b22895e240a27936547588c57f68fef082bb70bf7f79ad51e3d56ebf",
+      "bytes": 61976,
+      "options": {},
+      "deps": {
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-pdo_pgsql-8.5.13_1.pkg",
+      "name": "php85-pdo_pgsql",
+      "version": "8.5.13_1",
+      "origin": "databases/php85-pdo_pgsql",
+      "sha256": "da6d3a3d7738e986a42ca3200c2af16f4edca65637051aecf35d23c69623f3f8",
+      "bytes": 30424,
+      "options": {},
+      "deps": {
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        },
+        "php85-pdo": {
+          "origin": "databases/php85-pdo",
+          "version": "8.5.13_1"
+        },
+        "postgresql18-client": {
+          "origin": "databases/postgresql18-client",
+          "version": "18.7"
+        }
+      }
+    },
+    {
+      "filename": "php85-redis-6.3.0.pkg",
+      "name": "php85-redis",
+      "version": "6.3.0",
+      "origin": "databases/php-redis",
+      "sha256": "5f6f4189c48803c20145e1e69c168ef03f84b854919a571398d4e5adebdbb25a",
+      "bytes": 244794,
+      "options": {
+        "IGBINARY": "off",
+        "LZ4": "on",
+        "ZSTD": "on"
+      },
+      "deps": {
+        "liblz4": {
+          "origin": "archivers/liblz4",
+          "version": "1.11.1_1,1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        },
+        "php85-session": {
+          "origin": "www/php85-session",
+          "version": "8.5.13_1"
+        },
+        "zstd": {
+          "origin": "archivers/zstd",
+          "version": "1.6.0"
+        }
+      }
+    },
+    {
+      "filename": "php85-session-8.5.13_1.pkg",
+      "name": "php85-session",
+      "version": "8.5.13_1",
+      "origin": "www/php85-session",
+      "sha256": "1f6a4d663fe43ddeb7b37624ee59359c61b0ded4054926a3b0efad2f4e1335c2",
+      "bytes": 46404,
+      "options": {},
+      "deps": {
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-simplexml-8.5.13_1.pkg",
+      "name": "php85-simplexml",
+      "version": "8.5.13_1",
+      "origin": "textproc/php85-simplexml",
+      "sha256": "f59694469ea2b9f1002dd7126d4f1853c966d03b671afc0f8c348f4c212bbe66",
+      "bytes": 27868,
+      "options": {},
+      "deps": {
+        "libxml2": {
+          "origin": "textproc/libxml2",
+          "version": "2.15.4_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-sockets-8.5.13_1.pkg",
+      "name": "php85-sockets",
+      "version": "8.5.13_1",
+      "origin": "net/php85-sockets",
+      "sha256": "361416d64e5559aeb666fc7f24b6c321e6ee069c3e3cec650825d6a6a85b55fd",
+      "bytes": 52878,
+      "options": {},
+      "deps": {
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-sodium-8.5.13_1.pkg",
+      "name": "php85-sodium",
+      "version": "8.5.13_1",
+      "origin": "security/php85-sodium",
+      "sha256": "3903328527049e2405ff5a24374329b4206c3dac418cae9d2836e728c085212f",
+      "bytes": 37630,
+      "options": {},
+      "deps": {
+        "libsodium": {
+          "origin": "security/libsodium",
+          "version": "1.0.22"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-tokenizer-8.5.13_1.pkg",
+      "name": "php85-tokenizer",
+      "version": "8.5.13_1",
+      "origin": "devel/php85-tokenizer",
+      "sha256": "e11e23f8b015f694e62aba3c60b476d0294f7938cc65e89e349136097cb9ccfa",
+      "bytes": 17047,
+      "options": {},
+      "deps": {
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-xml-8.5.13_1.pkg",
+      "name": "php85-xml",
+      "version": "8.5.13_1",
+      "origin": "textproc/php85-xml",
+      "sha256": "3f4974e7fa1cf6f60f1df9a0d1327f0e03f47fa48549d9ae8b63b6889947bf5f",
+      "bytes": 29888,
+      "options": {},
+      "deps": {
+        "libxml2": {
+          "origin": "textproc/libxml2",
+          "version": "2.15.4_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-xmlreader-8.5.13_1.pkg",
+      "name": "php85-xmlreader",
+      "version": "8.5.13_1",
+      "origin": "textproc/php85-xmlreader",
+      "sha256": "ae4da352ad75748ea37b2d64ecb35937f2ed4d3d2095ceb85e0281a732ba0cfc",
+      "bytes": 21637,
+      "options": {},
+      "deps": {
+        "libxml2": {
+          "origin": "textproc/libxml2",
+          "version": "2.15.4_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        },
+        "php85-dom": {
+          "origin": "textproc/php85-dom",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-xmlwriter-8.5.13_1.pkg",
+      "name": "php85-xmlwriter",
+      "version": "8.5.13_1",
+      "origin": "textproc/php85-xmlwriter",
+      "sha256": "aef080719304d880005ffed3f2be1eff212ce93c199d34b186df51aa4d663dab",
+      "bytes": 19558,
+      "options": {},
+      "deps": {
+        "libxml2": {
+          "origin": "textproc/libxml2",
+          "version": "2.15.4_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-zip-8.5.13_1.pkg",
+      "name": "php85-zip",
+      "version": "8.5.13_1",
+      "origin": "archivers/php85-zip",
+      "sha256": "f811963aede62d0666fc344826cfd3b26d616e88e90d00fcdde000ae4ea15e67",
+      "bytes": 41129,
+      "options": {},
+      "deps": {
+        "libzip": {
+          "origin": "archivers/libzip",
+          "version": "1.12.1_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "php85-zlib-8.5.13_1.pkg",
+      "name": "php85-zlib",
+      "version": "8.5.13_1",
+      "origin": "archivers/php85-zlib",
+      "sha256": "887f52534553b45094e59305ef0be63ec3a86d660f2b8ae968dd920972111d37",
+      "bytes": 24698,
+      "options": {},
+      "deps": {
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      }
+    },
+    {
+      "filename": "png-1.6.59_2.pkg",
+      "name": "png",
+      "version": "1.6.59_2",
+      "origin": "graphics/png",
+      "sha256": "9ff00fed8e6e17d0378752e453399e93e656afba74040af6a14ade06869b4c61",
+      "bytes": 314067,
+      "options": {
+        "APNG": "on",
+        "SIMD": "on"
+      },
+      "deps": {}
+    },
+    {
+      "filename": "postgresql18-client-18.7.pkg",
+      "name": "postgresql18-client",
+      "version": "18.7",
+      "origin": "databases/postgresql18-client",
+      "sha256": "7a166addc859177f333796846c120cbc7a65e89cc22e049e6e76097cd3dac8cc",
+      "bytes": 3923609,
+      "options": {
+        "DEBUG": "off",
+        "DOCS": "on",
+        "GSSAPI": "off",
+        "LIBEDIT": "off",
+        "NLS": "on",
+        "OPTIMIZED_CFLAGS": "off",
+        "PAM": "off",
+        "SSL": "on",
+        "ZSTD": "on"
+      },
+      "deps": {
+        "gettext-runtime": {
+          "origin": "devel/gettext-runtime",
+          "version": "1.0_2"
+        },
+        "readline": {
+          "origin": "devel/readline",
+          "version": "8.3.6_1"
+        },
+        "zstd": {
+          "origin": "archivers/zstd",
+          "version": "1.6.0"
+        }
+      }
+    },
+    {
+      "filename": "postgresql18-server-18.7.pkg",
+      "name": "postgresql18-server",
+      "version": "18.7",
+      "origin": "databases/postgresql18-server",
+      "sha256": "991a2c4f6fdd9d49ca4aa6e37cc63cea8e2301497dd77949e9cf865aaf1dbaec",
+      "bytes": 7228922,
+      "options": {
+        "DEBUG": "off",
+        "DOCS": "on",
+        "DTRACE": "off",
+        "GSSAPI": "off",
+        "LDAP": "off",
+        "LLVM": "off",
+        "LZ4": "on",
+        "NLS": "on",
+        "OPTIMIZED_CFLAGS": "off",
+        "PAM": "off",
+        "SSL": "on",
+        "TZDATA": "off",
+        "XML": "on",
+        "ZSTD": "on"
+      },
+      "deps": {
+        "gettext-runtime": {
+          "origin": "devel/gettext-runtime",
+          "version": "1.0_2"
+        },
+        "icu": {
+          "origin": "devel/icu",
+          "version": "76.1_1,1"
+        },
+        "liblz4": {
+          "origin": "archivers/liblz4",
+          "version": "1.11.1_1,1"
+        },
+        "libxml2": {
+          "origin": "textproc/libxml2",
+          "version": "2.15.4_1"
+        },
+        "postgresql18-client": {
+          "origin": "databases/postgresql18-client",
+          "version": "18.7"
+        },
+        "zstd": {
+          "origin": "archivers/zstd",
+          "version": "1.6.0"
+        }
+      }
+    },
+    {
+      "filename": "readline-8.3.6_1.pkg",
+      "name": "readline",
+      "version": "8.3.6_1",
+      "origin": "devel/readline",
+      "sha256": "6a10169d06beb906c19d102c41770d7450f9be48ea3e60b36911ed05632feca3",
+      "bytes": 489546,
+      "options": {
+        "BRACKETEDPASTE": "on",
+        "DOCS": "on"
+      },
+      "deps": {
+        "indexinfo": {
+          "origin": "print/indexinfo",
+          "version": "0.3.1_1"
+        }
+      }
+    },
+    {
+      "filename": "tiff-4.7.2_1.pkg",
+      "name": "tiff",
+      "version": "4.7.2_1",
+      "origin": "graphics/tiff",
+      "sha256": "9ec253892821065da4c71761263ed5c9e51c665b353df5c17a0f2cc465b63b01",
+      "bytes": 1261474,
+      "options": {
+        "DOCS": "on"
+      },
+      "deps": {
+        "jbigkit": {
+          "origin": "graphics/jbigkit",
+          "version": "2.1_3"
+        },
+        "jpeg-turbo": {
+          "origin": "graphics/jpeg-turbo",
+          "version": "3.2.1_1"
+        },
+        "lerc": {
+          "origin": "graphics/lerc",
+          "version": "4.3.0"
+        },
+        "libdeflate": {
+          "origin": "archivers/libdeflate",
+          "version": "1.26"
+        },
+        "zstd": {
+          "origin": "archivers/zstd",
+          "version": "1.6.0"
+        }
+      }
+    },
+    {
+      "filename": "webp-1.6.0.pkg",
+      "name": "webp",
+      "version": "1.6.0",
+      "origin": "graphics/webp",
+      "sha256": "267bb29e49afbb74a30ec401bffd02525214c64dd32918f8e338c3a7bb814c05",
+      "bytes": 495711,
+      "options": {
+        "IMGCONV": "on",
+        "X11": "off"
+      },
+      "deps": {
+        "giflib": {
+          "origin": "graphics/giflib",
+          "version": "6.1.3_1"
+        },
+        "jpeg-turbo": {
+          "origin": "graphics/jpeg-turbo",
+          "version": "3.2.1_1"
+        },
+        "png": {
+          "origin": "graphics/png",
+          "version": "1.6.59_2"
+        },
+        "tiff": {
+          "origin": "graphics/tiff",
+          "version": "4.7.2_1"
+        }
+      }
+    },
+    {
+      "filename": "zstd-1.6.0.pkg",
+      "name": "zstd",
+      "version": "1.6.0",
+      "origin": "archivers/zstd",
+      "sha256": "b2ea752cea3cd156f3f4e9723edb46319483fc7d04d45e747d5dc715314024a9",
+      "bytes": 500261,
+      "options": {
+        "LEGACY": "off",
+        "LZ4": "on",
+        "OPTIMIZED_CFLAGS": "on"
+      },
+      "deps": {
+        "liblz4": {
+          "origin": "archivers/liblz4",
+          "version": "1.11.1_1,1"
+        }
+      }
+    }
+  ],
+  "server_manifest": {
+    "name": "postgresql18-server",
+    "origin": "databases/postgresql18-server",
+    "version": "18.7",
+    "comment": "PostgreSQL is the most advanced open-source database available anywhere",
+    "maintainer": "pgsql@FreeBSD.org",
+    "www": "https://www.postgresql.org/",
+    "abi": "FreeBSD:15:amd64",
+    "arch": "freebsd:15:x86:64",
+    "prefix": "/usr/local",
+    "flatsize": 34803859,
+    "licenselogic": "single",
+    "licenses": [
+      "PostgreSQL"
+    ],
+    "desc": "PostgreSQL is a sophisticated Object-Relational DBMS, supporting\nalmost all SQL constructs, including subselects, transactions, and\nuser-defined types and functions. It is the most advanced open-source\ndatabase available anywhere. Commercial Support is also available.\n\nThe original Postgres code was the effort of many graduate students,\nundergraduate students, and staff programmers working under the direction of\nProfessor Michael Stonebraker at the University of California, Berkeley. In\n1995, Andrew Yu and Jolly Chen took on the task of converting the DBMS query\nlanguage to SQL and created a new database system which came to known as\nPostgres95. Many others contributed to the porting, testing, debugging and\nenhancement of the Postgres95 code. As the code improved, and 1995 faded into\nmemory, PostgreSQL was born.\n\nPostgreSQL development is presently being performed by a team of Internet\ndevelopers who are now responsible for all current and future development. The\ndevelopment team coordinator is Marc G. Fournier (scrappy@PostgreSQL.ORG).\nSupport is available from the PostgreSQL developer/user community through the\nsupport mailing list (questions@PostgreSQL.ORG).\n\nPostgreSQL is free and the complete source is available.",
+    "deps": {
+      "gettext-runtime": {
+        "origin": "devel/gettext-runtime",
+        "version": "1.0_2"
+      },
+      "icu": {
+        "origin": "devel/icu",
+        "version": "76.1_1,1"
+      },
+      "liblz4": {
+        "origin": "archivers/liblz4",
+        "version": "1.11.1_1,1"
+      },
+      "libxml2": {
+        "origin": "textproc/libxml2",
+        "version": "2.15.4_1"
+      },
+      "postgresql18-client": {
+        "origin": "databases/postgresql18-client",
+        "version": "18.7"
+      },
+      "zstd": {
+        "origin": "archivers/zstd",
+        "version": "1.6.0"
+      }
+    },
+    "categories": [
+      "databases"
+    ],
+    "users": [
+      "postgres"
+    ],
+    "groups": [
+      "postgres"
+    ],
+    "shlibs_required": [
+      "libc.so.7",
+      "libcrypto.so.35",
+      "libexecinfo.so.1",
+      "libicui18n.so.76",
+      "libicuuc.so.76",
+      "libintl.so.8",
+      "liblz4.so.1",
+      "libm.so.5",
+      "libpq.so.5",
+      "libssl.so.35",
+      "libthr.so.3",
+      "libxml2.so.16",
+      "libz.so.6",
+      "libzstd.so.1"
+    ],
+    "options": {
+      "DEBUG": "off",
+      "DOCS": "on",
+      "DTRACE": "off",
+      "GSSAPI": "off",
+      "LDAP": "off",
+      "LLVM": "off",
+      "LZ4": "on",
+      "NLS": "on",
+      "OPTIMIZED_CFLAGS": "off",
+      "PAM": "off",
+      "SSL": "on",
+      "TZDATA": "off",
+      "XML": "on",
+      "ZSTD": "on"
+    },
+    "annotations": {
+      "FreeBSD_version": "1501000",
+      "build_timestamp": "2026-12-06T22:02:16+0000",
+      "built_by": "poudriere-git-3.4.8",
+      "cpe": "cpe:2.3:a:postgresql:postgresql:18.7:*:*:*:*:freebsd15:x64:*",
+      "port_checkout_unclean": "no",
+      "port_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc",
+      "ports_top_checkout_unclean": "no",
+      "ports_top_git_hash": "a30068d7f5bed23d68a3fdf398fa4cae82498cdc"
+    },
+    "messages": [
+      {
+        "message": "For procedural languages and postgresql functions, please note that\nyou might have to update them when updating the server.\n\nIf you have many tables and many clients running, consider raising\nkern.maxfiles using sysctl(8), or reconfigure your kernel\nappropriately.\n\nThe port is set up to use autovacuum for new databases, but you might\nalso want to vacuum and perhaps backup your database regularly. There\nis a periodic script, /usr/local/etc/periodic/daily/502.pgsql, that\nyou may find useful. You can use it to backup and perform vacuum on all\ndatabases nightly. Per default, it performs `vacuum analyze'. See the\nscript for instructions. For autovacuum settings, please review\n~postgres/data/postgresql.conf.\n\nIf you plan to access your PostgreSQL server using ODBC, please\nconsider running the SQL script /usr/local/share/postgresql/odbc.sql\nto get the functions required for ODBC compliance.\n\nPlease note that if you use the rc script,\n/usr/local/etc/rc.d/postgresql, to initialize the database, unicode\n(UTF-8) will be used to store character data by default.  Set\npostgresql_initdb_flags or use login.conf settings described below to\nalter this behaviour. See the start rc script for more info.\n\nTo set limits, environment stuff like locale and collation and other\nthings, you can set up a class in /etc/login.conf before initializing\nthe database. Add something similar to this to /etc/login.conf:\n---\npostgres:\\\n\t:lang=en_US.UTF-8:\\\n\t:setenv=LC_COLLATE=C:\\\n\t:tc=default:\n---\nand run `cap_mkdb /etc/login.conf'.\nThen add 'postgresql_login_class=\"postgres\"' to /etc/rc.conf, or\nset it as the postgres user's login class in /etc/passwd.\n\n======================================================================\n\nTo use PostgreSQL, enable it in rc.conf using\n\n  sysrc postgresql_enable=yes\n\nTo initialize the database, run\n\n  service postgresql initdb\n\nYou can then start PostgreSQL by running:\n\n  service postgresql start\n\nFor postmaster settings, see ~postgres/data/postgresql.conf\n\nNB. FreeBSD's PostgreSQL port logs to syslog by default\n    See ~postgres/data/postgresql.conf for more info\n\nNB. If you're not using a checksumming filesystem like ZFS, you might\n    wish to enable data checksumming. It can be enabled during\n    the initdb phase, by adding the \"--data-checksums\" flag to\n    the postgresql_initdb_flags rcvar. Otherwise you can enable it later by\n    using pg_checksums.  Check the initdb(1) manpage for more info\n    and make sure you understand the performance implications.",
+        "type": "install"
+      }
+    ]
+  },
+  "comparison_evidence": {
+    "path": "/home/anne/.cache/azuracast-qualification/application/milestone11/pg-comparison.mmq7h8ve/performance-run5/final-result.json",
+    "sha256": "0e258d7c957b9abcf38a8994314f823eeaf9f753eeaea71cfc970ef2bec79920",
+    "used_as": "Prior synthetic comparison only, not application compatibility evidence."
+  },
+  "source_references": {
+    "backend/src/Entity/PostgresMigration/Version20261204000100.php": {
+      "sha256": "ad88491663bdaa839546d5b2aa2a1289f13f2ffdf651f6251ddc1331cc71d894",
+      "lines": 42
+    },
+    "backend/src/Entity/PostgresMigration/Version20261204000200.php": {
+      "sha256": "c80a3137f02958e192470b8b70ecdac4c5ef39cc65f8b248fd7fa3d316242490",
+      "lines": 48
+    },
+    "backend/src/Entity/PostgresMigration/Version20261204000300.php": {
+      "sha256": "555802d6ef9a626651093e61c8a3f003d765c53ca9ef7c44c9a16b6f4a462a73",
+      "lines": 36
+    },
+    "backend/src/Entity/PostgresMigration/Version20261204000400.php": {
+      "sha256": "e4545732cad0570a5e6013d6b36e80696955435243bacdea3e5b15b68955e1dc",
+      "lines": 37
+    },
+    "backend/src/Entity/PostgresMigration/Version20261205000100.php": {
+      "sha256": "d176e71f0eff1c4073327062789504907815e572ea28d18fb6e74f544f554864",
+      "lines": 26
+    },
+    "backend/src/Entity/PostgresMigration/Version20261205000200.php": {
+      "sha256": "950daf7d9ea7df0856a9f6157569283607653db6c1b84dcf14dd946a85c442e8",
+      "lines": 28
+    },
+    "backend/src/Entity/PostgresMigration/Version20261205000300.php": {
+      "sha256": "115483402e9ba42dd4f6bf9d398499c03b7fbc227974f4c7d25e2ce4d305dba0",
+      "lines": 28
+    },
+    "backend/src/Entity/PostgresMigration/Version20261205000400.php": {
+      "sha256": "c217e61524a413b2092287d8b6ce814b5f48d95b6648e70910579ecc27816711",
+      "lines": 24
+    },
+    "backend/src/Entity/PostgresMigration/baseline-schema.json": {
+      "sha256": "98d26e7c5f8e0f16f933463c0d2ab60bcd1e18e794599da1df911750dbfc9c96",
+      "lines": 175
+    },
+    "backend/src/Console/Command/MigrateDbCommand.php": {
+      "sha256": "40e09ec63a7b7f9558cc65a7ac1a80c1f7e0b16e003da21cefd797c2f99faef6",
+      "lines": 96
+    },
+    "backend/src/Console/Command/SetupCommand.php": {
+      "sha256": "60a69655c0b6611bd59d220d91b3683d6ea6dfcb0282eee470624599a0390843",
+      "lines": 158
+    },
+    "backend/src/Doctrine/PostgresIngest.php": {
+      "sha256": "a73b4b915f8cd0c6639ff0c05dd16a3f7eb2e6e245514b531f65b980d9b4b9e0",
+      "lines": 25
+    },
+    "backend/src/Entity/Repository/StationQueueRepository.php": {
+      "sha256": "d00740fc27f92346b4a9829a189e540cd69b07324260ffab9c14484497c5dad3",
+      "lines": 257
+    },
+    "backend/src/Radio/Backend/Command/FeedbackCommand.php": {
+      "sha256": "35ff7a45c389adbd3f0723595f14ab5e4b742ffbe2d3aad1b1ae6a7fb69ae96d",
+      "lines": 368
+    },
+    "backend/src/Radio/Backend/Command/NativePlaybackFeedback.php": {
+      "sha256": "c5f42a3c10ca1dceafbf32f452cc6def657325820c3c3b178b02806e18b56eb9",
+      "lines": 366
+    },
+    "backend/src/Radio/PlaybackReporting.php": {
+      "sha256": "7f2b55fec21a58643fa2077703bc7e0d163cd40f21b878b0ec58863a4a2006b9",
+      "lines": 128
+    },
+    "backend/src/Bootstrap/Operations.php": {
+      "sha256": "640ca9cf1c40f8b4865ff0c8bc448366a2a7f6a815529ae8c6afb431b38648ac",
+      "lines": 21
+    },
+    "backend/src/Bootstrap/Bootstrap.php": {
+      "sha256": "18b42bbb8bb6e03665587b60a668af60683a17bbb1f51cbe911ef2add058bcd5",
+      "lines": 114
+    },
+    "backend/config/cli.php": {
+      "sha256": "047cf0e9a023441bcab83fa58d5a31e02d255bbc4eea0f9e2d647cee3d65597f",
+      "lines": 57
+    },
+    "backend/config/services.php": {
+      "sha256": "717f5f70ab84a71f901e67a5a5604d246cbd11cb092f0b13130de59fb8507445",
+      "lines": 553
+    },
+    "tests/ApplicationBroadcast/setup.php": {
+      "sha256": "9b34d937984619ec4b314c0ca17dbd5e216ce9ae073181dc1c1a601ded2bec86",
+      "lines": 74
+    },
+    "tests/ApplicationBroadcast/broadcast.py": {
+      "sha256": "d0a4df9ff224e30b4c8a2260bcbf6debee3425443e50738c4a951a1685b3a38c",
+      "lines": 232
+    },
+    "tests/DurableFeedback/checks.py": {
+      "sha256": "100e700421219f73b1ec691262edef84c62fdab2a55322b0d3569ce96ae8cb2a",
+      "lines": 71
+    },
+    "tests/NativeDistribution/bootstrap_core.php": {
+      "sha256": "76629736c46e31ad52491cea1e3c29bc46aee5437083f0396808231194d4f4e9",
+      "lines": 171
+    }
+  },
+  "installed": false,
+  "target_tests_executed": false,
+  "compatibility_qualified": false,
+  "production_performance_qualified": false
+}
