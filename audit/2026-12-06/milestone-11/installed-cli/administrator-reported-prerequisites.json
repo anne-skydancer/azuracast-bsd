@@ -1,0 +1,116 @@
+{
+  "recorded_at_utc": "2026-12-06T00:52:58.010731+00:00",
+  "provenance": "Administrator message in the current M11 conversation; original evidence files have not yet been received or inspected.",
+  "associated_handoff_revision": "6e3fc14d3ab7f07dc3e4029dcc6849b60d5a8f85",
+  "association_basis": "Conversation context and matching evidence filenames, not independent script or archive verification.",
+  "target_reported": "azuracast-test",
+  "administrator_reported_exit_status": 0,
+  "administrator_reported_evidence_inventory": [
+    [
+      "cache",
+      "directory",
+      "root:wheel"
+    ],
+    [
+      "commands-after.txt",
+      "43B",
+      "0600 root:wheel"
+    ],
+    [
+      "commands-before.txt",
+      "43B",
+      "0600 root:wheel"
+    ],
+    [
+      "empty-repositories",
+      "directory",
+      "root:wheel"
+    ],
+    [
+      "jail-mount-table.txt",
+      "66B",
+      "0600 root:wheel"
+    ],
+    [
+      "package-manager-version.txt",
+      "6B",
+      "0600 root:wheel"
+    ],
+    [
+      "packages",
+      "directory",
+      "root:wheel"
+    ],
+    [
+      "packages-after.txt",
+      "855B",
+      "0600 root:wheel"
+    ],
+    [
+      "packages-before.txt",
+      "0B",
+      "0600 root:wheel"
+    ],
+    [
+      "pkg-before-diagnostic.txt",
+      "42B",
+      "0600 root:wheel"
+    ],
+    [
+      "pkg-static",
+      "11M",
+      "0500 root:wheel"
+    ],
+    [
+      "pkg.conf",
+      "189B",
+      "0600 root:wheel"
+    ],
+    [
+      "processes-after.txt",
+      "113B",
+      "0600 root:wheel"
+    ],
+    [
+      "processes-before.txt",
+      "113B",
+      "0600 root:wheel"
+    ],
+    [
+      "result.txt",
+      "14B",
+      "0600 root:wheel"
+    ],
+    [
+      "run.log",
+      "6.0K",
+      "0600 root:wheel"
+    ],
+    [
+      "scope.txt",
+      "83B",
+      "0600 root:wheel"
+    ],
+    [
+      "verified-archives.sha256",
+      "2.2K",
+      "0600 root:wheel"
+    ]
+  ],
+  "evidence_directory": null,
+  "evidence_archive": null,
+  "archive_sha256": null,
+  "archive_section": "The administrator message ends with an Evidence archive heading and a Gatekeeper shell prompt, without an archive filename or digest.",
+  "independent_evidence_review_complete": false,
+  "remaining_checks": [
+    "Obtain the exact evidence directory/archive and its checksum through the existing administrator-controlled handoff.",
+    "Compare installed package identities with the pinned 26-package closure and archive hash ledger.",
+    "Review the complete run log and actual before/after process, service and mount observations.",
+    "Confirm the reported result and scope belong to the frozen administrator dependency-prerequisite batch."
+  ],
+  "qualification_scope": "Reported successful dependency prerequisite execution only; not a completed native application installation or CLI bootstrap qualification.",
+  "installed_application_cli_qualified": false,
+  "privileged_operations_by_engineering_account": false,
+  "source_baselines_preserved": true,
+  "optional_web_implementation_started": false
+}
