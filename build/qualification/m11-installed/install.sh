@@ -41,7 +41,12 @@ package_snapshot()
             /usr/local/sbin/pkg -C "$inputs/pkg.conf" query "$format" "$selector" >> "$output.unsorted" || return 1
         fi
     done
-    LC_ALL=C sort "$output.unsorted" > "$output" || return 1
+    if [ "$kind" = archive ]; then reference=$output.unsorted
+    else reference=$inputs/archive-$selector.metadata; fi
+    # Native installed licenses are one group_concat row. Bind every identifier
+    # to the frozen archive without changing logic or any other metadata/payload check.
+    LC_ALL=C awk -f "$inputs/license-snapshot.awk" "$reference" "$output.unsorted" > "$output.canonical" || return 1
+    LC_ALL=C sort "$output.canonical" > "$output" || return 1
 }
 : > "$inputs/package-verification.tsv"
 tab=$(printf '\t')

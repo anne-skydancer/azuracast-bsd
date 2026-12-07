@@ -1,0 +1,22 @@
+{
+  "scope": "inert files + frozen reviewed provenance only; no actual private archive read or root operation",
+  "cases": {
+    "original_two_variant_provenance": true,
+    "reject_foreign_source": true,
+    "reject_wrong_hash": true,
+    "reject_wrong_basename": true,
+    "reject_missing_upgrade": true,
+    "reject_wrong_source_revision": true,
+    "reject_wrong_packaging_revision": true,
+    "reject_wrong_tool_hash": true,
+    "reject_wrong_file_count": true,
+    "exact_inert_bytes": true,
+    "reject_wrong_owner": true,
+    "reject_symlink": true,
+    "reject_hardlink": true,
+    "reject_writable": true,
+    "reject_empty": true,
+    "production_entry_refuses_unprivileged_execution": true,
+    "fixed_root_copy_pins_no_reconstruction_and_shell_syntax": true
+  }
+}

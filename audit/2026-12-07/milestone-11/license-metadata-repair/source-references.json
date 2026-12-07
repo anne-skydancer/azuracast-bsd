@@ -1,0 +1,18 @@
+{
+  "pkgdb_iterator.c": {
+    "url": "https://raw.githubusercontent.com/freebsd/pkg/2.9.2/libpkg/pkgdb_iterator.c",
+    "sha256": "89285035a4e4a912a515982a0460ef65b422d22aa691fbc3bed9a0a3902be3e8",
+    "lines": [
+      479,
+      490
+    ]
+  },
+  "pkgdb.c": {
+    "url": "https://raw.githubusercontent.com/freebsd/pkg/2.9.2/libpkg/pkgdb.c",
+    "sha256": "b97d6b25d47923c2b95cb288150fc7e8c82886c29b8d0103503f401bd1e723b5",
+    "lines": [
+      2064,
+      2077
+    ]
+  }
+}

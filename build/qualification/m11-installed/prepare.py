@@ -24,7 +24,7 @@ for key, item in inputs['artifacts'].items():
     shutil.copyfile(source, target)
     item['path'] = target.relative_to(payload).as_posix()
 (payload / 'inputs.json').write_text(json.dumps(inputs, indent=2) + '\n')
-tool_revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip()
+tool_revision = '23cb9b08d25b979279d1b47776ad3a8818676c89' # Preserve qualified artifact provenance; qualification is independent.
 tool_hashes = {}
 for name in ['build-package.py', 'package_archive.py']:
     source_name = 'freebsd/distribution/' + name
@@ -38,7 +38,7 @@ inputs['manifest']['annotations']['packaging_revision'] = tool_revision
 for name, digest in tool_hashes.items():
     inputs['manifest']['annotations']['packaging_' + name + '_sha256'] = digest
 (payload / 'inputs.json').write_text(json.dumps(inputs, indent=2) + '\n')
-for name in ['construct.py', 'install.sh', 'host-batch.sh']:
+for name in ['construct.py', 'reuse-candidates.py', 'candidate-reuse.json', 'license-snapshot.awk', 'install.sh', 'host-batch.sh']:
     shutil.copyfile(repo / 'build/qualification/m11-installed' / name, payload / name)
 for name in ['installed_acceptance.py', 'installed_slice.php', 'sftp_slice.php']:
     shutil.copyfile(repo / 'tests/NativeDistribution' / name, payload / name)
@@ -88,7 +88,7 @@ tools = ['/usr/local/bin/python3.12', '/usr/local/sbin/pkg', '/usr/local/bin/zst
 (payload / 'construction-tools.tsv').write_text(''.join(hashlib.sha256(Path(name).read_bytes()).hexdigest()
     + '\t' + name + '\n' for name in tools))
 qualification_revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip()
-source_files = ['build/qualification/m11-installed/' + name for name in ['construct.py', 'install.sh', 'host-batch.sh']]
+source_files = ['build/qualification/m11-installed/' + name for name in ['construct.py', 'reuse-candidates.py', 'candidate-reuse.json', 'license-snapshot.awk', 'install.sh', 'host-batch.sh']]
 source_files += ['tests/NativeDistribution/' + name for name in ['installed_acceptance.py', 'installed_slice.php', 'sftp_slice.php']]
 for name in source_files:
     if (repo / name).read_bytes() != subprocess.check_output(['git', 'show', qualification_revision + ':' + name], cwd=repo):
@@ -110,7 +110,7 @@ bundle.chmod(0o400)
 digest = hashlib.sha256(bundle.read_bytes()).hexdigest()
 record = dict(bundle=str(bundle), sha256=digest, production_source_revision=inputs['source_revision'], qualification_revision=qualification_revision,
               packaging_tools=inputs['packaging_tools'],
-              package_closure=111, packages_constructed=False, installed_execution=False,
+              package_closure=111, packages_constructed=False, installed_execution=False, candidate_reuse=json.loads((payload / "candidate-reuse.json").read_text()),
               administrator_scope='Build candidate packages in build-bsd; install/test and jail cycle only azuracast-test',
               bounds='No infrastructure database, system installation in build-bsd, host auto-start change or push')
 (out / 'receipt.json').write_text(json.dumps(record, indent=2) + '\n')

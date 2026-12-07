@@ -64,7 +64,7 @@ member_name()
 {
     case "$1" in ''|/*|*[!A-Za-z0-9._,/+-]*) return 1;; esac
     case "$1" in
-        artifacts/source.tar.gz|artifacts/vendor.tar.gz|artifacts/frontend.tar.gz|artifacts/frontend_notices.tar.gz|build-package.py|package_archive.py|construct.py|install.sh|host-batch.sh|installed_acceptance.py|installed_slice.php|sftp_slice.php|inputs.json|dependency-manifests.json|install-order.tsv|bundle-files.json|bundle-files.tsv|construction-tools.tsv|bundle-source.json) return 0;;
+        artifacts/source.tar.gz|artifacts/vendor.tar.gz|artifacts/frontend.tar.gz|artifacts/frontend_notices.tar.gz|build-package.py|package_archive.py|construct.py|reuse-candidates.py|candidate-reuse.json|license-snapshot.awk|install.sh|host-batch.sh|installed_acceptance.py|installed_slice.php|sftp_slice.php|inputs.json|dependency-manifests.json|install-order.tsv|bundle-files.json|bundle-files.tsv|construction-tools.tsv|bundle-source.json) return 0;;
         packages/*.pkg) tail=${1#packages/}; case "$tail" in */*|.|..|*..*) return 1;; *) return 0;; esac;;
         *) return 1;;
     esac
@@ -106,14 +106,44 @@ done < "/jails/build-bsd$build/construction-tools.tsv"
 [ "$tool_count" -eq 4 ] || exit 1
 # Only now may any verified contained program run. Nested input archives are
 # validated again by the pinned builder before writing the private package stage.
+# Read ONLY the two fixed root-private artifacts from the third accepted construction.
+# No caller-selected root paths and no rebuild. Old staging stays private and intact.
+reuse_root=/jails/build-bsd/var/tmp/m11-installed-build.QrVYxRYC
+for directory in "$reuse_root" "$reuse_root/packages"; do
+    [ -d "$directory" ] && [ ! -L "$directory" ] && [ "$(stat -f %u "$directory")" = 0 ] || exit 1
+    mode=$(stat -f %Lp "$directory")
+    [ "$((0$mode & 022))" -eq 0 ] || exit 1
+done
+[ "$(stat -f %Lp "$reuse_root")" = 700 ] || exit 1
+copy_reviewed_candidate()
+{
+    filename=$1
+    digest=$2
+    case "$filename:$digest" in
+        azuracast-bsd-0.11.0.1796614699.gdae587a367e5.pkg:9e4d371033f2b8c934f9f57b78d9a6d45dbf6a526002eeae1f5c06ec20e30fa9|azuracast-bsd-0.11.0.1796614699.gdae587a367e5_1.pkg:65a18937eaf0a547699ea3ad63db918215d5e2ca7fb259160c83be14ab445b79) ;;
+        *) exit 1;;
+    esac
+    source=$reuse_root/packages/$filename
+    [ -f "$source" ] && [ ! -L "$source" ] && [ "$(stat -f %u "$source")" = 0 ] && [ "$(stat -f %l "$source")" = 1 ] || exit 1
+    mode=$(stat -f %Lp "$source")
+    [ "$((0$mode & 022))" -eq 0 ] && [ "$(stat -f %z "$source")" -le 1073741824 ] || exit 1
+    [ "$(sha256 -q "$source")" = "$digest" ] || exit 1
+    destination=/jails/build-bsd$build/packages/$filename
+    [ ! -e "$destination" ] && [ ! -L "$destination" ] || exit 1
+    install -o root -g wheel -m 0400 "$source" "$destination"
+    [ "$(sha256 -q "$destination")" = "$digest" ] || exit 1
+}
+copy_reviewed_candidate azuracast-bsd-0.11.0.1796614699.gdae587a367e5.pkg 9e4d371033f2b8c934f9f57b78d9a6d45dbf6a526002eeae1f5c06ec20e30fa9
+copy_reviewed_candidate azuracast-bsd-0.11.0.1796614699.gdae587a367e5_1.pkg 65a18937eaf0a547699ea3ad63db918215d5e2ca7fb259160c83be14ab445b79
 jexec build-bsd /usr/bin/env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
-    /usr/local/bin/python3.12 -I "$build/construct.py" "$build" > "$work/construction.log" 2>&1
+    /usr/local/bin/python3.12 -I "$build/reuse-candidates.py" "$build" > "$work/construction.log" 2>&1
+
 inputs=$(jexec azuracast-test mktemp -d /var/tmp/m11-installed-inputs.XXXXXXXX)
 case "$inputs" in /var/tmp/m11-installed-inputs.*) ;; *) exit 1;; esac
 target=/jails/azuracast-test$inputs
 chmod 0755 "$target"
 mkdir "$target/packages"
-for file in install.sh installed_acceptance.py installed_slice.php sftp_slice.php candidate-packages.json install-order.tsv dependency-manifests.json inputs.json construction-tools.tsv bundle-source.json; do
+for file in install.sh license-snapshot.awk installed_acceptance.py installed_slice.php sftp_slice.php candidate-packages.json package-reuse.json install-order.tsv dependency-manifests.json inputs.json construction-tools.tsv bundle-source.json; do
     install -o root -g wheel -m 0444 "/jails/build-bsd$build/$file" "$target/$file"
 done
 for file in "/jails/build-bsd$build"/packages/*.pkg; do
@@ -160,7 +190,7 @@ for file in /jails/azuracast-test"$evidence"/first-run-handoff.json /jails/azura
     /jails/azuracast-test"$evidence"/*.pcm; do
     copy_curated "$file" "$curated/$(basename "$file")"
 done
-for file in candidate-packages.json install-order.tsv packages-before.txt packages-after.txt package-verification.tsv dependency-manifests.json inputs.json construction-tools.tsv bundle-source.json; do
+for file in candidate-packages.json package-reuse.json install-order.tsv packages-before.txt packages-after.txt package-verification.tsv dependency-manifests.json inputs.json construction-tools.tsv bundle-source.json; do
     copy_curated "$target/$file" "$curated/$file"
 done
 trap - EXIT
