@@ -89,6 +89,10 @@ finish() {
     result=$?
     trap - EXIT
     if [ "$result" -ne 0 ]; then
+        if [ "$changed" = yes ] && [ -f "$release/approved.sha256" ] && [ ! -L "$release/approved.sha256" ] \
+            && [ "$(sha256 -q "$release/approved.sha256")" = "$approval_data_hash" ]; then
+            mv "$release/approved.sha256" "$backup/new-approval.FAILED"
+        fi
         echo "Rearm stopped; changed=$changed. Preserve $backup. Do not retry/reset automatically." >&2
     fi
     exit "$result"
