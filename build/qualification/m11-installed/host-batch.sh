@@ -160,7 +160,7 @@ for file in /jails/azuracast-test"$evidence"/first-run-handoff.json /jails/azura
     /jails/azuracast-test"$evidence"/*.pcm; do
     copy_curated "$file" "$curated/$(basename "$file")"
 done
-for file in candidate-packages.json install-order.tsv packages-before.txt packages-after.txt dependency-manifests.json inputs.json construction-tools.tsv bundle-source.json; do
+for file in candidate-packages.json install-order.tsv packages-before.txt packages-after.txt package-verification.tsv dependency-manifests.json inputs.json construction-tools.tsv bundle-source.json; do
     copy_curated "$target/$file" "$curated/$file"
 done
 trap - EXIT

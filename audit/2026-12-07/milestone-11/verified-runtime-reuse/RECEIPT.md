@@ -1,0 +1,11 @@
+# M11 verified runtime reuse correction
+
+The jail probe remains `/bin/freebsd-version -u`; no kernel probe is requested. The application revision stays dae587a367e56479aba2202de0fb7312b9dd08ab.
+
+Installed packages are retained only when canonical stable metadata matches their exact SHA-256-bound frozen archives AND native `pkg check -s` verifies actual installed payload bytes. Compared metadata includes identity/origin/ABI/prefix/size/license logic, build options (including LLVM), dependencies, the frozen path/checksum manifest, directories, annotations, shared libraries, licenses/categories, users/groups and provides/requires. Installation-local timestamps, automatic/locked status, reverse dependencies and repository attribution are not build identity and are excluded.
+
+Missing, differing or unverifiable packages are replaced from their exact reviewed archives. Replacements must immediately pass metadata and actual payload checks. After the dependency-order pass, all 111 selected package identities, metadata snapshots and payload checksums are verified again. A curated package-verification.tsv records each retention/replacement, reason and expected metadata digest. No name/version-only reuse remains.
+
+Targeted controls passed: retain all 111 exact matches without reinstalling; repair same-version PostgreSQL LLVM metadata mismatch; repair a differing registered file/checksum manifest; repair actual payload checksum failure; refuse unrepaired metadata; refuse failure of the final 111-package checksum check. These use a recording pkg function only, with no installation. The exact metadata query function was also exercised read-only against the frozen PostgreSQL 18.7 archive and observed LLVM=off. Shell syntax and the userland-only probe argv were checked. No unrelated application, broadcasting, storage or lifecycle qualification was repeated.
+
+This supersedes the earlier inactive force-install review. The new frozen receipt and manifest bind the verified-reuse installer and its per-package evidence export. Original candidates and accepted evidence remain unchanged. No doas activation, construction, package installation, service operation, jail restart or Git push occurred.

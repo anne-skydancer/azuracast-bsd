@@ -1,0 +1,61 @@
+{
+  "scope": "Targeted metadata/reuse and payload decision controls; recording pkg function only",
+  "probe": [
+    "/bin/freebsd-version",
+    "-u"
+  ],
+  "selected_packages": 111,
+  "cases": {
+    "reuse_exact": {
+      "exit": 0,
+      "exact_archive_replacements": 0,
+      "full_selected_payload_checks": 1
+    },
+    "llvm_mismatch": {
+      "exit": 0,
+      "exact_archive_replacements": 1,
+      "full_selected_payload_checks": 1
+    },
+    "manifest_mismatch": {
+      "exit": 0,
+      "exact_archive_replacements": 1,
+      "full_selected_payload_checks": 1
+    },
+    "payload_mismatch": {
+      "exit": 0,
+      "exact_archive_replacements": 1,
+      "full_selected_payload_checks": 1
+    },
+    "unrepaired_metadata": {
+      "exit": 1,
+      "exact_archive_replacements": 1,
+      "full_selected_payload_checks": 0
+    },
+    "final_payload_failure": {
+      "exit": 37,
+      "exact_archive_replacements": 0,
+      "full_selected_payload_checks": 1
+    }
+  },
+  "privileged_execution": false,
+  "packages_installed": false,
+  "application_checks_repeated": false,
+  "native_archive_query": {
+    "exit": 0,
+    "postgresql_version": "18.7",
+    "LLVM": "off",
+    "metadata_fields": [
+      "identity/ABI/prefix/size/license logic",
+      "options",
+      "dependencies",
+      "file/checksum manifest",
+      "directories",
+      "annotations",
+      "shared libraries",
+      "licenses/categories",
+      "users/groups",
+      "provides/requires"
+    ],
+    "installed_state_touched": false
+  }
+}
