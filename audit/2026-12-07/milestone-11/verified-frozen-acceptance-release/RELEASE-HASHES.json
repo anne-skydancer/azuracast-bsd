@@ -1,0 +1,31 @@
+{
+  "bundle_sha256": "d5656141379ef33314387f3453fc94d3ee15ee9a0a5ba8d389b8a9e24779f6a6",
+  "host_batch_sha256": "a989e6605a18efa7c285910442b4d0c2a8befe9f8bd3ae5ee2e084d60fe5b9bd",
+  "release_manifest_sha256": "961539eb86f87614b71f710b61772bb991bab7f4a5070e3bf71cefe2a0826e37",
+  "gatekeeper_bundle_path": "/jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone11/installed-acceptance.zq7f5l06/acceptance.tar.gz",
+  "application_revision": "dae587a367e56479aba2202de0fb7312b9dd08ab",
+  "qualification_revision": "d36064371bb7bf1ac1ca1c391c2b3c65918f5496",
+  "members_verified": 128,
+  "package_closure": 111,
+  "supersedes_inactive_bundle_sha256": "4aade5501289062e9a3e2f543f5bdb25bd87264ca931f236367c565a2f82044b",
+  "application_artifacts_unchanged": true,
+  "corrections": [
+    "Jail probe remains freebsd-version -u",
+    "Reuse requires frozen stable metadata and actual installed payload checksum agreement; otherwise add the exact reviewed archive; final verification covers all 111 selected packages"
+  ],
+  "construction_executed": false,
+  "installed_acceptance_executed": false,
+  "doas_enabled": false,
+  "approved_sha256_created": false,
+  "authorization_sha256": {
+    "ACTIVATION-CHECKLIST.txt": "3184cf19034897a89528e7e1ce91b3161e7fe90962d51e1b7d7e49469877cee1",
+    "REVIEW-ONLY.txt": "94293378263914f16fc8245b022b002f346f9f4ffd531f016d3fb1f7a06e991a",
+    "approval.NOT_ENABLED": "c83b6c0162290bf2abe9c350d5e8a9ff51753c4c0c916a366e375830bcd4eb0a",
+    "doas.conf.proposed": "b75c2de52856634209901fce7df7e4a8fbf379f2db6258444a798cfe7a05b2d6",
+    "host-batch.sh": "a989e6605a18efa7c285910442b4d0c2a8befe9f8bd3ae5ee2e084d60fe5b9bd",
+    "m11-installed-acceptance": "08a05c1d55e6630f1c5d47e73f3657e046336eca2e2892d6233678de2282bcf3",
+    "prepare-release.py": "02a03e521d4b512ec8b2839681703484a3c462d22bfc971402594ae40c5bf71c",
+    "release.manifest": "961539eb86f87614b71f710b61772bb991bab7f4a5070e3bf71cefe2a0826e37",
+    "runner": "482a6e0a4c45a672a8a8b35261ee8f70faebd232547768d3ae4625292bb9e2b7"
+  }
+}
