@@ -64,7 +64,7 @@ member_name()
 {
     case "$1" in ''|/*|*[!A-Za-z0-9._,/+-]*) return 1;; esac
     case "$1" in
-        artifacts/source.tar.gz|artifacts/vendor.tar.gz|artifacts/frontend.tar.gz|artifacts/frontend_notices.tar.gz|build-package.py|construct.py|install.sh|host-batch.sh|installed_acceptance.py|installed_slice.php|sftp_slice.php|inputs.json|dependency-manifests.json|install-order.tsv|bundle-files.json|bundle-files.tsv|construction-tools.tsv|bundle-source.json) return 0;;
+        artifacts/source.tar.gz|artifacts/vendor.tar.gz|artifacts/frontend.tar.gz|artifacts/frontend_notices.tar.gz|build-package.py|package_archive.py|construct.py|install.sh|host-batch.sh|installed_acceptance.py|installed_slice.php|sftp_slice.php|inputs.json|dependency-manifests.json|install-order.tsv|bundle-files.json|bundle-files.tsv|construction-tools.tsv|bundle-source.json) return 0;;
         packages/*.pkg) tail=${1#packages/}; case "$tail" in */*|.|..|*..*) return 1;; *) return 0;; esac;;
         *) return 1;;
     esac

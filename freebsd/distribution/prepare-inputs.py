@@ -80,6 +80,18 @@ inputs = {'source_revision': revision, 'source_epoch': epoch, 'manifest': manife
           'artifacts': {'source': artifact(source), 'vendor': artifact(a.vendor),
                         'frontend': artifact(Path(frontend['archive'])),
                         'frontend_notices': artifact(Path(notices['archive']))}}
+tool_revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+tool_hashes = {}
+for name in ['build-package.py', 'package_archive.py']:
+    path = root / 'freebsd/distribution' / name
+    committed = subprocess.check_output(['git', 'show', tool_revision + ':freebsd/distribution/' + name], cwd=root)
+    if path.read_bytes() != committed:
+        raise RuntimeError('Commit packaging tools before freezing their provenance: ' + name)
+    tool_hashes[name] = hashlib.sha256(committed).hexdigest()
+inputs['packaging_tools'] = {'revision': tool_revision, 'source_directory': 'freebsd/distribution', 'files': tool_hashes}
+manifest['annotations']['packaging_revision'] = tool_revision
+for name, digest in tool_hashes.items():
+    manifest['annotations']['packaging_' + name + '_sha256'] = digest
 (out / 'inputs.json').write_text(json.dumps(inputs, indent=2) + '\n')
 (out / 'source-members.json').write_text(json.dumps({name: hashlib.sha256(data).hexdigest()
     for name, (data, _) in sorted(members.items())}, indent=2) + '\n')

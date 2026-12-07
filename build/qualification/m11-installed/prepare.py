@@ -24,8 +24,20 @@ for key, item in inputs['artifacts'].items():
     shutil.copyfile(source, target)
     item['path'] = target.relative_to(payload).as_posix()
 (payload / 'inputs.json').write_text(json.dumps(inputs, indent=2) + '\n')
-(payload / 'build-package.py').write_bytes(subprocess.check_output(['git', 'show',
-    inputs['source_revision'] + ':freebsd/distribution/build-package.py'], cwd=repo))
+tool_revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip()
+tool_hashes = {}
+for name in ['build-package.py', 'package_archive.py']:
+    source_name = 'freebsd/distribution/' + name
+    data = subprocess.check_output(['git', 'show', tool_revision + ':' + source_name], cwd=repo)
+    if (repo / source_name).read_bytes() != data:
+        raise RuntimeError('Commit corrected packaging tools before freezing: ' + name)
+    (payload / name).write_bytes(data)
+    tool_hashes[name] = hashlib.sha256(data).hexdigest()
+inputs['packaging_tools'] = {'revision': tool_revision, 'source_directory': 'freebsd/distribution', 'files': tool_hashes}
+inputs['manifest']['annotations']['packaging_revision'] = tool_revision
+for name, digest in tool_hashes.items():
+    inputs['manifest']['annotations']['packaging_' + name + '_sha256'] = digest
+(payload / 'inputs.json').write_text(json.dumps(inputs, indent=2) + '\n')
 for name in ['construct.py', 'install.sh', 'host-batch.sh']:
     shutil.copyfile(repo / 'build/qualification/m11-installed' / name, payload / name)
 for name in ['installed_acceptance.py', 'installed_slice.php', 'sftp_slice.php']:
@@ -97,6 +109,7 @@ with tarfile.open(bundle, 'w:gz', compresslevel=1) as archive:
 bundle.chmod(0o400)
 digest = hashlib.sha256(bundle.read_bytes()).hexdigest()
 record = dict(bundle=str(bundle), sha256=digest, production_source_revision=inputs['source_revision'], qualification_revision=qualification_revision,
+              packaging_tools=inputs['packaging_tools'],
               package_closure=111, packages_constructed=False, installed_execution=False,
               administrator_scope='Build candidate packages in build-bsd; install/test and jail cycle only azuracast-test',
               bounds='No infrastructure database, system installation in build-bsd, host auto-start change or push')

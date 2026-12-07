@@ -1,0 +1,137 @@
+#!/bin/sh
+# REVIEW ONLY: a future, explicitly approved administrator renewal. Never starts acceptance.
+set -eu
+PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
+LC_ALL=C
+export PATH LC_ALL
+umask 077
+die() { printf '%s\n' "$*" >&2; exit 1; }
+check() { [ "$(sha256 -q "$1")" = "$2" ] || die "Reviewed hash mismatch: $1"; }
+root_dir() {
+    [ -d "$1" ] && [ ! -L "$1" ] && [ "$(stat -f %u "$1")" = 0 ] || die "Unsafe directory: $1"
+    bits=$(stat -f %Lp "$1")
+    [ "$((0$bits & 022))" -eq 0 ] || die "Writable directory: $1"
+}
+root_file() {
+    [ -f "$1" ] && [ ! -L "$1" ] && [ "$(stat -f %u "$1")" = 0 ] || die "Unsafe file: $1"
+    [ "$(stat -f %Lp "$1")" = "$2" ] || die "Unexpected file mode: $1"
+}
+[ "$(id -u)" = 0 ] && [ "$(id -ru)" = 0 ] || die 'Future authenticated administrator action only'
+[ "$(hostname)" = gatekeeper.skydancerfamily.net ] && [ "$(sysctl -n security.jail.jailed)" = 0 ] || die 'Wrong host'
+case "$0" in /root/m11-rearm-reviewed.*/rearm.sh) ;; *) die 'Use the reviewed root-private bootstrap copy';; esac
+root_dir "$(dirname "$0")"
+root_file "$0" 500
+base=/var/db/m11-installed-acceptance
+state=$base/state
+release=$base/reviewed
+entry=/usr/local/sbin/m11-installed-acceptance
+runner=/usr/local/libexec/m11-installed-acceptance/runner
+policy=/usr/local/etc/doas.conf
+source=@AUTH_SOURCE@
+bundle=@BUNDLE_PATH@
+bundle_hash=@BUNDLE_SHA@
+batch_hash=@BATCH_SHA@
+manifest_hash=@MANIFEST_SHA@
+approval_data_hash=@APPROVAL_DATA_SHA@
+old_manifest=961539eb86f87614b71f710b61772bb991bab7f4a5070e3bf71cefe2a0826e37
+old_batch=a989e6605a18efa7c285910442b4d0c2a8befe9f8bd3ae5ee2e084d60fe5b9bd
+entry_hash=08a05c1d55e6630f1c5d47e73f3657e046336eca2e2892d6233678de2282bcf3
+runner_hash=482a6e0a4c45a672a8a8b35261ee8f70faebd232547768d3ae4625292bb9e2b7
+for path in /root /var /var/db "$base" "$state" "$release" /usr /usr/local /usr/local/sbin /usr/local/libexec /usr/local/libexec/m11-installed-acceptance; do root_dir "$path"; done
+for path in "$base" "$state" "$release"; do
+    [ "$(stat -f %Lp "$path")" = 700 ] || die 'Private authorization directories require mode 0700'
+done
+root_file "$entry" 755; check "$entry" "$entry_hash"
+root_file "$runner" 500; check "$runner" "$runner_hash"
+case "$#:$*" in
+    0:) exec /usr/bin/lockf -k -t 0 "$state/launch.lock" /bin/sh "$0" internal-rearm;;
+    1:internal-rearm) ;;
+    *) die 'No caller-selected parameters are permitted';;
+esac
+# Same lock/inode as the existing start path. Read-only status remains available.
+root_file "$release/release.manifest" 400; check "$release/release.manifest" "$old_manifest"
+root_file "$release/host-batch.sh" 500; check "$release/host-batch.sh" "$old_batch"
+root_file "$release/approved.sha256" 400
+[ "$(cat "$release/approved.sha256")" = "$old_manifest" ] || die 'Unexpected previous approval'
+root_file "$state/exit-status" 600
+[ "$(cat "$state/exit-status")" = 1 ] || die 'Previous attempt is not the reviewed failed attempt'
+root_file "$state/attempt-release.sha256" 600
+[ "$(cat "$state/attempt-release.sha256")" = "$old_manifest" ] || die 'Wrong consumed release'
+root_dir "$state/consumed"
+[ -z "$(ls -A "$state/consumed")" ] || die 'Unexpected consumed-state contents'
+for path in "$state"/*; do
+    case "${path##*/}" in consumed) ;;
+        launch.lock|attempt-release.sha256|console.log|child.pid|supervisor.pid|exit-status) root_file "$path" 600;;
+        *) die "Unexpected state entry: $path";;
+    esac
+done
+[ -z "$(find "$state" -mindepth 1 -maxdepth 1 -name '.*' -print)" ] || die 'Unexpected hidden state entry'
+for file in child.pid supervisor.pid; do
+    if [ -f "$state/$file" ]; then
+        pid=$(cat "$state/$file")
+        case "$pid" in ''|*[!0-9]*) die 'Invalid previous PID receipt';; esac
+        command=$(ps -p "$pid" -o command= 2>/dev/null || :)
+        case "$command" in *m11-installed-acceptance*) die 'Previous acceptance process is still observable';; esac
+    fi
+done
+[ "$(jls -j build-bsd -n path)" = path=/jails/build-bsd ] || die 'Wrong build jail root'
+[ "$(jls -j azuracast-test -n path)" = path=/jails/azuracast-test ] || die 'Wrong qualification jail root'
+for path in /jails/azuracast-test/var/db/azuracast /jails/azuracast-test/var/db/postgres/data18; do
+    [ ! -e "$path" ] && [ ! -L "$path" ] || die 'Unexpected installed product/database state; preserve and review'
+done
+root_file "$policy" 600
+policy_hash=$(sha256 -q "$policy")
+backup=$(mktemp -d /root/m11-acceptance-rearm.XXXXXXXX)
+root_dir "$backup"
+echo "Future rearm preservation/receipt: $backup"
+changed=no
+finish() {
+    result=$?
+    trap - EXIT
+    if [ "$result" -ne 0 ]; then
+        echo "Rearm stopped; changed=$changed. Preserve $backup. Do not retry/reset automatically." >&2
+    fi
+    exit "$result"
+}
+trap finish EXIT
+# Stage trusted copies before changing any approval or consumption state.
+for name in host-batch.sh release.manifest approval.NOT_ENABLED; do
+    [ -f "$source/$name" ] && [ ! -L "$source/$name" ] || die 'Missing ordinary reviewed source'
+    install -o root -g wheel -m 0400 "$source/$name" "$backup/$name"
+done
+chmod 0500 "$backup/host-batch.sh"
+check "$backup/host-batch.sh" "$batch_hash"
+check "$backup/release.manifest" "$manifest_hash"
+check "$backup/approval.NOT_ENABLED" "$approval_data_hash"
+[ "$(cat "$backup/approval.NOT_ENABLED")" = "$manifest_hash" ] || die 'Wrong new approval data'
+printf '%s\n%s\n%s\n' "$bundle" "$bundle_hash" "$batch_hash" > "$backup/expected.manifest"
+cmp "$backup/expected.manifest" "$backup/release.manifest"
+[ -f "$bundle" ] && [ ! -L "$bundle" ] || die 'Missing ordinary frozen bundle'
+install -o root -g wheel -m 0400 "$bundle" "$backup/acceptance.tar.gz"
+check "$backup/acceptance.tar.gz" "$bundle_hash"
+sh -n "$backup/host-batch.sh"
+# Keep the prior complete state and reviewed release private and intact.
+cp -pR "$state" "$backup/state-before"
+cp -pR "$release" "$backup/reviewed-before"
+mkdir -m 0700 "$backup/consumed-state"
+# Disable submissions before moving any consumed receipt. No doas policy changes.
+mv "$release/approved.sha256" "$backup/previous-approved.sha256"
+changed=yes
+for name in consumed attempt-release.sha256 console.log child.pid supervisor.pid exit-status; do
+    [ ! -e "$state/$name" ] || mv "$state/$name" "$backup/consumed-state/$name"
+done
+# Preserve launch.lock in place: never delete/recreate the lock inode.
+[ "$(ls -A "$state")" = launch.lock ] || die 'State is not the expected retained-lock-only directory'
+install -o root -g wheel -m 0500 "$backup/host-batch.sh" "$release/host-batch.sh"
+install -o root -g wheel -m 0400 "$backup/release.manifest" "$release/release.manifest"
+check "$release/host-batch.sh" "$batch_hash"
+check "$release/release.manifest" "$manifest_hash"
+check "$entry" "$entry_hash"; check "$runner" "$runner_hash"; check "$policy" "$policy_hash"
+# Explicit administrator renewal only: publish the new token as the last grant.
+install -o root -g wheel -m 0400 "$backup/approval.NOT_ENABLED" "$release/approved.sha256"
+"$entry" status > "$backup/new-status.txt"
+[ "$(cat "$backup/new-status.txt")" = 'state=armed unused=yes' ] || die 'Renewed state is not armed'
+printf 'old_manifest_sha256=%s\nnew_manifest_sha256=%s\nbundle_sha256=%s\npolicy_sha256=%s\nacceptance_started=no\n' \
+    "$old_manifest" "$manifest_hash" "$bundle_hash" "$policy_hash" > "$backup/rearm-receipt.txt"
+echo 'ONE REVIEWED ATTEMPT REARMED; acceptance NOT started. Old consumed state/evidence preserved.'
+echo "Read-only status and fixed start scope are unchanged. Root receipt: $backup"

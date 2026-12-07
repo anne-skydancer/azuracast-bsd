@@ -2,6 +2,16 @@
 
 This is one frozen, inactive submission for review. Preparing these files does not authorize or execute construction, installation, service changes, jail operations or doas activation. The production application source is pinned to `dae587a367e56479aba2202de0fb7312b9dd08ab`; the qualification scripts have their own committed revision recorded in `bundle-source.json`.
 
+## Consumed attempt and packaging repair
+
+The prior authorized attempt failed in construction and remains consumed. This corrected candidate is review-only; it does not authorize another submission. The review-only rearm handoff preserves the old state/approval/evidence in private root backups, keeps the launch-lock inode and existing start/status doas scope, and publishes one new approval only after a separate administrator decision. It never submits acceptance itself.
+
+Application artifacts remain pinned to dae587a367e56479aba2202de0fb7312b9dd08ab. Corrected packaging tools are frozen separately by revision and SHA-256 in `inputs.json`; the constructor and isolated-mode builder verify those exact external files. The old builder embedded in the preserved application source is not executed. The root member allowlist adds only `package_archive.py`; jail/service targets and privileges are unchanged.
+
+The builder normalizes the known root/wheel pkg writer representation (metadata 0/0, uniformly 65534/65534 or 0/0 payload) into deterministic numeric 0/0. It rejects mixed/unexpected identities, modes, paths, links, sparse/ACL/flag/PAX metadata and duplicate/missing members. Staged payload hashes/modes, both manifest bytes and supported hook bodies are checked; compressed output is decompressed and strictly checked again before atomic replacement. Codec errors/timeouts/output bounds and native-reader rejection prevent publication.
+
+Only supported pre-install, pre-deinstall and post-install hooks are emitted. Pre-install uses PKG_UPGRADE=true to stop before replacement and propagates failure; pre-deinstall retains ordinary removal stopping. Post-install retains the existing account/directory setup body (pkg's final-newline canonicalization only), including replacement, without automatic service activation. Both raw manifests and the native package reader must retain the required hooks. Actual candidate construction/installation remains unexecuted for this repair.
+
 ## Proposed execution, after Anne's separate activation
 
 1. The fixed Gatekeeper launcher accepts only `start` and read-only `status`. `start` consumes one authorization attempt and uses base daemon(8), without restart flags, to detach from SSH. A failed, missing-input or interrupted attempt cannot be resubmitted automatically.

@@ -7,11 +7,13 @@ private output directory. It never writes the authoritative checkout or installe
 import argparse
 import hashlib
 import io
+import importlib.util
 import json
 import os
 from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
+import sys
 import tarfile
 
 p = argparse.ArgumentParser()
@@ -22,6 +24,17 @@ a = p.parse_args()
 if not a.stage_only and os.geteuid() != 0:
     p.error('Package construction requires the administrator-controlled build operation.')
 inputs = json.loads(a.inputs.read_text())
+tools = inputs['packaging_tools']
+if set(tools['files']) != {'build-package.py', 'package_archive.py'}:
+    raise RuntimeError('Declare the exact corrected packaging tools separately from application source')
+for name, digest in tools['files'].items():
+    path = Path(__file__).with_name(name)
+    if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+        raise RuntimeError('Frozen packaging tool checksum mismatch: ' + name)
+sys.dont_write_bytecode = True
+spec = importlib.util.spec_from_file_location('native_package_archive', Path(__file__).with_name('package_archive.py'))
+package_archive = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(package_archive)
 out = a.output.resolve()
 out.mkdir(mode=0o700, parents=True, exist_ok=False)
 stage = out / 'stage'
@@ -98,18 +111,19 @@ metadata = out / 'metadata'
 metadata.mkdir()
 package = inputs['manifest']
 account_hook = (code / 'freebsd/distribution/post-install.sh').read_text()
-stop_hook = '#!/bin/sh\nset -eu\n[ -d /var/db/azuracast/service-state ] || exit 0\n/usr/sbin/service azuracast onestop\n'
-package['scripts'] = {'post-install': account_hook, 'post-upgrade': account_hook,
-                      'pre-upgrade': stop_hook, 'pre-deinstall': stop_hook}
+package['scripts'] = package_archive.lifecycle_scripts(account_hook)
 (metadata / '+MANIFEST').write_text(json.dumps(package, indent=2) + '\n')
 files = sorted(path for path in stage.rglob('*') if path.is_file())
 ledger = {}
+file_contract = {}
 plist = ['@owner root', '@group wheel']
 for path in files:
     relative = path.relative_to(stage).as_posix()
     if '\n' in relative or not relative.startswith('usr/local/'):
         raise RuntimeError('Unexpected package path')
     ledger['/' + relative] = hashlib.sha256(path.read_bytes()).hexdigest()
+    file_contract['/' + relative] = {'sha256': ledger['/' + relative],
+        'size': path.stat().st_size, 'mode': path.stat().st_mode & 0o777}
     plist.extend(['@mode ' + format(path.stat().st_mode & 0o777, '04o'), relative.removeprefix('usr/local/')])
 for path in sorted(stage.rglob('*'), reverse=True):
     if path.is_dir():
@@ -124,38 +138,31 @@ else:
     packages.mkdir()
     command = ['/usr/local/sbin/pkg', 'create', '-n', '-m', str(metadata), '-p', str(metadata / 'plist'),
                '-r', str(stage), '-o', str(packages), '-t', str(inputs['source_epoch']), '-T', '2']
-    subprocess.run(command, check=True)
+    creation = subprocess.run(command, capture_output=True, text=True)
+    (out / 'pkg-create.log').write_text(creation.stdout + creation.stderr)
+    print(creation.stdout + creation.stderr, end='')
+    creation.check_returncode()
+    if 'Skipping unknown script type' in creation.stdout + creation.stderr:
+        raise RuntimeError('Native package construction skipped a required lifecycle hook')
     result = packages / (package['name'] + '-' + package['version'] + '.pkg')
-    actual = json.loads(subprocess.check_output(['/usr/local/sbin/pkg', 'info', '-R', '--raw-format', 'json',
-                                                '-F', str(result)]))
-    if set(actual['files']) != set(ledger):
-        raise RuntimeError('Constructed package file inventory differs from the staged payload')
-    # Verify both numeric ownership and every payload byte, rather than trusting owner labels.
-    process = subprocess.Popen(['/usr/local/bin/zstd', '-dc', str(result)], stdout=subprocess.PIPE)
-    seen = set()
-    try:
-        with tarfile.open(fileobj=process.stdout, mode='r|') as tar:
-            for member in tar:
-                if member.uid != 0 or member.gid != 0 or member.mode & 0o6022:
-                    raise RuntimeError('Unsafe numeric ownership or archive mode: ' + member.name)
-                if member.name in ['+MANIFEST', '+COMPACT_MANIFEST']:
-                    continue
-                if not member.isfile() or '..' in PurePosixPath(member.name).parts:
-                    raise RuntimeError('Unexpected constructed package member')
-                name = '/' + member.name.lstrip('/')
-                if name not in ledger or hashlib.sha256(tar.extractfile(member).read()).hexdigest() != ledger[name]:
-                    raise RuntimeError('Constructed package payload differs: ' + name)
-                seen.add(name)
-        if process.wait(timeout=30) != 0 or seen != set(ledger):
-            raise RuntimeError('Incomplete constructed package payload')
-    finally:
-        process.stdout.close()
-        if process.poll() is None:
-            process.terminate()
-            process.wait(timeout=10)
+    def native_reader(candidate):
+        actual = json.loads(subprocess.check_output(['/usr/local/sbin/pkg', 'info', '-R', '--raw-format', 'json',
+                                                    '-F', str(candidate)]))
+        if set(actual['files']) != set(ledger):
+            raise RuntimeError('Constructed package file inventory differs from the staged payload')
+        for key in ['name', 'version', 'origin', 'annotations', 'scripts']:
+            if actual.get(key) != package.get(key):
+                raise RuntimeError('Native package reader metadata differs: ' + key)
+
+    # Native pkg uses root/wheel labels with 65534 payload IDs. Normalize only
+    # this known representation, then retain strict 0/0/mode/payload/hook checks.
+    normalization = package_archive.normalize_package(result, file_contract, package,
+        inputs['source_epoch'], validator=native_reader)
+    (out / 'archive-normalization.json').write_text(json.dumps(normalization, indent=2) + '\n')
     listing = subprocess.check_output(['tar', '-tvf', str(result), '--numeric-owner'], text=True)
     (out / 'archive-inventory.txt').write_text(listing)
     receipt = {'package': str(result), 'sha256': hashlib.sha256(result.read_bytes()).hexdigest(),
-               'source_revision': inputs['source_revision'], 'files': len(ledger), 'installed': False}
+               'source_revision': inputs['source_revision'], 'packaging_tools': tools,
+               'files': len(ledger), 'installed': False}
     (out / 'package-result.json').write_text(json.dumps(receipt, indent=2) + '\n')
     print(json.dumps(receipt, indent=2))

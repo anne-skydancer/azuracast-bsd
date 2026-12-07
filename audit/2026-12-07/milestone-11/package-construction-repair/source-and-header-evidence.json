@@ -1,0 +1,57 @@
+{
+  "sources": {
+    "2.9.2/packing.c": {
+      "url": "https://raw.githubusercontent.com/freebsd/pkg/2.9.2/libpkg/packing.c",
+      "sha256": "383eb444571822594c15593c6bba316e58d8666138af548f358a8b337e269a76"
+    },
+    "2.9.4/packing.c": {
+      "url": "https://raw.githubusercontent.com/freebsd/pkg/2.9.4/libpkg/packing.c",
+      "sha256": "383eb444571822594c15593c6bba316e58d8666138af548f358a8b337e269a76"
+    },
+    "2.9.4/scripts.c": {
+      "url": "https://raw.githubusercontent.com/freebsd/pkg/2.9.4/libpkg/scripts.c",
+      "sha256": "89d82ff0750449d504eaaa001417461c66da520ed3834fa6b4d464c5ad3a13fa"
+    },
+    "2.9.4/pkg_add.c": {
+      "url": "https://raw.githubusercontent.com/freebsd/pkg/2.9.4/libpkg/pkg_add.c",
+      "sha256": "c6e89a2f66313faf7cd08907d484d8e9032526fd628a3a03d02e8b6b40f99e1f"
+    }
+  },
+  "local_pkg_version": "2.9.2",
+  "installed_script_manual": "/usr/local/share/man/man5/pkg-script.5.gz",
+  "manual_sha256": "d0e976e401220f9ed41071d96793865dcaf7264728920041fbff3a423cefb759",
+  "existing_raw_helper_archive": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/packages/azuracast-native-helper-0.1.0.g2e531489a26d.pkg",
+  "existing_raw_helper_sha256": "69a9b2a15222c3eeb3b8d53fc622c11d30af4a4e58dae032dff0dd214098bbc0",
+  "existing_raw_helper_headers": [
+    {
+      "name": "+COMPACT_MANIFEST",
+      "uid": 0,
+      "gid": 0,
+      "uname": "root",
+      "gname": "wheel",
+      "mode": "0o644",
+      "mtime": 0
+    },
+    {
+      "name": "+MANIFEST",
+      "uid": 0,
+      "gid": 0,
+      "uname": "root",
+      "gname": "wheel",
+      "mode": "0o644",
+      "mtime": 0
+    },
+    {
+      "name": "/usr/local/libexec/azuracast/daemon-launch",
+      "uid": 65534,
+      "gid": 65534,
+      "uname": "root",
+      "gname": "wheel",
+      "mode": "0o555",
+      "mtime": 1796518378
+    }
+  ],
+  "failed_archive_sha256": "ef425564bcf4ff704711d80541f8ed4c93c50c8944e11ed60948d83cc8cbfd7e",
+  "failed_root_staging_accessed": false,
+  "candidate_construction_executed": false
+}
