@@ -1,0 +1,13 @@
+cd /repos/azuracast-bsd
+python3.12 tests/NativeDistribution/bootstrap_native.py \
+  --profile /home/anne/.cache/azuracast-qualification/application/milestone6/profile \
+  --vendor /home/anne/.cache/azuracast-qualification/application/milestone11/pg-startup-layout.vb5xf4op/application/vendor \
+  --helper /home/anne/.cache/azuracast-qualification/application/milestone10/bin/daemon-launch \
+  --go-binaries /home/anne/.cache/azuracast-qualification/application/milestone11/installed-bindings-development/bin \
+  --icu-adapter /home/anne/.cache/azuracast-qualification/application/icu-data-path.so \
+  --icu-data /home/anne/.cache/azuracast-qualification/application/runtime/usr/local/share/icu/76.1 \
+  --output NEW_PRIVATE_OUTPUT_DIRECTORY
+
+This initializes only new private synthetic infrastructure. It never uses installed rc services.
+The output directory must not already exist. The short socket/data directory is new beneath /tmp.
+See focused-final.json and bootstrap_core.json for the remaining exact development commands.

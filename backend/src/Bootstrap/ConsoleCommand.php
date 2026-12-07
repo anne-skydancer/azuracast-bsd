@@ -8,6 +8,7 @@ use App\Enums\SupportedLocales;
 use App\Environment;
 use App\Utilities\EnvironmentFile;
 use Closure;
+use InvalidArgumentException;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -99,7 +100,10 @@ final class ConsoleCommand extends Command
         $bootstrap = new Bootstrap($this->environment, $this->installation, ($this->operations)());
         try {
             $bootstrap->run($changes, $confirmed, static fn(string $stage) => $io->writeln('Initializing: ' . $stage));
-        } catch (RuntimeException $error) {
+        } catch (AdministratorPreparationRequired $error) {
+            $io->warning($error->getMessage());
+            return AdministratorPreparationRequired::EXIT_STATUS;
+        } catch (RuntimeException | InvalidArgumentException $error) {
             $io->error($error->getMessage());
             return self::FAILURE;
         }

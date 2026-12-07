@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "source_revision": "c278fd16e99971fa05b43ae47ef24da48789569d",
+  "scope": "Private source integration, synthetic preconfigured local infrastructure; not installed acceptance",
+  "fixture": "/tmp/azm11-app.xbdnw_er",
+  "readiness": true,
+  "repeat_preserved": true,
+  "user_record_preserved": true
+}

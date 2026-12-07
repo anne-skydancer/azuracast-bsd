@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+    "/repos/azuracast-bsd/tests/NativeDistribution/installed_bindings.php",
+    "/home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/autoload.php",
+    "/tmp/azm11-final.0t71jt8x/run",
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile",
+    "/home/anne/.cache/azuracast-qualification/application/milestone10/bin/daemon-launch"
+  ],
+  "exit": 0,
+  "stdout": "PASS installed_cron_before_bootstrap_is_read_only\nPASS administrator_preparation_is_denied_to_the_application_identity\nPASS postgres_helper_rejects_an_invalid_identity_before_any_connection\nPASS fixed_administrator_handoff_preserves_incomplete_state\nPASS repeated_handoff_keeps_the_same_database_password\nPASS installed_backup_location_uses_selected_data_root\nPASS accepted_legacy_backup_location_unchanged\nPASS installed_retry_never_silently_restores_a_leftover_migration_dump\nPASS real_nginx_and_fpm_accept_the_rendered_configuration\nPASS sftp_retains_application_auth_and_private_persistent_hostkeys\nPASS generated_private_keys_and_configuration_are_owner_only\nPASS retry_preserves_the_existing_tls_identity\nPASS external_and_internal_fpm_are_separate_and_only_internal_marks_trusted_requests\nPASS centrifugo_administration_binds_loopback\nPASS configuration_validation_failure_restores_previous_working_files\nPASS invalid_existing_tls_is_retained_and_activation_denied\nPASS malformed_supplied_chain_is_preserved_and_denied\nPASS legacy_certificate_directory_is_preserved_instead_of_shadowed\nPASS linked_directory_is_not_adopted\n",
+  "stderr": ""
+}

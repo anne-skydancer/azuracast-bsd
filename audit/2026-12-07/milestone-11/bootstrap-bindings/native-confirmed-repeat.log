@@ -1,0 +1,9 @@
+Initializing: configuration
+Initializing: database
+Initializing: schema
+Initializing: services
+Initializing: readiness
+
+ [OK] Native infrastructure bootstrap completed.
+
+Visit https://bsdbuild.skydancerfamily.net:62954/ to continue in AzuraCast.

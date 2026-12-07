@@ -1,0 +1,57 @@
+{
+  "system": "15.1-RELEASE-p8",
+  "binaries": {
+    "php": {
+      "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "sha256": "d849a17ad2a0c1d38c8ff58ab11929603c6b09e21798d8b43712b4830255e30b",
+      "version_output": "PHP 8.5.13 (cli) (built: Nov 28 2026 02:44:44) (NTS)\nCopyright (c) The PHP Group\nZend Engine v4.5.13, Copyright (c) Zend Technologies\n    with Zend OPcache v8.5.13, Copyright (c), by Zend Technologies\n"
+    },
+    "postgresql": {
+      "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/bin/postgres",
+      "sha256": "674c8ea93df7bae874d2645b495eed3670ad972aa0fbbaf6760f03e4983c3815",
+      "version_output": "postgres (PostgreSQL) 18.7\n"
+    },
+    "valkey": {
+      "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/bin/valkey-server",
+      "sha256": "53b4d7e2bce1d619d0f496062b5942201043a83acea9b5e35053cc04cf9529be",
+      "version_output": "Valkey server v=9.1.3 sha=00000000:0 malloc=libc bits=64 build=27c717a6fb8dd3c\n"
+    },
+    "nginx": {
+      "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/sbin/nginx",
+      "sha256": "6e23d91ae4e431f4bf2a9269beecbe083867b086be54ce803258fa32be127705",
+      "version_output": "nginx version: nginx/1.30.8\n"
+    },
+    "php-fpm": {
+      "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/sbin/php-fpm",
+      "sha256": "0097d6696f6b9127b0f701ee845d702d4f992045cb9ec7dc813a1b05dfb53e8f",
+      "version_output": "PHP 8.5.13 (fpm-fcgi) (built: Nov 28 2026 02:44:44) (NTS)\nCopyright (c) The PHP Group\nZend Engine v4.5.13, Copyright (c) Zend Technologies\n    with Zend OPcache v8.5.13, Copyright (c), by Zend Technologies\n"
+    },
+    "sftpgo": {
+      "path": "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-bindings-development/bin/sftpgo",
+      "sha256": "b5b3e4fa416cf95353876b771af22fcf2cb8cb1a8a9cf0bd7f725284e0266054",
+      "version_output": "SFTPGo 2.7.6 +metrics +azblob +gcs +s3 +bolt +mysql +pgsql +sqlite -unixcrypt +portable\n"
+    },
+    "centrifugo": {
+      "path": "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-bindings-development/bin/centrifugo",
+      "sha256": "a1890ea1edfd82b04ff1cb749a670506f89e0056b8ccce608b5e478a3c5309cc",
+      "version_output": "Centrifugo v6.10.4 (Go version: go1.27.4)\n"
+    },
+    "daemon": {
+      "path": "/usr/sbin/daemon",
+      "sha256": "f197a294c50f5e839264dea6904c2bdfdaa21483d0296d3afea49c114ba9d00b",
+      "version_output": "base/accepted helper; version not separately reported"
+    },
+    "daemon-launch": {
+      "path": "/home/anne/.cache/azuracast-qualification/application/milestone10/bin/daemon-launch",
+      "sha256": "7351a11e9cf734a699fab5838d4c420d36fb5091cfb7a6123f07e790116bab7e",
+      "version_output": "base/accepted helper; version not separately reported"
+    }
+  },
+  "scope": "Private development profile. Installed runtime2 qualification remains separate; no installed-candidate promotion.",
+  "private_icu_adapter": "/home/anne/.cache/azuracast-qualification/application/icu-data-path.so",
+  "php_executable": {
+    "path": "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/bin/php",
+    "sha256": "3bcbea3f085f044fb6c40b0a3bceb599f69b6ff51e81908f5c238d6375b721ec"
+  },
+  "private_icu_adapter_sha256": "03377709766cb6e29226f205690c3cd3030837b4d5c163ded6538710748d27ce"
+}

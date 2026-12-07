@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+    "/repos/azuracast-bsd/tests/NativeDistribution/bootstrap_failures.php",
+    "/home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/autoload.php",
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-bindings-development/accepted-controls/bootstrap_failures-7d7eb2ab",
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php"
+  ],
+  "exit": 0,
+  "stdout": "{\n    \"mode\": \"\\/home\\/anne\\/.cache\\/azuracast-qualification\\/application\\/milestone11\\/installed-bindings-development\\/accepted-controls\\/bootstrap_failures-7d7eb2ab\",\n    \"checks\": {\n        \"credentials_not_reproducible_from_mt_seed\": true,\n        \"credential_length_and_alphabet_preserved\": true,\n        \"outer_setup_preserves_migration_failure_exit\": true,\n        \"outer_setup_does_not_run_later_mutations\": true\n    },\n    \"child_commands_observed\": [\n        \"azuracast:setup:migrate\"\n    ]\n}\n",
+  "stderr": ""
+}

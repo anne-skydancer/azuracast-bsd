@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App;
 
+use App\Entity\StorageLocation;
 use App\Enums\ApplicationEnvironment;
 use App\Enums\ReleaseChannel;
 use App\Installer\EnvFiles\AzuraCastEnvFile;
@@ -279,6 +280,17 @@ final class Environment
                 $this->getParentDirectory() . '/storage/uploads',
                 $this->getParentDirectory() . '/uploads',
             ]);
+    }
+
+    public function hasNativeDataDirectory(): bool
+    {
+        return array_key_exists(self::DATA_DIR, $this->data);
+    }
+
+    public function getDefaultBackupDirectory(): string
+    {
+        return $this->hasNativeDataDirectory()
+            ? $this->getParentDirectory() . '/backups' : StorageLocation::DEFAULT_BACKUPS_PATH;
     }
 
     /**

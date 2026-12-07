@@ -1,0 +1,47 @@
+{
+  "native-application-stop.log": {
+    "raw_sha256": "ee083b1e2b763d21707592460fb6c1a08a02584f58ca071f51c7544bf8b991bc",
+    "curated_sha256": "ee083b1e2b763d21707592460fb6c1a08a02584f58ca071f51c7544bf8b991bc",
+    "normalization": "Trailing display padding and final empty lines removed; raw originals retained in the private qualification cache."
+  },
+  "native-bootstrap.log": {
+    "raw_sha256": "24f618e3ae6a5a511ca49943271d28f6b74bd9b3eb78e4c4c50fce6483f2b425",
+    "curated_sha256": "453b81f02bb3ad03efa51dfc7f73869bd319423af43de174606a5ce95950c182",
+    "normalization": "Trailing display padding and final empty lines removed; raw originals retained in the private qualification cache."
+  },
+  "native-confirmed-repeat.log": {
+    "raw_sha256": "24f618e3ae6a5a511ca49943271d28f6b74bd9b3eb78e4c4c50fce6483f2b425",
+    "curated_sha256": "453b81f02bb3ad03efa51dfc7f73869bd319423af43de174606a5ce95950c182",
+    "normalization": "Trailing display padding and final empty lines removed; raw originals retained in the private qualification cache."
+  },
+  "native-denied-database-password.log": {
+    "raw_sha256": "d6475bad3ac64813a2e498b745477989dfacbce9da2bd50ec6cf54f270f0f68f",
+    "curated_sha256": "d6475bad3ac64813a2e498b745477989dfacbce9da2bd50ec6cf54f270f0f68f",
+    "normalization": "Trailing display padding and final empty lines removed; raw originals retained in the private qualification cache."
+  },
+  "native-postgres-stop.log": {
+    "raw_sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+    "curated_sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+    "normalization": "Trailing display padding and final empty lines removed; raw originals retained in the private qualification cache."
+  },
+  "native-unconfirmed-repeat.log": {
+    "raw_sha256": "3a88dcfdb80b0824832d362512723fe77753a78944f38d92cc729d1ec952885b",
+    "curated_sha256": "3a88dcfdb80b0824832d362512723fe77753a78944f38d92cc729d1ec952885b",
+    "normalization": "Trailing display padding and final empty lines removed; raw originals retained in the private qualification cache."
+  },
+  "phpcs.txt": {
+    "raw_sha256": "0012c270ed9d756afd84e993e603998f8ba4eae9ed53cf9c1258a8f7497fba05",
+    "curated_sha256": "0012c270ed9d756afd84e993e603998f8ba4eae9ed53cf9c1258a8f7497fba05",
+    "normalization": "Trailing display padding and final empty lines removed; raw originals retained in the private qualification cache."
+  },
+  "phpstan.txt": {
+    "raw_sha256": "9dd3eeb023e498eff4ab6e14af3d76d6e6c7672da330c9e3edf35753590df0d7",
+    "curated_sha256": "fa6ea2359067eb44320a11b96811bde2ce42d1674af3707eca14ecd3e5f371fb",
+    "normalization": "Trailing display padding and final empty lines removed; raw originals retained in the private qualification cache."
+  },
+  "reproduce.txt": {
+    "raw_sha256": "f8a88f07bcc1b7790f86fdc89d90212f129a13b01bfc747dcad3a6be59d61305",
+    "curated_sha256": "f8a88f07bcc1b7790f86fdc89d90212f129a13b01bfc747dcad3a6be59d61305",
+    "normalization": "Trailing display padding and final empty lines removed; raw originals retained in the private qualification cache."
+  }
+}

@@ -79,6 +79,7 @@ final readonly class Bootstrap
                 if ($progress !== null) {
                     $progress($stage);
                 }
+                NativeConfiguration::directory(dirname($path));
                 EnvironmentFile::write($path, $values);
                 $state['completed'][] = $stage;
                 $this->installation->save($state);
@@ -100,10 +101,13 @@ final readonly class Bootstrap
                 $state['status'] = 'complete';
                 $this->installation->save($state);
                 return ['status' => 'complete', 'readiness' => $observed];
-            } catch (Throwable) {
+            } catch (Throwable $error) {
                 $state['status'] = 'failed';
                 $state['failed_stage'] = $stage;
                 $this->installation->save($state);
+                if ($error instanceof AdministratorPreparationRequired) {
+                    throw $error;
+                }
                 // Underlying exceptions can include credentials. Expose only the failed stage.
                 throw new RuntimeException(
                     'Bootstrap failed during ' . $stage . '; completed work is retained for retry.'

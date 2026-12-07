@@ -88,6 +88,16 @@ try {
     if ($action === 'version') {
         $result = ['utility' => 'azuractl', 'lifecycle' => 'native', 'interface_version' => 1];
     } elseif ($action === 'schedule') {
+        if ($environment->hasNativeDataDirectory()) {
+            // Installed cron is present before bootstrap. Inspection must not create lifecycle state
+            // that would turn an otherwise empty installation into apparent existing data.
+            $installation = new \App\Bootstrap\Installation($environment->getParentDirectory(),
+                $environment->getEnvironmentFilePath(), '/var/db/postgres/data18');
+            if ($installation->inspect()['kind'] !== 'configured') {
+                echo json_encode(['phase' => 'bootstrap_incomplete', 'ready' => false], JSON_THROW_ON_ERROR) . PHP_EOL;
+                exit(0);
+            }
+        }
         if ($stationId !== null || $names !== []) {
             throw new RuntimeException('The scheduler does not accept service or station arguments.');
         }

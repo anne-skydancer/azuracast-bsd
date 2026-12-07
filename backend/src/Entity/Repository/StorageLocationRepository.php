@@ -11,6 +11,7 @@ use App\Entity\Enums\StorageLocationTypes;
 use App\Entity\Station;
 use App\Entity\StorageLocation;
 use App\Entity\StorageLocationAdapter\StorageLocationAdapterInterface;
+use App\Environment;
 use InvalidArgumentException;
 
 /**
@@ -91,7 +92,7 @@ final class StorageLocationRepository extends Repository
                 StorageLocationTypes::Backup,
                 StorageLocationAdapters::Local
             );
-            $record->path = StorageLocation::DEFAULT_BACKUPS_PATH;
+            $record->path = $this->di->get(Environment::class)->getDefaultBackupDirectory();
             $this->em->persist($record);
         }
 

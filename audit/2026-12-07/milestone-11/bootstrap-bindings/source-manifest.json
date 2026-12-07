@@ -1,0 +1,125 @@
+{
+  "base_revision": "c278fd16e99971fa05b43ae47ef24da48789569d",
+  "files": {
+    "backend/bin/azuractl": {
+      "sha256": "012f66a63b522aad360439ff8869af5e264c602b49e64b0b0a5397cfe4635f33",
+      "bytes": 11818,
+      "mode": "0o755"
+    },
+    "backend/bin/bootstrap": {
+      "sha256": "d145a9d5e49504c340889bf90da10cacf0ad5d025d6a3baf5c48b656d91769de",
+      "bytes": 1951,
+      "mode": "0o755"
+    },
+    "backend/src/Bootstrap/AdministratorPreparationRequired.php": {
+      "sha256": "e9e8a1eac40c7ee2fab312a0562124b67ddb68396cc2e7970f7a345d0f61c81c",
+      "bytes": 536,
+      "mode": "0o644"
+    },
+    "backend/src/Bootstrap/Bootstrap.php": {
+      "sha256": "a3e499c285777604da9262e672645b0203ec349d205be5ee8a279f0efb546f90",
+      "bytes": 5967,
+      "mode": "0o644"
+    },
+    "backend/src/Bootstrap/Configuration.php": {
+      "sha256": "3014098ab77cebf7a8811fb4984dda2d91034913136792abc3b5dd5ec849e73a",
+      "bytes": 4266,
+      "mode": "0o644"
+    },
+    "backend/src/Bootstrap/ConsoleCommand.php": {
+      "sha256": "e12bc82861acbfb58f20f8b151e9c5727110262470f22275c9d6457196473dda",
+      "bytes": 5017,
+      "mode": "0o644"
+    },
+    "backend/src/Bootstrap/Installation.php": {
+      "sha256": "6c217d21b95a3240773abc3289ba17bd290968067494f2366b42a8f10f792d95",
+      "bytes": 5477,
+      "mode": "0o644"
+    },
+    "backend/src/Bootstrap/InterfaceSelection.php": {
+      "sha256": "000ec82c56c3ffb6d54d90669feec95278dbf5145b53b13e9945be3c4651007e",
+      "bytes": 1057,
+      "mode": "0o644"
+    },
+    "backend/src/Bootstrap/NativeConfiguration.php": {
+      "sha256": "8662334c236dfa7ca7a44dfe573d8a575e9d24ca72b22857e6aa0ab2d186d8a3",
+      "bytes": 13261,
+      "mode": "0o644"
+    },
+    "backend/src/Bootstrap/NativeOperations.php": {
+      "sha256": "769bc250951db790b567b660f80fd1fab1ca90510c67519cfe0c29718e600e1a",
+      "bytes": 9258,
+      "mode": "0o644"
+    },
+    "backend/src/Bootstrap/Operations.php": {
+      "sha256": "640ca9cf1c40f8b4865ff0c8bc448366a2a7f6a815529ae8c6afb431b38648ac",
+      "bytes": 688,
+      "mode": "0o644"
+    },
+    "backend/src/Environment.php": {
+      "sha256": "6ff72a96139abba4c207332ea112f10e7b6e2edc1333c5a463287e7430649a2d",
+      "bytes": 19878,
+      "mode": "0o644"
+    },
+    "backend/src/Console/Command/AbstractDatabaseCommand.php": {
+      "sha256": "df1f22f190bd45aae1b51d9fc23ddc0b1c2d3c767a5221fba60fa2343692d9f0",
+      "bytes": 3752,
+      "mode": "0o644"
+    },
+    "backend/src/Entity/Repository/StorageLocationRepository.php": {
+      "sha256": "dd76d733d52825bb96d01f05b2b18ca05e71e62ed7cd63fef7f39f4dd70fa367",
+      "bytes": 4218,
+      "mode": "0o644"
+    },
+    "freebsd/distribution/azuracast-bootstrap.sh": {
+      "sha256": "c5ed4e0019f4c8896738fcf0cf96f4b50e3ab69777fc2e06e05bad46ec1a9693",
+      "bytes": 7355,
+      "mode": "0o755"
+    },
+    "freebsd/distribution/azuracast.cron": {
+      "sha256": "ac64fa9da17e25841f2ae0e3a515a221bdbfa5f23cb5407a5f2f9279fa646d51",
+      "bytes": 235,
+      "mode": "0o644"
+    },
+    "freebsd/distribution/azuracast.rc": {
+      "sha256": "0cceeaa2e8a9ec9e5a1c89ed470c6e5167b5f18c41f465ecdbd15453fe2766cc",
+      "bytes": 2286,
+      "mode": "0o755"
+    },
+    "freebsd/distribution/azuractl.sh": {
+      "sha256": "cc996241981bbed0a96083ace60e428331f8cbeff5a59f53437526848cd6957e",
+      "bytes": 710,
+      "mode": "0o755"
+    },
+    "freebsd/distribution/bootstrap-user.sh": {
+      "sha256": "e315e3426f8d0e8a74ecf48e3d7d095633e7f812eff597334b203e83fe3e168d",
+      "bytes": 433,
+      "mode": "0o755"
+    },
+    "freebsd/distribution/post-install.sh": {
+      "sha256": "f63ef4d29ea09136e5d791145568e4f961231977135da507719f7d98295f257d",
+      "bytes": 1280,
+      "mode": "0o755"
+    },
+    "freebsd/distribution/postgresql-provision.php": {
+      "sha256": "edb261ab37218231ef2b277448681444d99f2d6b5a88aa94977f27e278ffd33f",
+      "bytes": 3836,
+      "mode": "0o644"
+    },
+    "freebsd/distribution/process-identity.php": {
+      "sha256": "fb304abcb5e516bd49ce385cd68fd189ba59abff513e218cd1fcc94d14c254f3",
+      "bytes": 783,
+      "mode": "0o644"
+    },
+    "tests/NativeDistribution/installed_bindings.php": {
+      "sha256": "a45a233d73761e79c5429c752dd44410e0c8024a1f0d67668d35bce628ad6604",
+      "bytes": 8767,
+      "mode": "0o644"
+    },
+    "tests/NativeDistribution/bootstrap_native.py": {
+      "sha256": "3ff97745bc018e6cc09790fd2f62f48ce91d9b296b81c52eb653eb84d19314cc",
+      "bytes": 10004,
+      "mode": "0o644"
+    }
+  }
+}

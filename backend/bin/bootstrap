@@ -1,0 +1,43 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+// Refuse root and mismatched identities before loading application/vendor code.
+$root = dirname(__DIR__, 2);
+try {
+    require $root . '/freebsd/distribution/process-identity.php';
+    if (PHP_SAPI !== 'cli') {
+        throw new RuntimeException('CLI required.');
+    }
+    azuracastBootstrapIdentity();
+} catch (Throwable) {
+    fwrite(STDERR, "Run the shared bootstrap as the unprivileged application identity.\n");
+    exit(77);
+}
+$loader = require (getenv('COMPOSER_VENDOR_DIR') ?: $root . '/vendor') . '/autoload.php';
+$loader->addPsr4('App\\', $root . '/backend/src/', true);
+
+try {
+    $environment = App\AppFactory::buildEnvironment();
+    $installation = new App\Bootstrap\Installation($environment->getParentDirectory(),
+        $environment->getEnvironmentFilePath(), getenv('AZURACAST_POSTGRES_DATA') ?: '/var/db/postgres/data18');
+    if (($argv[1] ?? '') === '--provisioning-input') {
+        // Data export only: the administrator passes this through to a fixed postgres-identity helper.
+        $environment->assertEnvironmentFileReady();
+        if ($installation->inspect()['kind'] !== 'incomplete') {
+            throw new RuntimeException('OS preparation requires a retained incomplete bootstrap.');
+        }
+        echo json_encode($environment->getDatabaseSettings(), JSON_THROW_ON_ERROR) . PHP_EOL;
+        exit(0);
+    }
+    App\Enums\SupportedLocales::createForCli($environment);
+    $console = new Symfony\Component\Console\Application('AzuraCast native bootstrap');
+    $console->addCommand(new App\Bootstrap\ConsoleCommand($environment, $installation,
+        static fn() => new App\Bootstrap\NativeOperations($environment)));
+    $console->setDefaultCommand('azuracast:bootstrap', true);
+    $console->run();
+} catch (Throwable) {
+    fwrite(STDERR, "Bootstrap initialization failed. Check the selected private configuration and service identity.\n");
+    exit(1);
+}

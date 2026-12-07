@@ -7,7 +7,6 @@ namespace App\Console\Command;
 use App\Console\Command\Traits\PassThruProcess;
 use App\Container\EntityManagerAwareTrait;
 use App\Container\EnvironmentAwareTrait;
-use App\Entity\StorageLocation;
 use Exception;
 use RuntimeException;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -59,12 +58,18 @@ abstract class AbstractDatabaseCommand extends CommandAbstract
     ): string {
         $io->section(__('Backing up initial database state...'));
 
-        $tempDir = StorageLocation::DEFAULT_BACKUPS_PATH;
+        $tempDir = $this->environment->getDefaultBackupDirectory();
         $dbDumpPath = $tempDir . '/pre_migration_db.sql';
 
         $fs = new Filesystem();
 
         if ($fs->exists($dbDumpPath)) {
+            if ($this->environment->hasNativeDataDirectory()) {
+                throw new RuntimeException(
+                    'A previous migration backup is retained. Review and explicitly recover or archive it '
+                    . 'before retrying; bootstrap will not restore old data automatically.'
+                );
+            }
             $io->info([
                 __('We detected a database restore file from a previous (possibly failed) migration.'),
                 __('Attempting to restore that now...'),
