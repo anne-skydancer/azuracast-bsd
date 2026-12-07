@@ -1,0 +1,22 @@
+{
+  "archive_sha256": "954e3c779d550bbd59369d35d4e3762561d948e098952f0265e2e858dd14d26a",
+  "archive_bytes": 35407880,
+  "installed_inventory_unchanged": true,
+  "workflow_schema_setup_passed": true,
+  "failure": "Fixture reads a freshly created inverse station.playlists collection before refreshing/re-querying persisted associations. StationPlaylist constructor assigns owning station only.",
+  "local_constructor_reproduction": {
+    "exit": 0,
+    "stdout": "{\"owning_station_assigned\":true,\"inverse_collection_still_empty\":true,\"database_connected\":false}\n",
+    "stderr": ""
+  },
+  "accepted_reference": "tests/ApplicationBroadcast/setup.php refreshes station after initializeConfiguration and clears/refetches station/playlist after media insertion before queue building.",
+  "fixture_v2_repair": "Refresh station; query and assert actual persisted default playlist; clear/refetch station/playlist before scheduler, following accepted fixture practice.",
+  "v1_preserved": true,
+  "v1_php_sha256": "47ba79dac20206b6a33eaa4199b73987a09375864d4e14568e533ad8756a8885",
+  "v2_php_sha256": "25d7880f8180187df5b8a07fe92a465e13e8b5a9af43bdd50760bff1a7a7f91d",
+  "application_source_changed": false,
+  "postgresql_incompatibility_demonstrated": false,
+  "clean_shutdown": true,
+  "postmaster_pid_absent": true,
+  "queue_feedback_restart_recovery_tests_executed": false
+}

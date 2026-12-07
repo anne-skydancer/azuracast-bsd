@@ -1,0 +1,3 @@
+workflow_application_phase_exit_status=255
+complete_native_bootstrap=NOT_QUALIFIED
+workflow_assertions=SEE_UNPRIVILEGED_RESULTS

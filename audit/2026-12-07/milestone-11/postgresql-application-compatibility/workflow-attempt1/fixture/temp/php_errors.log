@@ -1,0 +1,4 @@
+[07-Dec-2026 00:43:58 UTC] PHP Fatal error:  Uncaught Error: Attempt to assign property "order" on false in /var/tmp/m11-pg-app-inputs.cd34cAdD/m11-pg-app-batch-v1/workflows.php:98
+Stack trace:
+#0 {main}
+  thrown in /var/tmp/m11-pg-app-inputs.cd34cAdD/m11-pg-app-batch-v1/workflows.php on line 98

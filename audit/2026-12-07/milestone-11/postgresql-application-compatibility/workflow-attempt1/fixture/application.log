@@ -1,0 +1,38 @@
+AzuraCast Setup
+===============
+
+Welcome to AzuraCast. Please wait while some key dependencies of AzuraCast are set up...
+
+Running Database Migrations
+---------------------------
+
+
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+Running database migrations...
+------------------------------
+
+
+ [OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000400                        
+
+
+
+ [OK] Database migration completed!                                             
+
+
+Reload System Data
+------------------
+
+
+ [OK] Local cache flushed.
+PASS workflow schema setup
+
+Fatal error: Uncaught Error: Attempt to assign property "order" on false in /var/tmp/m11-pg-app-inputs.cd34cAdD/m11-pg-app-batch-v1/workflows.php:98
+Stack trace:
+#0 {main}
+  thrown in /var/tmp/m11-pg-app-inputs.cd34cAdD/m11-pg-app-batch-v1/workflows.php on line 98

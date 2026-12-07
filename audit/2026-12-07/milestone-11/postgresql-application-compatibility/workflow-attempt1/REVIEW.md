@@ -1,0 +1,7 @@
+# Installed workflow attempt 1 — 7 December 2026
+
+Evidence SHA-256: 954e3c779d550bbd59369d35d4e3762561d948e098952f0265e2e858dd14d26a. Installation inventory is unchanged. Current-schema application setup passed. The fixture then failed before scheduler/concurrency/feedback checks while assigning order on false from station.playlists->first(). Its private PostgreSQL server shut down successfully, subsequent status is 3 and no PID file remains. Earlier fresh/upgrade qualification remains valid.
+
+The new fixture had not refreshed the newly initialized station's inverse playlist collection. Source StationPlaylist::__construct assigns the owning station but does not append to that in-memory inverse collection. A no-database native constructor reproduction confirms this behavior. The accepted ApplicationBroadcast setup refreshes station and later clears/refetches entities before queue building. This is a fixture association-state error, not demonstrated PostgreSQL or application behavior failure.
+
+V2 retains the original fixture/driver files and all assertions, refreshes the station, queries and explicitly asserts the persisted default playlist, then clears/refetches station/playlist before invoking the scheduler. No new playlist is fabricated to bypass initialization. Original application code, package profile, earlier evidence and baseline controls are unchanged. The new installed v2 execution remains pending; syntax/guard/protocol checks pass. No concurrency, feedback, restart or checkpoint recovery result is claimed from attempt 1.
