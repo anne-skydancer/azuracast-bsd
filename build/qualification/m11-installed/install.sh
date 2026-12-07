@@ -25,14 +25,17 @@ tab=$(printf '\t')
 while IFS="$tab" read -r name version filename expected; do
     case "$filename" in */*|*..*) echo 'Invalid archive basename.' >&2; exit 1;; esac
     [ "$(sha256 -q "$inputs/packages/$filename")" = "$expected" ] || exit 1
-    actual=$(/usr/local/sbin/pkg -C "$inputs/pkg.conf" query '%n|%v' | awk -F '|' -v wanted="$name" '$1 == wanted {print $2}')
-    if [ "$actual" != "$version" ]; then
-        /usr/local/sbin/pkg -C "$inputs/pkg.conf" add -f "$inputs/packages/$filename"
-    fi
+    # Name/version is not a build identity (notably PostgreSQL LLVM on/off).
+    # Always replace it with these exact SHA-256-reviewed archive bytes.
+    /usr/local/sbin/pkg -C "$inputs/pkg.conf" add -f "$inputs/packages/$filename"
 done < "$inputs/install-order.tsv"
 /usr/local/sbin/pkg -C "$inputs/pkg.conf" query '%n|%v' > "$inputs/packages-after.txt"
+set --
 while IFS="$tab" read -r name version filename expected; do
     grep -F -x "$name|$version" "$inputs/packages-after.txt" >/dev/null || exit 1
+    set -- "$@" "$name"
 done < "$inputs/install-order.tsv"
-/usr/local/sbin/pkg -C "$inputs/pkg.conf" check -s azuracast-bsd azuracast-engine azuracast-native-helper
+[ "$#" -eq 111 ] || { echo 'Incomplete selected runtime set.' >&2; exit 1; }
+# Verify every selected package payload, not just the three application packages.
+/usr/local/sbin/pkg -C "$inputs/pkg.conf" check -s "$@"
 echo 'PASS: offline candidate installation and installed payload verification.'

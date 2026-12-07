@@ -1,0 +1,32 @@
+{
+  "scope": "Targeted syntax/argv and mocked package-control-flow checks; no package construction, installation or service operation",
+  "userland_probe": [
+    "/bin/freebsd-version",
+    "-u"
+  ],
+  "selected_packages": 111,
+  "cases": {
+    "matching_versions": {
+      "exit": 0,
+      "exact_archive_adds": 111,
+      "full_set_checksum_checks": 1
+    },
+    "checksum_failure": {
+      "exit": 37,
+      "exact_archive_adds": 111,
+      "full_set_checksum_checks": 1
+    },
+    "missing_selected": {
+      "exit": 1,
+      "exact_archive_adds": 111,
+      "full_set_checksum_checks": 0
+    },
+    "bad_archive": {
+      "exit": 1,
+      "exact_archive_adds": 0,
+      "full_set_checksum_checks": 0
+    }
+  },
+  "application_revision": "dae587a367e56479aba2202de0fb7312b9dd08ab",
+  "privileged_execution": false
+}

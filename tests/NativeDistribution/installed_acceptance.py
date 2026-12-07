@@ -179,7 +179,7 @@ try:
         (work / 'runtime-profile.json').write_text(json.dumps({'uname': list(os.uname()),
             'environment': env, 'source': Path('/usr/local/share/azuracast/.gitinfo').read_text(),
             'scope': 'Normal installed paths; no LD_LIBRARY_PATH, LD_PRELOAD or ICU relocation adapter'}, indent=2) + '\n')
-        command('userland-version', ['/bin/freebsd-version', '-ku'])
+        command('userland-version', ['/bin/freebsd-version', '-u'])
         app.mkdir(mode=0o700)
         import pwd
         account = pwd.getpwnam('azuracast'); os.chown(app, account.pw_uid, account.pw_gid)
