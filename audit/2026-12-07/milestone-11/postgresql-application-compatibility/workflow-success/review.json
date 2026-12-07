@@ -1,0 +1,279 @@
+{
+  "reviewed_at_utc": "2026-12-07T01:08:32.652663+00:00",
+  "archive": "/repos/m11-pg-app-resume.z998ymht.tar.gz",
+  "sha256": "7a5a5e1a0a9f79c3e98195255eedcff9a3632acddecc469cdb0c1b0ab611afcc",
+  "bytes": 56152782,
+  "qualified_revision": "c7bec16e28f66343c6db4795e8a70e1d64e60f6a",
+  "application_source_revision": "2e531489a26d04d0ecad334f8b2b9f1d07d918e7",
+  "source_hashes": {
+    "build/qualification/m11-pg-application/administrator-workflows-v2.sh": "f5cd8064675201b7071e931ef0301d5a4d6451528320859f800004b133fe737d",
+    "build/qualification/m11-pg-application/run-workflows-v2.sh": "22d88f00cf266f10ae21fd0515b4d0c085e500f1b344bf7c445208a6e27c3f6e",
+    "build/qualification/m11-pg-application/workflows-v2.php": "25d7880f8180187df5b8a07fe92a465e13e8b5a9af43bdd50760bff1a7a7f91d"
+  },
+  "package_versions": {
+    "brotli": "1.2.1_2,1",
+    "curl": "8.23.0_1",
+    "expat": "2.11.0_1",
+    "fontconfig": "2.18.4,1",
+    "freetype2": "2.14.3_1",
+    "gettext-runtime": "1.0_2",
+    "giflib": "6.1.3_1",
+    "gmp": "6.3.0_1",
+    "icu": "76.1_1,1",
+    "indexinfo": "0.3.1_1",
+    "jbigkit": "2.1_3",
+    "jpeg-turbo": "3.2.1_1",
+    "lerc": "4.3.0",
+    "libdeflate": "1.26",
+    "libffi": "3.8.2",
+    "libgd": "2.3.3_14,1",
+    "libiconv": "1.18_1",
+    "libidn2": "2.3.8",
+    "liblz4": "1.11.1_1,1",
+    "libmaxminddb": "1.14.1_1",
+    "libnghttp2": "1.71.0_1",
+    "libpsl": "0.23.3",
+    "libsodium": "1.0.22",
+    "libssh2": "1.11.1_2,3",
+    "libunistring": "1.5",
+    "libxml2": "2.15.4_1",
+    "libzip": "1.12.1_1",
+    "oniguruma": "6.9.10_1",
+    "pcre2": "10.49_1",
+    "php85": "8.5.13_1",
+    "php85-ctype": "8.5.13_1",
+    "php85-curl": "8.5.13_1",
+    "php85-dom": "8.5.13_1",
+    "php85-ffi": "8.5.13_1",
+    "php85-fileinfo": "8.5.13_1",
+    "php85-filter": "8.5.13_1",
+    "php85-gd": "8.5.13_1",
+    "php85-gmp": "8.5.13_1",
+    "php85-iconv": "8.5.13_1",
+    "php85-intl": "8.5.13_1",
+    "php85-maxminddb": "1.15.0",
+    "php85-mbstring": "8.5.13_1",
+    "php85-pdo": "8.5.13_1",
+    "php85-pdo_pgsql": "8.5.13_1",
+    "php85-redis": "6.3.0",
+    "php85-session": "8.5.13_1",
+    "php85-simplexml": "8.5.13_1",
+    "php85-sockets": "8.5.13_1",
+    "php85-sodium": "8.5.13_1",
+    "php85-tokenizer": "8.5.13_1",
+    "php85-xml": "8.5.13_1",
+    "php85-xmlreader": "8.5.13_1",
+    "php85-xmlwriter": "8.5.13_1",
+    "php85-zip": "8.5.13_1",
+    "php85-zlib": "8.5.13_1",
+    "png": "1.6.59_2",
+    "postgresql18-client": "18.7",
+    "postgresql18-server": "18.7",
+    "readline": "8.3.6_1",
+    "tiff": "4.7.2_1",
+    "webp": "1.6.0",
+    "zstd": "1.6.0"
+  },
+  "composer_versions": {
+    "doctrine/dbal": "4.4.3",
+    "doctrine/migrations": "3.9.7",
+    "doctrine/orm": "3.6.7"
+  },
+  "workflow_assertions": {
+    "workflow schema setup": true,
+    "persisted default playlist a": true,
+    "scheduler persisted queue a": true,
+    "persisted default playlist b": true,
+    "scheduler persisted queue b": true,
+    "independent station library identifiers": true,
+    "concurrent distinct claims a": true,
+    "concurrent distinct claims b": true,
+    "repeated claim reuses persisted row": true,
+    "concurrent identical claim consumes one row": true,
+    "claim requires transaction": true,
+    "rolled-back claim remains available": true,
+    "valid retry claims the rolled-back row": true,
+    "concurrent feedback is acknowledged once": true,
+    "feedback replay across PHP processes is idempotent": true,
+    "conflicting event identity makes no mutation": true,
+    "foreign station identifiers make no mutation": true,
+    "completion persists authoritative reported frames": true,
+    "expired direct feedback makes no mutation": true,
+    "expired observations reconcile into distinct history": true,
+    "reconciliation replay makes no duplicate mutation": true,
+    "independent station history remains untouched": true,
+    "subsequent setup preserves queue/history/receipts": true
+  },
+  "restart_assertions": {
+    "application queue/history/receipts survive PostgreSQL restart": true
+  },
+  "recovery_assertions": {
+    "cloned incomplete checkpoint contains original user": true,
+    "checkpoint has only accepted baseline": true,
+    "actual setup completes recovered checkpoint": true,
+    "recovery retains original user identifiers and data": true,
+    "recovery applies all eight migrations": true,
+    "recovered schema matches current mappings": true
+  },
+  "all_workflow_groups_passed": true,
+  "php_workers": 17,
+  "nextsong_workers": 8,
+  "feedback_workers": 9,
+  "denied_worker_cases": 3,
+  "barrier_files": {
+    "fixture/ready-c97216ab3855-0": {
+      "mtime": 1796605444,
+      "bytes": 5
+    },
+    "fixture/ready-ebbb76e7529f-0": {
+      "mtime": 1796605443,
+      "bytes": 5
+    },
+    "fixture/ready-294225e8c18d-0": {
+      "mtime": 1796605444,
+      "bytes": 5
+    },
+    "fixture/go-0d598e6906f6": {
+      "mtime": 1796605444,
+      "bytes": 2
+    },
+    "fixture/go-433d3485d513": {
+      "mtime": 1796605444,
+      "bytes": 2
+    },
+    "fixture/go-ebbb76e7529f": {
+      "mtime": 1796605443,
+      "bytes": 2
+    },
+    "fixture/go-d64bbaeffbd1": {
+      "mtime": 1796605444,
+      "bytes": 2
+    },
+    "fixture/ready-ebbb76e7529f-3": {
+      "mtime": 1796605443,
+      "bytes": 5
+    },
+    "fixture/go-d6e82a2ba9e4": {
+      "mtime": 1796605444,
+      "bytes": 2
+    },
+    "fixture/ready-0d598e6906f6-0": {
+      "mtime": 1796605444,
+      "bytes": 5
+    },
+    "fixture/go-97ec500f5970": {
+      "mtime": 1796605444,
+      "bytes": 2
+    },
+    "fixture/ready-0b59d6bd3bb0-0": {
+      "mtime": 1796605444,
+      "bytes": 5
+    },
+    "fixture/ready-d64bbaeffbd1-0": {
+      "mtime": 1796605444,
+      "bytes": 5
+    },
+    "fixture/ready-433d3485d513-1": {
+      "mtime": 1796605444,
+      "bytes": 5
+    },
+    "fixture/go-c97216ab3855": {
+      "mtime": 1796605444,
+      "bytes": 2
+    },
+    "fixture/go-294225e8c18d": {
+      "mtime": 1796605444,
+      "bytes": 2
+    },
+    "fixture/go-4ca898f4f3e8": {
+      "mtime": 1796605444,
+      "bytes": 2
+    },
+    "fixture/ready-d6e82a2ba9e4-0": {
+      "mtime": 1796605444,
+      "bytes": 5
+    },
+    "fixture/ready-ebbb76e7529f-1": {
+      "mtime": 1796605443,
+      "bytes": 5
+    },
+    "fixture/go-f4bf586567ce": {
+      "mtime": 1796605444,
+      "bytes": 2
+    },
+    "fixture/go-0b59d6bd3bb0": {
+      "mtime": 1796605444,
+      "bytes": 2
+    },
+    "fixture/ready-c97216ab3855-1": {
+      "mtime": 1796605444,
+      "bytes": 5
+    },
+    "fixture/ready-4ca898f4f3e8-0": {
+      "mtime": 1796605444,
+      "bytes": 5
+    },
+    "fixture/ready-433d3485d513-0": {
+      "mtime": 1796605444,
+      "bytes": 5
+    },
+    "fixture/ready-f4bf586567ce-0": {
+      "mtime": 1796605444,
+      "bytes": 5
+    },
+    "fixture/ready-a8705070109f-0": {
+      "mtime": 1796605444,
+      "bytes": 5
+    },
+    "fixture/ready-ebbb76e7529f-2": {
+      "mtime": 1796605443,
+      "bytes": 5
+    },
+    "fixture/go-a8705070109f": {
+      "mtime": 1796605444,
+      "bytes": 2
+    },
+    "fixture/ready-97ec500f5970-0": {
+      "mtime": 1796605444,
+      "bytes": 5
+    }
+  },
+  "queue_rows": 12,
+  "history_rows": 2,
+  "receipt_rows": 3,
+  "station_ids": {
+    "a": 1,
+    "b": 2
+  },
+  "original_checkpoint_files_hash_verified": 2039,
+  "original_checkpoint_preserved": true,
+  "clean_shutdown": true,
+  "main_and_recovery_pid_files_absent": true,
+  "controlled_server_diagnostics": {
+    "fixture/server.log": [
+      "2026-12-07 01:04:04.767 UTC [34857] FATAL:  role \"m11_nonexistent_role\" does not exist",
+      "2026-12-07 01:04:04.787 UTC [36156] ERROR:  relation \"station\" does not exist at character 22"
+    ],
+    "fixture/recovery-server.log": []
+  },
+  "installed_inventory_unchanged": true,
+  "candidate_compatible_with_tested_profile": true,
+  "runtime2_promoted_to_baseline": false,
+  "complete_native_bootstrap_qualified": false,
+  "production_performance_qualified": false,
+  "security_acceptance_inferred": false,
+  "accepted_feedback_deliveries": 6,
+  "distinct_accepted_feedback_event_ids": 3,
+  "accepted_nextsong_deliveries": 8,
+  "negative_feedback_results": [
+    "Retained reference belongs to another station.",
+    "Native delivery expired; retained observations require reconciliation.",
+    "Feedback identity reused with a different payload."
+  ],
+  "receipt_history_station_links_verified": true,
+  "reconciled_history_ids": [
+    2
+  ],
+  "original_workflow_assertion_labels_preserved": true,
+  "readiness_scope": "Actual native connectivity/station-table probe: ready, wrong role, empty schema, offline and recovered. This does not qualify pending-migration detection; full schema readiness belongs to the separate M11 installation gate."
+}

@@ -1,0 +1,11 @@
+2026-12-07 01:04:05.470 UTC [50715] LOG:  starting PostgreSQL 18.7 on x86_64-portbld-freebsd15.1, compiled by FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2), 64-bit
+2026-12-07 01:04:05.470 UTC [50715] LOG:  listening on Unix socket "/var/tmp/m11-pg-app-batch.cgyGIP6C/home/workflow.UyzYhYXt/recovery-socket/.s.PGSQL.15432"
+2026-12-07 01:04:05.471 UTC [53600] LOG:  database system was shut down at 2026-12-06 23:23:19 UTC
+2026-12-07 01:04:05.472 UTC [50715] LOG:  database system is ready to accept connections
+2026-12-07 01:04:05.888 UTC [50715] LOG:  received fast shutdown request
+2026-12-07 01:04:05.888 UTC [50715] LOG:  aborting any active transactions
+2026-12-07 01:04:05.888 UTC [50715] LOG:  background worker "logical replication launcher" (PID 54354) exited with exit code 1
+2026-12-07 01:04:05.888 UTC [53291] LOG:  shutting down
+2026-12-07 01:04:05.889 UTC [53291] LOG:  checkpoint starting: shutdown immediate
+2026-12-07 01:04:05.899 UTC [53291] LOG:  checkpoint complete: wrote 148 buffers (0.9%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.010 s, total=0.011 s; sync files=57, longest=0.001 s, average=0.001 s; distance=913 kB, estimate=913 kB; lsn=0/263A860, redo lsn=0/263A860
+2026-12-07 01:04:05.901 UTC [50715] LOG:  database system is shut down

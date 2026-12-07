@@ -1,0 +1,210 @@
+{
+    "queue": [
+        {
+            "id": 1,
+            "station_id": 1,
+            "media_id": 1,
+            "playlist_id": 1,
+            "timestamp_cued": "2026-12-07 01:04:03.965355",
+            "timestamp_played": "2026-12-07 01:04:04.654197",
+            "sent_to_autodj": true,
+            "is_played": true,
+            "engine_claim_key": "v1.1796605443884.dc1a601728fbfe59cc4f57349d7055bf.2",
+            "engine_feedback_key": "v1.1796605134527.bab90b180f4e9d57666eaff2de811f5a.1"
+        },
+        {
+            "id": 2,
+            "station_id": 1,
+            "media_id": 2,
+            "playlist_id": 1,
+            "timestamp_cued": "2026-12-07 01:04:03.980987",
+            "timestamp_played": "2026-12-07 01:04:04.264666",
+            "sent_to_autodj": true,
+            "is_played": true,
+            "engine_claim_key": "v1.1796605443884.dc1a601728fbfe59cc4f57349d7055bf.1",
+            "engine_feedback_key": "v1.1796605443884.dc1a601728fbfe59cc4f57349d7055bf.1"
+        },
+        {
+            "id": 3,
+            "station_id": 1,
+            "media_id": 3,
+            "playlist_id": 1,
+            "timestamp_cued": "2026-12-07 01:04:04.116353",
+            "timestamp_played": "2026-12-07 01:04:07.868157",
+            "sent_to_autodj": true,
+            "is_played": false,
+            "engine_claim_key": "v1.1796605443884.dc1a601728fbfe59cc4f57349d7055bf.3",
+            "engine_feedback_key": null
+        },
+        {
+            "id": 4,
+            "station_id": 1,
+            "media_id": 1,
+            "playlist_id": 1,
+            "timestamp_cued": "2026-12-07 01:04:04.194438",
+            "timestamp_played": "2026-12-07 01:04:09.868157",
+            "sent_to_autodj": true,
+            "is_played": false,
+            "engine_claim_key": "v1.1796605443884.dc1a601728fbfe59cc4f57349d7055bf.4",
+            "engine_feedback_key": null
+        },
+        {
+            "id": 5,
+            "station_id": 1,
+            "media_id": 2,
+            "playlist_id": 1,
+            "timestamp_cued": "2026-12-07 01:04:11.868157",
+            "timestamp_played": "2026-12-07 01:04:11.868157",
+            "sent_to_autodj": false,
+            "is_played": false,
+            "engine_claim_key": null,
+            "engine_feedback_key": null
+        },
+        {
+            "id": 6,
+            "station_id": 1,
+            "media_id": 3,
+            "playlist_id": 1,
+            "timestamp_cued": "2026-12-07 01:04:13.868157",
+            "timestamp_played": "2026-12-07 01:04:13.868157",
+            "sent_to_autodj": false,
+            "is_played": false,
+            "engine_claim_key": null,
+            "engine_feedback_key": null
+        },
+        {
+            "id": 7,
+            "station_id": 2,
+            "media_id": 4,
+            "playlist_id": 2,
+            "timestamp_cued": "2026-12-07 01:04:03.965355",
+            "timestamp_played": "2026-12-07 01:04:03.888748",
+            "sent_to_autodj": true,
+            "is_played": false,
+            "engine_claim_key": "v1.1796605443897.b603cadbd595827685292b808d33500c.2",
+            "engine_feedback_key": null
+        },
+        {
+            "id": 8,
+            "station_id": 2,
+            "media_id": 5,
+            "playlist_id": 2,
+            "timestamp_cued": "2026-12-07 01:04:03.980987",
+            "timestamp_played": "2026-12-07 01:04:05.888748",
+            "sent_to_autodj": true,
+            "is_played": false,
+            "engine_claim_key": "v1.1796605443897.b603cadbd595827685292b808d33500c.1",
+            "engine_feedback_key": null
+        },
+        {
+            "id": 9,
+            "station_id": 2,
+            "media_id": 6,
+            "playlist_id": 2,
+            "timestamp_cued": "2026-12-07 01:04:07.888748",
+            "timestamp_played": "2026-12-07 01:04:07.888748",
+            "sent_to_autodj": false,
+            "is_played": false,
+            "engine_claim_key": null,
+            "engine_feedback_key": null
+        },
+        {
+            "id": 10,
+            "station_id": 2,
+            "media_id": 4,
+            "playlist_id": 2,
+            "timestamp_cued": "2026-12-07 01:04:09.888748",
+            "timestamp_played": "2026-12-07 01:04:09.888748",
+            "sent_to_autodj": false,
+            "is_played": false,
+            "engine_claim_key": null,
+            "engine_feedback_key": null
+        },
+        {
+            "id": 11,
+            "station_id": 2,
+            "media_id": 5,
+            "playlist_id": 2,
+            "timestamp_cued": "2026-12-07 01:04:11.888748",
+            "timestamp_played": "2026-12-07 01:04:11.888748",
+            "sent_to_autodj": false,
+            "is_played": false,
+            "engine_claim_key": null,
+            "engine_feedback_key": null
+        },
+        {
+            "id": 12,
+            "station_id": 2,
+            "media_id": 6,
+            "playlist_id": 2,
+            "timestamp_cued": "2026-12-07 01:04:13.888748",
+            "timestamp_played": "2026-12-07 01:04:13.888748",
+            "sent_to_autodj": false,
+            "is_played": false,
+            "engine_claim_key": null,
+            "engine_feedback_key": null
+        }
+    ],
+    "history": [
+        {
+            "id": 1,
+            "station_id": 1,
+            "media_id": 2,
+            "playlist_id": 1,
+            "timestamp_start": "2026-12-07 01:04:03.884",
+            "timestamp_end": "2026-12-07 01:04:03.984",
+            "engine_playback_id": "v1.1796605443884.dc1a601728fbfe59cc4f57349d7055bf:1",
+            "engine_playback": "{\"version\":2,\"source\":\"autodj\",\"kind\":\"completed\",\"sample_rate\":44100,\"occurrence_id\":\"v1.1796605443884.dc1a601728fbfe59cc4f57349d7055bf:1\",\"output_frame\":176400,\"position_frames\":176400,\"cue_in_frames\":0,\"observed_at_ms\":1796605443984,\"duration_frames\":176400,\"event_sequence\":2,\"metadata\":{\"title\":\"Synthetic reported track\",\"artist\":\"PG fixture\"},\"reporting_version\":2,\"calendar_observation_uncertain\":false,\"out_of_order_seen\":false,\"start\":{\"version\":2,\"source\":\"autodj\",\"kind\":\"started\",\"sample_rate\":44100,\"occurrence_id\":\"v1.1796605443884.dc1a601728fbfe59cc4f57349d7055bf:1\",\"output_frame\":0,\"position_frames\":0,\"cue_in_frames\":0,\"observed_at_ms\":1796605443884,\"duration_frames\":176400},\"start_known\":true,\"reconciled\":false,\"final_position_known\":true,\"end_time_known\":true,\"reporting_active\":false,\"reporting_state\":\"confirmed_endpoints\"}"
+        },
+        {
+            "id": 2,
+            "station_id": 1,
+            "media_id": 1,
+            "playlist_id": 1,
+            "timestamp_start": "2026-12-07 00:58:54.527",
+            "timestamp_end": "2026-12-07 00:58:54.627",
+            "engine_playback_id": "v1.1796605134527.bab90b180f4e9d57666eaff2de811f5a:1",
+            "engine_playback": "{\"version\":2,\"source\":\"autodj\",\"kind\":\"completed\",\"sample_rate\":44100,\"occurrence_id\":\"v1.1796605134527.bab90b180f4e9d57666eaff2de811f5a:1\",\"output_frame\":176400,\"position_frames\":176400,\"cue_in_frames\":0,\"observed_at_ms\":1796605134627,\"duration_frames\":176400,\"event_sequence\":2,\"metadata\":{\"title\":\"Synthetic reported track\",\"artist\":\"PG fixture\"},\"reporting_version\":2,\"calendar_observation_uncertain\":false,\"out_of_order_seen\":false,\"start\":{\"version\":2,\"source\":\"autodj\",\"kind\":\"started\",\"sample_rate\":44100,\"occurrence_id\":\"v1.1796605134527.bab90b180f4e9d57666eaff2de811f5a:1\",\"output_frame\":0,\"position_frames\":0,\"cue_in_frames\":0,\"observed_at_ms\":1796605134527,\"duration_frames\":176400},\"start_known\":true,\"reconciled\":true,\"final_position_known\":true,\"end_time_known\":true,\"reporting_active\":false,\"reporting_state\":\"confirmed_endpoints\"}"
+        }
+    ],
+    "receipts": [
+        {
+            "station_id": 1,
+            "event_key": "v1.1796605443884.dc1a601728fbfe59cc4f57349d7055bf.1",
+            "payload_hash": "b491eb4cd8469e5ad165b0b3206f2d9a23ca1796a20d112a1da6bff077601d0a",
+            "acknowledged_at": "2026-12-07 01:04:04.268441",
+            "history_id": 1,
+            "protocol_version": 2
+        },
+        {
+            "station_id": 1,
+            "event_key": "v1.1796605443884.dc1a601728fbfe59cc4f57349d7055bf.10",
+            "payload_hash": "79d320c791b7063bff2f4350f25ba9f5f969f2273f6500de7e3ae4a78d50ac09",
+            "acknowledged_at": "2026-12-07 01:04:04.657672",
+            "history_id": 2,
+            "protocol_version": 2
+        },
+        {
+            "station_id": 1,
+            "event_key": "v1.1796605443884.dc1a601728fbfe59cc4f57349d7055bf.2",
+            "payload_hash": "6ade285d5820b5e3e4bbf1585f8ce2a3d433e9fca0251e00d6875aa14ecdcdc6",
+            "acknowledged_at": "2026-12-07 01:04:04.522212",
+            "history_id": 1,
+            "protocol_version": 2
+        }
+    ],
+    "stations": [
+        {
+            "id": 1,
+            "engine_instance": "v1.1796605443884.dc1a601728fbfe59cc4f57349d7055bf",
+            "engine_reporting": "{\"version\":2,\"executions\":{\"v1.1796605134527.bab90b180f4e9d57666eaff2de811f5a\":{\"last_sequence\":2,\"retired_through\":0,\"status\":\"observed\",\"unknown_tail\":false,\"loss\":[],\"last_observation\":{\"version\":2,\"source\":\"autodj\",\"kind\":\"completed\",\"sample_rate\":44100,\"occurrence_id\":\"v1.1796605134527.bab90b180f4e9d57666eaff2de811f5a:1\",\"output_frame\":176400,\"position_frames\":176400,\"cue_in_frames\":0,\"observed_at_ms\":1796605134627,\"duration_frames\":176400}},\"v1.1796605443884.dc1a601728fbfe59cc4f57349d7055bf\":{\"last_sequence\":10,\"retired_through\":0,\"status\":\"observed\",\"unknown_tail\":false,\"loss\":{\"unadmitted_events\":0,\"expired_events\":0,\"capacity_compactions\":0,\"evicted_occurrences\":0,\"first_sequence\":0,\"last_sequence\":0,\"unknown_older_history\":false},\"last_observation\":{\"version\":2,\"source\":\"autodj\",\"kind\":\"completed\",\"sample_rate\":44100,\"occurrence_id\":\"v1.1796605443884.dc1a601728fbfe59cc4f57349d7055bf:1\",\"output_frame\":176400,\"position_frames\":176400,\"cue_in_frames\":0,\"observed_at_ms\":1796605443984,\"duration_frames\":176400},\"last_acknowledged_ms\":1796605444644}},\"unknown_older_history\":false,\"last_acknowledged_ms\":1796605444644}",
+            "current_song_id": 1
+        },
+        {
+            "id": 2,
+            "engine_instance": "v1.1796605443897.b603cadbd595827685292b808d33500c",
+            "engine_reporting": null,
+            "current_song_id": null
+        }
+    ]
+}

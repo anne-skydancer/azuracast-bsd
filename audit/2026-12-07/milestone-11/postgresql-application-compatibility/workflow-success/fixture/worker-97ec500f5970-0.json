@@ -1,0 +1,6 @@
+{
+    "accepted": true,
+    "result": {
+        "uri": "annotate:title=\"Track a 1\",artist=\"PG fixture\",duration=\"4.00\",song_id=\"5f80cab86be9fda5217f18ffadc632e1\",media_id=\"1\",sq_id=\"4\",azuracast_cache_key=\"f30315e89a88fdc7ed219024_1796605443\",playlist_id=\"1\":media:Fixture a 1.wav"
+    }
+}

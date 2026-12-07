@@ -1,0 +1,54 @@
+{
+    "action": "feedback",
+    "station": 1,
+    "event": "v1.1796605443884.dc1a601728fbfe59cc4f57349d7055bf.10",
+    "payload": {
+        "station_id": 1,
+        "reporting": {
+            "version": 2,
+            "executions": [],
+            "original": {
+                "instance": "v1.1796605134527.bab90b180f4e9d57666eaff2de811f5a",
+                "event_id": "v1.1796605134527.bab90b180f4e9d57666eaff2de811f5a.2",
+                "payload": {
+                    "station_id": 1,
+                    "sq_id": 1,
+                    "media_id": 1,
+                    "playlist_id": 1,
+                    "title": "Synthetic reported track",
+                    "artist": "PG fixture",
+                    "playback": {
+                        "version": 2,
+                        "source": "autodj",
+                        "kind": "completed",
+                        "sample_rate": 44100,
+                        "occurrence_id": "v1.1796605134527.bab90b180f4e9d57666eaff2de811f5a:1",
+                        "output_frame": 176400,
+                        "position_frames": 176400,
+                        "cue_in_frames": 0,
+                        "observed_at_ms": 1796605134627,
+                        "duration_frames": 176400
+                    }
+                }
+            },
+            "start": {
+                "event_id": "v1.1796605134527.bab90b180f4e9d57666eaff2de811f5a.1",
+                "playback": {
+                    "version": 2,
+                    "source": "autodj",
+                    "kind": "started",
+                    "sample_rate": 44100,
+                    "occurrence_id": "v1.1796605134527.bab90b180f4e9d57666eaff2de811f5a:1",
+                    "output_frame": 0,
+                    "position_frames": 0,
+                    "cue_in_frames": 0,
+                    "observed_at_ms": 1796605134527,
+                    "duration_frames": 176400
+                }
+            },
+            "terminated": true
+        },
+        "_engine_instance": "v1.1796605443884.dc1a601728fbfe59cc4f57349d7055bf"
+    },
+    "batch": "4ca898f4f3e8"
+}

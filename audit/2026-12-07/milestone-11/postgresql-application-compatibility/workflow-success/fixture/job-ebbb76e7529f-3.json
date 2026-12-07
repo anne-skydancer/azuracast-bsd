@@ -1,0 +1,10 @@
+{
+    "action": "next",
+    "station": 2,
+    "payload": {
+        "_engine_instance": "v1.1796605443897.b603cadbd595827685292b808d33500c",
+        "_engine_claim_id": "2",
+        "protocol_version": 2
+    },
+    "batch": "ebbb76e7529f"
+}

@@ -1,0 +1,2 @@
+/var/azuracast|0|0|755
+/var/azuracast/backups|1001|1001|700

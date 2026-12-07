@@ -1,0 +1,25 @@
+2026-12-07 01:04:03.616 UTC [78714] LOG:  starting PostgreSQL 18.7 on x86_64-portbld-freebsd15.1, compiled by FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2), 64-bit
+2026-12-07 01:04:03.616 UTC [78714] LOG:  listening on Unix socket "/var/tmp/m11-pg-app-batch.cgyGIP6C/home/workflow.UyzYhYXt/socket/.s.PGSQL.15432"
+2026-12-07 01:04:03.618 UTC [82230] LOG:  database system was shut down at 2026-12-07 01:04:03 UTC
+2026-12-07 01:04:03.619 UTC [78714] LOG:  database system is ready to accept connections
+2026-12-07 01:04:04.767 UTC [34857] FATAL:  role "m11_nonexistent_role" does not exist
+2026-12-07 01:04:04.787 UTC [36156] ERROR:  relation "station" does not exist at character 22
+2026-12-07 01:04:04.787 UTC [36156] STATEMENT:  SELECT COUNT(*) FROM station
+2026-12-07 01:04:04.789 UTC [78714] LOG:  received fast shutdown request
+2026-12-07 01:04:04.789 UTC [78714] LOG:  aborting any active transactions
+2026-12-07 01:04:04.790 UTC [78714] LOG:  background worker "logical replication launcher" (PID 83870) exited with exit code 1
+2026-12-07 01:04:04.790 UTC [81124] LOG:  shutting down
+2026-12-07 01:04:04.790 UTC [81124] LOG:  checkpoint starting: shutdown immediate
+2026-12-07 01:04:04.918 UTC [81124] LOG:  checkpoint complete: wrote 2190 buffers (13.4%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.006 s, sync=0.121 s, total=0.128 s; sync files=847, longest=0.002 s, average=0.001 s; distance=10700 kB, estimate=10700 kB; lsn=0/220D478, redo lsn=0/220D478
+2026-12-07 01:04:04.920 UTC [78714] LOG:  database system is shut down
+2026-12-07 01:04:05.015 UTC [37982] LOG:  starting PostgreSQL 18.7 on x86_64-portbld-freebsd15.1, compiled by FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2), 64-bit
+2026-12-07 01:04:05.015 UTC [37982] LOG:  listening on Unix socket "/var/tmp/m11-pg-app-batch.cgyGIP6C/home/workflow.UyzYhYXt/socket/.s.PGSQL.15432"
+2026-12-07 01:04:05.017 UTC [39760] LOG:  database system was shut down at 2026-12-07 01:04:04 UTC
+2026-12-07 01:04:05.018 UTC [37982] LOG:  database system is ready to accept connections
+2026-12-07 01:04:05.164 UTC [37982] LOG:  received fast shutdown request
+2026-12-07 01:04:05.164 UTC [37982] LOG:  aborting any active transactions
+2026-12-07 01:04:05.164 UTC [37982] LOG:  background worker "logical replication launcher" (PID 41297) exited with exit code 1
+2026-12-07 01:04:05.165 UTC [38802] LOG:  shutting down
+2026-12-07 01:04:05.165 UTC [38802] LOG:  checkpoint starting: shutdown immediate
+2026-12-07 01:04:05.167 UTC [38802] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.002 s; sync files=4, longest=0.001 s, average=0.001 s; distance=8 kB, estimate=8 kB; lsn=0/220F518, redo lsn=0/220F518
+2026-12-07 01:04:05.168 UTC [37982] LOG:  database system is shut down

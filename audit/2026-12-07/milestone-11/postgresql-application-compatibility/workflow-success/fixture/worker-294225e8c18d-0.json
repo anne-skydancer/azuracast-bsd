@@ -1,0 +1,4 @@
+{
+    "denied": true,
+    "reason": "Feedback identity reused with a different payload."
+}

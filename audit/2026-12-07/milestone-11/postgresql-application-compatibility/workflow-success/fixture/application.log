@@ -1,0 +1,79 @@
+AzuraCast Setup
+===============
+
+Welcome to AzuraCast. Please wait while some key dependencies of AzuraCast are set up...
+
+Running Database Migrations
+---------------------------
+
+
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+Running database migrations...
+------------------------------
+
+
+ [OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000400                        
+
+
+
+ [OK] Database migration completed!                                             
+
+
+Reload System Data
+------------------
+
+
+ [OK] Local cache flushed.
+PASS workflow schema setup
+PASS persisted default playlist a
+PASS scheduler persisted queue a
+PASS persisted default playlist b
+PASS scheduler persisted queue b
+PASS independent station library identifiers
+PASS concurrent distinct claims a
+PASS concurrent distinct claims b
+PASS repeated claim reuses persisted row
+PASS concurrent identical claim consumes one row
+PASS claim requires transaction
+PASS rolled-back claim remains available
+PASS valid retry claims the rolled-back row
+PASS concurrent feedback is acknowledged once
+PASS feedback replay across PHP processes is idempotent
+PASS conflicting event identity makes no mutation
+PASS foreign station identifiers make no mutation
+PASS completion persists authoritative reported frames
+PASS expired direct feedback makes no mutation
+PASS expired observations reconcile into distinct history
+PASS reconciliation replay makes no duplicate mutation
+PASS independent station history remains untouched
+AzuraCast Setup
+===============
+
+Welcome to AzuraCast. Please wait while some key dependencies of AzuraCast are set up...
+
+Running Database Migrations
+---------------------------
+
+
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+ [OK] Database is already up to date!                                           
+
+
+Reload System Data
+------------------
+
+
+ [OK] Local cache flushed.
+PASS subsequent setup preserves queue/history/receipts
+COMPLETE workflow command-boundary checks; synthetic reported playback is not listener evidence.

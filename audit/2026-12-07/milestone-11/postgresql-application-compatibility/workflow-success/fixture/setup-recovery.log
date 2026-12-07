@@ -1,0 +1,41 @@
+PASS cloned incomplete checkpoint contains original user
+PASS checkpoint has only accepted baseline
+AzuraCast Setup
+===============
+
+Welcome to AzuraCast. Please wait while some key dependencies of AzuraCast are set up...
+
+Running Database Migrations
+---------------------------
+
+
+Database Migrations
+===================
+
+
+ [OK] Metadata storage synchronized                                             
+
+Backing up initial database state...
+------------------------------------
+
+Running database migrations...
+------------------------------
+
+
+ [OK] Successfully migrated to version:                                         
+      App\Entity\PostgresMigration\Version20261205000400                        
+
+
+
+ [OK] Database migration completed!                                             
+
+
+Reload System Data
+------------------
+
+
+ [OK] Local cache flushed.
+PASS actual setup completes recovered checkpoint
+PASS recovery retains original user identifiers and data
+PASS recovery applies all eight migrations
+PASS recovered schema matches current mappings

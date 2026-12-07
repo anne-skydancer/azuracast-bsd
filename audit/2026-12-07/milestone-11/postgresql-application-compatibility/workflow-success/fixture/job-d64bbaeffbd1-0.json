@@ -1,0 +1,28 @@
+{
+    "action": "feedback",
+    "station": 1,
+    "event": "v1.1796605134527.bab90b180f4e9d57666eaff2de811f5a.2",
+    "payload": {
+        "station_id": 1,
+        "sq_id": 1,
+        "media_id": 1,
+        "playlist_id": 1,
+        "title": "Synthetic reported track",
+        "artist": "PG fixture",
+        "playback": {
+            "version": 2,
+            "source": "autodj",
+            "kind": "completed",
+            "sample_rate": 44100,
+            "occurrence_id": "v1.1796605134527.bab90b180f4e9d57666eaff2de811f5a:1",
+            "output_frame": 176400,
+            "position_frames": 176400,
+            "cue_in_frames": 0,
+            "observed_at_ms": 1796605134627,
+            "duration_frames": 176400
+        },
+        "_engine_instance": "v1.1796605134527.bab90b180f4e9d57666eaff2de811f5a"
+    },
+    "denied": "Native delivery expired",
+    "batch": "d64bbaeffbd1"
+}

@@ -1,0 +1,8 @@
+{
+    "cloned incomplete checkpoint contains original user": true,
+    "checkpoint has only accepted baseline": true,
+    "actual setup completes recovered checkpoint": true,
+    "recovery retains original user identifiers and data": true,
+    "recovery applies all eight migrations": true,
+    "recovered schema matches current mappings": true
+}

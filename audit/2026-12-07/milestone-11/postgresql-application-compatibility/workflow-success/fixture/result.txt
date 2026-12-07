@@ -1,0 +1,3 @@
+workflow_exit_status=0
+shutdown_exit_status=0
+post_shutdown_status=3

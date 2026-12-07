@@ -1,0 +1,18 @@
+{
+    "a": {
+        "station": 1,
+        "playlist": 1,
+        "storage": 2,
+        "instance": "v1.1796605443884.dc1a601728fbfe59cc4f57349d7055bf",
+        "nonce": "dc1a601728fbfe59cc4f57349d7055bf",
+        "issued": 1796605443884
+    },
+    "b": {
+        "station": 2,
+        "playlist": 2,
+        "storage": 5,
+        "instance": "v1.1796605443897.b603cadbd595827685292b808d33500c",
+        "nonce": "b603cadbd595827685292b808d33500c",
+        "issued": 1796605443897
+    }
+}

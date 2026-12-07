@@ -1,0 +1,3 @@
+{
+    "application queue\/history\/receipts survive PostgreSQL restart": true
+}

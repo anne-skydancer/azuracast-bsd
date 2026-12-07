@@ -1,0 +1,89 @@
+{
+  "method": "SHA-256 computed from checksum-pinned package payloads on build-bsd. Administrator pkg check -s passed on installed target before workflow execution; binary hashes are payload-derived, not a separately captured target sha256 command.",
+  "binaries": {
+    "/usr/local/bin/postgres": {
+      "package": "postgresql18-server",
+      "version": "18.7",
+      "package_sha256": "991a2c4f6fdd9d49ca4aa6e37cc63cea8e2301497dd77949e9cf865aaf1dbaec",
+      "binary_payload_sha256": "15b1d961819876b67f9a86522d680ee426802c594a2a65d2829245885cbeefdb",
+      "bytes": 9812480,
+      "native_manifest_checksum": {
+        "sum": "2$ypi7iijh7wha88ie77w59g4qxccnepwegtofqwm8cd8j7k4juw7u77r4hxzpq43dephzrnueraz3gxsa6z5dk7yknwz6a4fkdsqgz9b",
+        "uname": "root",
+        "gname": "wheel",
+        "perm": "0755",
+        "mtime": 1796594645
+      }
+    },
+    "/usr/local/bin/initdb": {
+      "package": "postgresql18-server",
+      "version": "18.7",
+      "package_sha256": "991a2c4f6fdd9d49ca4aa6e37cc63cea8e2301497dd77949e9cf865aaf1dbaec",
+      "binary_payload_sha256": "c0e775174ea2ddec03b72d67cdb3629303c54ce5bbf5e6bb09f2f1430b6c3094",
+      "bytes": 170096,
+      "native_manifest_checksum": {
+        "sum": "2$7a4jnb89t6qgi4fcrztyb7qekk955qt39ianpmdibhwum4htt8gaxsaem4o19d4b7ii8rcfo6y36xopwk6coamtzdfj3q1houzch15b",
+        "uname": "root",
+        "gname": "wheel",
+        "perm": "0755",
+        "mtime": 1796594645
+      }
+    },
+    "/usr/local/bin/pg_ctl": {
+      "package": "postgresql18-server",
+      "version": "18.7",
+      "package_sha256": "991a2c4f6fdd9d49ca4aa6e37cc63cea8e2301497dd77949e9cf865aaf1dbaec",
+      "binary_payload_sha256": "953f0dd331517a750dbb77cc98066f6fa1d5d280f4d7b22e8072a491d4b3c9ae",
+      "bytes": 74168,
+      "native_manifest_checksum": {
+        "sum": "2$t11e13cfpgzy519d9xxt6de64ed6p53wr8xw4gch7po4pyz36whnbde4yotouiui5wzn8d7jkms7bnw9aphrpnag4ynxrryesdnr9un",
+        "uname": "root",
+        "gname": "wheel",
+        "perm": "0755",
+        "mtime": 1796594645
+      }
+    },
+    "/usr/local/bin/psql": {
+      "package": "postgresql18-client",
+      "version": "18.7",
+      "package_sha256": "7a166addc859177f333796846c120cbc7a65e89cc22e049e6e76097cd3dac8cc",
+      "binary_payload_sha256": "227cad21def6e67e183c8db8fd82bca155c892ed3f866e2e51bc582ee95529b8",
+      "bytes": 724504,
+      "native_manifest_checksum": {
+        "sum": "2$kse1oxts5p6zsyhd1p9tec7bhdjs7z4iwqkghsbccdeq8yzhi5nmex3764o88u5jtpdhaebthuny7yg75pz9h76akznsby6cdpwek4n",
+        "uname": "root",
+        "gname": "wheel",
+        "perm": "0755",
+        "mtime": 1796593149
+      }
+    },
+    "/usr/local/bin/pg_dump": {
+      "package": "postgresql18-client",
+      "version": "18.7",
+      "package_sha256": "7a166addc859177f333796846c120cbc7a65e89cc22e049e6e76097cd3dac8cc",
+      "binary_payload_sha256": "71c7e0e69cb773de03ad9e0e8911e59d869a91a34a87939b8c13eac3fa20d654",
+      "bytes": 481272,
+      "native_manifest_checksum": {
+        "sum": "2$u4js33h6uz1hzdz37e49ngj1xb59ktegfnhimt9gf51kszfx6pmgjhh67ccyxyys38srwe8dabqz73csx7n4xe6b31h7he8zreh8usd",
+        "uname": "root",
+        "gname": "wheel",
+        "perm": "0755",
+        "mtime": 1796593149
+      }
+    },
+    "/usr/local/bin/php": {
+      "package": "php85",
+      "version": "8.5.13_1",
+      "package_sha256": "3f5724200851e3e71bc54a66970e6ccc4f012d73c6555641080dbd38945300b9",
+      "binary_payload_sha256": "adcb4bc22650275db7d1dc4e0064e7eaa2c060b835ac5c03bce534b964eaeb5e",
+      "bytes": 11303704,
+      "native_manifest_checksum": {
+        "sum": "2$fbcnwwbnwzcscfc3igygf7u4845zq5k7gd1kxw7ehadhqrgfq8iikzubrfq467i1ibbs4ktb3hyf1fncanrpio5hcy57nuedpis3dbn",
+        "uname": "root",
+        "gname": "wheel",
+        "perm": "0755",
+        "mtime": 1796594196
+      }
+    }
+  }
+}
