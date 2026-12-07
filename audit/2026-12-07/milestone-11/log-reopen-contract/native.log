@@ -1,0 +1,1 @@
+PASS daemon output log reopens without a station reload or process replacement.

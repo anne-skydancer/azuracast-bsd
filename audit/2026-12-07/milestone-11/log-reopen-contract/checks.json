@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+    "/repos/azuracast-bsd/tests/NativeServices/log_reopen.php",
+    "/home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/autoload.php",
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-bindings-development/log-reopen-owner-control",
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+    "/home/anne/.cache/azuracast-qualification/application/milestone10/bin/daemon-launch"
+  ],
+  "exit": 0,
+  "source_sha256": {
+    "backend/src/Service/Native/Runtime.php": "d67967d149ba22d34540e1641a8d36fffcb29b621044772336187190495d60d3",
+    "tests/NativeServices/log_reopen.php": "dd88ae8b3d2d96d574b6f3460111efe1140c31350c9754fcc4296f66569556b7"
+  }
+}

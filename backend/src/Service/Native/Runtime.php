@@ -116,8 +116,6 @@ final class Runtime
                     $manager->signal($id, 'USR1', $settings['nginx_binary']);
                 } elseif ($id === 'php_fpm') {
                     $manager->signal($id, 'USR1', $settings['fpm_binary']);
-                } elseif (preg_match('/^station_[1-9][0-9]*_frontend$/D', $id)) {
-                    $manager->signal($id, 'HUP', $this->environment->getIcecastBinary());
                 }
             } catch (Throwable) {
                 $results[$id]['error'] = 'owned_log_reopen_failed';
