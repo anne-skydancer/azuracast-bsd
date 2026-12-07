@@ -1,0 +1,11 @@
+{
+  "bundle": "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-acceptance.210or8_v/acceptance.tar.gz",
+  "sha256": "417903c7a25c54084d38cc26a3d12a473fe5b240f5b7444b0d8d046d52ac5134",
+  "production_source_revision": "dae587a367e56479aba2202de0fb7312b9dd08ab",
+  "qualification_revision": "cfbae02ef17f63e1619f8ae02cef55cb75e9202e",
+  "package_closure": 111,
+  "packages_constructed": false,
+  "installed_execution": false,
+  "administrator_scope": "Build candidate packages in build-bsd; install/test and jail cycle only azuracast-test",
+  "bounds": "No infrastructure database, system installation in build-bsd, host auto-start change or push"
+}

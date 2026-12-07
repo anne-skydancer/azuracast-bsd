@@ -1,0 +1,25 @@
+{
+  "bundle_sha256": "417903c7a25c54084d38cc26a3d12a473fe5b240f5b7444b0d8d046d52ac5134",
+  "host_batch_sha256": "654f167f370d0a252b834b9b9161c49825750e72207f1dca7681d90ddcc3d34e",
+  "release_manifest_sha256": "60c20baa2e89a73e96dcd709e740597538e877f9e6885bc242df8115402f9479",
+  "gatekeeper_bundle_path": "/jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone11/installed-acceptance.210or8_v/acceptance.tar.gz",
+  "application_revision": "dae587a367e56479aba2202de0fb7312b9dd08ab",
+  "qualification_revision": "cfbae02ef17f63e1619f8ae02cef55cb75e9202e",
+  "members_verified": 128,
+  "package_closure": 111,
+  "construction_executed": false,
+  "installed_acceptance_executed": false,
+  "doas_enabled": false,
+  "approved_sha256_created": false,
+  "authorization_sha256": {
+    "ACTIVATION-CHECKLIST.txt": "3184cf19034897a89528e7e1ce91b3161e7fe90962d51e1b7d7e49469877cee1",
+    "REVIEW-ONLY.txt": "94293378263914f16fc8245b022b002f346f9f4ffd531f016d3fb1f7a06e991a",
+    "approval.NOT_ENABLED": "3706cd2efd79db8fb0aca4fbde5382588fb3849f505c76d4f70ebf882e594d92",
+    "doas.conf.proposed": "b75c2de52856634209901fce7df7e4a8fbf379f2db6258444a798cfe7a05b2d6",
+    "host-batch.sh": "654f167f370d0a252b834b9b9161c49825750e72207f1dca7681d90ddcc3d34e",
+    "m11-installed-acceptance": "08a05c1d55e6630f1c5d47e73f3657e046336eca2e2892d6233678de2282bcf3",
+    "prepare-release.py": "02a03e521d4b512ec8b2839681703484a3c462d22bfc971402594ae40c5bf71c",
+    "release.manifest": "60c20baa2e89a73e96dcd709e740597538e877f9e6885bc242df8115402f9479",
+    "runner": "482a6e0a4c45a672a8a8b35261ee8f70faebd232547768d3ae4625292bb9e2b7"
+  }
+}
