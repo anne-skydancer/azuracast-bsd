@@ -111,7 +111,7 @@ digest = hashlib.sha256(bundle.read_bytes()).hexdigest()
 record = dict(bundle=str(bundle), sha256=digest, production_source_revision=inputs['source_revision'], qualification_revision=qualification_revision,
               packaging_tools=inputs['packaging_tools'],
               package_closure=111, packages_constructed=False, installed_execution=False, candidate_reuse=json.loads((payload / "candidate-reuse.json").read_text()),
-              administrator_scope='Build candidate packages in build-bsd; install/test and jail cycle only azuracast-test',
+              administrator_scope='Reuse two exact previously qualified root-private application archives; install/test and jail cycle only azuracast-test',
               bounds='No infrastructure database, system installation in build-bsd, host auto-start change or push')
 (out / 'receipt.json').write_text(json.dumps(record, indent=2) + '\n')
 print(json.dumps(record, indent=2))
