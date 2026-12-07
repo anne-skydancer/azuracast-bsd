@@ -1,0 +1,11 @@
+{
+  "generator_hash_binding": "passed",
+  "out_of_scope_path_refused": true,
+  "approved_sha256_created": false,
+  "live_policy_changed": false,
+  "privileged_launcher_executed": false,
+  "doas_matching": "Original proposal evidence retained; exact rules unchanged. doas is not installed inside build-bsd. Anne must validate combined Gatekeeper policy at later activation.",
+  "original_proposal_zip_sha256": "32425164223404fb766c82234622bffea2b88fc621485ec2f4e79462a1f9ef02",
+  "original_rule_sha256": "b75c2de52856634209901fce7df7e4a8fbf379f2db6258444a798cfe7a05b2d6",
+  "final_rule_sha256": "b75c2de52856634209901fce7df7e4a8fbf379f2db6258444a798cfe7a05b2d6"
+}

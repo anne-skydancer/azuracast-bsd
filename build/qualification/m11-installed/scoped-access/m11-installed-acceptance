@@ -1,0 +1,6 @@
+#!/bin/sh
+# Proposed Gatekeeper entry point, root:wheel 0755. Not installed or authorized.
+exec /usr/bin/env -i \
+    PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin \
+    HOME=/root USER=root LOGNAME=root LC_ALL=C \
+    /bin/sh /usr/local/libexec/m11-installed-acceptance/runner "$@"

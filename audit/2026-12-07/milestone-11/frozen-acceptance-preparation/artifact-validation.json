@@ -1,0 +1,82 @@
+{
+  "build/qualification/m11-installed/install.sh": {
+    "shell_syntax": "passed"
+  },
+  "build/qualification/m11-installed/host-batch.sh": {
+    "shell_syntax": "passed"
+  },
+  "build/qualification/m11-installed/scoped-access/runner": {
+    "shell_syntax": "passed"
+  },
+  "build/qualification/m11-installed/scoped-access/m11-installed-acceptance": {
+    "shell_syntax": "passed"
+  },
+  "host_batch_denied": {
+    "exit": 77,
+    "refused": true
+  },
+  "installer_denied": {
+    "exit": 77,
+    "refused": true
+  },
+  "constructor_denied": {
+    "exit": 1,
+    "refused": true
+  },
+  "scoped_runner_denied": {
+    "exit": 1,
+    "refused": true
+  },
+  "installed_runner_denied": {
+    "exit": 2,
+    "refused": true
+  },
+  "archive_controls": {
+    "valid": {
+      "exit": 0,
+      "expected": "accept"
+    },
+    "unlisted": {
+      "exit": 1,
+      "expected": "reject"
+    },
+    "tampered": {
+      "exit": 1,
+      "expected": "reject"
+    },
+    "duplicate": {
+      "exit": 1,
+      "expected": "reject"
+    },
+    "traversal": {
+      "exit": 1,
+      "expected": "reject"
+    },
+    "absolute": {
+      "exit": 1,
+      "expected": "reject"
+    },
+    "nested_traversal": {
+      "exit": 1,
+      "expected": "reject"
+    },
+    "symlink": {
+      "exit": 1,
+      "expected": "reject"
+    },
+    "hardlink": {
+      "exit": 1,
+      "expected": "reject"
+    }
+  },
+  "evidence_reads": {
+    "symlink": "rejected",
+    "hardlink": "rejected",
+    "fifo": "rejected",
+    "oversize": "rejected",
+    "wrong_owner": "rejected"
+  },
+  "privileged_execution": false,
+  "installed_execution": false,
+  "live_policy_changed": false
+}

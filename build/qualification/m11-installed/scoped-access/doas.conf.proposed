@@ -1,0 +1,4 @@
+# PROPOSAL ONLY. Add only AFTER batch review and root-owned release staging.
+# No keepenv, persist, generic shell, jexec, service, pkg, or daemon permission.
+permit nopass anne as root cmd /usr/local/sbin/m11-installed-acceptance args start
+permit nopass anne as root cmd /usr/local/sbin/m11-installed-acceptance args status

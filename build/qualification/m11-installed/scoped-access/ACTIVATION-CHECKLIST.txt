@@ -1,0 +1,51 @@
+INACTIVE REVIEW DATA — DO NOT ACTIVATE DURING PREPARATION
+
+Anne's later one-time administrator session, only after this complete review:
+
+1. Verify SHA256SUMS and RELEASE-HASHES.json from the reviewed delivery. The
+   bundle remains at the fixed Gatekeeper path in release.manifest. Do not select
+   a caller-supplied path, hash, script, target or alternate batch at invocation.
+
+2. COPY (not hardlink) these files to their eventual root-owned locations and
+   verify their reviewed hashes AFTER copying. No mutable checkout is executed.
+
+   m11-installed-acceptance -> /usr/local/sbin/m11-installed-acceptance
+       root:wheel 0755
+   runner -> /usr/local/libexec/m11-installed-acceptance/runner
+       root:wheel 0500; parent directory root:wheel 0700
+   host-batch.sh -> /var/db/m11-installed-acceptance/reviewed/host-batch.sh
+       root:wheel 0500
+   release.manifest -> /var/db/m11-installed-acceptance/reviewed/release.manifest
+       root:wheel 0400
+
+   /var/db/m11-installed-acceptance, reviewed and state: root:wheel 0700.
+   State must initially be empty. All ancestors must be root-owned and not
+   writable by an unprivileged account. Existing consumed state is never reset
+   automatically; preserve it and obtain explicit authorization for a new attempt.
+
+3. approval.NOT_ENABLED is DATA FOR REVIEW ONLY. This preparation deliberately
+   does not create approved.sha256. After review, the administrator may create
+   reviewed/approved.sha256, root:wheel 0400, containing precisely the SHA-256 of
+   the copied release.manifest. Reverify the source bundle and external batch.
+
+4. Preserve and inspect existing doas.conf; its contents were not read or altered
+   here. Review combined-rule ordering (last matching rule wins), validate the
+   combined candidate with doas -C, and only then add doas.conf.proposed's two
+   exact rules. Check start/status permit, and extra args, internal operations,
+   shells, service, jexec, pkg and daemon deny. Do not add keepenv or generic root
+   commands. Keep a backup for precise removal of these two rules.
+
+5. This is the future activation point. Thereafter the only submission commands
+   for Anne's existing Gatekeeper SSH identity are:
+       doas -n /usr/local/sbin/m11-installed-acceptance start
+       doas -n /usr/local/sbin/m11-installed-acceptance status
+   Do not run these during the present review. Start is one detached attempt,
+   not proof of acceptance. Read completion metadata and curated evidence.
+
+6. Revocation removes these two added rules and/or the matching approval token;
+   it does not kill a running batch. A failed/interrupted attempt remains consumed
+   pending administrator review. No retry/reset/stop capability is delegated.
+
+No authorization file has been installed. No approved.sha256, live doas rule,
+root SSH access, SSH configuration change, construction, installation or restart
+is performed by generating or reviewing this delivery.

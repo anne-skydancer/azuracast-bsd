@@ -1,0 +1,128 @@
+#!/bin/sh
+# Proposed Gatekeeper private runner, root:wheel 0500. Never execute from staging.
+set -eu
+umask 077
+PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
+export PATH
+base=/var/db/m11-installed-acceptance
+release=$base/reviewed
+state=$base/state
+myself=/usr/local/libexec/m11-installed-acceptance/runner
+die() { printf '%s\n' "$*" >&2; exit 1; }
+root_dir() {
+    [ -d "$1" ] && [ ! -L "$1" ] || die "Unsafe directory: $1"
+    [ "$(/usr/bin/stat -f %u "$1")" = 0 ] || die "Directory is not root-owned: $1"
+    bits=$(/usr/bin/stat -f %Lp "$1")
+    [ "$((0$bits & 022))" -eq 0 ] || die "Directory is writable by another account: $1"
+}
+root_file() {
+    [ -f "$1" ] && [ ! -L "$1" ] || die "Missing/unsafe reviewed file: $1"
+    [ "$(/usr/bin/stat -f %u "$1")" = 0 ] && \
+      [ "$(/usr/bin/stat -f %Lp "$1")" = "$2" ] || die "Unexpected ownership/mode: $1"
+}
+digest() {
+    [ "${#1}" -eq 64 ] || die 'Invalid SHA-256 length'
+    case "$1" in *[!0-9a-f]*) die 'Invalid SHA-256 value';; esac
+}
+approval() {
+    root_dir "$release"
+    [ "$(/usr/bin/stat -f %Lp "$release")" = 700 ] || die 'Reviewed directory requires mode 0700'
+    root_file "$release/release.manifest" 400
+    root_file "$release/approved.sha256" 400
+    release_hash=$(/sbin/sha256 -q "$release/release.manifest")
+    approved_hash=$(/bin/cat "$release/approved.sha256")
+    digest "$approved_hash"
+    [ "$release_hash" = "$approved_hash" ] || die 'DISABLED: release has no matching administrator approval'
+    exec 3< "$release/release.manifest"
+    IFS= read -r bundle <&3 || die 'Incomplete release manifest'
+    IFS= read -r bundle_hash <&3 || die 'Incomplete release manifest'
+    IFS= read -r batch_hash <&3 || die 'Incomplete release manifest'
+    extra=''
+    if IFS= read -r extra <&3 || [ -n "$extra" ]; then die 'Unexpected release manifest content'; fi
+    exec 3<&-
+    digest "$bundle_hash"; digest "$batch_hash"
+    prefix=/jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone11/
+    case "$bundle" in "$prefix"*/acceptance.tar.gz) ;; *) die 'Bundle path is outside the approved handoff location';; esac
+    leaf=${bundle#"$prefix"}; leaf=${leaf%/acceptance.tar.gz}
+    case "$leaf" in ''|.|..|*/*|*[!A-Za-z0-9._-]*) die 'Invalid handoff directory';; esac
+    root_file "$release/host-batch.sh" 500
+    [ "$(/sbin/sha256 -q "$release/host-batch.sh")" = "$batch_hash" ] || die 'Reviewed host batch has changed'
+}
+[ "$(/usr/bin/id -u)" = 0 ] || die 'Administrator execution is required'
+[ "$(/sbin/sysctl -n security.jail.jailed)" = 0 ] || die 'This launcher runs on Gatekeeper, outside every jail'
+[ "$(/bin/hostname)" = gatekeeper.skydancerfamily.net ] || die 'Wrong host'
+for path in /usr /usr/local /usr/local/sbin /usr/local/libexec /usr/local/libexec/m11-installed-acceptance /var /var/db "$base" "$state"; do root_dir "$path"; done
+root_file /usr/local/sbin/m11-installed-acceptance 755
+root_file "$myself" 500
+for path in "$base" "$state"; do
+    [ "$(/usr/bin/stat -f %Lp "$path")" = 700 ] || die 'Private launcher directories require mode 0700'
+done
+[ "$#" -eq 1 ] || die 'Expected exactly one fixed operation'
+case "$1" in
+start)
+    approval
+    exec /usr/bin/lockf -k -t 0 "$state/launch.lock" \
+      /bin/sh "$myself" internal-start
+    ;;
+status)
+    if [ -f "$state/exit-status" ]; then
+        root_file "$state/exit-status" 600
+        result=$(/bin/cat "$state/exit-status")
+        case "$result" in ''|*[!0-9]*) die 'Invalid completion receipt';; esac
+        printf 'state=finished exit_status=%s\n' "$result"
+    elif [ -f "$state/child.pid" ]; then
+        root_file "$state/child.pid" 600
+        pid=$(/bin/cat "$state/child.pid")
+        case "$pid" in ''|*[!0-9]*) die 'Invalid PID receipt';; esac
+        uid=$(/bin/ps -p "$pid" -o uid= 2>/dev/null | /usr/bin/tr -d ' ' || :)
+        command=$(/bin/ps -p "$pid" -o command= 2>/dev/null || :)
+        [ "$uid" = 0 ] || command=''
+        case "$command" in
+            *"$myself internal-run"*) printf 'state=running pid=%s\n' "$pid" ;;
+            *) printf 'state=interrupted_or_finishing administrator_review_required_if_no_receipt=yes\n' ;;
+        esac
+    elif [ -d "$state/consumed" ]; then
+        printf 'state=attempt_consumed administrator_review_required=yes\n'
+    elif [ -f "$release/approved.sha256" ]; then
+        approval
+        printf 'state=armed unused=yes\n'
+    else
+        printf 'state=disabled reviewed_approval_present=no\n'
+    fi
+    ;;
+internal-start)
+    # Not granted by doas. Called under the fixed launch lock only.
+    approval
+    [ ! -e "$state/consumed" ] && [ ! -L "$state/consumed" ] || die 'Attempt already consumed; no automatic retry'
+    /bin/mkdir -m 0700 "$state/consumed"
+    printf '%s\n' "$release_hash" > "$state/attempt-release.sha256"
+    # Authorization is consumed even if a reviewed input disappeared or launch fails.
+    [ -f "$bundle" ] && [ ! -L "$bundle" ] || die 'Frozen acceptance bundle is missing or a symlink; attempt consumed'
+    : > "$state/console.log"
+    /usr/sbin/daemon -c -f -o "$state/console.log" -M 0600 \
+      -p "$state/child.pid" -P "$state/supervisor.pid" -t m11-installed-acceptance \
+      /usr/bin/env -i PATH="$PATH" HOME=/root USER=root LOGNAME=root LC_ALL=C \
+      /bin/sh "$myself" internal-run
+    printf 'Accepted one detached attempt. Use the fixed status operation to monitor it.\n'
+    ;;
+internal-run)
+    # The receipt is written even when approval or a pinned-input check fails.
+    finish() {
+        result=$?
+        trap - EXIT
+        printf '%s\n' "$result" > "$state/exit-status.tmp"
+        /bin/chmod 0600 "$state/exit-status.tmp"
+        /bin/mv "$state/exit-status.tmp" "$state/exit-status"
+        exit "$result"
+    }
+    trap finish EXIT
+    approval
+    [ -d "$state/consumed" ] && [ ! -L "$state/consumed" ] || die 'No consumed authorization receipt'
+    [ "$(/bin/cat "$state/attempt-release.sha256")" = "$release_hash" ] || die 'Authorization changed after submission'
+    # The REVIEWED batch must copy this source into root-owned private storage,
+    # verify bundle_hash there, and only then extract or execute any bundle member.
+    # This preserves compatibility with the current draft's fixed handoff guard.
+    /bin/sh "$release/host-batch.sh" "$bundle" "$bundle_hash"
+    ;;
+*) die 'Operation is not permitted';;
+esac

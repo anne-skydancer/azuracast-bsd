@@ -27,6 +27,7 @@ p.add_argument('--comparison-sftp-source')
 p.add_argument('--media-profile', type=Path)
 p.add_argument('--skip-storage-interruption', action='store_true')
 p.add_argument('--comparison-schema-source')
+p.add_argument('--installed-fixtures', action='store_true')
 a = p.parse_args()
 source = Path(__file__).resolve().parents[2]
 out = a.output.resolve()
@@ -157,6 +158,10 @@ try:
                                       'missing-mount-reproduce' if a.comparison_sftp_source else 'missing-mount-check'])
     if a.media_profile is not None:
         command('sftp-workflows', [php, source / 'tests/NativeDistribution/sftp_slice.php', code, out, 'workflows'])
+    if a.installed_fixtures:
+        env['M11_FIXTURE_SOURCE'] = str(code)
+        command('installed-fixture-setup', [php, source / 'tests/NativeDistribution/installed_slice.php', out, 'setup'])
+        command('installed-preservation-shape', [php, source / 'tests/NativeDistribution/installed_slice.php', out, 'preservation'])
     command('postgres-log-control-stop', [runtime / 'bin/pg_ctl', '-D', short / 'postgres', '-m', 'fast', '-w', 'stop'])
     postgres_started = False
     try:
