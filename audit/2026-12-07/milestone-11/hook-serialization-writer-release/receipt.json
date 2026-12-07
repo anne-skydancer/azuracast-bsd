@@ -1,0 +1,19 @@
+{
+  "bundle": "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-acceptance.3b2qsuay/acceptance.tar.gz",
+  "sha256": "ba9919207595a9e43b605e5a952d93ee101e6bb1d54e182064217a18afb6c11f",
+  "production_source_revision": "dae587a367e56479aba2202de0fb7312b9dd08ab",
+  "qualification_revision": "23cb9b08d25b979279d1b47776ad3a8818676c89",
+  "packaging_tools": {
+    "revision": "23cb9b08d25b979279d1b47776ad3a8818676c89",
+    "source_directory": "freebsd/distribution",
+    "files": {
+      "build-package.py": "60420f23c85a90b35e372e45ae4a031f73e4800de74e120f6b148cbe6e60569e",
+      "package_archive.py": "2aa770e90e4f2878ab90c2c56edc20a9a2f37b4045ddaa1cb6826f1ae6bef3c6"
+    }
+  },
+  "package_closure": 111,
+  "packages_constructed": false,
+  "installed_execution": false,
+  "administrator_scope": "Build candidate packages in build-bsd; install/test and jail cycle only azuracast-test",
+  "bounds": "No infrastructure database, system installation in build-bsd, host auto-start change or push"
+}
