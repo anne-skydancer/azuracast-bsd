@@ -1,0 +1,48 @@
+{
+  "bundle_sha256": "1e6b91bd4ef1398894ec394943b6c297ce7ee74b1582ede2a18dae739ad2e777",
+  "host_batch_sha256": "2812b7fcb724098095656bcd1eb8de39ab12dd09962112798a1026781a9eef00",
+  "release_manifest_sha256": "a3b820078082819d25c78bcc668c5862c25595e4bdd7a6512aaa76bcce81e9a5",
+  "gatekeeper_bundle_path": "/jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone11/installed-acceptance.tovt3lm5/acceptance.tar.gz",
+  "application_revision": "dae587a367e56479aba2202de0fb7312b9dd08ab",
+  "qualification_revision": "7c2cded44555539b2462b30d75f589bec51bac6f",
+  "packaging_tools": {
+    "revision": "7c2cded44555539b2462b30d75f589bec51bac6f",
+    "source_directory": "freebsd/distribution",
+    "files": {
+      "build-package.py": "52d5daed3ddabc17c15c8dd1302d7ae288b8a83bc83b8e804e7f8c0b2ed5f046",
+      "package_archive.py": "e84d35d8ce9441f37d1f11382336090c30ef97eeb92b085b8fb4429d369a0812"
+    }
+  },
+  "rearm_template_revision": "c3a3b6338b34714553a629bfdbeb02b1be0afb84",
+  "rearm_script_sha256": "f8231e8ceadfadabdc59c92ac7cadcc25a5aa1c4340790a5f448e73714c51caa",
+  "members_verified": 129,
+  "package_closure": 111,
+  "application_artifacts_unchanged": true,
+  "runtime_dependency_archives_unchanged": true,
+  "construction_tools_unchanged": true,
+  "previous_failed_manifest_sha256": "961539eb86f87614b71f710b61772bb991bab7f4a5070e3bf71cefe2a0826e37",
+  "previous_failed_bundle_sha256": "d5656141379ef33314387f3453fc94d3ee15ee9a0a5ba8d389b8a9e24779f6a6",
+  "previous_attempt_status": "finished exit_status=1; consumed per shared evidence",
+  "existing_scoped_grant_changed": false,
+  "new_release_armed": false,
+  "rearm_executed": false,
+  "retry_submitted": false,
+  "actual_candidate_construction_executed_by_repair": false,
+  "installed_acceptance_executed_by_repair": false,
+  "new_root_batch_required": true,
+  "root_batch_difference": "Admit the single verified package_archive.py helper; existing jail/service actions, targets and privilege scope unchanged",
+  "authorization_sha256": {
+    "ACTIVATION-CHECKLIST.txt": "6d2921affc19c38dcadbfcac0dd4c8a2229ad928f7f3976d212ce3b4bc54ea58",
+    "INITIAL-ACTIVATION-PROVENANCE.txt": "3184cf19034897a89528e7e1ce91b3161e7fe90962d51e1b7d7e49469877cee1",
+    "REARM-ON-GATEKEEPER.txt": "83fb97345c236e4f6a65307e51b94c6cc60489dc8ea3c2981e23c1d4a1f727b6",
+    "REVIEW-ONLY.txt": "94293378263914f16fc8245b022b002f346f9f4ffd531f016d3fb1f7a06e991a",
+    "approval.NOT_ENABLED": "f824ee095917f4b91d93617b71a952faa0c39bf532302ede7ccc790f7258146a",
+    "doas.conf.proposed": "b75c2de52856634209901fce7df7e4a8fbf379f2db6258444a798cfe7a05b2d6",
+    "host-batch.sh": "2812b7fcb724098095656bcd1eb8de39ab12dd09962112798a1026781a9eef00",
+    "m11-installed-acceptance": "08a05c1d55e6630f1c5d47e73f3657e046336eca2e2892d6233678de2282bcf3",
+    "prepare-release.py": "02a03e521d4b512ec8b2839681703484a3c462d22bfc971402594ae40c5bf71c",
+    "rearm-reviewed.sh": "f8231e8ceadfadabdc59c92ac7cadcc25a5aa1c4340790a5f448e73714c51caa",
+    "release.manifest": "a3b820078082819d25c78bcc668c5862c25595e4bdd7a6512aaa76bcce81e9a5",
+    "runner": "482a6e0a4c45a672a8a8b35261ee8f70faebd232547768d3ae4625292bb9e2b7"
+  }
+}
