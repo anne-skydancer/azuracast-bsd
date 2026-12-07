@@ -1,0 +1,137 @@
+{
+  "audit": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 3,
+      "high": 0,
+      "critical": 0,
+      "total": 3
+    },
+    "dependencies": {
+      "prod": 273,
+      "dev": 283,
+      "optional": 129,
+      "peer": 61,
+      "peerOptional": 0,
+      "total": 673
+    }
+  },
+  "exposures": [
+    {
+      "name": "glob",
+      "severity": "moderate",
+      "via": [
+        {
+          "source": 1250818,
+          "name": "glob",
+          "dependency": "glob",
+          "title": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`",
+          "url": "https://github.com/advisories/GHSA-qxr8-q827-836c",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-405",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=13.0.5 <=14.0.5"
+        },
+        {
+          "source": 1251594,
+          "name": "glob",
+          "dependency": "glob",
+          "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-20",
+            "CWE-693"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=14.0.5"
+        },
+        "minimatch"
+      ],
+      "nodes": [
+        "node_modules/vue3-gettext/node_modules/glob"
+      ],
+      "positive_length_browser_modules": [],
+      "direct_advisory": true
+    },
+    {
+      "name": "minimatch",
+      "severity": "moderate",
+      "via": [
+        {
+          "source": 1244623,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-405"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.0 <11.0.1"
+        },
+        {
+          "source": 1251034,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          },
+          "range": ">=7.4.0 <=11.0.7"
+        }
+      ],
+      "nodes": [
+        "node_modules/minimatch"
+      ],
+      "positive_length_browser_modules": [],
+      "direct_advisory": true
+    },
+    {
+      "name": "vue3-gettext",
+      "severity": "moderate",
+      "via": [
+        "glob"
+      ],
+      "nodes": [
+        "node_modules/vue3-gettext"
+      ],
+      "positive_length_browser_modules": [
+        {
+          "chunk": "layout-B_Aq7kMS.js",
+          "module": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-remediation.3EZG8diq/application/azuracast-bsd-source-2e531489a26d/node_modules/vue3-gettext/dist/index.js",
+          "rendered_length": 9722
+        }
+      ],
+      "direct_advisory": false
+    }
+  ],
+  "direct_affected_packages_with_emitted_browser_modules": [],
+  "retained_finding_disposition": "Published vue3-gettext4.0.1 locale extraction CLI declares glob13 and embeds a glob implementation. No lock-only override/downgrade was applied. This CLI is not executed by the approved asset recipe, is absent from emitted browser modules, and is not shipped with the main package (only assets are shipped). Its registry graph/meta findings are retained. Before future generate-locales use, rebuild/patch its actual CLI source or obtain an upstream fixed version and re-audit; do not treat a lock override alone as remediation.",
+  "embedded_cli_sha256": "f018919574541b987e8fa55252db6babb284143ecf838d3256fe6b5639e6aec1",
+  "embedded_cli_bytes": 117079,
+  "embedded_cli_browser_modules": [],
+  "exact_embedded_glob_version": "Not independently identified from bundled code; declared external range is^13.0.6 and embedded marker is explicit.",
+  "no_advisory_suppression": true
+}

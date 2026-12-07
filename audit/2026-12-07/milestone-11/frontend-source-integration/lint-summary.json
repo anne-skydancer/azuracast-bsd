@@ -1,0 +1,13 @@
+{
+  "engine": "@biomejs/wasm-nodejs2.6.10",
+  "api": "@biomejs/js-api6.1.0",
+  "apiStatus": "upstream alpha; content lint API, not a claim of full native CLI parity",
+  "files": 409,
+  "errors": 0,
+  "warnings": 0,
+  "thrown": [],
+  "sourceModified": false,
+  "positiveSyntaxControl": true,
+  "positiveLintRuleControl": true,
+  "configurationNote": "Same lint rule/parser settings. Virtual-workspace VCS disabled because adapter supplies committed-ignore discovery. Assist disabled for lint-command scope per official CLI docs; full formatting/assist CI remains separate."
+}

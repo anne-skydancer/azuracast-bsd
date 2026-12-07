@@ -1,0 +1,47 @@
+{
+  "archive": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-remediation.3EZG8diq/frontend-source-overlay.tar.gz",
+  "sha256": "f1a89d7a36f3459ff5eac343ef35f5f0e5c0b0749a93cc20ef5790133fb28c71",
+  "bytes": 81419,
+  "members": 6,
+  "baseline_commit": "2e531489a26d04d0ecad334f8b2b9f1d07d918e7",
+  "candidate_commit": "Pending combined source integration commit; these are an explicit overlay, not an unchanged baseline checkpoint.",
+  "changes": [
+    {
+      "path": ".node-version",
+      "baseline_sha256": "75daa0bc10dae1f22b2d13386b55b232adf16930d4325902f37b5033b3a7ca93",
+      "candidate_sha256": "e0a62e13470199467d2410d16633b0a3438dd08104b6718461419482e280b331",
+      "bytes": 8
+    },
+    {
+      "path": "package.json",
+      "baseline_sha256": "caa5d85fdd72f915931a3e0fa62f5300362b3390c521484b99c40813581fb8d0",
+      "candidate_sha256": "85d5ffe0b2624c0bdd67d5c7947ad408694c7b1a5ef95e121f089231ed6ead75",
+      "bytes": 2439
+    },
+    {
+      "path": "package-lock.json",
+      "baseline_sha256": "aaab21933b46b0af21c0df70ba93a57242d172bb8da3cb6fe68eb24d376f3ea9",
+      "candidate_sha256": "49f540f7e3a6808f5ebad1907cd782696b29063ecb4cd9e9a413fca690f22d43",
+      "bytes": 331463
+    },
+    {
+      "path": "vite.config.js",
+      "baseline_sha256": "7af0a59fe9c851d0b51b5dbdbf222666af2709ec2abec0226028b7a4a953cd8b",
+      "candidate_sha256": "7857406433374bee70f649386478274e998c8c1fb6414a250557bf3edff6029a",
+      "bytes": 4595
+    },
+    {
+      "path": "biome.json",
+      "baseline_sha256": "54811ebdbd2108d2646614ec9618c147f2106b2a238574d9c02b5e4157cf376a",
+      "candidate_sha256": "fa4dbeabfacc51c044e4062d333549b81c3af42b395ee52f06fbd39442411554",
+      "bytes": 2513
+    },
+    {
+      "path": "util/biome-lint.mjs",
+      "baseline_sha256": null,
+      "candidate_sha256": "c38b6024b0c9162ea340f478c71034b046bef59d18ee25baf3bab97da49c555b",
+      "bytes": 4008
+    }
+  ],
+  "baseline_artifacts_modified": false
+}

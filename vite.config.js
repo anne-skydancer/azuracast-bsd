@@ -1,13 +1,12 @@
 import {defineConfig} from 'vite'
 import vue from '@vitejs/plugin-vue'
-import {glob} from "glob";
+import {globSync} from "glob";
 import {resolve} from "path";
-import biomePlugin from 'vite-plugin-biome';
 import Icons from 'unplugin-icons/vite';
 
 const inputs = {};
 
-glob.sync('./frontend/js/pages/**/*.js').forEach((path) => {
+globSync('./frontend/js/pages/**/*.js').forEach((path) => {
     // vue/pages/Admin/Index becomes AdminIndex
     const entry = path.replace(/\.js$/g, '')
         .replace(/^frontend\/js\/pages\//g, '')
@@ -17,10 +16,10 @@ glob.sync('./frontend/js/pages/**/*.js').forEach((path) => {
 });
 
 // Ensure all images are included in the manifest.
-glob.sync('./frontend/img/**/*.*').forEach((path) => {
-    const entry = path.replace(/\.[^/.]+$/g, '')
-        .replace(/^frontend\/img\//g, '')
-        .replace(/\//g, '');
+globSync('./frontend/img/**/*.*').forEach((path) => {
+    // Include the extension so JPG/WEBP inputs with the same basename do not collide.
+    const entry = path.replace(/^frontend\/img\//g, '')
+        .replace(/[^a-zA-Z0-9_]/g, '_');
 
     inputs['img_' + entry] = resolve(__dirname, path)
 });
@@ -135,9 +134,6 @@ export default defineConfig({
                 props['aria-hidden'] = 'true';
             },
         }),
-        biomePlugin({
-            mode: 'lint',
-            files: '.',
-        }),
+
     ],
 })

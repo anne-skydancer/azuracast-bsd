@@ -1,0 +1,9 @@
+# M11 prepared frontend source integration
+
+The six-file source variant prepared on 6 December is now integrated on the authoritative FreeBSD branch. Original source/release artifacts remain unchanged. The source hashes match the prebuilt remediated assets and their third-party notices. The corresponding frontend, translations, web and resource source inputs were unchanged between the frozen source and this integration, so the valid native build evidence is reused.
+
+This selects Node 24.23.0 as a build input, Axios 1.22.0, Vue 3.5.47 and Vite 8.4.1, with the recorded targeted transitive updates. The obsolete Liquidsoap editor dependency subtree is removed from the lock. The Vite image-entry collision correction retains image extensions in entry names. The portable Biome content-lint adapter uses the existing Biome engine through its WASM API; its recorded 409-file result is not full native CLI formatting/assist CI parity.
+
+The prepared browser artifact has 252 members. Its recorded advisory assessment has no directly affected emitted browser modules. Three moderate package-graph findings remain associated with the locale-extraction tool and its glob/minimatch dependencies. The affected extraction CLI is not executed by this build recipe or shipped in the application package. Before future locale generation, repair its actual bundled implementation or select and review an upstream correction. Do not treat lock-only overrides, tree shaking, or clean Composer/Cargo scans as universal security parity.
+
+All hashes, source deltas, emission evidence and retained findings are recorded alongside this report. Native dependency advisory assessment and installed PostgreSQL compatibility remain separate. This does not promote runtime2, establish installed UI readiness or authorize deployment. No packages, services or production infrastructure were changed.
