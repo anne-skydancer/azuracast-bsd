@@ -1,0 +1,15 @@
+{
+  "scope": "pure native sanitizer/no-follow/bounds/entry-refusal fixtures; privileged collector NOT executed",
+  "source_safe_error_allowlist_count": 76,
+  "canary_redaction": true,
+  "structured_status_projection": true,
+  "regular_file_read": true,
+  "rejected": [
+    "changed_owner",
+    "symlink",
+    "parent_symlink",
+    "hardlink",
+    "over_bound"
+  ],
+  "unprivileged_entry_refused": true
+}

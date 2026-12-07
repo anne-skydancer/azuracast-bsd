@@ -1,0 +1,35 @@
+REVIEW ONLY — DO NOT EXECUTE WITHOUT EXPLICIT ADMINISTRATOR APPROVAL.
+
+One future authenticated read-only diagnostic on Gatekeeper, with one password prompt.
+It does NOT enable any doas rule, rearm acceptance, install, bootstrap, query the application
+database, execute application PHP, start/stop/restart services, or cycle a jail.
+Only its own new private evidence and an allowlisted JSON handoff are written.
+
+```zsh
+doas /bin/sh -s <<'M11_STATION_READONLY'
+set -eu
+PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
+export PATH
+umask 077
+[ "$(hostname)" = gatekeeper.skydancerfamily.net ]
+[ "$(sysctl -n security.jail.jailed)" = 0 ]
+source=/jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone11/station-readonly-review.oesvwtbi/collector.py
+expected=beb68f7012178a03bfe1290f1ed5f8d5283f8a79220a05a422f1fbe2dbc63627
+work=$(mktemp -d /root/m11-station-readonly-launch.XXXXXXXX)
+install -o root -g wheel -m 0500 "$source" "$work/collector.py"
+[ "$(sha256 -q "$work/collector.py")" = "$expected" ] || exit 1
+exec /usr/bin/env -i PATH="$PATH" HOME=/root USER=root LOGNAME=root LC_ALL=C /usr/local/bin/python3.12 -I "$work/collector.py"
+M11_STATION_READONLY
+```
+
+Expected: root-private diagnostic directory retained; one readable bounded JSON at
+build-bsd:/repos/m11-station-readonly.<suffix>.json and its SHA-256 printed. The agent
+collects that file over existing anne access; Anne does not relay logs or messages.
+Original command error stays private; only exact source-safe error literals or a
+restricted JSON status projection are exported. Unrecognized text is counted/hashed,
+never printed/shared. No application configuration contents, passwords, process args,
+environment values, DB records, unrelated jail data or arbitrary paths are read/exported.
+
+If the collector fails, preserve its new private evidence and original live state.
+Do not rerun automatically, broaden permissions or submit acceptance. If CLI redaction
+leaves only a generic error, report that limitation before proposing further diagnostics.

@@ -1,0 +1,15 @@
+{
+  "status": "review_only_not_executed",
+  "collector_sha256": "beb68f7012178a03bfe1290f1ed5f8d5283f8a79220a05a422f1fbe2dbc63627",
+  "administrator_handoff_sha256": "ab17d91d6b4c7f74d2a7180dd19367b714def99264e3deddc7df1307d2800577",
+  "native_directory": "/home/anne/.cache/azuracast-qualification/application/milestone11/station-readonly-review.oesvwtbi",
+  "gatekeeper_collector_path": "/jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone11/station-readonly-review.oesvwtbi/collector.py",
+  "application_revision": "dae587a367e56479aba2202de0fb7312b9dd08ab",
+  "packaging_revision": "23cb9b08d25b979279d1b47776ad3a8818676c89",
+  "consumed_manifest": "cf7bd1e70b10e9ebf567d14bd7c561e672ec3da828f74c02fa137cbce16eb235",
+  "actual_error_available": false,
+  "fresh_install_replay_authorized": false,
+  "collector_executed": false,
+  "rearm_or_continuation_authorized": false,
+  "anne_action_now": false
+}
