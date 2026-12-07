@@ -98,6 +98,34 @@ final class Runtime
         $this->lifecycle->manager()->signal($this->id($name), $signal);
     }
 
+    /** Native log rotation does not restart services or depend on database availability. */
+    public function reopenLogs(): array
+    {
+        $manager = $this->lifecycle->manager();
+        $settings = $this->environment->getNativeServicesSettings();
+        $results = [];
+        foreach ($manager->registered() as $id) {
+            $status = $manager->status($id);
+            $results[$id] = ['phase' => $status['phase']];
+            if ($status['phase'] !== 'alive') {
+                continue;
+            }
+            try {
+                $manager->reopenOutputLog($id);
+                if ($id === 'nginx') {
+                    $manager->signal($id, 'USR1', $settings['nginx_binary']);
+                } elseif ($id === 'php_fpm') {
+                    $manager->signal($id, 'USR1', $settings['fpm_binary']);
+                } elseif (preg_match('/^station_[1-9][0-9]*_frontend$/D', $id)) {
+                    $manager->signal($id, 'HUP', $this->environment->getIcecastBinary());
+                }
+            } catch (Throwable) {
+                $results[$id]['error'] = 'owned_log_reopen_failed';
+            }
+        }
+        return $results;
+    }
+
     public function validate(string $name): void
     {
         [$arguments, $cwd] = $this->definition($name);

@@ -43,7 +43,10 @@ final class Configuration
         if (array_diff_key($input, $defaults) !== []) {
             throw new InvalidArgumentException('Unsupported bootstrap configuration field.');
         }
-        $values = [...$defaults, ...$existing, ...$input];
+        $environmentValues = array_intersect_key($environment->toArray(), $defaults);
+        // LANG from an ordinary login (e.g. C.UTF-8) is not an installation locale selection.
+        unset($environmentValues['LANG']);
+        $values = [...$defaults, ...$environmentValues, ...$existing, ...$input];
         $locales = array_map(
             static fn(SupportedLocales $locale) => $locale->getLocaleWithoutEncoding(),
             SupportedLocales::cases()
@@ -69,6 +72,10 @@ final class Configuration
         if (count(array_unique($ports)) !== 3) {
             throw new InvalidArgumentException('HTTP, HTTPS and SFTP ports must be different.');
         }
+        $internalPorts = [5432, 6010, 6020, 6025, 6379];
+        if (array_intersect($ports, $internalPorts) !== []) {
+            throw new InvalidArgumentException('Public listeners overlap local database/cache/internal service ports.');
+        }
         $min = $values['AUTO_ASSIGN_PORT_MIN'];
         $max = $values['AUTO_ASSIGN_PORT_MAX'];
         if ($min > $max) {
@@ -82,7 +89,7 @@ final class Configuration
             if (
                 $base + 9 > 65535 || array_intersect(
                     range($base, $base + 9),
-                    [...RadioConfiguration::PROTECTED_PORTS, ...$ports]
+                    [...RadioConfiguration::PROTECTED_PORTS, ...$internalPorts, ...$ports]
                 ) !== []
             ) {
                 throw new InvalidArgumentException('The station range overlaps reserved or web/SFTP ports.');

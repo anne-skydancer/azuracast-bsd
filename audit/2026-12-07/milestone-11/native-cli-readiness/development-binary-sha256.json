@@ -1,0 +1,10 @@
+{
+  "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/bin/php": "3bcbea3f085f044fb6c40b0a3bceb599f69b6ff51e81908f5c238d6375b721ec",
+  "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/bin/postgres": "674c8ea93df7bae874d2645b495eed3670ad972aa0fbbaf6760f03e4983c3815",
+  "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/bin/valkey-server": "53b4d7e2bce1d619d0f496062b5942201043a83acea9b5e35053cc04cf9529be",
+  "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/sbin/nginx": "6e23d91ae4e431f4bf2a9269beecbe083867b086be54ce803258fa32be127705",
+  "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/runtime/usr/local/sbin/php-fpm": "0097d6696f6b9127b0f701ee845d702d4f992045cb9ec7dc813a1b05dfb53e8f",
+  "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-bindings-development/bin/sftpgo": "b5b3e4fa416cf95353876b771af22fcf2cb8cb1a8a9cf0bd7f725284e0266054",
+  "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-bindings-development/bin/centrifugo": "a1890ea1edfd82b04ff1cb749a670506f89e0056b8ccce608b5e478a3c5309cc",
+  "/home/anne/.cache/azuracast-qualification/application/milestone10/bin/daemon-launch": "7351a11e9cf734a699fab5838d4c420d36fb5091cfb7a6123f07e790116bab7e"
+}

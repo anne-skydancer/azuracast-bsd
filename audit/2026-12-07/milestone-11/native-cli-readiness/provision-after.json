@@ -1,0 +1,7 @@
+{
+  "repeated_data_preserved": true,
+  "denied_existing_data_preserved": true,
+  "database_created_before_failed_authentication": false,
+  "correct_credentials_resume": true,
+  "scope": "New private cluster, same unprivileged OS identity; not installed peer-identity qualification"
+}

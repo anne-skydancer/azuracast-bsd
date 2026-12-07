@@ -1,0 +1,14 @@
+{
+    "recursive_bulk_upload": true,
+    "independent_station_library_upload": true,
+    "explicit_shared_library_reads_identical_content": true,
+    "foreign_absolute_path_denied": true,
+    "foreign_symlink_does_not_expose_other_station_audio": true,
+    "completed_upload_callbacks_reach_the_actual_catalogue_worker": true,
+    "interrupted_staged_transfer_preserves_valid_destination": true,
+    "resume_completes_the_same_staging_file": true,
+    "client_completion_rename_publishes_only_complete_replacement": true,
+    "temporary_transfer_paths_are_not_playable_catalogue_rows": true,
+    "rotated_old_password_is_denied": true,
+    "rotated_new_password_preserves_valid_access": true
+}

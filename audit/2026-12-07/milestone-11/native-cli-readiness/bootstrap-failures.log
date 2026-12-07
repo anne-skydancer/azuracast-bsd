@@ -1,0 +1,12 @@
+{
+    "mode": "after",
+    "checks": {
+        "credentials_not_reproducible_from_mt_seed": true,
+        "credential_length_and_alphabet_preserved": true,
+        "outer_setup_preserves_migration_failure_exit": true,
+        "outer_setup_does_not_run_later_mutations": true
+    },
+    "child_commands_observed": [
+        "azuracast:setup:migrate"
+    ]
+}

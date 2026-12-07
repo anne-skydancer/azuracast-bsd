@@ -1,0 +1,5 @@
+PASS shutdown_admission_fence_prevents_new_owner
+PASS application_shutdown_retains_resume_intent
+PASS intentional_stop_clears_resume_intent
+PASS stale_startup_rollback_cannot_stop_new_generation
+PASS unrequested_station_remains_stopped

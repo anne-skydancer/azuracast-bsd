@@ -1,0 +1,9 @@
+{
+    "postgresql": true,
+    "schema": true,
+    "valkey": true,
+    "storage": true,
+    "ownership": true,
+    "http": true,
+    "services": true
+}

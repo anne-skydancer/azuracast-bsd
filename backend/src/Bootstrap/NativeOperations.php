@@ -4,21 +4,16 @@ declare(strict_types=1);
 
 namespace App\Bootstrap;
 
-use App\AppFactory;
-use App\Doctrine\ReloadableEntityManagerInterface;
 use App\Environment;
 use App\Service\Native\Application;
 use App\Service\Native\Lifecycle;
 use App\Service\Native\ProcessIdentity;
 use App\Service\Native\Runtime;
+use App\Service\Native\SchemaReadiness;
 use App\Service\RedisFactory;
 use App\Utilities\EnvironmentFile;
 use Doctrine\DBAL\DriverManager;
-use Doctrine\ORM\Tools\SchemaTool;
-use Doctrine\ORM\Tools\SchemaValidator;
 use RuntimeException;
-use Symfony\Component\Console\Input\ArrayInput;
-use Symfony\Component\Console\Output\NullOutput;
 use Symfony\Component\Process\Process;
 use Throwable;
 
@@ -105,22 +100,11 @@ final class NativeOperations implements Operations
         });
         $runtime = new Runtime($environment, $lifecycle);
         $observed = (new Application($environment, $lifecycle, $runtime))->readiness();
-        $application = AppFactory::createCli($environment->toArray());
-        $input = new ArrayInput(['command' => 'migrations:up-to-date']);
-        $input->setInteractive(false);
-        $application->setAutoExit(false);
-        $current = $application->run($input, new NullOutput()) === 0;
-        $em = AppFactory::createApp($environment->toArray())->getContainer()
-            ->get(ReloadableEntityManagerInterface::class);
-        // Match the accepted native schema check: migration metadata is intentionally not an ORM entity.
-        $diff = array_values(array_filter(
-            (new SchemaTool($em))->getUpdateSchemaSql($em->getMetadataFactory()->getAllMetadata()),
-            static fn(string $sql): bool => $sql !== 'DROP TABLE app_migrations'
-        ));
-        $schema = $current && (new SchemaValidator($em))->validateMapping() === [] && $diff === [];
+        $schemaStatus = SchemaReadiness::observe($environment);
+        $schema = $schemaStatus['ready'];
         EnvironmentFile::replace(
             $environment->getParentDirectory() . '/bootstrap/schema-diff.json',
-            json_encode($diff, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT) . PHP_EOL
+            json_encode($schemaStatus['diff'], JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT) . PHP_EOL
         );
         $services = false;
         $until = hrtime(true) + 5_000_000_000;

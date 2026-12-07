@@ -1,0 +1,15 @@
+{
+  "freebsd/distribution/azuracast-bootstrap.sh": 0,
+  "freebsd/distribution/azuractl.sh": 0,
+  "freebsd/distribution/bootstrap-user.sh": 0,
+  "freebsd/distribution/post-install.sh": 0,
+  "freebsd/distribution/reopen-logs.sh": 0,
+  "freebsd/distribution/rotate-logs.sh": 0,
+  "freebsd/distribution/prepare-inputs.py": 0,
+  "freebsd/distribution/build-package.py": 0,
+  "tests/NativeDistribution/environment.py": 0,
+  "tests/NativeDistribution/provision_native.py": 0,
+  "tests/NativeDistribution/bootstrap_native.py": 0,
+  "freebsd/distribution/postgresql-provision.php": 0,
+  "backend/bin/azuractl": 0
+}

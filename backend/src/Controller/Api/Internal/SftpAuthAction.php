@@ -8,9 +8,11 @@ use App\Container\EntityManagerAwareTrait;
 use App\Container\LoggerAwareTrait;
 use App\Controller\SingleActionInterface;
 use App\Entity\SftpUser;
+use App\Flysystem\LocalStorageGuard;
 use App\Http\Response;
 use App\Http\ServerRequest;
 use Psr\Http\Message\ResponseInterface;
+use Throwable;
 
 final class SftpAuthAction implements SingleActionInterface
 {
@@ -73,6 +75,13 @@ final class SftpAuthAction implements SingleActionInterface
                 )
             );
 
+            return $errorResponse;
+        }
+
+        try {
+            (new LocalStorageGuard($storageLocation->path, $storageLocation->requiredMounts))->assertAvailable();
+        } catch (Throwable) {
+            $this->logger->notice('SFTP login denied: required media storage is unavailable.');
             return $errorResponse;
         }
 

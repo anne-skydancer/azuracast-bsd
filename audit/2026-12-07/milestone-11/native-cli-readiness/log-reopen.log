@@ -1,0 +1,1 @@
+PASS owned log reopening writes to the new log without replacing Nginx/FPM, while PostgreSQL is stopped.

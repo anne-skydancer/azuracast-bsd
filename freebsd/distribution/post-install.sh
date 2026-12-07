@@ -21,5 +21,10 @@ if [ ! -e /var/db/azuracast ]; then
 fi
 [ ! -L /var/db/azuracast ] && [ -d /var/db/azuracast ] \
     && [ "$(stat -f %u /var/db/azuracast)" -eq "$(id -u azuracast)" ] || exit 77
+install -d -o root -g wheel -m 0755 /usr/local/etc/azuracast
+if [ ! -e /usr/local/etc/azuracast/newsyslog.conf ] && [ ! -L /usr/local/etc/azuracast/newsyslog.conf ]; then
+    install -o root -g wheel -m 0644 /usr/local/etc/azuracast/newsyslog.conf.sample \
+        /usr/local/etc/azuracast/newsyslog.conf
+fi
 echo 'AzuraCast installed. Run azuracast-bootstrap explicitly to initialize or recover the application.'
 echo 'Default ports 80/443 require an administrator-approved native binding policy; custom ports are supported.'

@@ -1,3 +1,4 @@
 # The shared native registry admits at most one scheduled task. Before bootstrap, schedule is read-only.
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 * * * * * azuracast /usr/local/bin/azuractl schedule >/dev/null
+* * * * * azuracast /usr/local/libexec/azuracast/rotate-logs >/dev/null

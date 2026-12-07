@@ -362,7 +362,23 @@ final class ProcessManager
     }
 
     /** Only callers with typed shared-service roles use safe reload / log-reopen signals. */
-    public function signal(string $id, string $signal): void
+    /** Reopen daemon(8)'s own output file using its accepted -H contract. */
+    public function reopenOutputLog(string $id): void
+    {
+        $dir = $this->directory($id);
+        $lock = $this->lock($dir . '/action.lock');
+        try {
+            $state = $this->read($dir . '/state.json');
+            $owner = $state === [] ? null : $this->owner($dir, $state);
+            if ($owner !== null && $state['desired'] === 'running') {
+                $this->identity->signalOwned($owner['pid'], $state['launch'], 'HUP');
+            }
+        } finally {
+            fclose($lock);
+        }
+    }
+
+    public function signal(string $id, string $signal, ?string $expectedExecutable = null): void
     {
         if (!in_array($signal, ['HUP', 'USR1'], true)) {
             throw new RuntimeException('Unsupported service reload operation.');
@@ -377,6 +393,9 @@ final class ProcessManager
                 || $this->owner($dir, $state) === null
             ) {
                 throw new RuntimeException('Service is unavailable for reload.');
+            }
+            if ($expectedExecutable !== null && $this->identity->executable($child) !== realpath($expectedExecutable)) {
+                throw new RuntimeException('Service executable identity is unavailable or unexpected.');
             }
             $this->signalMember($child, $dir, $state, $signal);
         } finally {

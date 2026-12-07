@@ -1,0 +1,6 @@
+# Application-identity invocation only. Archives are private; no root PID-file signaling.
+# logfile                                      owner:group mode count size(KiB) age(h) flags command
+/var/db/azuracast/nginx/*.log                    azuracast:azuracast 600 7 10240 24 GBER /usr/local/libexec/azuracast/reopen-logs
+/var/db/azuracast/php-fpm/*.log                  azuracast:azuracast 600 7 10240 24 GBER /usr/local/libexec/azuracast/reopen-logs
+/var/db/azuracast/service-state/*/output.log     azuracast:azuracast 600 7 10240 24 GBER /usr/local/libexec/azuracast/reopen-logs
+/var/db/azuracast/stations/*/logs/*.log          azuracast:azuracast 600 7 10240 24 GBER /usr/local/libexec/azuracast/reopen-logs

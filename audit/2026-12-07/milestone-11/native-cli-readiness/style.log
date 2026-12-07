@@ -1,0 +1,11 @@
+
+FILE: backend/src/Service/Native/ProcessManager.php
+----------------------------------------------------------------------
+FOUND 0 ERRORS AND 3 WARNINGS AFFECTING 3 LINES
+----------------------------------------------------------------------
+  63 | WARNING | Line exceeds 120 characters; contains 122 characters
+  87 | WARNING | Line exceeds 120 characters; contains 128 characters
+ 182 | WARNING | Line exceeds 120 characters; contains 144 characters
+----------------------------------------------------------------------
+
+Time: 89ms; Memory: 16MB

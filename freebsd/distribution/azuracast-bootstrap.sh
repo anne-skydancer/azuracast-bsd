@@ -57,6 +57,11 @@ application()
     /usr/bin/env -i PATH="$PATH" HOME="$data" \
         AZURACAST_ENV_FILE="$config" AZURACAST_DATA_DIR="$data" AZURACAST_POSTGRES_DATA="$pgdata" \
         AZURACAST_BOOTSTRAP_FLAGS="$*" \
+        AZURACAST_HTTP_PORT="${AZURACAST_HTTP_PORT-80}" AZURACAST_HTTPS_PORT="${AZURACAST_HTTPS_PORT-443}" \
+        AZURACAST_SFTP_PORT="${AZURACAST_SFTP_PORT-2022}" \
+        AUTO_ASSIGN_PORT_MIN="${AUTO_ASSIGN_PORT_MIN-8000}" AUTO_ASSIGN_PORT_MAX="${AUTO_ASSIGN_PORT_MAX-8499}" \
+        NGINX_BLOCK_BOTS="${NGINX_BLOCK_BOTS-false}" \
+        NATIVE_TLS_CERTIFICATE="${NATIVE_TLS_CERTIFICATE-}" NATIVE_TLS_PRIVATE_KEY="${NATIVE_TLS_PRIVATE_KEY-}" \
         /usr/bin/su -m "$account" -c 'exec /bin/sh /usr/local/share/azuracast/freebsd/distribution/bootstrap-user.sh'
 }
 
@@ -145,7 +150,7 @@ trap 'rm -f "$handoff/input"; rmdir "$handoff"' EXIT HUP INT TERM
 application --provisioning-input > "$handoff/input"
 pguid=$(id -u postgres)
 /usr/bin/env -i PATH="$PATH" HOME=/var/db/postgres EXPECTED_PG_UID="$pguid" \
-    /usr/bin/su -m postgres -c 'exec /usr/local/bin/php -n -d extension=pdo.so -d extension=pdo_pgsql.so /usr/local/share/azuracast/freebsd/distribution/postgresql-provision.php "$EXPECTED_PG_UID" /var/db/postgres/azuracast-socket' < "$handoff/input"
+    /usr/bin/su -m postgres -c 'exec /usr/local/bin/php -n -d extension=pdo.so -d extension=pdo_pgsql.so /usr/local/share/azuracast/freebsd/distribution/postgresql-provision.php "$EXPECTED_PG_UID" /var/db/postgres/azuracast-socket 5432' < "$handoff/input"
 
 # Resume the same saved questionnaire and credentials. This is not a second implementation.
 application --defaults

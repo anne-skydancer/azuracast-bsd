@@ -22,7 +22,7 @@ $loader = require(getenv('COMPOSER_VENDOR_DIR') ?: $root . '/vendor') . '/autolo
 $loader->addPsr4('App\\', $root . '/backend/src/', true);
 TranslatorFunctions::register(new Translator());
 
-$usage = "Usage: azuractl start|stop|restart|status|reload|version|schedule [-s service[,service...]]\n"
+$usage = "Usage: azuractl start|stop|restart|status|reload|version|schedule|logs-reopen [-s service[,service...]]\n"
     . "       azuractl start|stop|restart|status --station ID [--role backend|frontend|all]\n"
     . "       Add --json for structured diagnostics. Configuration: application azuracast.env.\n"
     . "       Run as the application service user. Safe reload is available for nginx only.\n";
@@ -33,7 +33,7 @@ try {
         echo $usage;
         exit(0);
     }
-    if (!in_array($action, ['start', 'stop', 'restart', 'status', 'reload', 'version', 'probe', 'schedule'], true)) {
+    if (!in_array($action, ['start', 'stop', 'restart', 'status', 'reload', 'version', 'probe', 'schedule', 'logs-reopen'], true)) {
         throw new RuntimeException('Unsupported operation.');
     }
     $names = [];
@@ -102,6 +102,11 @@ try {
             throw new RuntimeException('The scheduler does not accept service or station arguments.');
         }
         $result = $runtime->schedule();
+    } elseif ($action === 'logs-reopen') {
+        if ($stationId !== null || $names !== []) {
+            throw new RuntimeException('Log reopening does not accept arbitrary service or station selectors.');
+        }
+        $result = $runtime->reopenLogs();
     } elseif ($action === 'probe') {
         if (count($names) !== 1 || !in_array($names[0], ['postgresql', 'valkey'], true)) {
             throw new RuntimeException('Select one known dependency probe.');
@@ -114,6 +119,7 @@ try {
             $ready = (int)$db->fetchOne('SELECT 1') === 1;
             $db->fetchOne('SELECT COUNT(*) FROM station');
             $db->close();
+            $ready = $ready && \App\Service\Native\SchemaReadiness::observe($environment)['ready'];
         } elseif (!$environment->enableRedis()) {
             $ready = true;
         } else {
@@ -212,6 +218,12 @@ try {
     }
     echo json_encode($result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES
         | ($json ? 0 : JSON_PRETTY_PRINT)) . PHP_EOL;
+    if ($action === 'probe') {
+        exit(($result['ready'] ?? false) ? 0 : 1);
+    }
+    if ($action === 'logs-reopen') {
+        exit(array_filter($result, static fn(array $status): bool => isset($status['error'])) === [] ? 0 : 1);
+    }
     if ($action === 'status') {
         $statuses = $result['components'] ?? $result;
         $active = false;

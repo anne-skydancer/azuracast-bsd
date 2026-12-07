@@ -1,0 +1,87 @@
+{
+  "identity": {
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/repos/azuracast-bsd/tests/NativeServices/identity.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/autoload.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-bindings-development/native-service-regression/identity/identity-results.json"
+    ],
+    "exit": 0
+  },
+  "manager": {
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/repos/azuracast-bsd/tests/NativeServices/manager.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/autoload.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-bindings-development/native-service-regression/manager",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/bin/daemon-launch"
+    ],
+    "exit": 0
+  },
+  "manager_edges": {
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/repos/azuracast-bsd/tests/NativeServices/manager_edges.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/autoload.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-bindings-development/native-service-regression/manager_edges",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/bin/daemon-launch"
+    ],
+    "exit": 0
+  },
+  "gates": {
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/repos/azuracast-bsd/tests/NativeServices/gates.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/autoload.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-bindings-development/native-service-regression/gates",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/bin/daemon-launch"
+    ],
+    "exit": 0
+  },
+  "orphan_grace": {
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/repos/azuracast-bsd/tests/NativeServices/orphan_grace.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/autoload.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-bindings-development/native-service-regression/orphan_grace",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/bin/daemon-launch",
+      "fixed"
+    ],
+    "exit": 0
+  },
+  "session": {
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/repos/azuracast-bsd/tests/NativeServices/session.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/autoload.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-bindings-development/native-service-regression/session",
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/bin/daemon-launch"
+    ],
+    "exit": 0
+  },
+  "runner_probes": {
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/repos/azuracast-bsd/tests/NativeServices/runner_probes.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/autoload.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-bindings-development/native-service-regression/runner_probes",
+      "fixed"
+    ],
+    "exit": 0
+  },
+  "worker_exit": {
+    "command": [
+      "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php",
+      "/repos/azuracast-bsd/tests/NativeServices/worker_exit.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone10/production-vendor/autoload.php",
+      "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-bindings-development/native-service-regression/worker_exit",
+      "fixed"
+    ],
+    "exit": 0
+  }
+}

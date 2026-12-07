@@ -23,7 +23,7 @@ $admin = new Symfony\Component\Process\Process(['/bin/sh',
 $admin->run();
 check('administrator_preparation_is_denied_to_the_application_identity', $admin->getExitCode() === 77);
 $helper = new Symfony\Component\Process\Process([$argv[3] . '/bin/php',
-    dirname(__DIR__, 2) . '/freebsd/distribution/postgresql-provision.php', '0', '/var/db/postgres/azuracast-socket']);
+    dirname(__DIR__, 2) . '/freebsd/distribution/postgresql-provision.php', '0', '/var/db/postgres/azuracast-socket', '5432']);
 $helper->run();
 check('postgres_helper_rejects_an_invalid_identity_before_any_connection', $helper->getExitCode() === 1);
 
@@ -73,6 +73,19 @@ $environment = new App\Environment($environment->toArray());
 check('installed_backup_location_uses_selected_data_root', $environment->getDefaultBackupDirectory() === $root . '/data/backups');
 $legacy = new App\Environment(['APPLICATION_ENV' => 'production', 'LANG' => 'en_US']);
 check('accepted_legacy_backup_location_unchanged', $legacy->getDefaultBackupDirectory() === '/var/azuracast/backups');
+$ports = new App\Environment(['APPLICATION_ENV' => 'production', 'LANG' => 'C.UTF-8',
+    'AZURACAST_HTTP_PORT' => '9080', 'AZURACAST_HTTPS_PORT' => '9443']);
+$merged = App\Bootstrap\Configuration::merge($ports, [], []);
+check('unattended_port_inputs_are_validated_and_login_locale_is_not_a_questionnaire_answer',
+    $merged['AZURACAST_HTTP_PORT'] === 9080 && $merged['AZURACAST_HTTPS_PORT'] === 9443 && $merged['LANG'] === 'en_US');
+check('existing_saved_ports_take_precedence_over_outer_environment',
+    App\Bootstrap\Configuration::merge($ports, ['AZURACAST_HTTP_PORT' => '9081'], [])['AZURACAST_HTTP_PORT'] === 9081);
+foreach ([5432, 6010, 6020, 6025, 6379] as $port) {
+    try { App\Bootstrap\Configuration::merge($ports, [], ['AZURACAST_HTTP_PORT' => $port]); $blocked = false; }
+    catch (InvalidArgumentException) { $blocked = true; }
+    check('denied_public_listener_on_internal_port_' . $port, $blocked);
+}
+
 $backups = $environment->getDefaultBackupDirectory();
 App\Bootstrap\NativeConfiguration::directory($backups);
 file_put_contents($backups . '/pre_migration_db.sql', 'retained previous recovery data');
@@ -133,4 +146,29 @@ check('legacy_certificate_directory_is_preserved_instead_of_shadowed', !file_exi
 
 symlink($root . '/data/acme', $root . '/linked-directory');
 check('linked_directory_is_not_adopted', denied(fn() => App\Bootstrap\NativeConfiguration::directory($root . '/linked-directory/child')));
+$provided = $root . '/provided';
+mkdir($provided, 0700);
+copy($root . '/data/storage/acme/ssl.crt', $provided . '/chain.pem');
+copy($root . '/data/storage/acme/ssl.key', $provided . '/private.pem');
+chmod($provided . '/private.pem', 0640);
+$importEnvironment = new App\Environment([...$environment->toArray(),
+    'AZURACAST_DATA_DIR' => $root . '/imported', 'AZURACAST_ENV_FILE' => $root . '/imported/config/application.env',
+    'SERVICE_STATE_DIR' => $root . '/imported/service-state',
+    'NATIVE_TLS_CERTIFICATE' => $provided . '/chain.pem', 'NATIVE_TLS_PRIVATE_KEY' => $provided . '/private.pem']);
+$import = new App\Bootstrap\NativeConfiguration($importEnvironment);
+$import->write();
+check('administrator_supplied_pair_imports_without_preseeding_persistent_installation_data',
+    hash_file('sha256', $root . '/imported/acme/ssl.key') === $hashes[1]
+    && (fileperms($root . '/imported/acme/ssl.key') & 0777) === 0600);
+unlink($root . '/imported/acme/ssl.crt');
+$import->write();
+check('matching_interrupted_certificate_import_resumes_without_key_regeneration',
+    hash_file('sha256', $root . '/imported/acme/ssl.key') === $hashes[1]
+    && hash_file('sha256', $root . '/imported/acme/ssl.crt') === $hashes[0]);
+unlink($root . '/imported/acme/ssl.crt');
+file_put_contents($root . '/imported/acme/ssl.key', 'different pre-existing partial key');
+check('different_preexisting_key_is_not_overwritten_by_import', denied(fn() => $import->write())
+    && file_get_contents($root . '/imported/acme/ssl.key') === 'different pre-existing partial key');
+chmod($provided . '/private.pem', 0644);
+check('world_readable_supplied_private_key_is_denied', denied(fn() => $import->write()));
 file_put_contents($root . '/results.json', json_encode($checks, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR) . "\n");

@@ -136,6 +136,7 @@ final readonly class NativeConfiguration
         $sftp['smtp']['templates_path'] = $sftpAssets . '/templates';
         $sftp['httpd']['templates_path'] = $sftpAssets . '/templates';
         $sftp['httpd']['static_files_path'] = $sftpAssets . '/static';
+        $sftp['common']['actions']['execute_on'] = ['pre-upload', 'pre-download', 'upload', 'pre-delete', 'rename'];
         $sftp['common']['temp_path'] = $parent . '/www_tmp/sftpgo_temp';
         $sftp['common']['actions']['hook'] = (string)$internal . '/api/internal/sftp-event';
         $sftp['sftpd']['bindings'][0]['port'] = $values['AZURACAST_SFTP_PORT'];
@@ -196,44 +197,34 @@ final readonly class NativeConfiguration
     {
         Environment::setInstance($this->environment);
         [$certificate, $key] = Acme::getCertificatePaths();
+        if (is_link(Acme::getCombinedPemPath())) {
+            throw new RuntimeException('The combined private certificate file must not be a symbolic link.');
+        }
+        $settings = $this->environment->toArray();
+        $sourceCertificate = $settings['NATIVE_TLS_CERTIFICATE'] ?? '';
+        $sourceKey = $settings['NATIVE_TLS_PRIVATE_KEY'] ?? '';
+        if ((!is_file($certificate) || !is_file($key)) && ($sourceCertificate !== '' || $sourceKey !== '')) {
+            if (
+                !is_string($sourceCertificate) || !is_string($sourceKey)
+                || !str_starts_with($sourceCertificate, '/') || !str_starts_with($sourceKey, '/')
+            ) {
+                throw new RuntimeException('Supply both administrator certificate/key paths as readable local files.');
+            }
+            [$certificatePem, $keyPem] = $this->validateCertificatePair($sourceCertificate, $sourceKey, false);
+            foreach ([$certificate => $certificatePem, $key => $keyPem] as $path => $pem) {
+                if (is_link($path) || (file_exists($path) && file_get_contents($path) !== $pem)) {
+                    throw new RuntimeException('Existing partial TLS material differs; explicit recovery is required.');
+                }
+            }
+            // Matching partial import can resume; existing different material is never overwritten.
+            EnvironmentFile::replace($key, $keyPem);
+            EnvironmentFile::replace($certificate, $certificatePem);
+        }
         if (file_exists($certificate) || file_exists($key) || is_link($certificate) || is_link($key)) {
             if (!is_file($certificate) || !is_file($key)) {
                 throw new RuntimeException('Existing TLS material is incomplete; restore it before retrying.');
             }
-            if (!is_readable($certificate) || !is_readable($key) || is_link(Acme::getCombinedPemPath())) {
-                throw new RuntimeException('TLS material is unreadable or the combined PEM is linked.');
-            }
-            $pem = file_get_contents($certificate);
-            preg_match_all('/-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----/s', $pem, $chain);
-            $remainder = preg_replace('/-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----/s', '', $pem);
-            if ($chain[0] === [] || trim($remainder) !== '') {
-                throw new RuntimeException('The supplied certificate chain is not PEM certificate data.');
-            }
-            foreach ($chain[0] as $index => $part) {
-                $parsed = openssl_x509_read($part);
-                $info = $parsed === false ? false : openssl_x509_parse($parsed);
-                if ($info === false || $info['validTo_time_t'] <= time() || $info['validFrom_time_t'] > time()) {
-                    throw new RuntimeException('The supplied certificate chain contains an invalid certificate.');
-                }
-                if ($index > 0) {
-                    $issuer = openssl_pkey_get_public($part);
-                    if (
-                        $issuer === false || openssl_x509_verify($chain[0][$index - 1], $issuer) !== 1
-                        || !str_contains($info['extensions']['basicConstraints'] ?? '', 'CA:TRUE')
-                    ) {
-                        throw new RuntimeException('The supplied certificate chain has an unsuitable issuer.');
-                    }
-                }
-            }
-            $cert = openssl_x509_read($pem);
-            $private = openssl_pkey_get_private(file_get_contents($key));
-            $details = $cert === false ? false : openssl_x509_parse($cert);
-            if (
-                $cert === false || $private === false || !openssl_x509_check_private_key($cert, $private)
-                || (fileperms($key) & 0077) !== 0 || fileowner($key) !== (new ProcessIdentity())->getUid()
-            ) {
-                throw new RuntimeException('Existing TLS material is invalid or its key is not private.');
-            }
+            $this->validateCertificatePair($certificate, $key);
         } else {
             $private = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 3072]);
             $csr = openssl_csr_new(
@@ -252,5 +243,51 @@ final readonly class NativeConfiguration
             EnvironmentFile::replace($certificate, $certPem);
         }
         Acme::writeCombinedPem();
+    }
+
+    /** @return array{string, string} */
+    private function validateCertificatePair(string $certificate, string $key, bool $installed = true): array
+    {
+        if (
+            !is_readable($certificate) || !is_readable($key) || !is_file($certificate) || !is_file($key)
+            || filesize($certificate) > 1048576 || filesize($key) > 1048576
+        ) {
+            throw new RuntimeException('TLS material is unreadable or the combined PEM is linked.');
+        }
+        $pem = file_get_contents($certificate);
+        $keyPem = file_get_contents($key);
+        preg_match_all('/-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----/s', $pem, $chain);
+        $remainder = preg_replace('/-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----/s', '', $pem);
+        if ($chain[0] === [] || trim($remainder) !== '') {
+            throw new RuntimeException('The supplied certificate chain is not PEM certificate data.');
+        }
+        foreach ($chain[0] as $index => $part) {
+            $parsed = openssl_x509_read($part);
+            $info = $parsed === false ? false : openssl_x509_parse($parsed);
+            if ($info === false || $info['validTo_time_t'] <= time() || $info['validFrom_time_t'] > time()) {
+                throw new RuntimeException('The supplied certificate chain contains an invalid certificate.');
+            }
+            if ($index > 0) {
+                $issuer = openssl_pkey_get_public($part);
+                if (
+                    $issuer === false || openssl_x509_verify($chain[0][$index - 1], $issuer) !== 1
+                    || !str_contains($info['extensions']['basicConstraints'] ?? '', 'CA:TRUE')
+                ) {
+                    throw new RuntimeException('The supplied certificate chain has an unsuitable issuer.');
+                }
+            }
+        }
+        $cert = openssl_x509_read($pem);
+        $private = openssl_pkey_get_private($keyPem);
+        if (
+            $cert === false || $private === false || !openssl_x509_check_private_key($cert, $private)
+            || ($installed && ((fileperms($key) & 0077) !== 0
+                || fileowner($key) !== (new ProcessIdentity())->getUid()))
+            || (!$installed && ((fileperms($key) & 0037) !== 0
+                || !in_array(fileowner($key), [0, (new ProcessIdentity())->getUid()], true)))
+        ) {
+            throw new RuntimeException('Existing TLS material is invalid or its key is not private.');
+        }
+        return [$pem, $keyPem];
     }
 }

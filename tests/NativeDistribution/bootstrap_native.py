@@ -13,6 +13,7 @@ import shutil
 import socket
 import subprocess
 import tempfile
+import shlex
 
 p = argparse.ArgumentParser()
 p.add_argument('--profile', type=Path, required=True)
@@ -22,6 +23,10 @@ p.add_argument('--go-binaries', type=Path, required=True)
 p.add_argument('--output', type=Path, required=True)
 p.add_argument('--icu-adapter', type=Path)
 p.add_argument('--icu-data', type=Path)
+p.add_argument('--comparison-sftp-source')
+p.add_argument('--media-profile', type=Path)
+p.add_argument('--skip-storage-interruption', action='store_true')
+p.add_argument('--comparison-schema-source')
 a = p.parse_args()
 source = Path(__file__).resolve().parents[2]
 out = a.output.resolve()
@@ -32,6 +37,15 @@ code.mkdir()
 for name in ['backend', 'freebsd', 'resources', 'translations', 'web', 'util']:
     shutil.copytree(source / name, code / name)
 (code / 'plugins').mkdir()
+if a.comparison_sftp_source:
+    for name in ['backend/src/Controller/Api/Internal/SftpAuthAction.php',
+                 'backend/src/Controller/Api/Internal/SftpEventAction.php',
+                 'backend/src/Bootstrap/NativeConfiguration.php']:
+        (code / name).write_bytes(subprocess.check_output(['git', 'show', a.comparison_sftp_source + ':' + name], cwd=source))
+
+if a.comparison_schema_source:
+    (code / 'backend/bin/azuractl').write_bytes(subprocess.check_output(
+        ['git', 'show', a.comparison_schema_source + ':backend/bin/azuractl'], cwd=source))
 for name in ['composer.json', 'composer.lock']:
     shutil.copyfile(source / name, code / name)
 revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source, text=True).strip()
@@ -46,6 +60,18 @@ env = dict(os.environ, LD_LIBRARY_PATH=str(runtime / 'lib') + ':' + str(runtime 
            AZURACAST_POSTGRES_DATA=str(short / 'postgres'),
            PHP_CLI_BINARY=str(php), APPLICATION_ENV='production', LANG='en_US')
 
+if a.media_profile is not None:
+    tools = out / 'bin'
+    tools.mkdir(mode=0o700)
+    media_runtime = a.media_profile / 'runtime/usr/local'
+    libraries = ':'.join(str(path) for path in [media_runtime / 'lib', media_runtime / 'lib/compat',
+                                              runtime / 'lib', runtime / 'lib/compat'])
+    for name in ['ffmpeg', 'ffprobe']:
+        wrapper = tools / name
+        wrapper.write_text('#!/bin/sh\nexec /usr/bin/env LD_LIBRARY_PATH=' + shlex.quote(libraries) + ' '
+                           + shlex.quote(str(media_runtime / 'bin' / name)) + ' "$@"\n')
+        wrapper.chmod(0o555)
+    env['PATH'] = str(tools) + ':' + env['PATH']
 if a.icu_adapter is not None:
     if a.icu_data is None:
         p.error('--icu-data is required with the private development adapter')
@@ -79,6 +105,10 @@ try:
                        '--auth-local=trust', '--auth-host=scram-sha-256', '--pwfile=' + str(owner_password),
                        '--encoding=UTF8', '--no-locale'])
     (short / 'pgsocket').mkdir(mode=0o700)
+    with (short / 'postgres/postgresql.conf').open('a') as configuration:
+        configuration.write("\nlisten_addresses = '127.0.0.1'\nport = " + str(dbport)
+                            + "\nunix_socket_directories = '" + str(short / 'pgsocket')
+                            + "'\nunix_socket_permissions = 0700\nlog_destination = 'stderr'\nlogging_collector = off\n")
     command('postgres-start', [runtime / 'bin/pg_ctl', '-D', short / 'postgres', '-l', short / 'postgres.log',
         '-o', '-k ' + str(short / 'pgsocket') + ' -p ' + str(dbport) + ' -h 127.0.0.1', '-w', 'start'])
     postgres_started = True
@@ -121,6 +151,21 @@ try:
             '-p', dbport, '-U', 'azuracast', '-d', 'azuracast', '-c', 'SELECT 1'], expect=2)
     finally:
         del env['PGPASSWORD']
+    command('sftp-fixtures', [php, source / 'tests/NativeDistribution/sftp_slice.php', code, out, 'setup'])
+    if not a.skip_storage_interruption:
+        command('sftp-storage-guard', [php, source / 'tests/NativeDistribution/sftp_slice.php', code, out,
+                                      'missing-mount-reproduce' if a.comparison_sftp_source else 'missing-mount-check'])
+    if a.media_profile is not None:
+        command('sftp-workflows', [php, source / 'tests/NativeDistribution/sftp_slice.php', code, out, 'workflows'])
+    command('postgres-log-control-stop', [runtime / 'bin/pg_ctl', '-D', short / 'postgres', '-m', 'fast', '-w', 'stop'])
+    postgres_started = False
+    try:
+        command('log-rotation', [php, source / 'tests/NativeDistribution/log_rotation.php', code])
+    finally:
+        command('postgres-log-control-start', [runtime / 'bin/pg_ctl', '-D', short / 'postgres', '-l', short / 'postgres.log', '-w', 'start'])
+        postgres_started = True
+    command('schema-readiness', [php, source / 'tests/NativeDistribution/schema_readiness.php', code,
+                                 'before' if a.comparison_schema_source else 'after'])
     before = hashlib.sha256((data / 'config/application.env').read_bytes()).hexdigest()
     command('unconfirmed-repeat', [php, code / 'backend/bin/bootstrap', '--defaults'], expect=3)
     if hashlib.sha256((data / 'config/application.env').read_bytes()).hexdigest() != before:

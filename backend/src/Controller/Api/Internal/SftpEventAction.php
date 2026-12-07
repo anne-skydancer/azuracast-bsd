@@ -10,6 +10,7 @@ use App\Controller\SingleActionInterface;
 use App\Entity\Repository\StorageLocationRepository;
 use App\Entity\SftpUser;
 use App\Entity\StorageLocation;
+use App\Flysystem\LocalStorageGuard;
 use App\Http\Response;
 use App\Http\ServerRequest;
 use App\Media\BatchUtilities;
@@ -82,6 +83,7 @@ final class SftpEventAction implements SingleActionInterface
         }
 
         try {
+            (new LocalStorageGuard($storageLocation->path, $storageLocation->requiredMounts))->assertAvailable();
             match ($action) {
                 'upload' => $this->handleNewUpload($storageLocation, $path),
                 'pre-delete' => $this->handleDelete($storageLocation, $path),

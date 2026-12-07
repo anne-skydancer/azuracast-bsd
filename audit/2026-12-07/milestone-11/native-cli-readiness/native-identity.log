@@ -1,0 +1,6 @@
+PASS owned_child_verified
+PASS foreign_launch_denied_without_mutation
+PASS unsupported_signal_denied
+PASS absent_pid_is_not_identity
+PASS invalid_pid_fails_closed
+PASS only_verified_child_terminated

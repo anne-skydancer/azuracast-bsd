@@ -1,0 +1,20 @@
+{
+    "comparison_before": false,
+    "pending_unknown_and_incompatible_schema": [
+        {
+            "ready": false,
+            "exit": 1,
+            "metadata_unchanged_by_probe": true
+        },
+        {
+            "ready": false,
+            "exit": 1,
+            "metadata_unchanged_by_probe": true
+        },
+        {
+            "ready": false,
+            "exit": 1,
+            "metadata_unchanged_by_probe": true
+        }
+    ]
+}
