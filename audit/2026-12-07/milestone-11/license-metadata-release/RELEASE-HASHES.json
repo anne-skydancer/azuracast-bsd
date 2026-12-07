@@ -1,0 +1,123 @@
+{
+  "bundle_sha256": "311f87df6000888a8f84f5107f4eaf536a6317be73202312c852efca0faa62fa",
+  "host_batch_sha256": "1eebe0f2c0d0eb45930d1e79fedb1f9d3af4316a419b64171f1a4adfb876e783",
+  "release_manifest_sha256": "cf7bd1e70b10e9ebf567d14bd7c561e672ec3da828f74c02fa137cbce16eb235",
+  "gatekeeper_bundle_path": "/jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone11/installed-acceptance.c6qjft28/acceptance.tar.gz",
+  "application_revision": "dae587a367e56479aba2202de0fb7312b9dd08ab",
+  "qualification_revision": "54666622a0915bbfdb9e7297d78f711bd59c6a38",
+  "packaging_tools": {
+    "revision": "23cb9b08d25b979279d1b47776ad3a8818676c89",
+    "source_directory": "freebsd/distribution",
+    "files": {
+      "build-package.py": "60420f23c85a90b35e372e45ae4a031f73e4800de74e120f6b148cbe6e60569e",
+      "package_archive.py": "2aa770e90e4f2878ab90c2c56edc20a9a2f37b4045ddaa1cb6826f1ae6bef3c6"
+    }
+  },
+  "rearm_script_sha256": "332bdfef4152d62778822cf2043fc1aa43dce8ab365652bf6bd1754771ad2004",
+  "rearm_handoff_sha256": "1b776ebe10a09506a493813190107b1489b9be1139fa53c29a8e273c386deffe",
+  "members_verified": 132,
+  "package_closure": 111,
+  "application_artifacts_unchanged": true,
+  "runtime_dependency_archives_unchanged": true,
+  "construction_tools_unchanged": true,
+  "root_batch_unchanged": false,
+  "candidate_reuse": {
+    "source_build_directory": "/var/tmp/m11-installed-build.QrVYxRYC",
+    "candidates": {
+      "base": {
+        "filename": "azuracast-bsd-0.11.0.1796614699.gdae587a367e5.pkg",
+        "sha256": "9e4d371033f2b8c934f9f57b78d9a6d45dbf6a526002eeae1f5c06ec20e30fa9",
+        "source_revision": "dae587a367e56479aba2202de0fb7312b9dd08ab",
+        "packaging_tools": {
+          "revision": "23cb9b08d25b979279d1b47776ad3a8818676c89",
+          "source_directory": "freebsd/distribution",
+          "files": {
+            "build-package.py": "60420f23c85a90b35e372e45ae4a031f73e4800de74e120f6b148cbe6e60569e",
+            "package_archive.py": "2aa770e90e4f2878ab90c2c56edc20a9a2f37b4045ddaa1cb6826f1ae6bef3c6"
+          }
+        },
+        "normalization": {
+          "normalization": "root-wheel numeric 0/0, exact staged modes/payload, unchanged manifests",
+          "incoming_payload_ownership": [
+            [
+              65534,
+              65534
+            ]
+          ],
+          "final_numeric_payload_ownership": [
+            [
+              0,
+              0
+            ]
+          ],
+          "files": 14459,
+          "metadata_sha256": {
+            "+COMPACT_MANIFEST": "76f9bad1753b7ca7bd02556faf488589c1b6d597c5ddfbedeccd57c275cd0447",
+            "+MANIFEST": "fdad7f6c97e66b6ff15b4f5bb09b49d0ea23eefc97514e43f843302cd8d50a77"
+          }
+        }
+      },
+      "upgrade": {
+        "filename": "azuracast-bsd-0.11.0.1796614699.gdae587a367e5_1.pkg",
+        "sha256": "65a18937eaf0a547699ea3ad63db918215d5e2ca7fb259160c83be14ab445b79",
+        "source_revision": "dae587a367e56479aba2202de0fb7312b9dd08ab",
+        "packaging_tools": {
+          "revision": "23cb9b08d25b979279d1b47776ad3a8818676c89",
+          "source_directory": "freebsd/distribution",
+          "files": {
+            "build-package.py": "60420f23c85a90b35e372e45ae4a031f73e4800de74e120f6b148cbe6e60569e",
+            "package_archive.py": "2aa770e90e4f2878ab90c2c56edc20a9a2f37b4045ddaa1cb6826f1ae6bef3c6"
+          }
+        },
+        "normalization": {
+          "normalization": "root-wheel numeric 0/0, exact staged modes/payload, unchanged manifests",
+          "incoming_payload_ownership": [
+            [
+              65534,
+              65534
+            ]
+          ],
+          "final_numeric_payload_ownership": [
+            [
+              0,
+              0
+            ]
+          ],
+          "files": 14459,
+          "metadata_sha256": {
+            "+COMPACT_MANIFEST": "667ea0b0d971f049be3c44b4b1e785c18473293f4eb73247390dcd3abd5c228a",
+            "+MANIFEST": "4916dc7f1bc41ee2727d68c358c0574af86842940bef4ecbd1dbe896706997c9"
+          }
+        }
+      }
+    }
+  },
+  "reuse_paths_gatekeeper": [
+    "/jails/build-bsd/var/tmp/m11-installed-build.QrVYxRYC/packages/azuracast-bsd-0.11.0.1796614699.gdae587a367e5.pkg",
+    "/jails/build-bsd/var/tmp/m11-installed-build.QrVYxRYC/packages/azuracast-bsd-0.11.0.1796614699.gdae587a367e5_1.pkg"
+  ],
+  "previous_failed_manifest_sha256": "bca884f64834fffd818e7abc71594288bf963ef939729ba9c547d85ac260f7f9",
+  "previous_failed_bundle_sha256": "ba9919207595a9e43b605e5a952d93ee101e6bb1d54e182064217a18afb6c11f",
+  "previous_attempt_status": "third attempt exit_status=1 during dependency installation; both app packages qualified; gettext-runtime reinstalled; consumed",
+  "partial_installation_preserved": true,
+  "existing_scoped_grant_changed": false,
+  "new_release_armed": false,
+  "rearm_executed": false,
+  "retry_submitted": false,
+  "candidate_construction_executed_by_repair": false,
+  "installed_execution_by_repair": false,
+  "authorization_sha256": {
+    "ACTIVATION-CHECKLIST.txt": "6d2921affc19c38dcadbfcac0dd4c8a2229ad928f7f3976d212ce3b4bc54ea58",
+    "INITIAL-ACTIVATION-PROVENANCE.txt": "3184cf19034897a89528e7e1ce91b3161e7fe90962d51e1b7d7e49469877cee1",
+    "REARM-ON-GATEKEEPER.txt": "1b776ebe10a09506a493813190107b1489b9be1139fa53c29a8e273c386deffe",
+    "REVIEW-ONLY.txt": "94293378263914f16fc8245b022b002f346f9f4ffd531f016d3fb1f7a06e991a",
+    "approval.NOT_ENABLED": "8b4bfd3692142b1b68d3cbe5ded7bd10329eb9383e97055278cbe6a259400c32",
+    "doas.conf.proposed": "b75c2de52856634209901fce7df7e4a8fbf379f2db6258444a798cfe7a05b2d6",
+    "host-batch.sh": "1eebe0f2c0d0eb45930d1e79fedb1f9d3af4316a419b64171f1a4adfb876e783",
+    "m11-installed-acceptance": "08a05c1d55e6630f1c5d47e73f3657e046336eca2e2892d6233678de2282bcf3",
+    "prepare-release.py": "02a03e521d4b512ec8b2839681703484a3c462d22bfc971402594ae40c5bf71c",
+    "rearm-reviewed.sh": "332bdfef4152d62778822cf2043fc1aa43dce8ab365652bf6bd1754771ad2004",
+    "release.manifest": "cf7bd1e70b10e9ebf567d14bd7c561e672ec3da828f74c02fa137cbce16eb235",
+    "runner": "482a6e0a4c45a672a8a8b35261ee8f70faebd232547768d3ae4625292bb9e2b7"
+  }
+}

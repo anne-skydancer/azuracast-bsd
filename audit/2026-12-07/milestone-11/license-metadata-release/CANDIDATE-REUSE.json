@@ -1,0 +1,71 @@
+{
+  "source_build_directory": "/var/tmp/m11-installed-build.QrVYxRYC",
+  "candidates": {
+    "base": {
+      "filename": "azuracast-bsd-0.11.0.1796614699.gdae587a367e5.pkg",
+      "sha256": "9e4d371033f2b8c934f9f57b78d9a6d45dbf6a526002eeae1f5c06ec20e30fa9",
+      "source_revision": "dae587a367e56479aba2202de0fb7312b9dd08ab",
+      "packaging_tools": {
+        "revision": "23cb9b08d25b979279d1b47776ad3a8818676c89",
+        "source_directory": "freebsd/distribution",
+        "files": {
+          "build-package.py": "60420f23c85a90b35e372e45ae4a031f73e4800de74e120f6b148cbe6e60569e",
+          "package_archive.py": "2aa770e90e4f2878ab90c2c56edc20a9a2f37b4045ddaa1cb6826f1ae6bef3c6"
+        }
+      },
+      "normalization": {
+        "normalization": "root-wheel numeric 0/0, exact staged modes/payload, unchanged manifests",
+        "incoming_payload_ownership": [
+          [
+            65534,
+            65534
+          ]
+        ],
+        "final_numeric_payload_ownership": [
+          [
+            0,
+            0
+          ]
+        ],
+        "files": 14459,
+        "metadata_sha256": {
+          "+COMPACT_MANIFEST": "76f9bad1753b7ca7bd02556faf488589c1b6d597c5ddfbedeccd57c275cd0447",
+          "+MANIFEST": "fdad7f6c97e66b6ff15b4f5bb09b49d0ea23eefc97514e43f843302cd8d50a77"
+        }
+      }
+    },
+    "upgrade": {
+      "filename": "azuracast-bsd-0.11.0.1796614699.gdae587a367e5_1.pkg",
+      "sha256": "65a18937eaf0a547699ea3ad63db918215d5e2ca7fb259160c83be14ab445b79",
+      "source_revision": "dae587a367e56479aba2202de0fb7312b9dd08ab",
+      "packaging_tools": {
+        "revision": "23cb9b08d25b979279d1b47776ad3a8818676c89",
+        "source_directory": "freebsd/distribution",
+        "files": {
+          "build-package.py": "60420f23c85a90b35e372e45ae4a031f73e4800de74e120f6b148cbe6e60569e",
+          "package_archive.py": "2aa770e90e4f2878ab90c2c56edc20a9a2f37b4045ddaa1cb6826f1ae6bef3c6"
+        }
+      },
+      "normalization": {
+        "normalization": "root-wheel numeric 0/0, exact staged modes/payload, unchanged manifests",
+        "incoming_payload_ownership": [
+          [
+            65534,
+            65534
+          ]
+        ],
+        "final_numeric_payload_ownership": [
+          [
+            0,
+            0
+          ]
+        ],
+        "files": 14459,
+        "metadata_sha256": {
+          "+COMPACT_MANIFEST": "667ea0b0d971f049be3c44b4b1e785c18473293f4eb73247390dcd3abd5c228a",
+          "+MANIFEST": "4916dc7f1bc41ee2727d68c358c0574af86842940bef4ecbd1dbe896706997c9"
+        }
+      }
+    }
+  }
+}
