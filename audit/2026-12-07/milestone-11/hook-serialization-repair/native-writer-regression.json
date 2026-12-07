@@ -1,0 +1,80 @@
+{
+  "scope": "unprivileged native writer, TWO dummy files only; NO candidate construction/install/hook execution/service/jail/privilege",
+  "uid": 1001,
+  "command": [
+    "/usr/local/sbin/pkg",
+    "create",
+    "-n",
+    "-m",
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/INERT-writer-regression.9tm6oyrn/metadata",
+    "-p",
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/INERT-writer-regression.9tm6oyrn/metadata/plist",
+    "-r",
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/INERT-writer-regression.9tm6oyrn/stage",
+    "-o",
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/INERT-writer-regression.9tm6oyrn/packages",
+    "-t",
+    "1700000000",
+    "-T",
+    "2"
+  ],
+  "helper_sha256": "2aa770e90e4f2878ab90c2c56edc20a9a2f37b4045ddaa1cb6826f1ae6bef3c6",
+  "source_account_hook_sha256": "8da8e419cf57a367ee8670313e3626614c8b41cdd28336a903cb4da63d9e8f0e",
+  "canonical_hooks": {
+    "pre-install": {
+      "semantic": {
+        "bytes": 142,
+        "sha256": "f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a"
+      },
+      "wire": {
+        "bytes": 142,
+        "sha256": "f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a"
+      }
+    },
+    "pre-deinstall": {
+      "semantic": {
+        "bytes": 102,
+        "sha256": "3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908"
+      },
+      "wire": {
+        "bytes": 102,
+        "sha256": "3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908"
+      }
+    },
+    "post-install": {
+      "semantic": {
+        "bytes": 1587,
+        "sha256": "5a199e375f4fb769a64c3d631d9b0beb72e4468ba94e9cd8e7dbe2ae4840e56b"
+      },
+      "wire": {
+        "bytes": 1593,
+        "sha256": "57737f3ed3a509d4f9c5e4145f7a35a0308c0a407f91c3b2c3dc07642761ac05"
+      }
+    }
+  },
+  "native_writer_passed": true,
+  "normalization": {
+    "normalization": "root-wheel numeric 0/0, exact staged modes/payload, unchanged manifests",
+    "incoming_payload_ownership": [
+      [
+        65534,
+        65534
+      ]
+    ],
+    "final_numeric_payload_ownership": [
+      [
+        0,
+        0
+      ]
+    ],
+    "files": 2,
+    "metadata_sha256": {
+      "+COMPACT_MANIFEST": "26dfd4f303a0e023a0fadf665f1837bf3a059253dcd9837b1dac3606387ec6c4",
+      "+MANIFEST": "d4625815b57c62aa5314ce9cf9b455df46f5999ade1fccf8223c366b1d56fb0c"
+    }
+  },
+  "native_reader_and_semantic_getters_passed": true,
+  "percent_filename_and_description_passed": true,
+  "evidence": "/home/anne/.cache/azuracast-qualification/application/milestone11/INERT-writer-regression.9tm6oyrn",
+  "fixture_archive_sha256": "c2a041f9ef884022d9e5d0c53411b25e8f176b10533eeb572d221029eb5c2f70"
+}

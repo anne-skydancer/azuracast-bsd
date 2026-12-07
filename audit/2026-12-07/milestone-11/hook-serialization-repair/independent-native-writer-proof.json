@@ -1,0 +1,46 @@
+{
+  "scope": "UNPRIVILEGED native writer integration, two inert dummy files only; NO candidate application construction, installation, hook execution, privilege, service/jail action or acceptance submission",
+  "uid": 1001,
+  "evidence": "/home/anne/.cache/azuracast-qualification/application/milestone11/INERT-native-writer-fixture.d9d4lten",
+  "helper_sha256": "2aa770e90e4f2878ab90c2c56edc20a9a2f37b4045ddaa1cb6826f1ae6bef3c6",
+  "actual_application_hook_sha256": "8da8e419cf57a367ee8670313e3626614c8b41cdd28336a903cb4da63d9e8f0e",
+  "native_writer_passed": true,
+  "strict_normalization_and_native_reader_passed": true,
+  "decoded_hooks": {
+    "pre-install": {
+      "exact_semantic_bytes": true,
+      "bytes": 142,
+      "sha256": "f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a"
+    },
+    "post-install": {
+      "exact_semantic_bytes": true,
+      "bytes": 1587,
+      "sha256": "5a199e375f4fb769a64c3d631d9b0beb72e4468ba94e9cd8e7dbe2ae4840e56b"
+    },
+    "pre-deinstall": {
+      "exact_semantic_bytes": true,
+      "bytes": 102,
+      "sha256": "3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908"
+    }
+  },
+  "normalization": {
+    "normalization": "root-wheel numeric 0/0, exact staged modes/payload, unchanged manifests",
+    "incoming_payload_ownership": [
+      [
+        65534,
+        65534
+      ]
+    ],
+    "final_numeric_payload_ownership": [
+      [
+        0,
+        0
+      ]
+    ],
+    "files": 2,
+    "metadata_sha256": {
+      "+COMPACT_MANIFEST": "53bf9a554b66eb0cddf7077446d3ba6a28e961784fbc7f1cffc7cad837467848",
+      "+MANIFEST": "b791a8f9611f357dae1f41560b11703fc43ce7690d2ff3d6033e2820a17d08af"
+    }
+  }
+}
