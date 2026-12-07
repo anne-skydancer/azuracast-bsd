@@ -1,0 +1,70 @@
+{
+  "scope": "unprivileged in-memory native libpkg + inert archive only; no pkg create/add or hook execution",
+  "application_revision": "dae587a367e56479aba2202de0fb7312b9dd08ab",
+  "source_archive_sha256": "0e2c523fc6b8562b6f07d30c4d8174519dcc7a114f8f8b0d3247fc9ab0c1f1c2",
+  "actual_account_hook": {
+    "bytes": 1588,
+    "sha256": "8da8e419cf57a367ee8670313e3626614c8b41cdd28336a903cb4da63d9e8f0e",
+    "percent_count": 3
+  },
+  "actual_hooks": {
+    "pre-install": {
+      "semantic": {
+        "bytes": 142,
+        "sha256": "f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a"
+      },
+      "wire": {
+        "bytes": 142,
+        "sha256": "f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a"
+      }
+    },
+    "pre-deinstall": {
+      "semantic": {
+        "bytes": 102,
+        "sha256": "3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908"
+      },
+      "wire": {
+        "bytes": 102,
+        "sha256": "3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908"
+      }
+    },
+    "post-install": {
+      "semantic": {
+        "bytes": 1587,
+        "sha256": "5a199e375f4fb769a64c3d631d9b0beb72e4468ba94e9cd8e7dbe2ae4840e56b"
+      },
+      "wire": {
+        "bytes": 1593,
+        "sha256": "57737f3ed3a509d4f9c5e4145f7a35a0308c0a407f91c3b2c3dc07642761ac05"
+      }
+    }
+  },
+  "cases": {
+    "actual_old_comparison_reproduced": true,
+    "actual_fixed_semantics_and_wire": true,
+    "native_repeat_parse_emit_stable": true,
+    "percent_utf8_trim_control_0": true,
+    "percent_utf8_trim_control_1": true,
+    "percent_utf8_trim_control_2": true,
+    "percent_utf8_trim_control_3": true,
+    "reject_unencoded": "Lifecycle hook wire/semantic mismatch: {\"post-install\": {\"actual_decoded\": {\"bytes\": 1587, \"sha256\": \"5a199e375f4fb769a64c3d631d9b0beb72e4468ba94e9cd8e7dbe2ae4840e56b\"}, \"actual_wire\": {\"bytes\": 1587, \"sha256\": \"5a199e375f4fb769a64c3d631d9b0beb72e4468ba94e9cd8e7dbe2ae4840e56b\"}, \"expected_semantic\": {\"bytes\": 1587, \"sha256\": \"5a199e375f4fb769a64c3d631d9b0beb72e4468ba94e9cd8e7dbe2ae4840e56b\"}, \"expected_wire\": {\"bytes\": 1593, \"sha256\": \"57737f3ed3a509d4f9c5e4145f7a35a0308c0a407f91c3b2c3dc07642761ac05\"}, \"representation\": \"unencoded-semantic\"}, \"pre-deinstall\": {\"actual_decoded\": {\"bytes\": 102, \"sha256\": \"3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908\"}, \"actual_wire\": {\"bytes\": 102, \"sha256\": \"3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908\"}, \"expected_semantic\": {\"bytes\": 102, \"sha256\": \"3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908\"}, \"expected_wire\": {\"bytes\": 102, \"sha256\": \"3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908\"}, \"representation\": \"canonical-wire\"}, \"pre-install\": {\"actual_decoded\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"actual_wire\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"expected_semantic\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"expected_wire\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"representation\": \"canonical-wire\"}}",
+    "reject_double_encoded": "Lifecycle hook wire/semantic mismatch: {\"post-install\": {\"actual_decoded\": {\"bytes\": 1593, \"sha256\": \"57737f3ed3a509d4f9c5e4145f7a35a0308c0a407f91c3b2c3dc07642761ac05\"}, \"actual_wire\": {\"bytes\": 1599, \"sha256\": \"3bc93f5fd8dfc732ed9c04b17aebff5a2c22e50c1efdc9f6eee5f3f05a5f5dd7\"}, \"expected_semantic\": {\"bytes\": 1587, \"sha256\": \"5a199e375f4fb769a64c3d631d9b0beb72e4468ba94e9cd8e7dbe2ae4840e56b\"}, \"expected_wire\": {\"bytes\": 1593, \"sha256\": \"57737f3ed3a509d4f9c5e4145f7a35a0308c0a407f91c3b2c3dc07642761ac05\"}, \"representation\": \"double-encoded\"}, \"pre-deinstall\": {\"actual_decoded\": {\"bytes\": 102, \"sha256\": \"3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908\"}, \"actual_wire\": {\"bytes\": 102, \"sha256\": \"3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908\"}, \"expected_semantic\": {\"bytes\": 102, \"sha256\": \"3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908\"}, \"expected_wire\": {\"bytes\": 102, \"sha256\": \"3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908\"}, \"representation\": \"canonical-wire\"}, \"pre-install\": {\"actual_decoded\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"actual_wire\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"expected_semantic\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"expected_wire\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"representation\": \"canonical-wire\"}}",
+    "reject_missing": "Lifecycle hook wire/semantic mismatch: {\"post-install\": {\"actual_decoded\": {\"bytes\": 1587, \"sha256\": \"5a199e375f4fb769a64c3d631d9b0beb72e4468ba94e9cd8e7dbe2ae4840e56b\"}, \"actual_wire\": {\"bytes\": 1593, \"sha256\": \"57737f3ed3a509d4f9c5e4145f7a35a0308c0a407f91c3b2c3dc07642761ac05\"}, \"expected_semantic\": {\"bytes\": 1587, \"sha256\": \"5a199e375f4fb769a64c3d631d9b0beb72e4468ba94e9cd8e7dbe2ae4840e56b\"}, \"expected_wire\": {\"bytes\": 1593, \"sha256\": \"57737f3ed3a509d4f9c5e4145f7a35a0308c0a407f91c3b2c3dc07642761ac05\"}, \"representation\": \"canonical-wire\"}, \"pre-deinstall\": {\"actual_decoded\": {\"type\": \"NoneType\"}, \"actual_wire\": {\"type\": \"NoneType\"}, \"expected_semantic\": {\"bytes\": 102, \"sha256\": \"3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908\"}, \"expected_wire\": {\"bytes\": 102, \"sha256\": \"3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908\"}, \"representation\": \"different-or-missing\"}, \"pre-install\": {\"actual_decoded\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"actual_wire\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"expected_semantic\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"expected_wire\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"representation\": \"canonical-wire\"}}",
+    "reject_changed": "Lifecycle hook wire/semantic mismatch: {\"post-install\": {\"actual_decoded\": {\"bytes\": 1588, \"sha256\": \"b69cd65cf4698ded5dae54bb530598fb9784cf8e2594e3ffeb5eaf8de7d4d507\"}, \"actual_wire\": {\"bytes\": 1594, \"sha256\": \"39049b001d36df2a4c7b8d9ae73d592e0c8b40f3bb7861a6641722cee97d58ce\"}, \"expected_semantic\": {\"bytes\": 1587, \"sha256\": \"5a199e375f4fb769a64c3d631d9b0beb72e4468ba94e9cd8e7dbe2ae4840e56b\"}, \"expected_wire\": {\"bytes\": 1593, \"sha256\": \"57737f3ed3a509d4f9c5e4145f7a35a0308c0a407f91c3b2c3dc07642761ac05\"}, \"representation\": \"different-or-missing\"}, \"pre-deinstall\": {\"actual_decoded\": {\"bytes\": 102, \"sha256\": \"3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908\"}, \"actual_wire\": {\"bytes\": 102, \"sha256\": \"3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908\"}, \"expected_semantic\": {\"bytes\": 102, \"sha256\": \"3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908\"}, \"expected_wire\": {\"bytes\": 102, \"sha256\": \"3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908\"}, \"representation\": \"canonical-wire\"}, \"pre-install\": {\"actual_decoded\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"actual_wire\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"expected_semantic\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"expected_wire\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"representation\": \"canonical-wire\"}}",
+    "reject_extra": "Lifecycle hook wire/semantic mismatch: {\"post-install\": {\"actual_decoded\": {\"bytes\": 1587, \"sha256\": \"5a199e375f4fb769a64c3d631d9b0beb72e4468ba94e9cd8e7dbe2ae4840e56b\"}, \"actual_wire\": {\"bytes\": 1593, \"sha256\": \"57737f3ed3a509d4f9c5e4145f7a35a0308c0a407f91c3b2c3dc07642761ac05\"}, \"expected_semantic\": {\"bytes\": 1587, \"sha256\": \"5a199e375f4fb769a64c3d631d9b0beb72e4468ba94e9cd8e7dbe2ae4840e56b\"}, \"expected_wire\": {\"bytes\": 1593, \"sha256\": \"57737f3ed3a509d4f9c5e4145f7a35a0308c0a407f91c3b2c3dc07642761ac05\"}, \"representation\": \"canonical-wire\"}, \"pre-deinstall\": {\"actual_decoded\": {\"bytes\": 102, \"sha256\": \"3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908\"}, \"actual_wire\": {\"bytes\": 102, \"sha256\": \"3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908\"}, \"expected_semantic\": {\"bytes\": 102, \"sha256\": \"3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908\"}, \"expected_wire\": {\"bytes\": 102, \"sha256\": \"3840d267eb43ac898954245ef13f01bc29dae7051e37cc04eb65741a0fe00908\"}, \"representation\": \"canonical-wire\"}, \"pre-install\": {\"actual_decoded\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"actual_wire\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"expected_semantic\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"expected_wire\": {\"bytes\": 142, \"sha256\": \"f93fd105097a2465ffead650a1ff2447800c393455f90f99476ee0f20f9bf53a\"}, \"representation\": \"canonical-wire\"}}",
+    "reject_wrong_file_wire": "Manifest wire payload inventory differs from the stage",
+    "reject_wrong_description": "Package manifest identity differs: desc",
+    "inert_archive_native_reader": true
+  },
+  "field_review": {
+    "scripts": "canonical wire plus exactly-one-decoded semantic checks",
+    "files": "canonical wire keys and decoded unique exact inventory; tar checks staged bytes/modes separately",
+    "desc": "native percent/UTF-8 encoding plus explicit ASCII edge trimming",
+    "identity_deps_annotations": "plain values, not URL-decoded; tested literal percent/UTF-8 annotation",
+    "directories_config": "not generated in application input or staged plist; native output compact/full agreement retained"
+  },
+  "native": {
+    "pkg_version": "2.9.2",
+    "libpkg_sha256": "14fe25c04b59d46bfa5937e5687df193dd8d21657cb88812ec474ee7e8511e63"
+  }
+}

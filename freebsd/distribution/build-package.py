@@ -112,7 +112,8 @@ metadata.mkdir()
 package = inputs['manifest']
 account_hook = (code / 'freebsd/distribution/post-install.sh').read_text()
 package['scripts'] = package_archive.lifecycle_scripts(account_hook)
-(metadata / '+MANIFEST').write_text(json.dumps(package, indent=2) + '\n')
+(metadata / '+MANIFEST').write_text(json.dumps(package_archive.wire_manifest(package), indent=2) + '\n')
+(out / 'script-contract.json').write_text(json.dumps(package_archive.hook_bindings(package['scripts']), indent=2) + '\n')
 files = sorted(path for path in stage.rglob('*') if path.is_file())
 ledger = {}
 file_contract = {}
@@ -148,11 +149,7 @@ else:
     def native_reader(candidate):
         actual = json.loads(subprocess.check_output(['/usr/local/sbin/pkg', 'info', '-R', '--raw-format', 'json',
                                                     '-F', str(candidate)]))
-        if set(actual['files']) != set(ledger):
-            raise RuntimeError('Constructed package file inventory differs from the staged payload')
-        for key in ['name', 'version', 'origin', 'annotations', 'scripts']:
-            if actual.get(key) != package.get(key):
-                raise RuntimeError('Native package reader metadata differs: ' + key)
+        package_archive.validate_full_manifest(actual, package, file_contract)
 
     # Native pkg uses root/wheel labels with 65534 payload IDs. Normalize only
     # this known representation, then retain strict 0/0/mode/payload/hook checks.

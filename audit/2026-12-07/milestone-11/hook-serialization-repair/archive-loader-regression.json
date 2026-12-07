@@ -1,0 +1,215 @@
+{
+  "scope": "inert noncandidate fixture archives only; no pkg construction/installation or privilege",
+  "cases": {
+    "valid_65534": {
+      "passed": true,
+      "deterministic": true,
+      "normalization": {
+        "normalization": "root-wheel numeric 0/0, exact staged modes/payload, unchanged manifests",
+        "incoming_payload_ownership": [
+          [
+            65534,
+            65534
+          ]
+        ],
+        "final_numeric_payload_ownership": [
+          [
+            0,
+            0
+          ]
+        ],
+        "files": 2,
+        "metadata_sha256": {
+          "+COMPACT_MANIFEST": "09098289cbc10c29e80af9d7989ddc7ed5342612c6c925136862753c0cec6ab0",
+          "+MANIFEST": "caf5255b9ea8ea02861d257296946119fc186911f1f22c95c4670b6f4aeb5153"
+        }
+      },
+      "native_reader_hooks_and_inventory": true
+    },
+    "valid_0": {
+      "passed": true,
+      "deterministic": true,
+      "normalization": {
+        "normalization": "root-wheel numeric 0/0, exact staged modes/payload, unchanged manifests",
+        "incoming_payload_ownership": [
+          [
+            0,
+            0
+          ]
+        ],
+        "final_numeric_payload_ownership": [
+          [
+            0,
+            0
+          ]
+        ],
+        "files": 2,
+        "metadata_sha256": {
+          "+COMPACT_MANIFEST": "09098289cbc10c29e80af9d7989ddc7ed5342612c6c925136862753c0cec6ab0",
+          "+MANIFEST": "caf5255b9ea8ea02861d257296946119fc186911f1f22c95c4670b6f4aeb5153"
+        }
+      },
+      "native_reader_hooks_and_inventory": true
+    },
+    "safe_pax": {
+      "passed": true,
+      "only_expected_path_timestamp_extensions": true
+    },
+    "mixed_ids": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "half_ids": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "unexpected_ids": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "wrong_label": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "unsafe_mode": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "wrong_safe_mode": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "metadata_ids": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "metadata_mode": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "pax_path_duplicate": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "pax_ids": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "pax_acl": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "pax_flags": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "sparse": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "symlink": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "hardlink": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "directory": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "traversal": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "relative_alias": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "duplicate": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "missing_manifest": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "duplicate_manifest": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "late_manifest": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "changed_payload": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "missing_hook": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "unsupported_hook": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "manifest_inventory": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "manifest_identity": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "duplicate_json": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "trailing_data": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "truncated_tar": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "truncated_zstd": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "decompressor_failure": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "compressor_failure": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "reader_failure": {
+      "rejected": true,
+      "original_preserved": true
+    },
+    "codec_output_bound": {
+      "passed": true,
+      "parent_limit_unchanged": true
+    }
+  },
+  "hooks": {
+    "supported": [
+      "pre-install",
+      "pre-deinstall",
+      "post-install"
+    ],
+    "post_install_body_preserved": true,
+    "upgrade_and_downgrade_stop": true,
+    "fresh_preinstall_does_not_stop": true,
+    "stop_failure_propagates": true
+  },
+  "isolated_loader": {
+    "passed": true,
+    "hash_mismatch_refused": true,
+    "candidate_constructed": false
+  }
+}

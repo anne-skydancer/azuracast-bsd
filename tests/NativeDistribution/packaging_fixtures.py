@@ -25,7 +25,9 @@ payload = {'/usr/local/share/azuracast-fixture/one': b'fixture executable bytes\
            '/usr/local/share/azuracast-fixture/two': b'fixture read-only bytes\n'}
 files = {name: dict(sha256=hashlib.sha256(data).hexdigest(), size=len(data), mode=0o555 if name.endswith('one') else 0o444)
          for name, data in payload.items()}
-account = '#!/bin/sh\nset -eu\necho fixture-account-setup\n'
+account = subprocess.check_output(['git', 'show',
+    'dae587a367e56479aba2202de0fb7312b9dd08ab:freebsd/distribution/post-install.sh'], cwd=repo).decode('utf-8')
+assert account == (base / 'post-install.sh').read_text()
 package = dict(name='azuracast-archive-fixture', version='0', origin='local/fixture', prefix='/usr/local',
                abi='FreeBSD:15:amd64', arch='freebsd:15:x86:64', deps={}, annotations={'scope': 'inert fixture'},
                scripts=module.lifecycle_scripts(account))
@@ -33,8 +35,9 @@ assert set(package['scripts']) == {'pre-install', 'pre-deinstall', 'post-install
 assert package['scripts']['post-install'] == account.rstrip('\n')
 
 def make_raw(mutation=None, numeric=65534):
-    compact = {key: value for key, value in package.items() if key != 'scripts'}
-    full = dict(package, files={name: data['sha256'] for name, data in files.items()})
+    wire = module.wire_manifest(package)
+    compact = {key: value for key, value in wire.items() if key != 'scripts'}
+    full = dict(wire, files={module.wire_encode(name): data['sha256'] for name, data in files.items()})
     if mutation == 'missing_hook': full['scripts'] = {key: value for key, value in full['scripts'].items() if key != 'pre-deinstall'}
     if mutation == 'unsupported_hook': full['scripts'] = dict(full['scripts'], **{'post-upgrade': account})
     if mutation == 'manifest_inventory': full['files'] = {}
@@ -100,7 +103,8 @@ for numeric in [65534, 0]:
     module.inspect_tar(checked, files, package, epoch, strict=True)
     report['cases']['valid_' + str(numeric)] = dict(passed=True, deterministic=True, normalization=result)
     native = json.loads(subprocess.check_output(['/usr/local/sbin/pkg', 'info', '-R', '--raw-format', 'json', '-F', str(path)]))
-    assert native['scripts'] == package['scripts'] and set(native['files']) == set(files)
+    module.validate_full_manifest(native, package, files)
+    assert native['scripts'] == module.wire_manifest(package)['scripts'] and set(native['files']) == set(files)
     report['cases']['valid_' + str(numeric)]['native_reader_hooks_and_inventory'] = True
 path = out / 'safe-pax.tar.zst'; compressed(path, make_raw('safe_pax'))
 module.normalize_package(path, files, package, epoch)
@@ -188,7 +192,7 @@ result = subprocess.run(['/usr/local/bin/python3.12', '-I', str(base / 'build-pa
 (out / 'isolated-loader.log').write_text(result.stdout + result.stderr)
 assert result.returncode == 0, (result.stdout, result.stderr)
 assert not (staged / 'packages').exists()
-assert json.loads((staged / 'metadata/+MANIFEST').read_text())['scripts'] == package['scripts']
+assert json.loads((staged / 'metadata/+MANIFEST').read_text())['scripts'] == module.wire_manifest(package)['scripts']
 inputs['packaging_tools']['files']['package_archive.py'] = '0' * 64; input_file.write_text(json.dumps(inputs))
 result = subprocess.run(['/usr/local/bin/python3.12', '-I', str(base / 'build-package.py'), '--stage-only',
     '--inputs', str(input_file), '--output', str(out / 'must-not-exist')], capture_output=True, text=True)

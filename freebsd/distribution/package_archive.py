@@ -21,9 +21,94 @@ def lifecycle_scripts(account_hook):
                    '[ "${PKG_UPGRADE:-}" = true ] || exit 0\n'
                    '[ -d /var/db/azuracast/service-state ] || exit 0\n'
                    '/usr/sbin/service azuracast onestop\n')
-    # pkg canonicalizes script values without their final newline. Preserve all body bytes.
-    return {name: body.rstrip('\n') for name, body in
+    # Native UCL emission trims ASCII edge whitespace; bind the canonical body explicitly.
+    return {name: body.strip(' \t\r\n\v\f') for name, body in
             {'pre-install': pre_install, 'pre-deinstall': stop, 'post-install': account_hook}.items()}
+
+
+def wire_encode(value):
+    """pkg_manifest.c urlencode: UTF-8 bytes, percent/non-ASCII only, lowercase hex."""
+    if not isinstance(value, str) or '\0' in value:
+        raise ValueError('Manifest wire values must be NUL-free UTF-8 strings')
+    return ''.join('%%%02x' % byte if byte == 37 or byte >= 128 else chr(byte)
+                   for byte in value.encode('utf-8'))
+
+
+def wire_decode(value):
+    """Exactly one native percent decode. Never use form decoding or recursive decoding."""
+    if not isinstance(value, str):
+        raise ValueError('Manifest wire value is not a string')
+    data = value.encode('utf-8'); result = bytearray(); index = 0
+    while index < len(data):
+        if (data[index] == 37 and index + 2 < len(data)
+                and all(byte in b'0123456789abcdefABCDEF' for byte in data[index + 1:index + 3])):
+            result.append(int(data[index + 1:index + 3], 16)); index += 3
+        else:
+            result.append(data[index]); index += 1
+    if 0 in result:
+        raise ValueError('NUL in decoded manifest value')
+    return result.decode('utf-8')
+
+
+def wire_manifest(package):
+    """Input and emitted manifests use wire strings; callers retain semantic expectations."""
+    result = dict(package)
+    result['scripts'] = {name: wire_encode(body) for name, body in package['scripts'].items()}
+    if 'desc' in result:
+        result['desc'] = wire_encode(result['desc'].strip(' \t\r\n\v\f'))
+    if 'files' in result:
+        result['files'] = {wire_encode(name): value for name, value in result['files'].items()}
+    return result
+
+
+def _fingerprint(value):
+    if not isinstance(value, str):
+        return {'type': type(value).__name__}
+    data = value.encode('utf-8')
+    return {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+
+
+def hook_bindings(scripts):
+    return {name: {'semantic': _fingerprint(body), 'wire': _fingerprint(wire_encode(body))}
+            for name, body in scripts.items()}
+
+
+def validate_hooks(actual, expected):
+    # Exact canonical wire equality AND a separate single-decoded semantic comparison.
+    valid = isinstance(actual, dict) and set(actual) == set(expected)
+    diagnostics = {}
+    for name in sorted(expected):
+        observed = actual.get(name) if isinstance(actual, dict) else None
+        try:
+            decoded = wire_decode(observed)
+        except (ValueError, UnicodeError):
+            decoded = None
+        wanted = expected[name]; wire = wire_encode(wanted)
+        representation = ('canonical-wire' if observed == wire else
+                          'unencoded-semantic' if observed == wanted else
+                          'double-encoded' if observed == wire_encode(wire) else 'different-or-missing')
+        diagnostics[name] = {'representation': representation,
+            'expected_semantic': _fingerprint(wanted), 'actual_decoded': _fingerprint(decoded),
+            'expected_wire': _fingerprint(wire), 'actual_wire': _fingerprint(observed)}
+        valid = valid and observed == wire and decoded == wanted
+    if not valid:
+        # Fixed hook names, lengths and hashes only; never emit script bodies or unknown keys.
+        raise ValueError('Lifecycle hook wire/semantic mismatch: ' + json.dumps(diagnostics, sort_keys=True))
+
+
+def validate_full_manifest(full, expected_package, files):
+    wire = wire_manifest(expected_package)
+    for key in ['name', 'version', 'origin', 'prefix', 'abi', 'arch', 'deps', 'annotations', 'desc']:
+        default = {} if key in ['deps', 'annotations'] else None
+        if full.get(key, default) != wire.get(key, default):
+            raise ValueError('Package manifest identity differs: ' + key)
+    validate_hooks(full.get('scripts'), expected_package['scripts'])
+    actual_files = full.get('files', {})
+    if not isinstance(actual_files, dict) or set(actual_files) != {wire_encode(name) for name in files}:
+        raise ValueError('Manifest wire payload inventory differs from the stage')
+    decoded = [wire_decode(name) for name in actual_files]
+    if len(set(decoded)) != len(decoded) or set(decoded) != set(files):
+        raise ValueError('Manifest decoded payload inventory differs from the stage')
 
 
 def _object(pairs):
@@ -47,13 +132,10 @@ def validate_manifests(blobs, expected_package, files):
         for manifest in [compact, full]:
             if manifest.get(key, {} if key in ['deps', 'annotations'] else None) != wanted:
                 raise ValueError('Package manifest identity differs: ' + key)
-    if full.get('scripts') != expected_package['scripts']:
-        raise ValueError('Required supported lifecycle hooks were lost or changed')
+    validate_full_manifest(full, expected_package, files)
     # Native compact manifests intentionally omit files and scripts.
-    if compact.get('scripts') not in (None, {}, expected_package['scripts']):
-        raise ValueError('Unexpected compact-manifest hooks')
-    if set(full.get('files', {})) != set(files):
-        raise ValueError('Manifest payload inventory differs from the stage')
+    if compact.get('scripts') not in (None, {}):
+        validate_hooks(compact['scripts'], expected_package['scripts'])
     for key in set(compact) & set(full) - {'files', 'directories', 'scripts', 'config'}:
         if compact[key] != full[key]:
             raise ValueError('Package manifests disagree: ' + key)

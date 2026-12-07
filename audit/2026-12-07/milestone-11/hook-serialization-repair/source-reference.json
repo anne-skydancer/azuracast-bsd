@@ -1,0 +1,30 @@
+{
+  "url": "https://raw.githubusercontent.com/freebsd/pkg/2.9.2/libpkg/pkg_manifest.c",
+  "sha256": "c7bb183e956b76dd406c6c62cad929fffbcd17fb3d1fc028373ed718f4a8e1e0",
+  "lines": {
+    "encode": [
+      187,
+      203
+    ],
+    "decode": [
+      215,
+      237
+    ],
+    "file_parse": [
+      487,
+      494
+    ],
+    "script_parse": [
+      507,
+      520
+    ],
+    "description_emit": [
+      1009,
+      1013
+    ],
+    "script_emit": [
+      1202,
+      1236
+    ]
+  }
+}
