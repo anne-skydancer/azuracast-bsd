@@ -3,7 +3,11 @@ import gzip,hashlib,io,json,os,shutil,stat,subprocess,tarfile,tempfile
 from pathlib import Path
 r=Path(__file__).resolve().parents[3];src=r/'build/qualification/m11-package-transactions'
 cache=Path.home()/'.cache/azuracast-qualification/application/milestone11'
-out=Path(tempfile.mkdtemp(prefix='package-transactions-bsdtar-review.',dir=cache));payload=out/'payload';payload.mkdir();(payload/'artifacts').mkdir();(payload/'packages').mkdir()
+out=Path(tempfile.mkdtemp(prefix='package-transactions-consolidated-review.',dir=cache));payload=out/'payload';payload.mkdir();(payload/'artifacts').mkdir();(payload/'packages').mkdir()
+# Mandatory nonmutating guard drill before freezing another approval candidate.
+drill=subprocess.check_output(['/usr/local/bin/python3.12','-I',str(src/'nonmutating_drill.py')])
+if json.loads(drill)['status']!='passed':raise RuntimeError('Nonmutating guard drill failed')
+(out/'NONMUTATING-DRILL.json').write_bytes(drill)
 revision='31616223bdb5602f47707e071496674cac176d2e';packaging='23cb9b08d25b979279d1b47776ad3a8818676c89'
 qual=subprocess.check_output(['git','rev-parse','HEAD'],cwd=r,text=True).strip()
 def git(*args):return subprocess.check_output(['git',*args],cwd=r)
@@ -91,6 +95,6 @@ host=(src/'host-template.py.in').read_text().replace('__BUNDLE__',repr('/jails/b
 compile(host,'host.py','exec');(out/'host.py').write_text(host)
 manifest='/jails/build-bsd'+str(bundle)+'\n'+sha(bundle)+'\n'+sha(out/'host.py')+'\n';(out/'release.manifest').write_text(manifest)
 (out/'approval.NOT_ENABLED').write_text(hashlib.sha256(manifest.encode()).hexdigest()+'\n')
-record={'native_review_directory':str(out),'bundle':str(bundle),'host_bundle':'/jails/build-bsd'+str(bundle),'bundle_sha256':sha(bundle),'host_sha256':sha(out/'host.py'),'manifest_sha256':hashlib.sha256(manifest.encode()).hexdigest(),'runtime_revision':revision,'packaging_revision':packaging,'qualification_revision':qual,'executable_and_data_sha256':ledger,'future_package_hashes':None,'activation':False,'construction':False,'installation':False,'restart':False,'previous_attempt_guard':{'root':'/root/m11-package-transactions.3xmpYK7G','result_sha256':'1fdc7a1cef6b2f076cb823d53a408726efe5fd854d3b80387ed513a2c8deb985','must_have_zero_phases_no_packages_no_appstop':True},'preserves_previous_marker':True,'new_one_attempt_marker':'/root/m11-corrected-package-transactions-second.once','requires_new_explicit_approval':True,'final_future_variant':'corrected-base','reference_only_old_archive_sha256':'9e4d371033f2b8c934f9f57b78d9a6d45dbf6a526002eeae1f5c06ec20e30fa9'}
+record={'native_review_directory':str(out),'bundle':str(bundle),'host_bundle':'/jails/build-bsd'+str(bundle),'bundle_sha256':sha(bundle),'host_sha256':sha(out/'host.py'),'manifest_sha256':hashlib.sha256(manifest.encode()).hexdigest(),'runtime_revision':revision,'packaging_revision':packaging,'qualification_revision':qual,'executable_and_data_sha256':ledger,'future_package_hashes':None,'activation':False,'construction':False,'installation':False,'restart':False,'previous_attempt_chain':[{'root':'/root/m11-package-transactions.3xmpYK7G','result_sha256':'1fdc7a1cef6b2f076cb823d53a408726efe5fd854d3b80387ed513a2c8deb985'},{'root':'/root/m11-package-transactions.TXp0hJoU','result_sha256':'be45e2d59d92aeb45298f552e1baee16b940887a48a4d0baf249b92f3822a845'}],'preserves_both_previous_markers':True,'new_one_attempt_marker':'/root/m11-corrected-package-transactions-third.once','requires_new_explicit_approval':True,'final_future_variant':'corrected-base','reference_only_old_archive_sha256':'9e4d371033f2b8c934f9f57b78d9a6d45dbf6a526002eeae1f5c06ec20e30fa9'}
 (out/'RELEASE-HASHES.json').write_text(json.dumps(record,indent=2)+'\n')
 print(json.dumps({k:v for k,v in record.items() if k!='executable_and_data_sha256'},indent=2))

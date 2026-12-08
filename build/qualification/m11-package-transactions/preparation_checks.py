@@ -29,23 +29,11 @@ for mutate in ['payload','mode','hook','identity']:
  except RuntimeError:denied=True
  assert denied
 checks['actual_pair_comparator_rejects_payload_mode_hook_or_identity_changes']=True
-# Exact recorded failed-state contract; no root file is accessed by this fixture.
-host=ast.parse((r/'host-template.py.in').read_text())
-module=ast.Module(body=[x for x in host.body if isinstance(x,ast.FunctionDef) and x.name=='verify_failed_attempt'],type_ignores=[])
-ns={'PREVIOUS_ROOT':Path('/root/m11-package-transactions.3xmpYK7G')};exec(compile(module,'host-template.py.in','exec'),ns)
-failed={'status':'failed','root_evidence':str(ns['PREVIOUS_ROOT']),'qualification_revision':'3c4bcd1a3875ef392a8dee0770f3f07a7edf1915','phase':'freeze-validation','phases':{},'completed_variants':[],'package_hashes':None,'application_stop_requested':False,'exit_status':1,'failure_reason':'Unsafe root-private file'}
-ns['verify_failed_attempt'](failed)
-for key,value in [('phases',{'construct':{'exit':0}}),('package_hashes',{}),('application_stop_requested',True),('completed_variants',['base']),('phase','install'),('root_evidence','/root/other'),('status','passed')]:
- bad=copy.deepcopy(failed);bad[key]=value
- try:ns['verify_failed_attempt'](bad);denied=False
- except RuntimeError:denied=True
- assert denied
-checks['second_attempt_refuses_prior_build_stop_install_or_wrong_evidence_state']=True
-import stat
-assert stat.S_ISLNK(Path('/usr/bin/tar').lstat().st_mode)
-assert stat.S_ISREG(Path('/usr/bin/bsdtar').lstat().st_mode)
-assert hashlib.sha256(Path('/usr/bin/bsdtar').read_bytes()).hexdigest()=='a36ea9dd8ef47029b8116c43b82b2c76f75b7b5c1134fe2f218cc0743ef2cc90'
-checks['actual_bsdtar_regular_file_and_exact_native_alias_distinguished']=True
+# One read-only native drill exercises the actual guards and published failure data.
+result=subprocess.run([sys.executable,'-I',str(r/'nonmutating_drill.py')],capture_output=True,text=True)
+assert result.returncode==0,result.stderr
+assert json.loads(result.stdout)['status']=='passed'
+checks['complete_nonmutating_native_guard_and_two_prior_failure_drill']=True
 for script,args in [('verify_app_payload.py',['/var/db/m11-transactions-inputs.INERT','exact']),('transaction_slice.py',['preflight','--variant','initial','--inputs','/var/db/m11-transactions-inputs.INERT','--evidence','/var/db/m11-transactions-evidence.INERT'])]:
  result=subprocess.run([sys.executable,'-I',str(r/script),*args],capture_output=True,text=True)
  assert result.returncode!=0 and ('qualification jail root only' in result.stderr or 'Administrator execution only' in result.stderr),result.stderr

@@ -4,8 +4,10 @@ from pathlib import Path
 BUNDLE=__BUNDLE__
 BUNDLE_SHA=__BUNDLE_SHA__
 QUALIFICATION=__QUALIFICATION__
-PREVIOUS_ROOT=Path('/root/m11-package-transactions.3xmpYK7G')
-PREVIOUS_RESULT_SHA='1fdc7a1cef6b2f076cb823d53a408726efe5fd854d3b80387ed513a2c8deb985'
+PRIOR_ATTEMPTS=[
+ {'marker':'/root/m11-corrected-package-transactions.once','root':'/root/m11-package-transactions.3xmpYK7G','host_sha256':'b2605c7a132dcbf72bca7b612c2e0fedf29a8928d3219e83d64d9f249306a808','result_sha256':'1fdc7a1cef6b2f076cb823d53a408726efe5fd854d3b80387ed513a2c8deb985','qualification':'3c4bcd1a3875ef392a8dee0770f3f07a7edf1915','reason':'Unsafe root-private file'},
+ {'marker':'/root/m11-corrected-package-transactions-second.once','root':'/root/m11-package-transactions.TXp0hJoU','host_sha256':'012b448907b07d07090116ad19c1c34c11333d33c241604163335f9b3792de87','result_sha256':'be45e2d59d92aeb45298f552e1baee16b940887a48a4d0baf249b92f3822a845','qualification':'6ad3e2d62daaca9b4a578ea6fc591b26476221ed','reason':'Observed fixed reference container mode differs'},
+]
 BASE=Path('/jails/azuracast-test')
 REFERENCE=Path('/jails/build-bsd/var/tmp/m11-installed-build.QrVYxRYC/packages/azuracast-bsd-0.11.0.1796614699.gdae587a367e5.pkg')
 REFERENCE_SHA='9e4d371033f2b8c934f9f57b78d9a6d45dbf6a526002eeae1f5c06ec20e30fa9'
@@ -19,9 +21,19 @@ def immutable(p,maximum=2**31):
   if v.st_mode&0o022:raise RuntimeError('Writable root-private ancestor')
  v=p.lstat()
  if not stat.S_ISREG(v.st_mode) or v.st_uid!=0 or v.st_nlink!=1 or v.st_mode&0o022 or v.st_size>maximum:raise RuntimeError('Unsafe root-private file')
-def verify_failed_attempt(value):
- expected={'status':'failed','root_evidence':str(PREVIOUS_ROOT),'qualification_revision':'3c4bcd1a3875ef392a8dee0770f3f07a7edf1915','phase':'freeze-validation','phases':{},'completed_variants':[],'package_hashes':None,'application_stop_requested':False,'exit_status':1,'failure_reason':'Unsafe root-private file'}
- if any(value.get(k)!=v for k,v in expected.items()):raise RuntimeError('Previous attempt is not the exact no-build/no-stop failure')
+def verify_failed_attempt(value, prior):
+ expected={'status':'failed','root_evidence':prior['root'],'qualification_revision':prior['qualification'],'phase':'freeze-validation','phases':{},'completed_variants':[],'package_hashes':None,'application_stop_requested':False,'exit_status':1,'failure_reason':prior['reason'],'automatic_retry':False,'automatic_restore':False}
+ if any(value.get(k)!=v for k,v in expected.items()):raise RuntimeError('Prior attempt is not the exact no-build/no-stop failure')
+
+def check_reference_directory(index, value):
+ if not stat.S_ISDIR(value.st_mode) or value.st_uid!=0:raise RuntimeError('Reference directory identity differs')
+ mode=stat.S_IMODE(value.st_mode)
+ if index==3:
+  # Sticky adds rename protection but is not required for safe pinned-fd reads
+  # beneath a root0700 leaf. Reject all other special flags/mode changes.
+  if (mode & ~stat.S_ISVTX) != 0o777:raise RuntimeError('Fixed reference container permissions differ')
+ elif mode&0o022:raise RuntimeError('Untrusted reference ancestor')
+ if index==4 and mode!=0o700:raise RuntimeError('Reference private leaf differs')
 
 def protected_directory(p):
  for x in [p,*p.parents]:
@@ -37,12 +49,7 @@ def copy_reference(destination):
   fd=os.open('/',flags);opened.append(fd)
   for index,part in enumerate(['jails','build-bsd','var','tmp','m11-installed-build.QrVYxRYC','packages']):
    fd=os.open(part,flags,dir_fd=fd);opened.append(fd);v=os.fstat(fd)
-   if not stat.S_ISDIR(v.st_mode) or v.st_uid!=0:raise RuntimeError('Reference directory identity differs')
-   mode=stat.S_IMODE(v.st_mode)
-   if index==3:
-    if mode!=0o777:raise RuntimeError('Observed fixed reference container mode differs')
-   elif mode&0o022:raise RuntimeError('Untrusted reference ancestor')
-   if index==4 and mode!=0o700:raise RuntimeError('Reference private leaf differs')
+   check_reference_directory(index,v)
   source=os.open(REFERENCE.name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=fd);opened.append(source)
   v=os.fstat(source)
   if not stat.S_ISREG(v.st_mode) or v.st_uid!=0 or v.st_gid!=0 or v.st_nlink!=1 or v.st_mode&0o022 or not 0<v.st_size<=2**30:raise RuntimeError('Reference archive identity differs')
@@ -73,14 +80,15 @@ def main():
  prior=Path('/root/m11-installed-boot-completion.once');immutable(prior)
  if prior.read_text().strip()!='/root/m11-installed-boot-launch.2HFVxLIt':raise RuntimeError('Accepted prior boot marker differs')
  if shutil.disk_usage(BASE/'var/db').free<4*2**30:raise RuntimeError('Insufficient private backup space')
- consumed=Path('/root/m11-corrected-package-transactions.once');immutable(consumed)
- if consumed.read_bytes()!=(str(PREVIOUS_ROOT)+'\n').encode():raise RuntimeError('Prior consumed marker differs')
- old_host=PREVIOUS_ROOT/'host.py';immutable(old_host)
- if sha(old_host)!='b2605c7a132dcbf72bca7b612c2e0fedf29a8928d3219e83d64d9f249306a808':raise RuntimeError('Prior failed host program differs')
- old_result=PREVIOUS_ROOT/'curated/result.json';immutable(old_result,65536)
- if sha(old_result)!=PREVIOUS_RESULT_SHA:raise RuntimeError('Prior root-private failure evidence differs')
- verify_failed_attempt(json.loads(old_result.read_text()))
- marker=Path('/root/m11-corrected-package-transactions-second.once')
+ for attempt in PRIOR_ATTEMPTS:
+  consumed=Path(attempt['marker']);immutable(consumed)
+  if consumed.read_bytes()!=(attempt['root']+'\n').encode():raise RuntimeError('Prior consumed marker differs')
+  old_host=Path(attempt['root'])/'host.py';immutable(old_host)
+  if sha(old_host)!=attempt['host_sha256']:raise RuntimeError('Prior failed host program differs')
+  old_result=Path(attempt['root'])/'curated/result.json';immutable(old_result,65536)
+  if sha(old_result)!=attempt['result_sha256']:raise RuntimeError('Prior root-private failure evidence differs')
+  verify_failed_attempt(json.loads(old_result.read_text()),attempt)
+ marker=Path('/root/m11-corrected-package-transactions-third.once')
  fd=os.open(marker,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600);os.write(fd,(str(work)+'\n').encode());os.close(fd)
  prefix='m11-package-transactions-'+work.name.split('.')[-1]
  status={'status':'running','qualification_revision':QUALIFICATION,'root_evidence':str(work),'phase':'freeze-validation','phases':{},'completed_variants':[],'package_hashes':None,'application_stop_requested':False,'automatic_retry':False,'automatic_restore':False}
@@ -175,11 +183,12 @@ def main():
   data_bytes=sum(p.lstat().st_size for p in (BASE/'var/db/azuracast').rglob('*') if p.is_file() and not p.is_symlink())
   backup_needed=2*(data_bytes+int(baseline_snapshot['database_size_bytes']))+2**30
   if shutil.disk_usage(work).free<max(4*2**30,backup_needed):raise RuntimeError('Insufficient private backup destination space')
+  run('database-backup-endpoint-preflight',['/usr/sbin/jexec','azuracast-test','/usr/bin/su','-m','postgres','-c','exec /usr/local/bin/pg_dump -h /var/db/postgres/azuracast-socket -U postgres -d azuracast --schema-only -Fc --no-password'])
   status['application_stop_requested']=True
   jail('quiesce-for-private-backup','/usr/sbin/service','azuracast','onestop')
   backup=work/'backup';backup.mkdir(mode=0o700)
   # PostgreSQL/Valkey remain owned/running as established. No provisioning or credentials change.
-  run('consistent-application-db-backup',['/usr/sbin/jexec','azuracast-test','/usr/bin/su','-m','postgres','-c','exec /usr/local/bin/pg_dump -h /var/db/postgres/azuracast-socket -U postgres -d azuracast -Fc'])
+  run('consistent-application-db-backup',['/usr/sbin/jexec','azuracast-test','/usr/bin/su','-m','postgres','-c','exec /usr/local/bin/pg_dump -h /var/db/postgres/azuracast-socket -U postgres -d azuracast -Fc --no-password'])
   shutil.copyfile(work/'consistent-application-db-backup.PRIVATE.log',backup/'azuracast.pgdump')
   # pg_restore list is executed on a root-private jail copy, without restoring anything.
   shutil.copyfile(backup/'azuracast.pgdump',target/'database-backup.pgdump')
