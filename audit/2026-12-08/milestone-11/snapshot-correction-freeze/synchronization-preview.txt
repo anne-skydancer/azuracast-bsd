@@ -1,0 +1,98 @@
+Direct SSH receiving mirror preview; fixed committed files only, no deletion.
+[
+  {
+    "path": "audit/2026-12-08/milestone-11/snapshot-correction/REVIEW.md",
+    "before_sha256": "7a0b512012d92dcd6c3ed62acc895c8eb162eea6c66ac615d9a643ae8ea9a50c",
+    "source_sha256": "7a0b512012d92dcd6c3ed62acc895c8eb162eea6c66ac615d9a643ae8ea9a50c"
+  },
+  {
+    "path": "audit/2026-12-08/milestone-11/snapshot-correction/functional-evidence/caller-regression.json",
+    "before_sha256": "0800d5fbc4033c1871d299fde755390d5eaee5dff7c63849b89873360d07f8f0",
+    "source_sha256": "0800d5fbc4033c1871d299fde755390d5eaee5dff7c63849b89873360d07f8f0"
+  },
+  {
+    "path": "audit/2026-12-08/milestone-11/snapshot-correction/functional-evidence/continuation-guards.json",
+    "before_sha256": "c5d1fbbc933f1a034d19fe41d8e0a5c8af0587d29688e6cd32618a3cb71ec22e",
+    "source_sha256": "c5d1fbbc933f1a034d19fe41d8e0a5c8af0587d29688e6cd32618a3cb71ec22e"
+  },
+  {
+    "path": "audit/2026-12-08/milestone-11/snapshot-correction/functional-evidence/environment.json",
+    "before_sha256": "dad391be36390c371582f33eeb69f73113458f4e5e95f6c2cfa3efe37de1e0ec",
+    "source_sha256": "dad391be36390c371582f33eeb69f73113458f4e5e95f6c2cfa3efe37de1e0ec"
+  },
+  {
+    "path": "audit/2026-12-08/milestone-11/snapshot-correction/functional-evidence/functional.log",
+    "before_sha256": "210d19692e64315e57275553d1d597cced6740f9d5e2bc0513264dd57ad05583",
+    "source_sha256": "210d19692e64315e57275553d1d597cced6740f9d5e2bc0513264dd57ad05583"
+  },
+  {
+    "path": "audit/2026-12-08/milestone-11/snapshot-correction/functional-evidence/safe-failure-capsule.json",
+    "before_sha256": "50a67d8b03be5e950a0c788976bf5d575cbeccfe2d0e44aa790403bfef8598d4",
+    "source_sha256": "50a67d8b03be5e950a0c788976bf5d575cbeccfe2d0e44aa790403bfef8598d4"
+  },
+  {
+    "path": "build/qualification/m11-package-transactions/continuation-host-template.py.in",
+    "before_sha256": "28b1d1f5aee5fcbaf163625ba24bb094b2d0be1d70d877faaf413e002194585a",
+    "source_sha256": "28b1d1f5aee5fcbaf163625ba24bb094b2d0be1d70d877faaf413e002194585a"
+  },
+  {
+    "path": "build/qualification/m11-package-transactions/continuation_checks.py",
+    "before_sha256": "80dd47a27be0a38e300c8f30b342512de60507a07059ea5c4f08a30ca3c26a7f",
+    "source_sha256": "80dd47a27be0a38e300c8f30b342512de60507a07059ea5c4f08a30ca3c26a7f"
+  },
+  {
+    "path": "build/qualification/m11-package-transactions/prepare-continuation.py",
+    "before_sha256": "534f21d7f4d418dd1bc739c8dffef1c9aba2ac93dd4fb8487cdff832349cc3e4",
+    "source_sha256": "534f21d7f4d418dd1bc739c8dffef1c9aba2ac93dd4fb8487cdff832349cc3e4"
+  },
+  {
+    "path": "build/qualification/m11-package-transactions/run_snapshot_functional.py",
+    "before_sha256": "f1ea5656d4a39a98282995919366c1634f045ae7794486d64884fefb3e49ba59",
+    "source_sha256": "f1ea5656d4a39a98282995919366c1634f045ae7794486d64884fefb3e49ba59"
+  },
+  {
+    "path": "build/qualification/m11-package-transactions/snapshot_api_audit.php",
+    "before_sha256": "0cde19b9c032d0fee8906aa96d71d502011440722fd7b9f5f176dc3f419a6ae3",
+    "source_sha256": "0cde19b9c032d0fee8906aa96d71d502011440722fd7b9f5f176dc3f419a6ae3"
+  },
+  {
+    "path": "build/qualification/m11-package-transactions/snapshot_failure.php",
+    "before_sha256": "daeda7ea43059e6b920146ed9f90cfdb17a91d28b732a5c1ef74daf7887bbb93",
+    "source_sha256": "daeda7ea43059e6b920146ed9f90cfdb17a91d28b732a5c1ef74daf7887bbb93"
+  },
+  {
+    "path": "build/qualification/m11-package-transactions/snapshot_failure.py",
+    "before_sha256": "1f630960b6d1b61b6bdaaf0c5cf176982af2506b7bb80b86e95cbbce61dd0f1b",
+    "source_sha256": "1f630960b6d1b61b6bdaaf0c5cf176982af2506b7bb80b86e95cbbce61dd0f1b"
+  },
+  {
+    "path": "build/qualification/m11-package-transactions/snapshot_failure_test.py",
+    "before_sha256": "b2d89bf395bcd2882ac22dcc40a11a5b4bd26eef8b7e91cd8402539171de927c",
+    "source_sha256": "b2d89bf395bcd2882ac22dcc40a11a5b4bd26eef8b7e91cd8402539171de927c"
+  },
+  {
+    "path": "build/qualification/m11-package-transactions/snapshot_functional.php",
+    "before_sha256": "ab95f409d31408097713d02a47341d2352772da09cc8fb40cf33fd0828320299",
+    "source_sha256": "ab95f409d31408097713d02a47341d2352772da09cc8fb40cf33fd0828320299"
+  },
+  {
+    "path": "build/qualification/m11-package-transactions/snapshot_reader.php",
+    "before_sha256": "89746677e67941ea7f27037ab44dbf5d83b41a45e02789e1c2463bec26bf34df",
+    "source_sha256": "89746677e67941ea7f27037ab44dbf5d83b41a45e02789e1c2463bec26bf34df"
+  },
+  {
+    "path": "build/qualification/m11-package-transactions/third-result.json",
+    "before_sha256": "a76454a4b02740f349c91782b0993ec139a1bb3ff86001d515371101b2b78a84",
+    "source_sha256": "a76454a4b02740f349c91782b0993ec139a1bb3ff86001d515371101b2b78a84"
+  },
+  {
+    "path": "build/qualification/m11-package-transactions/transaction_slice.py",
+    "before_sha256": "f620ee27f347210c62ba42bc7dddeb5beb4d3ee72f933d8f13a13bac35c3d283",
+    "source_sha256": "f620ee27f347210c62ba42bc7dddeb5beb4d3ee72f933d8f13a13bac35c3d283"
+  },
+  {
+    "path": "build/qualification/m11-package-transactions/transaction_snapshot.php",
+    "before_sha256": "8fe720e1ee5b4c1506be610dd035f50983c98c7d3c37314cf34fb226f3086dac",
+    "source_sha256": "8fe720e1ee5b4c1506be610dd035f50983c98c7d3c37314cf34fb226f3086dac"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "source_and_mirror_revision": "542dd3835b020b1cd9c7adb784b9eead2d851a2c",
+  "source": "FreeBSD bsdbuild:/repos/azuracast-bsd",
+  "mirror": "C:\\Users\\annes\\source\\repos\\azuracast-bsd",
+  "previewed_files": 19,
+  "sha256_verified_files": 19,
+  "mismatches": [],
+  "windows_clean": true,
+  "preexisting_native_status_preserved": " M tests/Broadcast/.gitignore\n?? audit/2026-12-06/milestone-11/distribution-remediation-review/\n?? audit/2026-12-06/milestone-11/runtime-candidate-review/\n",
+  "pushed": false,
+  "transport": "direct SSH hash-bound file receive",
+  "verified_at_utc": "2026-12-08T10:04:37.525520+00:00"
+}

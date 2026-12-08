@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "bundle_files": 20,
+  "complete_ledger_verified": true,
+  "bundle_sha256": "46b2e3eae717221ac59fe2aced4c5a05bbe144d73049d2ea1255c3144d961a0e",
+  "host_sha256": "56c9ed26e1265a0948f1fd0caf05cc2f80eff8902185779c92fc8687c2940b47",
+  "no_constructor_or_archive_in_bundle": true,
+  "scope": "Preparation byte receipt; not execution approval"
+}
