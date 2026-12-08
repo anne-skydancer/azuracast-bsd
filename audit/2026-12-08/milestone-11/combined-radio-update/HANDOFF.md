@@ -1,55 +1,23 @@
-# Package reuse continuation — NOT EXECUTED
+# Finish the authorized radio update — NOT EXECUTED
 
-One authenticated Gatekeeper launch reuses and verifies the corrected registered application and engine packages, stops and resumes only AzuraCast-owned services, imports the existing protected wildcard certificate, publishes the dashboard/station routing and adds the two internal DNS aliases. The application restart briefly interrupts broadcasting. PostgreSQL, Valkey and jails remain running. No bootstrap, dependency reinstall, media deletion or playlist replacement occurs.
+The g2fCirpw attempt prepared and verified both packages, then stopped at an old-system readiness gate before changing the application. This continuation records existing health without requiring it to be healthy before repair. It then requires a verified clean owned stop, installs the already verified packages, starts the corrected application and requires the original final readiness, MP3/HLS decoded playback, private Icecast and library/playlist preservation assertions. An unsafe stop still forbids replacement. No package preparation, normalization, compilation, bootstrap, fixture creation, dependency reinstall or jail reboot occurs.
 
-- Dashboard: https://radioskydancer.skydancerfamily.net
-- Station: https://radio.skydancerfamily.net/public/radio_skydancer
-- Listener: https://radio.skydancerfamily.net/radio.mp3
-- Icecast port 8000 remains private; proxy-out receives only application HTTPS 9443 access.
-- Certificate source: `/storage/proxy-out/tls/origin.crt` and `origin.key`. No private key is in this review artifact. Its managed application copy is intentionally available to the application service identity; shared-UID limitations remain.
+The exact prepared package hashes are application `6e67d459c3805d9f4d49d07e18321b501da213db985a55ff3a3b68495bf75711` and engine `4c9cf63db8164b5336d9b779648e75f6bf7dfe61172f8c064dea6275ab66541e`. The running application data is captured before replacement; routine playback progress is separate from stable catalogue and playlist membership. Both original rollback archives remain protected. All three prior attempt markers and evidence are retained, and this continuation binds the exact g2fCirpw terminal result before creating its own once marker.
 
-Runtime source `4cd2747ed2b002a29a17d2b6f25d31023a134a7d`; orchestration `0dc3ce183cab6df5dff0e0491bef157b8304d15a`. The existing application archive is reused byte-for-byte; only a copy of the existing engine archive is converted to the strict dense format. Its final archive hash is recorded after normalization. No payload build occurs. Clean isolated engine binary: `b93318a1c2b1049c00da85330de2b1046663ccdc4296a7b64e91c62ae6890e46`.
+It completes custom certificate import using the existing protected pair, dashboard/station nginx routing, internal DNS aliases, readiness UI correction and Stereo Tool removal. No private key appears in the review bundle. Broadcasting briefly restarts. Icecast8000 remains private; proxy-out receives only application HTTPS9443 access. Before DNS publication, a failed activation attempts restoration of this job's prior packages and selected configuration subject to verified process quiescence. After DNS publication, failed final acceptance retains corrected state and evidence for review; there is no automatic retry or marker reset.
 
-Host SHA-256: `a4fb9cabb3868884fcabb68963234ae8f4ddef354c23e3984d14a27db7f53230`
-Bundle SHA-256: `77f1bc9aa0321cbf01f832267a50d2a3720db91181ac1e5e06bc04106e08560a`
-Authoritative frozen directory: `/home/anne/.cache/azuracast-qualification/application/milestone11/radio-combined-review.3o1cb_hv`
-
-Before DNS publication, a failed activation attempts restoration of this job's prior packages and selected configuration only, subject to verified process quiescence. After DNS publication, a failed final check retains the corrected state and evidence for review. There is no automatic retry or marker reset. Exact original rollback archives are verified before stopping services. Routine playback/history changes are observed separately from stable catalogue and playlist membership checks.
-
-Anne runs this once on Gatekeeper; Jackie then monitors exported `/repos/radio-public-proxy-<nonce>-*.json` directly. No log-copying step is required. Do not run any superseded service-readiness or package-component launcher.
+Gatekeeper command, once (one password prompt):
 
 ```zsh
-doas /bin/sh -s <<'RADIO_COMBINED_UPDATE'
-set -eu
-PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
-export PATH
-umask 077
-[ "$(hostname)" = gatekeeper.skydancerfamily.net ]
-[ "$(sysctl -n security.jail.jailed)" = 0 ]
-[ ! -e /root/radio-public-proxy-resume.once ]
-source=/jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone11/radio-combined-review.3o1cb_hv/host.py
-work=$(mktemp -d /root/radio-public-proxy.XXXXXXXX)
-install -o root -g wheel -m 0500 "$source" "$work/host.py"
-[ "$(sha256 -q "$work/host.py")" = a4fb9cabb3868884fcabb68963234ae8f4ddef354c23e3984d14a27db7f53230 ]
-/usr/sbin/daemon -f -o "$work/launcher.log" /usr/bin/env -i PATH="$PATH" HOME=/root USER=root LOGNAME=root LC_ALL=C /usr/local/bin/python3.12 -I "$work/host.py"
-printf 'Detached combined radio update: %s\n' "$work"
-RADIO_COMBINED_UPDATE
+doas /bin/sh /home/anne/finish-radio-update.sh
 ```
 
-Focused evidence: real certificate import/rejection/rollback tests, actual Vue readiness regression, native nginx syntax, clean isolated release engine process regression and 138 passing release tests (2 ignored), complete package metadata/payload checks, frozen byte ledger. Full installed public MP3/HLS decoding, private Icecast denial, exact installed package verification and catalogue/SFTP/environment preservation run together in this batch. Final production soak/security limitations remain; this is not a new release-candidate acceptance.
+Jackie retrieves `/repos/radio-public-proxy-<nonce>-*.json` directly; no user log copying is needed. Supersedes all previous launch commands.
 
-## Confirmed failure and targeted repair
+Host SHA-256 `72019d00999c8fadf60af9296606941ce2fe50930b9252332a455d6a818e2f4a`
+Bundle SHA-256 `94cc324b7dd894a9d6f62a54fc32d539fafd360387ff7c3e477da75719bdedef`
+Wrapper SHA-256 `eefdd37231d3ee7283f08fb82255f106aa1ffa14e555a583a9613c1f80c17ee6`
+Authoritative frozen directory `/home/anne/.cache/azuracast-qualification/application/milestone11/radio-combined-review.cvavfmjr`
+Runtime source `4cd2747ed2b002a29a17d2b6f25d31023a134a7d`; orchestration `1c43358fcc1fd664d065d8390542dbdaaa1f90b4`.
 
-The preserved hVB5nlWr traceback stops at `_checked_member`: `ValueError: Unexpected device or sparse archive metadata`. A native writer fixture reproduces regular GNU sparse 1.0 output. The new input adapter checks the exact qualified engine path, size, mode, timestamp, extent geometry and complete reconstructed SHA-256, preserves manifest bytes and requires independently validated dense output. Empty absent hook metadata is accepted only when no hooks are expected; required hooks remain exact. Direct ELF libraries and target libc's transitive libsys are checked explicitly.
-
-No application or engine payload is rebuilt. The existing application archive is reused unchanged with SHA-256 `6e67d459c3805d9f4d49d07e18321b501da213db985a55ff3a3b68495bf75711`. Original engine archive SHA-256 `4311bfe60e8dd0a00d7ec9e351faebec8786fe6f1b6cb208e76293949f3f4215` is copied before canonicalization; the original is retained. The final normalized engine archive hash is recorded at execution. The binary stays `b93318a1c2b1049c00da85330de2b1046663ccdc4296a7b64e91c62ae6890e46`.
-
-The continuation verifies both exact prior failed results and their original markers before creating `/root/radio-public-proxy-resume.once`. No marker is removed or reset. It then completes only the pending registered package update, certificate import, proxy/firewall/DNS publication and preservation/playback acceptance. No bootstrap, fixture creation, dependency reinstall or jail reboot occurs.
-
-One-command Gatekeeper authentication wrapper (instead of the inline block, never both):
-
-```zsh
-doas /bin/sh /home/anne/run-radio-update-resume.sh
-```
-
-Wrapper SHA-256: `00d05960fb3763c70520d70f21472ce9b545e40b423713d54b72124145831279`.
+Source-flow regression proves an unhealthy existing status is recorded, unhealthy final status is rejected, healthy final status passes, an unconfirmed stop is rejected and private arguments are excluded from published health summaries. All ten bundle input members are identical to the already qualified reuse continuation. Only orchestration changed. Accepted milestone evidence and production-readiness limitations remain in force.

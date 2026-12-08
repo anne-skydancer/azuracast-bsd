@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "all_ten_bundle_members_unchanged": true,
+  "existing_prepared_packages_reused_directly": true,
+  "no_build_or_normalization": true,
+  "old_health_recorded_not_an_update_prerequisite": true,
+  "clean_owned_stop_required_before_install": true,
+  "final_readiness_audio_and_preservation_requirements_unchanged": true,
+  "executed": false
+}
