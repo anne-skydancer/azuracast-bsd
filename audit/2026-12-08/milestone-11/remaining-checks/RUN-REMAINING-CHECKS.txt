@@ -1,0 +1,29 @@
+One fixed remaining-checks-only launch on Gatekeeper. Preserve the existing running
+stations, applied source repair, original hOiS1Zg1 attempt/marker and all prior evidence.
+No package/bootstrap/fixture/source repair or station-start replay. Only retained-state
+DB/preservation/log rotation, then actual azuracast-test shutdown/startup and original
+24-second four-listener/new-history assertions with bounded HLS publication readiness.
+
+```zsh
+doas /bin/sh -s <<'M11_REMAINING_CHECKS'
+set -eu
+PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
+export PATH
+umask 077
+[ "$(hostname)" = gatekeeper.skydancerfamily.net ]
+[ "$(sysctl -n security.jail.jailed)" = 0 ]
+[ ! -e /root/m11-initialized-final-checks.once ]
+source=/jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone11/remaining-checks.nx59u0ry
+work=$(mktemp -d /root/m11-final-checks-launch.XXXXXXXX)
+for name in finish.py finish_existing.py installed_slice.php; do
+    install -o root -g wheel -m 0400 "$source/$name" "$work/$name"
+done
+[ "$(sha256 -q "$work/finish.py")" = 66f59592a85386528edcb5466a06dd7db9bcddf118ee6b6ffb5e8067e85e087b ]
+/usr/sbin/daemon -f -o "$work/launcher.log" /usr/bin/env -i PATH="$PATH" HOME=/root USER=root LOGNAME=root LC_ALL=C /usr/local/bin/python3.12 -I "$work/finish.py"
+printf 'Detached remaining checks: %s\n' "$work"
+M11_REMAINING_CHECKS
+```
+
+Reply done or the launch receipt. The agent monitors /repos/m11-final-checks-* directly.
+No new doas rule, old-marker reset, automatic retry or fresh installation is provided.
+If launch is refused, preserve the existing output/state and do not repeat it.
