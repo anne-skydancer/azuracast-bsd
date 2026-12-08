@@ -1,0 +1,34 @@
+{
+  "qualification_revision": "13780520028ffc63ddad367ffa3b62177ffa2782",
+  "native_directory": "/home/anne/.cache/azuracast-qualification/application/milestone11/installed-boot.q3fjbd51",
+  "gatekeeper_directory": "/jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone11/installed-boot.q3fjbd51",
+  "host_sha256": "12f3d320f09e19277c4b1e221b7fd39ca102cf0beb5b5a278ba1761e02efd510",
+  "payload_sha256": {
+    "finish_configuration.py": "52b91a854e741af2d5185f4b2ab1f73aba2de99146f96a61e4f4ff5db1621166",
+    "storage_snapshot.php": "cf218acf16b76fc8862cd46375f80037c8b1011127f9f062cf55d5ea1a6d3d27",
+    "storage_configuration.php": "111e6477e362a440cfbddd773ed204dc333938d41cabea6f56febbef00503973",
+    "expected-storage.json": "46898064c8e20193c90bb272b1dc31bb1516e1c009ae9f664ab6b15fdceaeccb",
+    "installed_slice.php": "32eb114ace8a0ab699b24415d37a902313ed6aa79ec8f4010629dd7548d98284"
+  },
+  "installed_source_hashes_required": {
+    "usr/local/share/azuracast/backend/bin/azuractl": "100caac2fe12a1f0cbc31c6128fbc53bc39a44c041a42b91578f9a29760434fd",
+    "usr/local/share/azuracast/backend/src/Bootstrap/NativeConfiguration.php": "6c1d733ebc2ff11972b2a27c8d4c949efae94cbac33d8debfcf59ac2596a76e6"
+  },
+  "handoff_sha256": "c235299380605e992ff1136baccc52c15c67f3e52df584933050cbddbb2929b5",
+  "original_attempt": "/root/m11-initialized-launch.hOiS1Zg1",
+  "requires_original_marker_and_deltas": true,
+  "preserves_original_once_marker": true,
+  "no_source_update": true,
+  "no_installation": true,
+  "no_bootstrap": true,
+  "no_station_start_replay": true,
+  "no_preboot_40s_replay": true,
+  "executed": false,
+  "remaining": [
+    "source-defined-storage-configuration-and-original-protected-state",
+    "persisted-queue-history",
+    "log-rotation",
+    "named-jail-boot",
+    "postboot24s-four-listeners-and-new-history"
+  ]
+}
