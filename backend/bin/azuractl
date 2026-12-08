@@ -24,6 +24,8 @@ TranslatorFunctions::register(new Translator());
 
 $usage = "Usage: azuractl start|stop|restart|status|reload|version|schedule|logs-reopen [-s service[,service...]]\n"
     . "       azuractl start|stop|restart|status --station ID [--role backend|frontend|all]\n"
+    . "       azuractl certificate-import --certificate /path/fullchain.pem --private-key /path/key.pem [--json]\n"
+    . "       azuractl certificate-rollback [--json]\n"
     . "       Add --json for structured diagnostics. Configuration: application azuracast.env.\n"
     . "       Run as the application service user. Safe reload is available for nginx only.\n";
 try {
@@ -33,7 +35,7 @@ try {
         echo $usage;
         exit(0);
     }
-    if (!in_array($action, ['start', 'stop', 'restart', 'status', 'reload', 'version', 'probe', 'schedule', 'logs-reopen'], true)) {
+    if (!in_array($action, ['start', 'stop', 'restart', 'status', 'reload', 'version', 'probe', 'schedule', 'logs-reopen', 'certificate-import', 'certificate-rollback'], true)) {
         throw new RuntimeException('Unsupported operation.');
     }
     $names = [];
@@ -41,9 +43,17 @@ try {
     $role = 'all';
     $json = false;
     $readiness = false;
+    $certificatePath = null;
+    $privateKeyPath = null;
     while ($arguments !== []) {
         $option = array_shift($arguments);
         switch ($option) {
+            case '--certificate':
+                if ($certificatePath!==null || $arguments===[]) throw new RuntimeException('Supply one certificate path.');
+                $certificatePath=array_shift($arguments);break;
+            case '--private-key':
+                if ($privateKeyPath!==null || $arguments===[]) throw new RuntimeException('Supply one private-key path.');
+                $privateKeyPath=array_shift($arguments);break;
             case '--readiness':
                 $readiness = true;
                 break;
@@ -80,6 +90,7 @@ try {
     if (($stationId !== null && $names !== []) || ($stationId === null && $role !== 'all')) {
         throw new RuntimeException('Select shared services or a station, not both.');
     }
+    if (($certificatePath!==null || $privateKeyPath!==null) && $action!=='certificate-import') throw new RuntimeException('Certificate paths are only accepted for certificate-import.');
     $environment = AppFactory::buildEnvironment();
     $lifecycle = new Lifecycle($environment, static function (): never {
         throw new RuntimeException('Historical control is unavailable in azuractl.');
@@ -87,6 +98,32 @@ try {
     $runtime = new Runtime($environment, $lifecycle);
     if ($action === 'version') {
         $result = ['utility' => 'azuractl', 'lifecycle' => 'native', 'interface_version' => 1];
+    } elseif (in_array($action,['certificate-import','certificate-rollback'],true)) {
+        $environment->assertEnvironmentFileReady();
+        if (!$lifecycle->isNative() || $stationId!==null || $names!==[] || $role!=='all') throw new RuntimeException('Certificate control requires the unprivileged native application identity, without service/station selectors.');
+        new \App\Service\Native\ProcessIdentity();
+        $hostname=gethostname();
+        if (!$hostname) throw new RuntimeException('Cannot determine the native server hostname.');
+        $configuration=\App\Bootstrap\Configuration::merge($environment,$environment->toArray(),[]);
+        $port=$configuration['AZURACAST_HTTPS_PORT'];
+        $activate=static function(string $expected)use($runtime,$hostname,$port):void {
+            $runtime->signal('nginx','HUP');$deadline=hrtime(true)+5_000_000_000;$matches=0;
+            do {
+                // Literal loopback only; acceptance is exact leaf fingerprint, not permissive network TLS.
+                $context=stream_context_create(['ssl'=>['capture_peer_cert'=>true,'verify_peer'=>false,'verify_peer_name'=>false,'peer_name'=>$hostname,'SNI_enabled'=>true]]);
+                $connection=@stream_socket_client('ssl://127.0.0.1:'.$port,$errno,$error,0.5,STREAM_CLIENT_CONNECT,$context);
+                if($connection!==false){$options=stream_context_get_params($connection);fclose($connection);$leaf=$options['options']['ssl']['peer_certificate']??null;
+                    if($leaf!==null && hash_equals($expected,openssl_x509_fingerprint($leaf,'sha256'))){if(++$matches>=3)return;}else{$matches=0;}}
+                usleep(50000);
+            }while(hrtime(true)<$deadline);
+            throw new RuntimeException('Nginx did not present the expected certificate; import will be rolled back.');
+        };
+        $store=new \App\Service\Native\CertificateImport(\App\Service\Acme::getAcmeDirectory(),$hostname);
+        if($action==='certificate-import') {
+            if($certificatePath===null || $privateKeyPath===null)throw new RuntimeException('Both certificate and private-key paths are required.');
+            $result=$store->import(\App\Service\Native\CertificateImport::readInput($certificatePath),\App\Service\Native\CertificateImport::readInput($privateKeyPath,true),$activate);
+        }else{$result=$store->rollback($activate);}
+        $json=true;
     } elseif ($action === 'schedule') {
         if ($environment->hasNativeDataDirectory()) {
             // Installed cron is present before bootstrap. Inspection must not create lifecycle state

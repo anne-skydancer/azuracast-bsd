@@ -204,6 +204,12 @@ final readonly class NativeConfiguration
     private function certificate(): void
     {
         Environment::setInstance($this->environment);
+        \App\Service\Native\CertificateImport::withLock(Acme::getAcmeDirectory(),fn()=>$this->certificateUnlocked());
+    }
+
+    private function certificateUnlocked(): void
+    {
+        Environment::setInstance($this->environment);
         [$certificate, $key] = Acme::getCertificatePaths();
         if (is_link(Acme::getCombinedPemPath())) {
             throw new RuntimeException('The combined private certificate file must not be a symbolic link.');

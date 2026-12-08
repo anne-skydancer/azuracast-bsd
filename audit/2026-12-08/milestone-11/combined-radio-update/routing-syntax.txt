@@ -1,0 +1,2 @@
+nginx: the configuration file /home/anne/.cache/azuracast-qualification/application/milestone11/radio-routing-syntax.ymzysufw/nginx.conf syntax is ok
+nginx: configuration file /home/anne/.cache/azuracast-qualification/application/milestone11/radio-routing-syntax.ymzysufw/nginx.conf test is successful

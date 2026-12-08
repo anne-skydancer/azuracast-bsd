@@ -1,0 +1,5 @@
+No syntax errors detected in /repos/azuracast-bsd/backend/bin/azuractl
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Service/Native/CertificateImport.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Service/Acme.php
+No syntax errors detected in /repos/azuracast-bsd/backend/src/Bootstrap/NativeConfiguration.php
+No syntax errors detected in /repos/azuracast-bsd/build/operations/public-radio/app-public-origin.php

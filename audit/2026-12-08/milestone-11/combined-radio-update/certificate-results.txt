@@ -1,0 +1,23 @@
+{"old":"a08d479b6c8e8c18c9216277a0051ec5d8d9a1441180f52460c09fb4b82e016b","observed":"292197eeb22fbce6a5876b77d5e420fda6c7d6edcab6edc66d74c353b1ee6d56","expected":"292197eeb22fbce6a5876b77d5e420fda6c7d6edcab6edc66d74c353b1ee6d56"}
+PASS real nginx reload presents imported leaf
+PASS key and combined PEM remain private
+PASS expired certificate denied before mutation
+PASS failure message excludes submitted material wrong-key
+PASS denied wrong-key leaves active pair unchanged
+PASS failure message excludes submitted material malformed
+PASS denied malformed leaves active pair unchanged
+PASS failure message excludes submitted material wrong-host
+PASS denied wrong-host leaves active pair unchanged
+PASS failure message excludes submitted material oversized
+PASS denied oversized leaves active pair unchanged
+PASS failure message excludes submitted material bad-chain
+PASS denied bad-chain leaves active pair unchanged
+PASS reload failure restores and reactivates previous certificate
+PASS concurrent import denied without certificate mutation
+PASS successful imports bound retained generation count to two
+PASS explicit rollback activates exact previous leaf
+PASS symlink input denied
+PASS world-readable private-key input denied
+PASS even forced ACME issuance cannot overwrite custom certificate
+PASS native configuration validation accepts imported pair without replacing it
+PASS: actual TLS import/reload/rollback and failure contracts; no infrastructure services touched.

@@ -67,6 +67,14 @@ final class Acme
 
     public function getCertificate(bool $force = false): void
     {
+        \App\Service\Native\CertificateImport::withLock(self::getAcmeDirectory(),fn()=>$this->getCertificateUnlocked($force));
+    }
+
+    private function getCertificateUnlocked(bool $force): void
+    {
+        if (is_link(self::getAcmeDirectory().'/custom-tls-current')) {
+            throw new RuntimeException('Custom certificate is managed through azuractl certificate-import; automatic ACME replacement is disabled.');
+        }
         // Check folder permissions.
         $acmeDir = self::getAcmeDirectory();
         $fs = new Filesystem();
