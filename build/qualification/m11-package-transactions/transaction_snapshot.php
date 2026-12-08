@@ -51,7 +51,7 @@ try {
     $connection->rollBack();
     echo json_encode(['configuration' => ['files' => $hashes, 'rows' => $rows],
         'legacy' => ['files' => $hashes, 'rows' => $legacy], 'storage_usage_observations' => $usage,
-        'storage_configuration_contract' => $proof, 'schema_sha256' => hash('sha256', json_encode($schema, JSON_THROW_ON_ERROR))], JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR) . PHP_EOL;
+        'storage_configuration_contract' => $proof, 'schema_sha256' => hash('sha256', json_encode($schema, JSON_THROW_ON_ERROR)), 'database_size_bytes' => (int)$connection->fetchOne('SELECT pg_database_size(current_database())')], JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR) . PHP_EOL;
 } catch (Throwable $error) {
     if ($connection->isTransactionActive()) { $connection->rollBack(); }
     throw $error;
