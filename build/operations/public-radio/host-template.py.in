@@ -51,6 +51,11 @@ def lifecycle_summary(value):
   result['components']={k:{'phase':v['phase'],'desired_running':v.get('desired')=='running'} for k,v in components.items() if isinstance(k,str) and re.fullmatch(r'[a-z_0-9]{1,64}',k) and isinstance(v,dict) and isinstance(v.get('phase'),str) and re.fullmatch(r'[a-z_]{1,40}',v['phase'])}
  return result
 
+def hls_names(body,extension):
+ if not body.startswith(b'#EXTM3U'):raise RuntimeError('HLS playlist is not valid')
+ pattern=rb'[A-Za-z0-9_-]{1,128}\.'+extension.encode('ascii')
+ return [line.decode('ascii') for line in body.splitlines() if re.fullmatch(pattern,line)]
+
 def main():
  if os.getuid()!=0 or os.geteuid()!=0 or os.uname().nodename!='gatekeeper.skydancerfamily.net':raise SystemExit('Reviewed Gatekeeper administrator only')
  work=Path(__file__).absolute().parent
@@ -81,7 +86,15 @@ def main():
  if completed_marker.read_text()!=str(completed)+'\n':raise RuntimeError('Prepared update marker differs; preserve it')
  previous_result=json.loads((completed/'result.json').read_text())
  if previous_result.get('status')!='failed' or previous_result.get('phase')!='initial-application-readiness' or previous_result.get('application_stop_requested') is not False:raise RuntimeError('Prepared update already reached mutation; review required')
- marker=Path('/root/radio-public-proxy-complete.once')
+ recovered=Path('/root/radio-public-proxy.chhEvtOo')
+ for name,expected in [('host.py','72019d00999c8fadf60af9296606941ce2fe50930b9252332a455d6a818e2f4a'),('result.json','5c7b1f88b8390f31d8a0c3275fa4fafd2edbcc5d9da0da54a5c60737ce913a58')]:
+  regular(recovered/name)
+  if sha(recovered/name)!=expected:raise RuntimeError('Recovered update evidence differs; preserve it')
+ recovered_marker=Path('/root/radio-public-proxy-complete.once');regular(recovered_marker)
+ if recovered_marker.read_text()!=str(recovered)+'\n':raise RuntimeError('Recovered update marker differs; preserve it')
+ recovered_state=json.loads((recovered/'result.json').read_text())
+ if recovered_state.get('status')!='failed' or recovered_state.get('failure_phase')!='import-custom-certificate' or recovered_state.get('application_recovery')!='prior code/settings restored and prior application resumed' or recovered_state.get('phases',{}).get('019-prior-application-readiness',{}).get('exit')!=0:raise RuntimeError('Previous update recovery is unconfirmed; preserve it')
+ marker=Path('/root/radio-public-proxy-certificate.once')
  fd=os.open(marker,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600);os.write(fd,(str(work)+'\n').encode());os.close(fd)
  state={'status':'running','phase':'preflight','root_evidence':str(work),'phases':{},'dashboard':'https://radioskydancer.skydancerfamily.net',
   'station':'https://radio.skydancerfamily.net/public/radio_skydancer','stream':'https://radio.skydancerfamily.net/radio.mp3','planned_application_restart':True,'application_stop_requested':False,'automatic_retry':False,'started_at_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
@@ -153,23 +166,12 @@ def main():
    item=payload/name;item.chmod(0o400)
    if sha(item)!=digest:raise RuntimeError('Reviewed input checksum differs')
   if min(shutil.disk_usage(work).free,shutil.disk_usage(APP/'usr/local').free,shutil.disk_usage('/jails/build-bsd/root').free)<512*2**20:raise RuntimeError('Insufficient private construction/recovery space')
-  state['phase']='verify-reused-packages-before-disruption';publish(work,state,'packages-preparing')
+  state['phase']='assemble-repaired-application-with-qualified-engine';publish(work,state,'packages-preparing')
   spec=importlib.util.spec_from_file_location('radio_package_update',payload/'package-update.py');hotfix=importlib.util.module_from_spec(spec);sys.modules[spec.name]=hotfix;spec.loader.exec_module(hotfix)
-  package_work=completed/'package-update'
-  for name in ['plan.json','rollback.json']:regular(package_work/name)
-  plan=json.loads((package_work/'plan.json').read_text());rollback=json.loads((package_work/'rollback.json').read_text())
-  hashes={'azuracast-bsd':'6e67d459c3805d9f4d49d07e18321b501da213db985a55ff3a3b68495bf75711','azuracast-engine':'4c9cf63db8164b5336d9b779648e75f6bf7dfe61172f8c064dea6275ab66541e'}
-  old_hashes={'azuracast-bsd':'1a12e7f1e51f4041e52b10ed642a708793de0c70dbaeae53537b97776945aa90','azuracast-engine':'4f2f18d3f6c0679059ab975cdd5a4a545b00151eaf4522ade63b48bc7dabb7cf'}
-  if plan.get('source_revision')!=HOTFIX_SOURCE or plan.get('engine_source_revision')!=HOTFIX_SOURCE or set(plan.get('records',{}))!=set(hashes) or set(rollback.get('records',{}))!=set(hashes):raise RuntimeError('Prepared package identities differ')
-  for records,expected,directory in [(plan['records'],hashes,package_work/'new'),(rollback['records'],old_hashes,package_work)]:
-   for name,record in records.items():
-    archive=Path(record['archive']);regular(archive)
-    if archive.parent!=directory or archive.name!=name+'-'+record['metadata']['version']+'.pkg' or record['metadata']['name']!=name or record['sha256']!=expected[name] or sha(archive)!=expected[name]:raise RuntimeError('Prepared package archive differs')
-    hotfix.identity(hotfix.raw(archive=archive),record['metadata'])
-    if hotfix.archive_ledger(archive,record['metadata'])!=record['files']:raise RuntimeError('Prepared package payload differs')
-  for name,record in rollback['records'].items():
-   hotfix.identity(hotfix.raw(name),record['metadata']);hotfix.check_files(APP,record['files'])
-  prepared=(plan,package_work/'new',rollback)
+  prepared=hotfix.prepare(APP,payload/'package-inputs.tar.gz',FILES['package-inputs.tar.gz'],work/'package-update',HOTFIX_SOURCE,HOTFIX_PATHS)
+  if prepared[0]['engine_source_revision']!='4cd2747ed2b002a29a17d2b6f25d31023a134a7d' or prepared[0]['records']['azuracast-engine']['sha256']!='4c9cf63db8164b5336d9b779648e75f6bf7dfe61172f8c064dea6275ab66541e':raise RuntimeError('Qualified engine package changed')
+  cli_file='/usr/local/share/azuracast/backend/bin/azuractl'
+  if prepared[0]['records']['azuracast-bsd']['files'][cli_file]['sha256']!='de361d27af8e0e323b5fb8b774f60c5cef80f5b09ae74d76692dd2e7940fea43':raise RuntimeError('Qualified certificate command payload differs')
   state['hotfix']={'application_source':prepared[0]['source_revision'],'engine_source':prepared[0]['engine_source_revision'],'package_count':len(prepared[0]['records']),'registered_package_update':True,'packages':{name:{'sha256':record['sha256'],'version':record['metadata']['version']}for name,record in prepared[0]['records'].items()}}
   conf=PROXY/'usr/local/etc/nginx'
   for name in ['radio-public.conf','radio-cloudflare-realip.conf','azuracast-origin.pem']:
@@ -301,9 +303,12 @@ def main():
    deadline=time.monotonic()+60
    while True:
     try:
-     code,_,body=request_https('radio.skydancerfamily.net','/hls/radio_skydancer/aac.m3u8',maximum=65536)
-     segments=[line.decode('ascii') for line in body.splitlines() if re.fullmatch(rb'aac_[0-9]+\.ts',line)]
-     if code!=200 or not body.startswith(b'#EXTM3U') or not segments:raise RuntimeError('HLS has no media yet')
+     code,_,master=request_https('radio.skydancerfamily.net','/hls/radio_skydancer/live.m3u8',maximum=65536)
+     media=hls_names(master,'m3u8')
+     if code!=200 or not media:raise RuntimeError('HLS has no media yet')
+     code,_,body=request_https('radio.skydancerfamily.net','/hls/radio_skydancer/'+media[0],maximum=65536)
+     segments=hls_names(body,'ts')
+     if code!=200 or not segments:raise RuntimeError('HLS has no media yet')
      code,_,packet=request_https('radio.skydancerfamily.net','/hls/radio_skydancer/'+segments[-1],maximum=188)
      if code!=200 or len(packet)!=188 or packet[0]!=0x47:raise RuntimeError('HLS segment not readable yet')
      break
@@ -320,6 +325,7 @@ def main():
    peak=max(map(abs,samples),default=0)
    if peak<32:raise RuntimeError('Decoded public audio is silent')
    checks['decoded_'+label]={'pcm_bytes':len(decoded),'seconds':len(samples)/8000,'peak':peak,'sha256':hashlib.sha256(decoded).hexdigest()}
+  ready('final-application-readiness')
   hotfix.verify(APP,prepared[0])
   if not preserved(catalog_before,app('catalog')):raise RuntimeError('Final catalogue or credential preservation differs')
   state.update(status='passed',checks=checks,local_aliases=dns,canonical_dashboard=app_after['base_url'],canonical_stream=app_after['mount_custom_listen_url'],dns_updates=bool(additions))

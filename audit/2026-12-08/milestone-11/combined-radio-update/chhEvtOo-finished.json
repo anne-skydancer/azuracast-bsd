@@ -1,0 +1,253 @@
+{
+  "status": "failed",
+  "phase": "prior-application-readiness",
+  "root_evidence": "/root/radio-public-proxy.chhEvtOo",
+  "phases": {
+    "001-validate-firewall": {
+      "exit": 0,
+      "seconds": 0.0036999720032326877
+    },
+    "002-validate-public-nginx": {
+      "exit": 0,
+      "seconds": 0.007133973995223641
+    },
+    "003-validate-app-helper": {
+      "exit": 0,
+      "seconds": 0.013207478012191132
+    },
+    "004-record-existing-application-health": {
+      "exit": 1,
+      "seconds": 0.36746278501232155
+    },
+    "005-verify-existing-origin-certificate": {
+      "exit": 0,
+      "seconds": 0.006684983993181959
+    },
+    "006-verify-origin-chain-and-name": {
+      "exit": 0,
+      "seconds": 0.004220536997308955
+    },
+    "007-app-catalog": {
+      "exit": 0,
+      "seconds": 0.06324529298581183
+    },
+    "008-app-capture": {
+      "exit": 0,
+      "seconds": 0.05964296901947819
+    },
+    "009-stop-application-for-hotfix": {
+      "exit": 0,
+      "seconds": 2.1153454890009016
+    },
+    "010-app-invalidate-routes": {
+      "exit": 0,
+      "seconds": 0.02363904201774858
+    },
+    "011-app-apply": {
+      "exit": 0,
+      "seconds": 0.0693373919930309
+    },
+    "012-start-corrected-application": {
+      "exit": 0,
+      "seconds": 1.1219763430126477
+    },
+    "013-corrected-application-readiness": {
+      "exit": 0,
+      "seconds": 0.382554768002592
+    },
+    "014-import-custom-certificate": {
+      "exit": 1,
+      "seconds": 0.027394499018555507
+    },
+    "015-app-restore": {
+      "exit": 0,
+      "seconds": 0.0705037449952215
+    },
+    "016-stop-before-hotfix-rollback": {
+      "exit": 0,
+      "seconds": 2.3663505389995407
+    },
+    "017-app-invalidate-routes": {
+      "exit": 0,
+      "seconds": 0.02480832999572158
+    },
+    "018-resume-prior-application": {
+      "exit": 0,
+      "seconds": 1.1824905999819748
+    },
+    "019-prior-application-readiness": {
+      "exit": 0,
+      "seconds": 0.37946585699683055
+    }
+  },
+  "dashboard": "https://radioskydancer.skydancerfamily.net",
+  "station": "https://radio.skydancerfamily.net/public/radio_skydancer",
+  "stream": "https://radio.skydancerfamily.net/radio.mp3",
+  "planned_application_restart": true,
+  "application_stop_requested": true,
+  "automatic_retry": false,
+  "started_at_utc": "2026-12-08T19:36:44Z",
+  "hotfix": {
+    "application_source": "4cd2747ed2b002a29a17d2b6f25d31023a134a7d",
+    "engine_source": "4cd2747ed2b002a29a17d2b6f25d31023a134a7d",
+    "package_count": 2,
+    "registered_package_update": true,
+    "packages": {
+      "azuracast-engine": {
+        "sha256": "4c9cf63db8164b5336d9b779648e75f6bf7dfe61172f8c064dea6275ab66541e",
+        "version": "0.1.0.1796748429.g4cd2747ed2b0"
+      },
+      "azuracast-bsd": {
+        "sha256": "6e67d459c3805d9f4d49d07e18321b501da213db985a55ff3a3b68495bf75711",
+        "version": "0.11.0.1796748429.g4cd2747ed2b0"
+      }
+    }
+  },
+  "health_observations": {
+    "record-existing-application-health": {
+      "exit": 1,
+      "owned_http_ready": true,
+      "dependencies": {
+        "postgresql": true,
+        "valkey": true
+      },
+      "components": {
+        "centrifugo": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "nginx": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_fpm": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_nowplaying": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_scheduler": {
+          "phase": "owner_exited",
+          "desired_running": true
+        },
+        "php_worker": {
+          "phase": "restart_limit_reached",
+          "desired_running": true
+        },
+        "sftpgo": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "station_1_backend": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "station_1_frontend": {
+          "phase": "alive",
+          "desired_running": true
+        }
+      }
+    },
+    "corrected-application-readiness": {
+      "exit": 0,
+      "owned_http_ready": true,
+      "dependencies": {
+        "postgresql": true,
+        "valkey": true
+      },
+      "components": {
+        "centrifugo": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "nginx": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_fpm": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_nowplaying": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_scheduler": {
+          "phase": "stopped",
+          "desired_running": false
+        },
+        "php_worker": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "sftpgo": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "station_1_backend": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "station_1_frontend": {
+          "phase": "alive",
+          "desired_running": true
+        }
+      }
+    },
+    "prior-application-readiness": {
+      "exit": 0,
+      "owned_http_ready": true,
+      "dependencies": {
+        "postgresql": true,
+        "valkey": true
+      },
+      "components": {
+        "centrifugo": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "nginx": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_fpm": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_nowplaying": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_scheduler": {
+          "phase": "stopped",
+          "desired_running": false
+        },
+        "php_worker": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "sftpgo": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "station_1_backend": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "station_1_frontend": {
+          "phase": "alive",
+          "desired_running": true
+        }
+      }
+    }
+  },
+  "failure_phase": "import-custom-certificate",
+  "error_class": "RuntimeError",
+  "failure_detail": "Private diagnostic retained",
+  "error_fingerprint": "1ce006b2947e7e30c5cdacefad4c201f526266c345be996975f0623e4655fd40",
+  "action": "Preserve current state and private evidence; no automatic retry",
+  "application_recovery": "prior code/settings restored and prior application resumed",
+  "completed_at_utc": "2026-12-08T19:36:58Z"
+}

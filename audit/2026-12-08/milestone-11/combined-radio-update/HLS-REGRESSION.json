@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "live_station_variant_hls_accepted": true,
+  "accepted_baseline_variant_aac_preserved": true,
+  "actual_timestamped_segments_accepted": true,
+  "foreign_and_traversal_uris_rejected": true,
+  "decoded_audio_assertions_unchanged": true,
+  "final_server_readiness_required": true
+}
