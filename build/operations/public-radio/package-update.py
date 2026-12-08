@@ -33,8 +33,9 @@ def run(args, timeout=300, capture=False):
                           timeout=timeout, capture_output=capture, text=capture)
 
 
-def native(args, capture=False):
-    return run(['/usr/sbin/jexec', TARGET, '/usr/local/sbin/pkg', *args], capture=capture)
+def native(args, capture=False, run_scripts=True):
+    options = [] if run_scripts else ['-o', 'RUN_SCRIPTS=false']
+    return run(['/usr/sbin/jexec', TARGET, '/usr/local/sbin/pkg', *options, *args], capture=capture)
 
 
 def raw(name=None, archive=None):
@@ -135,9 +136,24 @@ def check_files(base, ledger):
             raise RuntimeError('Installed package payload changed: ' + name)
 
 
-def identity(actual, expected):
-    for key in ('name', 'version', 'origin', 'deps', 'annotations', 'scripts', 'files'):
-        if (actual.get(key) or {}) != (expected.get(key) or {}):
+def canonical(value):
+    if value is None or value == '' or value == {} or value == []:
+        return None
+    if isinstance(value, dict):
+        return {key: canonical(item) for key, item in sorted(value.items())}
+    if isinstance(value, list):
+        return sorted((canonical(item) for item in value), key=lambda item: json.dumps(item, sort_keys=True))
+    return value
+
+
+def identity(actual, expected, partial=False):
+    fields = ('name', 'version', 'origin', 'deps', 'annotations', 'scripts', 'files',
+              'prefix', 'abi', 'arch', 'comment', 'maintainer', 'www', 'licenselogic',
+              'licenses', 'categories', 'options', 'shlibs_required', 'shlibs_provided')
+    for key in fields:
+        if partial and key not in expected:
+            continue
+        if canonical(actual.get(key)) != canonical(expected.get(key)):
             raise RuntimeError('Registered package changed: ' + expected['name'] + ':' + key)
 
 
@@ -155,8 +171,10 @@ def prepare(base: Path, bundle: Path, expected_sha: str, work: Path, source_revi
         raise RuntimeError('Source revision mismatch')
     baseline = json.loads((frozen / 'baseline.json').read_text())
     print('PACKAGE: verify unchanged registered baseline and package-owned files', flush=True)
+    current = {}
     for old in baseline['packages']:
-        identity(raw(old['name']), old)
+        current[old['name']] = raw(old['name'])
+        identity(current[old['name']], old, partial=True)
     check_files(base, baseline['current_files'])
     # Construct inside the existing build jail using a private root-owned copy.
     protected(BUILD_ROOT / 'root', directory=True)
@@ -197,7 +215,7 @@ def prepare(base: Path, bundle: Path, expected_sha: str, work: Path, source_revi
         if sha(original) != old_hashes[name]:
             raise RuntimeError('Original qualified rollback archive checksum differs: ' + name)
         manifest = raw(archive=original)
-        identity(manifest, old)
+        identity(manifest, current[name])
         ledger = archive_ledger(original, manifest)
         check_files(base, ledger)
         dest = work / original.name
@@ -212,7 +230,7 @@ def prepare(base: Path, bundle: Path, expected_sha: str, work: Path, source_revi
     return plan, payload, rollback
 
 
-def install(base, records):
+def install(base, records, rollback=False):
     base = checked_root(base)
     protected(base / 'var/db', directory=True)
     host = Path(tempfile.mkdtemp(prefix='radio-package-install-', dir=base / 'var/db'))
@@ -227,7 +245,11 @@ def install(base, records):
         shutil.copyfile(source, dest)
         args.append(str(inside / dest.name))
     # Explicit archive inputs only: pkg add performs no repository update/download.
-    native(['add', '-f', *args])
+    # Caller has already proved quiescence. Restore must not invoke a stop hook
+    # through potentially incomplete new application code. RUN_SCRIPTS retains
+    # the archive's registered scripts; unlike --no-scripts, it only disables
+    # execution for this invocation. Existing identities/directories are retained.
+    native(['add', '-f', *args], run_scripts=not rollback)
 
 
 def apply(base, plan, payload):
@@ -243,5 +265,6 @@ def verify(base, plan):
 
 
 def restore(base, rollback):
-    install(base, rollback['records'])
+    print('PACKAGE: restore original archives without executing application-dependent hooks; caller quiescence is required', flush=True)
+    install(base, rollback['records'], rollback=True)
     verify(base, rollback)
