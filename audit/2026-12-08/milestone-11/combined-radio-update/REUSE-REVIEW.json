@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "outer_changed_members": [
+    "package-inputs.tar.gz",
+    "package-update.py"
+  ],
+  "original_input_members_changed": [
+    "ledger.json"
+  ],
+  "added_input_members": [
+    "engine_archive_input.py",
+    "engine_archive_normalizer.py",
+    "reuse.json"
+  ],
+  "runtime_artifacts_unchanged": true,
+  "engine_binary_sha256": "b93318a1c2b1049c00da85330de2b1046663ccdc4296a7b64e91c62ae6890e46",
+  "engine_normalizer_sha256": "33bc339506bce747b853369b5c393299c7e91a723386d2f2f6497acfe40407f0",
+  "engine_dense_helper_sha256": "97e313b609c481dcaf4e43946b9ec18a4a436f2c807890972f71e73ff869dec3",
+  "constructors_in_execution_module": false,
+  "original_failed_attempts_preserved": true,
+  "executed": false
+}
