@@ -4,6 +4,8 @@ from pathlib import Path
 BUNDLE=__BUNDLE__
 BUNDLE_SHA=__BUNDLE_SHA__
 QUALIFICATION=__QUALIFICATION__
+PREVIOUS_ROOT=Path('/root/m11-package-transactions.3xmpYK7G')
+PREVIOUS_RESULT_SHA='1fdc7a1cef6b2f076cb823d53a408726efe5fd854d3b80387ed513a2c8deb985'
 BASE=Path('/jails/azuracast-test')
 REFERENCE=Path('/jails/build-bsd/var/tmp/m11-installed-build.QrVYxRYC/packages/azuracast-bsd-0.11.0.1796614699.gdae587a367e5.pkg')
 REFERENCE_SHA='9e4d371033f2b8c934f9f57b78d9a6d45dbf6a526002eeae1f5c06ec20e30fa9'
@@ -17,6 +19,10 @@ def immutable(p,maximum=2**31):
   if v.st_mode&0o022:raise RuntimeError('Writable root-private ancestor')
  v=p.lstat()
  if not stat.S_ISREG(v.st_mode) or v.st_uid!=0 or v.st_nlink!=1 or v.st_mode&0o022 or v.st_size>maximum:raise RuntimeError('Unsafe root-private file')
+def verify_failed_attempt(value):
+ expected={'status':'failed','root_evidence':str(PREVIOUS_ROOT),'qualification_revision':'3c4bcd1a3875ef392a8dee0770f3f07a7edf1915','phase':'freeze-validation','phases':{},'completed_variants':[],'package_hashes':None,'application_stop_requested':False,'exit_status':1,'failure_reason':'Unsafe root-private file'}
+ if any(value.get(k)!=v for k,v in expected.items()):raise RuntimeError('Previous attempt is not the exact no-build/no-stop failure')
+
 def protected_directory(p):
  for x in [p,*p.parents]:
   v=x.lstat()
@@ -67,7 +73,14 @@ def main():
  prior=Path('/root/m11-installed-boot-completion.once');immutable(prior)
  if prior.read_text().strip()!='/root/m11-installed-boot-launch.2HFVxLIt':raise RuntimeError('Accepted prior boot marker differs')
  if shutil.disk_usage(BASE/'var/db').free<4*2**30:raise RuntimeError('Insufficient private backup space')
- marker=Path('/root/m11-corrected-package-transactions.once')
+ consumed=Path('/root/m11-corrected-package-transactions.once');immutable(consumed)
+ if consumed.read_bytes()!=(str(PREVIOUS_ROOT)+'\n').encode():raise RuntimeError('Prior consumed marker differs')
+ old_host=PREVIOUS_ROOT/'host.py';immutable(old_host)
+ if sha(old_host)!='b2605c7a132dcbf72bca7b612c2e0fedf29a8928d3219e83d64d9f249306a808':raise RuntimeError('Prior failed host program differs')
+ old_result=PREVIOUS_ROOT/'curated/result.json';immutable(old_result,65536)
+ if sha(old_result)!=PREVIOUS_RESULT_SHA:raise RuntimeError('Prior root-private failure evidence differs')
+ verify_failed_attempt(json.loads(old_result.read_text()))
+ marker=Path('/root/m11-corrected-package-transactions-second.once')
  fd=os.open(marker,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600);os.write(fd,(str(work)+'\n').encode());os.close(fd)
  prefix='m11-package-transactions-'+work.name.split('.')[-1]
  status={'status':'running','qualification_revision':QUALIFICATION,'root_evidence':str(work),'phase':'freeze-validation','phases':{},'completed_variants':[],'package_hashes':None,'application_stop_requested':False,'automatic_retry':False,'automatic_restore':False}
@@ -119,6 +132,10 @@ def main():
    p=build/n
    if sha(p)!=h:raise RuntimeError('Frozen member checksum differs')
    p.chmod(0o400)
+  # Only this exact native alias is permitted; immutable() remains strict.
+  alias=Path('/jails/build-bsd/usr/bin/tar');protected_directory(alias.parent)
+  link=alias.lstat()
+  if not stat.S_ISLNK(link.st_mode) or link.st_uid!=0 or link.st_gid!=0 or link.st_nlink!=1 or os.readlink(alias)!='bsdtar':raise RuntimeError('Exact native tar alias changed')
   for line in (build/'construction-tools.tsv').read_text().splitlines():
    h,n=line.split('\t');p=Path('/jails/build-bsd')/n.lstrip('/');immutable(p)
    if sha(p)!=h:raise RuntimeError('Construction tool drift')
@@ -167,9 +184,9 @@ def main():
   # pg_restore list is executed on a root-private jail copy, without restoring anything.
   shutil.copyfile(backup/'azuracast.pgdump',target/'database-backup.pgdump')
   jail('database-backup-inventory','/usr/local/bin/pg_restore','-l',inputs+'/database-backup.pgdump')
-  run('private-application-data-backup',['/usr/sbin/jexec','azuracast-test','/usr/bin/tar','-cpf','-', '-C','/var/db','azuracast'])
+  run('private-application-data-backup',['/usr/sbin/jexec','azuracast-test','/usr/bin/bsdtar','-cpf','-', '-C','/var/db','azuracast'])
   shutil.copyfile(work/'private-application-data-backup.PRIVATE.log',backup/'application-data.tar')
-  run('private-package-registry-backup',['/usr/sbin/jexec','azuracast-test','/usr/bin/tar','-cpf','-','-C','/var/db','pkg'])
+  run('private-package-registry-backup',['/usr/sbin/jexec','azuracast-test','/usr/bin/bsdtar','-cpf','-','-C','/var/db','pkg'])
   shutil.copyfile(work/'private-package-registry-backup.PRIVATE.log',backup/'package-registry.tar')
   # Snapshot the registered code and wrappers exactly, including qualified manual deltas.
   files=subprocess.check_output(['/usr/sbin/jexec','azuracast-test','/usr/local/sbin/pkg','query','%Fp','azuracast-bsd'],text=True).splitlines()
