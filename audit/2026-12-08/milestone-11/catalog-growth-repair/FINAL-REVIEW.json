@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "only_changed_bundle_member": "app-public-origin.php",
+  "no_package_build_or_prepare_call": true,
+  "exact_qualified_application_package": "85008c646a48d3db473a43008e5e0ea409379090d4d56f9f845fbf0a3912676a",
+  "engine_archive_unchanged": "4c9cf63db8164b5336d9b779648e75f6bf7dfe61172f8c064dea6275ab66541e",
+  "real_captured_media_growth_regression_passed": true,
+  "deletion_replacement_and_other_protected_changes_rejected": true,
+  "wrapper_sha256": "ab3a754d4374e49d5629e79ec7905e641fb5ed7720948df70776047a44ce4b72",
+  "executed": false
+}
