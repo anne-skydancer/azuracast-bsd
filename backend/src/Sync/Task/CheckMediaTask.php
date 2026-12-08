@@ -19,7 +19,6 @@ use App\Message\AddNewMediaMessage;
 use App\Message\ProcessCoverArtMessage;
 use App\Message\ReprocessMediaMessage;
 use App\MessageQueue\QueueManagerInterface;
-use App\MessageQueue\QueueNames;
 use App\Radio\Quota;
 use App\Utilities\Types;
 use Brick\Math\BigInteger;
@@ -64,8 +63,8 @@ final class CheckMediaTask extends AbstractTask
 
     public function run(bool $force = false): void
     {
-        // Clear existing media queue.
-        $this->queueManager->clearQueue(QueueNames::Media);
+        // Preserve pending and in-flight work across periodic inventories.
+        // Replacing the Redis stream here invalidates active acknowledgements.
 
         // Process for each storage location.
         $storageLocations = $this->iterateStorageLocations(StorageLocationTypes::StationMedia);

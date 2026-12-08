@@ -1,0 +1,36 @@
+{
+  "actual_delete_failure_reproduced": {
+    "class": "Symfony\\Component\\Messenger\\Exception\\TransportException",
+    "message": "Could not delete message \"1796769931657-0\" from the redis stream."
+  },
+  "preserved_queue_rounds": [
+    {
+      "inflight_rejection_succeeded": true,
+      "new_inventory_work_delivered_and_acked": true
+    },
+    {
+      "inflight_rejection_succeeded": true,
+      "new_inventory_work_delivered_and_acked": true
+    },
+    {
+      "inflight_rejection_succeeded": true,
+      "new_inventory_work_delivered_and_acked": true
+    },
+    {
+      "inflight_rejection_succeeded": true,
+      "new_inventory_work_delivered_and_acked": true
+    },
+    {
+      "inflight_rejection_succeeded": true,
+      "new_inventory_work_delivered_and_acked": true
+    },
+    {
+      "inflight_rejection_succeeded": true,
+      "new_inventory_work_delivered_and_acked": true
+    }
+  ],
+  "pending_or_new_work_lost": false,
+  "production_redis_used": false,
+  "live_services_changed": false,
+  "work": "/home/anne/.cache/azuracast-qualification/application/milestone11/worker-stream-reset.910khycv"
+}

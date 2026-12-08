@@ -1,0 +1,50 @@
+{
+  "component": "php_worker",
+  "state": {
+    "desired": "running",
+    "phase": "spawned",
+    "attempts": 1,
+    "cycles": 2,
+    "resume": false,
+    "restart_limit": 3,
+    "registered_at": 1796769104
+  },
+  "logs": [
+    {
+      "file": "output.log",
+      "bytes": 820748,
+      "tail_sha256": "4d0376657c2fc853cc5b7b4934727c15a03f4bcc26d35c5b04f8e5a7b5493ff5",
+      "worker_exit_summaries": [
+        "16:06:03 ERROR     [AzuraCast] Message queue error: Could not delete message \"1796745660320-32\" from the redis stream. [\"workerName\" => null,\"exception\" => Symfony\\Component\\Messenger\\Exception\\TransportException [context omitted]",
+        "16:06:03 WARNING   [AzuraCast] Console command `azuracast:queue:process` exited with error code 1.",
+        "16:11:01 ERROR     [AzuraCast] Message queue error: Could not delete message \"1796745960322-76\" from the redis stream. [\"workerName\" => null,\"exception\" => Symfony\\Component\\Messenger\\Exception\\TransportException [context omitted]",
+        "16:11:01 WARNING   [AzuraCast] Console command `azuracast:queue:process` exited with error code 1.",
+        "16:16:01 ERROR     [AzuraCast] Message queue error: Could not delete message \"1796746260323-64\" from the redis stream. [\"workerName\" => null,\"exception\" => Symfony\\Component\\Messenger\\Exception\\TransportException [context omitted]",
+        "16:16:01 WARNING   [AzuraCast] Console command `azuracast:queue:process` exited with error code 1.",
+        "19:41:01 ERROR     [AzuraCast] Message queue error: Could not delete message \"1796758560237-31\" from the redis stream. [\"workerName\" => null,\"exception\" => Symfony\\Component\\Messenger\\Exception\\TransportException [context omitted]",
+        "19:41:01 WARNING   [AzuraCast] Console command `azuracast:queue:process` exited with error code 1.",
+        "19:46:03 ERROR     [AzuraCast] Message queue error: Could not delete message \"1796758860260-74\" from the redis stream. [\"workerName\" => null,\"exception\" => Symfony\\Component\\Messenger\\Exception\\TransportException [context omitted]",
+        "19:46:03 WARNING   [AzuraCast] Console command `azuracast:queue:process` exited with error code 1.",
+        "19:51:01 ERROR     [AzuraCast] Message queue error: Could not delete message \"1796759160254-82\" from the redis stream. [\"workerName\" => null,\"exception\" => Symfony\\Component\\Messenger\\Exception\\TransportException [context omitted]",
+        "19:51:01 WARNING   [AzuraCast] Console command `azuracast:queue:process` exited with error code 1.",
+        "19:56:00 ERROR     [AzuraCast] Message queue error: Could not delete message \"1796759460251-42\" from the redis stream. [\"workerName\" => null,\"exception\" => Symfony\\Component\\Messenger\\Exception\\TransportException [context omitted]",
+        "19:56:00 WARNING   [AzuraCast] Console command `azuracast:queue:process` exited with error code 1.",
+        "20:01:00 ERROR     [AzuraCast] Message queue error: Could not delete message \"1796759760252-18\" from the redis stream. [\"workerName\" => null,\"exception\" => Symfony\\Component\\Messenger\\Exception\\TransportException [context omitted]",
+        "20:01:00 WARNING   [AzuraCast] Console command `azuracast:queue:process` exited with error code 1.",
+        "20:06:00 ERROR     [AzuraCast] Message queue error: Could not delete message \"1796760060269-80\" from the redis stream. [\"workerName\" => null,\"exception\" => Symfony\\Component\\Messenger\\Exception\\TransportException [context omitted]",
+        "20:06:00 WARNING   [AzuraCast] Console command `azuracast:queue:process` exited with error code 1.",
+        "20:11:01 ERROR     [AzuraCast] Message queue error: Could not delete message \"1796760360262-48\" from the redis stream. [\"workerName\" => null,\"exception\" => Symfony\\Component\\Messenger\\Exception\\TransportException [context omitted]",
+        "20:11:01 WARNING   [AzuraCast] Console command `azuracast:queue:process` exited with error code 1."
+      ]
+    },
+    {
+      "file": "output.log.0",
+      "bytes": 350,
+      "tail_sha256": "1659669c31a17d471fde62e538caa3c49bf48b03ce67da2e8f4affc3382c37ea",
+      "worker_exit_summaries": [
+        "14:46:00 ERROR     [AzuraCast] Message queue error: NOGROUP No such key 'messages:media' or consumer group 'symfony' in XREADGROUP with GROUP option [\"workerName\" => null,\"exception\" => Symfony\\Component\\Messenger\\Exception\\TransportException [context omitted]",
+        "14:46:00 WARNING   [AzuraCast] Console command `azuracast:queue:process` exited with error code 1."
+      ]
+    }
+  ]
+}
