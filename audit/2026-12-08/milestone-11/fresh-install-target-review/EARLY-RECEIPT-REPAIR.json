@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "scope": "Installer only; no runtime package change",
+  "early_preflight_guards_export_safe_failure_receipt": true,
+  "unknown_error_messages_not_exported": true,
+  "owned_launch_directory_root_host_identity_required_for_export": true,
+  "existing_one_attempt_markers_preserved": true,
+  "no_build_install_or_service_operations": true,
+  "test_command": "python3.12 -I build/installation/fresh-jail/preparation_checks.py",
+  "actual_native_source_test": true,
+  "export_channel_failure_still_requires_preserved_root_logs": true
+}

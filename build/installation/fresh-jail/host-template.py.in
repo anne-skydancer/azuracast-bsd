@@ -108,4 +108,49 @@ def main():
   (work/'failure.PRIVATE.log').write_text(repr(error)+'\n')
  finally:publish()
  return 0 if result['status']=='passed' else 1
-if __name__=='__main__':sys.exit(main())
+def early_failure_capsule(error, result_exists=False, marker_exists=False):
+ codes={
+  'Fixed private launch directory required':'launch_directory',
+  'Unsafe protected ancestor':'protected_ancestor',
+  'Unsafe protected path':'protected_path',
+  'Host root required':'host_identity',
+  'Distinct fresh target only':'target_scope',
+  'Named jail root differs':'target_root',
+  'Target identity/version/architecture differs':'target_identity',
+  'Expected fresh target IPv4 absent':'target_address',
+  'Administrator must provision isolated IPC before installation':'isolated_ipc',
+  'Existing application state: clean installation refused':'existing_application_data',
+  'Target already runs application/dependency services':'existing_services',
+  'Fresh target has additional installed packages; no packages were changed':'existing_packages',
+  'Insufficient installation space':'free_space',
+ }
+ code=codes.get(str(error),'private_diagnostic_retained') if type(error) is RuntimeError else 'command_or_filesystem_failure'
+ return {'status':'receipt_export_failed' if result_exists else 'preflight_failed',
+  'phase':'result-export' if result_exists else 'target-preflight','failure_code':code,
+  'one_attempt_marker_present':marker_exists,'private_job_result_retained':result_exists,
+  'automatic_retry':False,'automatic_restore':False,
+  'action':'Preserve state and private launcher log; no automatic retry or marker reset'}
+
+if __name__=='__main__':
+ try:sys.exit(main())
+ except Exception as error:
+  # This boundary covers guards that run before main's installation try/finally.
+  # It exports only a closed code vocabulary, never raw errors/commands/paths.
+  work=Path(__file__).absolute().parent
+  eligible=os.geteuid()==0 and os.getuid()==0 and os.uname().nodename=='gatekeeper.skydancerfamily.net' and re.fullmatch(r'/root/azuracast-fresh-install\.[A-Za-z0-9]+',str(work))
+  if eligible:
+   try:
+    protected(work,directory=True)
+    marker=Path('/root/azuracast-fresh-'+PLAN['jail_name']+'.once')
+    value=early_failure_capsule(error,(work/'result.json').exists(),marker.exists())
+    value.update(target_jail=PLAN['jail_name'],root_evidence=str(work),clean_install=True,upgrade_rollback=False,construction=False)
+    data=(json.dumps(value,indent=2)+'\n').encode()
+    with (work/'early-failure.json').open('xb') as f:f.write(data)
+    name='azuracast-fresh-'+work.name.split('.')[-1]+'-early-failed.json'
+    script='set -eu; umask 077; [ "$(id -u)" -ne 0 ]; set -C; cat > "/repos/$FRESH_NAME"'
+    subprocess.run(['/usr/sbin/jexec','build-bsd','/usr/bin/env','-i','PATH='+PATH,'FRESH_NAME='+name,'FRESH_SCRIPT='+script,'/usr/bin/su','-m','anne','-c','exec /bin/sh -c "$FRESH_SCRIPT"'],input=data,check=True)
+   except Exception:
+    # An unavailable export jail cannot be bypassed; keep both private logs.
+    pass
+  raise
+

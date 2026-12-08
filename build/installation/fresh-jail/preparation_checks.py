@@ -13,6 +13,11 @@ for name in ['build-bsd','azuracast-test','../elsewhere']:
  assert result.returncode==2
 # Execute ONLY the actual main's first ordinary-user refusal, not its body.
 tree=ast.parse((src/'host-template.py.in').read_text());main=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='main')
+failure=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='early_failure_capsule')
+safe={};exec(compile(ast.Module(body=[failure],type_ignores=[]),'actual_early_failure','exec'),safe)
+assert safe['early_failure_capsule'](RuntimeError('Existing application state: clean installation refused'))['failure_code']=='existing_application_data'
+assert 'PRIVATE_MARKER' not in json.dumps(safe['early_failure_capsule'](RuntimeError('PRIVATE_MARKER_dsn_password')))
+assert safe['early_failure_capsule'](PermissionError('PRIVATE_MARKER'),True,True)['status']=='receipt_export_failed'
 import sys
 ns={'os':os,'sys':sys};exec(compile(ast.Module(body=[main],type_ignores=[]),'actual_fresh_main','exec'),ns)
 try:ns['main']()
@@ -24,5 +29,5 @@ assert hashlib.sha256(pkg.read_bytes()).hexdigest()=='f90cb66a1a6b6130b37425d351
 result=subprocess.run(['/usr/bin/bsdtar','-xOf',pkg,'/usr/local/sbin/pkg-static'],capture_output=True);result.check_returncode()
 assert hashlib.sha256(result.stdout).hexdigest()=='eb1847c865ec77d43775f571603375d4c6b484781287143b53b11aed03002aa5'
 print(json.dumps({'status':'passed','python_syntax':True,'exact_reused_install_body_shell_syntax':True,'runtime_count':110,
- 'protected_target_names_and_unprivileged_execution_denied':True,'actual_pkg_bootstrap_archive_and_binary_verified':True,
+ 'protected_target_names_and_unprivileged_execution_denied':True,'actual_pkg_bootstrap_archive_and_binary_verified':True,'early_guard_receipt_closed_codes_redact_unknown_error':True,
  'no_package_construction_installation_or_service_operation':True,'limit':'Actual fresh-jail execution requires real target identity and administrator review/approval'}))

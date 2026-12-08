@@ -1,0 +1,10 @@
+{
+  "backend/src/Bootstrap/NativeConfiguration.php": "6c1d733ebc2ff11972b2a27c8d4c949efae94cbac33d8debfcf59ac2596a76e6",
+  "backend/src/Radio/Frontend/Icecast.php": "a5c6dee67aeb9c5207f737eeb818c88f68189b008aabbf36a577c33162485d1d",
+  "backend/src/Radio/Backend/StreamEngine.php": "4e01e24e5f468208a4efd19f261bfe8b9a9882c33fd90990873274713420a71f",
+  "backend/src/Environment.php": "6ff72a96139abba4c207332ea112f10e7b6e2edc1333c5a463287e7430649a2d",
+  "freebsd/webapp/nginx.conf": "694ebc80df2acc37674e0bfeccfc8f862f418a929d3d7534d39270019fe99bc6",
+  "freebsd/webapp/sftpgo.json": "0039f3684a0d157678bfcf162943ce0c8a13bc363a2d24fdd4b429647aa2ed15",
+  "backend/src/Utilities/Arrays.php": "f8eaaf9f2440ef3a29b8fdc053554c6f492e8d0d6016ce80fe2a2796a0a7f63b",
+  "backend/src/Xml/Writer.php": "c60193adbfd7ea8392fb41f5e0d920d3e0ffcf28016a71f4d511783228ae06db"
+}

@@ -1,0 +1,18 @@
+{
+    "status": "passed",
+    "single_custom_bind_supported_but_no_loopback_socket": true,
+    "multi_socket_custom_list_retains_default_map_entry": true,
+    "setting_frontend_host_disables_local_native_command": true,
+    "direct_result": {
+        "listen-socket": {
+            "port": 8000,
+            "bind-address": "10.8.0.201"
+        }
+    },
+    "multi_socket_merged_keys": [
+        "port",
+        0,
+        1
+    ],
+    "scope": "Actual source\/vendor parser\/merge\/XML\/lifecycle predicates; no service, socket, database or package operations"
+}

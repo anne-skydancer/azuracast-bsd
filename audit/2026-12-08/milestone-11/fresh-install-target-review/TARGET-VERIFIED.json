@@ -1,0 +1,18 @@
+{
+  "jail": "azuracast-bsd",
+  "hostname": "radio.skydancerfamily.net",
+  "host_root": "/jails/azuracast-bsd",
+  "userland": "15.1-RELEASE-p8",
+  "architecture": "amd64",
+  "application_ipv4": "10.8.0.200",
+  "icecast_ipv4": "10.8.0.201",
+  "same_integrated_jail": true,
+  "sysvshm": "new",
+  "sysvsem": "new",
+  "sysvmsg": "new",
+  "jail_config_sha256": "9a685d3a7ebc68ee275d5d245d63d56318ae74c0eef769690d7d86043f0ec6c1",
+  "hostname_live_and_rc_conf_verified": true,
+  "historical_creation_receipts_preserved": true,
+  "source": "Read-only Gatekeeper jls / current individual jail config / jail rc.conf, plus supplied creation evidence",
+  "changes_performed": false
+}
