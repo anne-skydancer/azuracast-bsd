@@ -1,23 +1,27 @@
-# Finish the authorized radio update — NOT EXECUTED
+# Complete the certificate command repair — NOT EXECUTED
 
-The g2fCirpw attempt prepared and verified both packages, then stopped at an old-system readiness gate before changing the application. This continuation records existing health without requiring it to be healthy before repair. It then requires a verified clean owned stop, installs the already verified packages, starts the corrected application and requires the original final readiness, MP3/HLS decoded playback, private Icecast and library/playlist preservation assertions. An unsafe stop still forbids replacement. No package preparation, normalization, compilation, bootstrap, fixture creation, dependency reinstall or jail reboot occurs.
+The prior chhEvtOo run installed and verified both packages and passed corrected-server readiness. Certificate import failed because the thin CLI had not initialized Environment's static instance used by Acme. Automatic recovery restored and verified the original packages/settings and passed prior-server readiness. The current running stack remains the original baseline.
 
-The exact prepared package hashes are application `6e67d459c3805d9f4d49d07e18321b501da213db985a55ff3a3b68495bf75711` and engine `4c9cf63db8164b5336d9b779648e75f6bf7dfe61172f8c064dea6275ab66541e`. The running application data is captured before replacement; routine playback progress is separate from stable catalogue and playlist membership. Both original rollback archives remain protected. All three prior attempt markers and evidence are retained, and this continuation binds the exact g2fCirpw terminal result before creating its own once marker.
+The corrected command initializes the selected environment before static certificate helpers. Full exact-CLI fixture SHA `de361d27af8e0e323b5fb8b774f60c5cef80f5b09ae74d76692dd2e7940fea43` passed native-owned nginx start, actual import/HUP/live-leaf checks, explicit rollback, wrong-SAN denial without certificate change, private-output exclusion and owned cleanup. This candidate's frozen source contains that exact CLI byte hash.
 
-It completes custom certificate import using the existing protected pair, dashboard/station nginx routing, internal DNS aliases, readiness UI correction and Stereo Tool removal. No private key appears in the review bundle. Broadcasting briefly restarts. Icecast8000 remains private; proxy-out receives only application HTTPS9443 access. Before DNS publication, a failed activation attempts restoration of this job's prior packages and selected configuration subject to verified process quiescence. After DNS publication, failed final acceptance retains corrected state and evidence for review; there is no automatic retry or marker reset.
+This continuation assembles only the necessarily corrected application archive from source `a9d4ebd946eb41c6ea5dbb6f045ada8b1502be70` with the same vendor/frontend artifacts and installed dependencies. It reuses exact engine archive `4c9cf63db8164b5336d9b779648e75f6bf7dfe61172f8c064dea6275ab66541e` from engine source4cd; no engine compilation, archive normalization, frontend build or dependency installation occurs. The new application package hash is produced and verified during assembly. All assembly precedes verified application shutdown. No bootstrap, fixture creation, library or playlist replacement, database/schema initialization or jail restart occurs.
 
-Gatekeeper command, once (one password prompt):
+After guarded package replacement the job starts the server, imports the existing protected Cloudflare Origin wildcard pair, publishes the dashboard/station nginx routes and internal DNS aliases, and decodes actual public MP3/HLS audio. HLS readiness derives the station's advertised safe relative media playlist (observed hls.m3u8), preserving the aac baseline format too. Full server readiness is also required after playback tests. Stable catalogue/playlist membership, accounts, SFTP identities and unrelated environment values must remain unchanged. Playback progress is observed separately. Icecast8000 remains private; proxy-out receives only application HTTPS9443 access.
+
+Existing health is recorded, not required to be perfect before repair. Verified owned shutdown remains mandatory before replacement. The exact recovered chhEvtOo state and every previous marker are preserved. No automatic retry or marker reset. Before DNS publication, failure attempts restoration of this job's prior packages and selected configuration subject to verified process quiescence. After DNS publication, a failed final check retains corrected state and evidence for review.
+
+Run once on Gatekeeper (one authentication prompt):
 
 ```zsh
-doas /bin/sh /home/anne/finish-radio-update.sh
+doas /bin/sh /home/anne/complete-radio-certificate-fix.sh
 ```
 
-Jackie retrieves `/repos/radio-public-proxy-<nonce>-*.json` directly; no user log copying is needed. Supersedes all previous launch commands.
+Jackie monitors `/repos/radio-public-proxy-<nonce>-*.json` directly; no user log export. Supersedes all previous launch commands.
 
-Host SHA-256 `72019d00999c8fadf60af9296606941ce2fe50930b9252332a455d6a818e2f4a`
-Bundle SHA-256 `94cc324b7dd894a9d6f62a54fc32d539fafd360387ff7c3e477da75719bdedef`
-Wrapper SHA-256 `eefdd37231d3ee7283f08fb82255f106aa1ffa14e555a583a9613c1f80c17ee6`
-Authoritative frozen directory `/home/anne/.cache/azuracast-qualification/application/milestone11/radio-combined-review.cvavfmjr`
-Runtime source `4cd2747ed2b002a29a17d2b6f25d31023a134a7d`; orchestration `1c43358fcc1fd664d065d8390542dbdaaa1f90b4`.
+Host SHA-256 `c3065a78a0eb7fc53060d375c00cdfce5161a1f949a3db2c80c9bb088dfeb287`
+Bundle SHA-256 `4c0762d99c595c67ea5aa3bb93171398b2ff6266494fe70cd735eaac8a9e1cd8`
+Wrapper SHA-256 `59345ea070eed9d1a6aece4b0ed4af938eccec0cd1981b78a4856fc6341c9af3`
+Frozen native directory `/home/anne/.cache/azuracast-qualification/application/milestone11/radio-combined-review.5nznjaha`
+Orchestration revision `6e1655c2fde57664a667aed0746f5f7521e7e33b`.
 
-Source-flow regression proves an unhealthy existing status is recorded, unhealthy final status is rejected, healthy final status passes, an unconfirmed stop is rejected and private arguments are excluded from published health summaries. All ten bundle input members are identical to the already qualified reuse continuation. Only orchestration changed. Accepted milestone evidence and production-readiness limitations remain in force.
+The protected private key stays outside Git and this review bundle. The application-managed TLS copy is intentionally available to its service identity; existing shared-UID and production-readiness limitations remain. No production soak or release-candidate acceptance is claimed.

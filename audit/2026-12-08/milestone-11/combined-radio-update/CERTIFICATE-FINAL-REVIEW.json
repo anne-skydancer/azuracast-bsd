@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "application_source": "a9d4ebd946eb41c6ea5dbb6f045ada8b1502be70",
+  "qualified_cli_sha256": "de361d27af8e0e323b5fb8b774f60c5cef80f5b09ae74d76692dd2e7940fea43",
+  "source_artifact_cli_matches_full_command_fixture": true,
+  "engine_archive_reused_unchanged": "4c9cf63db8164b5336d9b779648e75f6bf7dfe61172f8c064dea6275ab66541e",
+  "only_application_archive_assembled": true,
+  "actual_hls_variant_discovered": true,
+  "final_server_readiness_and_decoded_audio_required": true,
+  "prior_rollback_and_all_markers_preserved": true,
+  "wrapper_sha256": "59345ea070eed9d1a6aece4b0ed4af938eccec0cd1981b78a4856fc6341c9af3",
+  "executed": false
+}
