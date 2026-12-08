@@ -51,7 +51,7 @@ for n,h in tools.items():inputs['manifest']['annotations']['packaging_'+n+'_sha2
 artifact_diff={'old_source':original['source_revision'],'runtime_source':revision,'old_members':len(old),'new_members':len(members),'expected_package_files':14460,'qualified_runtime_members':['backend/bin/azuractl','backend/src/Bootstrap/NativeConfiguration.php'],'changes':[{'path':n,'old_sha256':hashlib.sha256(old[n]).hexdigest() if n in old else None,'new_sha256':hashlib.sha256(members[n][0]).hexdigest()} for n in changed], 'reused_artifacts':{k:v for k,v in inputs['artifacts'].items() if k!='source'},'built':False}
 (payload/'SOURCE-PAYLOAD-DIFF.json').write_text(json.dumps(artifact_diff,indent=2)+'\n')
 source_map={}
-copy={n:src/n for n in ['transaction_slice.py','transaction_snapshot.php','verify-runtime.sh','verify_app_payload.py','runtime-order.tsv']}
+copy={n:src/n for n in ['transaction_slice.py','transaction_snapshot.php','verify-runtime.sh','verify_app_payload.py','runtime-order.tsv','protected_files.php','accepted-protected-state.json']}
 copy.update({'construct.py':r/'build/qualification/m11-installed/construct.py','license-snapshot.awk':r/'build/qualification/m11-installed/license-snapshot.awk','installed_slice.php':r/'tests/NativeDistribution/installed_slice.php','storage_configuration.php':r/'build/qualification/m11-installed/diagnostics/storage_configuration.php','expected-storage.json':r/'build/qualification/m11-installed/diagnostics/expected-storage.json'})
 for n,p in copy.items():
  data=p.read_bytes();rel=p.relative_to(r).as_posix()
@@ -74,7 +74,7 @@ with tarfile.open(bundle,'w:gz',compresslevel=1) as t:
   if p.is_file():t.add(p,arcname=p.relative_to(payload).as_posix(),recursive=False)
 bundle.chmod(0o400)
 allowed=sorted([*ledger,'bundle-files.json'])
-jailfiles=['transaction_slice.py','transaction_snapshot.php','verify-runtime.sh','verify_app_payload.py','runtime-order.tsv','installed_slice.php','storage_configuration.php','expected-storage.json','license-snapshot.awk']
+jailfiles=['transaction_slice.py','transaction_snapshot.php','verify-runtime.sh','verify_app_payload.py','runtime-order.tsv','installed_slice.php','storage_configuration.php','expected-storage.json','license-snapshot.awk','protected_files.php','accepted-protected-state.json']
 host=(src/'host-template.py.in').read_text().replace('__BUNDLE__',repr('/jails/build-bsd'+str(bundle))).replace('__BUNDLE_SHA__',repr(sha(bundle))).replace('__BUNDLE_BYTES__',str(bundle.stat().st_size)).replace('__QUALIFICATION__',repr(qual)).replace('__ALLOWED__',repr(allowed)).replace('__JAIL_FILES__',repr(jailfiles))
 compile(host,'host.py','exec');(out/'host.py').write_text(host)
 manifest='/jails/build-bsd'+str(bundle)+'\n'+sha(bundle)+'\n'+sha(out/'host.py')+'\n';(out/'release.manifest').write_text(manifest)

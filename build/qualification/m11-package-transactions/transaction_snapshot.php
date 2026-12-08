@@ -4,6 +4,20 @@ declare(strict_types=1);
 if (gethostname() !== 'azuracast-test.skydancerfamily.net' || (int)trim(shell_exec('/usr/bin/id -u')) !== 1002) {
     throw new RuntimeException('Fixed qualification application identity only');
 }
+require __DIR__ . '/protected_files.php';
+$accepted = json_decode(file_get_contents(__DIR__ . '/accepted-protected-state.json'), true, flags: JSON_THROW_ON_ERROR);
+$required = $accepted['configuration']['files'];
+if (count($required) !== 10) { throw new RuntimeException('Accepted required file set differs'); }
+foreach ($required as $path => $hash) {
+    if (!str_starts_with($path, '/var/db/azuracast/') || !preg_match('/^[a-f0-9]{64}$/D', $hash)) { throw new RuntimeException('Invalid accepted file contract'); }
+}
+$protected = protectedFileSnapshot($required, 1002);
+if ($protected['errors']) {
+    echo json_encode(['configuration' => ['files' => $protected['files'], 'rows' => []],
+        'required_file_errors' => $protected['errors'], 'schema_sha256' => null, 'database_size_bytes' => 0,
+        'storage_configuration_contract' => ['matches_fixture_configuration' => false]], JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR) . PHP_EOL;
+    exit(0);
+}
 require '/usr/local/share/azuracast/vendor/autoload.php';
 require __DIR__ . '/storage_configuration.php';
 Gettext\TranslatorFunctions::register(new Gettext\Translator());
@@ -19,12 +33,7 @@ if ($connection->getDatabase() !== 'azuracast' || ($params['host'] ?? '') !== '1
     throw new RuntimeException('Unexpected local qualification database identity');
 }
 try {
-    $files = [$environment->getEnvironmentFilePath(), ...App\Service\Acme::getCertificatePaths(), App\Service\Acme::getCombinedPemPath()];
-    foreach (glob($environment->getParentDirectory() . '/storage/sftpgo/*') as $path) {
-        if (is_file($path) && str_starts_with(basename($path), 'id_')) { $files[] = $path; }
-    }
-    $hashes = [];
-    foreach ($files as $path) { if (is_file($path)) { $hashes[$path] = hash_file('sha256', $path); } }
+    $hashes = $protected['files'];
     $expected = json_decode(file_get_contents(__DIR__ . '/expected-storage.json'), true, flags: JSON_THROW_ON_ERROR);
     $rows = []; $legacy = []; $usage = []; $proof = null;
     foreach (['users', 'sftp_user', 'storage_location', 'station_media', 'station_playlists', 'station_playlist_media'] as $table) {
@@ -49,7 +58,7 @@ try {
         $connection->fetchAllAssociative('SELECT * FROM doctrine_migration_versions ORDER BY version'),
     ];
     $connection->rollBack();
-    echo json_encode(['configuration' => ['files' => $hashes, 'rows' => $rows],
+    echo json_encode(['configuration' => ['files' => $hashes, 'rows' => $rows], 'required_file_errors' => $protected['errors'],
         'legacy' => ['files' => $hashes, 'rows' => $legacy], 'storage_usage_observations' => $usage,
         'storage_configuration_contract' => $proof, 'schema_sha256' => hash('sha256', json_encode($schema, JSON_THROW_ON_ERROR)), 'database_size_bytes' => (int)$connection->fetchOne('SELECT pg_database_size(current_database())')], JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR) . PHP_EOL;
 } catch (Throwable $error) {

@@ -11,7 +11,7 @@ def expected_file(name, mode, archive_hash, archive_mode):
 
 p=argparse.ArgumentParser();p.add_argument('inputs',type=Path);p.add_argument('mode',choices=['registered-with-deltas','exact']);a=p.parse_args()
 if os.geteuid()!=0 or os.uname().nodename!='azuracast-test.skydancerfamily.net':p.error('Fixed qualification jail root only')
-if not a.inputs.is_absolute() or not a.inputs.name.startswith('m11-transactions-inputs.'):p.error('Fixed private inputs required')
+if a.inputs.parent!=Path('/var/db') or not a.inputs.name.startswith('m11-transactions-inputs.'):p.error('Fixed private inputs required')
 deltas=QUALIFIED_DELTAS if a.mode=='registered-with-deltas' else {}
 reference=a.inputs/'app-reference.pkg';seen=set();applied=set();total=0
 proc=subprocess.Popen(['/usr/local/bin/zstd','-q','-d','-c',str(reference)],stdout=subprocess.PIPE)

@@ -12,7 +12,7 @@ assert f('/usr/local/share/azuracast/other.php','registered-with-deltas','unchan
 assert f(php,'exact','new-archive-hash',0o444)==('new-archive-hash',0o444)
 assert f(cli,'exact','new-cli-hash',0o555)==('new-cli-hash',0o555)
 checks={'exact_two_qualified_delta_hashes_and_0555_modes':True,'all_other_preflight_modes_and_hashes_unchanged':True,'new_archives_have_no_delta_exceptions':True}
-for script,args in [('verify_app_payload.py',['/var/tmp/m11-transactions-inputs.INERT','exact']),('transaction_slice.py',['preflight','--variant','initial','--inputs','/var/tmp/m11-transactions-inputs.INERT','--evidence','/var/tmp/m11-transactions-evidence.INERT'])]:
+for script,args in [('verify_app_payload.py',['/var/db/m11-transactions-inputs.INERT','exact']),('transaction_slice.py',['preflight','--variant','initial','--inputs','/var/db/m11-transactions-inputs.INERT','--evidence','/var/db/m11-transactions-evidence.INERT'])]:
  result=subprocess.run([sys.executable,'-I',str(r/script),*args],capture_output=True,text=True)
  assert result.returncode!=0 and ('qualification jail root only' in result.stderr or 'Administrator execution only' in result.stderr),result.stderr
 checks['unprivileged_execution_refused_before_any_operation']=True

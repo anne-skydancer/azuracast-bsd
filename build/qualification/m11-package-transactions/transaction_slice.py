@@ -29,6 +29,8 @@ if os.geteuid() != 0 or os.uname().nodename != 'azuracast-test.skydancerfamily.n
     p.error('Administrator execution only inside the disposable azuracast-test jail.')
 if subprocess.check_output(['/sbin/sysctl', '-n', 'security.jail.jailed'], text=True).strip() != '1':
     p.error('This runner must execute inside the named jail.')
+if a.inputs.parent != Path('/var/db') or a.evidence.parent != Path('/var/db') or not a.inputs.name.startswith('m11-transactions-inputs.') or not a.evidence.name.startswith('m11-transactions-evidence.'):
+    raise RuntimeError('Protected fixed transaction input/evidence paths required')
 a.inputs = a.inputs.resolve()
 a.evidence = a.evidence.resolve()
 work = a.evidence
@@ -216,6 +218,8 @@ def listen(label, duration):
 def snapshot(label):
     value = json.loads(command(label, ['/usr/local/bin/php', a.inputs / 'transaction_snapshot.php'], application=True))
     (work / (label + '-snapshot.json')).write_text(json.dumps(value, indent=2) + '\n')
+    if value.get('required_file_errors'):
+        raise RuntimeError('Required accepted protected files changed or are unavailable')
     if not value['storage_configuration_contract']['matches_fixture_configuration']:
         raise RuntimeError('Source-defined storage configuration mismatch')
     return {'configuration': value['configuration'], 'schema_sha256': value['schema_sha256']}
@@ -230,6 +234,9 @@ try:
     if a.phase == 'preflight':
         if a.variant != 'initial' or baseline.exists():
             raise RuntimeError('Do not replace an existing transaction baseline')
+        accepted = json.loads((a.inputs / 'accepted-protected-state.json').read_text())['configuration']
+        if current['configuration'] != accepted:
+            raise RuntimeError('Current protected state differs from the accepted installed boot fingerprints')
         baseline.write_text(json.dumps(current, indent=2) + '\n')
         data = json.loads(php('initial-database', 'installed_slice.php', app, 'observe'))
         (work / 'previous-history.json').write_text(json.dumps(data) + '\n')

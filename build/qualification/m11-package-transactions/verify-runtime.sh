@@ -7,7 +7,7 @@ umask 077
 [ "$(id -u)" -eq 0 ] && [ "$(hostname)" = azuracast-test.skydancerfamily.net ] || exit 77
 [ "$(sysctl -n security.jail.jailed)" = 1 ] || exit 77
 inputs=$1
-case "$inputs" in /var/tmp/m11-transactions-inputs.*) ;; *) exit 64;; esac
+case "$inputs" in /var/db/m11-transactions-inputs.*) ;; *) exit 64;; esac
 package_snapshot()
 {
     kind=$1
