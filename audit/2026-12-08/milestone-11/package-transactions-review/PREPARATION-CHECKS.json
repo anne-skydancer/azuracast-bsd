@@ -5,6 +5,7 @@
   "pure_delta_hash_and_mode_contracts": "passed",
   "unprivileged_execution_refusal": "passed",
   "protected_required_file_valid_hash_changed_hash_wrong_owner_writable_symlink_missing_cases": "passed",
+  "pair_comparator_payload_mode_hook_identity_denial_fixtures": "passed; actual archive comparison deferred until approved construction",
   "archive_member_comparison": "exact_six_expected_changes_1882_members",
   "future_output_packages": "not_built_no_hash_claim"
 }
