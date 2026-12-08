@@ -1,0 +1,80 @@
+from pathlib import Path
+import hashlib,io,json,os,stat,subprocess,tarfile,tempfile
+SOURCE=Path('__SOURCE__')
+BUNDLE_SHA='__BUNDLE_SHA__'
+ROOT=Path('/jails/azuracast-bsd/usr/local/share/azuracast/web/static/vite_dist')
+def digest(data):return hashlib.sha256(data).hexdigest()
+def secure(path, directory=False):
+ s=path.lstat()
+ if (not stat.S_ISDIR(s.st_mode) if directory else not stat.S_ISREG(s.st_mode)) or s.st_uid!=0 or s.st_mode&0o022 or (not directory and s.st_nlink!=1):
+  raise RuntimeError('Unsafe protected asset path')
+ return s
+
+def main():
+ assert os.geteuid()==0 and os.uname().nodename=='gatekeeper.skydancerfamily.net'
+ assert subprocess.check_output(['/sbin/sysctl','-n','security.jail.jailed'],text=True).strip()=='0'
+ work=Path(tempfile.mkdtemp(prefix='radio-readiness-fix.',dir='/root'))
+ state={'status':'running','stage':'preflight','work':str(work),'audio_services_restarted':False}
+ committed=False;old_manifest=None
+ def publish():
+  name='/repos/radio-readiness-'+work.name.split('.')[-1]+'.json'
+  subprocess.run(['/usr/sbin/jexec','build-bsd','/usr/bin/su','-m','anne','-c','umask 077; /bin/cat > '+name],input=(json.dumps(state,indent=2)+'\n').encode(),check=True)
+ try:
+  publish()
+  once=os.open('/root/radio-service-readiness-fix.once',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+  with os.fdopen(once,'w') as f:f.write(str(work)+'\n')
+  data=SOURCE.read_bytes();assert digest(data)==BUNDLE_SHA
+  (work/'reviewed-inputs.tar').write_bytes(data)
+  with tarfile.open(fileobj=io.BytesIO(data),mode='r:') as t:
+   members=t.getmembers();assert {m.name for m in members}=={'assets.tar.gz','old-ledger.json','receipt.json'} and len(members)==3
+   assert all(m.isfile() and m.size<8_000_000 for m in members)
+   items={m.name:t.extractfile(m).read() for m in members}
+  receipt=json.loads(items['receipt.json']);old=json.loads(items['old-ledger.json']);new=receipt['asset_files']
+  assert digest(items['assets.tar.gz'])==receipt['assets_sha256']
+  for p in [ROOT,*ROOT.parents]:secure(p,True)
+  for name,sha in old.items():
+   p=ROOT/name;secure(p)
+   for parent in p.parents:
+    secure(parent,True)
+    if parent==ROOT:break
+   assert digest(p.read_bytes())==sha,'Installed asset differs from qualified baseline'
+  old_manifest=(ROOT/'.vite/manifest.json').read_bytes();(work/'manifest.before.json').write_bytes(old_manifest)
+  with tarfile.open(fileobj=io.BytesIO(items['assets.tar.gz']),mode='r:gz') as t:
+   members=t.getmembers();assert len(members)==len(new) and {m.name for m in members}==set(new)
+   pending={}
+   for m in members:
+    assert m.isfile() and not m.name.startswith('/') and '..' not in Path(m.name).parts
+    body=t.extractfile(m).read();assert digest(body)==new[m.name];pending[m.name]=body
+  for name in set(old)&set(new):assert old[name]==new[name] or name=='.vite/manifest.json'
+  state['stage']='install-assets';publish()
+  for name,body in pending.items():
+   if name=='.vite/manifest.json':continue
+   p=ROOT/name
+   assert not p.is_symlink()
+   if p.exists():secure(p);assert digest(p.read_bytes())==new[name];continue
+   parent=p.parent
+   if not parent.exists():parent.mkdir(mode=0o755)
+   secure(parent,True)
+   fd,tmp=tempfile.mkstemp(prefix='.readiness-',dir=parent)
+   with os.fdopen(fd,'wb') as f:f.write(body);f.flush();os.fsync(f.fileno())
+   os.chmod(tmp,0o444);os.replace(tmp,p)
+  for name,sha in new.items():
+   if name!='.vite/manifest.json':assert digest((ROOT/name).read_bytes())==sha
+  fd,tmp=tempfile.mkstemp(prefix='manifest-',dir=ROOT/'.vite')
+  with os.fdopen(fd,'wb') as f:f.write(pending['.vite/manifest.json']);f.flush();os.fsync(f.fileno())
+  os.chmod(tmp,0o444);os.replace(tmp,ROOT/'.vite/manifest.json');committed=True
+  for name,sha in new.items():assert digest((ROOT/name).read_bytes())==sha
+  state.update(status='passed',stage='complete',verified_assets=len(new),old_assets_retained=True,manifest_sha256=new['.vite/manifest.json'],action='Reload the services page to load the corrected frontend.')
+ except Exception as e:
+  if committed and old_manifest is not None:
+   fd,tmp=tempfile.mkstemp(prefix='manifest-rollback-',dir=ROOT/'.vite')
+   with os.fdopen(fd,'wb') as f:f.write(old_manifest);f.flush();os.fsync(f.fileno())
+   os.chmod(tmp,0o444);os.replace(tmp,ROOT/'.vite/manifest.json')
+   state['manifest_restored']=True
+  state.update(status='failed',error_class=type(e).__name__)
+  (work/'private-error.txt').write_text(repr(e)+'\n')
+ finally:publish()
+ print(json.dumps(state,indent=2))
+ if state['status']!='passed':raise SystemExit(1)
+if __name__=='__main__':main()
+
