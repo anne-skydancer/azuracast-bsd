@@ -1,0 +1,62 @@
+{
+  "root": "/home/anne/.cache/azuracast-qualification/application/milestone11/engine-input-qualification.w_fg0m6v",
+  "results": [
+    {
+      "case": "dense native input flattens and strict-normalizes",
+      "passed": true,
+      "record": {
+        "original_sha256": "5c42ac3575c9419c6ee1347b08b7436d69cb608171cabcc5eb68aa0d87f2e5ba",
+        "dense_input_sha256": "919f446ac3ce937f3bfeb6f1916c8c450ee927f0eb7181077a851fd2ca91729a",
+        "sparse_inputs": [],
+        "payloads_rebuilt": false,
+        "manifests_rewritten": false
+      }
+    },
+    {
+      "case": "sparse native input flattens and strict-normalizes",
+      "passed": true,
+      "record": {
+        "original_sha256": "97dadb6ffe33d8bf998f2cf7724ba7a88b82de6117a1f8ace417127f94936a1e",
+        "dense_input_sha256": "d25fe435ee1cdfda0118d18a51df449c6925e218313a5f18dca8c9ae78c5cc14",
+        "sparse_inputs": [
+          {
+            "path": "/usr/local/bin/azuracast-engine",
+            "logical_size": 25165850,
+            "extent_count": 2,
+            "extent_map_sha256": "4799ba63ab12cd04de5585307eaed231cb9ace04aaf298be70d3b84f682ed93a"
+          }
+        ],
+        "payloads_rebuilt": false,
+        "manifests_rewritten": false
+      }
+    },
+    {
+      "case": "nonzero trailing tar data rejected",
+      "passed": true
+    },
+    {
+      "case": "overlap sparse map rejected",
+      "passed": true
+    },
+    {
+      "case": "out-of-bounds sparse map rejected",
+      "passed": true
+    },
+    {
+      "case": "device entry rejected",
+      "passed": true
+    },
+    {
+      "case": "link entry rejected",
+      "passed": true
+    },
+    {
+      "case": "reconstructed logical payload mismatch rejected",
+      "passed": true
+    }
+  ],
+  "actual_payloads_rebuilt": false,
+  "installed": false,
+  "strict_output_validator_unchanged": true,
+  "engine_input_helper_sha256": "97e313b609c481dcaf4e43946b9ec18a4a436f2c807890972f71e73ff869dec3"
+}

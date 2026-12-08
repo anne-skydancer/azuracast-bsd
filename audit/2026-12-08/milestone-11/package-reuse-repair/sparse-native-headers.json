@@ -1,0 +1,95 @@
+{
+  "root": "/home/anne/.cache/azuracast-qualification/application/milestone11/native-engine-header-fixture.e0oly1zt",
+  "sparse_fixture": true,
+  "command": [
+    "/usr/local/sbin/pkg",
+    "create",
+    "-n",
+    "-m",
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/native-engine-header-fixture.e0oly1zt/metadata",
+    "-p",
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/native-engine-header-fixture.e0oly1zt/metadata/plist",
+    "-r",
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/native-engine-header-fixture.e0oly1zt/stage",
+    "-o",
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/native-engine-header-fixture.e0oly1zt/output",
+    "-t",
+    "1796748429",
+    "-T",
+    "2"
+  ],
+  "members": [
+    {
+      "name": "+COMPACT_MANIFEST",
+      "type": "0",
+      "devmajor": 0,
+      "devminor": 0,
+      "sparse": null,
+      "pax_headers": {},
+      "uid": 0,
+      "gid": 0,
+      "uname": "root",
+      "gname": "wheel",
+      "mode": "0o644",
+      "size": 936
+    },
+    {
+      "name": "+MANIFEST",
+      "type": "0",
+      "devmajor": 0,
+      "devminor": 0,
+      "sparse": null,
+      "pax_headers": {},
+      "uid": 0,
+      "gid": 0,
+      "uname": "root",
+      "gname": "wheel",
+      "mode": "0o644",
+      "size": 1396
+    },
+    {
+      "name": "/usr/local/bin/azuracast-engine",
+      "type": "0",
+      "devmajor": 0,
+      "devminor": 0,
+      "sparse": [
+        [
+          0,
+          131072
+        ],
+        [
+          25165824,
+          26
+        ]
+      ],
+      "pax_headers": {
+        "GNU.sparse.major": "1",
+        "GNU.sparse.minor": "0",
+        "GNU.sparse.name": "/usr/local/bin/azuracast-engine",
+        "GNU.sparse.realsize": "25165850"
+      },
+      "uid": 65534,
+      "gid": 65534,
+      "uname": "root",
+      "gname": "wheel",
+      "mode": "0o555",
+      "size": 25165850
+    },
+    {
+      "name": "/usr/local/share/licenses/azuracast-engine/LICENSE.md",
+      "type": "0",
+      "devmajor": 0,
+      "devminor": 0,
+      "sparse": null,
+      "pax_headers": {},
+      "uid": 65534,
+      "gid": 65534,
+      "uname": "root",
+      "gname": "wheel",
+      "mode": "0o444",
+      "size": 28
+    }
+  ],
+  "actual_payloads_rebuilt": false,
+  "installed": false
+}

@@ -1,0 +1,89 @@
+{
+  "nonce": "hVB5nlWr",
+  "scope": "Read-only bounded construction failure diagnostics; no retry or state change",
+  "logs": [
+    {
+      "path": "/root/radio-public-proxy.hVB5nlWr/launcher.log",
+      "present": true,
+      "bytes": 1706,
+      "tail_sha256": "aa52fa1ef65dff0fa748b8218cad74e9b07418c7171fc7968a3657e142b57695",
+      "diagnostics": [
+        "Traceback (most recent call last):",
+        "  File \"/root/radio-package-3u77ac37/input/build-native.py\", line 58, in <module>",
+        "  File \"/root/radio-package-3u77ac37/input/package_archive.py\", line 263, in normalize_package",
+        "  File \"/root/radio-package-3u77ac37/input/package_archive.py\", line 189, in inspect_tar",
+        "  File \"/root/radio-package-3u77ac37/input/package_archive.py\", line 149, in _checked_member",
+        "ValueError: Unexpected device or sparse archive metadata"
+      ]
+    },
+    {
+      "path": "/root/radio-public-proxy.hVB5nlWr/failure.PRIVATE.log",
+      "present": true,
+      "bytes": 177,
+      "tail_sha256": "187239a5caea97ec2afff5d275a4ddededf9190cb2491dcd5e8e06a4e6d58573",
+      "diagnostics": [
+        "CalledProcessError(1, ['/usr/sbin/jexec', 'build-bsd', '/usr/local/bin/python3.12', '-I', '/root/radio-package-3u77ac37/input/build-native.py', '/root/radio-package-3u77ac37'])"
+      ]
+    },
+    {
+      "path": "/jails/build-bsd/root/radio-package-3u77ac37/application/pkg-create.log",
+      "present": true,
+      "bytes": 0,
+      "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "diagnostics": []
+    }
+  ],
+  "constructed_archives": [
+    {
+      "path": "/jails/build-bsd/root/radio-package-3u77ac37/output/azuracast-bsd-0.11.0.1796748429.g4cd2747ed2b0.pkg",
+      "present": true,
+      "bytes": 20628279,
+      "sha256": "6e67d459c3805d9f4d49d07e18321b501da213db985a55ff3a3b68495bf75711",
+      "uid": 0,
+      "gid": 0,
+      "metadata": {
+        "name": "azuracast-bsd",
+        "version": "0.11.0.1796748429.g4cd2747ed2b0",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "licenses": [
+          "AGPLv3+"
+        ],
+        "shlibs_required": null
+      },
+      "scripts_field_present": true,
+      "script_names": [
+        "post-install",
+        "pre-deinstall",
+        "pre-install"
+      ]
+    },
+    {
+      "path": "/jails/build-bsd/root/radio-package-3u77ac37/output/azuracast-engine-0.1.0.1796748429.g4cd2747ed2b0.pkg",
+      "present": true,
+      "bytes": 3166531,
+      "sha256": "4311bfe60e8dd0a00d7ec9e351faebec8786fe6f1b6cb208e76293949f3f4215",
+      "uid": 0,
+      "gid": 0,
+      "metadata": {
+        "name": "azuracast-engine",
+        "version": "0.1.0.1796748429.g4cd2747ed2b0",
+        "abi": "FreeBSD:15:amd64",
+        "arch": "freebsd:15:x86:64",
+        "prefix": "/usr/local",
+        "licenses": [
+          "AGPLv3+"
+        ],
+        "shlibs_required": [
+          "libc.so.7",
+          "libgcc_s.so.1",
+          "libm.so.5",
+          "libthr.so.3"
+        ]
+      },
+      "scripts_field_present": false,
+      "script_names": []
+    }
+  ]
+}

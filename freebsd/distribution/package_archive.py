@@ -74,6 +74,9 @@ def hook_bindings(scripts):
 
 
 def validate_hooks(actual, expected):
+    # Native pkg omits an empty scripts mapping; no required hooks are waived.
+    if actual is None and expected == {}:
+        actual = {}
     # Exact canonical wire equality AND a separate single-decoded semantic comparison.
     valid = isinstance(actual, dict) and set(actual) == set(expected)
     diagnostics = {}

@@ -1,0 +1,16 @@
+{
+  "actual_root_stderr_confirmed": false,
+  "candidate_defect": "Native pkg omits scripts when empty; validator rejects missing versus empty mapping",
+  "real_native_reference_reproduced": true,
+  "fixed_native_reference_passed": true,
+  "empty_mapping_passed": true,
+  "required_real_hooks_passed": true,
+  "missing_required_hooks_rejected": true,
+  "unexpected_hooks_rejected": true,
+  "invalid_type_rejected": true,
+  "original_helper_sha256": "2aa770e90e4f2878ab90c2c56edc20a9a2f37b4045ddaa1cb6826f1ae6bef3c6",
+  "fixed_helper": "/home/anne/.cache/azuracast-qualification/application/milestone11/package-hook-diagnosis-hVB5nlWr/package_archive.py",
+  "fixed_helper_sha256": "33bc339506bce747b853369b5c393299c7e91a723386d2f2f6497acfe40407f0",
+  "checkout_changed": false,
+  "packages_rebuilt": false
+}

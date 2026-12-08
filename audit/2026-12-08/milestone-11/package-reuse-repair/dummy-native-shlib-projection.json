@@ -1,0 +1,11 @@
+{
+  "declared": [
+    "libc.so.7",
+    "libgcc_s.so.1",
+    "libm.so.5",
+    "libsys.so.7",
+    "libthr.so.3"
+  ],
+  "raw_manifest": null,
+  "native_reader": null
+}

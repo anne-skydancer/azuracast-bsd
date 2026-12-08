@@ -1,0 +1,80 @@
+{
+  "root": "/home/anne/.cache/azuracast-qualification/application/milestone11/native-engine-header-fixture.2k1q08j9",
+  "command": [
+    "/usr/local/sbin/pkg",
+    "create",
+    "-n",
+    "-m",
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/native-engine-header-fixture.2k1q08j9/metadata",
+    "-p",
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/native-engine-header-fixture.2k1q08j9/metadata/plist",
+    "-r",
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/native-engine-header-fixture.2k1q08j9/stage",
+    "-o",
+    "/home/anne/.cache/azuracast-qualification/application/milestone11/native-engine-header-fixture.2k1q08j9/output",
+    "-t",
+    "1796748429",
+    "-T",
+    "2"
+  ],
+  "members": [
+    {
+      "name": "+COMPACT_MANIFEST",
+      "type": "0",
+      "devmajor": 0,
+      "devminor": 0,
+      "sparse": null,
+      "pax_headers": {},
+      "uid": 0,
+      "gid": 0,
+      "uname": "root",
+      "gname": "wheel",
+      "mode": "0o644",
+      "size": 930
+    },
+    {
+      "name": "+MANIFEST",
+      "type": "0",
+      "devmajor": 0,
+      "devminor": 0,
+      "sparse": null,
+      "pax_headers": {},
+      "uid": 0,
+      "gid": 0,
+      "uname": "root",
+      "gname": "wheel",
+      "mode": "0o644",
+      "size": 1390
+    },
+    {
+      "name": "/usr/local/bin/azuracast-engine",
+      "type": "0",
+      "devmajor": 0,
+      "devminor": 0,
+      "sparse": null,
+      "pax_headers": {},
+      "uid": 65534,
+      "gid": 65534,
+      "uname": "root",
+      "gname": "wheel",
+      "mode": "0o555",
+      "size": 20
+    },
+    {
+      "name": "/usr/local/share/licenses/azuracast-engine/LICENSE.md",
+      "type": "0",
+      "devmajor": 0,
+      "devminor": 0,
+      "sparse": null,
+      "pax_headers": {},
+      "uid": 65534,
+      "gid": 65534,
+      "uname": "root",
+      "gname": "wheel",
+      "mode": "0o444",
+      "size": 28
+    }
+  ],
+  "actual_payloads_rebuilt": false,
+  "installed": false
+}
