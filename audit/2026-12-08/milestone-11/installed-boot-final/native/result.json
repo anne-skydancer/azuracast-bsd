@@ -1,0 +1,43 @@
+{
+  "mode": "remaining-initialized-checks-only",
+  "revision": "13780520028ffc63ddad367ffa3b62177ffa2782",
+  "root_evidence": "/root/m11-installed-boot-launch.2HFVxLIt",
+  "phases": {
+    "prove-existing": {
+      "exit": 0,
+      "seconds": 10.969863817997975
+    },
+    "jail-shutdown": {
+      "exit": 0,
+      "seconds": 4.485869304015068
+    },
+    "jail-startup": {
+      "exit": 0,
+      "seconds": 1.4604414819914382
+    },
+    "after-boot": {
+      "exit": 0,
+      "seconds": 24.591203857999062
+    }
+  },
+  "status": "passed",
+  "preserved_successes": [
+    "installed111",
+    "bootstrap",
+    "SFTP",
+    "station-starts",
+    "scheduler",
+    "MP3-40s",
+    "HLS-40s"
+  ],
+  "not_replayed": [
+    "package installation",
+    "bootstrap",
+    "fixture setup",
+    "station starts",
+    "preboot40-second audio"
+  ],
+  "inputs": "/var/tmp/m11-final-inputs.aIucWqy9",
+  "evidence": "/var/tmp/m11-final-evidence.4Y6GgXAg",
+  "exit_status": 0
+}

@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "root_attempt": "/root/m11-installed-boot-launch.2HFVxLIt",
+  "qualification_revision": "13780520028ffc63ddad367ffa3b62177ffa2782",
+  "frozen_receipt_revision": "bf00a1e29b32990c61dea5e5883ae47ab8e72e9a",
+  "source_application_package": "dae587a367e56479aba2202de0fb7312b9dd08ab",
+  "installed_two_file_delta": "31616223bdb5602f47707e071496674cac176d2e",
+  "archive_sha256": "04babc9169a697fce05bd0548acca1902716d21de3d205fafc46dca45c8f96b2",
+  "jail_before": 24,
+  "jail_after": 60,
+  "no_installation": true,
+  "no_bootstrap_replay": true,
+  "no_fixture_recreation": true,
+  "no_station_start_replay": true,
+  "no_push": true
+}

@@ -1,0 +1,20 @@
+{
+  "uname": [
+    "FreeBSD",
+    "azuracast-test.skydancerfamily.net",
+    "15.1-RELEASE-p8",
+    "FreeBSD 15.1-RELEASE-p8 releng/15.1-n283714-3eb35a58c777 GENERIC",
+    "amd64"
+  ],
+  "environment": {
+    "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "HOME": "/var/db/azuracast",
+    "AZURACAST_DATA_DIR": "/var/db/azuracast",
+    "AZURACAST_ENV_FILE": "/var/db/azuracast/config/application.env",
+    "AZURACAST_HTTP_PORT": "8080",
+    "AZURACAST_HTTPS_PORT": "9443",
+    "LANG": "en_US"
+  },
+  "source": "COMMIT_LONG=dae587a367e56479aba2202de0fb7312b9dd08ab\nCOMMIT_DATE=\"2026-12-07T03:38:19Z\"\nBRANCH=milestone11/native-distribution\n",
+  "scope": "Normal installed paths; no LD_LIBRARY_PATH, LD_PRELOAD or ICU relocation adapter"
+}

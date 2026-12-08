@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "phase": "prove-existing",
+  "preserved_prior_passes": [
+    "installed111",
+    "bootstrap",
+    "SFTP",
+    "station-start",
+    "scheduler",
+    "MP3-40s",
+    "HLS-40s"
+  ],
+  "scope": "Source-defined storage configuration, original protected files/other tables and only remaining log-rotation/boot/postboot checks"
+}

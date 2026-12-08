@@ -1,0 +1,22 @@
+{
+  "files": {
+    "/var/db/azuracast/config/application.env": "80255c247183ec3831195e49e54fea3575a56e79e7cd67857eb0a33705885741",
+    "/var/db/azuracast/acme/ssl.crt": "b123452d79729ed67a7e6a11f9814d442d3d0e9d95034970b009115b44edfd99",
+    "/var/db/azuracast/acme/ssl.key": "e1f7cef4cc6eb8717047d120754285c95ed60bf3caa111fc06bad27282cfb527",
+    "/var/db/azuracast/acme/ssl_combined.pem": "08474523b8169c6e2f77303043afcc056a79da7864aa7952edb311616261c83d",
+    "/var/db/azuracast/storage/sftpgo/id_ecdsa": "0d5bdef4debf60372e2e7636932b17ad469b9ed04158a4381af5942a8e52d9b5",
+    "/var/db/azuracast/storage/sftpgo/id_ecdsa.pub": "da868a90e7c3684e83fbff2c45c926d83922924774bdc578f75f461fc3e7cd85",
+    "/var/db/azuracast/storage/sftpgo/id_ed25519": "ab8f4905671ff36d0486a3f62544f330eb83bcc74dc12f448fb8c99dd4c2f591",
+    "/var/db/azuracast/storage/sftpgo/id_ed25519.pub": "7015c276685a9cb9f170a21372f95c3f552aa1ccfe85369093c3fdb6cac00868",
+    "/var/db/azuracast/storage/sftpgo/id_rsa": "500e25ef9a1f3eae4f9b1c605a3131adf5a9bf09c016cb40bf05c562185d4c27",
+    "/var/db/azuracast/storage/sftpgo/id_rsa.pub": "501680913130b617944d011a855a519f9d012e8f0b3e3384cca350fd8b15141d"
+  },
+  "rows": {
+    "users": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "sftp_user": "35cf833e1a18e4d2350074b0621312bee83521c025a10feb799de0297e4e521b",
+    "storage_location": "4e8b3647419ad89b94234a7a473aa62e5dccb39ee3d788d1fbee68a135e7dd7a",
+    "station_media": "1117dfd2496f02a222f049257553361b94af9ab06421509b9f0b43d0f1c57491",
+    "station_playlists": "07d094c079448340bb8132b3e61307bb79c51b8b43f449f0f2531d5b5f52688e",
+    "station_playlist_media": "9df86bc975f08982f6258fbc638dc5c19e576a4f6275e2bd9e37cb0c5bc6528a"
+  }
+}

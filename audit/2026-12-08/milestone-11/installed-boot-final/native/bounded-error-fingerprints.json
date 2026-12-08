@@ -1,0 +1,68 @@
+[
+  {
+    "label": "existing-configuration-contract",
+    "sha256": "f5fe8b9a7c9a2d85fc0c4caa9b585ebe592d96ebfe07553d9567c82cf396044e",
+    "bytes": 5458,
+    "recognized_errors": []
+  },
+  {
+    "label": "after-jail-start-b-mp3",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "recognized_errors": []
+  },
+  {
+    "label": "after-jail-cycle-readiness",
+    "sha256": "e7977c58442ad9af3f11978d6e60b9fd006c51c98c8fdb7ede4bf2d75d5f9980",
+    "bytes": 9917,
+    "recognized_errors": []
+  },
+  {
+    "label": "before-jail-cycle-readiness",
+    "sha256": "d6b44d9c05fbb93496045d6e410cacaf772d4c4a5127122634856e2517fac08c",
+    "bytes": 9795,
+    "recognized_errors": []
+  },
+  {
+    "label": "after-jail-start-a-hls",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "recognized_errors": []
+  },
+  {
+    "label": "forced-owned-log-rotation",
+    "sha256": "088e35fd36bc6403ed643611646f139773d5ae81f395e842de03f386b82ce3c0",
+    "bytes": 375,
+    "recognized_errors": []
+  },
+  {
+    "label": "after-jail-contract",
+    "sha256": "f5fe8b9a7c9a2d85fc0c4caa9b585ebe592d96ebfe07553d9567c82cf396044e",
+    "bytes": 5458,
+    "recognized_errors": []
+  },
+  {
+    "label": "before-jail-contract",
+    "sha256": "f5fe8b9a7c9a2d85fc0c4caa9b585ebe592d96ebfe07553d9567c82cf396044e",
+    "bytes": 5458,
+    "recognized_errors": []
+  },
+  {
+    "label": "after-jail-start-a-mp3",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "recognized_errors": []
+  },
+  {
+    "label": "after-jail-start-b-hls",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "recognized_errors": []
+  },
+  {
+    "label": "installed-log-rotation",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "recognized_errors": []
+  }
+]

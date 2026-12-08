@@ -1,0 +1,10 @@
+{
+  "a": {
+    "attempts": 1,
+    "media_segment_readable": true
+  },
+  "b": {
+    "attempts": 1,
+    "media_segment_readable": true
+  }
+}

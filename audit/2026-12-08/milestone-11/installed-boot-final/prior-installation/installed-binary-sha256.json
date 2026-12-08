@@ -1,0 +1,13 @@
+{
+  "/usr/local/bin/php": "adcb4bc22650275db7d1dc4e0064e7eaa2c060b835ac5c03bce534b964eaeb5e",
+  "/usr/local/bin/postgres": "15b1d961819876b67f9a86522d680ee426802c594a2a65d2829245885cbeefdb",
+  "/usr/local/bin/valkey-server": "74071e0ac7c8eebe62e7b27af442038daf69e044083cc9ddc242d37cf64bc442",
+  "/usr/local/sbin/nginx": "6e23d91ae4e431f4bf2a9269beecbe083867b086be54ce803258fa32be127705",
+  "/usr/local/sbin/php-fpm": "3677c0311cc8719af01d5db13b7d0af975ad305bd5e6aa0b6d4a9b2e53273d94",
+  "/usr/local/bin/ffmpeg": "f393c1818509af2ca0af1d6a43e2e7b166b6b0730129dba09cd5db0253287e11",
+  "/usr/local/bin/icecast": "b1185ab173f840fa2da6da7e8f9505ed3b9b33c582646ecbfa5bb0b9fc0934f6",
+  "/usr/local/bin/azuracast-engine": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+  "/usr/local/bin/sftpgo": "b5b3e4fa416cf95353876b771af22fcf2cb8cb1a8a9cf0bd7f725284e0266054",
+  "/usr/local/bin/centrifugo": "a1890ea1edfd82b04ff1cb749a670506f89e0056b8ccce608b5e478a3c5309cc",
+  "/usr/local/libexec/azuracast/daemon-launch": "3fd542b53b44ac04ebc734d6b7c38139550edaca9ba5ded2400d931ba90824ac"
+}

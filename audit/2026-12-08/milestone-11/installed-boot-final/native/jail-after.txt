@@ -1,0 +1,1 @@
+jid=60 name=azuracast-test path=/jails/azuracast-test
