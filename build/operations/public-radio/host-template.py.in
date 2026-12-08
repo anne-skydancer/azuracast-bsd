@@ -29,12 +29,12 @@ def replace_config(source,destination):
  value=destination.stat();temporary=destination.with_name(destination.name+'.radio-new')
  with temporary.open('xb') as f:f.write(source.read_bytes())
  os.chown(temporary,value.st_uid,value.st_gid);temporary.chmod(stat.S_IMODE(value.st_mode));os.replace(temporary,destination)
-def request_https(host,path,peer=None,trust=None,maximum=1048576):
+def request_https(host,path,peer=None,trust=None,maximum=1048576,port=443):
  context=ssl.create_default_context(cafile=str(trust) if trust else None)
  if trust:context.verify_flags|=ssl.VERIFY_X509_PARTIAL_CHAIN
- connection=http.client.HTTPSConnection(host,443,timeout=15,context=context)
+ connection=http.client.HTTPSConnection(host,port,timeout=15,context=context)
  if peer:
-  raw=socket.create_connection((peer,443),timeout=10)
+  raw=socket.create_connection((peer,port),timeout=10)
   connection.sock=context.wrap_socket(raw,server_hostname=host)
  connection.request('GET',path,headers={'Host':host,'User-Agent':'AzuraCast-public-route-verification'})
  response=connection.getresponse();data=response.read(maximum);headers={k.lower():v for k,v in response.getheaders()};code=response.status;connection.close()
@@ -83,6 +83,29 @@ def preservation_comparison(before,after):
   result['matched']=not old-new and unchanged
  except (KeyError,TypeError,ValueError):result['invalid_snapshot']=True
  return result
+
+
+def wait_origin_api(host,path,peer,trust,timeout=20,requester=None):
+ requester=requester or request_https
+ deadline=time.monotonic()+timeout;observations=[];consecutive=0
+ while True:
+  value=None
+  try:
+   code,headers,body=requester(host,path,peer,trust)
+   observation={'http':code,'bytes':len(body),'sha256':hashlib.sha256(body).hexdigest()}
+   try:
+    value=json.loads(body)
+    valid=code==200 and isinstance(value,dict) and isinstance(value.get('station'),dict) and value['station'].get('id')==1
+    observation['station_matches']=valid
+   except (ValueError,UnicodeError):
+    valid=False;observation['json_valid']=False
+  except (OSError,http.client.HTTPException) as error:
+   valid=False;observation={'connection_error':type(error).__name__}
+  observations.append(observation);observations=observations[-20:]
+  consecutive=consecutive+1 if valid else 0
+  if consecutive>=2:return value,observations
+  if time.monotonic()>=deadline:return None,observations
+  time.sleep(.1)
 
 
 def main():
@@ -290,9 +313,10 @@ def main():
   replace_config(payload/'nginx.candidate.conf',conf/'nginx.conf')
   run('reload-public-nginx',['/usr/sbin/jexec','proxy-out','/usr/sbin/service','nginx','reload'])
   state['phase']='verify-origins';checks={}
-  code,headers,body=request_https('radioskydancer.skydancerfamily.net','/api/nowplaying/radio_skydancer','172.31.253.10',payload/'proxy-origin-leaf.pem')
-  value=json.loads(body)
-  if code!=200 or value.get('station',{}).get('id')!=1:raise RuntimeError('Dashboard origin route did not return this station')
+  value,observations=wait_origin_api('radioskydancer.skydancerfamily.net','/api/nowplaying/radio_skydancer','172.31.253.10',payload/'proxy-origin-leaf.pem')
+  state['origin_readiness']=observations;publish(work,state,'origin-readiness')
+  if value is None:raise RuntimeError('Dashboard origin route did not become ready after nginx reload')
+  code=200
   canonical_deadline=time.monotonic()+45
   while value.get('station',{}).get('listen_url')!='https://radio.skydancerfamily.net/radio.mp3' or not value.get('station',{}).get('public_player_url','').startswith('https://radioskydancer.skydancerfamily.net/'):
    if time.monotonic()>canonical_deadline:raise RuntimeError('Canonical public URLs not yet published')

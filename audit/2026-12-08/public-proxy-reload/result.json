@@ -1,0 +1,95 @@
+{
+  "work": "/home/anne/.cache/azuracast-qualification/application/milestone11/public-proxy-complete.its2tks_",
+  "uid": 1001,
+  "scope": "Owned unprivileged native nginx and generated fixture TLS; ACTUAL restored application and live media; no production mutation or substituted application callbacks",
+  "audio": {
+    "mp3": {
+      "exit": 0,
+      "pcm_bytes": 128000,
+      "audio_seconds": 8.0,
+      "peak": 21944,
+      "sha256": "adb1604546eb6096528a9fac00423072e759a993fa2acbfaabfd8ce265b283d7",
+      "stderr": ""
+    },
+    "hls": {
+      "exit": 0,
+      "pcm_bytes": 128000,
+      "audio_seconds": 8.0,
+      "peak": 22531,
+      "sha256": "d44b31591d943d827535d68d19810f3ed32d0a6c270557bbd191b9a3590d7561",
+      "stderr": ""
+    }
+  },
+  "http_checks": {
+    "radio.skydancerfamily.net/": 302,
+    "radio.skydancerfamily.net/public/radio_skydancer": 200,
+    "radio.skydancerfamily.net/admin.html": 404,
+    "radio.skydancerfamily.net/status-json.xsl": 404,
+    "radio.skydancerfamily.net/listen/radio_skydancer/admin/": 404,
+    "radio.skydancerfamily.net/radio/8000/admin/": 404,
+    "radioskydancer.skydancerfamily.net/admin.html": 404,
+    "radioskydancer.skydancerfamily.net/status-json.xsl": 404,
+    "radioskydancer.skydancerfamily.net/listen/radio_skydancer/admin/": 404,
+    "radioskydancer.skydancerfamily.net/radio/8000/admin/": 404,
+    "radio.skydancerfamily.net/admin/": 404
+  },
+  "production_package_qualification": false,
+  "original_failure_reproduced": {
+    "http": 404,
+    "json_decode_error": true
+  },
+  "reload_readiness": [
+    {
+      "http": 404,
+      "bytes": 23,
+      "sha256": "4bb40495bbd9476a2f14b034b9f62d126b37f3350279c53bab5be0d55f03f721",
+      "json_valid": false
+    },
+    {
+      "http": 404,
+      "bytes": 23,
+      "sha256": "4bb40495bbd9476a2f14b034b9f62d126b37f3350279c53bab5be0d55f03f721",
+      "json_valid": false
+    },
+    {
+      "http": 404,
+      "bytes": 23,
+      "sha256": "4bb40495bbd9476a2f14b034b9f62d126b37f3350279c53bab5be0d55f03f721",
+      "json_valid": false
+    },
+    {
+      "http": 404,
+      "bytes": 23,
+      "sha256": "4bb40495bbd9476a2f14b034b9f62d126b37f3350279c53bab5be0d55f03f721",
+      "json_valid": false
+    },
+    {
+      "http": 404,
+      "bytes": 23,
+      "sha256": "4bb40495bbd9476a2f14b034b9f62d126b37f3350279c53bab5be0d55f03f721",
+      "json_valid": false
+    },
+    {
+      "http": 404,
+      "bytes": 23,
+      "sha256": "4bb40495bbd9476a2f14b034b9f62d126b37f3350279c53bab5be0d55f03f721",
+      "json_valid": false
+    },
+    {
+      "http": 200,
+      "bytes": 8952,
+      "sha256": "e53a2633a12b8edbc0e46685f517a7c1fcb14b921588d1af2366f1000f815f49",
+      "station_matches": true
+    },
+    {
+      "http": 200,
+      "bytes": 8952,
+      "sha256": "e53a2633a12b8edbc0e46685f517a7c1fcb14b921588d1af2366f1000f815f49",
+      "station_matches": true
+    }
+  ],
+  "station_id": 1,
+  "observed_history_id": 115,
+  "passed": true,
+  "fixture_stopped": true
+}
