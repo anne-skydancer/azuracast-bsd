@@ -99,6 +99,7 @@ try {
     if ($action === 'version') {
         $result = ['utility' => 'azuractl', 'lifecycle' => 'native', 'interface_version' => 1];
     } elseif (in_array($action,['certificate-import','certificate-rollback'],true)) {
+        $certificateStage = 'certificate-environment';
         $environment->assertEnvironmentFileReady();
         // Static certificate helpers must share this command's selected environment.
         \App\Environment::setInstance($environment);
@@ -106,6 +107,7 @@ try {
         new \App\Service\Native\ProcessIdentity();
         $hostname=gethostname();
         if (!$hostname) throw new RuntimeException('Cannot determine the native server hostname.');
+        $certificateStage = 'certificate-configuration';
         $configuration=\App\Bootstrap\Configuration::merge($environment,$environment->toArray(),[]);
         $port=$configuration['AZURACAST_HTTPS_PORT'];
         $activate=static function(string $expected)use($runtime,$hostname,$port):void {
@@ -120,7 +122,9 @@ try {
             }while(hrtime(true)<$deadline);
             throw new RuntimeException('Nginx did not present the expected certificate; import will be rolled back.');
         };
+        $certificateStage = 'certificate-store';
         $store=new \App\Service\Native\CertificateImport(\App\Service\Acme::getAcmeDirectory(),$hostname);
+        $certificateStage = $action;
         if($action==='certificate-import') {
             if($certificatePath===null || $privateKeyPath===null)throw new RuntimeException('Both certificate and private-key paths are required.');
             $result=$store->import(\App\Service\Native\CertificateImport::readInput($certificatePath),\App\Service\Native\CertificateImport::readInput($privateKeyPath,true),$activate);
@@ -294,6 +298,10 @@ try {
         }
     }
 } catch (Throwable $error) {
+    if (isset($action, $json) && $json && in_array($action, ['certificate-import', 'certificate-rollback'], true)) {
+        echo json_encode(['status' => 'failed', 'stage' => $certificateStage ?? 'certificate-arguments',
+            'error_class' => $error::class], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES) . PHP_EOL;
+    }
     $safeSource = str_starts_with($error->getFile(), $root . '/backend/src/Service/Native/')
         || $error->getFile() === __FILE__
         || ($error->getFile() === $root . '/backend/src/Environment.php' && in_array($error->getMessage(), [
