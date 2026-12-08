@@ -100,6 +100,8 @@ try {
         $result = ['utility' => 'azuractl', 'lifecycle' => 'native', 'interface_version' => 1];
     } elseif (in_array($action,['certificate-import','certificate-rollback'],true)) {
         $environment->assertEnvironmentFileReady();
+        // Static certificate helpers must share this command's selected environment.
+        \App\Environment::setInstance($environment);
         if (!$lifecycle->isNative() || $stationId!==null || $names!==[] || $role!=='all') throw new RuntimeException('Certificate control requires the unprivileged native application identity, without service/station selectors.');
         new \App\Service\Native\ProcessIdentity();
         $hostname=gethostname();

@@ -1,0 +1,9 @@
+{
+    "configuration_merge_passed": true,
+    "certificate_class_loads": true,
+    "uninitialized_failure": true,
+    "error_class": "TypeError",
+    "error": "App\\Environment::getInstance(): Return value must be of type App\\Environment, null returned",
+    "source": "AvailableStaticallyTrait.php",
+    "initialized_directory_correct": true
+}
