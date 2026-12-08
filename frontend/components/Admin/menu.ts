@@ -152,14 +152,6 @@ export function useAdminMenu() {
             icon: () => IconIcWidgets,
             items: [
                 {
-                    key: "stereo_tool",
-                    label: $gettext("Stereo Tool"),
-                    url: {
-                        name: "admin:stereo_tool:index",
-                    },
-                    visible: () => userAllowed(GlobalPermissions.Settings),
-                },
-                {
                     key: "geolite",
                     label: $gettext("MaxMind GeoLite IP Database"),
                     url: {

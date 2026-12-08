@@ -109,10 +109,10 @@ pub struct Pipeline {
     /// per-track album-art URLs (completed with the media unique id in
     /// `publish_now_playing`), fetched by in-band-capable output targets.
     art_url_base: String,
-    /// Post-cutover audio post-processing (`nrj`/`stereo_tool`/none) -- see
+    /// Post-cutover audio post-processing (`nrj`/none) -- see
     /// `audio_processing.rs`. One instance for the whole pipeline lifetime
-    /// (never reset per-track), since both `NrjProcessor`'s AGC gain state
-    /// and `StereoToolProcessor`'s subprocess pipe need continuity across
+    /// (never reset per-track), since `NrjProcessor`'s AGC gain state
+    /// needs continuity across
     /// track boundaries, exactly like `StreamClock`. (Liquidsoap's
     /// `normalize` default `track_sensitive=true` would reset its gain per
     /// track -- see `NrjProcessor`'s doc for why that deviation is

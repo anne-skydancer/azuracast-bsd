@@ -16,7 +16,7 @@ app_group="${APP_GROUP:-azuracast}"
 pg_owner="${PG_OWNER:-postgres}"
 pg_group="${PG_GROUP:-postgres}"
 
-for path in www stations backups docs storage storage/uploads storage/stereo_tool \
+for path in www stations backups docs storage storage/uploads \
     storage/geoip storage/sftpgo storage/acme dbip centrifugo sftpgo/persist \
     sftpgo/backups sftpgo/env.d; do
     install -d -m 0750 -o "$app_owner" -g "$app_group" "$dest/var/azuracast/$path"

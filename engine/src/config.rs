@@ -30,8 +30,7 @@ pub struct EngineConfig {
     /// own "no-op if `!station->enable_streamers`" behavior).
     #[serde(default)]
     pub harbor: HarborConfig,
-    /// New post-cutover (replaces the old Liquidsoap-only `nrj`/`master_me`/
-    /// `stereo_tool` post-processing chain, which had no Rust equivalent).
+    /// Native audio post-processing.
     /// Absent entirely from a config file still parses fine (falls back to
     /// `AudioProcessingConfig::default()`, i.e. `method = None` -- no
     /// processing applied). See `audio_processing.rs`.
@@ -216,7 +215,7 @@ impl Default for HarborConfig {
 #[derive(Debug, Deserialize, Clone)]
 #[serde(default)]
 pub struct AudioProcessingConfig {
-    /// One of `"none"`, `"nrj"`, `"stereo_tool"`. Unrecognized values are
+    /// One of `"none"` or `"nrj"`. Unrecognized values are
     /// treated the same as `"none"` (logged, not a config error) -- see
     /// `audio_processing::Processor::from_config`.
     pub method: String,
@@ -238,19 +237,6 @@ pub struct AudioProcessingConfig {
     /// `normalize_tracks` is true.
     #[serde(default = "default_track_loudness_target_lufs")]
     pub track_loudness_target_lufs: f64,
-    /// Absolute path to the operator-installed `stereo_tool` CLI binary.
-    /// Only present (and only meaningful) when `method == "stereo_tool"`.
-    #[serde(default)]
-    pub stereo_tool_binary: Option<String>,
-    /// Absolute path to the station's uploaded Stereo Tool preset/config
-    /// file, passed to the binary's `-s` flag.
-    #[serde(default)]
-    pub stereo_tool_preset_path: Option<String>,
-    /// Omitted entirely (not empty-string) when the station has no license
-    /// key configured -- Stereo Tool runs in a functionality-limited demo
-    /// mode in that case, same as the historical Liquidsoap integration.
-    #[serde(default)]
-    pub stereo_tool_license_key: Option<String>,
 }
 
 fn default_track_loudness_target_lufs() -> f64 {
@@ -264,9 +250,6 @@ impl Default for AudioProcessingConfig {
             include_live: false,
             normalize_tracks: false,
             track_loudness_target_lufs: default_track_loudness_target_lufs(),
-            stereo_tool_binary: None,
-            stereo_tool_preset_path: None,
-            stereo_tool_license_key: None,
         }
     }
 }

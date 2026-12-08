@@ -32,7 +32,6 @@ return static function (RouteCollectorProxy $app) {
                         'stations:files:index' => '/files[/{fspath}]',
                         'stations:hls_streams:index' => '/hls_streams',
                         'stations:util:ls_config' => '/ls_config',
-                        'stations:stereo_tool_config' => '/stereo_tool_config',
                         'stations:logs' => '/logs',
                         'stations:playlists:index' => '/playlists',
                         'stations:podcasts:index' => '/podcasts',
@@ -68,7 +67,6 @@ return static function (RouteCollectorProxy $app) {
                     $routes = [
                         'admin:index:index' => '',
                         'admin:debug:index' => '/debug',
-                        'admin:install_stereo_tool:index' => '/install/stereo_tool',
                         'admin:install_geolite:index' => '/install/geolite',
                         'admin:auditlog:index' => '/auditlog',
                         'admin:api:index' => '/api-keys',

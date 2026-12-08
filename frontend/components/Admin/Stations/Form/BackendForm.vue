@@ -151,51 +151,6 @@
                     </template>
                 </div>
 
-                <template v-if="isStereoToolEnabled && isStereoToolInstalled">
-                    <form-markup id="stereo_tool_info">
-                        <template #label>
-                            {{ $gettext('Stereo Tool') }}
-                        </template>
-
-                        <p class="card-text">
-                            {{
-                                $gettext('Stereo Tool is an industry standard for software audio processing. For more information on how to configure it, please refer to the')
-                            }}
-                            <a
-                                href="https://www.thimeo.com/stereo-tool/"
-                                target="_blank"
-                            >
-                                {{ $gettext('Stereo Tool documentation.') }}
-                            </a>
-                        </p>
-                    </form-markup>
-
-                    <div class="row mb-3 g-3">
-                        <form-group-field
-                            id="edit_form_backend_stereo_tool_license_key"
-                            class="col-md-7"
-                            :field="r$.backend_config.stereo_tool_license_key"
-                            input-type="text"
-                            :label="$gettext('Stereo Tool License Key')"
-                            :description="$gettext('Provide a valid license key from Thimeo. Functionality is limited without a license key.')"
-                        />
-
-                        <form-markup
-                            id="edit_form_backend_stereo_tool_config"
-                            class="col-md-5"
-                        >
-                            <template #label>
-                                {{ $gettext('Upload Stereo Tool Configuration') }}
-                            </template>
-
-                            <p class="card-text">
-                                {{
-                                    $gettext('Upload a Stereo Tool configuration file from the "Broadcasting" submenu in the station profile.')
-                                }}
-                            </p>
-                        </form-markup>
-                    </div>
-                </template>
             </form-fieldset>
 
             <form-fieldset>
@@ -294,7 +249,6 @@ import FormFieldset from "~/components/Form/FormFieldset.vue";
 import FormGroupCheckbox from "~/components/Form/FormGroupCheckbox.vue";
 import FormGroupField from "~/components/Form/FormGroupField.vue";
 import FormGroupMultiCheck from "~/components/Form/FormGroupMultiCheck.vue";
-import FormMarkup from "~/components/Form/FormMarkup.vue";
 import {
     AudioProcessingMethods,
     BackendAdapters,
@@ -304,23 +258,12 @@ import { SimpleFormOptionInput } from "~/functions/objectToFormOptions.ts";
 import { useFormTabClass } from "~/functions/useFormTabClass.ts";
 import { useTranslate } from "~/vendor/gettext";
 
-const props = defineProps<{
-    isStereoToolInstalled: boolean;
-}>();
-
 const { r$, form } = storeToRefs(useAdminStationsForm());
 
 const tabClass = useFormTabClass(computed(() => r$.value.$groups.backendTab));
 
 const isBackendEnabled = computed(() => {
     return form.value?.backend_type !== BackendAdapters.None;
-});
-
-const isStereoToolEnabled = computed(() => {
-    return (
-        form.value?.backend_config?.audio_processing_method ===
-        (AudioProcessingMethods.StereoTool as string)
-    );
 });
 
 const isPostProcessingEnabled = computed(() => {
@@ -384,13 +327,6 @@ const audioProcessingOptions = computed<SimpleFormOptionInput>(() => {
             value: AudioProcessingMethods.Nrj,
         },
     ];
-
-    if (props.isStereoToolInstalled) {
-        audioProcessingOptions.push({
-            text: $gettext("Stereo Tool"),
-            value: AudioProcessingMethods.StereoTool,
-        });
-    }
 
     return audioProcessingOptions;
 });

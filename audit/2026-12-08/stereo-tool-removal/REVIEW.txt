@@ -1,0 +1,54 @@
+STEREO TOOL REMOVAL — 8 December 2026
+
+User authorization: remove the proprietary Stereo Tool integration from the
+native BSD fork. GeoLite was raised separately for licensing investigation.
+Scope: qualified source change only. No package activation, installed-service
+restart, operator data deletion, system package installation or Git push.
+
+Removed admin/station installation, binary/preset upload and deletion APIs;
+Vue pages, menu entries, route aliases, API schemas and form props; station
+licence/preset properties and configuration helpers; native storage-directory
+creation; Rust subprocess, binary/preset/key configuration and PCM marshalling;
+obsolete PO/JSON/PHP translation messages. Historic audits/changelog remain
+unchanged. engine/SPEC.md is labelled as a historical Liquidsoap reference.
+
+Old saved station methods resolve to bypass; obsolete key/preset values are
+discarded during StationBackendConfiguration hydration, including raw output.
+Old Rust configuration cannot start its supplied program. Operator-owned
+historical binaries/presets are not deleted by this source change.
+
+The native NRJ algorithm remains byte-identical (trimmed section SHA256):
+b96f69568927e495af2460fbc904efff404224c04443a79ec0f3e0d0b60bc498
+No replacement proprietary processor introduced. Existing AGPL-3.0-or-later
+project licence preserved; no relicensing performed.
+
+Validation on FreeBSD:
+- 138 Rust unit tests passed; 2 existing tests ignored; 0 failures.
+- Native engine build passed.
+- Obsolete-processor process test passed: real PCM continues and supplied
+  program is never executed.
+- Full process suite: 20 passed, 2 failed. The failures are feedback ordering
+  (four events versus three) and metadata while live input is stalled.
+- Both failures reproduced on a freshly rebuilt unchanged source baseline.
+  Its real legacy Stereo Tool deadline test passed, establishing that the
+  baseline comparison used the original integration, not the removed build.
+  These existing process failures remain outstanding; no full-suite pass claimed.
+- Actual PHP legacy hydration/serialization/form-props regression passed.
+- Modified PHP and shell syntax, generated OpenAPI YAML and translation JSON
+  parsing passed. Frontend TypeScript check and Vite production build passed.
+
+GEOLOCATION DISPOSITION — unchanged, decision separate:
+The existing updater skips GeoLite downloads unless an operator supplies a
+MaxMind key. Geolocation prefers GeoLite when available and otherwise DB-IP.
+No .mmdb database is tracked in the source checkout. Reader support and the
+database's licence are separate questions; retaining integration does not
+relicense or bundle MaxMind data under AGPL.
+
+Primary sources checked:
+https://www.maxmind.com/en/geolite/eula
+https://support.maxmind.com/knowledge-base/articles/sell-or-display-data-from-geolite-databases-and-web-services
+https://support.maxmind.com/knowledge-base/articles/commercial-license-for-geolite
+GeoLite has separate EULA/attribution/update terms. Bundling or redistributing
+its database requires a separate terms review; no blanket redistribution or
+GPL-compatibility conclusion is asserted here. No GeoLite code, keys, downloads
+or stored data changed. User preference question remains separate.

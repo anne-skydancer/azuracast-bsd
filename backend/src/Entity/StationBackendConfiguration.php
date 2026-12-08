@@ -16,6 +16,13 @@ use OpenApi\Attributes as OA;
 #[OA\Schema(schema: "StationBackendConfiguration", type: "object")]
 final class StationBackendConfiguration extends AbstractArrayEntity
 {
+    public function fromArray(array|AbstractArrayEntity $data): static
+    {
+        $data = $data instanceof AbstractArrayEntity ? ($data->toArray(true) ?? []) : $data;
+        unset($data['stereo_tool_license_key'], $data['stereo_tool_configuration_path']);
+        return parent::fromArray($data);
+    }
+
     #[OA\Property]
     public string $charset = 'UTF-8' {
         set (?string $value) => Types::string($value, 'UTF-8', true);
@@ -133,16 +140,6 @@ final class StationBackendConfiguration extends AbstractArrayEntity
     #[OA\Property]
     public bool $post_processing_include_live = false {
         set (bool|string|null $value) => Types::bool($value);
-    }
-
-    #[OA\Property]
-    public ?string $stereo_tool_license_key = null {
-        set => Types::stringOrNull($value, true);
-    }
-
-    #[OA\Property]
-    public ?string $stereo_tool_configuration_path = null {
-        set => Types::stringOrNull($value, true);
     }
 
     #[OA\Property]

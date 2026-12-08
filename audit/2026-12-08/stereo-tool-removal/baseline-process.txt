@@ -1,0 +1,24 @@
+test_stalled_external_processor_is_bypassed_and_reaped (test_process.ChildCleanupCase.test_stalled_external_processor_is_bypassed_and_reaped) ... ok
+test_feedback_order_and_dedup_are_preserved (test_process.PlaybackCase.test_feedback_order_and_dedup_are_preserved) ... FAIL
+test_metadata_is_serviced_while_live_input_is_stalled (test_process.PlaybackCase.test_metadata_is_serviced_while_live_input_is_stalled) ... FAIL
+
+======================================================================
+FAIL: test_feedback_order_and_dedup_are_preserved (test_process.PlaybackCase.test_feedback_order_and_dedup_are_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/anne/stereo-removal-baseline/engine/tests/test_process.py", line 250, in test_feedback_order_and_dedup_are_preserved
+    self.assertEqual(len(self.feedback_events), 3)
+AssertionError: 4 != 3
+
+======================================================================
+FAIL: test_metadata_is_serviced_while_live_input_is_stalled (test_process.PlaybackCase.test_metadata_is_serviced_while_live_input_is_stalled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/anne/stereo-removal-baseline/engine/tests/test_process.py", line 307, in test_metadata_is_serviced_while_live_input_is_stalled
+    self.fail("metadata starved while live source had no next packet")
+AssertionError: metadata starved while live source had no next packet
+
+----------------------------------------------------------------------
+Ran 3 tests in 11.916s
+
+FAILED (failures=2)

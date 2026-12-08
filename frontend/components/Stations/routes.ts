@@ -49,12 +49,6 @@ export default function useStationsRoutes(): RouteRecordRaw[] {
                     name: "stations:util:engine_config",
                 },
                 {
-                    path: "stereo_tool_config",
-                    component: () =>
-                        import("~/components/Stations/StereoToolConfig.vue"),
-                    name: "stations:stereo_tool_config",
-                },
-                {
                     path: "logs",
                     component: () => import("~/components/Stations/Logs.vue"),
                     name: "stations:logs",

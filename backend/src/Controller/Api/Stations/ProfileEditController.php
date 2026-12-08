@@ -92,7 +92,7 @@ final class ProfileEditController extends StationsController
                 'host', 'port', 'supervisor_port', 'supervisor_username', 'supervisor_password'],
             'backend_config' => ['custom_config_top', 'custom_config', 'custom_config_pre_playlists',
                 'custom_config_pre_live', 'custom_config_pre_fade', 'custom_config_bottom',
-                'stereo_tool_license_key', 'stereo_tool_configuration_path', 'telnet_port', 'dj_port'],
+                'telnet_port', 'dj_port'],
         ];
         foreach ($restricted as $group => $fields) {
             if (isset($data[$group])) {

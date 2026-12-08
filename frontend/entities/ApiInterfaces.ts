@@ -79,7 +79,6 @@ export enum BackendAdapters {
 export enum AudioProcessingMethods {
     None = "none",
     Nrj = "nrj",
-    StereoTool = "stereo_tool",
 }
 
 export enum SupportedThemes {
@@ -524,10 +523,6 @@ export interface ApiAdminStationLogList {
     logs: ApiLogType[];
 }
 
-export interface ApiAdminStereoToolStatus {
-    version: string | null;
-}
-
 export type ApiAdminStorageLocation = HasLinks & {
     availability?: {available: boolean | null; read_only?: boolean; reason: string; free_bytes?: number | null};
     staging?: Record<string, {pending?: number; ready?: number; bytes?: number; total_limit?: number; error?: string}>;
@@ -596,7 +591,6 @@ export interface ApiAdminVueSettingsProps {
 export interface ApiAdminVueStationsFormProps {
     timezones: Record<string, string>;
     countries: Record<string, string>;
-    isStereoToolInstalled: boolean;
 }
 
 export interface ApiAdminVueStationsProps {
@@ -2220,8 +2214,6 @@ export interface StationBackendConfiguration {
     dj_buffer?: number;
     audio_processing_method?: string;
     post_processing_include_live?: boolean;
-    stereo_tool_license_key?: string | null;
-    stereo_tool_configuration_path?: string | null;
     enable_replaygain_metadata?: boolean;
     crossfade_type?: string;
     /** @format float */

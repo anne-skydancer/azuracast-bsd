@@ -16,7 +16,6 @@ use App\Radio\Enums\AudioQueues;
 use App\Radio\Enums\FrontendAdapters;
 use App\Radio\Enums\StreamFormats;
 use App\Radio\FallbackFile;
-use App\Radio\StereoTool;
 use App\Service\Native\Lifecycle;
 use GuzzleHttp\Client;
 use LogicException;
@@ -107,48 +106,14 @@ final class StreamEngine extends AbstractLocalAdapter implements BackendInterfac
         $harborEnabled = $station->enable_streamers;
         $djBuffer = $backendConfig->dj_buffer;
 
-        // Audio post-processing: `nrj` (normalize + compress, hand-rolled DSP in the engine, see
-        // engine/src/audio_processing.rs) or `stereo_tool` (piped through an operator-provided,
-        // separately-licensed `stereo_tool` binary as a subprocess -- the engine does not attempt
-        // to reimplement Stereo Tool's own processing, only to pipe audio through it). Emitted as
-        // `method = "none"` (i.e. the whole section still appears, but inert) whenever the
-        // configured method isn't actually usable, rather than silently omitting the section --
-        // that keeps `[audio_processing]` always present for the engine to parse unconditionally.
+        // Native normalization/compression is the only supported processor.
         $audioProcessingMethod = $backendConfig->getAudioProcessingMethodEnum();
         $audioProcessingLines = [
             '',
             '[audio_processing]',
         ];
 
-        if (
-            AudioProcessingMethods::StereoTool === $audioProcessingMethod
-            && StereoTool::isReady($station)
-        ) {
-            $stereoToolBinary = StereoTool::getLibraryPath() . '/stereo_tool';
-
-            // Only the standalone CLI binary is supported as a subprocess pipe target -- the
-            // shared-library (.so) variant Liquidsoap could `dlopen()` and call directly has no
-            // equivalent in the engine (that would require FFI bindings against Stereo Tool's own
-            // undocumented, proprietary ABI). If only the .so variant is installed, post-processing
-            // is simply unavailable, same as if no method were configured at all.
-            if (is_file($stereoToolBinary)) {
-                $audioProcessingLines[] = 'method = "stereo_tool"';
-                $audioProcessingLines[] = 'include_live = ' . self::tomlBool(
-                    $backendConfig->post_processing_include_live
-                );
-                $audioProcessingLines[] = 'stereo_tool_binary = ' . self::tomlString($stereoToolBinary);
-                $audioProcessingLines[] = 'stereo_tool_preset_path = ' . self::tomlString(
-                    $station->getRadioConfigDir() . '/' . $backendConfig->stereo_tool_configuration_path
-                );
-
-                $stereoToolLicenseKey = $backendConfig->stereo_tool_license_key ?? '';
-                if ('' !== $stereoToolLicenseKey) {
-                    $audioProcessingLines[] = 'stereo_tool_license_key = ' . self::tomlString($stereoToolLicenseKey);
-                }
-            } else {
-                $audioProcessingLines[] = 'method = "none"';
-            }
-        } elseif (AudioProcessingMethods::Nrj === $audioProcessingMethod) {
+        if (AudioProcessingMethods::Nrj === $audioProcessingMethod) {
             $audioProcessingLines[] = 'method = "nrj"';
             $audioProcessingLines[] = 'include_live = ' . self::tomlBool($backendConfig->post_processing_include_live);
 

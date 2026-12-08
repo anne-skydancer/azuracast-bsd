@@ -6,7 +6,6 @@ namespace App\VueComponent;
 
 use App\Entity\Api\Admin\Vue\StationsFormProps;
 use App\Http\ServerRequest;
-use App\Radio\StereoTool;
 use App\Utilities\Time;
 use Symfony\Component\Intl\Countries;
 
@@ -16,8 +15,7 @@ final readonly class StationFormComponent implements VueComponentInterface
     {
         return new StationsFormProps(
             timezones: Time::getTimezones(),
-            countries: Countries::getNames(),
-            isStereoToolInstalled: StereoTool::isInstalled()
+            countries: Countries::getNames()
         );
     }
 }

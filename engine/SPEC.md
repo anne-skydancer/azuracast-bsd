@@ -1,3 +1,7 @@
+> Historical Liquidsoap reference, retained as migration evidence. The native
+> runtime supports only `none` and `nrj` audio processing. Proprietary Stereo
+> Tool integration, binary uploads, presets and licence settings are removed.
+
 # AzuraCast Liquidsoap Integration — Behavioral Specification
 
 > **Historical reference, post-cutover.** This document was the Phase 0 spec

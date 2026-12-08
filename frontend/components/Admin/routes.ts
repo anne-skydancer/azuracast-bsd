@@ -93,12 +93,6 @@ export default function useAdminRoutes(): RouteRecordRaw[] {
                     name: "admin:relays:index",
                 },
                 {
-                    path: "install_stereo_tool",
-                    component: () =>
-                        import("~/components/Admin/StereoTool.vue"),
-                    name: "admin:stereo_tool:index",
-                },
-                {
                     path: "install_geolite",
                     component: () => import("~/components/Admin/GeoLite.vue"),
                     name: "admin:install_geolite:index",

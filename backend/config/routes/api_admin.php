@@ -207,20 +207,6 @@ return static function (RouteCollectorProxy $group) {
                         Controller\Api\Admin\GeoLite\PostAction::class
                     );
 
-                    $group->get(
-                        '/stereo_tool',
-                        Controller\Api\Admin\StereoTool\GetAction::class
-                    )->setName('api:admin:stereo_tool');
-
-                    $group->post(
-                        '/stereo_tool',
-                        Controller\Api\Admin\StereoTool\PostAction::class
-                    );
-
-                    $group->delete(
-                        '/stereo_tool',
-                        Controller\Api\Admin\StereoTool\DeleteAction::class
-                    );
                 }
             )->add(new Middleware\Permissions(GlobalPermissions::Settings));
 

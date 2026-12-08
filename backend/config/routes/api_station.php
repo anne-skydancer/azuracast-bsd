@@ -972,27 +972,6 @@ return static function (RouteCollectorProxy $group) {
                     )->add(new Middleware\StationSupportsFeature(StationFeatures::EngineConfig))
                         ->add(new Middleware\Permissions(StationPermissions::Broadcasting, true));
 
-                    // StereoTool Configuration
-                    $group->group(
-                        '/stereo_tool_config',
-                        function (RouteCollectorProxy $group) {
-                            $group->get(
-                                '[/{do}]',
-                                Controller\Api\Stations\StereoTool\GetStereoToolConfigurationAction::class
-                            )->setName('api:stations:stereo_tool_config');
-
-                            $group->post(
-                                '',
-                                Controller\Api\Stations\StereoTool\PostStereoToolConfigurationAction::class
-                            );
-
-                            $group->delete(
-                                '',
-                                Controller\Api\Stations\StereoTool\DeleteStereoToolConfigurationAction::class
-                            );
-                        }
-                    )->add(new Middleware\Permissions(StationPermissions::Broadcasting, true));
-
                     // Logs
                     $group->group(
                         '',

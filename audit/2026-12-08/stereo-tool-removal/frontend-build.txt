@@ -1,0 +1,280 @@
+{
+  Recover: '/home/anne/azuracast-bsd-stereotool-removal/frontend/js/pages/Recover.js',
+  Login: '/home/anne/azuracast-bsd-stereotool-removal/frontend/js/pages/Login.js',
+  Dashboard: '/home/anne/azuracast-bsd-stereotool-removal/frontend/js/pages/Dashboard.js',
+  SetupStation: '/home/anne/azuracast-bsd-stereotool-removal/frontend/js/pages/Setup/Station.js',
+  SetupSettings: '/home/anne/azuracast-bsd-stereotool-removal/frontend/js/pages/Setup/Settings.js',
+  SetupRegister: '/home/anne/azuracast-bsd-stereotool-removal/frontend/js/pages/Setup/Register.js',
+  PublicWebDJ: '/home/anne/azuracast-bsd-stereotool-removal/frontend/js/pages/Public/WebDJ.js',
+  PublicSchedule: '/home/anne/azuracast-bsd-stereotool-removal/frontend/js/pages/Public/Schedule.js',
+  PublicRequests: '/home/anne/azuracast-bsd-stereotool-removal/frontend/js/pages/Public/Requests.js',
+  PublicPodcasts: '/home/anne/azuracast-bsd-stereotool-removal/frontend/js/pages/Public/Podcasts.js',
+  PublicPlayer: '/home/anne/azuracast-bsd-stereotool-removal/frontend/js/pages/Public/Player.js',
+  PublicOnDemand: '/home/anne/azuracast-bsd-stereotool-removal/frontend/js/pages/Public/OnDemand.js',
+  PublicHistory: '/home/anne/azuracast-bsd-stereotool-removal/frontend/js/pages/Public/History.js',
+  PublicFullPlayer: '/home/anne/azuracast-bsd-stereotool-removal/frontend/js/pages/Public/FullPlayer.js',
+  img_hexbg_dark_webp: '/home/anne/azuracast-bsd-stereotool-removal/frontend/img/hexbg_dark.webp',
+  img_hexbg_webp: '/home/anne/azuracast-bsd-stereotool-removal/frontend/img/hexbg.webp',
+  img_header_bg_webp: '/home/anne/azuracast-bsd-stereotool-removal/frontend/img/header_bg.webp',
+  img_generic_song_webp: '/home/anne/azuracast-bsd-stereotool-removal/frontend/img/generic_song.webp',
+  img_generic_song_jpg: '/home/anne/azuracast-bsd-stereotool-removal/frontend/img/generic_song.jpg',
+  Layout: '/home/anne/azuracast-bsd-stereotool-removal/frontend/js/layout.js'
+}
+vite v8.1.3 building client environment for production...
+[2Ktransforming...[plugin rolldown:vite-resolve] Module "fs" has been externalized for browser compatibility, imported by "/home/anne/.cache/azuracast-qualification/application/milestone7/frontend-project/node_modules/pofile/lib/po.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+✓ 2617 modules transformed.
+rendering chunks...
+computing gzip size...
+web/static/vite_dist/assets/Roboto-Light-DHTugVNA.woff2                     64.32 kB
+web/static/vite_dist/assets/Roboto-Regular-C6rbFxYz.woff2                   64.63 kB
+web/static/vite_dist/assets/Roboto-Bold-hN3duQhD.woff2                      64.74 kB
+web/static/vite_dist/assets/Roboto-Medium-ByKogCTi.woff2                    65.48 kB
+web/static/vite_dist/assets/Roboto-RegularItalic-CvPUdkvM.woff2             70.28 kB
+web/static/vite_dist/assets/Roboto-BoldItalic-BWDm51uc.woff2                70.36 kB
+web/static/vite_dist/assets/Roboto-LightItalic-JQyp2Y3P.woff2               70.76 kB
+web/static/vite_dist/assets/Roboto-MediumItalic-i1eR0KbF.woff2              71.28 kB
+web/static/vite_dist/assets/generic_song-7JSFKOXX.jpg                       75.31 kB
+web/static/vite_dist/assets/generic_song-DRLSw2GU.webp                      82.69 kB
+web/static/vite_dist/assets/Roboto-Light-Cu-PAxXt.woff                      85.69 kB
+web/static/vite_dist/assets/Roboto-Regular-BX5l9hRW.woff                    85.87 kB
+web/static/vite_dist/assets/Roboto-Bold-D9plYbeK.woff                       86.18 kB
+web/static/vite_dist/assets/Roboto-Medium-b81vv18W.woff                     86.44 kB
+web/static/vite_dist/.vite/manifest.json                                    89.62 kB │ gzip:   9.72 kB
+web/static/vite_dist/assets/Roboto-RegularItalic-BjnLZsam.woff              91.72 kB
+web/static/vite_dist/assets/Roboto-BoldItalic-CyLKvOHD.woff                 91.96 kB
+web/static/vite_dist/assets/Roboto-LightItalic-CZg5kHIB.woff                92.86 kB
+web/static/vite_dist/assets/Roboto-MediumItalic-DFQ-RYa0.woff               93.22 kB
+web/static/vite_dist/assets/header_bg-BZCVk7Pr.webp                        101.12 kB
+web/static/vite_dist/assets/hexbg-iaupnZ0c.webp                            417.43 kB
+web/static/vite_dist/assets/hexbg_dark-DwJpVabx.webp                       476.36 kB
+web/static/vite_dist/assets/Playlists-C9wVnS_0.css                           0.03 kB │ gzip:   0.04 kB
+web/static/vite_dist/assets/AuditLog-A4lHAIJ1.css                            0.04 kB │ gzip:   0.06 kB
+web/static/vite_dist/assets/PublicSchedule-BuySJ996.css                      0.06 kB │ gzip:   0.08 kB
+web/static/vite_dist/assets/MediaWrapper-D73ELUn6.css                        0.07 kB │ gzip:   0.09 kB
+web/static/vite_dist/assets/AlbumArt-CIy0fxne.css                            0.08 kB │ gzip:   0.10 kB
+web/static/vite_dist/assets/DashboardWithSidebar-D3_E6hwu.css                0.15 kB │ gzip:   0.11 kB
+web/static/vite_dist/assets/InlinePlayer-BeV8ysuT.css                        0.25 kB │ gzip:   0.14 kB
+web/static/vite_dist/assets/SongHistory-ojYi6opy.css                         0.56 kB │ gzip:   0.22 kB
+web/static/vite_dist/assets/Player-CxUO6NFS.css                              2.71 kB │ gzip:   0.65 kB
+web/static/vite_dist/assets/PublicPlayer-LXNSmjzJ.css                        3.36 kB │ gzip:   0.86 kB
+web/static/vite_dist/assets/Listeners-Bp2K6Vsw.css                          16.89 kB │ gzip:   7.14 kB
+web/static/vite_dist/assets/Layout-DyfSI7VK.css                            252.41 kB │ gzip:  36.70 kB
+web/static/vite_dist/identity-Bivv3cyh.js                                    0.03 kB │ gzip:   0.05 kB
+web/static/vite_dist/identity-Dfvzj6n2.js                                    0.03 kB │ gzip:   0.05 kB
+web/static/vite_dist/_plugin-vue_export-helper-BDNMzG2s.js                   0.08 kB │ gzip:   0.09 kB
+web/static/vite_dist/assets/PublicRequests-M49JdOPy.js                       0.08 kB │ gzip:   0.09 kB
+web/static/vite_dist/cloneDeep-C8o-n13V.js                                   0.10 kB │ gzip:   0.11 kB
+web/static/vite_dist/functions-formatFileSize-DjcorahO.js                    0.14 kB │ gzip:   0.13 kB
+web/static/vite_dist/isArrayLikeObject-Bugl-5lw.js                           0.14 kB │ gzip:   0.13 kB
+web/static/vite_dist/functions-useFormTabClass-BZfBVOKT.js                   0.14 kB │ gzip:   0.14 kB
+web/static/vite_dist/functions-createRequiredInjectionState-C6aK7W0g.js      0.17 kB │ gzip:   0.16 kB
+web/static/vite_dist/functions-useMayNeedRestart-B0MJTuF3.js                 0.17 kB │ gzip:   0.16 kB
+web/static/vite_dist/globalThis-Cb5RZ8_X.js                                  0.18 kB │ gzip:   0.12 kB
+web/static/vite_dist/functions-useResettableRef-DEuAb9ot.js                  0.19 kB │ gzip:   0.16 kB
+web/static/vite_dist/isPrototype-Gupa4O0k.js                                 0.19 kB │ gzip:   0.16 kB
+web/static/vite_dist/showFormatAndBitrate-DwKEKMvc.js                        0.20 kB │ gzip:   0.17 kB
+web/static/vite_dist/toInteger-D9BNZnjW.js                                   0.20 kB │ gzip:   0.18 kB
+web/static/vite_dist/functions-useUserAllowed-df7v_nBF.js                    0.21 kB │ gzip:   0.18 kB
+web/static/vite_dist/range-CYTESHT1.js                                       0.22 kB │ gzip:   0.20 kB
+web/static/vite_dist/toNumber-CDcgYn5F.js                                    0.24 kB │ gzip:   0.17 kB
+web/static/vite_dist/functions-filterMenu-CBVEdv7D.js                        0.26 kB │ gzip:   0.15 kB
+web/static/vite_dist/vendor-lightbox-DqYJ-DgL.js                             0.28 kB │ gzip:   0.24 kB
+web/static/vite_dist/functions-dataTable-useQueryItemProvider-DCsBK8jW.js    0.29 kB │ gzip:   0.22 kB
+web/static/vite_dist/forEach-BvBr1YaS.js                                     0.30 kB │ gzip:   0.24 kB
+web/static/vite_dist/vendor-luxon-C3iWh_N_.js                                0.30 kB │ gzip:   0.24 kB
+web/static/vite_dist/find-Bejn-xrF.js                                        0.31 kB │ gzip:   0.24 kB
+web/static/vite_dist/functions-useConfirmAndDelete-B3skks2C.js               0.31 kB │ gzip:   0.24 kB
+web/static/vite_dist/iteratee-65okyU2h.js                                    0.31 kB │ gzip:   0.23 kB
+web/static/vite_dist/entities-PublicPlayer-c_1Pi1hZ.js                       0.32 kB │ gzip:   0.22 kB
+web/static/vite_dist/components-Common-InvisibleSubmitButton-BXai-QgY.js     0.32 kB │ gzip:   0.26 kB
+web/static/vite_dist/mergeExisting-BLsfmyeB.js                               0.33 kB │ gzip:   0.25 kB
+web/static/vite_dist/DashboardNoSidebar-DsEgAU_f.js                          0.35 kB │ gzip:   0.27 kB
+web/static/vite_dist/omitBy-DSeDa4Bz.js                                      0.36 kB │ gzip:   0.27 kB
+web/static/vite_dist/SettingsWrapper-AmdAHopi.js                             0.36 kB │ gzip:   0.27 kB
+web/static/vite_dist/icon-ic-baseline-stop-DGU68gWo.js                       0.37 kB │ gzip:   0.29 kB
+web/static/vite_dist/icon-ic-baseline-remove-PZyIIQAn.js                     0.37 kB │ gzip:   0.29 kB
+web/static/vite_dist/icon-ic-baseline-add-ijBqFlh9.js                        0.39 kB │ gzip:   0.30 kB
+web/static/vite_dist/icon-ic-baseline-send-CEFDTCpX.js                       0.39 kB │ gzip:   0.30 kB
+web/static/vite_dist/EnabledBadge-D7okxZov.js                                0.40 kB │ gzip:   0.29 kB
+web/static/vite_dist/icon-ic-baseline-clear-all-TqoWZNXW.js                  0.40 kB │ gzip:   0.31 kB
+web/static/vite_dist/isPlainObject-BP2TYyZ5.js                               0.41 kB │ gzip:   0.24 kB
+web/static/vite_dist/delay-CCH6L4zT.js                                       0.41 kB │ gzip:   0.30 kB
+web/static/vite_dist/icon-ic-baseline-delete-BKY312dg.js                     0.43 kB │ gzip:   0.33 kB
+web/static/vite_dist/icon-ic-baseline-info-DZd5HR1W.js                       0.44 kB │ gzip:   0.34 kB
+web/static/vite_dist/icon-ic-baseline-play-circle-CbaUGCXk.js                0.44 kB │ gzip:   0.34 kB
+web/static/vite_dist/FormGroup-x6EodvsR.js                                   0.45 kB │ gzip:   0.30 kB
+web/static/vite_dist/FormFile-BGpAUznA.js                                    0.46 kB │ gzip:   0.33 kB
+web/static/vite_dist/icon-ic-baseline-email-Die-dWPv.js                      0.46 kB │ gzip:   0.35 kB
+web/static/vite_dist/icon-ic-baseline-image-K3S-VHla.js                      0.47 kB │ gzip:   0.35 kB
+web/static/vite_dist/icon-ic-baseline-headphones-BodFAmgH.js                 0.47 kB │ gzip:   0.36 kB
+web/static/vite_dist/FormCheckbox-C2bkGdXX.js                                0.48 kB │ gzip:   0.34 kB
+web/static/vite_dist/useHasEditModal-BQpE38ja.js                             0.48 kB │ gzip:   0.34 kB
+web/static/vite_dist/icon-ic-baseline-edit-Du2GLMDL.js                       0.48 kB │ gzip:   0.36 kB
+web/static/vite_dist/icon-bi-chevron-left-C2B0uplj.js                        0.49 kB │ gzip:   0.35 kB
+web/static/vite_dist/icon-ic-baseline-vpn-key-D9TlnCUh.js                    0.50 kB │ gzip:   0.37 kB
+web/static/vite_dist/icon-ic-baseline-more-horiz-1mrHqtft.js                 0.51 kB │ gzip:   0.32 kB
+web/static/vite_dist/FormFieldset-Dmn_XR5X.js                                0.53 kB │ gzip:   0.32 kB
+web/static/vite_dist/icon-ic-baseline-cloud-upload-ClgRejFD.js               0.53 kB │ gzip:   0.40 kB
+web/static/vite_dist/icon-ic-baseline-cloud-download-BBbhFnnT.js             0.54 kB │ gzip:   0.40 kB
+web/static/vite_dist/icon-ic-baseline-mic-80mI3J1C.js                        0.54 kB │ gzip:   0.40 kB
+web/static/vite_dist/assets/PublicHistory-CeBKft5y.js                        0.56 kB │ gzip:   0.36 kB
+web/static/vite_dist/icon-ic-baseline-assignment-Bg-XhLB2.js                 0.57 kB │ gzip:   0.41 kB
+web/static/vite_dist/functions-theme-BgvgDwIJ.js                             0.57 kB │ gzip:   0.35 kB
+web/static/vite_dist/InfoCard-aK1FyMcU.js                                    0.60 kB │ gzip:   0.38 kB
+web/static/vite_dist/icon-ic-baseline-help-Dz3tDOgB.js                       0.62 kB │ gzip:   0.44 kB
+web/static/vite_dist/FullHeightCard-CH9uctH-.js                              0.63 kB │ gzip:   0.40 kB
+web/static/vite_dist/icon-ic-baseline-update-XLyGrzEP.js                     0.63 kB │ gzip:   0.45 kB
+web/static/vite_dist/useSlotsExcept-BMN2pJTq.js                              0.64 kB │ gzip:   0.40 kB
+web/static/vite_dist/LogList-kFDFoRjK.js                                     0.65 kB │ gzip:   0.43 kB
+web/static/vite_dist/icon-ic-baseline-router-C_Vz9Myf.js                     0.65 kB │ gzip:   0.46 kB
+web/static/vite_dist/defaultsDeep-DX2mDcBs.js                                0.66 kB │ gzip:   0.39 kB
+web/static/vite_dist/Loading-DQOHHw08.js                                     0.68 kB │ gzip:   0.45 kB
+web/static/vite_dist/PanelFooter-PZw_4ATM.js                                 0.69 kB │ gzip:   0.42 kB
+web/static/vite_dist/FormMarkup-Btz9gL34.js                                  0.71 kB │ gzip:   0.40 kB
+web/static/vite_dist/AdminSidebarWrapper-Ee1Uwagm.js                         0.75 kB │ gzip:   0.46 kB
+web/static/vite_dist/assets/PublicSchedule-B-5uPAfW.js                       0.77 kB │ gzip:   0.46 kB
+web/static/vite_dist/AlbumArt-N2EvmLb_.js                                    0.79 kB │ gzip:   0.52 kB
+web/static/vite_dist/TimeCode-uidmtTwp.js                                    0.83 kB │ gzip:   0.53 kB
+web/static/vite_dist/baseline-code-BSiRrsFj.js                               0.83 kB │ gzip:   0.53 kB
+web/static/vite_dist/some-C-36uX4I.js                                        0.86 kB │ gzip:   0.41 kB
+web/static/vite_dist/CardPage-tXnVd4a-.js                                    0.86 kB │ gzip:   0.46 kB
+web/static/vite_dist/set-sTZd_6uJ.js                                         0.87 kB │ gzip:   0.55 kB
+web/static/vite_dist/chevron-up-CB_K9w9g.js                                  0.88 kB │ gzip:   0.41 kB
+web/static/vite_dist/BitrateOptions-CCy1dUwo.js                              0.90 kB │ gzip:   0.56 kB
+web/static/vite_dist/functions-useStationDateTimeFormatter-B252Kr9B.js       0.90 kB │ gzip:   0.43 kB
+web/static/vite_dist/assets/Layout-B9kmq3rp.js                               0.92 kB │ gzip:   0.45 kB
+web/static/vite_dist/getSymbolsIn-BEvYoHUZ.js                                0.96 kB │ gzip:   0.52 kB
+web/static/vite_dist/assets/SetupSettings-pHzGx1rP.js                        1.01 kB │ gzip:   0.60 kB
+web/static/vite_dist/TimeZone-xuhjk5RE.js                                    1.02 kB │ gzip:   0.62 kB
+web/static/vite_dist/CopyToClipboardButton-BWnRT0jO.js                       1.06 kB │ gzip:   0.69 kB
+web/static/vite_dist/SongHistory-BnpCJpxz.js                                 1.14 kB │ gzip:   0.65 kB
+web/static/vite_dist/assets/SetupStation-BIFB6-5t.js                         1.17 kB │ gzip:   0.66 kB
+web/static/vite_dist/Settings-DkR9tGYh.js                                    1.21 kB │ gzip:   0.72 kB
+web/static/vite_dist/PlayButton-oC0vr1PR.js                                  1.22 kB │ gzip:   0.73 kB
+web/static/vite_dist/functions-dataTable-useApiItemProvider-B_FLtcUs.js      1.32 kB │ gzip:   0.73 kB
+web/static/vite_dist/StreamingLogView-CV8v2BCX.js                            1.32 kB │ gzip:   0.80 kB
+web/static/vite_dist/ApiKeys-BVqKKkMJ.js                                     1.33 kB │ gzip:   0.77 kB
+web/static/vite_dist/SetupStep-CTjzzzsv.js                                   1.39 kB │ gzip:   0.65 kB
+web/static/vite_dist/CustomAssetForm-DiMFNj60.js                             1.43 kB │ gzip:   0.82 kB
+web/static/vite_dist/ValidationError-DjKRcA4C.js                             1.49 kB │ gzip:   0.77 kB
+web/static/vite_dist/usePodcastQuery-DgYhDWkl.js                             1.49 kB │ gzip:   0.81 kB
+web/static/vite_dist/FormGroupCheckbox-CcyoNQ-H.js                           1.50 kB │ gzip:   0.77 kB
+web/static/vite_dist/assets/Recover-DnaiYifc.js                              1.52 kB │ gzip:   0.82 kB
+web/static/vite_dist/assets/PublicPlayer-BREDK-Tf.js                         1.58 kB │ gzip:   0.70 kB
+web/static/vite_dist/Quota-7jhLWDBE.js                                       1.58 kB │ gzip:   0.79 kB
+web/static/vite_dist/useClientItemProvider-CCTwkvh3.js                       1.60 kB │ gzip:   0.89 kB
+web/static/vite_dist/Logs-Cfg7Ljit.js                                        1.62 kB │ gzip:   0.86 kB
+web/static/vite_dist/FormGroupMultiCheck-BdgY5hD0.js                         1.66 kB │ gzip:   0.81 kB
+web/static/vite_dist/ModalForm-BfKJDvKc.js                                   1.70 kB │ gzip:   0.92 kB
+web/static/vite_dist/Relays-CfvTpEWR.js                                      1.79 kB │ gzip:   0.98 kB
+web/static/vite_dist/functions-useWebAuthn-NfPo_h8u.js                       1.80 kB │ gzip:   0.82 kB
+web/static/vite_dist/Artwork-CiwriN7f.js                                     1.84 kB │ gzip:   1.00 kB
+web/static/vite_dist/useHasModal-BxFnUpxz.js                                 1.87 kB │ gzip:   0.93 kB
+web/static/vite_dist/RadioWithCustomNumber-eOMu-QYX.js                       1.90 kB │ gzip:   0.95 kB
+web/static/vite_dist/RunningBadge-CxOvVN6p.js                                1.91 kB │ gzip:   0.95 kB
+web/static/vite_dist/MuteButton-D2Zjv6tD.js                                  1.99 kB │ gzip:   0.92 kB
+web/static/vite_dist/InlinePlayer-B2SlYxXE.js                                1.99 kB │ gzip:   1.00 kB
+web/static/vite_dist/Fallback-CvxhfV8M.js                                    2.00 kB │ gzip:   1.01 kB
+web/static/vite_dist/cloneDeepWith-BG4U0q5e.js                               2.03 kB │ gzip:   0.89 kB
+web/static/vite_dist/merge-RNrf_M-q.js                                       2.07 kB │ gzip:   0.95 kB
+web/static/vite_dist/StreamingLogModal-9Gy1YbG3.js                           2.08 kB │ gzip:   1.10 kB
+web/static/vite_dist/FormMultiCheck-DtqyAn7y.js                              2.10 kB │ gzip:   1.03 kB
+web/static/vite_dist/Tabs-D1D81H1g.js                                        2.10 kB │ gzip:   1.04 kB
+web/static/vite_dist/Logs-Dvwh-zQf.js                                        2.15 kB │ gzip:   1.09 kB
+web/static/vite_dist/assets/PublicOnDemand-Bjpvt5gu.js                       2.22 kB │ gzip:   1.07 kB
+web/static/vite_dist/assets/SetupRegister-CYD05-5T.js                        2.25 kB │ gzip:   1.10 kB
+web/static/vite_dist/UserInfoPanel-GlXf7Jaa.js                               2.26 kB │ gzip:   1.18 kB
+web/static/vite_dist/EngineConfig-Cf3PTi6T.js                                2.28 kB │ gzip:   1.20 kB
+web/static/vite_dist/Requests-C687A7tj.js                                    2.48 kB │ gzip:   1.19 kB
+web/static/vite_dist/matchesProperty-DhA3oA3i.js                             2.61 kB │ gzip:   1.14 kB
+web/static/vite_dist/FormGroupField-BC0mavIr.js                              2.64 kB │ gzip:   1.20 kB
+web/static/vite_dist/rss-fill-Djxy7xoy.js                                    2.71 kB │ gzip:   1.31 kB
+web/static/vite_dist/FormGroupSelect-COz8MC7g.js                             2.82 kB │ gzip:   1.08 kB
+web/static/vite_dist/assets/PublicPodcasts-CPy5n1Wr.js                       2.89 kB │ gzip:   1.46 kB
+web/static/vite_dist/PodcastList-BC_p8tUo.js                                 2.91 kB │ gzip:   1.22 kB
+web/static/vite_dist/PodcastEpisodeWrapper-CAFGU6Lr.js                       2.93 kB │ gzip:   1.32 kB
+web/static/vite_dist/Requests-yAuFTRze.js                                    3.05 kB │ gzip:   1.40 kB
+web/static/vite_dist/Restart-jPUb_I2M.js                                     3.09 kB │ gzip:   1.27 kB
+web/static/vite_dist/DashboardWithSidebar-DCqDv24j.js                        3.13 kB │ gzip:   1.45 kB
+web/static/vite_dist/cloneDeepWith-DiBvtVre.js                               3.31 kB │ gzip:   1.20 kB
+web/static/vite_dist/GeoLite-C1Dfmy5n.js                                     3.36 kB │ gzip:   1.62 kB
+web/static/vite_dist/assets/PublicFullPlayer-DJcFb5sh.js                     3.47 kB │ gzip:   1.57 kB
+web/static/vite_dist/menu-LQBcL0g3.js                                        3.47 kB │ gzip:   1.22 kB
+web/static/vite_dist/assets/Login-B7l2em1x.js                                3.57 kB │ gzip:   1.50 kB
+web/static/vite_dist/SoundExchange-jcJIyeig.js                               3.62 kB │ gzip:   1.71 kB
+web/static/vite_dist/Queue-Bm6NoqR8.js                                       3.65 kB │ gzip:   1.70 kB
+web/static/vite_dist/useBaseEditModal-CYIyRn9G.js                            3.67 kB │ gzip:   1.54 kB
+web/static/vite_dist/useNowPlaying-B67TeIsu.js                               3.79 kB │ gzip:   1.70 kB
+web/static/vite_dist/Branding-Dm0CoU8P.js                                    4.12 kB │ gzip:   1.68 kB
+web/static/vite_dist/Timeline-DRvYoHV7.js                                    4.40 kB │ gzip:   1.96 kB
+web/static/vite_dist/CustomFields-C5QcUdR-.js                                4.50 kB │ gzip:   2.08 kB
+web/static/vite_dist/PodcastWrapper-Bomh-qI2.js                              4.53 kB │ gzip:   1.71 kB
+web/static/vite_dist/SftpUsers-C8ZqVtqX.js                                   4.58 kB │ gzip:   2.07 kB
+web/static/vite_dist/AuditLog-CjkSLw7f.js                                    4.86 kB │ gzip:   2.08 kB
+web/static/vite_dist/Updates-BkBbhqCU.js                                     5.13 kB │ gzip:   2.19 kB
+web/static/vite_dist/HlsStreams-BhTwVxvn.js                                  5.24 kB │ gzip:   2.43 kB
+web/static/vite_dist/Branding-DwpuIZXz.js                                    5.91 kB │ gzip:   2.12 kB
+web/static/vite_dist/Player-CL6-zYcN.js                                      5.99 kB │ gzip:   2.49 kB
+web/static/vite_dist/Stations-BgZig3y5.js                                    6.86 kB │ gzip:   2.91 kB
+web/static/vite_dist/Dashboard-COaAy9Ev.js                                   7.38 kB │ gzip:   2.93 kB
+web/static/vite_dist/Debug-BZ1RTnWe.js                                       7.65 kB │ gzip:   2.80 kB
+web/static/vite_dist/BulkMedia-CPciJqVv.js                                   7.71 kB │ gzip:   2.61 kB
+web/static/vite_dist/Users-BUk0RJ_A.js                                       7.90 kB │ gzip:   3.34 kB
+web/static/vite_dist/PermissionsWrapper-uGTHxkCe.js                          8.84 kB │ gzip:   3.39 kB
+web/static/vite_dist/Remotes-BDdja69e.js                                     9.66 kB │ gzip:   3.47 kB
+web/static/vite_dist/translations-hu_HU.UTF-8-rupe7AFL.js                   10.32 kB │ gzip:   4.27 kB
+web/static/vite_dist/useApiRouter-DCHFsr2L.js                               11.09 kB │ gzip:   4.13 kB
+web/static/vite_dist/StationsLayout-DaxgyqmB.js                             11.23 kB │ gzip:   3.68 kB
+web/static/vite_dist/BackupsWrapper-I2fHLLMJ.js                             11.88 kB │ gzip:   4.45 kB
+web/static/vite_dist/Podcasts-BR7DiY0v.js                                   12.25 kB │ gzip:   4.35 kB
+web/static/vite_dist/Mounts-D4Sp9NVB.js                                     12.73 kB │ gzip:   4.58 kB
+web/static/vite_dist/StorageLocations-BsI6iwwv.js                           13.33 kB │ gzip:   4.69 kB
+web/static/vite_dist/DataTable-MEfaWmLE.js                                  13.62 kB │ gzip:   5.03 kB
+web/static/vite_dist/Overview--kKYDDi4.js                                   14.01 kB │ gzip:   3.82 kB
+web/static/vite_dist/Index-BB26Mys2.js                                      18.12 kB │ gzip:   5.56 kB
+web/static/vite_dist/PodcastEpisodesWrapper-Ct0kUeSr.js                     18.33 kB │ gzip:   6.50 kB
+web/static/vite_dist/FlowUpload-BTt_PcZs.js                                 18.77 kB │ gzip:   6.23 kB
+web/static/vite_dist/Settings-ddg45Gt5.js                                   18.78 kB │ gzip:   6.45 kB
+web/static/vite_dist/Streamers-DBYO4Lvb.js                                  19.55 kB │ gzip:   6.79 kB
+web/static/vite_dist/assets/PublicWebDJ-CMYtT-Bp.js                         20.57 kB │ gzip:   6.73 kB
+web/static/vite_dist/vue-router-BSbXEyCK.js                                 22.79 kB │ gzip:   9.04 kB
+web/static/vite_dist/assets/Dashboard-CECWSPTw.js                           23.34 kB │ gzip:   7.56 kB
+web/static/vite_dist/Lightbox-CMFWqQUf.js                                   26.49 kB │ gzip:   8.49 kB
+web/static/vite_dist/Webhooks-BRlYU_88.js                                   34.69 kB │ gzip:   8.92 kB
+web/static/vite_dist/StationForm-YUMwN0zZ.js                                36.14 kB │ gzip:   9.31 kB
+web/static/vite_dist/translations-ja_JP.UTF-8-C6eP1u5R.js                   37.31 kB │ gzip:   9.30 kB
+web/static/vite_dist/Account-B-53u_FI.js                                    42.46 kB │ gzip:  15.77 kB
+web/static/vite_dist/translations-pt_PT.UTF-8-DxYtCnv-.js                   43.53 kB │ gzip:  14.99 kB
+web/static/vite_dist/Profile-OnuWYWwM.js                                    47.60 kB │ gzip:  13.46 kB
+web/static/vite_dist/translations-it_IT.UTF-8-B0GKXUl3.js                   54.46 kB │ gzip:  18.27 kB
+web/static/vite_dist/utils-Cfwoe-_b.js                                      66.78 kB │ gzip:  24.48 kB
+web/static/vite_dist/luxon-BAQ8MvtH.js                                      70.46 kB │ gzip:  22.08 kB
+web/static/vite_dist/Playlists-C8tobp-u.js                                  75.90 kB │ gzip:  25.68 kB
+web/static/vite_dist/bootstrap.esm-B36WFhcR.js                              81.02 kB │ gzip:  24.13 kB
+web/static/vite_dist/MediaWrapper-BMCTz6pE.js                              100.19 kB │ gzip:  28.96 kB
+web/static/vite_dist/ApiInterfaces-CdAE2r0F.js                             104.29 kB │ gzip:  39.84 kB
+web/static/vite_dist/translations-sv_SE.UTF-8-D33ENmSb.js                  112.39 kB │ gzip:  37.99 kB
+web/static/vite_dist/translations-nl_NL.UTF-8-BdA9vVvg.js                  118.73 kB │ gzip:  39.60 kB
+web/static/vite_dist/translations-cs_CZ.UTF-8-BG18FHtV.js                  121.25 kB │ gzip:  42.56 kB
+web/static/vite_dist/translations-tr_TR.UTF-8-CBaS36pz.js                  122.31 kB │ gzip:  41.17 kB
+web/static/vite_dist/translations-de_DE.UTF-8-DyP9nBFl.js                  125.64 kB │ gzip:  42.47 kB
+web/static/vite_dist/translations-zh_CN.UTF-8-BTRaS7tm.js                  139.70 kB │ gzip:  52.52 kB
+web/static/vite_dist/translations-nb_NO.UTF-8-DUZJfPIJ.js                  141.24 kB │ gzip:  47.81 kB
+web/static/vite_dist/translations-es_ES.UTF-8-CRdmxSMn.js                  159.53 kB │ gzip:  51.71 kB
+web/static/vite_dist/translations-pt_BR.UTF-8-Bog2Aplv.js                  160.89 kB │ gzip:  52.50 kB
+web/static/vite_dist/translations-pl_PL.UTF-8-DaSOISik.js                  162.51 kB │ gzip:  55.76 kB
+web/static/vite_dist/translations-fr_FR.UTF-8-DN6NIVC2.js                  163.48 kB │ gzip:  52.14 kB
+web/static/vite_dist/CodemirrorTextarea-BdWEwcS7.js                        165.88 kB │ gzip:  65.43 kB
+web/static/vite_dist/translations-ko_KR.UTF-8-CCMh1VGF.js                  166.02 kB │ gzip:  53.74 kB
+web/static/vite_dist/Listeners-D17gcPdJ.js                                 169.74 kB │ gzip:  53.98 kB
+web/static/vite_dist/translations-uk_UA.UTF-8-CKtE5E_U.js                  205.84 kB │ gzip:  57.86 kB
+web/static/vite_dist/translations-ru_RU.UTF-8-BwchHoh1.js                  221.40 kB │ gzip:  61.92 kB
+web/static/vite_dist/translations-el_GR.UTF-8-BzqLmfkz.js                  234.47 kB │ gzip:  64.41 kB
+web/static/vite_dist/TimeSeriesChart-B38OepAp.js                           242.46 kB │ gzip:  83.33 kB
+web/static/vite_dist/ScheduleView-Bb2DiksZ.js                              249.87 kB │ gzip:  75.39 kB
+web/static/vite_dist/DateRangeDropdown-bd8xbZji.js                         327.62 kB │ gzip:  85.75 kB
+web/static/vite_dist/index.es-BeyXRFSr.js                                  404.23 kB │ gzip: 130.27 kB
+web/static/vite_dist/layout-Dq8gM2o9.js                                    619.24 kB │ gzip: 192.88 kB
+web/static/vite_dist/regle-CvNzfW6c.js                                     832.65 kB │ gzip: 402.38 kB
+
+✓ built in 1.78s

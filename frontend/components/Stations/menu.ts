@@ -334,17 +334,6 @@ export function useStationsMenu() {
                         ) && station.value.features.engineConfig,
                 },
                 {
-                    key: "stereo_tool",
-                    label: $gettext("Upload Stereo Tool Configuration"),
-                    url: {
-                        name: "stations:stereo_tool_config",
-                    },
-                    visible: () =>
-                        userAllowedForStation(
-                            StationPermissions.Broadcasting,
-                        ) && station.value.features.media,
-                },
-                {
                     key: "queue",
                     label: $gettext("Upcoming Song Queue"),
                     url: {

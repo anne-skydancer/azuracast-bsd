@@ -23,9 +23,7 @@ final readonly class StationsFormProps
             type: 'object',
             additionalProperties: new OA\AdditionalProperties(type: 'string')
         )]
-        public array $countries,
-        #[OA\Property]
-        public bool $isStereoToolInstalled
+        public array $countries
     ) {
     }
 }

@@ -413,7 +413,6 @@ msgstr "Análises"
 msgid "Analyze and reprocess the selected media"
 msgstr "Analisar e reprocessar a mídia selecionada"
 
-#: frontend/components/Admin/StereoTool.vue:76
 msgid "Any of the following file types are accepted:"
 msgstr "Qualquer um dos seguintes tipos de arquivos são aceitos:"
 
@@ -997,7 +996,6 @@ msgstr "Limpar Campo"
 
 #: frontend/components/Stations/Fallback.vue:61
 #: frontend/components/Stations/Mounts/Form/Intro.vue:47
-#: frontend/components/Stations/StereoToolConfig.vue:72
 msgid "Clear File"
 msgstr "Limpar Arquivo"
 
@@ -1287,7 +1285,6 @@ msgstr "Método do Crossfade"
 msgid "Cue"
 msgstr "Escuta"
 
-#: frontend/components/Stations/StereoToolConfig.vue:56
 msgid "Current Configuration File"
 msgstr "Arquivo de Configuração Atual"
 
@@ -1297,7 +1294,6 @@ msgstr "Arquivo Fallback Personalizado"
 
 #: frontend/components/Admin/GeoLite.vue:53
 #: frontend/components/Admin/Shoutcast.vue:52
-#: frontend/components/Admin/StereoTool.vue:94
 msgid "Current Installed Version"
 msgstr "Versão Atualmente Instalada"
 
@@ -1763,7 +1759,6 @@ msgstr "Doe para apoiar o AzuraCast!"
 #: frontend/components/Stations/Fallback.vue:54
 #: frontend/components/Stations/Mounts/Form/Intro.vue:40
 #: frontend/components/Stations/Podcasts/EpisodeForm/Media.vue:40
-#: frontend/components/Stations/StereoToolConfig.vue:65
 #: frontend/components/Stations/Streamers/BroadcastsModal.vue:35
 msgid "Download"
 msgstr "Fazer download"
@@ -1780,10 +1775,6 @@ msgstr "Baixar M3U"
 #: frontend/components/Stations/Profile/StreamsPanel.vue:157
 msgid "Download PLS"
 msgstr "Baixar PLS"
-
-#: frontend/components/Admin/StereoTool.vue:43
-msgid "Download the appropriate binary from the Stereo Tool downloads page:"
-msgstr "Baixe o binário apropriado na página de downloads do Stereo Tool:"
 
 #: frontend/components/Admin/Shoutcast.vue:27
 msgid "Download the Linux x64 binary from the Shoutcast Radio Manager:"
@@ -2108,7 +2099,6 @@ msgstr "Forçar horários da programação"
 msgid "Enlarge Album Art"
 msgstr "Ampliar o Album Art"
 
-#: frontend/components/Admin/StereoTool.vue:82
 msgid "Ensure the library matches your system architecture"
 msgstr "Certifique-se de que a biblioteca corresponda à arquitetura do seu sistema"
 
@@ -2302,7 +2292,6 @@ msgstr "Apenas Seguidores"
 msgid "Footer Text"
 msgstr "Texto do Rodapé"
 
-#: frontend/components/Admin/StereoTool.vue:63
 msgid "For ARM (Raspberry Pi, etc.) installations, choose \"Raspberry Pi Thimeo-ST plugin\"."
 msgstr "Para instalações ARM (Raspberry Pi, etc.), escolha \"Plugin Raspberry Pi Thimeo-ST\"."
 
@@ -2327,11 +2316,9 @@ msgstr "Para atualizações simples em que deseja manter sua configuração atua
 msgid "For some clients, use port:"
 msgstr "Para alguns clientes, use a porta:"
 
-#: frontend/components/Admin/StereoTool.vue:85
 msgid "For the legacy version"
 msgstr "Para a versão antiga"
 
-#: frontend/components/Admin/StereoTool.vue:58
 msgid "For x86/64 installations, choose \"x86/64 Linux Thimeo-ST plugin\"."
 msgstr "Para instalações x86/64, escolha \"x86/64 Linux Thimeo-ST plugin\"."
 
@@ -2693,10 +2680,6 @@ msgstr "Importante: copie a chave abaixo antes de continuar!"
 msgid "In order to install Shoutcast:"
 msgstr "Para instalar o Shoutcast:"
 
-#: frontend/components/Admin/StereoTool.vue:36
-msgid "In order to install Stereo Tool:"
-msgstr "Para instalar o Stereo Tool:"
-
 #: frontend/components/Stations/Webhooks/Form/Generic.vue:33
 msgid "In order to process quickly, web hooks have a short timeout, so the responding service should be optimized to handle the request in under 2 seconds."
 msgstr "Para processar rapidamente, os web hooks têm um tempo limite curto, portanto, o serviço de resposta deve ser otimizado para lidar com a solicitação em menos de 2 segundos."
@@ -2738,14 +2721,8 @@ msgstr "Instalar o Shoutcast"
 msgid "Install Shoutcast 2 DNAS"
 msgstr "Instalar o Shoutcast 2 DNAS"
 
-#: frontend/components/Admin/menu.ts:152
-#: frontend/components/Admin/StereoTool.vue:4
-msgid "Install Stereo Tool"
-msgstr "Instalar o Stereo Tool"
-
 #: frontend/components/Admin/GeoLite.vue:17
 #: frontend/components/Admin/Shoutcast.vue:12
-#: frontend/components/Admin/StereoTool.vue:25
 msgid "Instructions"
 msgstr "Instruções"
 
@@ -3628,10 +3605,6 @@ msgstr "Não Agendado"
 #: frontend/components/Admin/Backups.vue:80
 msgid "Note that restoring a backup will clear your existing database. Never restore backup files from untrusted users."
 msgstr "Note que a restauração de um backup irá limpar seu banco de dados existente. Nunca restaurar arquivos de backup de usuários não confiáveis."
-
-#: frontend/components/Admin/StereoTool.vue:14
-msgid "Note that Stereo Tool can be resource-intensive for both CPU and Memory. Please ensure you have sufficient resources before proceeding."
-msgstr "Observe que o Stereo Tool pode consumir muitos recursos da CPU e da memória. Certifique-se de ter recursos suficientes antes de prosseguir."
 
 #: frontend/components/Stations/BulkMedia.vue:26
 msgid "Note: If your media metadata has UTF-8 characters, you should use a spreadsheet editor that supports UTF-8 encoding, like OpenOffice."
@@ -4623,7 +4596,6 @@ msgstr "Selecionar Todas as Linhas"
 msgid "Select an option here to apply post-processing using an easy preset or tool. You can also manually apply post-processing by editing your Liquidsoap configuration manually."
 msgstr "Selecione uma opção aqui para aplicar o pós-processamento facilmente usando uma predefinição ou ferramenta. Você também pode aplicar manualmente o pós-processamento editando sua configuração do Liquidsoap manualmente."
 
-#: frontend/components/Stations/StereoToolConfig.vue:36
 msgid "Select Configuration File"
 msgstr "Selecionar Arquivo de Configuração"
 
@@ -5230,45 +5202,6 @@ msgstr "Etapa 2: Verifique o código gerado"
 msgid "Steps for configuring a Mastodon application:"
 msgstr "Etapas para configurar um aplicativo do Mastodon:"
 
-#: frontend/components/Admin/Stations/Form/BackendForm.vue:167
-#: frontend/components/Admin/Stations/Form/BackendForm.vue:480
-msgid "Stereo Tool"
-msgstr "Stereo Tool"
-
-#: frontend/components/Admin/Stations/Form/BackendForm.vue:178
-#: frontend/components/Stations/StereoToolConfig.vue:24
-msgid "Stereo Tool documentation."
-msgstr "Documentação do Stereo Tool."
-
-#: frontend/components/Admin/StereoTool.vue:52
-msgid "Stereo Tool Downloads"
-msgstr "Stereo Tool Downloads"
-
-#: frontend/components/Admin/StereoTool.vue:9
-msgid "Stereo Tool is a popular, proprietary tool for software audio processing. Using Stereo Tool, you can customize the sound of your stations using preset configuration files."
-msgstr "Stereo Tool é uma ferramenta popular para processamento de áudio. Usando o Stereo Tool, você pode personalizar o som de suas estações usando arquivos de configuração predefinidos."
-
-#: frontend/components/Admin/Stations/Form/BackendForm.vue:172
-#: frontend/components/Stations/StereoToolConfig.vue:18
-msgid "Stereo Tool is an industry standard for software audio processing. For more information on how to configure it, please refer to the"
-msgstr "Stereo Tool é um software de processamento de áudio. Para obter mais informações sobre como configurá-lo, consulte o"
-
-#: frontend/components/Admin/StereoTool.vue:107
-msgid "Stereo Tool is not currently installed on this installation."
-msgstr "O Stereo Tool não está atualmente instalado nesta instalação."
-
-#: frontend/components/Admin/StereoTool.vue:31
-msgid "Stereo Tool is not free software, and its restrictive license does not allow AzuraCast to distribute the Stereo Tool binary."
-msgstr "O Stereo Tool não é um software gratuito e sua licença restritiva não permite que o AzuraCast distribua o binário do Stereo Tool."
-
-#: frontend/components/Admin/Stations/Form/BackendForm.vue:189
-msgid "Stereo Tool License Key"
-msgstr "Chave de Licença do Stereo Tool"
-
-#: frontend/components/Admin/StereoTool.vue:155
-msgid "Stereo Tool version %{ version } is currently installed."
-msgstr "A versão %{ version } do Stereo Tool esta instalada."
-
 #: frontend/components/Common/PlayButton.vue:59
 #: frontend/components/InlinePlayer.vue:42
 #: frontend/components/Stations/Media/Form/WaveformEditor.vue:29
@@ -5579,10 +5512,6 @@ msgstr "Não há nenhum arquivo de introdução associado a este ponto de montag
 msgid "There is no existing media associated with this episode."
 msgstr "Não há nenhuma mídia existente associada a este episódio."
 
-#: frontend/components/Stations/StereoToolConfig.vue:77
-msgid "There is no Stereo Tool configuration file present."
-msgstr "Não há nenhum arquivo de configuração do Stereo Tool presente."
-
 #: frontend/components/Setup/Register.vue:32
 msgid "This account will have full access to the system, and you'll automatically be logged in to it for the rest of setup."
 msgstr "Esta conta terá acesso completo ao sistema, e você será conectado automaticamente para o restante da configuração."
@@ -5602,10 +5531,6 @@ msgstr "Isso pode fazer com que pareça que sua memória está baixa, enquanto n
 #: frontend/components/Admin/Stations/Form/FrontendForm.vue:146
 msgid "This code will be included in the frontend configuration. Allowed formats are:"
 msgstr "Este código será incluído na configuração do frontend. Os formatos permitidos são:"
-
-#: frontend/components/Stations/StereoToolConfig.vue:40
-msgid "This configuration file should be a valid .sts file exported from Stereo Tool."
-msgstr "Este arquivo de configuração deve ser um arquivo .sts válido exportado do Stereo Tool."
 
 #: frontend/components/Admin/Branding/BrandingForm.vue:107
 msgid "This CSS will be applied to the main management pages, like this one."
@@ -6014,7 +5939,6 @@ msgstr "Não foi possível atualizar."
 msgid "Unassigned Files"
 msgstr "Arquivos Não Atribuídos"
 
-#: frontend/components/Admin/StereoTool.vue:126
 msgid "Uninstall"
 msgstr "Desinstalar"
 
@@ -6131,23 +6055,12 @@ msgstr "Atualizado"
 msgid "Updated successfully."
 msgstr "Atualizado com sucesso."
 
-#: frontend/components/Admin/Stations/Form/BackendForm.vue:203
-msgid "Upload a Stereo Tool configuration file from the \"Broadcasting\" submenu in the station profile."
-msgstr "Envie um arquivo de configuração do Stereo Tool do sub-menu \" Transmissão\" no perfil da estação."
-
 #: frontend/components/Admin/Branding.vue:9
 #: frontend/components/Stations/Branding.vue:13
 msgid "Upload Custom Assets"
 msgstr "Carregar Recursos Personalizados"
 
-#: frontend/components/Admin/Stations/Form/BackendForm.vue:198
-#: frontend/components/Stations/menu.ts:281
-#: frontend/components/Stations/StereoToolConfig.vue:12
-msgid "Upload Stereo Tool Configuration"
-msgstr "Enviar Configuração do Stereo Tool"
-
 #: frontend/components/Admin/Shoutcast.vue:43
-#: frontend/components/Admin/StereoTool.vue:71
 msgid "Upload the file on this page to automatically extract it into the proper directory."
 msgstr "Faça o upload do arquivo nesta página para extraí-lo automaticamente para o diretório adequado."
 

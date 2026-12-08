@@ -413,7 +413,6 @@ msgstr ""
 msgid "Analyze and reprocess the selected media"
 msgstr "Müzik dosyalarını analiz et ve yeniden işle"
 
-#: frontend/components/Admin/StereoTool.vue:76
 msgid "Any of the following file types are accepted:"
 msgstr "Aşağıdaki dosya türlerinden herhangi biri kabul edilir:"
 
@@ -997,7 +996,6 @@ msgstr ""
 
 #: frontend/components/Stations/Fallback.vue:61
 #: frontend/components/Stations/Mounts/Form/Intro.vue:47
-#: frontend/components/Stations/StereoToolConfig.vue:72
 msgid "Clear File"
 msgstr "Dosyayı Temizle"
 
@@ -1287,7 +1285,6 @@ msgstr "Crossfade Seçenekleri"
 msgid "Cue"
 msgstr "Bağla"
 
-#: frontend/components/Stations/StereoToolConfig.vue:56
 msgid "Current Configuration File"
 msgstr "Geçerli Yapılandırma Dosyası"
 
@@ -1297,7 +1294,6 @@ msgstr "Mevcut Özel Geri Dönüş Dosyası"
 
 #: frontend/components/Admin/GeoLite.vue:53
 #: frontend/components/Admin/Shoutcast.vue:52
-#: frontend/components/Admin/StereoTool.vue:94
 msgid "Current Installed Version"
 msgstr "Kurulmuş Mevcut Sürüm"
 
@@ -1763,7 +1759,6 @@ msgstr "Bizi desteklemek için bağış yapın!"
 #: frontend/components/Stations/Fallback.vue:54
 #: frontend/components/Stations/Mounts/Form/Intro.vue:40
 #: frontend/components/Stations/Podcasts/EpisodeForm/Media.vue:40
-#: frontend/components/Stations/StereoToolConfig.vue:65
 #: frontend/components/Stations/Streamers/BroadcastsModal.vue:35
 msgid "Download"
 msgstr "İndir"
@@ -1780,10 +1775,6 @@ msgstr "M3U İndir"
 #: frontend/components/Stations/Profile/StreamsPanel.vue:157
 msgid "Download PLS"
 msgstr "PLS İndir"
-
-#: frontend/components/Admin/StereoTool.vue:43
-msgid "Download the appropriate binary from the Stereo Tool downloads page:"
-msgstr "Uygun ikili dosyayı Stereo Aracı indirme sayfasından indirin:"
 
 #: frontend/components/Admin/Shoutcast.vue:27
 msgid "Download the Linux x64 binary from the Shoutcast Radio Manager:"
@@ -2108,7 +2099,6 @@ msgstr "Program Zamanlarını Zorla"
 msgid "Enlarge Album Art"
 msgstr ""
 
-#: frontend/components/Admin/StereoTool.vue:82
 msgid "Ensure the library matches your system architecture"
 msgstr ""
 
@@ -2302,7 +2292,6 @@ msgstr ""
 msgid "Footer Text"
 msgstr "Alt Bilgi Metni"
 
-#: frontend/components/Admin/StereoTool.vue:63
 msgid "For ARM (Raspberry Pi, etc.) installations, choose \"Raspberry Pi Thimeo-ST plugin\"."
 msgstr ""
 
@@ -2327,11 +2316,9 @@ msgstr ""
 msgid "For some clients, use port:"
 msgstr "DJ Bağlantı Portu: "
 
-#: frontend/components/Admin/StereoTool.vue:85
 msgid "For the legacy version"
 msgstr ""
 
-#: frontend/components/Admin/StereoTool.vue:58
 msgid "For x86/64 installations, choose \"x86/64 Linux Thimeo-ST plugin\"."
 msgstr ""
 
@@ -2693,10 +2680,6 @@ msgstr "Önemli: Devam etmeden önce aşağıdaki anahtarı kopyalayın!"
 msgid "In order to install Shoutcast:"
 msgstr "Shoutcast'i yüklemek için:"
 
-#: frontend/components/Admin/StereoTool.vue:36
-msgid "In order to install Stereo Tool:"
-msgstr "Stereo Aracını kurmak için:"
-
 #: frontend/components/Stations/Webhooks/Form/Generic.vue:33
 msgid "In order to process quickly, web hooks have a short timeout, so the responding service should be optimized to handle the request in under 2 seconds."
 msgstr "Hızlı bir şekilde işlemek için web kancalarının kısa bir zaman aşımı vardır. Bu nedenle yanıt veren hizmet isteği 2 saniyeden daha kısa sürede ele alacak şekilde optimize edilmelidir."
@@ -2738,14 +2721,8 @@ msgstr "Shoutcast Kurulumu"
 msgid "Install Shoutcast 2 DNAS"
 msgstr "Shoutcast Kurulumu"
 
-#: frontend/components/Admin/menu.ts:152
-#: frontend/components/Admin/StereoTool.vue:4
-msgid "Install Stereo Tool"
-msgstr "Stereo Aracını Yükle"
-
 #: frontend/components/Admin/GeoLite.vue:17
 #: frontend/components/Admin/Shoutcast.vue:12
-#: frontend/components/Admin/StereoTool.vue:25
 msgid "Instructions"
 msgstr "Talimatlar"
 
@@ -3628,10 +3605,6 @@ msgstr "Planlanmadı"
 #: frontend/components/Admin/Backups.vue:80
 msgid "Note that restoring a backup will clear your existing database. Never restore backup files from untrusted users."
 msgstr "Bir yedeğin geri yüklenmesinin mevcut veritabanınızı temizleyeceğini unutmayın. Hiçbir zaman güvenilmeyen kullanıcılardan yedekleme dosyalarını geri yüklemeyin."
-
-#: frontend/components/Admin/StereoTool.vue:14
-msgid "Note that Stereo Tool can be resource-intensive for both CPU and Memory. Please ensure you have sufficient resources before proceeding."
-msgstr "Stereo Aracının hem CPU hem de Bellek açısından yoğun kaynak kullanabileceğini unutmayın. Lütfen devam etmeden önce yeterli kaynağa sahip olduğunuzdan emin olun."
 
 #: frontend/components/Stations/BulkMedia.vue:26
 msgid "Note: If your media metadata has UTF-8 characters, you should use a spreadsheet editor that supports UTF-8 encoding, like OpenOffice."
@@ -4623,7 +4596,6 @@ msgstr ""
 msgid "Select an option here to apply post-processing using an easy preset or tool. You can also manually apply post-processing by editing your Liquidsoap configuration manually."
 msgstr "Kolay bir ön ayar veya araç kullanarak ses işlemeyi uygulamak için burada bir seçenek belirleyin. Liquidsoap konfigürasyonunuzu manuel olarak düzenleyerek ses işleme işlemlerini manuel olarak da uygulayabilirsiniz."
 
-#: frontend/components/Stations/StereoToolConfig.vue:36
 msgid "Select Configuration File"
 msgstr "Yapılandırma Dosyasını Seçin"
 
@@ -5230,45 +5202,6 @@ msgstr "Adım 2: Oluşturulan Kodu Doğrulayın"
 msgid "Steps for configuring a Mastodon application:"
 msgstr "Bir Mastodon uygulamasını yapılandırma adımları:"
 
-#: frontend/components/Admin/Stations/Form/BackendForm.vue:167
-#: frontend/components/Admin/Stations/Form/BackendForm.vue:480
-msgid "Stereo Tool"
-msgstr "Stereo Aracı"
-
-#: frontend/components/Admin/Stations/Form/BackendForm.vue:178
-#: frontend/components/Stations/StereoToolConfig.vue:24
-msgid "Stereo Tool documentation."
-msgstr "Stereo Aracı belgeleri."
-
-#: frontend/components/Admin/StereoTool.vue:52
-msgid "Stereo Tool Downloads"
-msgstr "Stereo Aracı İndirmeleri"
-
-#: frontend/components/Admin/StereoTool.vue:9
-msgid "Stereo Tool is a popular, proprietary tool for software audio processing. Using Stereo Tool, you can customize the sound of your stations using preset configuration files."
-msgstr ""
-
-#: frontend/components/Admin/Stations/Form/BackendForm.vue:172
-#: frontend/components/Stations/StereoToolConfig.vue:18
-msgid "Stereo Tool is an industry standard for software audio processing. For more information on how to configure it, please refer to the"
-msgstr "Stereo Aracı yazılım ses işleme için bir endüstri standardıdır. Nasıl yapılandırılacağı hakkında daha fazla bilgi için lütfen bkz"
-
-#: frontend/components/Admin/StereoTool.vue:107
-msgid "Stereo Tool is not currently installed on this installation."
-msgstr "Stereo Aracı şu anda kurulu değil."
-
-#: frontend/components/Admin/StereoTool.vue:31
-msgid "Stereo Tool is not free software, and its restrictive license does not allow AzuraCast to distribute the Stereo Tool binary."
-msgstr "Stereo Aracı ücretsiz bir yazılım değildir ve kısıtlayıcı lisansı AzuraCast'ın Stereo Araç ikili dosyasını dağıtmasına izin vermez."
-
-#: frontend/components/Admin/Stations/Form/BackendForm.vue:189
-msgid "Stereo Tool License Key"
-msgstr "Stereo Aracı Lisans Anahtarı"
-
-#: frontend/components/Admin/StereoTool.vue:155
-msgid "Stereo Tool version %{ version } is currently installed."
-msgstr "Stereo Aracı %{ version } sürümü şu anda yüklü."
-
 #: frontend/components/Common/PlayButton.vue:59
 #: frontend/components/InlinePlayer.vue:42
 #: frontend/components/Stations/Media/Form/WaveformEditor.vue:29
@@ -5579,10 +5512,6 @@ msgstr "Bu bağlantı noktasıyla ilişkilendirilmiş mevcut bir karşılama mü
 msgid "There is no existing media associated with this episode."
 msgstr "Bu bölümle ilişkilendirilmiş mevcut medya dosyası yok."
 
-#: frontend/components/Stations/StereoToolConfig.vue:77
-msgid "There is no Stereo Tool configuration file present."
-msgstr "Stereo Aracı konfigürasyon dosyası mevcut değil."
-
 #: frontend/components/Setup/Register.vue:32
 msgid "This account will have full access to the system, and you'll automatically be logged in to it for the rest of setup."
 msgstr "Bu hesap sisteme tam erişime sahip olacak ve kurulumun geri kalanında otomatik olarak oturum açmış olacaksınız."
@@ -5602,10 +5531,6 @@ msgstr "Bu aslında değilken hafızanızın düşükmüş gibi görünmesine ne
 #: frontend/components/Admin/Stations/Form/FrontendForm.vue:146
 msgid "This code will be included in the frontend configuration. Allowed formats are:"
 msgstr "Bu kod frontend yapılandırmasına dahil edilecektir. İzin verilen biçimler şunlardır:"
-
-#: frontend/components/Stations/StereoToolConfig.vue:40
-msgid "This configuration file should be a valid .sts file exported from Stereo Tool."
-msgstr "Bu yapılandırma dosyası Stereo Aracı'ndan dışa aktarılan geçerli bir .sts dosyası olmalıdır."
 
 #: frontend/components/Admin/Branding/BrandingForm.vue:107
 msgid "This CSS will be applied to the main management pages, like this one."
@@ -6013,7 +5938,6 @@ msgstr "Güncelleme yapılamıyor."
 msgid "Unassigned Files"
 msgstr "Atanmamış Dosyalar"
 
-#: frontend/components/Admin/StereoTool.vue:126
 msgid "Uninstall"
 msgstr ""
 
@@ -6130,23 +6054,12 @@ msgstr "Güncellendi"
 msgid "Updated successfully."
 msgstr "Başarıyla güncellendi."
 
-#: frontend/components/Admin/Stations/Form/BackendForm.vue:203
-msgid "Upload a Stereo Tool configuration file from the \"Broadcasting\" submenu in the station profile."
-msgstr "Radyo profilindeki \"Yayın\" alt menüsünden bir Stereo Aracı yapılandırma dosyası yükleyin."
-
 #: frontend/components/Admin/Branding.vue:9
 #: frontend/components/Stations/Branding.vue:13
 msgid "Upload Custom Assets"
 msgstr "Marka Görünümü Özelleştir"
 
-#: frontend/components/Admin/Stations/Form/BackendForm.vue:198
-#: frontend/components/Stations/menu.ts:281
-#: frontend/components/Stations/StereoToolConfig.vue:12
-msgid "Upload Stereo Tool Configuration"
-msgstr "Stereo Aracı Yapılandırmasını Yükle"
-
 #: frontend/components/Admin/Shoutcast.vue:43
-#: frontend/components/Admin/StereoTool.vue:71
 msgid "Upload the file on this page to automatically extract it into the proper directory."
 msgstr "Otomatik olarak uygun dizine çıkarmak için dosyayı bu sayfaya yükleyin."
 

@@ -21,7 +21,6 @@
                 />
 
                 <admin-stations-backend-form
-                    :is-stereo-tool-installed="isStereoToolInstalled"
                 />
 
                 <admin-stations-hls-form/>
@@ -87,7 +86,6 @@ interface StationFormProps extends ApiAdminVueStationsFormProps {
 }
 
 const props = withDefaults(defineProps<StationFormProps>(), {
-    isStereoToolInstalled: false,
     editUrl: null,
     isModal: false,
 });

@@ -300,56 +300,5 @@ final class StationRepository extends Repository
         $this->em->flush();
     }
 
-    public function setStereoToolConfiguration(
-        Station $station,
-        UploadedFile $file,
-        ?ExtendedFilesystemInterface $fs = null
-    ): void {
-        $fs ??= StationFilesystems::buildConfigFilesystem($station);
 
-        $backendConfig = $station->backend_config;
-
-        if (null !== $backendConfig->stereo_tool_configuration_path) {
-            $this->doDeleteStereoToolConfiguration($station, $fs);
-            $backendConfig->stereo_tool_configuration_path = null;
-        }
-
-        $stereoToolConfigurationPath = 'stereo-tool.sts';
-        $fs->uploadAndDeleteOriginal($file->getUploadedPath(), $stereoToolConfigurationPath);
-
-        $backendConfig->stereo_tool_configuration_path = $stereoToolConfigurationPath;
-        $station->backend_config = $backendConfig;
-
-        $this->em->persist($station);
-        $this->em->flush();
-    }
-
-    public function doDeleteStereoToolConfiguration(
-        Station $station,
-        ?ExtendedFilesystemInterface $fs = null
-    ): void {
-        $backendConfig = $station->backend_config;
-        $configPath = $backendConfig->stereo_tool_configuration_path;
-
-        if (null === $configPath) {
-            return;
-        }
-
-        $fs ??= StationFilesystems::buildConfigFilesystem($station);
-        $fs->delete($configPath);
-    }
-
-    public function clearStereoToolConfiguration(
-        Station $station,
-        ?ExtendedFilesystemInterface $fs = null
-    ): void {
-        $this->doDeleteStereoToolConfiguration($station, $fs);
-
-        $backendConfig = $station->backend_config;
-        $backendConfig->stereo_tool_configuration_path = null;
-        $station->backend_config = $backendConfig;
-
-        $this->em->persist($station);
-        $this->em->flush();
-    }
 }

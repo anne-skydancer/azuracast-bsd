@@ -19,10 +19,7 @@ export type StationRecord = Omit<
 > & {
     frontend_config: Required<Omit<StationFrontendConfiguration,
         "supervisor_port" | "supervisor_username" | "supervisor_password">>;
-    backend_config: Omit<
-        Required<StationBackendConfiguration>,
-        "stereo_tool_configuration_path"
-    >;
+    backend_config: Required<StationBackendConfiguration>;
     media_storage_location: string | number;
     recordings_storage_location: string | number;
     podcasts_storage_location: string | number;
@@ -68,7 +65,6 @@ export const useAdminStationsForm = defineStore("form-admin-stations", () => {
             share_encoders: false,
             audio_processing_method: AudioProcessingMethods.None,
             post_processing_include_live: true,
-            stereo_tool_license_key: "",
             enable_auto_cue: false,
             enable_replaygain_metadata: false,
             telnet_port: null,
@@ -161,7 +157,6 @@ export const useAdminStationsForm = defineStore("form-admin-stations", () => {
                     fields.backend_config.share_encoders,
                     fields.backend_config.audio_processing_method,
                     fields.backend_config.post_processing_include_live,
-                    fields.backend_config.stereo_tool_license_key,
                     fields.backend_config.enable_auto_cue,
                     fields.backend_config.enable_replaygain_metadata,
                     fields.backend_config.telnet_port,

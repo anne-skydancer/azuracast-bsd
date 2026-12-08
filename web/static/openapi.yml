@@ -1279,49 +1279,6 @@ paths:
           $ref: '#/components/responses/RecordNotFound'
         '500':
           $ref: '#/components/responses/GenericError'
-  /admin/stereo_tool:
-    get:
-      tags:
-        - 'Administration: General'
-      summary: 'Get information about the Stereo Tool installation.'
-      operationId: getStereoTool
-      responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Api_Admin_StereoToolStatus'
-        '403':
-          $ref: '#/components/responses/AccessDenied'
-        '500':
-          $ref: '#/components/responses/GenericError'
-    post:
-      tags:
-        - 'Administration: General'
-      summary: 'Upload a new Stereo Tool binary.'
-      operationId: postStereoTool
-      requestBody:
-        $ref: '#/components/requestBodies/FlowFileUpload'
-      responses:
-        '200':
-          $ref: '#/components/responses/Success'
-        '403':
-          $ref: '#/components/responses/AccessDenied'
-        '500':
-          $ref: '#/components/responses/GenericError'
-    delete:
-      tags:
-        - 'Administration: General'
-      summary: 'Removes the installed Stereo Tool binary.'
-      operationId: deleteStereoTool
-      responses:
-        '200':
-          $ref: '#/components/responses/Success'
-        '403':
-          $ref: '#/components/responses/AccessDenied'
-        '500':
-          $ref: '#/components/responses/GenericError'
   /admin/storage_locations:
     get:
       tags:
@@ -5385,64 +5342,6 @@ paths:
           $ref: '#/components/responses/RecordNotFound'
         '500':
           $ref: '#/components/responses/GenericError'
-  '/station/{station_id}/stereo-tool-configuration':
-    get:
-      tags:
-        - 'Stations: Broadcasting'
-      summary: 'Get the Stereo Tool configuration file for a station.'
-      operationId: getStereoToolConfiguration
-      parameters:
-        -
-          $ref: '#/components/parameters/StationIdRequired'
-      responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Api_UploadedRecordStatus'
-        '403':
-          $ref: '#/components/responses/AccessDenied'
-        '404':
-          $ref: '#/components/responses/RecordNotFound'
-        '500':
-          $ref: '#/components/responses/GenericError'
-    post:
-      tags:
-        - 'Stations: Broadcasting'
-      summary: 'Update the Stereo Tool configuration file for a station.'
-      operationId: postStereoToolConfiguration
-      parameters:
-        -
-          $ref: '#/components/parameters/StationIdRequired'
-      requestBody:
-        $ref: '#/components/requestBodies/FlowFileUpload'
-      responses:
-        '200':
-          $ref: '#/components/responses/Success'
-        '403':
-          $ref: '#/components/responses/AccessDenied'
-        '404':
-          $ref: '#/components/responses/RecordNotFound'
-        '500':
-          $ref: '#/components/responses/GenericError'
-    delete:
-      tags:
-        - 'Stations: Broadcasting'
-      summary: 'Removes the Stereo Tool configuration file for a station.'
-      operationId: deleteStereoToolConfiguration
-      parameters:
-        -
-          $ref: '#/components/parameters/StationIdRequired'
-      responses:
-        '200':
-          $ref: '#/components/responses/Success'
-        '403':
-          $ref: '#/components/responses/AccessDenied'
-        '404':
-          $ref: '#/components/responses/RecordNotFound'
-        '500':
-          $ref: '#/components/responses/GenericError'
   '/station/{station_id}/streamers':
     get:
       tags:
@@ -6803,14 +6702,6 @@ components:
           items:
             $ref: '#/components/schemas/Api_LogType'
       type: object
-    Api_Admin_StereoToolStatus:
-      required:
-        - version
-      properties:
-        version:
-          type: string
-          nullable: true
-      type: object
     Api_Admin_StorageLocation:
       type: object
       allOf:
@@ -6929,7 +6820,6 @@ components:
       required:
         - timezones
         - countries
-        - isStereoToolInstalled
       properties:
         timezones:
           type: object
@@ -6939,8 +6829,6 @@ components:
           type: object
           additionalProperties:
             type: string
-        isStereoToolInstalled:
-          type: boolean
       type: object
     Api_Admin_Vue_StationsProps:
       required:
@@ -9402,12 +9290,6 @@ components:
           type: string
         post_processing_include_live:
           type: boolean
-        stereo_tool_license_key:
-          type: string
-          nullable: true
-        stereo_tool_configuration_path:
-          type: string
-          nullable: true
         enable_replaygain_metadata:
           type: boolean
         crossfade_type:
@@ -10233,11 +10115,9 @@ components:
       enum:
         - none
         - nrj
-        - stereo_tool
       x-enumNames:
         - None
         - Nrj
-        - StereoTool
     BackendAdapters:
       type: string
       enum:

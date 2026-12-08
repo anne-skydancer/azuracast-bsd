@@ -1,0 +1,18 @@
+{
+  "scope": "Stereo Tool source removal; GeoLite unchanged",
+  "rust_unit": {
+    "passed": 138,
+    "failed": 0,
+    "ignored": 2
+  },
+  "process_suite": {
+    "passed": 20,
+    "failed": 2,
+    "failures_reproduced_on_unchanged_baseline": true
+  },
+  "obsolete_processor_never_executes": true,
+  "php_regression": "PASS",
+  "frontend_typecheck": "PASS",
+  "frontend_build": "PASS",
+  "production_changed": false
+}

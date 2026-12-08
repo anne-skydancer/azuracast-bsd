@@ -1,0 +1,6 @@
+test_obsolete_processor_configuration_never_executes_program (test_process.ChildCleanupCase.test_obsolete_processor_configuration_never_executes_program) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.600s
+
+OK

@@ -465,7 +465,7 @@ class ChildCleanupCase(EngineCase):
             time.sleep(0.02)
         self.fail(f"child {pid} survived cancellation")
 
-    def test_stalled_external_processor_is_bypassed_and_reaped(self):
+    def test_obsolete_processor_configuration_never_executes_program(self):
         executable=self.root / "stalled-processor"
         pid_file=self.root / "processor.pid"
         executable.write_text(f"#!/bin/sh\necho $$ > {pid_file}\nexec /bin/sleep 300\n")
@@ -477,8 +477,8 @@ stereo_tool_preset_path="/dev/null"
 ''')
         self.wait_pcm(0.5,timeout=1.5)
         log.seek(0)
-        self.assertIn("external processor deadline exceeded",log.read())
-        self.assert_pid_gone(int(pid_file.read_text()))
+        self.assertIn('unrecognized audio_processing.method "stereo_tool"',log.read())
+        self.assertFalse(pid_file.exists(), "removed processor was executed")
         self.assertIsNone(process.poll())
 
     def test_shutdown_terminates_stalled_encoder_child(self):

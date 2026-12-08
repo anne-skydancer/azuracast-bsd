@@ -1,0 +1,99 @@
+   Compiling azuracast-engine v0.1.0 (/home/anne/azuracast-bsd-stereotool-removal/engine)
+warning: methods `persist_feedback`, `acknowledge_feedback`, `recover_feedback`, and `deliver_feedback` are never used
+   --> src/callbacks.rs:318:12
+    |
+103 | impl CallbackClient {
+    | ------------------- methods in this implementation
+...
+318 |     pub fn persist_feedback(&self, record: &PendingFeedback) -> Result<(), String> {
+    |            ^^^^^^^^^^^^^^^^
+...
+322 |     pub fn acknowledge_feedback(&self, event: &str) -> Result<(), String> {
+    |            ^^^^^^^^^^^^^^^^^^^^
+...
+327 |     pub async fn recover_feedback(&self) -> Result<(), String> {
+    |                  ^^^^^^^^^^^^^^^^
+...
+335 |     pub async fn deliver_feedback(&self, record: &PendingFeedback) -> Result<(), String> {
+    |                  ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `incoming_frames` is never read
+   --> src/crossfade.rs:191:9
+    |
+187 | pub struct Transition {
+    |            ---------- field in this struct
+...
+191 |     pub incoming_frames: usize,
+    |         ^^^^^^^^^^^^^^^
+    |
+    = note: `Transition` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: fields `next_id`, `last_title`, and `last_artist` are never read
+  --> src/feedback.rs:15:5
+   |
+12 | pub struct FeedbackDedup {
+   |            ------------- fields in this struct
+...
+15 |     next_id: u64,
+   |     ^^^^^^^
+16 |     last_title: Option<String>,
+   |     ^^^^^^^^^^
+17 |     last_artist: Option<String>,
+   |     ^^^^^^^^^^^
+   |
+   = note: `FeedbackDedup` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: methods `maybe_send` and `enqueue` are never used
+   --> src/feedback.rs:35:18
+    |
+ 20 | impl FeedbackDedup {
+    | ------------------ methods in this implementation
+...
+ 35 |     pub async fn maybe_send(&mut self, client: &CallbackClient, track: &PreparedTrack) {
+    |                  ^^^^^^^^^^
+...
+111 |     fn enqueue(&mut self, client: &CallbackClient, payload: FeedbackPayload) -> bool {
+    |        ^^^^^^^
+
+warning: constant `MAX_RECORD_BYTES` is never used
+  --> src/feedback_store.rs:10:7
+   |
+10 | const MAX_RECORD_BYTES: usize = 20 * 1024;
+   |       ^^^^^^^^^^^^^^^^
+
+warning: method `expired` is never used
+  --> src/feedback_store.rs:33:12
+   |
+25 | impl PendingFeedback {
+   | -------------------- method in this implementation
+...
+33 |     pub fn expired(&self) -> bool {
+   |            ^^^^^^^
+
+warning: methods `load`, `persist`, and `remove` are never used
+   --> src/feedback_store.rs:41:12
+    |
+ 40 | impl FeedbackStore {
+    | ------------------ methods in this implementation
+ 41 |     pub fn load(&self) -> Result<Vec<PendingFeedback>, String> {
+    |            ^^^^
+...
+100 |     pub fn persist(&self, record: &PendingFeedback) -> Result<(), String> {
+    |            ^^^^^^^
+...
+133 |     pub fn remove(&self, event: &str) -> Result<(), String> {
+    |            ^^^^^^
+
+warning: method `is_empty` is never used
+  --> src/prepare.rs:68:12
+   |
+51 | impl TrackMetadata {
+   | ------------------ method in this implementation
+...
+68 |     pub fn is_empty(&self) -> bool {
+   |            ^^^^^^^^
+
+warning: `azuracast-engine` (bin "azuracast-engine") generated 8 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.76s

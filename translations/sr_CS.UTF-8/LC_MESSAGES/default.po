@@ -940,8 +940,6 @@ msgstr "Očisti Keš"
 #: vue/components/Stations/Fallback.vue:57
 #: vue/components/Stations/Mounts/Form/Intro.vue:38
 #: vue/components/Stations/Mounts/Form/Intro.vue:43
-#: vue/components/Stations/StereoToolConfig.vue:63
-#: vue/components/Stations/StereoToolConfig.vue:67
 msgid "Clear File"
 msgstr "Ukloni fajl"
 
@@ -1248,7 +1246,6 @@ msgstr ""
 msgid "Cue"
 msgstr ""
 
-#: vue/components/Stations/StereoToolConfig.vue:55
 msgid "Current Configuration File"
 msgstr ""
 
@@ -1258,7 +1255,6 @@ msgstr ""
 
 #: vue/components/Admin/GeoLite.vue:53
 #: vue/components/Admin/Shoutcast.vue:52
-#: vue/components/Admin/StereoTool.vue:73
 msgid "Current Installed Version"
 msgstr ""
 
@@ -1760,7 +1756,6 @@ msgstr ""
 #: vue/components/Stations/Fallback.vue:50
 #: vue/components/Stations/Mounts/Form/Intro.vue:35
 #: vue/components/Stations/Podcasts/EpisodeForm/Media.vue:35
-#: vue/components/Stations/StereoToolConfig.vue:60
 #: vue/components/Stations/Streamers/BroadcastsModal.vue:29
 msgid "Download"
 msgstr ""
@@ -1776,10 +1771,6 @@ msgstr ""
 
 #: vue/components/Stations/Profile/StreamsPanel.vue:157
 msgid "Download PLS"
-msgstr ""
-
-#: vue/components/Admin/StereoTool.vue:42
-msgid "Download the appropriate binary from the Stereo Tool downloads page:"
 msgstr ""
 
 #: vue/components/Admin/Shoutcast.vue:27
@@ -2229,7 +2220,6 @@ msgstr ""
 msgid "Footer Text"
 msgstr ""
 
-#: vue/components/Admin/StereoTool.vue:59
 msgid "For ARM (Raspberry Pi, etc.) installations, choose \"Raspberry Pi Thimeo-ST plugin\"."
 msgstr ""
 
@@ -2254,7 +2244,6 @@ msgstr ""
 msgid "For some clients, use port:"
 msgstr ""
 
-#: vue/components/Admin/StereoTool.vue:54
 msgid "For x86/64 installations, choose \"x86/64 Linux Thimeo-ST plugin\"."
 msgstr ""
 
@@ -2608,10 +2597,6 @@ msgstr ""
 msgid "In order to install Shoutcast:"
 msgstr ""
 
-#: vue/components/Admin/StereoTool.vue:36
-msgid "In order to install Stereo Tool:"
-msgstr ""
-
 #: vue/components/Stations/Webhooks/Form/Generic.vue:33
 msgid "In order to process quickly, web hooks have a short timeout, so the responding service should be optimized to handle the request in under 2 seconds."
 msgstr ""
@@ -2657,18 +2642,12 @@ msgstr ""
 msgid "Install Shoutcast 2 DNAS"
 msgstr ""
 
-#: vue/components/Admin/menu.ts:150
-#: vue/components/Admin/StereoTool.vue:4
-msgid "Install Stereo Tool"
-msgstr ""
-
 #: vue/components/Admin/Stations/Form/BackendForm.vue:194
 msgid "Instruct Liquidsoap to use any replaygain metadata associated with a song to control its volume level. This may increase CPU consumption."
 msgstr ""
 
 #: vue/components/Admin/GeoLite.vue:17
 #: vue/components/Admin/Shoutcast.vue:12
-#: vue/components/Admin/StereoTool.vue:20
 msgid "Instructions"
 msgstr ""
 
@@ -4442,7 +4421,6 @@ msgstr ""
 msgid "Select an option here to apply post-processing using an easy preset or tool. You can also manually apply post-processing by editing your Liquidsoap configuration manually."
 msgstr ""
 
-#: vue/components/Stations/StereoToolConfig.vue:35
 msgid "Select Configuration File"
 msgstr ""
 
@@ -5027,49 +5005,6 @@ msgstr ""
 msgid "Steps for configuring a Twitter application:"
 msgstr ""
 
-#: vue/components/Admin/Stations/Form/BackendForm.vue:123
-#: vue/components/Admin/Stations/Form/BackendForm.vue:434
-msgid "Stereo Tool"
-msgstr ""
-
-#: vue/components/Admin/StereoTool.vue:25
-msgid "Stereo Tool can be resource-intensive for both CPU and Memory. Please ensure you have sufficient resources before proceeding."
-msgstr ""
-
-#: vue/components/Admin/Stations/Form/BackendForm.vue:131
-#: vue/components/Stations/StereoToolConfig.vue:20
-msgid "Stereo Tool documentation."
-msgstr ""
-
-#: vue/components/Admin/StereoTool.vue:46
-msgid "Stereo Tool Downloads"
-msgstr ""
-
-#: vue/components/Admin/StereoTool.vue:9
-msgid "Stereo Tool is a popular, proprietary tool for software audio processing. Using Stereo Tool, you can customize the sound of your stations using preset configuration files."
-msgstr ""
-
-#: vue/components/Admin/Stations/Form/BackendForm.vue:128
-#: vue/components/Stations/StereoToolConfig.vue:18
-msgid "Stereo Tool is an industry standard for software audio processing. For more information on how to configure it, please refer to the"
-msgstr ""
-
-#: vue/components/Admin/StereoTool.vue:83
-msgid "Stereo Tool is not currently installed on this installation."
-msgstr ""
-
-#: vue/components/Admin/StereoTool.vue:31
-msgid "Stereo Tool is not free software, and its restrictive license does not allow AzuraCast to distribute the Stereo Tool binary."
-msgstr ""
-
-#: vue/components/Admin/Stations/Form/BackendForm.vue:145
-msgid "Stereo Tool License Key"
-msgstr ""
-
-#: vue/components/Admin/StereoTool.vue:134
-msgid "Stereo Tool version %{ version } is currently installed."
-msgstr ""
-
 #: vue/components/Common/PlayButton.vue:63
 #: vue/components/InlinePlayer.vue:39
 #: vue/components/Stations/Media/Form/WaveformEditor.vue:28
@@ -5394,10 +5329,6 @@ msgstr ""
 msgid "There is no existing media associated with this episode."
 msgstr ""
 
-#: vue/components/Stations/StereoToolConfig.vue:76
-msgid "There is no Stereo Tool configuration file present."
-msgstr ""
-
 #: vue/components/Setup/Register.vue:32
 msgid "This account will have full access to the system, and you'll automatically be logged in to it for the rest of setup."
 msgstr ""
@@ -5412,10 +5343,6 @@ msgstr ""
 
 #: vue/components/Admin/Stations/Form/FrontendForm.vue:146
 msgid "This code will be included in the frontend configuration. Allowed formats are:"
-msgstr ""
-
-#: vue/components/Stations/StereoToolConfig.vue:39
-msgid "This configuration file should be a valid .sts file exported from Stereo Tool."
 msgstr ""
 
 #: vue/components/Admin/Branding/BrandingForm.vue:107
@@ -5817,8 +5744,6 @@ msgstr ""
 msgid "Unassigned Files"
 msgstr ""
 
-#: vue/components/Admin/StereoTool.vue:101
-#: vue/components/Admin/StereoTool.vue:98
 msgid "Uninstall"
 msgstr ""
 
@@ -5930,23 +5855,12 @@ msgstr "Izmenjeno"
 msgid "Updated successfully."
 msgstr ""
 
-#: vue/components/Admin/Stations/Form/BackendForm.vue:159
-msgid "Upload a Stereo Tool configuration file from the \"Broadcasting\" submenu in the station profile."
-msgstr ""
-
 #: vue/components/Admin/Branding.vue:9
 #: vue/components/Stations/Branding.vue:10
 msgid "Upload Custom Assets"
 msgstr "Uvezi Svoje Matarijale"
 
-#: vue/components/Admin/Stations/Form/BackendForm.vue:154
-#: vue/components/Stations/menu.ts:268
-#: vue/components/Stations/StereoToolConfig.vue:9
-msgid "Upload Stereo Tool Configuration"
-msgstr ""
-
 #: vue/components/Admin/Shoutcast.vue:43
-#: vue/components/Admin/StereoTool.vue:64
 msgid "Upload the file on this page to automatically extract it into the proper directory."
 msgstr "Fajlovi koje unesete na ovoj stranici će automatski biti otpakovani u smešteni u odgovarajuće direktorijume."
 

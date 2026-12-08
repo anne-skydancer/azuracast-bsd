@@ -11,7 +11,6 @@ enum AudioProcessingMethods: string
 {
     case None = 'none';
     case Nrj = 'nrj';
-    case StereoTool = 'stereo_tool';
 
     public function getValue(): string
     {

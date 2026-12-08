@@ -178,7 +178,6 @@ mkdir -p /var/azuracast/www /var/azuracast/stations /var/azuracast/www_tmp \
     /var/azuracast/sftpgo/backups \
     /var/azuracast/sftpgo/env.d \
     /var/azuracast/storage/uploads \
-    /var/azuracast/storage/stereo_tool \
     /var/azuracast/storage/geoip \
     /var/azuracast/storage/sftpgo \
     /var/azuracast/storage/acme \
