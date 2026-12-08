@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "members": 10,
+  "host_sha256": "aab5f555e16996adbba35cfc8cfa98d6a7d45e4706336fd809fbc414a7e1236b",
+  "bundle_sha256": "368b76307e2c42cbce0c6ae7c3b3aa9f0e43e1b38067a0ba268188c4d5e47434",
+  "module_sha256": "6c7100fb4e7d4999c104cc37028e052de5c84d51b1a40c319c313aef98c205c3",
+  "executed": false,
+  "private_key_in_bundle": false
+}
