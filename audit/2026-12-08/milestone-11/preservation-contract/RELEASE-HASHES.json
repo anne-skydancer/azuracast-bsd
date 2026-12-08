@@ -1,0 +1,33 @@
+{
+  "qualification_revision": "6f6691128de726f9f9bfe3b5466b9f5a65bc7326",
+  "native_directory": "/home/anne/.cache/azuracast-qualification/application/milestone11/proven-boot.es857gdw",
+  "gatekeeper_directory": "/jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone11/proven-boot.es857gdw",
+  "host_sha256": "81ef35e7bd4d5ee7379bff9423e197ef5fa7a074057146f9842ffe043f0fbb35",
+  "payload_sha256": {
+    "prove_finish.py": "d1b19bce2725bd2b6cecf607f7b055a3fee02f1eb8eecb665f4776f207844993",
+    "preservation_contract.php": "98dcf1336eb3fc00171aafd966976e518cb2c01a23fea7331e8d90f732332d22",
+    "storage_usage_proof.php": "d04a1485a4d3e1bdcc6fc10eea72e8a4118b29c467940be43b06096209275879",
+    "installed_slice.php": "e7bd356efd3e7c473f5edcbdd410b4cb249b899cf9534e86a5ac63060e98f8af"
+  },
+  "installed_source_hashes_required": {
+    "usr/local/share/azuracast/backend/bin/azuractl": "100caac2fe12a1f0cbc31c6128fbc53bc39a44c041a42b91578f9a29760434fd",
+    "usr/local/share/azuracast/backend/src/Bootstrap/NativeConfiguration.php": "6c1d733ebc2ff11972b2a27c8d4c949efae94cbac33d8debfcf59ac2596a76e6"
+  },
+  "handoff_sha256": "b28917af932bd4b2dcce00de3abc452de0285a30d5027873d5b38079ffcc6ffa",
+  "original_attempt": "/root/m11-initialized-launch.hOiS1Zg1",
+  "requires_original_marker_and_deltas": true,
+  "preserves_original_once_marker": true,
+  "no_source_update": true,
+  "no_installation": true,
+  "no_bootstrap": true,
+  "no_station_start_replay": true,
+  "no_preboot_40s_replay": true,
+  "executed": false,
+  "remaining": [
+    "exact-original-counter-only-proof",
+    "persisted-queue-history",
+    "log-rotation",
+    "named-jail-boot",
+    "postboot24s-four-listeners-and-new-history"
+  ]
+}
