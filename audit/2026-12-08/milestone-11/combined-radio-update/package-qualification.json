@@ -1,7 +1,7 @@
 {
   "component": {
     "module": "/home/anne/.cache/azuracast-qualification/application/milestone11/stereo-package-upgrade-20261208/package-update.py",
-    "module_sha256": "0f166ea61d4688cd9356c4ea70a52ed96a4453c9ef99951ea633765268a0286f",
+    "module_sha256": "6c7100fb4e7d4999c104cc37028e052de5c84d51b1a40c319c313aef98c205c3",
     "package_inputs": "/home/anne/.cache/azuracast-qualification/application/milestone11/stereo-package-upgrade-20261208/package-inputs-v2.tar.gz",
     "package_inputs_sha256": "4bd5678b11e39c68e97c6eb0e43efc81b962f63376ef70017257c7174f7cfa49",
     "source_revision": "4cd2747ed2b002a29a17d2b6f25d31023a134a7d",
@@ -48,5 +48,6 @@
   "qualification_limits": [
     "Two existing process-suite failures reproduced on unchanged baseline: feedback-order count and live-input metadata starvation; unrelated to processor removal"
   ],
-  "source_engine_tree": "e11aa9cf3a2032427d990cf229ab3b67e5cf7ea1"
+  "source_engine_tree": "e11aa9cf3a2032427d990cf229ab3b67e5cf7ea1",
+  "metadata_comparison": "Native rollback archive equals installed full engine metadata; unordered library lists accepted; ABI drift rejected. All declared stable metadata now verified on archive versus installation."
 }

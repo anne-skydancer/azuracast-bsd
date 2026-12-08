@@ -49,7 +49,7 @@ def main():
  state={'status':'running','phase':'preflight','root_evidence':str(work),'phases':{},'dashboard':'https://radioskydancer.skydancerfamily.net',
   'station':'https://radio.skydancerfamily.net/public/radio_skydancer','stream':'https://radio.skydancerfamily.net/radio.mp3','planned_application_restart':True,'application_stop_requested':False,'automatic_retry':False,'started_at_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
  payload=work/'inputs';payload.mkdir(mode=0o700);publish(work,state,'started')
- app_before=None;app_after=None;app_stage=None;active=False;dns_committed=False;hotfix=None;prepared=None;stopped=False;mutated=False;catalog_before=None;run_serial=0;certificate_changed=False;start_attempted=False
+ app_before=None;app_after=None;app_stage=None;active=False;dns_committed=False;hotfix=None;prepared=None;stopped=False;mutated=False;catalog_before=None;run_serial=0;certificate_changed=False;start_attempted=False;private_stage=None
  def run(label,args,data=None):
   nonlocal run_serial
   run_serial+=1;operation=f'{run_serial:03d}-'+label
@@ -289,6 +289,12 @@ def main():
     state['application_recovery']='review required; private originals retained; no forced kill or retry'
   elif stopped:state['application_recovery']='corrected application retained after DNS publication; no automatic reversal'
  finally:
+  if private_stage is not None and private_stage.exists():
+   for name in ['private-key.pem','fullchain.pem']:
+    path=private_stage/name
+    if os.path.lexists(path):path.unlink()
+   try:private_stage.rmdir()
+   except OSError:state['private_input_cleanup_pending']=True
   state['completed_at_utc']=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())
   (work/'result.json').write_text(json.dumps(state,indent=2)+'\n');publish(work,state,'finished')
  return 0 if state['status']=='passed' else 1
