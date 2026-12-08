@@ -126,9 +126,10 @@ def main():
   copy_reference(build/'registered-reference.pkg')
   if sha(build/'registered-reference.pkg')!=REFERENCE_SHA:raise RuntimeError('Reference copy differs')
   # Construction happens only AFTER separate review/activation of this entire job.
-  run('construct-corrected-packages',['/usr/sbin/jexec','build-bsd','/usr/local/bin/python3.12','-I',str(private/'construct.py'),str(private)])
+  run('construct-corrected-packages',['/usr/sbin/jexec','build-bsd','/usr/local/bin/python3.12','-I',str(private/'construct_pair.py'),str(private)])
   packages=json.loads((build/'candidate-packages.json').read_text())
   status['package_hashes']=packages
+  status['actual_pair_comparison']=json.loads((build/'corrected-pair-comparison.json').read_text())
   for variant in ['base','upgrade']:
    r=packages[variant]
    if Path(r['filename']).name!=r['filename'] or r['source_revision']!='31616223bdb5602f47707e071496674cac176d2e' or sha(build/'packages'/r['filename'])!=r['sha256']:raise RuntimeError('Constructed package binding differs')

@@ -167,7 +167,7 @@ def listen(label, duration):
                else 'http://127.0.0.1:8080/hls/' + station['short_name'] + '/live.m3u8')
         pcm = work / (label + '-' + name + '-' + protocol + '.pcm')
         # Decoding occurs under the application identity. A dedicated app-owned output is copied by root afterwards.
-        temporary = app / pcm.name
+        temporary = audio / pcm.name
         command(pcm.stem, ['/usr/local/bin/ffmpeg', '-v', 'error', '-nostdin', '-rw_timeout', '15000000',
                 '-i', url, '-t', duration, '-vn', '-ac', '1', '-ar', '8000', '-f', 's16le', temporary],
                 application=True, timeout=duration + 80)
@@ -244,6 +244,11 @@ try:
     else:
         if a.variant == 'initial' or current != json.loads(baseline.read_text()):
             raise RuntimeError('Package transaction changed protected data or schema')
+        created = command(a.variant + '-unique-audio-directory', ['/usr/bin/mktemp', '-d', str(app / ('m11-tx-' + a.evidence.name + '-' + a.variant + '.XXXXXXXX'))], application=True).strip()
+        audio = Path(created)
+        info = audio.lstat()
+        if audio.parent != app or not audio.name.startswith('m11-tx-' + a.evidence.name + '-' + a.variant + '.') or not stat.S_ISDIR(info.st_mode) or info.st_uid != app_uid or stat.S_IMODE(info.st_mode) != 0o700:
+            raise RuntimeError('Unsafe unique application listener output directory')
         listen(a.variant + '-listener', 24)
         earlier = json.loads((work / 'previous-history.json').read_text())
         now = json.loads((work / (a.variant + '-listener-database.json')).read_text())
