@@ -1,0 +1,11 @@
+# First-run station form defect
+
+The actual browser at `/setup/station` displayed `No existing directories found.` at `Utilities/File.php:208`. The source chain is SetupController.stationAction → StationFormComponent.getProps → StereoTool.isInstalled → getLibraryPath → getFirstExistingDirectory. Neither optional Stereo Tool directory exists in the fresh native data layout.
+
+A private native fixture reproduced the exact exception before repair. The capability probe now returns false when the optional directory is absent; explicit path lookup retains its strict behavior. NativeConfiguration also provisions empty `storage/stereo_tool` and `storage/geoip` directories as application-owned data. The latter preserves the existing optional GeoLite status/upload directory contract without installing a database or downloading anything.
+
+Focused native tests passed: actual station-form props with absent directories; absent tool/version/readiness; legacy CLI and plugin markers; existing preferred-directory precedence; empty GeoLite availability/version. Tests used actual production vendor and ordinary UID1001. The private development PHP fixture needed its existing ICU data adapter for the real Countries component. That adapter is not used by the installed application. One development run without the adapter failed in the private ICU profile and is not reported as an installed defect.
+
+The running server has already initialized its administrator/data. It needs only the two missing empty application directories created under its existing private storage directory. That data-layout recovery does not modify package code, credentials, database records, music, service ownership or running processes, and requires no restart. The exact installed package remains the previously verified archive; the source fixes are separate and must be included in the next appropriate package build. No package construction or live change has occurred during this diagnosis.
+
+The administrator authentication handoff is one fixed command targeting azuracast-bsd. Afterwards refresh the same existing authenticated station-setup page. Preserve all earlier installation evidence and the new administrator; never replay installation/bootstrap to repair this page.

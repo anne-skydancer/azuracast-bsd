@@ -88,7 +88,7 @@ final readonly class NativeConfiguration
         self::directory($acmeDirectory);
         self::directory($acmeDirectory . '/challenges');
         foreach (
-            ['storage', 'storage/uploads', 'storage/sftpgo', 'stations',
+            ['storage', 'storage/uploads', 'storage/sftpgo', 'storage/stereo_tool', 'storage/geoip', 'stations',
             'nginx', 'nginx/conf.d', 'php-fpm', 'centrifugo', 'sftpgo', 'www_tmp', 'www_tmp/sftpgo_temp'] as $directory
         ) {
             self::directory($parent . '/' . $directory);

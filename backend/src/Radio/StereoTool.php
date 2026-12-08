@@ -7,6 +7,7 @@ namespace App\Radio;
 use App\Entity\Station;
 use App\Environment;
 use App\Utilities\File;
+use InvalidArgumentException;
 
 final class StereoTool
 {
@@ -14,7 +15,12 @@ final class StereoTool
 
     public static function isInstalled(): bool
     {
-        $libraryPath = self::getLibraryPath();
+        try {
+            $libraryPath = self::getLibraryPath();
+        } catch (InvalidArgumentException) {
+            // An absent optional component is unavailable, not an application failure.
+            return false;
+        }
 
         return file_exists($libraryPath . '/' . self::VERSION_FILE)
             || file_exists($libraryPath . '/stereo_tool');
