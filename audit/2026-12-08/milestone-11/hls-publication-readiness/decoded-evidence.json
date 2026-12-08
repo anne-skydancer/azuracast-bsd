@@ -1,0 +1,12 @@
+{
+  "a.pcm": {
+    "native_path": "/home/anne/.cache/azuracast-qualification/application/milestone11/current-hls-listener.vr1v8tfz/a.pcm",
+    "sha256": "cbdbba222dd05e14e890846f58173dc59c4a8440cd32c246b99e38ec1fc5180f",
+    "bytes": 640000
+  },
+  "b.pcm": {
+    "native_path": "/home/anne/.cache/azuracast-qualification/application/milestone11/current-hls-listener.vr1v8tfz/b.pcm",
+    "sha256": "5594f67155d330f7d244fd2e0de289a7208edbcbe84c63d509b8e8675cd590bc",
+    "bytes": 640000
+  }
+}

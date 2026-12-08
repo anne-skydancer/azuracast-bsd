@@ -17,6 +17,7 @@ import stat
 import subprocess
 import time
 import urllib.request
+import urllib.error
 
 p = argparse.ArgumentParser()
 p.add_argument('phase', choices=['resume', 'after-boot'])
@@ -117,8 +118,45 @@ def ready(label):
 def preservation(label):
     return json.loads(php(label, 'installed_slice.php', app, 'preservation'))
 
+def wait_hls_ready(url, timeout=45, poll_interval=1):
+    # Process admission precedes playlist publication. Require actual readable media,
+    # retaining the full decoded-audio assertions as the broadcasting proof.
+    deadline = time.monotonic() + timeout
+    attempts = 0
+    while True:
+        attempts += 1
+        try:
+            with urllib.request.urlopen(url, timeout=3) as response:
+                master = response.read(65537)
+            if len(master) > 65536 or not master.startswith(b'#EXTM3U') or b'aac.m3u8' not in master.splitlines():
+                raise RuntimeError('Invalid fixed HLS master playlist')
+            base = url.rsplit('/', 1)[0] + '/'
+            with urllib.request.urlopen(base + 'aac.m3u8', timeout=3) as response:
+                media = response.read(65537)
+            if len(media) > 65536 or not media.startswith(b'#EXTM3U'):
+                raise RuntimeError('Invalid fixed HLS media playlist')
+            segments = [line.decode('ascii') for line in media.splitlines() if re.fullmatch(rb'aac_[0-9]+\.ts', line)]
+            if segments:
+                with urllib.request.urlopen(base + segments[-1], timeout=3) as response:
+                    packet = response.read(188)
+                if len(packet) == 188 and packet[0] == 0x47:
+                    return {'attempts': attempts, 'media_segment_readable': True}
+        except urllib.error.HTTPError as error:
+            if error.code not in [404, 503]:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            pass
+        if time.monotonic() >= deadline:
+            raise RuntimeError('HLS media/segment readiness expired')
+        time.sleep(poll_interval)
+
+
 def listen(label, duration):
     fixture = broadcast_fixture()
+    readiness = {}
+    for name in fixture:
+        readiness[name] = wait_hls_ready('http://127.0.0.1:8080/hls/' + fixture[name]['short_name'] + '/live.m3u8')
+    (work / (label + '-hls-readiness.json')).write_text(json.dumps(readiness, indent=2) + '\n')
     all_frequencies = [330, 440, 770, 880]
     def one(name, protocol):
         station = fixture[name]

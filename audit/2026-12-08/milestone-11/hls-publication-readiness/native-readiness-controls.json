@@ -1,0 +1,9 @@
+{
+  "cold_master_media_and_segment_publication_wait_passed": true,
+  "denied403_not_hidden": true,
+  "malformed_playlist_rejected": true,
+  "bounded_unavailable_timeout": true,
+  "same_helper_in_all_three_runners": true,
+  "decoded_audio_assertions_unchanged": true,
+  "scope": "native unprivileged localhost fixture only; no application/service/jail operation"
+}

@@ -1,0 +1,2337 @@
+{
+  "scope": "current initialized station public read-only HLS listeners; no start/restart/setup/DB writes",
+  "decoder_version": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+  "decoder_wrapper_sha256": "0f03c35c3160654c8ab3dbfb86be9f69100c24e9f6afd0cca37d88356ff42288",
+  "results": [
+    {
+      "station_id": 4,
+      "url": "http://10.8.0.101:8080/hls/m11_installed_a/live.m3u8",
+      "decoded_seconds": 40.0,
+      "wall_seconds": 36.32046224901569,
+      "transitions": 4,
+      "silence_half_second_windows": 0,
+      "half_second_frequency_windows": [
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        330,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440,
+        440
+      ],
+      "pcm_sha256": "cbdbba222dd05e14e890846f58173dc59c4a8440cd32c246b99e38ec1fc5180f",
+      "master": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=128000,CODECS=\"mp4a.40.2\"\naac.m3u8\n",
+      "playlist_before": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:2\n#EXT-X-MEDIA-SEQUENCE:1796689692553590\n#EXTINF:1.996911,\naac_1796689692553590.ts\n#EXTINF:1.996922,\naac_1796689692553591.ts\n#EXTINF:1.996911,\naac_1796689692553592.ts\n#EXTINF:1.996922,\naac_1796689692553593.ts\n",
+      "headers_before": {
+        "Server": "nginx",
+        "Date": "Tue, 08 Dec 2026 00:31:40 GMT",
+        "Content-Type": "application/vnd.apple.mpegurl",
+        "Content-Length": "88",
+        "Last-Modified": "Tue, 08 Dec 2026 00:28:12 GMT",
+        "Connection": "close",
+        "ETag": "\"6b174f1c-58\"",
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache",
+        "Accept-Ranges": "bytes"
+      },
+      "public_nowplaying_before": {
+        "station": {
+          "id": 4,
+          "name": "M11 installed a",
+          "shortcode": "m11_installed_a",
+          "description": "",
+          "frontend": "icecast",
+          "backend": "stream_engine",
+          "timezone": "UTC",
+          "listen_url": "http://10.8.0.101:8080/listen/m11_installed_a/qualification.mp3",
+          "url": null,
+          "public_player_url": "http://10.8.0.101:8080/public/m11_installed_a",
+          "playlist_pls_url": "http://10.8.0.101:8080/public/m11_installed_a/playlist.pls",
+          "playlist_m3u_url": "http://10.8.0.101:8080/public/m11_installed_a/playlist.m3u",
+          "is_public": true,
+          "requests_enabled": false,
+          "mounts": [
+            {
+              "id": 1,
+              "name": "/qualification.mp3 (128kbps MP3)",
+              "url": "http://10.8.0.101:8080/listen/m11_installed_a/qualification.mp3",
+              "bitrate": 128,
+              "format": "mp3",
+              "listeners": {
+                "total": 0,
+                "unique": 0,
+                "current": 0
+              },
+              "path": "/qualification.mp3",
+              "is_default": true
+            }
+          ],
+          "remotes": [],
+          "hls_enabled": true,
+          "hls_is_default": false,
+          "hls_url": "http://10.8.0.101:8080/hls/m11_installed_a/live.m3u8",
+          "hls_listeners": 0
+        },
+        "listeners": {
+          "total": 0,
+          "unique": 0,
+          "current": 0
+        },
+        "live": {
+          "is_live": false,
+          "streamer_name": "",
+          "broadcast_start": null,
+          "art": null
+        },
+        "now_playing": {
+          "sh_id": 51,
+          "played_at": 1796689892,
+          "native_timeline": true,
+          "engine_playback_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:26",
+          "playback_reporting": {
+            "state": "open_pending",
+            "calendar_observation_uncertain": false,
+            "start_known": true,
+            "observed_start_at": 1796689892,
+            "final_position_known": false,
+            "end_time_known": false,
+            "last_confirmed_position": {
+              "position_frames": 0,
+              "sample_rate": 44100,
+              "observed_at_ms": 1796689892553
+            },
+            "reconciled": false,
+            "event_detail_incomplete": false
+          },
+          "duration": 8,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "062fbc59f4497f99179be53eb4991614",
+            "art": "http://10.8.0.101:8080/api/station/m11_installed_a/art/097d3158fc0206ed6fd0935a",
+            "custom_fields": [],
+            "text": "Qualification - Tone 440",
+            "artist": "Qualification",
+            "title": "Tone 440",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          },
+          "elapsed": 7,
+          "playback": {
+            "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:26",
+            "metadata": {
+              "title": "Tone 440",
+              "artist": "Qualification",
+              "song_id": "062fbc59f4497f99179be53eb4991614",
+              "media_id": "5",
+              "sq_id": "52",
+              "playlist_id": "4",
+              "media_unique_id": null
+            },
+            "source": "autodj",
+            "start_output_frame": 8820000,
+            "start_observed_at_ms": 1796689892553,
+            "segment_start_output_frame": 9040500,
+            "segment_start_position_frames": 220500,
+            "position_frames": 335160,
+            "duration_frames": 352800,
+            "cue_in_frames": 0,
+            "sample_rate": 44100,
+            "observed_at_ms": 1796689900054
+          },
+          "timing_available": true,
+          "remaining": 1
+        },
+        "playing_next": {
+          "cued_at": 1796689893,
+          "played_at": 1796689900,
+          "duration": 8,
+          "playlist": "default",
+          "is_request": false,
+          "song": {
+            "id": "961c88bc398862d167f37fe1113fffc2",
+            "art": "http://10.8.0.101:8080/api/station/m11_installed_a/art/bb4886e764fba51fe940c5dc",
+            "custom_fields": [],
+            "text": "Qualification - Tone 330",
+            "artist": "Qualification",
+            "title": "Tone 330",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        "song_history": [
+          {
+            "sh_id": 49,
+            "played_at": 1796689884,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:25",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689884,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689892451
+              },
+              "reconciled": false,
+              "event_detail_incomplete": false
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "961c88bc398862d167f37fe1113fffc2",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_a/art/bb4886e764fba51fe940c5dc",
+              "custom_fields": [],
+              "text": "Qualification - Tone 330",
+              "artist": "Qualification",
+              "title": "Tone 330",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          },
+          {
+            "sh_id": 47,
+            "played_at": 1796689876,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:24",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689876,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689884451
+              },
+              "reconciled": true,
+              "event_detail_incomplete": true
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "062fbc59f4497f99179be53eb4991614",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_a/art/097d3158fc0206ed6fd0935a",
+              "custom_fields": [],
+              "text": "Qualification - Tone 440",
+              "artist": "Qualification",
+              "title": "Tone 440",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          },
+          {
+            "sh_id": 45,
+            "played_at": 1796689868,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:23",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689868,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689876451
+              },
+              "reconciled": true,
+              "event_detail_incomplete": true
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "961c88bc398862d167f37fe1113fffc2",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_a/art/bb4886e764fba51fe940c5dc",
+              "custom_fields": [],
+              "text": "Qualification - Tone 330",
+              "artist": "Qualification",
+              "title": "Tone 330",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          },
+          {
+            "sh_id": 43,
+            "played_at": 1796689860,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:22",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689860,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689868451
+              },
+              "reconciled": true,
+              "event_detail_incomplete": true
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "062fbc59f4497f99179be53eb4991614",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_a/art/097d3158fc0206ed6fd0935a",
+              "custom_fields": [],
+              "text": "Qualification - Tone 440",
+              "artist": "Qualification",
+              "title": "Tone 440",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          },
+          {
+            "sh_id": 41,
+            "played_at": 1796689852,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:21",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689852,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689860451
+              },
+              "reconciled": false,
+              "event_detail_incomplete": false
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "961c88bc398862d167f37fe1113fffc2",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_a/art/bb4886e764fba51fe940c5dc",
+              "custom_fields": [],
+              "text": "Qualification - Tone 330",
+              "artist": "Qualification",
+              "title": "Tone 330",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          }
+        ],
+        "is_online": true,
+        "cache": null,
+        "playback": {
+          "version": 1,
+          "engine_instance": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c",
+          "sample_rate": 44100,
+          "channels": 2,
+          "output_frames": 9155160,
+          "observed_at_ms": 1796689900054,
+          "active": [
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:26",
+              "source": "autodj",
+              "start_output_frame": 8820000,
+              "start_observed_at_ms": 1796689892553,
+              "segment_start_output_frame": 9040500,
+              "segment_start_position_frames": 220500,
+              "position_frames": 335160,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            }
+          ],
+          "completed": [
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:10",
+              "source": "autodj",
+              "start_output_frame": 3175200,
+              "start_observed_at_ms": 1796689764553,
+              "segment_start_output_frame": 3395700,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:11",
+              "source": "autodj",
+              "start_output_frame": 3528000,
+              "start_observed_at_ms": 1796689772553,
+              "segment_start_output_frame": 3748500,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:12",
+              "source": "autodj",
+              "start_output_frame": 3880800,
+              "start_observed_at_ms": 1796689780553,
+              "segment_start_output_frame": 4101300,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:13",
+              "source": "autodj",
+              "start_output_frame": 4233600,
+              "start_observed_at_ms": 1796689788551,
+              "segment_start_output_frame": 4454100,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:14",
+              "source": "autodj",
+              "start_output_frame": 4586400,
+              "start_observed_at_ms": 1796689796553,
+              "segment_start_output_frame": 4806900,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:15",
+              "source": "autodj",
+              "start_output_frame": 4939200,
+              "start_observed_at_ms": 1796689804554,
+              "segment_start_output_frame": 5159700,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:16",
+              "source": "autodj",
+              "start_output_frame": 5292000,
+              "start_observed_at_ms": 1796689812553,
+              "segment_start_output_frame": 5512500,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:17",
+              "source": "autodj",
+              "start_output_frame": 5644800,
+              "start_observed_at_ms": 1796689820553,
+              "segment_start_output_frame": 5865300,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:18",
+              "source": "autodj",
+              "start_output_frame": 5997600,
+              "start_observed_at_ms": 1796689828551,
+              "segment_start_output_frame": 6218100,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:19",
+              "source": "autodj",
+              "start_output_frame": 6350400,
+              "start_observed_at_ms": 1796689836552,
+              "segment_start_output_frame": 6570900,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:20",
+              "source": "autodj",
+              "start_output_frame": 6703200,
+              "start_observed_at_ms": 1796689844554,
+              "segment_start_output_frame": 6923700,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:21",
+              "source": "autodj",
+              "start_output_frame": 7056000,
+              "start_observed_at_ms": 1796689852553,
+              "segment_start_output_frame": 7276500,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:22",
+              "source": "autodj",
+              "start_output_frame": 7408800,
+              "start_observed_at_ms": 1796689860553,
+              "segment_start_output_frame": 7629300,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:23",
+              "source": "autodj",
+              "start_output_frame": 7761600,
+              "start_observed_at_ms": 1796689868552,
+              "segment_start_output_frame": 7982100,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:24",
+              "source": "autodj",
+              "start_output_frame": 8114400,
+              "start_observed_at_ms": 1796689876551,
+              "segment_start_output_frame": 8334900,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:25",
+              "source": "autodj",
+              "start_output_frame": 8467200,
+              "start_observed_at_ms": 1796689884553,
+              "segment_start_output_frame": 8687700,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            }
+          ]
+        },
+        "last_confirmed_playback": null
+      },
+      "public_nowplaying_after": {
+        "station": {
+          "id": 4,
+          "name": "M11 installed a",
+          "shortcode": "m11_installed_a",
+          "description": "",
+          "frontend": "icecast",
+          "backend": "stream_engine",
+          "timezone": "UTC",
+          "listen_url": "http://10.8.0.101:8080/listen/m11_installed_a/qualification.mp3",
+          "url": null,
+          "public_player_url": "http://10.8.0.101:8080/public/m11_installed_a",
+          "playlist_pls_url": "http://10.8.0.101:8080/public/m11_installed_a/playlist.pls",
+          "playlist_m3u_url": "http://10.8.0.101:8080/public/m11_installed_a/playlist.m3u",
+          "is_public": true,
+          "requests_enabled": false,
+          "mounts": [
+            {
+              "id": 1,
+              "name": "/qualification.mp3 (128kbps MP3)",
+              "url": "http://10.8.0.101:8080/listen/m11_installed_a/qualification.mp3",
+              "bitrate": 128,
+              "format": "mp3",
+              "listeners": {
+                "total": 0,
+                "unique": 0,
+                "current": 0
+              },
+              "path": "/qualification.mp3",
+              "is_default": true
+            }
+          ],
+          "remotes": [],
+          "hls_enabled": true,
+          "hls_is_default": false,
+          "hls_url": "http://10.8.0.101:8080/hls/m11_installed_a/live.m3u8",
+          "hls_listeners": 1
+        },
+        "listeners": {
+          "total": 1,
+          "unique": 1,
+          "current": 1
+        },
+        "live": {
+          "is_live": false,
+          "streamer_name": "",
+          "broadcast_start": null,
+          "art": null
+        },
+        "now_playing": {
+          "sh_id": 61,
+          "played_at": 1796689932,
+          "native_timeline": true,
+          "engine_playback_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:31",
+          "playback_reporting": {
+            "state": "open_pending",
+            "calendar_observation_uncertain": false,
+            "start_known": true,
+            "observed_start_at": 1796689932,
+            "final_position_known": false,
+            "end_time_known": false,
+            "last_confirmed_position": {
+              "position_frames": 0,
+              "sample_rate": 44100,
+              "observed_at_ms": 1796689932553
+            },
+            "reconciled": false,
+            "event_detail_incomplete": false
+          },
+          "duration": 8,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "961c88bc398862d167f37fe1113fffc2",
+            "art": "http://10.8.0.101:8080/api/station/m11_installed_a/art/bb4886e764fba51fe940c5dc",
+            "custom_fields": [],
+            "text": "Qualification - Tone 330",
+            "artist": "Qualification",
+            "title": "Tone 330",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          },
+          "elapsed": 4,
+          "playback": {
+            "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:31",
+            "metadata": {
+              "title": "Tone 330",
+              "artist": "Qualification",
+              "song_id": "961c88bc398862d167f37fe1113fffc2",
+              "media_id": "4",
+              "sq_id": "61",
+              "playlist_id": "4",
+              "media_unique_id": null
+            },
+            "source": "autodj",
+            "start_output_frame": 10584000,
+            "start_observed_at_ms": 1796689932553,
+            "segment_start_output_frame": 10716300,
+            "segment_start_position_frames": 132300,
+            "position_frames": 180810,
+            "duration_frames": 352800,
+            "cue_in_frames": 0,
+            "sample_rate": 44100,
+            "observed_at_ms": 1796689936552
+          },
+          "timing_available": true,
+          "remaining": 4
+        },
+        "playing_next": {
+          "cued_at": 1796689932,
+          "played_at": 1796689940,
+          "duration": 8,
+          "playlist": "default",
+          "is_request": false,
+          "song": {
+            "id": "062fbc59f4497f99179be53eb4991614",
+            "art": "http://10.8.0.101:8080/api/station/m11_installed_a/art/097d3158fc0206ed6fd0935a",
+            "custom_fields": [],
+            "text": "Qualification - Tone 440",
+            "artist": "Qualification",
+            "title": "Tone 440",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        "song_history": [
+          {
+            "sh_id": 59,
+            "played_at": 1796689924,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:30",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689924,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689932451
+              },
+              "reconciled": false,
+              "event_detail_incomplete": false
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "062fbc59f4497f99179be53eb4991614",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_a/art/097d3158fc0206ed6fd0935a",
+              "custom_fields": [],
+              "text": "Qualification - Tone 440",
+              "artist": "Qualification",
+              "title": "Tone 440",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          },
+          {
+            "sh_id": 57,
+            "played_at": 1796689916,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:29",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689916,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689924451
+              },
+              "reconciled": true,
+              "event_detail_incomplete": true
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "961c88bc398862d167f37fe1113fffc2",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_a/art/bb4886e764fba51fe940c5dc",
+              "custom_fields": [],
+              "text": "Qualification - Tone 330",
+              "artist": "Qualification",
+              "title": "Tone 330",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          },
+          {
+            "sh_id": 55,
+            "played_at": 1796689908,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:28",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689908,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689916451
+              },
+              "reconciled": true,
+              "event_detail_incomplete": true
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "062fbc59f4497f99179be53eb4991614",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_a/art/097d3158fc0206ed6fd0935a",
+              "custom_fields": [],
+              "text": "Qualification - Tone 440",
+              "artist": "Qualification",
+              "title": "Tone 440",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          },
+          {
+            "sh_id": 53,
+            "played_at": 1796689900,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:27",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689900,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689908451
+              },
+              "reconciled": true,
+              "event_detail_incomplete": true
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "961c88bc398862d167f37fe1113fffc2",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_a/art/bb4886e764fba51fe940c5dc",
+              "custom_fields": [],
+              "text": "Qualification - Tone 330",
+              "artist": "Qualification",
+              "title": "Tone 330",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          },
+          {
+            "sh_id": 51,
+            "played_at": 1796689892,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:26",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689892,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689900451
+              },
+              "reconciled": false,
+              "event_detail_incomplete": false
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "062fbc59f4497f99179be53eb4991614",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_a/art/097d3158fc0206ed6fd0935a",
+              "custom_fields": [],
+              "text": "Qualification - Tone 440",
+              "artist": "Qualification",
+              "title": "Tone 440",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          }
+        ],
+        "is_online": true,
+        "cache": null,
+        "playback": {
+          "version": 1,
+          "engine_instance": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c",
+          "sample_rate": 44100,
+          "channels": 2,
+          "output_frames": 10764810,
+          "observed_at_ms": 1796689936552,
+          "active": [
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:31",
+              "source": "autodj",
+              "start_output_frame": 10584000,
+              "start_observed_at_ms": 1796689932553,
+              "segment_start_output_frame": 10716300,
+              "segment_start_position_frames": 132300,
+              "position_frames": 180810,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            }
+          ],
+          "completed": [
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:15",
+              "source": "autodj",
+              "start_output_frame": 4939200,
+              "start_observed_at_ms": 1796689804554,
+              "segment_start_output_frame": 5159700,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:16",
+              "source": "autodj",
+              "start_output_frame": 5292000,
+              "start_observed_at_ms": 1796689812553,
+              "segment_start_output_frame": 5512500,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:17",
+              "source": "autodj",
+              "start_output_frame": 5644800,
+              "start_observed_at_ms": 1796689820553,
+              "segment_start_output_frame": 5865300,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:18",
+              "source": "autodj",
+              "start_output_frame": 5997600,
+              "start_observed_at_ms": 1796689828551,
+              "segment_start_output_frame": 6218100,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:19",
+              "source": "autodj",
+              "start_output_frame": 6350400,
+              "start_observed_at_ms": 1796689836552,
+              "segment_start_output_frame": 6570900,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:20",
+              "source": "autodj",
+              "start_output_frame": 6703200,
+              "start_observed_at_ms": 1796689844554,
+              "segment_start_output_frame": 6923700,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:21",
+              "source": "autodj",
+              "start_output_frame": 7056000,
+              "start_observed_at_ms": 1796689852553,
+              "segment_start_output_frame": 7276500,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:22",
+              "source": "autodj",
+              "start_output_frame": 7408800,
+              "start_observed_at_ms": 1796689860553,
+              "segment_start_output_frame": 7629300,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:23",
+              "source": "autodj",
+              "start_output_frame": 7761600,
+              "start_observed_at_ms": 1796689868552,
+              "segment_start_output_frame": 7982100,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:24",
+              "source": "autodj",
+              "start_output_frame": 8114400,
+              "start_observed_at_ms": 1796689876551,
+              "segment_start_output_frame": 8334900,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:25",
+              "source": "autodj",
+              "start_output_frame": 8467200,
+              "start_observed_at_ms": 1796689884553,
+              "segment_start_output_frame": 8687700,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:26",
+              "source": "autodj",
+              "start_output_frame": 8820000,
+              "start_observed_at_ms": 1796689892553,
+              "segment_start_output_frame": 9040500,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:27",
+              "source": "autodj",
+              "start_output_frame": 9172800,
+              "start_observed_at_ms": 1796689900553,
+              "segment_start_output_frame": 9393300,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:28",
+              "source": "autodj",
+              "start_output_frame": 9525600,
+              "start_observed_at_ms": 1796689908553,
+              "segment_start_output_frame": 9746100,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:29",
+              "source": "autodj",
+              "start_output_frame": 9878400,
+              "start_observed_at_ms": 1796689916551,
+              "segment_start_output_frame": 10098900,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692450.42b6391f7c93853aa69302581d28d58c:30",
+              "source": "autodj",
+              "start_output_frame": 10231200,
+              "start_observed_at_ms": 1796689924553,
+              "segment_start_output_frame": 10451700,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            }
+          ]
+        },
+        "last_confirmed_playback": null
+      },
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/broadcast/bin/ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-rw_timeout",
+        "15000000",
+        "-i",
+        "http://10.8.0.101:8080/hls/m11_installed_a/live.m3u8",
+        "-t",
+        "40",
+        "-vn",
+        "-ac",
+        "1",
+        "-ar",
+        "8000",
+        "-f",
+        "s16le",
+        "/home/anne/.cache/azuracast-qualification/application/milestone11/current-hls-listener.vr1v8tfz/a.pcm"
+      ]
+    },
+    {
+      "station_id": 5,
+      "url": "http://10.8.0.101:8080/hls/m11_installed_b/live.m3u8",
+      "decoded_seconds": 40.0,
+      "wall_seconds": 36.31873715799884,
+      "transitions": 5,
+      "silence_half_second_windows": 0,
+      "half_second_frequency_windows": [
+        770,
+        770,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        770,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880,
+        880
+      ],
+      "pcm_sha256": "5594f67155d330f7d244fd2e0de289a7208edbcbe84c63d509b8e8675cd590bc",
+      "master": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=128000,CODECS=\"mp4a.40.2\"\naac.m3u8\n",
+      "playlist_before": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:2\n#EXT-X-MEDIA-SEQUENCE:1796689692760540\n#EXTINF:1.996911,\naac_1796689692760540.ts\n#EXTINF:1.996922,\naac_1796689692760541.ts\n#EXTINF:1.996911,\naac_1796689692760542.ts\n#EXTINF:1.996922,\naac_1796689692760543.ts\n",
+      "headers_before": {
+        "Server": "nginx",
+        "Date": "Tue, 08 Dec 2026 00:31:40 GMT",
+        "Content-Type": "application/vnd.apple.mpegurl",
+        "Content-Length": "88",
+        "Last-Modified": "Tue, 08 Dec 2026 00:28:12 GMT",
+        "Connection": "close",
+        "ETag": "\"6b174f1c-58\"",
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache",
+        "Accept-Ranges": "bytes"
+      },
+      "public_nowplaying_before": {
+        "station": {
+          "id": 5,
+          "name": "M11 installed b",
+          "shortcode": "m11_installed_b",
+          "description": "",
+          "frontend": "icecast",
+          "backend": "stream_engine",
+          "timezone": "UTC",
+          "listen_url": "http://10.8.0.101:8080/listen/m11_installed_b/qualification.mp3",
+          "url": null,
+          "public_player_url": "http://10.8.0.101:8080/public/m11_installed_b",
+          "playlist_pls_url": "http://10.8.0.101:8080/public/m11_installed_b/playlist.pls",
+          "playlist_m3u_url": "http://10.8.0.101:8080/public/m11_installed_b/playlist.m3u",
+          "is_public": true,
+          "requests_enabled": false,
+          "mounts": [
+            {
+              "id": 2,
+              "name": "/qualification.mp3 (128kbps MP3)",
+              "url": "http://10.8.0.101:8080/listen/m11_installed_b/qualification.mp3",
+              "bitrate": 128,
+              "format": "mp3",
+              "listeners": {
+                "total": 0,
+                "unique": 0,
+                "current": 0
+              },
+              "path": "/qualification.mp3",
+              "is_default": true
+            }
+          ],
+          "remotes": [],
+          "hls_enabled": true,
+          "hls_is_default": false,
+          "hls_url": "http://10.8.0.101:8080/hls/m11_installed_b/live.m3u8",
+          "hls_listeners": 0
+        },
+        "listeners": {
+          "total": 0,
+          "unique": 0,
+          "current": 0
+        },
+        "live": {
+          "is_live": false,
+          "streamer_name": "",
+          "broadcast_start": null,
+          "art": null
+        },
+        "now_playing": {
+          "sh_id": 52,
+          "played_at": 1796689893,
+          "native_timeline": true,
+          "engine_playback_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:26",
+          "playback_reporting": {
+            "state": "open_pending",
+            "calendar_observation_uncertain": false,
+            "start_known": true,
+            "observed_start_at": 1796689893,
+            "final_position_known": false,
+            "end_time_known": false,
+            "last_confirmed_position": {
+              "position_frames": 0,
+              "sample_rate": 44100,
+              "observed_at_ms": 1796689893557
+            },
+            "reconciled": false,
+            "event_detail_incomplete": false
+          },
+          "duration": 8,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "3028a26b589d57a947323da53d1a17bb",
+            "art": "http://10.8.0.101:8080/api/station/m11_installed_b/art/08209d1b9df3cb1b911af6d6",
+            "custom_fields": [],
+            "text": "Qualification - Tone 880",
+            "artist": "Qualification",
+            "title": "Tone 880",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          },
+          "elapsed": 6,
+          "playback": {
+            "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:26",
+            "metadata": {
+              "title": "Tone 880",
+              "artist": "Qualification",
+              "song_id": "3028a26b589d57a947323da53d1a17bb",
+              "media_id": "7",
+              "sq_id": "51",
+              "playlist_id": "5",
+              "media_unique_id": null
+            },
+            "source": "autodj",
+            "start_output_frame": 8855280,
+            "start_observed_at_ms": 1796689893557,
+            "segment_start_output_frame": 9075780,
+            "segment_start_position_frames": 220500,
+            "position_frames": 291060,
+            "duration_frames": 352800,
+            "cue_in_frames": 0,
+            "sample_rate": 44100,
+            "observed_at_ms": 1796689900057
+          },
+          "timing_available": true,
+          "remaining": 2
+        },
+        "playing_next": {
+          "cued_at": 1796689894,
+          "played_at": 1796689901,
+          "duration": 8,
+          "playlist": "default",
+          "is_request": false,
+          "song": {
+            "id": "51e64300946d799f76cd4c47ea9e5ed7",
+            "art": "http://10.8.0.101:8080/api/station/m11_installed_b/art/3485e7685ce6d275151b5e18",
+            "custom_fields": [],
+            "text": "Qualification - Tone 770",
+            "artist": "Qualification",
+            "title": "Tone 770",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        "song_history": [
+          {
+            "sh_id": 50,
+            "played_at": 1796689885,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:25",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689885,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689893457
+              },
+              "reconciled": true,
+              "event_detail_incomplete": true
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "51e64300946d799f76cd4c47ea9e5ed7",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_b/art/3485e7685ce6d275151b5e18",
+              "custom_fields": [],
+              "text": "Qualification - Tone 770",
+              "artist": "Qualification",
+              "title": "Tone 770",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          },
+          {
+            "sh_id": 48,
+            "played_at": 1796689877,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:24",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689877,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689885457
+              },
+              "reconciled": true,
+              "event_detail_incomplete": true
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "3028a26b589d57a947323da53d1a17bb",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_b/art/08209d1b9df3cb1b911af6d6",
+              "custom_fields": [],
+              "text": "Qualification - Tone 880",
+              "artist": "Qualification",
+              "title": "Tone 880",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          },
+          {
+            "sh_id": 46,
+            "played_at": 1796689869,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:23",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689869,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689877457
+              },
+              "reconciled": true,
+              "event_detail_incomplete": true
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "51e64300946d799f76cd4c47ea9e5ed7",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_b/art/3485e7685ce6d275151b5e18",
+              "custom_fields": [],
+              "text": "Qualification - Tone 770",
+              "artist": "Qualification",
+              "title": "Tone 770",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          },
+          {
+            "sh_id": 44,
+            "played_at": 1796689861,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:22",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689861,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689869458
+              },
+              "reconciled": true,
+              "event_detail_incomplete": true
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "3028a26b589d57a947323da53d1a17bb",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_b/art/08209d1b9df3cb1b911af6d6",
+              "custom_fields": [],
+              "text": "Qualification - Tone 880",
+              "artist": "Qualification",
+              "title": "Tone 880",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          },
+          {
+            "sh_id": 42,
+            "played_at": 1796689853,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:21",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689853,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689861457
+              },
+              "reconciled": false,
+              "event_detail_incomplete": false
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "51e64300946d799f76cd4c47ea9e5ed7",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_b/art/3485e7685ce6d275151b5e18",
+              "custom_fields": [],
+              "text": "Qualification - Tone 770",
+              "artist": "Qualification",
+              "title": "Tone 770",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          }
+        ],
+        "is_online": true,
+        "cache": null,
+        "playback": {
+          "version": 1,
+          "engine_instance": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd",
+          "sample_rate": 44100,
+          "channels": 2,
+          "output_frames": 9146340,
+          "observed_at_ms": 1796689900057,
+          "active": [
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:26",
+              "source": "autodj",
+              "start_output_frame": 8855280,
+              "start_observed_at_ms": 1796689893557,
+              "segment_start_output_frame": 9075780,
+              "segment_start_position_frames": 220500,
+              "position_frames": 291060,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            }
+          ],
+          "completed": [
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:10",
+              "source": "autodj",
+              "start_output_frame": 3210480,
+              "start_observed_at_ms": 1796689765556,
+              "segment_start_output_frame": 3430980,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:11",
+              "source": "autodj",
+              "start_output_frame": 3563280,
+              "start_observed_at_ms": 1796689773557,
+              "segment_start_output_frame": 3783780,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:12",
+              "source": "autodj",
+              "start_output_frame": 3916080,
+              "start_observed_at_ms": 1796689781557,
+              "segment_start_output_frame": 4136580,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:13",
+              "source": "autodj",
+              "start_output_frame": 4268880,
+              "start_observed_at_ms": 1796689789557,
+              "segment_start_output_frame": 4489380,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:14",
+              "source": "autodj",
+              "start_output_frame": 4621680,
+              "start_observed_at_ms": 1796689797557,
+              "segment_start_output_frame": 4842180,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:15",
+              "source": "autodj",
+              "start_output_frame": 4974480,
+              "start_observed_at_ms": 1796689805557,
+              "segment_start_output_frame": 5194980,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:16",
+              "source": "autodj",
+              "start_output_frame": 5327280,
+              "start_observed_at_ms": 1796689813557,
+              "segment_start_output_frame": 5547780,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:17",
+              "source": "autodj",
+              "start_output_frame": 5680080,
+              "start_observed_at_ms": 1796689821557,
+              "segment_start_output_frame": 5900580,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:18",
+              "source": "autodj",
+              "start_output_frame": 6032880,
+              "start_observed_at_ms": 1796689829557,
+              "segment_start_output_frame": 6253380,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:19",
+              "source": "autodj",
+              "start_output_frame": 6385680,
+              "start_observed_at_ms": 1796689837557,
+              "segment_start_output_frame": 6606180,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:20",
+              "source": "autodj",
+              "start_output_frame": 6738480,
+              "start_observed_at_ms": 1796689845557,
+              "segment_start_output_frame": 6958980,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:21",
+              "source": "autodj",
+              "start_output_frame": 7091280,
+              "start_observed_at_ms": 1796689853556,
+              "segment_start_output_frame": 7311780,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:22",
+              "source": "autodj",
+              "start_output_frame": 7444080,
+              "start_observed_at_ms": 1796689861557,
+              "segment_start_output_frame": 7664580,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:23",
+              "source": "autodj",
+              "start_output_frame": 7796880,
+              "start_observed_at_ms": 1796689869557,
+              "segment_start_output_frame": 8017380,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:24",
+              "source": "autodj",
+              "start_output_frame": 8149680,
+              "start_observed_at_ms": 1796689877557,
+              "segment_start_output_frame": 8370180,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:25",
+              "source": "autodj",
+              "start_output_frame": 8502480,
+              "start_observed_at_ms": 1796689885557,
+              "segment_start_output_frame": 8722980,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            }
+          ]
+        },
+        "last_confirmed_playback": null
+      },
+      "public_nowplaying_after": {
+        "station": {
+          "id": 5,
+          "name": "M11 installed b",
+          "shortcode": "m11_installed_b",
+          "description": "",
+          "frontend": "icecast",
+          "backend": "stream_engine",
+          "timezone": "UTC",
+          "listen_url": "http://10.8.0.101:8080/listen/m11_installed_b/qualification.mp3",
+          "url": null,
+          "public_player_url": "http://10.8.0.101:8080/public/m11_installed_b",
+          "playlist_pls_url": "http://10.8.0.101:8080/public/m11_installed_b/playlist.pls",
+          "playlist_m3u_url": "http://10.8.0.101:8080/public/m11_installed_b/playlist.m3u",
+          "is_public": true,
+          "requests_enabled": false,
+          "mounts": [
+            {
+              "id": 2,
+              "name": "/qualification.mp3 (128kbps MP3)",
+              "url": "http://10.8.0.101:8080/listen/m11_installed_b/qualification.mp3",
+              "bitrate": 128,
+              "format": "mp3",
+              "listeners": {
+                "total": 0,
+                "unique": 0,
+                "current": 0
+              },
+              "path": "/qualification.mp3",
+              "is_default": true
+            }
+          ],
+          "remotes": [],
+          "hls_enabled": true,
+          "hls_is_default": false,
+          "hls_url": "http://10.8.0.101:8080/hls/m11_installed_b/live.m3u8",
+          "hls_listeners": 1
+        },
+        "listeners": {
+          "total": 1,
+          "unique": 1,
+          "current": 1
+        },
+        "live": {
+          "is_live": false,
+          "streamer_name": "",
+          "broadcast_start": null,
+          "art": null
+        },
+        "now_playing": {
+          "sh_id": 62,
+          "played_at": 1796689933,
+          "native_timeline": true,
+          "engine_playback_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:31",
+          "playback_reporting": {
+            "state": "open_pending",
+            "calendar_observation_uncertain": false,
+            "start_known": true,
+            "observed_start_at": 1796689933,
+            "final_position_known": false,
+            "end_time_known": false,
+            "last_confirmed_position": {
+              "position_frames": 0,
+              "sample_rate": 44100,
+              "observed_at_ms": 1796689933557
+            },
+            "reconciled": false,
+            "event_detail_incomplete": false
+          },
+          "duration": 8,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "51e64300946d799f76cd4c47ea9e5ed7",
+            "art": "http://10.8.0.101:8080/api/station/m11_installed_b/art/3485e7685ce6d275151b5e18",
+            "custom_fields": [],
+            "text": "Qualification - Tone 770",
+            "artist": "Qualification",
+            "title": "Tone 770",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          },
+          "elapsed": 3,
+          "playback": {
+            "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:31",
+            "metadata": {
+              "title": "Tone 770",
+              "artist": "Qualification",
+              "song_id": "51e64300946d799f76cd4c47ea9e5ed7",
+              "media_id": "6",
+              "sq_id": "62",
+              "playlist_id": "5",
+              "media_unique_id": null
+            },
+            "source": "autodj",
+            "start_output_frame": 10619280,
+            "start_observed_at_ms": 1796689933557,
+            "segment_start_output_frame": 10751580,
+            "segment_start_position_frames": 132300,
+            "position_frames": 136710,
+            "duration_frames": 352800,
+            "cue_in_frames": 0,
+            "sample_rate": 44100,
+            "observed_at_ms": 1796689936559
+          },
+          "timing_available": true,
+          "remaining": 5
+        },
+        "playing_next": {
+          "cued_at": 1796689934,
+          "played_at": 1796689941,
+          "duration": 8,
+          "playlist": "default",
+          "is_request": false,
+          "song": {
+            "id": "3028a26b589d57a947323da53d1a17bb",
+            "art": "http://10.8.0.101:8080/api/station/m11_installed_b/art/08209d1b9df3cb1b911af6d6",
+            "custom_fields": [],
+            "text": "Qualification - Tone 880",
+            "artist": "Qualification",
+            "title": "Tone 880",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        "song_history": [
+          {
+            "sh_id": 60,
+            "played_at": 1796689925,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:30",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689925,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689933457
+              },
+              "reconciled": true,
+              "event_detail_incomplete": true
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "3028a26b589d57a947323da53d1a17bb",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_b/art/08209d1b9df3cb1b911af6d6",
+              "custom_fields": [],
+              "text": "Qualification - Tone 880",
+              "artist": "Qualification",
+              "title": "Tone 880",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          },
+          {
+            "sh_id": 58,
+            "played_at": 1796689917,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:29",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689917,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689925457
+              },
+              "reconciled": true,
+              "event_detail_incomplete": true
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "51e64300946d799f76cd4c47ea9e5ed7",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_b/art/3485e7685ce6d275151b5e18",
+              "custom_fields": [],
+              "text": "Qualification - Tone 770",
+              "artist": "Qualification",
+              "title": "Tone 770",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          },
+          {
+            "sh_id": 56,
+            "played_at": 1796689909,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:28",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689909,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689917458
+              },
+              "reconciled": true,
+              "event_detail_incomplete": true
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "3028a26b589d57a947323da53d1a17bb",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_b/art/08209d1b9df3cb1b911af6d6",
+              "custom_fields": [],
+              "text": "Qualification - Tone 880",
+              "artist": "Qualification",
+              "title": "Tone 880",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          },
+          {
+            "sh_id": 54,
+            "played_at": 1796689901,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:27",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689901,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689909457
+              },
+              "reconciled": true,
+              "event_detail_incomplete": true
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "51e64300946d799f76cd4c47ea9e5ed7",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_b/art/3485e7685ce6d275151b5e18",
+              "custom_fields": [],
+              "text": "Qualification - Tone 770",
+              "artist": "Qualification",
+              "title": "Tone 770",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          },
+          {
+            "sh_id": 52,
+            "played_at": 1796689893,
+            "native_timeline": true,
+            "engine_playback_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:26",
+            "playback_reporting": {
+              "state": "confirmed_endpoints",
+              "calendar_observation_uncertain": false,
+              "start_known": true,
+              "observed_start_at": 1796689893,
+              "final_position_known": true,
+              "end_time_known": true,
+              "last_confirmed_position": {
+                "position_frames": 352800,
+                "sample_rate": 44100,
+                "observed_at_ms": 1796689901457
+              },
+              "reconciled": false,
+              "event_detail_incomplete": false
+            },
+            "duration": 8,
+            "playlist": "default",
+            "streamer": "",
+            "is_request": false,
+            "song": {
+              "id": "3028a26b589d57a947323da53d1a17bb",
+              "art": "http://10.8.0.101:8080/api/station/m11_installed_b/art/08209d1b9df3cb1b911af6d6",
+              "custom_fields": [],
+              "text": "Qualification - Tone 880",
+              "artist": "Qualification",
+              "title": "Tone 880",
+              "album": "",
+              "genre": "",
+              "isrc": "",
+              "lyrics": ""
+            }
+          }
+        ],
+        "is_online": true,
+        "cache": null,
+        "playback": {
+          "version": 1,
+          "engine_instance": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd",
+          "sample_rate": 44100,
+          "channels": 2,
+          "output_frames": 10755990,
+          "observed_at_ms": 1796689936559,
+          "active": [
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:31",
+              "source": "autodj",
+              "start_output_frame": 10619280,
+              "start_observed_at_ms": 1796689933557,
+              "segment_start_output_frame": 10751580,
+              "segment_start_position_frames": 132300,
+              "position_frames": 136710,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            }
+          ],
+          "completed": [
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:15",
+              "source": "autodj",
+              "start_output_frame": 4974480,
+              "start_observed_at_ms": 1796689805557,
+              "segment_start_output_frame": 5194980,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:16",
+              "source": "autodj",
+              "start_output_frame": 5327280,
+              "start_observed_at_ms": 1796689813557,
+              "segment_start_output_frame": 5547780,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:17",
+              "source": "autodj",
+              "start_output_frame": 5680080,
+              "start_observed_at_ms": 1796689821557,
+              "segment_start_output_frame": 5900580,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:18",
+              "source": "autodj",
+              "start_output_frame": 6032880,
+              "start_observed_at_ms": 1796689829557,
+              "segment_start_output_frame": 6253380,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:19",
+              "source": "autodj",
+              "start_output_frame": 6385680,
+              "start_observed_at_ms": 1796689837557,
+              "segment_start_output_frame": 6606180,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:20",
+              "source": "autodj",
+              "start_output_frame": 6738480,
+              "start_observed_at_ms": 1796689845557,
+              "segment_start_output_frame": 6958980,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:21",
+              "source": "autodj",
+              "start_output_frame": 7091280,
+              "start_observed_at_ms": 1796689853556,
+              "segment_start_output_frame": 7311780,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:22",
+              "source": "autodj",
+              "start_output_frame": 7444080,
+              "start_observed_at_ms": 1796689861557,
+              "segment_start_output_frame": 7664580,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:23",
+              "source": "autodj",
+              "start_output_frame": 7796880,
+              "start_observed_at_ms": 1796689869557,
+              "segment_start_output_frame": 8017380,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:24",
+              "source": "autodj",
+              "start_output_frame": 8149680,
+              "start_observed_at_ms": 1796689877557,
+              "segment_start_output_frame": 8370180,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:25",
+              "source": "autodj",
+              "start_output_frame": 8502480,
+              "start_observed_at_ms": 1796689885557,
+              "segment_start_output_frame": 8722980,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:26",
+              "source": "autodj",
+              "start_output_frame": 8855280,
+              "start_observed_at_ms": 1796689893557,
+              "segment_start_output_frame": 9075780,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:27",
+              "source": "autodj",
+              "start_output_frame": 9208080,
+              "start_observed_at_ms": 1796689901557,
+              "segment_start_output_frame": 9428580,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:28",
+              "source": "autodj",
+              "start_output_frame": 9560880,
+              "start_observed_at_ms": 1796689909557,
+              "segment_start_output_frame": 9781380,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:29",
+              "source": "autodj",
+              "start_output_frame": 9913680,
+              "start_observed_at_ms": 1796689917557,
+              "segment_start_output_frame": 10134180,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            },
+            {
+              "occurrence_id": "v1.1796689692655.9581648fe0f3eaacf52ae5fbc55d8bcd:30",
+              "source": "autodj",
+              "start_output_frame": 10266480,
+              "start_observed_at_ms": 1796689925557,
+              "segment_start_output_frame": 10486980,
+              "segment_start_position_frames": 220500,
+              "position_frames": 352800,
+              "duration_frames": 352800,
+              "cue_in_frames": 0
+            }
+          ]
+        },
+        "last_confirmed_playback": null
+      },
+      "command": [
+        "/home/anne/.cache/azuracast-qualification/broadcast/bin/ffmpeg",
+        "-v",
+        "error",
+        "-nostdin",
+        "-rw_timeout",
+        "15000000",
+        "-i",
+        "http://10.8.0.101:8080/hls/m11_installed_b/live.m3u8",
+        "-t",
+        "40",
+        "-vn",
+        "-ac",
+        "1",
+        "-ar",
+        "8000",
+        "-f",
+        "s16le",
+        "/home/anne/.cache/azuracast-qualification/application/milestone11/current-hls-listener.vr1v8tfz/b.pcm"
+      ]
+    }
+  ]
+}
