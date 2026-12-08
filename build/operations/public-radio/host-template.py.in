@@ -6,6 +6,8 @@ BUNDLE_SHA=__BUNDLE_SHA__
 FILES=__FILES__
 HOTFIX_SOURCE=__HOTFIX_SOURCE__
 HOTFIX_PATHS=__HOTFIX_PATHS__
+PUBLIC_ERRORS=__PUBLIC_ERRORS__
+PUBLIC_CLI_ERRORS=__PUBLIC_CLI_ERRORS__
 BEFORE={'/etc/pf.conf':'59ec3db30d16ea38d467bafba6110c683f56fe366c6d1a15d1176892b311e5b7',
  '/jails/proxy-out/usr/local/etc/nginx/nginx.conf':'7948d21485f4d41113b3ea531f0db9ae486e50ae3311de0351e16e7f30d0e269'}
 ENV={'PATH':'/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin','HOME':'/root','LC_ALL':'C'}
@@ -45,9 +47,9 @@ def main():
  marker=Path('/root/radio-public-proxy.once')
  fd=os.open(marker,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600);os.write(fd,(str(work)+'\n').encode());os.close(fd)
  state={'status':'running','phase':'preflight','root_evidence':str(work),'phases':{},'dashboard':'https://radioskydancer.skydancerfamily.net',
-  'station':'https://radio.skydancerfamily.net/public/radio_skydancer','stream':'https://radio.skydancerfamily.net/radio.mp3','audio_process_restarts':'one controlled application restart to activate the qualified engine','automatic_retry':False}
- payload=work/'inputs';payload.mkdir(mode=0o700)
- app_before=None;app_after=None;app_stage=None;active=False;dns_committed=False;hotfix=None;prepared=None;stopped=False;mutated=False;catalog_before=None;run_serial=0;certificate_changed=False
+  'station':'https://radio.skydancerfamily.net/public/radio_skydancer','stream':'https://radio.skydancerfamily.net/radio.mp3','planned_application_restart':True,'application_stop_requested':False,'automatic_retry':False,'started_at_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+ payload=work/'inputs';payload.mkdir(mode=0o700);publish(work,state,'started')
+ app_before=None;app_after=None;app_stage=None;active=False;dns_committed=False;hotfix=None;prepared=None;stopped=False;mutated=False;catalog_before=None;run_serial=0;certificate_changed=False;start_attempted=False
  def run(label,args,data=None):
   nonlocal run_serial
   run_serial+=1;operation=f'{run_serial:03d}-'+label
@@ -61,6 +63,8 @@ def main():
     if capsule.get('status')=='failed' and re.fullmatch(r'[A-Za-z0-9_\\]+',capsule.get('error_class','')):
      state['failure_capsule']={key:capsule[key] for key in ['status','stage','error_class','sqlstate'] if key in capsule and isinstance(capsule[key],str) and len(capsule[key])<160}
    except (ValueError,TypeError,AttributeError):pass
+   message=result.stderr.decode('utf-8','replace').strip()
+   if message.startswith('azuractl: ') and message[10:] in PUBLIC_CLI_ERRORS:state['failure_capsule']={'stage':label,'reason':message[10:]}
    raise RuntimeError('Operation failed: '+label)
   return result.stdout
  def app(mode,value=None):
@@ -104,10 +108,12 @@ def main():
   for name,digest in FILES.items():
    item=payload/name;item.chmod(0o400)
    if sha(item)!=digest:raise RuntimeError('Reviewed input checksum differs')
-  spec=importlib.util.spec_from_file_location('radio_application_hotfix',payload/'application-hotfix.py');hotfix=importlib.util.module_from_spec(spec);spec.loader.exec_module(hotfix)
-  prepared=hotfix.prepare(APP,payload/'combined-fix.tar.gz',FILES['combined-fix.tar.gz'],work,HOTFIX_SOURCE,HOTFIX_PATHS)
-  state['hotfix']={'application_source':prepared[0]['source_revision'],'engine_source':prepared[0]['engine_source_revision'],'paths':len(prepared[0]['records']),'package_registration_unchanged':True}
-  conf=PROXY/'usr/local/etc/nginx' 
+  if min(shutil.disk_usage(work).free,shutil.disk_usage(APP/'usr/local').free,shutil.disk_usage('/jails/build-bsd/root').free)<512*2**20:raise RuntimeError('Insufficient private construction/recovery space')
+  state['phase']='construct-and-verify-packages-before-disruption';publish(work,state,'packages-preparing')
+  spec=importlib.util.spec_from_file_location('radio_package_update',payload/'package-update.py');hotfix=importlib.util.module_from_spec(spec);sys.modules[spec.name]=hotfix;spec.loader.exec_module(hotfix)
+  prepared=hotfix.prepare(APP,payload/'package-inputs.tar.gz',FILES['package-inputs.tar.gz'],work/'package-update',HOTFIX_SOURCE,HOTFIX_PATHS)
+  state['hotfix']={'application_source':prepared[0]['source_revision'],'engine_source':prepared[0]['engine_source_revision'],'package_count':len(prepared[0]['records']),'registered_package_update':True,'packages':{name:{'sha256':record['sha256'],'version':record['metadata']['version']}for name,record in prepared[0]['records'].items()}}
+  conf=PROXY/'usr/local/etc/nginx'
   for name in ['radio-public.conf','radio-cloudflare-realip.conf','azuracast-origin.pem']:
    target=conf/name
    if os.path.lexists(target):raise RuntimeError('Public-radio include already exists; preserve it')
@@ -138,12 +144,13 @@ def main():
    destination=private_stage/name;shutil.copyfile(source,destination);destination.chmod(0o600);os.chown(destination,app_uid,-1)
   catalog_before=app('catalog');(work/'catalog-before.json').write_text(json.dumps(catalog_before)+'\n')
   app_before=app('capture');(work/'app-before.PRIVATE.json').write_text(json.dumps(app_before)+'\n')
-  stopped=True;stop('stop-application-for-hotfix')
+  state['application_stop_requested']=True;stopped=True;stop('stop-application-for-hotfix')
   state['phase']='apply-frozen-application-hotfix';publish(work,state,'hotfix-running')
   mutated=True;hotfix.apply(APP,prepared[0],prepared[1])
   app('invalidate-routes')
   app_after=app('apply',app_before)['state'];(work/'app-after.PRIVATE.json').write_text(json.dumps(app_after)+'\n')
-  cli('start-corrected-application','start');ready('corrected-application-readiness')
+  hotfix.verify(APP,prepared[0])
+  start_attempted=True;cli('start-corrected-application','start');ready('corrected-application-readiness')
   certificate_command='exec /usr/local/bin/azuractl certificate-import --certificate "$RADIO_CERTIFICATE" --private-key "$RADIO_PRIVATE_KEY" --json'
   imported=json.loads(run('import-custom-certificate',['/usr/sbin/jexec','azuracast-bsd','/usr/bin/env','-i','PATH='+ENV['PATH'],'HOME=/var/db/azuracast','AZURACAST_DATA_DIR=/var/db/azuracast','AZURACAST_ENV_FILE=/var/db/azuracast/config/application.env','RADIO_CERTIFICATE='+app_stage+'/certificate-inputs/fullchain.pem','RADIO_PRIVATE_KEY='+app_stage+'/certificate-inputs/private-key.pem','RADIO_COMMAND='+certificate_command,'/usr/bin/su','-m','azuracast','-c','exec /bin/sh -c "$RADIO_COMMAND"']))
   certificate_changed=True
@@ -156,6 +163,9 @@ def main():
   if not preserved(catalog_before,catalog_after):raise RuntimeError('Library/playlist membership or identity preservation differs')
   state['preservation']={'matched':True,'catalog':catalog_after['catalog'],'sftp_identity_unchanged':True,'tls_replaced_intentionally':True,'other_environment_unchanged':True}
   # The ONLY new backend allowance is HTTPS9443 to the application. No Icecast allowance.
+  for name,expected in BEFORE.items():
+   regular(Path(name))
+   if sha(Path(name))!=expected:raise RuntimeError('Routing configuration changed during construction; preserve it')
   replace_config(payload/'pf.candidate.conf',Path('/etc/pf.conf'));active=True
   run('apply-firewall',['/sbin/pfctl','-f','/etc/pf.conf'])
   replace_config(payload/'nginx.candidate.conf',conf/'nginx.conf')
@@ -169,7 +179,7 @@ def main():
    if time.monotonic()>canonical_deadline:raise RuntimeError('Canonical public URLs not yet published')
    time.sleep(2)
    code,headers,body=request_https('radioskydancer.skydancerfamily.net','/api/nowplaying/radio_skydancer','172.31.253.10',payload/'proxy-origin-leaf.pem');value=json.loads(body)
-  checks['dashboard_origin']=code
+  checks['dashboard_origin']={'http':code,'observed_is_online':value.get('is_online'),'history_id':value.get('now_playing',{}).get('sh_id'),'song_id':value.get('now_playing',{}).get('song',{}).get('id')}
   code,headers,_=request_https('radio.skydancerfamily.net','/','172.31.253.10',payload/'proxy-origin-leaf.pem',4096)
   if code!=302 or headers.get('location') not in ['/public/radio_skydancer','https://radio.skydancerfamily.net/public/radio_skydancer']:raise RuntimeError('Station root must lead to the public webpage')
   code,_,page=request_https('radio.skydancerfamily.net','/public/radio_skydancer','172.31.253.10',payload/'proxy-origin-leaf.pem')
@@ -250,7 +260,8 @@ def main():
   state.update(status='passed',checks=checks,local_aliases=dns,canonical_dashboard=app_after['base_url'],canonical_stream=app_after['mount_custom_listen_url'],dns_updates=bool(additions))
  except Exception as error:
   (work/'failure.PRIVATE.log').write_text(repr(error)+'\n')
-  state.update(status='failed',failure_phase=state['phase'],failure_detail='Private diagnostic retained')
+  state.update(status='failed',failure_phase=state['phase'],error_class=type(error).__name__,failure_detail='Private diagnostic retained',error_fingerprint=hashlib.sha256(str(error).encode()).hexdigest())
+  if str(error) in PUBLIC_ERRORS:state['public_reason']=str(error)
   # Configuration rollback is restricted to this job's own files/settings.
   if active and not dns_committed:
    rollback={}
@@ -269,15 +280,16 @@ def main():
      command='exec /usr/local/bin/azuractl certificate-rollback --json'
      run('restore-prior-certificate',['/usr/sbin/jexec','azuracast-bsd','/usr/bin/env','-i','PATH='+ENV['PATH'],'HOME=/var/db/azuracast','AZURACAST_DATA_DIR=/var/db/azuracast','AZURACAST_ENV_FILE=/var/db/azuracast/config/application.env','RADIO_COMMAND='+command,'/usr/bin/su','-m','azuracast','-c','exec /bin/sh -c "$RADIO_COMMAND"'])
     if app_after is not None:app('restore' ,{'expected':app_after,'restore':app_before})
-    stop('stop-before-hotfix-rollback')
+    if start_attempted:stop('stop-before-hotfix-rollback')
     if mutated:hotfix.restore(APP,prepared[2]);app('invalidate-routes')
     cli('resume-prior-application','start');ready('prior-application-readiness')
     state['application_recovery']='prior code/settings restored and prior application resumed'
    except Exception as recovery_error:
     (work/'recovery.PRIVATE.log').write_text(repr(recovery_error)+'\n')
     state['application_recovery']='review required; private originals retained; no forced kill or retry'
-  elif stopped:state['application_recovery']='corrected application retained after DNS publication; no automatic reversal' 
+  elif stopped:state['application_recovery']='corrected application retained after DNS publication; no automatic reversal'
  finally:
+  state['completed_at_utc']=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())
   (work/'result.json').write_text(json.dumps(state,indent=2)+'\n');publish(work,state,'finished')
  return 0 if state['status']=='passed' else 1
 if __name__=='__main__':

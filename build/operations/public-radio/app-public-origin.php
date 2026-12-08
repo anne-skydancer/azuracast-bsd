@@ -3,10 +3,11 @@ declare(strict_types=1);
 // One-time operation under the existing application identity; no provisioning.
 $failureStage='application-context';
 try {
-if (gethostname()!=='radio.skydancerfamily.net' || (int)trim(shell_exec('/usr/bin/id -u'))===0) {
+if (gethostname()!=='radio.skydancerfamily.net') {
     throw new RuntimeException('Existing unprivileged radio application only');
 }
 require '/usr/local/share/azuracast/vendor/autoload.php';
+$serviceUid=(new App\Service\Native\ProcessIdentity())->getUid();
 $env=App\AppFactory::buildEnvironment();
 $env->assertEnvironmentFileReady();
 $dbIdentity=$env->getDatabaseSettings();
@@ -18,7 +19,7 @@ if (($argv[1]??'')==='invalidate-routes') {
     $failureStage='derived-route-cache';$path=$env->getTempDirectory().'/app_routes.cache.php';
     if(!str_starts_with($path,$env->getParentDirectory().'/') || is_link(dirname($path)) || is_link($path))throw new RuntimeException('Unsafe derived route-cache path');
     if(file_exists($path)) {
-        if(!is_file($path)||fileowner($path)!==(int)trim(shell_exec('/usr/bin/id -u'))||(fileperms($path)&0022)!==0)throw new RuntimeException('Unsafe derived route-cache ownership');
+        if(!is_file($path)||fileowner($path)!==$serviceUid||(fileperms($path)&0022)!==0)throw new RuntimeException('Unsafe derived route-cache ownership');
         if(!unlink($path))throw new RuntimeException('Cannot invalidate derived route cache');
     }
     echo json_encode(['status'=>'passed','derived_route_cache_invalidated'=>true],JSON_THROW_ON_ERROR).PHP_EOL;exit;
@@ -26,7 +27,8 @@ if (($argv[1]??'')==='invalidate-routes') {
 $di=App\AppFactory::createApp()->getContainer();
 $em=$di->get(App\Doctrine\ReloadableEntityManagerInterface::class);
 $repo=$di->get(App\Entity\Repository\SettingsRepository::class);
-$settings=$repo->readSettings();
+$settings=$em->getRepository(App\Entity\Settings::class)->findOneBy([]);
+if(!$settings instanceof App\Entity\Settings)throw new RuntimeException('Existing initialized application settings are required');
 $station=$em->find(App\Entity\Station::class,1);
 $mount=$em->find(App\Entity\StationMount::class,1);
 if (!$station || $station->short_name!=='radio_skydancer' || !$mount || $mount->station->id!==$station->id || $mount->name!=='/radio.mp3') {

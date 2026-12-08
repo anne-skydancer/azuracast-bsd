@@ -1,0 +1,52 @@
+{
+  "component": {
+    "module": "/home/anne/.cache/azuracast-qualification/application/milestone11/stereo-package-upgrade-20261208/package-update.py",
+    "module_sha256": "0f166ea61d4688cd9356c4ea70a52ed96a4453c9ef99951ea633765268a0286f",
+    "package_inputs": "/home/anne/.cache/azuracast-qualification/application/milestone11/stereo-package-upgrade-20261208/package-inputs-v2.tar.gz",
+    "package_inputs_sha256": "4bd5678b11e39c68e97c6eb0e43efc81b962f63376ef70017257c7174f7cfa49",
+    "source_revision": "4cd2747ed2b002a29a17d2b6f25d31023a134a7d",
+    "engine_source_revision": "4cd2747ed2b002a29a17d2b6f25d31023a134a7d",
+    "count": 2,
+    "constructed": false,
+    "installed": false,
+    "engine_version": "0.1.0.1796748429.g4cd2747ed2b0",
+    "app_version": "0.11.0.1796748429.g4cd2747ed2b0",
+    "api": "prepare(base,bundle,expected_sha,work,source_revision,count)->(plan,payload,rollback); apply(base,plan,payload); verify(base,plan); restore(base,rollback)",
+    "ownership": "caller owns quiescence/restart, certificate, network, snapshots and route cache invalidation"
+  },
+  "release_engine": {
+    "sha256": "b93318a1c2b1049c00da85330de2b1046663ccdc4296a7b64e91c62ae6890e46",
+    "isolated_target": "/home/anne/.cache/azuracast-qualification/application/milestone11/stereo-engine-isolated-4cd2747ed",
+    "build_log": "/home/anne/stereo-engine-isolated-build.log",
+    "build_seconds": 20.63,
+    "process_regression": "ChildCleanupCase.test_obsolete_processor_configuration_never_executes_program",
+    "process_regression_passed": true,
+    "process_regression_seconds": 1.615,
+    "behavior": "Legacy processor configuration ignored; supplied executable not launched; PCM continues",
+    "stale_artifact_rejected": "f458d3941b76fd083dd568992b807afd3c85962ff006dc35f37715ef6832b224",
+    "shared_libraries": [
+      "libc.so.7",
+      "libgcc_s.so.1",
+      "libm.so.5",
+      "libsys.so.7",
+      "libthr.so.3"
+    ],
+    "unit_tests": {
+      "passed": 138,
+      "failed": 0,
+      "ignored": 2,
+      "log": "/home/anne/stereo-engine-isolated-unit.log"
+    }
+  },
+  "scope": {
+    "geolite": "Optional; no bundled database",
+    "native_nrj": "Preserved",
+    "installed": false,
+    "root_construction": "In the coordinated single administrator batch",
+    "activation_owner": "Azuracast Redesign chat"
+  },
+  "qualification_limits": [
+    "Two existing process-suite failures reproduced on unchanged baseline: feedback-order count and live-input metadata starvation; unrelated to processor removal"
+  ],
+  "source_engine_tree": "e11aa9cf3a2032427d990cf229ab3b67e5cf7ea1"
+}
