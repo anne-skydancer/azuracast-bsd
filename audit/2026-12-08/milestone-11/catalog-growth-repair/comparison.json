@@ -1,0 +1,116 @@
+{
+  "attempt": "WTpIWeS8",
+  "scope": "Existing fingerprints only; no service, installation, database or media operation",
+  "before_snapshot_sha256": "5c8e3a10aca9bd22281f0586ab362311e05bf9a30f22ab4f5cdbf0fca52c8832",
+  "after_snapshot_sha256": "213ef47e5a74f7eae149cfce7feda55d8b285164401ef0fffc89bb466cd7c389",
+  "catalog": {
+    "station": {
+      "before": {
+        "count": 1,
+        "sha256": "bb41eeeedb7789a3482cc74a1ac8d84effb2a508b753948130e3958c39004120"
+      },
+      "after": {
+        "count": 1,
+        "sha256": "bb41eeeedb7789a3482cc74a1ac8d84effb2a508b753948130e3958c39004120"
+      },
+      "equal": true
+    },
+    "station_media": {
+      "before": {
+        "count": 2172,
+        "sha256": "7778843be16195b34955aceb2be9087ae6aca80e63963d3f488373577298e3ea"
+      },
+      "after": {
+        "count": 2173,
+        "sha256": "abcf51adf2ce0681357343286fa2df9f0e32aae126f733aaac532ec6408be84f"
+      },
+      "equal": false
+    },
+    "station_playlist_media": {
+      "before": {
+        "count": 2019,
+        "sha256": "2a92ed51153ca18dd30965ab9edb37203c821c72c56b3b08149a21aa7ed78429"
+      },
+      "after": {
+        "count": 2019,
+        "sha256": "2a92ed51153ca18dd30965ab9edb37203c821c72c56b3b08149a21aa7ed78429"
+      },
+      "equal": true
+    },
+    "station_playlists": {
+      "before": {
+        "count": 1,
+        "sha256": "bb41eeeedb7789a3482cc74a1ac8d84effb2a508b753948130e3958c39004120"
+      },
+      "after": {
+        "count": 1,
+        "sha256": "bb41eeeedb7789a3482cc74a1ac8d84effb2a508b753948130e3958c39004120"
+      },
+      "equal": true
+    },
+    "users": {
+      "before": {
+        "count": 1,
+        "sha256": "bb41eeeedb7789a3482cc74a1ac8d84effb2a508b753948130e3958c39004120"
+      },
+      "after": {
+        "count": 1,
+        "sha256": "bb41eeeedb7789a3482cc74a1ac8d84effb2a508b753948130e3958c39004120"
+      },
+      "equal": true
+    }
+  },
+  "identity_files": {
+    "id_ecdsa": {
+      "before": {
+        "sha256": "1c5b5b1fec2beaa895d52377538fa57667b0b80fbf1ace9e8d0bfb02bc9d48ef",
+        "uid": 1001,
+        "gid": 1001,
+        "mode": 384
+      },
+      "after": {
+        "sha256": "1c5b5b1fec2beaa895d52377538fa57667b0b80fbf1ace9e8d0bfb02bc9d48ef",
+        "uid": 1001,
+        "gid": 1001,
+        "mode": 384
+      },
+      "equal": true
+    },
+    "id_ed25519": {
+      "before": {
+        "sha256": "4b95731cc8d4c61f6fa7b038507b5baf2f134f4df952dcd6a6fab3c08a7e54bf",
+        "uid": 1001,
+        "gid": 1001,
+        "mode": 384
+      },
+      "after": {
+        "sha256": "4b95731cc8d4c61f6fa7b038507b5baf2f134f4df952dcd6a6fab3c08a7e54bf",
+        "uid": 1001,
+        "gid": 1001,
+        "mode": 384
+      },
+      "equal": true
+    },
+    "id_rsa": {
+      "before": {
+        "sha256": "3c83a2522b4efc3c187c529940903de6f5b25c3146507f8c43ff09838154b8e9",
+        "uid": 1001,
+        "gid": 1001,
+        "mode": 384
+      },
+      "after": {
+        "sha256": "3c83a2522b4efc3c187c529940903de6f5b25c3146507f8c43ff09838154b8e9",
+        "uid": 1001,
+        "gid": 1001,
+        "mode": 384
+      },
+      "equal": true
+    }
+  },
+  "environment_equal": true,
+  "tls_change_expected": true,
+  "tls_files_equal": false,
+  "differences": [
+    "catalog.station_media"
+  ]
+}

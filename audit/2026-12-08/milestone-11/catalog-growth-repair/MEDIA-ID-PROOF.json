@@ -1,0 +1,20 @@
+{
+  "status": "proved",
+  "row_id_representation": "int",
+  "before_ids": {
+    "first": 1,
+    "last": 2172,
+    "count": 2172
+  },
+  "after_ids": {
+    "first": 1,
+    "last": 2173,
+    "count": 2173
+  },
+  "all_before_media_ids_retained": true,
+  "added_media_ids": [
+    2173
+  ],
+  "playlist_and_memberships_identical": true,
+  "method": "Recreated exact source JSON serialization of ascending IDs; BOTH full SHA-256 digests match the independently captured snapshots, not count comparison alone."
+}

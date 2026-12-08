@@ -1,0 +1,119 @@
+{
+  "started_at_utc": "2026-12-08T20:05:14.737295+00:00",
+  "scope": "Restored current server only; literal private-IP self-signed TLS verification disabled; no public TLS/update acceptance claim",
+  "nowplaying_before": {
+    "http": 200,
+    "station_id": 1,
+    "is_online": true,
+    "song_id": "5d3728be1c2578690b79d904eff4c256",
+    "sh_id": 76,
+    "played_at": 1796760133,
+    "elapsed": 180,
+    "history_ids": [
+      75,
+      74,
+      73,
+      72,
+      71
+    ]
+  },
+  "client": "/home/anne/.cache/azuracast-qualification/broadcast/bin/ffmpeg",
+  "checks": {
+    "mp3": {
+      "url": "https://10.8.0.200:9443/listen/radio_skydancer/radio.mp3",
+      "exit": 0,
+      "pcm_bytes": 128000,
+      "seconds": 8.0,
+      "peak": 17623,
+      "sha256": "ef3733823f285c516b669ee48d0528dea69fb39288bb70c276bddf5e84b498ce",
+      "stderr": "",
+      "wall_seconds": 0.585725128010381,
+      "passed": true
+    },
+    "hls": {
+      "url": "https://10.8.0.200:9443/hls/radio_skydancer/live.m3u8",
+      "media_url": "https://10.8.0.200:9443/hls/radio_skydancer/hls.m3u8",
+      "transport": "Literal private-IP HTTP master/media/segment fetch with old self-signed TLS verification disabled; exact downloaded HLS bytes decoded locally by qualified FFmpeg",
+      "exit": 0,
+      "pcm_bytes": 128000,
+      "seconds": 8.0,
+      "peak": 18058,
+      "sha256": "01c1d4ee3f02e19b058369a80c56d2c34f1d80780d4972548fe206831f7e977c",
+      "stderr": "",
+      "segments": [
+        {
+          "url": "https://10.8.0.200:9443/hls/radio_skydancer/hls_1796759676705709.ts",
+          "bytes": 173336,
+          "sha256": "3f7f8581663dedc3c725407aeecb1a3a433125327a7d78170417ebee487b2696"
+        },
+        {
+          "url": "https://10.8.0.200:9443/hls/radio_skydancer/hls_1796759676705710.ts",
+          "bytes": 173712,
+          "sha256": "2b223572721ed13cddbd4a2b316ee7b4a413152839bd9d4665892ff9d2d43933"
+        },
+        {
+          "url": "https://10.8.0.200:9443/hls/radio_skydancer/hls_1796759676705711.ts",
+          "bytes": 176532,
+          "sha256": "1b5c0ab118b0623a6da8d0f9c91f25471f9b120d47cdd370a10354faf8fd9efb"
+        },
+        {
+          "url": "https://10.8.0.200:9443/hls/radio_skydancer/hls_1796759676705712.ts",
+          "bytes": 176344,
+          "sha256": "0311912105083ac923f6442396c17c95899ea8883cd144b2db5abf35222e4ca1"
+        },
+        {
+          "url": "https://10.8.0.200:9443/hls/radio_skydancer/hls_1796759676705713.ts",
+          "bytes": 174276,
+          "sha256": "b01c7d9c85c9cb92032dac78859e863344b64ec78e1957a58a1b5c56777d6b32"
+        }
+      ],
+      "scratch": "/home/anne/.cache/azuracast-qualification/restored-hls-listener-l5kez2n8",
+      "direct_ffmpeg_attempt": {
+        "url": "https://10.8.0.200:9443/hls/radio_skydancer/live.m3u8",
+        "exit": 251,
+        "pcm_bytes": 0,
+        "seconds": 0.0,
+        "peak": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "[tls @ 0x156a46e98480] Peer certificate failed verification\n[in#0 @ 0x156a46eb0000] Error opening input: Input/output error\nError opening input file https://10.8.0.200:9443/hls/radio_skydancer/live.m3u8.\nError opening input files: Input/output error\n",
+        "wall_seconds": 0.11140179802896455,
+        "passed": false
+      },
+      "passed": true
+    }
+  },
+  "completed_at_utc": "2026-12-08T20:06:33.874720+00:00",
+  "passed": true,
+  "nowplaying_after_initial_direct_attempts": {
+    "http": 200,
+    "station_id": 1,
+    "is_online": true,
+    "song_id": "5d3728be1c2578690b79d904eff4c256",
+    "sh_id": 76,
+    "played_at": 1796760133,
+    "elapsed": 180,
+    "history_ids": [
+      75,
+      74,
+      73,
+      72,
+      71
+    ]
+  },
+  "nowplaying_after": {
+    "http": 200,
+    "station_id": 1,
+    "is_online": true,
+    "song_id": "5d3728be1c2578690b79d904eff4c256",
+    "sh_id": 76,
+    "played_at": 1796760133,
+    "elapsed": 289,
+    "history_ids": [
+      75,
+      74,
+      73,
+      72,
+      71
+    ]
+  }
+}

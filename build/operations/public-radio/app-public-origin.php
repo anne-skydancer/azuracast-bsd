@@ -39,12 +39,17 @@ if (($argv[1]??'')==='catalog') {
     $failureStage='catalog-snapshot';$db=$em->getConnection();$db->beginTransaction();
     try {
         $db->executeStatement('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY');
-        $tables=[];
+        $tables=[];$mediaIds=[];$mediaTable=null;
         foreach ([App\Entity\Station::class,App\Entity\User::class,App\Entity\StationMedia::class,App\Entity\StationPlaylist::class,App\Entity\StationPlaylistMedia::class] as $class) {
             $meta=$em->getClassMetadata($class);$table=$db->quoteIdentifier($meta->getTableName());
             $columns=$class===App\Entity\StationPlaylistMedia::class ? ['id','playlist_id','media_id','folder_id','weight'] : ['id'];
             $sql='SELECT '.implode(',',array_map($db->quoteIdentifier(...),$columns)).' FROM '.$table.' ORDER BY '.$db->quoteIdentifier('id');
-            $rows=$db->fetchAllAssociative($sql);$tables[$meta->getTableName()]=['count'=>count($rows),'sha256'=>hash('sha256',json_encode($rows,JSON_THROW_ON_ERROR))];
+            $rows=$db->fetchAllAssociative($sql);
+            if($class===App\Entity\StationMedia::class) {
+                $rows=array_map(static fn(array $row):array=>['id'=>(int)$row['id']],$rows);
+                $mediaIds=array_column($rows,'id');$mediaTable=$meta->getTableName();
+            }
+            $tables[$meta->getTableName()]=['count'=>count($rows),'sha256'=>hash('sha256',json_encode($rows,JSON_THROW_ON_ERROR))];
         }
         $db->rollBack();
     } catch (Throwable $e) {if($db->isTransactionActive())$db->rollBack();throw $e;}
@@ -55,7 +60,7 @@ if (($argv[1]??'')==='catalog') {
     }
     unset($values['TRUSTED_PROXY_IPS']);ksort($values);
     $tls=[];foreach(App\Service\Acme::getCertificatePaths()as$file){$tls[$file]=$files[$file];unset($files[$file]);}
-    echo json_encode(['catalog'=>$tables,'tls_identity_files'=>$tls,'identity_files'=>$files,'other_environment_sha256'=>hash('sha256',json_encode($values,JSON_THROW_ON_ERROR))],JSON_THROW_ON_ERROR).PHP_EOL;exit;
+    echo json_encode(['catalog'=>$tables,'media_table'=>$mediaTable,'media_ids'=>$mediaIds,'tls_identity_files'=>$tls,'identity_files'=>$files,'other_environment_sha256'=>hash('sha256',json_encode($values,JSON_THROW_ON_ERROR))],JSON_THROW_ON_ERROR).PHP_EOL;exit;
 }
 $before=['base_url'=>$settings->base_url,'prefer_browser_url'=>$settings->prefer_browser_url,'use_radio_proxy'=>$settings->use_radio_proxy,
     'mount_custom_listen_url'=>$mount->custom_listen_url,

@@ -56,6 +56,33 @@ def hls_names(body,extension):
  pattern=rb'[A-Za-z0-9_-]{1,128}\.'+extension.encode('ascii')
  return [line.decode('ascii') for line in body.splitlines() if re.fullmatch(pattern,line)]
 
+def preservation_comparison(before,after):
+ result={'matched':False}
+ try:
+  table=before['media_table']
+  if not isinstance(table,str) or table!=after['media_table']:raise ValueError('media table')
+  for snapshot in [before,after]:
+   ids=snapshot['media_ids'];record=snapshot['catalog'][table]
+   if not isinstance(ids,list) or any(type(n) is not int or n<1 for n in ids) or ids!=sorted(set(ids)):raise ValueError('media identities')
+   digest=hashlib.sha256(json.dumps([{'id':n} for n in ids],separators=(',',':')).encode()).hexdigest()
+   if type(record.get('count')) is not int or record['count']!=len(ids) or record['sha256']!=digest:raise ValueError('media fingerprint')
+  old=set(before['media_ids']);new=set(after['media_ids'])
+  def protected(snapshot):
+   value={k:v for k,v in snapshot.items() if k not in ['tls_identity_files','media_ids','catalog']}
+   value['catalog']={k:v for k,v in snapshot['catalog'].items() if k!=table}
+   return value
+  unchanged=protected(before)==protected(after)
+  result.update(media_before_count=len(old),media_after_count=len(new),media_added_count=len(new-old),
+   media_removed_count=len(old-new),added_media_ids_sample=sorted(new-old)[:20],removed_media_ids_sample=sorted(old-new)[:20],
+   protected_catalog_unchanged={k:v for k,v in before['catalog'].items() if k!=table}=={k:v for k,v in after['catalog'].items() if k!=table},
+   identity_files_unchanged=before['identity_files']==after['identity_files'],
+   other_environment_unchanged=before['other_environment_sha256']==after['other_environment_sha256'],
+   all_other_protected_values_unchanged=unchanged)
+  result['matched']=not old-new and unchanged
+ except (KeyError,TypeError,ValueError):result['invalid_snapshot']=True
+ return result
+
+
 def main():
  if os.getuid()!=0 or os.geteuid()!=0 or os.uname().nodename!='gatekeeper.skydancerfamily.net':raise SystemExit('Reviewed Gatekeeper administrator only')
  work=Path(__file__).absolute().parent
@@ -94,7 +121,15 @@ def main():
  if recovered_marker.read_text()!=str(recovered)+'\n':raise RuntimeError('Recovered update marker differs; preserve it')
  recovered_state=json.loads((recovered/'result.json').read_text())
  if recovered_state.get('status')!='failed' or recovered_state.get('failure_phase')!='import-custom-certificate' or recovered_state.get('application_recovery')!='prior code/settings restored and prior application resumed' or recovered_state.get('phases',{}).get('019-prior-application-readiness',{}).get('exit')!=0:raise RuntimeError('Previous update recovery is unconfirmed; preserve it')
- marker=Path('/root/radio-public-proxy-certificate.once')
+ retained=Path('/root/radio-public-proxy.WTpIWeS8')
+ for name,expected in [('host.py','c3065a78a0eb7fc53060d375c00cdfce5161a1f949a3db2c80c9bb088dfeb287'),('result.json','bee6970e7b19b7079c97116edafc1700173ab49d7f35a606268e38c2ae45dc5c')]:
+  regular(retained/name)
+  if sha(retained/name)!=expected:raise RuntimeError('Preserved catalog-attempt evidence differs; preserve it')
+ retained_marker=Path('/root/radio-public-proxy-certificate.once');regular(retained_marker)
+ if retained_marker.read_text()!=str(retained)+'\n':raise RuntimeError('Catalog-attempt marker differs; preserve it')
+ retained_state=json.loads((retained/'result.json').read_text())
+ if retained_state.get('status')!='failed' or retained_state.get('failure_phase')!='app-catalog' or retained_state.get('application_recovery')!='prior code/settings restored and prior application resumed' or retained_state.get('phases',{}).get('021-prior-application-readiness',{}).get('exit')!=0:raise RuntimeError('Previous catalog-attempt recovery is unconfirmed; preserve it')
+ marker=Path('/root/radio-public-proxy-preservation.once')
  fd=os.open(marker,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600);os.write(fd,(str(work)+'\n').encode());os.close(fd)
  state={'status':'running','phase':'preflight','root_evidence':str(work),'phases':{},'dashboard':'https://radioskydancer.skydancerfamily.net',
   'station':'https://radio.skydancerfamily.net/public/radio_skydancer','stream':'https://radio.skydancerfamily.net/radio.mp3','planned_application_restart':True,'application_stop_requested':False,'automatic_retry':False,'started_at_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
@@ -124,7 +159,8 @@ def main():
    'RADIO_HELPER='+app_stage+'/app-public-origin.php','RADIO_MODE='+mode,'/usr/bin/su','-m','azuracast','-c','exec /usr/local/bin/php "$RADIO_HELPER" "$RADIO_MODE"'],
    json.dumps(value).encode() if value is not None else None))
  def preserved(before,after):
-  return {k:v for k,v in before.items()if k!='tls_identity_files'}=={k:v for k,v in after.items()if k!='tls_identity_files'}
+  comparison=preservation_comparison(before,after);state['preservation_detail']=comparison
+  return comparison['matched']
  def cli(label,action):
   if action not in ['start','stop','status']:raise RuntimeError('Invalid lifecycle action')
   script='if [ "$RADIO_ACTION" = status ]; then exec /usr/local/bin/azuractl status --readiness --json; else exec /usr/local/bin/azuractl "$RADIO_ACTION" --json; fi'
@@ -166,9 +202,23 @@ def main():
    item=payload/name;item.chmod(0o400)
    if sha(item)!=digest:raise RuntimeError('Reviewed input checksum differs')
   if min(shutil.disk_usage(work).free,shutil.disk_usage(APP/'usr/local').free,shutil.disk_usage('/jails/build-bsd/root').free)<512*2**20:raise RuntimeError('Insufficient private construction/recovery space')
-  state['phase']='assemble-repaired-application-with-qualified-engine';publish(work,state,'packages-preparing')
+  state['phase']='reuse-qualified-packages-with-corrected-preservation-check';publish(work,state,'packages-preparing')
   spec=importlib.util.spec_from_file_location('radio_package_update',payload/'package-update.py');hotfix=importlib.util.module_from_spec(spec);sys.modules[spec.name]=hotfix;spec.loader.exec_module(hotfix)
-  prepared=hotfix.prepare(APP,payload/'package-inputs.tar.gz',FILES['package-inputs.tar.gz'],work/'package-update',HOTFIX_SOURCE,HOTFIX_PATHS)
+  package_work=retained/'package-update'
+  for name in ['plan.json','rollback.json']:regular(package_work/name)
+  plan=json.loads((package_work/'plan.json').read_text());rollback=json.loads((package_work/'rollback.json').read_text())
+  hashes={'azuracast-bsd':'85008c646a48d3db473a43008e5e0ea409379090d4d56f9f845fbf0a3912676a','azuracast-engine':'4c9cf63db8164b5336d9b779648e75f6bf7dfe61172f8c064dea6275ab66541e'}
+  old_hashes={'azuracast-bsd':'1a12e7f1e51f4041e52b10ed642a708793de0c70dbaeae53537b97776945aa90','azuracast-engine':'4f2f18d3f6c0679059ab975cdd5a4a545b00151eaf4522ade63b48bc7dabb7cf'}
+  if plan.get('source_revision')!=HOTFIX_SOURCE or plan.get('engine_source_revision')!='4cd2747ed2b002a29a17d2b6f25d31023a134a7d' or set(plan.get('records',{}))!=set(hashes) or set(rollback.get('records',{}))!=set(hashes):raise RuntimeError('Prepared package identities differ')
+  for records,expected,directory in [(plan['records'],hashes,package_work/'new'),(rollback['records'],old_hashes,package_work)]:
+   for name,record in records.items():
+    archive=Path(record['archive']);regular(archive)
+    if archive.parent!=directory or archive.name!=name+'-'+record['metadata']['version']+'.pkg' or record['metadata']['name']!=name or record['sha256']!=expected[name] or sha(archive)!=expected[name]:raise RuntimeError('Prepared package archive differs')
+    hotfix.identity(hotfix.raw(archive=archive),record['metadata'])
+    if hotfix.archive_ledger(archive,record['metadata'])!=record['files']:raise RuntimeError('Prepared package payload differs')
+  for name,record in rollback['records'].items():
+   hotfix.identity(hotfix.raw(name),record['metadata']);hotfix.check_files(APP,record['files'])
+  prepared=(plan,package_work/'new',rollback)
   if prepared[0]['engine_source_revision']!='4cd2747ed2b002a29a17d2b6f25d31023a134a7d' or prepared[0]['records']['azuracast-engine']['sha256']!='4c9cf63db8164b5336d9b779648e75f6bf7dfe61172f8c064dea6275ab66541e':raise RuntimeError('Qualified engine package changed')
   cli_file='/usr/local/share/azuracast/backend/bin/azuractl'
   if prepared[0]['records']['azuracast-bsd']['files'][cli_file]['sha256']!='de361d27af8e0e323b5fb8b774f60c5cef80f5b09ae74d76692dd2e7940fea43':raise RuntimeError('Qualified certificate command payload differs')
