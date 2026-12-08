@@ -1,0 +1,579 @@
+{
+  "status": "passed",
+  "phase": "app-catalog",
+  "root_evidence": "/root/radio-public-proxy.43Jix3d4",
+  "phases": {
+    "001-validate-firewall": {
+      "exit": 0,
+      "seconds": 0.00382150401128456
+    },
+    "002-validate-public-nginx": {
+      "exit": 0,
+      "seconds": 0.007047407969366759
+    },
+    "003-validate-app-helper": {
+      "exit": 0,
+      "seconds": 0.013368106039706618
+    },
+    "004-record-existing-application-health": {
+      "exit": 0,
+      "seconds": 0.37142578401835635
+    },
+    "005-verify-existing-origin-certificate": {
+      "exit": 0,
+      "seconds": 0.006764977006241679
+    },
+    "006-verify-origin-chain-and-name": {
+      "exit": 0,
+      "seconds": 0.004266926960553974
+    },
+    "007-app-catalog": {
+      "exit": 0,
+      "seconds": 0.06452511600218713
+    },
+    "008-app-capture": {
+      "exit": 0,
+      "seconds": 0.0593307749950327
+    },
+    "009-stop-application-for-hotfix": {
+      "exit": 0,
+      "seconds": 2.6930914650438353
+    },
+    "010-app-invalidate-routes": {
+      "exit": 0,
+      "seconds": 0.024685777025297284
+    },
+    "011-app-apply": {
+      "exit": 0,
+      "seconds": 0.06973764294525608
+    },
+    "012-start-corrected-application": {
+      "exit": 0,
+      "seconds": 1.1806805220548995
+    },
+    "013-corrected-application-readiness": {
+      "exit": 0,
+      "seconds": 0.3821872110129334
+    },
+    "014-import-custom-certificate": {
+      "exit": 0,
+      "seconds": 0.3152644140063785
+    },
+    "015-app-catalog": {
+      "exit": 0,
+      "seconds": 0.06525161699391901
+    },
+    "016-apply-firewall": {
+      "exit": 0,
+      "seconds": 0.005013004993088543
+    },
+    "017-reload-public-nginx": {
+      "exit": 0,
+      "seconds": 0.015850275987759233
+    },
+    "018-publish-local-aliases": {
+      "exit": 0,
+      "seconds": 0.055444857047405094
+    },
+    "019-decode-public-mp3": {
+      "exit": 0,
+      "seconds": 4.992346451967023
+    },
+    "020-decode-public-hls": {
+      "exit": 0,
+      "seconds": 0.7272847429849207
+    },
+    "021-observe-worker-after-inventory-boundary": {
+      "exit": 0,
+      "seconds": 0.37415283295558766
+    },
+    "022-observe-worker-after-inventory-boundary": {
+      "exit": 0,
+      "seconds": 0.3766553929890506
+    },
+    "023-observe-worker-after-inventory-boundary": {
+      "exit": 0,
+      "seconds": 0.37294499098788947
+    },
+    "024-observe-worker-after-inventory-boundary": {
+      "exit": 0,
+      "seconds": 0.37255338195245713
+    },
+    "025-observe-worker-after-inventory-boundary": {
+      "exit": 0,
+      "seconds": 0.3742286289925687
+    },
+    "026-observe-worker-after-inventory-boundary": {
+      "exit": 0,
+      "seconds": 0.3753096269792877
+    },
+    "027-observe-worker-after-inventory-boundary": {
+      "exit": 0,
+      "seconds": 0.37181116198189557
+    },
+    "028-observe-worker-after-inventory-boundary": {
+      "exit": 0,
+      "seconds": 0.3728765400010161
+    },
+    "029-observe-worker-after-inventory-boundary": {
+      "exit": 0,
+      "seconds": 0.37544208101462573
+    },
+    "030-observe-worker-after-inventory-boundary": {
+      "exit": 0,
+      "seconds": 0.3744425580371171
+    },
+    "031-observe-worker-after-inventory-boundary": {
+      "exit": 0,
+      "seconds": 0.3733736319700256
+    },
+    "032-observe-worker-after-inventory-boundary": {
+      "exit": 0,
+      "seconds": 0.3730190829955973
+    },
+    "033-final-application-readiness": {
+      "exit": 0,
+      "seconds": 0.37022345297737047
+    },
+    "034-app-catalog": {
+      "exit": 0,
+      "seconds": 0.06414814601885155
+    }
+  },
+  "dashboard": "https://radioskydancer.skydancerfamily.net",
+  "station": "https://radio.skydancerfamily.net/public/radio_skydancer",
+  "stream": "https://radio.skydancerfamily.net/radio.mp3",
+  "planned_application_restart": true,
+  "application_stop_requested": true,
+  "automatic_retry": false,
+  "started_at_utc": "2026-12-08T22:51:43Z",
+  "hotfix": {
+    "application_source": "152d1c1b12a43635d8209ee81170e6ca4fdd94d9",
+    "engine_source": "4cd2747ed2b002a29a17d2b6f25d31023a134a7d",
+    "package_count": 2,
+    "registered_package_update": true,
+    "packages": {
+      "azuracast-engine": {
+        "sha256": "4c9cf63db8164b5336d9b779648e75f6bf7dfe61172f8c064dea6275ab66541e",
+        "version": "0.1.0.1796748429.g4cd2747ed2b0"
+      },
+      "azuracast-bsd": {
+        "sha256": "4fb322e01034850a993d99f0a957edb8a0fee5b63a62c660c84d27d264d54403",
+        "version": "0.11.0.1796770183.g152d1c1b12a4"
+      }
+    }
+  },
+  "health_observations": {
+    "record-existing-application-health": {
+      "exit": 0,
+      "owned_http_ready": true,
+      "dependencies": {
+        "postgresql": true,
+        "valkey": true
+      },
+      "components": {
+        "centrifugo": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "nginx": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_fpm": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_nowplaying": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_scheduler": {
+          "phase": "owner_exited",
+          "desired_running": true
+        },
+        "php_worker": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "sftpgo": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "station_1_backend": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "station_1_frontend": {
+          "phase": "alive",
+          "desired_running": true
+        }
+      }
+    },
+    "corrected-application-readiness": {
+      "exit": 0,
+      "owned_http_ready": true,
+      "dependencies": {
+        "postgresql": true,
+        "valkey": true
+      },
+      "components": {
+        "centrifugo": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "nginx": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_fpm": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_nowplaying": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_scheduler": {
+          "phase": "stopped",
+          "desired_running": false
+        },
+        "php_worker": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "sftpgo": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "station_1_backend": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "station_1_frontend": {
+          "phase": "alive",
+          "desired_running": true
+        }
+      }
+    },
+    "observe-worker-after-inventory-boundary": {
+      "exit": 0,
+      "owned_http_ready": true,
+      "dependencies": {
+        "postgresql": true,
+        "valkey": true
+      },
+      "components": {
+        "centrifugo": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "nginx": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_fpm": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_nowplaying": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_scheduler": {
+          "phase": "owner_exited",
+          "desired_running": true
+        },
+        "php_worker": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "sftpgo": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "station_1_backend": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "station_1_frontend": {
+          "phase": "alive",
+          "desired_running": true
+        }
+      }
+    },
+    "final-application-readiness": {
+      "exit": 0,
+      "owned_http_ready": true,
+      "dependencies": {
+        "postgresql": true,
+        "valkey": true
+      },
+      "components": {
+        "centrifugo": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "nginx": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_fpm": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_nowplaying": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "php_scheduler": {
+          "phase": "owner_exited",
+          "desired_running": true
+        },
+        "php_worker": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "sftpgo": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "station_1_backend": {
+          "phase": "alive",
+          "desired_running": true
+        },
+        "station_1_frontend": {
+          "phase": "alive",
+          "desired_running": true
+        }
+      }
+    }
+  },
+  "worker_stability": {
+    "initial": {
+      "phase": "alive",
+      "attempts": 1,
+      "normal_cycles": 0,
+      "generation": "b5468d2c4e0314f0b34fb5eab9494dd8d35ebedab5ad05c8c0d15e2430a3e1cd"
+    },
+    "minimum_seconds": 330,
+    "observations": [
+      {
+        "elapsed_seconds": 11.584,
+        "phase": "alive",
+        "attempts": 1,
+        "normal_cycles": 0,
+        "generation": "b5468d2c4e0314f0b34fb5eab9494dd8d35ebedab5ad05c8c0d15e2430a3e1cd"
+      },
+      {
+        "elapsed_seconds": 41.975,
+        "phase": "alive",
+        "attempts": 1,
+        "normal_cycles": 0,
+        "generation": "b5468d2c4e0314f0b34fb5eab9494dd8d35ebedab5ad05c8c0d15e2430a3e1cd"
+      },
+      {
+        "elapsed_seconds": 72.361,
+        "phase": "alive",
+        "attempts": 1,
+        "normal_cycles": 0,
+        "generation": "b5468d2c4e0314f0b34fb5eab9494dd8d35ebedab5ad05c8c0d15e2430a3e1cd"
+      },
+      {
+        "elapsed_seconds": 102.748,
+        "phase": "alive",
+        "attempts": 1,
+        "normal_cycles": 0,
+        "generation": "b5468d2c4e0314f0b34fb5eab9494dd8d35ebedab5ad05c8c0d15e2430a3e1cd"
+      },
+      {
+        "elapsed_seconds": 133.136,
+        "phase": "alive",
+        "attempts": 1,
+        "normal_cycles": 0,
+        "generation": "b5468d2c4e0314f0b34fb5eab9494dd8d35ebedab5ad05c8c0d15e2430a3e1cd"
+      },
+      {
+        "elapsed_seconds": 163.526,
+        "phase": "alive",
+        "attempts": 1,
+        "normal_cycles": 0,
+        "generation": "b5468d2c4e0314f0b34fb5eab9494dd8d35ebedab5ad05c8c0d15e2430a3e1cd"
+      },
+      {
+        "elapsed_seconds": 193.912,
+        "phase": "alive",
+        "attempts": 1,
+        "normal_cycles": 0,
+        "generation": "b5468d2c4e0314f0b34fb5eab9494dd8d35ebedab5ad05c8c0d15e2430a3e1cd"
+      },
+      {
+        "elapsed_seconds": 224.299,
+        "phase": "alive",
+        "attempts": 1,
+        "normal_cycles": 0,
+        "generation": "b5468d2c4e0314f0b34fb5eab9494dd8d35ebedab5ad05c8c0d15e2430a3e1cd"
+      },
+      {
+        "elapsed_seconds": 254.689,
+        "phase": "alive",
+        "attempts": 1,
+        "normal_cycles": 0,
+        "generation": "b5468d2c4e0314f0b34fb5eab9494dd8d35ebedab5ad05c8c0d15e2430a3e1cd"
+      },
+      {
+        "elapsed_seconds": 285.078,
+        "phase": "alive",
+        "attempts": 1,
+        "normal_cycles": 0,
+        "generation": "b5468d2c4e0314f0b34fb5eab9494dd8d35ebedab5ad05c8c0d15e2430a3e1cd"
+      },
+      {
+        "elapsed_seconds": 315.466,
+        "phase": "alive",
+        "attempts": 1,
+        "normal_cycles": 1,
+        "generation": "b5468d2c4e0314f0b34fb5eab9494dd8d35ebedab5ad05c8c0d15e2430a3e1cd"
+      },
+      {
+        "elapsed_seconds": 330.388,
+        "phase": "alive",
+        "attempts": 1,
+        "normal_cycles": 1,
+        "generation": "b5468d2c4e0314f0b34fb5eab9494dd8d35ebedab5ad05c8c0d15e2430a3e1cd"
+      }
+    ]
+  },
+  "custom_certificate": {
+    "sha256": "6b0c224f9b5214c6a8670728750b14fab062f65340d3e2a22b0565fb04671611",
+    "source": "existing protected Cloudflare Origin wildcard pair",
+    "private_key_exported": false,
+    "nginx_reload_observed": true,
+    "cleanup_pending": false
+  },
+  "preservation_detail": {
+    "matched": true,
+    "media_before_count": 3121,
+    "media_after_count": 3121,
+    "media_added_count": 0,
+    "media_removed_count": 0,
+    "added_media_ids_sample": [],
+    "removed_media_ids_sample": [],
+    "protected_catalog_unchanged": true,
+    "identity_files_unchanged": true,
+    "other_environment_unchanged": true,
+    "all_other_protected_values_unchanged": true,
+    "changed_protected_tables": [],
+    "changed_identity_files": []
+  },
+  "preservation": {
+    "matched": true,
+    "catalog": {
+      "station": {
+        "count": 1,
+        "sha256": "bb41eeeedb7789a3482cc74a1ac8d84effb2a508b753948130e3958c39004120"
+      },
+      "users": {
+        "count": 1,
+        "sha256": "bb41eeeedb7789a3482cc74a1ac8d84effb2a508b753948130e3958c39004120"
+      },
+      "station_media": {
+        "count": 3121,
+        "sha256": "e705d5c7b98ee6ca1507b977ade8eaaec30065018b48f4ba8c61a184f027b0c1"
+      },
+      "station_playlists": {
+        "count": 1,
+        "sha256": "bb41eeeedb7789a3482cc74a1ac8d84effb2a508b753948130e3958c39004120"
+      },
+      "station_playlist_media": {
+        "count": 3121,
+        "sha256": "5e898a03d6e574680ff39648ed54d0603e5242778d912950f922a31f85d36261"
+      }
+    },
+    "sftp_identity_unchanged": true,
+    "tls_replaced_intentionally": true,
+    "other_environment_unchanged": true
+  },
+  "origin_readiness": [
+    {
+      "http": 404,
+      "bytes": 1656,
+      "sha256": "4443d85fa3dd1f7d5592e4f990cf50d235fc45b58ece9772701579b835ef3e5c",
+      "json_valid": false
+    },
+    {
+      "http": 200,
+      "bytes": 8332,
+      "sha256": "18d8e974ba5602fea9be23b86714000eea7e06609e3371f77ebb3caa8d75f490",
+      "station_matches": true
+    },
+    {
+      "http": 200,
+      "bytes": 8332,
+      "sha256": "18d8e974ba5602fea9be23b86714000eea7e06609e3371f77ebb3caa8d75f490",
+      "station_matches": true
+    }
+  ],
+  "checks": {
+    "dashboard_origin": {
+      "http": 200,
+      "observed_is_online": true,
+      "history_id": 117,
+      "song_id": "c02cccbbad91a8a498736a006e9eea5f"
+    },
+    "station_public_page": 200,
+    "station_origin": {
+      "http": 200,
+      "bytes_read": 16384,
+      "cors": "*"
+    },
+    "station_admin_denied": 404,
+    "icecast_private": {
+      "public_admin_paths": {
+        "radio.skydancerfamily.net/listen/radio_skydancer/admin/": 404,
+        "radio.skydancerfamily.net/listen/radio_skydancer/status-json.xsl": 404,
+        "radio.skydancerfamily.net/radio/8000/admin/": 404,
+        "radio.skydancerfamily.net/admin.html": 404,
+        "radio.skydancerfamily.net/status-json.xsl": 404,
+        "radioskydancer.skydancerfamily.net/listen/radio_skydancer/admin/": 404,
+        "radioskydancer.skydancerfamily.net/listen/radio_skydancer/status-json.xsl": 404,
+        "radioskydancer.skydancerfamily.net/radio/8000/admin/": 404,
+        "radioskydancer.skydancerfamily.net/admin.html": 404,
+        "radioskydancer.skydancerfamily.net/status-json.xsl": 404
+      },
+      "proxy_to_8000_denied": true
+    },
+    "public_dashboard": {
+      "http": 200,
+      "cf_ray": "a66f5797bcf0f529-MAD"
+    },
+    "public_station": {
+      "http": 200,
+      "bytes_read": 16384,
+      "cf_ray": "a66f5798aac2cc4f-MAD"
+    },
+    "public_station_page": 200,
+    "decoded_mp3": {
+      "pcm_bytes": 160000,
+      "seconds": 10.0,
+      "peak": 12535,
+      "sha256": "13c18d05e713df6440256b1950942ff176bb5c6bd09970f9dbfda20aee27104b"
+    },
+    "decoded_hls": {
+      "pcm_bytes": 160000,
+      "seconds": 10.0,
+      "peak": 12849,
+      "sha256": "e41a5cacd019690d6ee5cfd84e222be972412b6082cc1e0eba0f3cd00f993598"
+    }
+  },
+  "local_aliases": {
+    "10.8.0.53/radio.skydancerfamily.net.": true,
+    "10.8.0.53/radioskydancer.skydancerfamily.net.": true,
+    "10.8.0.54/radio.skydancerfamily.net.": true,
+    "10.8.0.54/radioskydancer.skydancerfamily.net.": true
+  },
+  "canonical_dashboard": "https://radioskydancer.skydancerfamily.net",
+  "canonical_stream": "https://radio.skydancerfamily.net/radio.mp3",
+  "dns_updates": true,
+  "completed_at_utc": "2026-12-08T22:58:11Z"
+}
