@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "uid": 1001,
+  "host_template_sha256": "6068eac904f29eddb17725fddaea6c1d6029752057dd8a963131e09ba7d17569",
+  "checks": {
+    "actual_four_regular_build_tools_pass_the_real_immutable_guard": true,
+    "actual_tar_symlink_remains_rejected_by_generic_guard": true,
+    "actual_container_and_private_leaf_pass_using_kernel_mode_bits_and_dirfd_stat": true,
+    "0777_and_01777_allowed_only_fixed_container_unsafe_identity_leaf_or_ancestors_denied": true,
+    "both_actual_prior_failure_records_and_all_state_denial_cases_pass": true,
+    "distinct_third_marker_both_old_markers_preserved_no_automatic_reset": true,
+    "backup_endpoint_preflight_precedes_quiesce_and_both_dumps_noninteractive": true,
+    "snapshot_database_size_schema_and_listener_history_output_interfaces_match": true
+  },
+  "actual_readonly_observations": {
+    "/usr/local/bin/python3.12": {
+      "type": "-r-xr-xr-x",
+      "full_mode": "0o555",
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "sha256": "a66eb370e5b80ffccfee0a7b3259b33dadd13fb0821ea8547ce7463d11afd01a"
+    },
+    "/usr/local/sbin/pkg": {
+      "type": "-rwxr-xr-x",
+      "full_mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "sha256": "871bf233ceba69f480e063c09007fc30db39cf2ca687dfd8602c50302dd8de09"
+    },
+    "/usr/local/bin/zstd": {
+      "type": "-r-xr-xr-x",
+      "full_mode": "0o555",
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "sha256": "843cd706f1601b8efbb81cc940ea505298aa189b27b3bdd42f9c45cc06b789b8"
+    },
+    "/usr/bin/bsdtar": {
+      "type": "-r-xr-xr-x",
+      "full_mode": "0o555",
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "sha256": "a36ea9dd8ef47029b8116c43b82b2c76f75b7b5c1134fe2f218cc0743ef2cc90"
+    },
+    "/root": {
+      "type": "drwxr-x---",
+      "full_mode": "0o750",
+      "uid": 0
+    },
+    "/var/db": {
+      "type": "drwxr-xr-x",
+      "full_mode": "0o755",
+      "uid": 0
+    },
+    "reference_container": {
+      "type": "drwxrwxrwt",
+      "full_mode": "0o1777",
+      "uid": 0,
+      "sticky": true
+    },
+    "reference_private_leaf": {
+      "type": "drwx------",
+      "full_mode": "0o700",
+      "uid": 0,
+      "contents_opened": false
+    },
+    "prior-3xmpYK7G": {
+      "published_root_curated_result_sha256": "1fdc7a1cef6b2f076cb823d53a408726efe5fd854d3b80387ed513a2c8deb985",
+      "exact_failed_no_build_no_stop_state": "passed",
+      "root_private_original_read": false
+    },
+    "prior-TXp0hJoU": {
+      "published_root_curated_result_sha256": "be45e2d59d92aeb45298f552e1baee16b940887a48a4d0baf249b92f3822a845",
+      "exact_failed_no_build_no_stop_state": "passed",
+      "root_private_original_read": false
+    }
+  },
+  "private_not_directly_verified": [
+    "old reference packages/archive beneath root0700 leaf",
+    "root-private launcher/marker/result contents",
+    "current application env/TLS/SFTP key contents and database snapshot"
+  ],
+  "required_future_root_checks": [
+    "both original root-private chain hashes and marker contents",
+    "old reference inode/filehash copy",
+    "actual current protected application fingerprints",
+    "actual backup endpoint before stop",
+    "actual construction/backups/transactions/readiness/audio/history"
+  ],
+  "mutations": false,
+  "root_or_package_or_service_execution": false
+}
