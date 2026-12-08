@@ -1,0 +1,24 @@
+{
+    "status": "passed",
+    "checks": {
+        "old_query_reproduces_missing_table": true,
+        "real_migrations_all_six_queries_schema_and_result_shape": true,
+        "stable_repeat_and_success_transaction_closed": true,
+        "usage_changes_observed_without_configuration_drift": true,
+        "configuration_mutation_detected": true,
+        "query_failure_rolls_back_and_connection_recovers": true,
+        "sql_failure_capsule_redacts_private_marker_and_preserves_rollback": true,
+        "postgres_read_only_rejects_mutation_and_preserves_rows": true,
+        "caller_transaction_not_adopted_or_rolled_back": true,
+        "foreign_identity_denied_before_transaction": true
+    },
+    "migration_storage": {
+        "table": "app_migrations",
+        "version_column": "version"
+    },
+    "fixture_rows": {
+        "users": 1,
+        "storage_location": 16
+    },
+    "limits": "Synthetic isolated schema\/data; no installed guards bypassed, live database, service operation, audio or installed-runtime acceptance"
+}

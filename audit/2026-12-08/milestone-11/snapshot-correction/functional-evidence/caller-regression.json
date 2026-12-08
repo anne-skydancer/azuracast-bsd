@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "command": "python3.12 -I build/qualification/m11-package-transactions/snapshot_failure_test.py /home/anne/.cache/azuracast-qualification/application/milestone11/snapshot-functional.8vyclvo1/safe-failure-capsule.json",
+  "actual_caller_exports_only_validated_capsule": true,
+  "unknown_output_not_exported": true,
+  "strict_fields_size_duplicates_and_sensitive_markers_denied": true
+}

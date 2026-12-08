@@ -1,0 +1,1 @@
+{"status":"failed","diagnostic_contract":"m11-snapshot-failure-v1","stage":"snapshot-query","code":"snapshot_failed","exception_class":"Doctrine\\DBAL\\Exception\\TableNotFoundException","sqlstate":"42P01"}

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "command": "python3.12 -I build/qualification/m11-package-transactions/continuation_checks.py",
+  "exact_third_state_accepted_mutations_denied": true,
+  "actual_root_owned_regular_byte_copy_hash_contract": true,
+  "constructor_old_reference_walk_absent": true,
+  "backup_preflight_before_quiesce": true,
+  "same_corrected_base_final": true,
+  "limits": "Private113 archives not read as ordinary account; root reuse remains pre-disruption execution gate"
+}

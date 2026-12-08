@@ -1,0 +1,22 @@
+{
+  "uid": 1001,
+  "platform": "FreeBSD-15.1-RELEASE-p8-amd64-64bit-ELF",
+  "postgres_pid": 76364,
+  "postgres_exit": 0,
+  "socket": "/tmp/az-snapshot-ddnzbmt7",
+  "tcp_listener": false,
+  "port": 43177,
+  "head": "e33005a792a6420cf0f83d4aa66169bf8c7e3bbd",
+  "binary_hashes": {
+    "/home/anne/.cache/azuracast-qualification/application/runtime/usr/local/bin/postgres": "674c8ea93df7bae874d2645b495eed3670ad972aa0fbbaf6760f03e4983c3815",
+    "/home/anne/.cache/azuracast-qualification/application/milestone6/profile/bin/php": "d849a17ad2a0c1d38c8ff58ab11929603c6b09e21798d8b43712b4830255e30b"
+  },
+  "source_hashes": {
+    "transaction_snapshot.php": "8fe720e1ee5b4c1506be610dd035f50983c98c7d3c37314cf34fb226f3086dac",
+    "snapshot_api_audit.php": "0cde19b9c032d0fee8906aa96d71d502011440722fd7b9f5f176dc3f419a6ae3",
+    "snapshot_failure.php": "daeda7ea43059e6b920146ed9f90cfdb17a91d28b732a5c1ef74daf7887bbb93",
+    "snapshot_reader.php": "89746677e67941ea7f27037ab44dbf5d83b41a45e02789e1c2463bec26bf34df",
+    "snapshot_functional.php": "ab95f409d31408097713d02a47341d2352772da09cc8fb40cf33fd0828320299"
+  },
+  "scope": "Own disposable unprivileged PostgreSQL only; no installed state or package construction"
+}

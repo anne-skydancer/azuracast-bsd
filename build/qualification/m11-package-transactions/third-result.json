@@ -1,0 +1,124 @@
+{
+  "status": "failed",
+  "qualification_revision": "4c3157e1514aeb7af468501e2b9153b8601a30f3",
+  "root_evidence": "/root/m11-package-transactions.pH8eiWbw",
+  "phase": "current-state-preflight",
+  "phases": {
+    "construct-corrected-packages": {
+      "exit": 0,
+      "seconds": 93.85626343401964
+    },
+    "current-runtime-and-registered-metadata": {
+      "exit": 0,
+      "seconds": 8.613914471003227
+    },
+    "current-entire-payload-with-two-qualified-deltas": {
+      "exit": 0,
+      "seconds": 1.2654220050026197
+    },
+    "current-state-preflight": {
+      "exit": 1,
+      "seconds": 0.49071635300060734
+    }
+  },
+  "completed_variants": [],
+  "package_hashes": {
+    "base": {
+      "filename": "azuracast-bsd-0.11.0.1796688636.g31616223bdb5.pkg",
+      "sha256": "1a12e7f1e51f4041e52b10ed642a708793de0c70dbaeae53537b97776945aa90",
+      "source_revision": "31616223bdb5602f47707e071496674cac176d2e",
+      "packaging_tools": {
+        "revision": "23cb9b08d25b979279d1b47776ad3a8818676c89",
+        "source_directory": "freebsd/distribution",
+        "files": {
+          "build-package.py": "60420f23c85a90b35e372e45ae4a031f73e4800de74e120f6b148cbe6e60569e",
+          "package_archive.py": "2aa770e90e4f2878ab90c2c56edc20a9a2f37b4045ddaa1cb6826f1ae6bef3c6"
+        }
+      },
+      "normalization": {
+        "normalization": "root-wheel numeric 0/0, exact staged modes/payload, unchanged manifests",
+        "incoming_payload_ownership": [
+          [
+            65534,
+            65534
+          ]
+        ],
+        "final_numeric_payload_ownership": [
+          [
+            0,
+            0
+          ]
+        ],
+        "files": 14460,
+        "metadata_sha256": {
+          "+COMPACT_MANIFEST": "021b35bb2aa3b2a4add98281f8b5c620c6bb120bd3d4b10daa5da2fd40070924",
+          "+MANIFEST": "bde3938d3c0a3147986b9d93403302be8bab0f9aea548ca12b52ac65e091dd9d"
+        }
+      }
+    },
+    "upgrade": {
+      "filename": "azuracast-bsd-0.11.0.1796688636.g31616223bdb5_1.pkg",
+      "sha256": "90a158a2567be01609068aa2d1c71fd5a4717c0aaf39df58ad1b81ffea2459cc",
+      "source_revision": "31616223bdb5602f47707e071496674cac176d2e",
+      "packaging_tools": {
+        "revision": "23cb9b08d25b979279d1b47776ad3a8818676c89",
+        "source_directory": "freebsd/distribution",
+        "files": {
+          "build-package.py": "60420f23c85a90b35e372e45ae4a031f73e4800de74e120f6b148cbe6e60569e",
+          "package_archive.py": "2aa770e90e4f2878ab90c2c56edc20a9a2f37b4045ddaa1cb6826f1ae6bef3c6"
+        }
+      },
+      "normalization": {
+        "normalization": "root-wheel numeric 0/0, exact staged modes/payload, unchanged manifests",
+        "incoming_payload_ownership": [
+          [
+            65534,
+            65534
+          ]
+        ],
+        "final_numeric_payload_ownership": [
+          [
+            0,
+            0
+          ]
+        ],
+        "files": 14460,
+        "metadata_sha256": {
+          "+COMPACT_MANIFEST": "699fe771f69f61723a6d4c259e8b58f60c387a65f7272cfec0d47e3742757245",
+          "+MANIFEST": "152dddc54bea8f0d5a0e1792597c064c92ee0d17e8ba553363ff4954adf6438d"
+        }
+      }
+    }
+  },
+  "application_stop_requested": false,
+  "automatic_retry": false,
+  "automatic_restore": false,
+  "actual_pair_comparison": {
+    "status": "passed",
+    "payload_and_headers_sha256": "adcad06cd8ae625637b0ed722ed44bef249a2c7280749c3f5d720265f802662b",
+    "files": 14460,
+    "wire_hooks_sha256": "57670bb66c4c8a995825a49df90743fffcde6890f64b976f5fd6de9697336400",
+    "manifest_difference": [
+      "version"
+    ],
+    "base_version": "0.11.0.1796688636.g31616223bdb5",
+    "upgrade_version": "0.11.0.1796688636.g31616223bdb5_1",
+    "packages": {
+      "base": {
+        "filename": "azuracast-bsd-0.11.0.1796688636.g31616223bdb5.pkg",
+        "sha256": "1a12e7f1e51f4041e52b10ed642a708793de0c70dbaeae53537b97776945aa90"
+      },
+      "upgrade": {
+        "filename": "azuracast-bsd-0.11.0.1796688636.g31616223bdb5_1.pkg",
+        "sha256": "90a158a2567be01609068aa2d1c71fd5a4717c0aaf39df58ad1b81ffea2459cc"
+      }
+    }
+  },
+  "inputs": "/var/db/m11-transactions-inputs.VRh8kKAC",
+  "evidence": "/var/db/m11-transactions-evidence.ldoSNPc1",
+  "exit_status": 1,
+  "failure_class": "RuntimeError",
+  "failure_fingerprint": "6216ba9661a7141a052b7a236faa785b5ba5916a7462a0c5819310732a347090",
+  "failure_reason": "Fixed phase failed: current-state-preflight",
+  "action": "Retain all packages/backups/initialized state; do not retry, restore data or rearm automatically"
+}

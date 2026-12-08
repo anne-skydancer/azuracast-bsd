@@ -18,6 +18,11 @@ import subprocess
 import time
 import urllib.request
 import urllib.error
+import importlib.util
+_spec = importlib.util.spec_from_file_location('m11_snapshot_failure', Path(__file__).with_name('snapshot_failure.py'))
+_module = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_module)
+failure_capsule = _module.failure_capsule
 
 p = argparse.ArgumentParser()
 p.add_argument('phase', choices=['preflight', 'exercise'])
@@ -94,9 +99,9 @@ def command(label, args, expected=0, application=False, timeout=180):
         os.close(descriptor)
     (work / (label + '.log')).write_text(result.stdout + result.stderr)
     (work / (label + '.log')).chmod(0o600)
-    if result.returncode != expected:
+    if expected is not None and result.returncode != expected:
         raise RuntimeError(label + ': exit ' + str(result.returncode) + '; retain private evidence')
-    return result.stdout
+    return result if expected is None else result.stdout
 
 def php(label, script, *args):
     return command(label, ['/usr/local/bin/php', a.inputs / script, *args], application=True)
@@ -216,7 +221,13 @@ def listen(label, duration):
     (work / (label + '-database.json')).write_text(json.dumps(observed, indent=2) + '\n')
 
 def snapshot(label):
-    value = json.loads(command(label, ['/usr/local/bin/php', a.inputs / 'transaction_snapshot.php'], application=True))
+    result = command(label, ['/usr/local/bin/php', a.inputs / 'transaction_snapshot.php'], application=True, expected=None)
+    if result.returncode != 0:
+        safe = failure_capsule(result.stdout)
+        if safe is not None:
+            (work / (label + '-snapshot.json')).write_text(json.dumps(safe, indent=2) + '\n')
+        raise RuntimeError(label + ': snapshot failed; retain private evidence')
+    value = json.loads(result.stdout)
     (work / (label + '-snapshot.json')).write_text(json.dumps(value, indent=2) + '\n')
     if value.get('required_file_errors'):
         raise RuntimeError('Required accepted protected files changed or are unavailable')
