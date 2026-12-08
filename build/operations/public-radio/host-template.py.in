@@ -8,7 +8,7 @@ HOTFIX_SOURCE=__HOTFIX_SOURCE__
 HOTFIX_PATHS=__HOTFIX_PATHS__
 PUBLIC_ERRORS=__PUBLIC_ERRORS__
 PUBLIC_CLI_ERRORS=__PUBLIC_CLI_ERRORS__
-BEFORE={'/etc/pf.conf':'59ec3db30d16ea38d467bafba6110c683f56fe366c6d1a15d1176892b311e5b7',
+BEFORE={'/etc/pf.conf':'0d436bdee3dc2754905374254c02a576ef60aa7acf76faf785b4078916e599b6',
  '/jails/proxy-out/usr/local/etc/nginx/nginx.conf':'7948d21485f4d41113b3ea531f0db9ae486e50ae3311de0351e16e7f30d0e269'}
 ENV={'PATH':'/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin','HOME':'/root','LC_ALL':'C'}
 PROXY=Path('/jails/proxy-out');APP=Path('/jails/azuracast-bsd')
@@ -44,7 +44,16 @@ def main():
  work=Path(__file__).absolute().parent
  if not re.fullmatch(r'/root/radio-public-proxy\.[A-Za-z0-9]+',str(work)):raise RuntimeError('Private launch directory required')
  regular(Path(__file__))
- marker=Path('/root/radio-public-proxy.once')
+ # A second launch is permitted only after the exact untouched preflight failure.
+ prior=Path('/root/radio-public-proxy.2Vu9wFjZ')
+ for name,expected in [('host.py','aab5f555e16996adbba35cfc8cfa98d6a7d45e4706336fd809fbc414a7e1236b'),('result.json','9f19657e09e1ad0a213332ccf24ed0458bd05d809242f6e35e78f6133033e7d4')]:
+  regular(prior/name)
+  if sha(prior/name)!=expected:raise RuntimeError('Prior preflight evidence differs; preserve it')
+ old_marker=Path('/root/radio-public-proxy.once');regular(old_marker)
+ if old_marker.read_text()!=str(prior)+'\n':raise RuntimeError('Prior attempt marker differs; preserve it')
+ prior_state=json.loads((prior/'result.json').read_text())
+ if prior_state.get('status')!='failed' or prior_state.get('phase')!='preflight' or prior_state.get('phases')!={} or prior_state.get('application_stop_requested') is not False:raise RuntimeError('Prior attempt reached mutation; review required')
+ marker=Path('/root/radio-public-proxy-v2.once')
  fd=os.open(marker,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600);os.write(fd,(str(work)+'\n').encode());os.close(fd)
  state={'status':'running','phase':'preflight','root_evidence':str(work),'phases':{},'dashboard':'https://radioskydancer.skydancerfamily.net',
   'station':'https://radio.skydancerfamily.net/public/radio_skydancer','stream':'https://radio.skydancerfamily.net/radio.mp3','planned_application_restart':True,'application_stop_requested':False,'automatic_retry':False,'started_at_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}

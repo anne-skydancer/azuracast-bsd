@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "phase": "preflight",
+  "root_evidence": "/root/radio-public-proxy.2Vu9wFjZ",
+  "phases": {},
+  "dashboard": "https://radioskydancer.skydancerfamily.net",
+  "station": "https://radio.skydancerfamily.net/public/radio_skydancer",
+  "stream": "https://radio.skydancerfamily.net/radio.mp3",
+  "planned_application_restart": true,
+  "application_stop_requested": false,
+  "automatic_retry": false,
+  "started_at_utc": "2026-12-08T17:44:38Z",
+  "failure_phase": "preflight",
+  "error_class": "RuntimeError",
+  "failure_detail": "Private diagnostic retained",
+  "error_fingerprint": "e300967110c98063a2848ae9c8f0da59202442a5d94f7be86ae340464b2b0176",
+  "public_reason": "Current routing configuration changed; preserve it",
+  "action": "Preserve current state and private evidence; no automatic retry",
+  "completed_at_utc": "2026-12-08T17:44:38Z"
+}
