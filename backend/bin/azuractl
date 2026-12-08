@@ -157,8 +157,10 @@ try {
                         $station,
                         reloadSupervisor: false
                     );
-                    $di->get(Nginx::class)->writeConfiguration($station);
                 }
+                // A failed first activation can already have persisted has_started.
+                // Always ensure web routes so a retry recovers the rolled-back fragment.
+                $di->get(Nginx::class)->writeConfiguration($station);
                 $adapters = $di->get(Adapters::class);
                 foreach ($roles as $selected) {
                     $adapter = $selected === 'backend'

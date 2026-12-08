@@ -1,0 +1,2 @@
+nginx: [emerg] open() "/tmp/azm11-proxy-after.PkDwD60m/run/data/nginx/proxy_params" failed (2: No such file or directory) in /tmp/azm11-proxy-after.PkDwD60m/run/data/stations/fixture/config/nginx.conf:7
+nginx: configuration file /tmp/azm11-proxy-after.PkDwD60m/run/data/nginx/nginx.conf test failed

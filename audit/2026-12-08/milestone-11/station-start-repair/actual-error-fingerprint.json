@@ -1,0 +1,7 @@
+{
+  "actual_private_log_bytes": 61,
+  "actual_private_log_sha256": "9f3dd67fc7c42dbf6bcfdaf6864a7c6d1a5dc316884e30c84b1bf656cb74792d",
+  "exact_source_literal_expansion": "azuractl: Service configuration validation failed for nginx.\n",
+  "proof": "SHA-256 equality to the collected full 61-byte log, not length guessing",
+  "collector_sha256": "beb68f7012178a03bfe1290f1ed5f8d5283f8a79220a05a422f1fbe2dbc63627"
+}

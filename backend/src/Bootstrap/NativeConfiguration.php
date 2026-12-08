@@ -131,6 +131,12 @@ final readonly class NativeConfiguration
             'include /usr/local/etc/nginx/conf.d/*.conf;' => '',
             'include /usr/local/etc/nginx/azuracast.conf.d/*.conf;' => 'include ' . $parent . '/nginx/conf.d/*.conf;',
         ]);
+        // Per-station radio/WebDJ fragments use a relative include. Nginx resolves
+        // it in this private configuration directory, not the system package directory.
+        $proxyParams = file_get_contents($template . 'nginx-proxy_params');
+        if ($proxyParams === false) {
+            throw new RuntimeException('The installed nginx proxy template is missing.');
+        }
         $sftp = json_decode(file_get_contents($template . 'sftpgo.json'), true, flags: JSON_THROW_ON_ERROR);
         $sftpAssets = self::path($values['NATIVE_SFTPGO_ASSETS_DIR'] ?? '/usr/local/share/sftpgo');
         $sftp['smtp']['templates_path'] = $sftpAssets . '/templates';
@@ -165,7 +171,9 @@ final readonly class NativeConfiguration
                 '/var/log/azuracast/php-errors.log' => $parent . '/php-fpm/php-errors.log']);
             $fpm .= "\n" . $content;
         }
-        $files = [$settings['nginx_config'] => $nginx, $settings['fpm_config'] => $fpm,
+        $files = [$settings['nginx_config'] => $nginx,
+            dirname($settings['nginx_config']) . '/proxy_params' => $proxyParams,
+            $settings['fpm_config'] => $fpm,
             $settings['sftpgo_config_dir'] . '/sftpgo.json'
                 => json_encode($sftp, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT) . "\n",
             $settings['centrifugo_config'] => $centrifugo];

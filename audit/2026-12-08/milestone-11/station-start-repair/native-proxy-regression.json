@@ -1,0 +1,8 @@
+{
+    "missing_include_reproduced": true,
+    "real_generated_station_routes": true,
+    "native_nginx_validation_after_repair": true,
+    "repeat_preserved": true,
+    "proxy_template_sha256": "b86d9c4b450dcb4a0d30f7df13b243d14e53e11aca52b5c1fcb1ecba12b67990",
+    "scope": "private config and native parser only; no service start or DB"
+}
