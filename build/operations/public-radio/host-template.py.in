@@ -53,7 +53,15 @@ def main():
  if old_marker.read_text()!=str(prior)+'\n':raise RuntimeError('Prior attempt marker differs; preserve it')
  prior_state=json.loads((prior/'result.json').read_text())
  if prior_state.get('status')!='failed' or prior_state.get('phase')!='preflight' or prior_state.get('phases')!={} or prior_state.get('application_stop_requested') is not False:raise RuntimeError('Prior attempt reached mutation; review required')
- marker=Path('/root/radio-public-proxy-v2.once')
+ previous=Path('/root/radio-public-proxy.hVB5nlWr')
+ for name,expected in [('host.py','fc748908253aedfb48df8994a169eb12efb6ea8b4773386bc7f0117adba9d329'),('result.json','960677f77c5a33e653f92efbb66fbbb9b256801c61371c7cb1f30c2f8e893208')]:
+  regular(previous/name)
+  if sha(previous/name)!=expected:raise RuntimeError('Failed construction evidence differs; preserve it')
+ previous_marker=Path('/root/radio-public-proxy-v2.once');regular(previous_marker)
+ if previous_marker.read_text()!=str(previous)+'\n':raise RuntimeError('Failed construction marker differs; preserve it')
+ failed=json.loads((previous/'result.json').read_text())
+ if failed.get('status')!='failed' or failed.get('phase')!='construct-and-verify-packages-before-disruption' or failed.get('phases')!={} or failed.get('application_stop_requested') is not False:raise RuntimeError('Failed construction reached mutation; review required')
+ marker=Path('/root/radio-public-proxy-resume.once')
  fd=os.open(marker,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600);os.write(fd,(str(work)+'\n').encode());os.close(fd)
  state={'status':'running','phase':'preflight','root_evidence':str(work),'phases':{},'dashboard':'https://radioskydancer.skydancerfamily.net',
   'station':'https://radio.skydancerfamily.net/public/radio_skydancer','stream':'https://radio.skydancerfamily.net/radio.mp3','planned_application_restart':True,'application_stop_requested':False,'automatic_retry':False,'started_at_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
@@ -118,7 +126,7 @@ def main():
    item=payload/name;item.chmod(0o400)
    if sha(item)!=digest:raise RuntimeError('Reviewed input checksum differs')
   if min(shutil.disk_usage(work).free,shutil.disk_usage(APP/'usr/local').free,shutil.disk_usage('/jails/build-bsd/root').free)<512*2**20:raise RuntimeError('Insufficient private construction/recovery space')
-  state['phase']='construct-and-verify-packages-before-disruption';publish(work,state,'packages-preparing')
+  state['phase']='verify-reused-packages-before-disruption';publish(work,state,'packages-preparing')
   spec=importlib.util.spec_from_file_location('radio_package_update',payload/'package-update.py');hotfix=importlib.util.module_from_spec(spec);sys.modules[spec.name]=hotfix;spec.loader.exec_module(hotfix)
   prepared=hotfix.prepare(APP,payload/'package-inputs.tar.gz',FILES['package-inputs.tar.gz'],work/'package-update',HOTFIX_SOURCE,HOTFIX_PATHS)
   state['hotfix']={'application_source':prepared[0]['source_revision'],'engine_source':prepared[0]['engine_source_revision'],'package_count':len(prepared[0]['records']),'registered_package_update':True,'packages':{name:{'sha256':record['sha256'],'version':record['metadata']['version']}for name,record in prepared[0]['records'].items()}}

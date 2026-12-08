@@ -1,0 +1,19 @@
+{
+  "status": "failed",
+  "phase": "construct-and-verify-packages-before-disruption",
+  "root_evidence": "/root/radio-public-proxy.hVB5nlWr",
+  "phases": {},
+  "dashboard": "https://radioskydancer.skydancerfamily.net",
+  "station": "https://radio.skydancerfamily.net/public/radio_skydancer",
+  "stream": "https://radio.skydancerfamily.net/radio.mp3",
+  "planned_application_restart": true,
+  "application_stop_requested": false,
+  "automatic_retry": false,
+  "started_at_utc": "2026-12-08T19:05:01Z",
+  "failure_phase": "construct-and-verify-packages-before-disruption",
+  "error_class": "CalledProcessError",
+  "failure_detail": "Private diagnostic retained",
+  "error_fingerprint": "467c6b620807e2eff5c47a4690564603b2417c22c34aacbfb10ca59b719f6388",
+  "action": "Preserve current state and private evidence; no automatic retry",
+  "completed_at_utc": "2026-12-08T19:05:51Z"
+}
