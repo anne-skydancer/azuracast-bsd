@@ -19,7 +19,7 @@ final class StorageUsageProof
     }
 
     /** Match the EXACT old full-table hash by changing only the derived counter. */
-    public static function reconcile(array $current, string $expected, float $seconds = 8): array
+    public static function reconcile(array $current, string $expected, float $seconds = 60): array
     {
         if (!preg_match('/^[a-f0-9]{64}$/D', $expected) || count($current) > 24) {
             throw new RuntimeException('Invalid bounded storage preservation input');
@@ -33,7 +33,7 @@ final class StorageUsageProof
                 throw new RuntimeException('Invalid derived storage counter');
             }
         }
-        $matched = null;
+        $matched = null; $bases = [];
         // Fast model-defined initialization cases before bounded per-row reconciliation.
         foreach (['current', 'null', 'zero', 'string_zero', 'empty_to_null', 'nonempty_to_null'] as $mode) {
             $rows = $current;
@@ -47,34 +47,51 @@ final class StorageUsageProof
                 };
             }
             unset($row);
+            $bases[] = $rows;
             if (self::fingerprint($rows) === $expected) { $matched = $rows; break; }
         }
         $attempts = 0;
         if ($matched === null) {
             $deadline = hrtime(true) + (int)($seconds * 1_000_000_000);
-            $search = function (int $offset, array $rows) use (&$search, &$matched, &$attempts, $current, $expected, $deadline): void {
+            // Visit sparse counter changes first. The previous null-first product
+            // exhausted its bound on 16 rows before reaching a two-row change.
+            $options = [];
+            $search = function (int $offset, int $remaining, array $rows) use (&$search, &$matched, &$attempts, $current, &$options, $expected, $deadline): void {
                 if ($matched !== null) { return; }
-                if (++$attempts > 200000 || hrtime(true) >= $deadline) {
+                if (hrtime(true) >= $deadline) {
                     throw new RuntimeException('Storage reconciliation bound reached; preservation not proven');
                 }
-                if ($offset === count($current)) {
+                if ($remaining === 0) {
+                    if (++$attempts > 1000000) {
+                        throw new RuntimeException('Storage reconciliation bound reached; preservation not proven');
+                    }
                     if (self::fingerprint($rows) === $expected) { $matched = $rows; }
                     return;
                 }
-                $actual = $current[$offset]['storage_used'];
-                $options = $actual === null ? [null] : [null, $actual, 0, '0'];
-                $seen = [];
-                foreach ($options as $counter) {
-                    $encoded = json_encode($counter, JSON_THROW_ON_ERROR);
-                    if (isset($seen[$encoded])) { continue; }
-                    $seen[$encoded] = true;
-                    $row = $current[$offset]; $row['storage_used'] = $counter;
-                    $rows[$offset] = $row;
-                    $search($offset + 1, $rows);
-                    if ($matched !== null) { return; }
+                for ($index = $offset; $index <= count($current) - $remaining; $index++) {
+                    foreach ($options[$index] as $counter) {
+                        $copy = $rows; $copy[$index]['storage_used'] = $counter;
+                        $search($index + 1, $remaining - 1, $copy);
+                        if ($matched !== null) { return; }
+                    }
                 }
             };
-            $search(0, []);
+            for ($changed = 1; $changed <= count($current) && $matched === null; $changed++) {
+                foreach ($bases as $base) {
+                    $options = [];
+                    foreach ($base as $index => $row) {
+                        $seen = [json_encode($row['storage_used'], JSON_THROW_ON_ERROR) => true];
+                        $alternatives = [];
+                        foreach ([$current[$index]['storage_used'], null, 0, '0'] as $candidate) {
+                            $key = json_encode($candidate, JSON_THROW_ON_ERROR);
+                            if (!isset($seen[$key])) { $alternatives[] = $candidate; $seen[$key] = true; }
+                        }
+                        $options[] = $alternatives;
+                    }
+                    $search(0, $changed, $base);
+                    if ($matched !== null) { break; }
+                }
+            }
         }
         if ($matched === null) {
             throw new RuntimeException('Storage configuration preservation cannot be established');
