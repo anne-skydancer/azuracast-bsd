@@ -1,0 +1,26 @@
+{
+  "tool": "Node.js 24.14.0",
+  "role": "Isolated frontend build tool only; not shipped as an application runtime",
+  "pin_changed": false,
+  "source_sha256": "9fe025ef4028aba95d16e7810518bf4a5e8abfb0bdc07d8a3fdbb0afd538d77f",
+  "release_page": "https://nodejs.org/en/blog/release/v24.14.0",
+  "immediate_security_successor": "24.14.1",
+  "primary_security_source": "https://nodejs.org/en/blog/vulnerability/march-2026-security-releases",
+  "minimum_known_affected_set_from_immediate_security_successor": [
+    {"cve": "CVE-2026-21637", "severity": "high", "area": "TLS SNICallback exception handling incomplete fix"},
+    {"cve": "CVE-2026-21710", "severity": "high", "area": "HTTP headersDistinct exception"},
+    {"cve": "CVE-2026-21712", "severity": "medium", "area": "URL formatting assertion"},
+    {"cve": "CVE-2026-21713", "severity": "medium", "area": "HMAC timing comparison"},
+    {"cve": "CVE-2026-21714", "severity": "medium", "area": "HTTP2 connection memory leak"},
+    {"cve": "CVE-2026-21717", "severity": "medium", "area": "V8 string hash denial of service"},
+    {"cve": "CVE-2026-21715", "severity": "low", "area": "Permission-model realpath filesystem disclosure"},
+    {"cve": "CVE-2026-21716", "severity": "low", "area": "Permission-model FileHandle chmod/chown bypass"}
+  ],
+  "excluded_from_that_notice": "CVE-2026-21711 is described as affecting Node25 permission-model allow-net, not Node24",
+  "later_primary_security_sources": [
+    "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases",
+    "https://nodejs.org/en/blog/vulnerability/november-2026-security-releases/"
+  ],
+  "qualification": "This is a minimum known affected set, not an exhaustive audit. Later notices must be considered when selecting the reviewed replacement tool pin. No Node24.14.0 server or listener is enabled; source construction and subsequent npm/Vite operations use only private staging. npm input scripts are initially disabled, tarballs are integrity verified, and dependency acquisition precedes an offline asset build. These controls do not establish that the outdated tool is safe or resolve the release gate.",
+  "proposal": "Keep the baseline source pin unchanged for this construction evidence. Before release, review a separate source/tool pin update to a security-maintained Node24 release, rebuild the assets from the unchanged application dependency lock, compare outputs/functionality, and record new tool source and binary hashes. Do not silently substitute the different Node24.23.0 ports recipe or claim24.14.0 is security-qualified."
+}

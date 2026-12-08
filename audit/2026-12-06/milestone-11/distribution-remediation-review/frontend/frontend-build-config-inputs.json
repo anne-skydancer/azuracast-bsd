@@ -1,0 +1,27 @@
+{
+  "source_commit": "2e531489a26d04d0ecad334f8b2b9f1d07d918e7",
+  "supplements": [
+    {
+      "path": "biome.json",
+      "git_object": "30b5540a484a0caf136402a5a87fb5d2f3edc404",
+      "sha256": "54811ebdbd2108d2646614ec9618c147f2106b2a238574d9c02b5e4157cf376a",
+      "bytes": 2512
+    },
+    {
+      "path": ".editorconfig",
+      "git_object": "b4013cfa7b3b2d8fca05b857807e1c51ac567ec1",
+      "sha256": "482d5f18d5db5ebee0493c850c2a17ffd82208642011eeaba80bd588cf0c7aa3",
+      "bytes": 48121
+    },
+    {
+      "path": ".gitignore",
+      "git_object": "da0166576f8ebe49fed384d08309b7910ca11253",
+      "sha256": "453eeb74752924841d0bbd18c84eff0843ad9f0e65a20fea5aae561d2465789a",
+      "bytes": 1126
+    }
+  ],
+  "reason": "The source-only archive omitted build lint/VCS configuration referenced by vite.config.js. These exact committed build inputs restore intended configuration without changing runtime source, locks, or original archive.",
+  "ephemeral_git_context": "Empty new staging Git metadata solely for Biome VCS ignore resolution; no history copied and not part of asset/runtime payload.",
+  "system_packages_modified": false,
+  "qualification_jail_modified": false
+}

@@ -1,0 +1,31 @@
+[
+  {
+    "name": "azuracast-native-helper",
+    "version": "0.1.0.g2e531489a26d",
+    "package": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/packages/azuracast-native-helper-0.1.0.g2e531489a26d.pkg",
+    "sha256": "69a9b2a15222c3eeb3b8d53fc622c11d30af4a4e58dae032dff0dd214098bbc0",
+    "binary": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/artifacts/daemon-launch",
+    "binary_sha256": "3fd542b53b44ac04ebc734d6b7c38139550edaca9ba5ded2400d931ba90824ac",
+    "install_path": "/usr/local/libexec/azuracast/daemon-launch",
+    "dependencies": {},
+    "scripts": {},
+    "installed": false
+  },
+  {
+    "name": "azuracast-engine",
+    "version": "0.1.0.g2e531489a26d",
+    "package": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/packages/azuracast-engine-0.1.0.g2e531489a26d.pkg",
+    "sha256": "c2f5516ea1756490b59030139f93fadbb743d87ad2a10fc06b0b221d1660d261",
+    "binary": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/artifacts/azuracast-engine",
+    "binary_sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+    "install_path": "/usr/local/bin/azuracast-engine",
+    "dependencies": {
+      "ffmpeg-nox11": {
+        "origin": "multimedia/ffmpeg",
+        "version": "9.0.2_5,1"
+      }
+    },
+    "scripts": {},
+    "installed": false
+  }
+]

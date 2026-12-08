@@ -1,0 +1,39 @@
+{
+  "build_base_unresolved": [],
+  "target_base_unresolved": [
+    {
+      "package": "llvm19",
+      "library": "libc++.so.1:32"
+    },
+    {
+      "package": "llvm19",
+      "library": "libc.so.7:32"
+    },
+    {
+      "package": "llvm19",
+      "library": "libcxxrt.so.1:32"
+    },
+    {
+      "package": "llvm19",
+      "library": "libdl.so.1:32"
+    },
+    {
+      "package": "llvm19",
+      "library": "libgcc_s.so.1:32"
+    },
+    {
+      "package": "llvm19",
+      "library": "libm.so.5:32"
+    },
+    {
+      "package": "llvm19",
+      "library": "librt.so.1:32"
+    },
+    {
+      "package": "llvm19",
+      "library": "libthr.so.3:32"
+    }
+  ],
+  "target_inventory_exit": 0,
+  "scope": "Manifest sonames against declared recursive package dependencies and base filesystem names; no installed runtime execution or ELF loader qualification."
+}

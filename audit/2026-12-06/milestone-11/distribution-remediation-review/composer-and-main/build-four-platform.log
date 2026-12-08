@@ -1,0 +1,185 @@
+Checking non-dev platform requirements for packages in the vendor dir
+[
+    {
+        "name": "composer-plugin-api",
+        "version": "2.9.0",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "composer-runtime-api",
+        "version": "2.2.2",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-ctype",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-curl",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-ffi",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-fileinfo",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-filter",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-gd",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-gmp",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-iconv",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-intl",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-json",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-libxml",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-maxminddb",
+        "version": "1.14.0",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-mbstring",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-openssl",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-pcre",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-pdo",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-pdo_pgsql",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-redis",
+        "version": "6.3.0",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-simplexml",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-tokenizer",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-xml",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-xmlreader",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "ext-xmlwriter",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    },
+    {
+        "name": "php",
+        "version": "8.5.13",
+        "status": "success",
+        "failed_requirement": null,
+        "provider": null
+    }
+]

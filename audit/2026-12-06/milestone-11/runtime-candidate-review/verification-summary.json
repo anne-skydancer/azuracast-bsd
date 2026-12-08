@@ -1,0 +1,131 @@
+{
+  "repository": "/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime",
+  "snapshot": ".real_1796540194",
+  "catalog_count": 221,
+  "archive_manifest_count": 221,
+  "requested_root_count": 35,
+  "resolved_root_count": 35,
+  "runtime_closure_count": 112,
+  "outside_runtime_closure_count": 109,
+  "dependency_errors": [],
+  "prepared_option_differences": [],
+  "vulnerable_package_identities": [
+    "py312-setuptools-63.1.0_4",
+    "python312-3.12.16_1"
+  ],
+  "vulnerable_in_runtime_closure": [
+    "python312-3.12.16_1"
+  ],
+  "abi_counts": {
+    "FreeBSD:15:amd64": 146,
+    "FreeBSD:15:*": 75
+  },
+  "hash_count": 224,
+  "builds": {
+    "initial": {
+      "built": "160",
+      "failed": "0",
+      "fetched": "0",
+      "ignored": "0",
+      "queued": "221",
+      "skipped": "0"
+    },
+    "resumed": {
+      "built": "61",
+      "failed": "0",
+      "fetched": "0",
+      "ignored": "0",
+      "queued": "61",
+      "skipped": "0"
+    }
+  },
+  "catalog_archive_checksums_passed": 221,
+  "audit_database_sha256": "9b35efb1ae00cd4b7ab3ba8f4bdd4b252e27b6ca541bab8d0f1525c0c1560f89",
+  "audit_database_mtime_utc": "2026-12-05T00:00:12Z",
+  "audit_database_refreshed": false,
+  "shared_libraries": {
+    "build_base_unresolved": [],
+    "target_base_unresolved": [
+      {
+        "package": "llvm19",
+        "library": "libc++.so.1:32"
+      },
+      {
+        "package": "llvm19",
+        "library": "libc.so.7:32"
+      },
+      {
+        "package": "llvm19",
+        "library": "libcxxrt.so.1:32"
+      },
+      {
+        "package": "llvm19",
+        "library": "libdl.so.1:32"
+      },
+      {
+        "package": "llvm19",
+        "library": "libgcc_s.so.1:32"
+      },
+      {
+        "package": "llvm19",
+        "library": "libm.so.5:32"
+      },
+      {
+        "package": "llvm19",
+        "library": "librt.so.1:32"
+      },
+      {
+        "package": "llvm19",
+        "library": "libthr.so.3:32"
+      }
+    ],
+    "target_inventory_exit": 0,
+    "scope": "Manifest sonames against declared recursive package dependencies and base filesystem names; no installed runtime execution or ELF loader qualification."
+  },
+  "installation_ready": false,
+  "installation_blockers": [
+    "Python vulnerability findings in runtime closure",
+    "LLVM19 32-bit base shared libraries missing in azuracast-test",
+    "Production application vendor/frontend and installed integration not complete"
+  ],
+  "installed_build_jail_package_list_unchanged": true,
+  "resumed_duration_seconds": 14592,
+  "initial_SIGHUP": "administrator report; initial stored status parallel_build",
+  "next_source_payload_candidates": [
+    {
+      "name": "azuracast-native-helper",
+      "version": "0.1.0.g2e531489a26d",
+      "package": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/packages-final/azuracast-native-helper-0.1.0.g2e531489a26d.pkg",
+      "sha256": "c732ec14d57ca46fc9296866dacdd0059de054e1a8bc6cf2f100049411db8fe6",
+      "binary": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/artifacts/daemon-launch",
+      "binary_sha256": "3fd542b53b44ac04ebc734d6b7c38139550edaca9ba5ded2400d931ba90824ac",
+      "install_path": "/usr/local/libexec/azuracast/daemon-launch",
+      "dependencies": {},
+      "scripts": {},
+      "installed": false,
+      "original_package": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/packages/azuracast-native-helper-0.1.0.g2e531489a26d.pkg",
+      "original_package_sha256": "69a9b2a15222c3eeb3b8d53fc622c11d30af4a4e58dae032dff0dd214098bbc0",
+      "archive_ownership": "uid=0 gid=0 uname=root gname=wheel; payload mode=0555"
+    },
+    {
+      "name": "azuracast-engine",
+      "version": "0.1.0.g2e531489a26d",
+      "package": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/packages-final/azuracast-engine-0.1.0.g2e531489a26d.pkg",
+      "sha256": "4f2f18d3f6c0679059ab975cdd5a4a545b00151eaf4522ade63b48bc7dabb7cf",
+      "binary": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/artifacts/azuracast-engine",
+      "binary_sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+      "install_path": "/usr/local/bin/azuracast-engine",
+      "dependencies": {
+        "ffmpeg-nox11": {
+          "origin": "multimedia/ffmpeg",
+          "version": "9.0.2_5,1"
+        }
+      },
+      "scripts": {},
+      "installed": false,
+      "original_package": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/packages/azuracast-engine-0.1.0.g2e531489a26d.pkg",
+      "original_package_sha256": "c2f5516ea1756490b59030139f93fadbb743d87ad2a10fc06b0b221d1660d261",
+      "archive_ownership": "uid=0 gid=0 uname=root gname=wheel; payload mode=0555"
+    }
+  ]
+}

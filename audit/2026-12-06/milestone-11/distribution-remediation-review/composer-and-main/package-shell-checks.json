@@ -1,0 +1,12 @@
+[
+  {
+    "file": "usr/local/bin/azuractl",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "usr/local/etc/rc.d/azuracast",
+    "exit": 0,
+    "stderr": ""
+  }
+]

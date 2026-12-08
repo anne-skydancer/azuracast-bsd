@@ -1,0 +1,78 @@
+{
+  "lang/python312": {
+    "command": [
+      "make",
+      "-C",
+      "/home/anne/.cache/azuracast-qualification/application/milestone11/security-remediation.wjcnakxz/overlay/lang/python312",
+      "PORTSDIR=/usr/local/poudriere/ports/default",
+      "__MAKE_CONF=/home/anne/.cache/azuracast-qualification/application/milestone11/security-remediation.wjcnakxz/overlay/m11runtime-make.conf",
+      "PORT_DBDIR=/home/anne/.cache/azuracast-qualification/application/milestone11/security-remediation.wjcnakxz/query-options",
+      "BATCH=yes",
+      "-V",
+      "PKGNAME",
+      "-V",
+      "PORT_OPTIONS",
+      "-V",
+      "RUN_DEPENDS",
+      "-V",
+      "LIB_DEPENDS",
+      "-V",
+      "BUILD_DEPENDS",
+      "-V",
+      "CONFIGURE_ARGS",
+      "-V",
+      "IGNORE",
+      "-V",
+      "BROKEN"
+    ],
+    "values": {
+      "PKGNAME": "python312-3.12.16_2",
+      "PORT_OPTIONS": "  IPV6 LIBMPDEC LTO NLS PYMALLOC",
+      "RUN_DEPENDS": "",
+      "LIB_DEPENDS": "libexpat.so:textproc/expat2  libffi.so:devel/libffi libmpdec.so:math/mpdecimal libreadline.so.8:devel/readline libintl.so:devel/gettext-runtime",
+      "BUILD_DEPENDS": "pkgconf>=1.3.0_1:devel/pkgconf gettext-runtime>=0.26:devel/gettext-runtime ",
+      "CONFIGURE_ARGS": "--enable-shared --without-ensurepip --with-system-expat --without-pydebug --enable-ipv6 --with-system-libmpdec --with-lto --with-pymalloc --prefix=/usr/local ${_LATE_CONFIGURE_ARGS}",
+      "IGNORE": "",
+      "BROKEN": ""
+    },
+    "stderr": ""
+  },
+  "devel/py-setuptools": {
+    "command": [
+      "make",
+      "-C",
+      "/home/anne/.cache/azuracast-qualification/application/milestone11/security-remediation.wjcnakxz/overlay/devel/py-setuptools",
+      "PORTSDIR=/usr/local/poudriere/ports/default",
+      "__MAKE_CONF=/home/anne/.cache/azuracast-qualification/application/milestone11/security-remediation.wjcnakxz/overlay/m11runtime-make.conf",
+      "PORT_DBDIR=/home/anne/.cache/azuracast-qualification/application/milestone11/security-remediation.wjcnakxz/query-options",
+      "BATCH=yes",
+      "-V",
+      "PKGNAME",
+      "-V",
+      "PORT_OPTIONS",
+      "-V",
+      "RUN_DEPENDS",
+      "-V",
+      "LIB_DEPENDS",
+      "-V",
+      "BUILD_DEPENDS",
+      "-V",
+      "CONFIGURE_ARGS",
+      "-V",
+      "IGNORE",
+      "-V",
+      "BROKEN"
+    ],
+    "values": {
+      "PKGNAME": "py312-setuptools-63.1.0_5",
+      "PORT_OPTIONS": " ",
+      "RUN_DEPENDS": "/usr/local/bin/python3.12:lang/python312 ",
+      "LIB_DEPENDS": "",
+      "BUILD_DEPENDS": "py312-wheel044<0.46.0:devel/py-wheel044@py312 /usr/local/bin/python3.12:lang/python312 py312-build>=0:devel/py-build@py312 py312-installer>=0:devel/py-installer@py312 ",
+      "CONFIGURE_ARGS": "",
+      "IGNORE": "",
+      "BROKEN": ""
+    },
+    "stderr": ""
+  }
+}

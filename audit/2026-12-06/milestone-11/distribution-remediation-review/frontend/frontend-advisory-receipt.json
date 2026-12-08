@@ -1,0 +1,10 @@
+{
+  "date_utc": "2026-12-06T09:39:38.315116+00:00",
+  "source": "https://registry.npmjs.org/-/npm/v1/security/advisories/bulk",
+  "http_status": 200,
+  "request_sha256": "ff3b54045532be5ada97c9261dec82c76c73d78a7a29d4b901013cb065317aa2",
+  "response_sha256": "8c23e044633bc239b6805f423b35ee7c7110d8b082b884aeeb777d0046ee3988",
+  "names_submitted": 487,
+  "advisory_package_names": 17,
+  "scope": "All selected platform-compatible production and development build dependencies; raw direct advisory records, not npm meta-vulnerability propagation."
+}

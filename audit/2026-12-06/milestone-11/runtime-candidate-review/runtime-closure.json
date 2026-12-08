@@ -1,0 +1,3059 @@
+{
+  "installation_authorized": false,
+  "order": "dependencies first",
+  "repository": "/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime",
+  "snapshot": ".real_1796540194",
+  "packages": [
+    {
+      "name": "brotli",
+      "version": "1.2.1_2,1",
+      "origin": "archivers/brotli",
+      "filename": "brotli-1.2.1_2,1.pkg",
+      "sha256": "34598de4316293fecd9d96bdb06223de3a4a20a3ff7dbee769d7bb6acdb88fb4",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libm.so.5"
+      ],
+      "shlibs_provided": [
+        "libbrotlicommon.so.1",
+        "libbrotlidec.so.1",
+        "libbrotlienc.so.1"
+      ]
+    },
+    {
+      "name": "centrifugo",
+      "version": "6.10.4",
+      "origin": "net/centrifugo",
+      "filename": "centrifugo-6.10.4.pkg",
+      "sha256": "f39c00d018551fa36aec6e87f55b7973b437f81586b0cf2317176521a4414929",
+      "root": true,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [],
+      "shlibs_provided": []
+    },
+    {
+      "name": "dav1d",
+      "version": "1.5.5_1",
+      "origin": "multimedia/dav1d",
+      "filename": "dav1d-1.5.5_1.pkg",
+      "sha256": "bff1d9dd95b55a3e0f52f772bdf0de07bae34cfe8632b35fbe4f9af8caeb0fc5",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libm.so.5",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libdav1d.so.7"
+      ]
+    },
+    {
+      "name": "expat",
+      "version": "2.11.0_1",
+      "origin": "textproc/expat2",
+      "filename": "expat-2.11.0_1.pkg",
+      "sha256": "4c1041d81baad8096e782ff612c4875b78bc2a13fd70a07619310527c7c5a211",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libm.so.5"
+      ],
+      "shlibs_provided": [
+        "libexpat.so.1"
+      ]
+    },
+    {
+      "name": "fribidi",
+      "version": "1.0.18_1",
+      "origin": "converters/fribidi",
+      "filename": "fribidi-1.0.18_1.pkg",
+      "sha256": "fc5b6acc9264c5ef65206d8d432e6da776691fa80fcca5f9bf232926079cbf26",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7"
+      ],
+      "shlibs_provided": [
+        "libfribidi.so.0"
+      ]
+    },
+    {
+      "name": "giflib",
+      "version": "6.1.3_1",
+      "origin": "graphics/giflib",
+      "filename": "giflib-6.1.3_1.pkg",
+      "sha256": "cf69df9f634e4f238a60209109b23c46ec76b483e99083b7dd80afcbdae7aded",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libm.so.5"
+      ],
+      "shlibs_provided": [
+        "libgif.so.7"
+      ]
+    },
+    {
+      "name": "graphite2",
+      "version": "1.3.15_2",
+      "origin": "graphics/graphite2",
+      "filename": "graphite2-1.3.15_2.pkg",
+      "sha256": "06e0ebdf6939e38d11247755da8bc3886939a93eaa67369d077805fe6fe2a83a",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc++.so.1",
+        "libc.so.7",
+        "libcxxrt.so.1",
+        "libgcc_s.so.1",
+        "libm.so.5"
+      ],
+      "shlibs_provided": [
+        "libgraphite2.so.3"
+      ]
+    },
+    {
+      "name": "icu",
+      "version": "76.1_1,1",
+      "origin": "devel/icu",
+      "filename": "icu-76.1_1,1.pkg",
+      "sha256": "fb277c600c40639853f5563f5355ef3f53c7ccfd671b7f2c93cacce488f1d687",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc++.so.1",
+        "libc.so.7",
+        "libcxxrt.so.1",
+        "libgcc_s.so.1",
+        "libm.so.5",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libicudata.so.76",
+        "libicui18n.so.76",
+        "libicuio.so.76",
+        "libicutest.so.76",
+        "libicutu.so.76",
+        "libicuuc.so.76"
+      ]
+    },
+    {
+      "name": "indexinfo",
+      "version": "0.3.1_1",
+      "origin": "print/indexinfo",
+      "filename": "indexinfo-0.3.1_1.pkg",
+      "sha256": "e82ee996e03d38aaebd488b7476361aac8975ff94a663b979afd1fb7c18aeb73",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libz.so.6"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "jbigkit",
+      "version": "2.1_3",
+      "origin": "graphics/jbigkit",
+      "filename": "jbigkit-2.1_3.pkg",
+      "sha256": "e0bef46af5c6abc76c357542485801dd6e63f10119cea0e39ed7ecb803782087",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7"
+      ],
+      "shlibs_provided": [
+        "libjbig.so.2",
+        "libjbig85.so.1"
+      ]
+    },
+    {
+      "name": "jpeg-turbo",
+      "version": "3.2.1_1",
+      "origin": "graphics/jpeg-turbo",
+      "filename": "jpeg-turbo-3.2.1_1.pkg",
+      "sha256": "9200ec6ebc82afbe21830b78a35faa39443c1a62918a099be35891dd3e665e8b",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libz.so.6"
+      ],
+      "shlibs_provided": [
+        "libjpeg.so.8"
+      ]
+    },
+    {
+      "name": "lerc",
+      "version": "4.3.0",
+      "origin": "graphics/lerc",
+      "filename": "lerc-4.3.0.pkg",
+      "sha256": "e6d79416b8d256dde70e4123d41311ea80f3383433b7e43d4d0506467b992aa2",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc++.so.1",
+        "libc.so.7",
+        "libcxxrt.so.1",
+        "libgcc_s.so.1",
+        "libm.so.5"
+      ],
+      "shlibs_provided": [
+        "libLerc.so.4"
+      ]
+    },
+    {
+      "name": "libdeflate",
+      "version": "1.26",
+      "origin": "archivers/libdeflate",
+      "filename": "libdeflate-1.26.pkg",
+      "sha256": "aa45b50689b23ef3ab769f7e8a5017a52479ae8e40382637f35b42badb34c964",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7"
+      ],
+      "shlibs_provided": [
+        "libdeflate.so.0"
+      ]
+    },
+    {
+      "name": "libdvdread",
+      "version": "7.1.1",
+      "origin": "multimedia/libdvdread",
+      "filename": "libdvdread-7.1.1.pkg",
+      "sha256": "5b6ef5b00dd5e904d9a6de0b8d15653fb8ca90469f4683d1477525c0a56cc1b2",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7"
+      ],
+      "shlibs_provided": [
+        "libdvdread.so.8"
+      ]
+    },
+    {
+      "name": "libedit",
+      "version": "3.1.20260512_1,1",
+      "origin": "devel/libedit",
+      "filename": "libedit-3.1.20260512_1,1.pkg",
+      "sha256": "c4d0e68877aea4a9135dca8db9a3de6a8245fd9cc757ab4a0583bc63172063bd",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libncursesw.so.9",
+        "libtinfow.so.9"
+      ],
+      "shlibs_provided": [
+        "libedit.so.0"
+      ]
+    },
+    {
+      "name": "libiconv",
+      "version": "1.18_1",
+      "origin": "converters/libiconv",
+      "filename": "libiconv-1.18_1.pkg",
+      "sha256": "065102d8ae56c008633400ecb55f287565c6bc7e6daf20c7949dc1e1f86268df",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7"
+      ],
+      "shlibs_provided": [
+        "libcharset.so.1",
+        "libiconv.so.2"
+      ]
+    },
+    {
+      "name": "liblz4",
+      "version": "1.11.1_1,1",
+      "origin": "archivers/liblz4",
+      "filename": "liblz4-1.11.1_1,1.pkg",
+      "sha256": "b911e6ed37c8990c1708fed6c251e9b118214f9ec683a4cb14137d3dd77f80a1",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "liblz4.so.1"
+      ]
+    },
+    {
+      "name": "libmaxminddb",
+      "version": "1.14.1_1",
+      "origin": "net/libmaxminddb",
+      "filename": "libmaxminddb-1.14.1_1.pkg",
+      "sha256": "29b6ff8ed47905aeb7930ea573af7ccf24d7f5fc1ca72dd5506fa43d0410ea8b",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libm.so.5",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libmaxminddb.so.0"
+      ]
+    },
+    {
+      "name": "libnghttp2",
+      "version": "1.71.0_1",
+      "origin": "www/libnghttp2",
+      "filename": "libnghttp2-1.71.0_1.pkg",
+      "sha256": "e722477e9014b362a51d8dfa933bf12634c81a5a9b92dcf68ef656d717a410c6",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7"
+      ],
+      "shlibs_provided": [
+        "libnghttp2.so.14"
+      ]
+    },
+    {
+      "name": "libogg",
+      "version": "1.3.6,4",
+      "origin": "audio/libogg",
+      "filename": "libogg-1.3.6,4.pkg",
+      "sha256": "9647c99f82ab346d84f311f3b30af7311db9203ecc0fc673f3687e954e7f0997",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7"
+      ],
+      "shlibs_provided": [
+        "libogg.so.0"
+      ]
+    },
+    {
+      "name": "libsodium",
+      "version": "1.0.22",
+      "origin": "security/libsodium",
+      "filename": "libsodium-1.0.22.pkg",
+      "sha256": "7fc5e2806f8f8ae07de14889b5668c67a3beccfb22462f474945ff7845768dfe",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libsodium.so.26"
+      ]
+    },
+    {
+      "name": "libssh2",
+      "version": "1.11.1_2,3",
+      "origin": "security/libssh2",
+      "filename": "libssh2-1.11.1_2,3.pkg",
+      "sha256": "71345855ff79545dc77c2d7a7f1ebddf664be5d894619fddc99fe2b71132f31e",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libcrypto.so.35",
+        "libz.so.6"
+      ],
+      "shlibs_provided": [
+        "libssh2.so.1"
+      ]
+    },
+    {
+      "name": "libudfread",
+      "version": "1.2.0_1",
+      "origin": "multimedia/libudfread",
+      "filename": "libudfread-1.2.0_1.pkg",
+      "sha256": "1440101d221028340eb52a2d4c20eba30f7cc4946371480ae7688503011363da",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libudfread.so.3"
+      ]
+    },
+    {
+      "name": "libunibreak",
+      "version": "7.0,1",
+      "origin": "textproc/libunibreak",
+      "filename": "libunibreak-7.0,1.pkg",
+      "sha256": "40759df5a9c59d6fc7fa868dc45add79a22c705c013e5c9b17ad2f41a3d3654f",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7"
+      ],
+      "shlibs_provided": [
+        "libunibreak.so.7"
+      ]
+    },
+    {
+      "name": "libvpx",
+      "version": "1.17.0_1",
+      "origin": "multimedia/libvpx",
+      "filename": "libvpx-1.17.0_1.pkg",
+      "sha256": "11f7790deab366ad34d0499259f6102644b29b3e3eca8544701357226e2f8444",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc++.so.1",
+        "libc.so.7",
+        "libcxxrt.so.1",
+        "libgcc_s.so.1",
+        "libm.so.5",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libvpx.so.12"
+      ]
+    },
+    {
+      "name": "libx264",
+      "version": "0.165.3223_1",
+      "origin": "multimedia/libx264",
+      "filename": "libx264-0.165.3223_1.pkg",
+      "sha256": "1358da95987d8c9285c5f47a16b527e203fcb99437b1d740b15b0918a3d309b5",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libm.so.5",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libx264.so.165"
+      ]
+    },
+    {
+      "name": "mpdecimal",
+      "version": "4.0.1",
+      "origin": "math/mpdecimal",
+      "filename": "mpdecimal-4.0.1.pkg",
+      "sha256": "fbd2b548775cf28ccc63d330db4c483dd9ca10d9379efb9d63a803812ef47d76",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc++.so.1",
+        "libc.so.7",
+        "libcxxrt.so.1",
+        "libgcc_s.so.1",
+        "libm.so.5",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libmpdec++.so.4",
+        "libmpdec.so.4"
+      ]
+    },
+    {
+      "name": "mpg123",
+      "version": "1.34.0",
+      "origin": "audio/mpg123",
+      "filename": "mpg123-1.34.0.pkg",
+      "sha256": "f552fdeeef8be0190c4f72341c13837be2298f6ef54d7745952216d102b30683",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libm.so.5"
+      ],
+      "shlibs_provided": [
+        "libmpg123.so.0",
+        "libout123.so.0",
+        "libsyn123.so.0"
+      ]
+    },
+    {
+      "name": "oniguruma",
+      "version": "6.9.10_1",
+      "origin": "devel/oniguruma",
+      "filename": "oniguruma-6.9.10_1.pkg",
+      "sha256": "d73622990f696dc085c2ef96ff7010a4f74ef2094046486b907735eb11e8c99a",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7"
+      ],
+      "shlibs_provided": [
+        "libonig.so.5"
+      ]
+    },
+    {
+      "name": "opus",
+      "version": "1.6.1_1",
+      "origin": "audio/opus",
+      "filename": "opus-1.6.1_1.pkg",
+      "sha256": "b88b14641f3881206ce1cbcee0759cd70fc31706cdf7b9011a72dcb6b022dcac",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libm.so.5"
+      ],
+      "shlibs_provided": [
+        "libopus.so.0"
+      ]
+    },
+    {
+      "name": "pcre2",
+      "version": "10.49_1",
+      "origin": "devel/pcre2",
+      "filename": "pcre2-10.49_1.pkg",
+      "sha256": "a12da486e44083e28c7bc115e2d56c02cafac1c59a916597145ec38571210822",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libpcre2-16.so.0",
+        "libpcre2-32.so.0",
+        "libpcre2-8.so.0",
+        "libpcre2-posix.so.3"
+      ]
+    },
+    {
+      "name": "perl5",
+      "version": "5.42.3_1",
+      "origin": "lang/perl5.42",
+      "filename": "perl5-5.42.3_1.pkg",
+      "sha256": "3909179deaa5374a9c2eb75eb75605b4320a0b77b90bfeabd8496d404f14963c",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libcrypt.so.5",
+        "libdl.so.1",
+        "libm.so.5",
+        "libthr.so.3",
+        "libutil.so.10"
+      ],
+      "shlibs_provided": [
+        "libperl.so.5.42"
+      ]
+    },
+    {
+      "name": "png",
+      "version": "1.6.59_2",
+      "origin": "graphics/png",
+      "filename": "png-1.6.59_2.pkg",
+      "sha256": "d80d27f5f1c91ad015be54dd5609e25aa89a82a21eed2c4f20d0fc3b547629ba",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libm.so.5",
+        "libz.so.6"
+      ],
+      "shlibs_provided": [
+        "libpng16.so.16"
+      ]
+    },
+    {
+      "name": "sftpgo",
+      "version": "2.7.6_3",
+      "origin": "ftp/sftpgo",
+      "filename": "sftpgo-2.7.6_3.pkg",
+      "sha256": "d340f229c0213372dbed474e0b9e0af6c5e5c89fc0234c6a5cad8f91fc07fdf7",
+      "root": true,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "speexdsp",
+      "version": "1.2.1",
+      "origin": "audio/speexdsp",
+      "filename": "speexdsp-1.2.1.pkg",
+      "sha256": "22627c4b955e514c970f40be030c725c06f05a994416d27a041ebfc5f56228ba",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libm.so.5"
+      ],
+      "shlibs_provided": [
+        "libspeexdsp.so.1"
+      ]
+    },
+    {
+      "name": "svt-av1",
+      "version": "4.3.1",
+      "origin": "multimedia/svt-av1",
+      "filename": "svt-av1-4.3.1.pkg",
+      "sha256": "e20859d625ddf55661d5e228cb2d5b504639100f733a5e0991b6c78ed15006ca",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libm.so.5",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libSvtAv1Enc.so.4"
+      ]
+    },
+    {
+      "name": "valkey",
+      "version": "9.2.1",
+      "origin": "databases/valkey",
+      "filename": "valkey-9.2.1.pkg",
+      "sha256": "d9a9773c88e7f762b6959b6b414900abf60c42a18113f44296b500c2f1d4e32f",
+      "root": true,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libcrypto.so.35",
+        "libexecinfo.so.1",
+        "libm.so.5",
+        "libssl.so.35",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "vmaf",
+      "version": "3.2.1",
+      "origin": "multimedia/vmaf",
+      "filename": "vmaf-3.2.1.pkg",
+      "sha256": "4402a5be5d00babda83983da452462444aa92f61f7c73600a93c9ac4ac2bba35",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc++.so.1",
+        "libc.so.7",
+        "libcxxrt.so.1",
+        "libgcc_s.so.1",
+        "libm.so.5",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libvmaf.so.3"
+      ]
+    },
+    {
+      "name": "x265",
+      "version": "4.3_1",
+      "origin": "multimedia/x265",
+      "filename": "x265-4.3_1.pkg",
+      "sha256": "8d424c11dbf14b40d21b21e097773e9beee8d9407a794c77103dea1299bc865d",
+      "root": false,
+      "dependencies": {},
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc++.so.1",
+        "libc.so.7",
+        "libcxxrt.so.1",
+        "libdl.so.1",
+        "libm.so.5",
+        "libmd.so.7",
+        "librt.so.1",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libhdr10plus.so",
+        "libx265.so.217"
+      ]
+    },
+    {
+      "name": "aom",
+      "version": "3.15.3_1",
+      "origin": "multimedia/aom",
+      "filename": "aom-3.15.3_1.pkg",
+      "sha256": "0eb16172802a616e8628d0ac76902d79b0999c9a11ac85a94df18c447b6c6837",
+      "root": false,
+      "dependencies": {
+        "vmaf": {
+          "origin": "multimedia/vmaf",
+          "version": "3.2.1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc++.so.1",
+        "libc.so.7",
+        "libcxxrt.so.1",
+        "libgcc_s.so.1",
+        "libm.so.5",
+        "libthr.so.3",
+        "libvmaf.so.3"
+      ],
+      "shlibs_provided": [
+        "libaom.so.3"
+      ]
+    },
+    {
+      "name": "freetype2",
+      "version": "2.14.3_1",
+      "origin": "print/freetype2",
+      "filename": "freetype2-2.14.3_1.pkg",
+      "sha256": "1958a8590cf9a144ebc8938c5381e7916088df4069b108973ce2e73aaf92d8c7",
+      "root": false,
+      "dependencies": {
+        "brotli": {
+          "origin": "archivers/brotli",
+          "version": "1.2.1_2,1"
+        },
+        "png": {
+          "origin": "graphics/png",
+          "version": "1.6.59_2"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libbrotlidec.so.1",
+        "libbz2.so.4",
+        "libc.so.7",
+        "libpng16.so.16",
+        "libz.so.6"
+      ],
+      "shlibs_provided": [
+        "libfreetype.so.6"
+      ]
+    },
+    {
+      "name": "gettext-runtime",
+      "version": "1.0_2",
+      "origin": "devel/gettext-runtime",
+      "filename": "gettext-runtime-1.0_2.pkg",
+      "sha256": "d1377cfa5b267b2c0c67ded6c2d441904c807a610adc4417d0a044dffe6df407",
+      "root": false,
+      "dependencies": {
+        "indexinfo": {
+          "origin": "print/indexinfo",
+          "version": "0.3.1_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc++.so.1",
+        "libc.so.7",
+        "libcxxrt.so.1",
+        "libgcc_s.so.1",
+        "libm.so.5",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libasprintf.so.0",
+        "libintl.so.8"
+      ]
+    },
+    {
+      "name": "gmp",
+      "version": "6.3.0_1",
+      "origin": "math/gmp",
+      "filename": "gmp-6.3.0_1.pkg",
+      "sha256": "a909a5975c2b1e72b7e2ee2ac58da308b2b3a58f4e40ed737fa78861c09a55d0",
+      "root": false,
+      "dependencies": {
+        "indexinfo": {
+          "origin": "print/indexinfo",
+          "version": "0.3.1_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc++.so.1",
+        "libc.so.7",
+        "libcxxrt.so.1",
+        "libgcc_s.so.1",
+        "libm.so.5"
+      ],
+      "shlibs_provided": [
+        "libgmp.so.10",
+        "libgmpxx.so.4"
+      ]
+    },
+    {
+      "name": "lame",
+      "version": "4.0_1",
+      "origin": "audio/lame",
+      "filename": "lame-4.0_1.pkg",
+      "sha256": "d2ca67181ba8b06f456f8308ba20211f9872fec6c08a8a0404ed6775155977f2",
+      "root": false,
+      "dependencies": {
+        "mpg123": {
+          "origin": "audio/mpg123",
+          "version": "1.34.0"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libm.so.5",
+        "libmpg123.so.0",
+        "libncursesw.so.9",
+        "libtinfow.so.9"
+      ],
+      "shlibs_provided": [
+        "libmp3lame.so.0"
+      ]
+    },
+    {
+      "name": "libdvdnav",
+      "version": "7.0.0",
+      "origin": "multimedia/libdvdnav",
+      "filename": "libdvdnav-7.0.0.pkg",
+      "sha256": "ab36593c3b0ae3ead3820adafda93b87a72bc27df43b12bef3e9f1f7869b0ab8",
+      "root": false,
+      "dependencies": {
+        "libdvdread": {
+          "origin": "multimedia/libdvdread",
+          "version": "7.1.1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libdvdread.so.8",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libdvdnav.so.4"
+      ]
+    },
+    {
+      "name": "libffi",
+      "version": "3.8.2",
+      "origin": "devel/libffi",
+      "filename": "libffi-3.8.2.pkg",
+      "sha256": "06a34cd298a8c8c70f491e479f0e3ff2afe0b8aecefd24230b06bdb80805b76c",
+      "root": false,
+      "dependencies": {
+        "indexinfo": {
+          "origin": "print/indexinfo",
+          "version": "0.3.1_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7"
+      ],
+      "shlibs_provided": [
+        "libffi.so.8"
+      ]
+    },
+    {
+      "name": "libtasn1",
+      "version": "4.21.0_1",
+      "origin": "security/libtasn1",
+      "filename": "libtasn1-4.21.0_1.pkg",
+      "sha256": "fbb9c6664c50a3de1e93dbc816d2762bac2c4649246210476828babe3038d449",
+      "root": false,
+      "dependencies": {
+        "indexinfo": {
+          "origin": "print/indexinfo",
+          "version": "0.3.1_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7"
+      ],
+      "shlibs_provided": [
+        "libtasn1.so.6"
+      ]
+    },
+    {
+      "name": "libtheora",
+      "version": "1.2.0_1",
+      "origin": "multimedia/libtheora",
+      "filename": "libtheora-1.2.0_1.pkg",
+      "sha256": "6b9f2d0f508190cbfa752517c9242e891ddbd0dfdec703cf8151db4d40f70906",
+      "root": false,
+      "dependencies": {
+        "libogg": {
+          "origin": "audio/libogg",
+          "version": "1.3.6,4"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libogg.so.0"
+      ],
+      "shlibs_provided": [
+        "libtheora.so.1",
+        "libtheoradec.so.2",
+        "libtheoraenc.so.2"
+      ]
+    },
+    {
+      "name": "libunistring",
+      "version": "1.5",
+      "origin": "devel/libunistring",
+      "filename": "libunistring-1.5.pkg",
+      "sha256": "fc6479d3f0912b21dbb5a3901aeb8f858779ef50a191688b6a6949d7c021b458",
+      "root": false,
+      "dependencies": {
+        "indexinfo": {
+          "origin": "print/indexinfo",
+          "version": "0.3.1_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libunistring.so.5"
+      ]
+    },
+    {
+      "name": "libvorbis",
+      "version": "1.3.7_3,3",
+      "origin": "audio/libvorbis",
+      "filename": "libvorbis-1.3.7_3,3.pkg",
+      "sha256": "329f973090e0904109d0fad235daab4ec5fc6c49a8e960334e0eeb3403f73ae0",
+      "root": false,
+      "dependencies": {
+        "libogg": {
+          "origin": "audio/libogg",
+          "version": "1.3.6,4"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libm.so.5",
+        "libogg.so.0"
+      ],
+      "shlibs_provided": [
+        "libvorbis.so.0",
+        "libvorbisenc.so.2",
+        "libvorbisfile.so.3"
+      ]
+    },
+    {
+      "name": "lua53",
+      "version": "5.3.6_2",
+      "origin": "lang/lua53",
+      "filename": "lua53-5.3.6_2.pkg",
+      "sha256": "410325eea987c885059801dd2d6224609033215d7094a0898c5373d196a1a0ec",
+      "root": false,
+      "dependencies": {
+        "libedit": {
+          "origin": "devel/libedit",
+          "version": "3.1.20260512_1,1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libm.so.5",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "liblua-5.3.so"
+      ]
+    },
+    {
+      "name": "nginx",
+      "version": "1.30.8_5,3",
+      "origin": "www/nginx",
+      "filename": "nginx-1.30.8_5,3.pkg",
+      "sha256": "7ec78d7927cfcf5ffe65bbd3c9932ef301a2f6432f773848f7837f869c3c0c93",
+      "root": true,
+      "dependencies": {
+        "pcre2": {
+          "origin": "devel/pcre2",
+          "version": "10.49_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libcrypt.so.5",
+        "libcrypto.so.35",
+        "libpcre2-8.so.0",
+        "libssl.so.35",
+        "libthr.so.3",
+        "libz.so.6"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "readline",
+      "version": "8.3.6_1",
+      "origin": "devel/readline",
+      "filename": "readline-8.3.6_1.pkg",
+      "sha256": "af8499d3797bdd56374046ea8bc0c7b17439498254b7eee5331e5ff363c5eb44",
+      "root": false,
+      "dependencies": {
+        "indexinfo": {
+          "origin": "print/indexinfo",
+          "version": "0.3.1_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libtinfow.so.9"
+      ],
+      "shlibs_provided": [
+        "libhistory.so.8",
+        "libreadline.so.8"
+      ]
+    },
+    {
+      "name": "speex",
+      "version": "1.2.1_2,1",
+      "origin": "audio/speex",
+      "filename": "speex-1.2.1_2,1.pkg",
+      "sha256": "995a9f2b8b1700ee7e9ae659f66ed8b7dee5154bce50fff80920d395e412fa2c",
+      "root": false,
+      "dependencies": {
+        "libogg": {
+          "origin": "audio/libogg",
+          "version": "1.3.6,4"
+        },
+        "speexdsp": {
+          "origin": "audio/speexdsp",
+          "version": "1.2.1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libm.so.5",
+        "libogg.so.0",
+        "libspeexdsp.so.1"
+      ],
+      "shlibs_provided": [
+        "libspeex.so.1"
+      ]
+    },
+    {
+      "name": "zstd",
+      "version": "1.6.0",
+      "origin": "archivers/zstd",
+      "filename": "zstd-1.6.0.pkg",
+      "sha256": "ef0f238bce951e9fcaf5bacdaeaff6e02f243daa6722c6907410b356945fef98",
+      "root": true,
+      "dependencies": {
+        "liblz4": {
+          "origin": "archivers/liblz4",
+          "version": "1.11.1_1,1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "liblz4.so.1",
+        "liblzma.so.5",
+        "libthr.so.3",
+        "libz.so.6"
+      ],
+      "shlibs_provided": [
+        "libzstd.so.1"
+      ]
+    },
+    {
+      "name": "bash",
+      "version": "5.3.20_1",
+      "origin": "shells/bash",
+      "filename": "bash-5.3.20_1.pkg",
+      "sha256": "8e32c8ee78f6fd599dbf1e586c1c5ab36f77a55152df4e206f42ef35a86c54a3",
+      "root": false,
+      "dependencies": {
+        "gettext-runtime": {
+          "origin": "devel/gettext-runtime",
+          "version": "1.0_2"
+        },
+        "indexinfo": {
+          "origin": "print/indexinfo",
+          "version": "0.3.1_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libdl.so.1",
+        "libintl.so.8",
+        "libm.so.5",
+        "libtinfow.so.9"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "fontconfig",
+      "version": "2.18.4,1",
+      "origin": "x11-fonts/fontconfig",
+      "filename": "fontconfig-2.18.4,1.pkg",
+      "sha256": "8551d1c8354cf00741d96d326e4b38cfed17657e7d233c2102418bb623171125",
+      "root": false,
+      "dependencies": {
+        "expat": {
+          "origin": "textproc/expat2",
+          "version": "2.11.0_1"
+        },
+        "freetype2": {
+          "origin": "print/freetype2",
+          "version": "2.14.3_1"
+        },
+        "gettext-runtime": {
+          "origin": "devel/gettext-runtime",
+          "version": "1.0_2"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libexpat.so.1",
+        "libfreetype.so.6",
+        "libintl.so.8",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libfontconfig.so.1"
+      ]
+    },
+    {
+      "name": "libgpg-error",
+      "version": "1.62",
+      "origin": "security/libgpg-error",
+      "filename": "libgpg-error-1.62.pkg",
+      "sha256": "b656a7e684d4dedb53a3ea24d8ea95c5702afcc49da053be96ac2d9247362ccb",
+      "root": false,
+      "dependencies": {
+        "gettext-runtime": {
+          "origin": "devel/gettext-runtime",
+          "version": "1.0_2"
+        },
+        "indexinfo": {
+          "origin": "print/indexinfo",
+          "version": "0.3.1_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libintl.so.8"
+      ],
+      "shlibs_provided": [
+        "libgpg-error.so.0"
+      ]
+    },
+    {
+      "name": "libidn2",
+      "version": "2.3.8",
+      "origin": "dns/libidn2",
+      "filename": "libidn2-2.3.8.pkg",
+      "sha256": "3f3656e9c5352565327fb4a46eda2a74326014bb08c9a23e3e434416a4414ea2",
+      "root": false,
+      "dependencies": {
+        "indexinfo": {
+          "origin": "print/indexinfo",
+          "version": "0.3.1_1"
+        },
+        "libunistring": {
+          "origin": "devel/libunistring",
+          "version": "1.5"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libunistring.so.5"
+      ],
+      "shlibs_provided": [
+        "libidn2.so.0"
+      ]
+    },
+    {
+      "name": "libxml2",
+      "version": "2.15.4_1",
+      "origin": "textproc/libxml2",
+      "filename": "libxml2-2.15.4_1.pkg",
+      "sha256": "ee5470d82558aa67080174dfd0971bf133a0502f3209f06e8609972755f0c5f8",
+      "root": false,
+      "dependencies": {
+        "readline": {
+          "origin": "devel/readline",
+          "version": "8.3.6_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libhistory.so.8",
+        "libm.so.5",
+        "libreadline.so.8",
+        "libthr.so.3",
+        "libz.so.6"
+      ],
+      "shlibs_provided": [
+        "libxml2.so.16"
+      ]
+    },
+    {
+      "name": "libzip",
+      "version": "1.12.1_1",
+      "origin": "archivers/libzip",
+      "filename": "libzip-1.12.1_1.pkg",
+      "sha256": "3123bca86178b0b4dd8c2c656fb5d3099ded8a3b301fa9a52e5f78bd2cf99f9b",
+      "root": false,
+      "dependencies": {
+        "zstd": {
+          "origin": "archivers/zstd",
+          "version": "1.6.0"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libbz2.so.4",
+        "libc.so.7",
+        "libcrypto.so.35",
+        "liblzma.so.5",
+        "libz.so.6",
+        "libzstd.so.1"
+      ],
+      "shlibs_provided": [
+        "libzip.so.5"
+      ]
+    },
+    {
+      "name": "nettle",
+      "version": "3.10.2_1",
+      "origin": "security/nettle",
+      "filename": "nettle-3.10.2_1.pkg",
+      "sha256": "875d0e6fc789299e0d8826d4c026380c98d57362475bdec1e388a89a62746271",
+      "root": false,
+      "dependencies": {
+        "gmp": {
+          "origin": "math/gmp",
+          "version": "6.3.0_1"
+        },
+        "indexinfo": {
+          "origin": "print/indexinfo",
+          "version": "0.3.1_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libcrypto.so.35",
+        "libgmp.so.10",
+        "libm.so.5"
+      ],
+      "shlibs_provided": [
+        "libhogweed.so.6",
+        "libnettle.so.8"
+      ]
+    },
+    {
+      "name": "p11-kit",
+      "version": "0.26.6_1",
+      "origin": "security/p11-kit",
+      "filename": "p11-kit-0.26.6_1.pkg",
+      "sha256": "2f87fb094e2701aceef83f7d65a7784f933271e756d2949c10db9ae8fb803fc4",
+      "root": false,
+      "dependencies": {
+        "libffi": {
+          "origin": "devel/libffi",
+          "version": "3.8.2"
+        },
+        "libtasn1": {
+          "origin": "security/libtasn1",
+          "version": "4.21.0_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libffi.so.8",
+        "libtasn1.so.6",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libp11-kit.so.0"
+      ]
+    },
+    {
+      "name": "postgresql18-client",
+      "version": "18.7",
+      "origin": "databases/postgresql18-client",
+      "filename": "postgresql18-client-18.7.pkg",
+      "sha256": "ff243462e437fc46e4b45a3f4783bdd8663efc85bec9253f052ee5d6734ebfd2",
+      "root": true,
+      "dependencies": {
+        "gettext-runtime": {
+          "origin": "devel/gettext-runtime",
+          "version": "1.0_2"
+        },
+        "readline": {
+          "origin": "devel/readline",
+          "version": "8.3.6_1"
+        },
+        "zstd": {
+          "origin": "archivers/zstd",
+          "version": "1.6.0"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libcrypto.so.35",
+        "libintl.so.8",
+        "libm.so.5",
+        "libreadline.so.8",
+        "libssl.so.35",
+        "libthr.so.3",
+        "libz.so.6",
+        "libzstd.so.1"
+      ],
+      "shlibs_provided": [
+        "libecpg.so.6",
+        "libecpg_compat.so.3",
+        "libpgtypes.so.3",
+        "libpq.so.5"
+      ]
+    },
+    {
+      "name": "python312",
+      "version": "3.12.16_1",
+      "origin": "lang/python312",
+      "filename": "python312-3.12.16_1.pkg",
+      "sha256": "2d21efee6ca5185bb80ff83f9995a5725d271016fa18ae342019692a15598208",
+      "root": false,
+      "dependencies": {
+        "expat": {
+          "origin": "textproc/expat2",
+          "version": "2.11.0_1"
+        },
+        "gettext-runtime": {
+          "origin": "devel/gettext-runtime",
+          "version": "1.0_2"
+        },
+        "libffi": {
+          "origin": "devel/libffi",
+          "version": "3.8.2"
+        },
+        "mpdecimal": {
+          "origin": "math/mpdecimal",
+          "version": "4.0.1"
+        },
+        "readline": {
+          "origin": "devel/readline",
+          "version": "8.3.6_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libbz2.so.4",
+        "libc.so.7",
+        "libcrypt.so.5",
+        "libcrypto.so.35",
+        "libdl.so.1",
+        "libexpat.so.1",
+        "libffi.so.8",
+        "libintl.so.8",
+        "liblzma.so.5",
+        "libm.so.5",
+        "libmpdec.so.4",
+        "libncursesw.so.9",
+        "libpanelw.so.6",
+        "libreadline.so.8",
+        "libssl.so.35",
+        "libthr.so.3",
+        "libtinfow.so.9",
+        "libutil.so.10",
+        "libz.so.6"
+      ],
+      "shlibs_provided": [
+        "libpython3.12.so.1.0"
+      ]
+    },
+    {
+      "name": "rhash",
+      "version": "1.4.6_1",
+      "origin": "security/rhash",
+      "filename": "rhash-1.4.6_1.pkg",
+      "sha256": "08708668a6c182440ae22a9df871f1483f68b424933417ee46a860ac17399e92",
+      "root": false,
+      "dependencies": {
+        "gettext-runtime": {
+          "origin": "devel/gettext-runtime",
+          "version": "1.0_2"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libintl.so.8"
+      ],
+      "shlibs_provided": [
+        "librhash.so.1"
+      ]
+    },
+    {
+      "name": "tiff",
+      "version": "4.7.2_1",
+      "origin": "graphics/tiff",
+      "filename": "tiff-4.7.2_1.pkg",
+      "sha256": "2c49b05baea0785779be189dd6bb85b662c3103eb9afadca19610cc4a5c8d9a6",
+      "root": false,
+      "dependencies": {
+        "jbigkit": {
+          "origin": "graphics/jbigkit",
+          "version": "2.1_3"
+        },
+        "jpeg-turbo": {
+          "origin": "graphics/jpeg-turbo",
+          "version": "3.2.1_1"
+        },
+        "lerc": {
+          "origin": "graphics/lerc",
+          "version": "4.3.0"
+        },
+        "libdeflate": {
+          "origin": "archivers/libdeflate",
+          "version": "1.26"
+        },
+        "zstd": {
+          "origin": "archivers/zstd",
+          "version": "1.6.0"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libLerc.so.4",
+        "libc++.so.1",
+        "libc.so.7",
+        "libcxxrt.so.1",
+        "libdeflate.so.0",
+        "libgcc_s.so.1",
+        "libjbig.so.2",
+        "libjpeg.so.8",
+        "liblzma.so.5",
+        "libm.so.5",
+        "libz.so.6",
+        "libzstd.so.1"
+      ],
+      "shlibs_provided": [
+        "libtiff.so.6",
+        "libtiffxx.so.6"
+      ]
+    },
+    {
+      "name": "gnutls",
+      "version": "3.8.14_1",
+      "origin": "security/gnutls",
+      "filename": "gnutls-3.8.14_1.pkg",
+      "sha256": "90fab619d2cf7add71635aee86f718698f113ddabfdb722b24c1dd005b658914",
+      "root": false,
+      "dependencies": {
+        "brotli": {
+          "origin": "archivers/brotli",
+          "version": "1.2.1_2,1"
+        },
+        "gettext-runtime": {
+          "origin": "devel/gettext-runtime",
+          "version": "1.0_2"
+        },
+        "gmp": {
+          "origin": "math/gmp",
+          "version": "6.3.0_1"
+        },
+        "indexinfo": {
+          "origin": "print/indexinfo",
+          "version": "0.3.1_1"
+        },
+        "libidn2": {
+          "origin": "dns/libidn2",
+          "version": "2.3.8"
+        },
+        "libtasn1": {
+          "origin": "security/libtasn1",
+          "version": "4.21.0_1"
+        },
+        "libunistring": {
+          "origin": "devel/libunistring",
+          "version": "1.5"
+        },
+        "nettle": {
+          "origin": "security/nettle",
+          "version": "3.10.2_1"
+        },
+        "p11-kit": {
+          "origin": "security/p11-kit",
+          "version": "0.26.6_1"
+        },
+        "zstd": {
+          "origin": "archivers/zstd",
+          "version": "1.6.0"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc++.so.1",
+        "libc.so.7",
+        "libcxxrt.so.1",
+        "libdl.so.1",
+        "libgcc_s.so.1",
+        "libgmp.so.10",
+        "libhogweed.so.6",
+        "libidn2.so.0",
+        "libintl.so.8",
+        "libm.so.5",
+        "libnettle.so.8",
+        "libp11-kit.so.0",
+        "libtasn1.so.6",
+        "libthr.so.3",
+        "libunistring.so.5"
+      ],
+      "shlibs_provided": [
+        "libgnutls-openssl.so.27",
+        "libgnutls.so.30",
+        "libgnutlsxx.so.30"
+      ]
+    },
+    {
+      "name": "lcms2",
+      "version": "2.20_1",
+      "origin": "graphics/lcms2",
+      "filename": "lcms2-2.20_1.pkg",
+      "sha256": "ac007229d3a788c3b657d95161ea310e6344d4d99038c19cb9828445f8726afd",
+      "root": false,
+      "dependencies": {
+        "jpeg-turbo": {
+          "origin": "graphics/jpeg-turbo",
+          "version": "3.2.1_1"
+        },
+        "tiff": {
+          "origin": "graphics/tiff",
+          "version": "4.7.2_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libjpeg.so.8",
+        "libm.so.5",
+        "libthr.so.3",
+        "libtiff.so.6",
+        "libz.so.6"
+      ],
+      "shlibs_provided": [
+        "liblcms2.so.2",
+        "liblcms2_fast_float.so.2",
+        "liblcms2_threaded.so.2"
+      ]
+    },
+    {
+      "name": "libbluray",
+      "version": "1.5.1_1,1",
+      "origin": "multimedia/libbluray",
+      "filename": "libbluray-1.5.1_1,1.pkg",
+      "sha256": "13d8adb24be9cb839543feef9e31c17c0b3d387d30c79d0a82bb4f0e0d505fdb",
+      "root": false,
+      "dependencies": {
+        "fontconfig": {
+          "origin": "x11-fonts/fontconfig",
+          "version": "2.18.4,1"
+        },
+        "freetype2": {
+          "origin": "print/freetype2",
+          "version": "2.14.3_1"
+        },
+        "libudfread": {
+          "origin": "multimedia/libudfread",
+          "version": "1.2.0_1"
+        },
+        "libxml2": {
+          "origin": "textproc/libxml2",
+          "version": "2.15.4_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libfontconfig.so.1",
+        "libfreetype.so.6",
+        "libthr.so.3",
+        "libudfread.so.3",
+        "libxml2.so.16"
+      ],
+      "shlibs_provided": [
+        "libbluray.so.4"
+      ]
+    },
+    {
+      "name": "libgcrypt",
+      "version": "1.12.4_1",
+      "origin": "security/libgcrypt",
+      "filename": "libgcrypt-1.12.4_1.pkg",
+      "sha256": "84578452d742e10c4458868d8c1256f3f4f1c47396a77892e3ca8d005af0f089",
+      "root": false,
+      "dependencies": {
+        "indexinfo": {
+          "origin": "print/indexinfo",
+          "version": "0.3.1_1"
+        },
+        "libgpg-error": {
+          "origin": "security/libgpg-error",
+          "version": "1.62"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libgpg-error.so.0",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libgcrypt.so.20"
+      ]
+    },
+    {
+      "name": "libigloo",
+      "version": "0.9.5",
+      "origin": "devel/libigloo",
+      "filename": "libigloo-0.9.5.pkg",
+      "sha256": "6afeec9c3cd9be78b889abc87e7e301e9dd9ceecb374088bdbb51ae32c09bbf1",
+      "root": false,
+      "dependencies": {
+        "rhash": {
+          "origin": "security/rhash",
+          "version": "1.4.6_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libm.so.5",
+        "librhash.so.1",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libigloo.so.0"
+      ]
+    },
+    {
+      "name": "libpsl",
+      "version": "0.23.3",
+      "origin": "dns/libpsl",
+      "filename": "libpsl-0.23.3.pkg",
+      "sha256": "1276350b4272e2c096c470dc3f999bfbedb54a6359b3a71d688f69c0e1218784",
+      "root": false,
+      "dependencies": {
+        "libidn2": {
+          "origin": "dns/libidn2",
+          "version": "2.3.8"
+        },
+        "libunistring": {
+          "origin": "devel/libunistring",
+          "version": "1.5"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libidn2.so.0",
+        "libunistring.so.5"
+      ],
+      "shlibs_provided": [
+        "libpsl.so.5"
+      ]
+    },
+    {
+      "name": "llvm19",
+      "version": "19.1.7_6",
+      "origin": "devel/llvm19",
+      "filename": "llvm19-19.1.7_6.pkg",
+      "sha256": "668ff6344a566c8d692968992c6dbe98ae947115d97bed2ac7bced2bb48788c2",
+      "root": false,
+      "dependencies": {
+        "libedit": {
+          "origin": "devel/libedit",
+          "version": "3.1.20260512_1,1"
+        },
+        "lua53": {
+          "origin": "lang/lua53",
+          "version": "5.3.6_2"
+        },
+        "perl5": {
+          "origin": "lang/perl5.42",
+          "version": "5.42.3_1"
+        },
+        "python312": {
+          "origin": "lang/python312",
+          "version": "3.12.16_1"
+        },
+        "zstd": {
+          "origin": "archivers/zstd",
+          "version": "1.6.0"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc++.so.1",
+        "libc++.so.1:32",
+        "libc.so.7",
+        "libc.so.7:32",
+        "libcxxrt.so.1",
+        "libcxxrt.so.1:32",
+        "libdl.so.1",
+        "libdl.so.1:32",
+        "libedit.so.0",
+        "libexecinfo.so.1",
+        "libformw.so.6",
+        "libgcc_s.so.1",
+        "libgcc_s.so.1:32",
+        "libkvm.so.7",
+        "liblua-5.3.so",
+        "liblzma.so.5",
+        "libm.so.5",
+        "libm.so.5:32",
+        "libncursesw.so.9",
+        "libpanelw.so.6",
+        "libpython3.12.so.1.0",
+        "librt.so.1",
+        "librt.so.1:32",
+        "libthr.so.3",
+        "libthr.so.3:32",
+        "libtinfow.so.9",
+        "libz.so.6",
+        "libzstd.so.1"
+      ],
+      "shlibs_provided": [
+        "libLLVM.so.19.1",
+        "libLTO.so.19.1",
+        "libMLIR.so.19.1",
+        "libMLIRExecutionEngineShared.so.19.1",
+        "libRemarks.so.19.1",
+        "libarcher.so",
+        "libclang-cpp.so.19.1",
+        "libclang.so.19.1",
+        "liblldb.so.19.1",
+        "libmlir_arm_runner_utils.so.19.1",
+        "libmlir_arm_sme_abi_stubs.so.19.1",
+        "libmlir_async_runtime.so.19.1",
+        "libmlir_c_runner_utils.so.19.1",
+        "libmlir_float16_utils.so.19.1",
+        "libmlir_runner_utils.so.19.1",
+        "libomp.so"
+      ]
+    },
+    {
+      "name": "php85",
+      "version": "8.5.13_1",
+      "origin": "lang/php85",
+      "filename": "php85-8.5.13_1.pkg",
+      "sha256": "2d11795dd081d912b1bbbe67f22432ac5c67207335d70e97cdc0dff3d4cbb120",
+      "root": true,
+      "dependencies": {
+        "libxml2": {
+          "origin": "textproc/libxml2",
+          "version": "2.15.4_1"
+        },
+        "pcre2": {
+          "origin": "devel/pcre2",
+          "version": "10.49_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libcrypto.so.35",
+        "libelf.so.2",
+        "libm.so.5",
+        "libpcre2-8.so.0",
+        "libssl.so.35",
+        "libthr.so.3",
+        "libutil.so.10",
+        "libxml2.so.16",
+        "libz.so.6"
+      ],
+      "shlibs_provided": [
+        "libphp.so"
+      ]
+    },
+    {
+      "name": "py312-packaging",
+      "version": "26.3",
+      "origin": "devel/py-packaging",
+      "filename": "py312-packaging-26.3.pkg",
+      "sha256": "f22fe445cb3defbce42ddf3dee7055b2b7839f6fa59c1ae5082c4adb1b589171",
+      "root": false,
+      "dependencies": {
+        "python312": {
+          "origin": "lang/python312",
+          "version": "3.12.16_1"
+        }
+      },
+      "abi": "FreeBSD:15:*",
+      "shlibs_required": [],
+      "shlibs_provided": []
+    },
+    {
+      "name": "srt",
+      "version": "1.5.7_1",
+      "origin": "www/srt",
+      "filename": "srt-1.5.7_1.pkg",
+      "sha256": "c717e1e4860cd946c68f9b7a13a41e50a70200a9ae27233c352e492b9a55e90b",
+      "root": false,
+      "dependencies": {
+        "bash": {
+          "origin": "shells/bash",
+          "version": "5.3.20_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc++.so.1",
+        "libc.so.7",
+        "libcrypto.so.35",
+        "libcxxrt.so.1",
+        "libgcc_s.so.1",
+        "libm.so.5",
+        "libssl.so.35",
+        "libthr.so.3"
+      ],
+      "shlibs_provided": [
+        "libsrt.so.1.5"
+      ]
+    },
+    {
+      "name": "webp",
+      "version": "1.6.0",
+      "origin": "graphics/webp",
+      "filename": "webp-1.6.0.pkg",
+      "sha256": "0e5e9538913eedae1059d73645f25a206c0954c4a8ce18ba85af104976d96481",
+      "root": false,
+      "dependencies": {
+        "giflib": {
+          "origin": "graphics/giflib",
+          "version": "6.1.3_1"
+        },
+        "jpeg-turbo": {
+          "origin": "graphics/jpeg-turbo",
+          "version": "3.2.1_1"
+        },
+        "png": {
+          "origin": "graphics/png",
+          "version": "1.6.59_2"
+        },
+        "tiff": {
+          "origin": "graphics/tiff",
+          "version": "4.7.2_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libgif.so.7",
+        "libjpeg.so.8",
+        "libm.so.5",
+        "libpng16.so.16",
+        "libthr.so.3",
+        "libtiff.so.6"
+      ],
+      "shlibs_provided": [
+        "libsharpyuv.so.0",
+        "libwebp.so.7",
+        "libwebpdecoder.so.3",
+        "libwebpdemux.so.2",
+        "libwebpmux.so.3"
+      ]
+    },
+    {
+      "name": "curl",
+      "version": "8.23.0_1",
+      "origin": "ftp/curl",
+      "filename": "curl-8.23.0_1.pkg",
+      "sha256": "765ce7043caf804bb8512cc0f2b5748e7cd2663dae847bec310a36d2aca20c4f",
+      "root": false,
+      "dependencies": {
+        "brotli": {
+          "origin": "archivers/brotli",
+          "version": "1.2.1_2,1"
+        },
+        "libidn2": {
+          "origin": "dns/libidn2",
+          "version": "2.3.8"
+        },
+        "libnghttp2": {
+          "origin": "www/libnghttp2",
+          "version": "1.71.0_1"
+        },
+        "libpsl": {
+          "origin": "dns/libpsl",
+          "version": "0.23.3"
+        },
+        "libssh2": {
+          "origin": "security/libssh2",
+          "version": "1.11.1_2,3"
+        },
+        "zstd": {
+          "origin": "archivers/zstd",
+          "version": "1.6.0"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libbrotlicommon.so.1",
+        "libbrotlidec.so.1",
+        "libc.so.7",
+        "libcrypto.so.35",
+        "libgssapi_krb5.so.122",
+        "libidn2.so.0",
+        "libkrb5.so.122",
+        "libnghttp2.so.14",
+        "libpsl.so.5",
+        "libssh2.so.1",
+        "libssl.so.35",
+        "libthr.so.3",
+        "libz.so.6",
+        "libzstd.so.1"
+      ],
+      "shlibs_provided": [
+        "libcurl.so.4"
+      ]
+    },
+    {
+      "name": "glib",
+      "version": "2.88.3_1,2",
+      "origin": "devel/glib20",
+      "filename": "glib-2.88.3_1,2.pkg",
+      "sha256": "356b2b61d1518a088631ef910fe58e80b08974a22cc9ea11a606e095b7b5af50",
+      "root": false,
+      "dependencies": {
+        "gettext-runtime": {
+          "origin": "devel/gettext-runtime",
+          "version": "1.0_2"
+        },
+        "libffi": {
+          "origin": "devel/libffi",
+          "version": "3.8.2"
+        },
+        "libiconv": {
+          "origin": "converters/libiconv",
+          "version": "1.18_1"
+        },
+        "pcre2": {
+          "origin": "devel/pcre2",
+          "version": "10.49_1"
+        },
+        "py312-packaging": {
+          "origin": "devel/py-packaging",
+          "version": "26.3"
+        },
+        "python312": {
+          "origin": "lang/python312",
+          "version": "3.12.16_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libelf.so.2",
+        "libffi.so.8",
+        "libiconv.so.2",
+        "libintl.so.8",
+        "libm.so.5",
+        "libpcre2-8.so.0",
+        "libthr.so.3",
+        "libutil.so.10",
+        "libz.so.6"
+      ],
+      "shlibs_provided": [
+        "libgio-2.0.so.0",
+        "libgirepository-2.0.so.0",
+        "libglib-2.0.so.0",
+        "libgmodule-2.0.so.0",
+        "libgobject-2.0.so.0",
+        "libgthread-2.0.so.0"
+      ]
+    },
+    {
+      "name": "libgd",
+      "version": "2.3.3_14,1",
+      "origin": "graphics/gd",
+      "filename": "libgd-2.3.3_14,1.pkg",
+      "sha256": "99443ea9a6231062a7fac7b497500839add1360792be288d53410d3af6e6b5d8",
+      "root": false,
+      "dependencies": {
+        "fontconfig": {
+          "origin": "x11-fonts/fontconfig",
+          "version": "2.18.4,1"
+        },
+        "freetype2": {
+          "origin": "print/freetype2",
+          "version": "2.14.3_1"
+        },
+        "jpeg-turbo": {
+          "origin": "graphics/jpeg-turbo",
+          "version": "3.2.1_1"
+        },
+        "png": {
+          "origin": "graphics/png",
+          "version": "1.6.59_2"
+        },
+        "tiff": {
+          "origin": "graphics/tiff",
+          "version": "4.7.2_1"
+        },
+        "webp": {
+          "origin": "graphics/webp",
+          "version": "1.6.0"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libfontconfig.so.1",
+        "libfreetype.so.6",
+        "libjpeg.so.8",
+        "libm.so.5",
+        "libpng16.so.16",
+        "libtiff.so.6",
+        "libwebp.so.7",
+        "libz.so.6"
+      ],
+      "shlibs_provided": [
+        "libgd.so.6"
+      ]
+    },
+    {
+      "name": "libxslt",
+      "version": "1.1.45_1",
+      "origin": "textproc/libxslt",
+      "filename": "libxslt-1.1.45_1.pkg",
+      "sha256": "c51d5c00df3cc555feb061fc1bff88c980a08c80a0c6ede0e8d76a5b2a99e071",
+      "root": false,
+      "dependencies": {
+        "libgcrypt": {
+          "origin": "security/libgcrypt",
+          "version": "1.12.4_1"
+        },
+        "libgpg-error": {
+          "origin": "security/libgpg-error",
+          "version": "1.62"
+        },
+        "libxml2": {
+          "origin": "textproc/libxml2",
+          "version": "2.15.4_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libgcrypt.so.20",
+        "libgpg-error.so.0",
+        "libm.so.5",
+        "libxml2.so.16"
+      ],
+      "shlibs_provided": [
+        "libexslt.so.0",
+        "libxslt.so.1"
+      ]
+    },
+    {
+      "name": "php85-ctype",
+      "version": "8.5.13_1",
+      "origin": "textproc/php85-ctype",
+      "filename": "php85-ctype-8.5.13_1.pkg",
+      "sha256": "63d88ef6cf166a869a9f9ddd430d41d15ef18df8d5cfd72fcdb6a6b7fdb77b98",
+      "root": true,
+      "dependencies": {
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-dom",
+      "version": "8.5.13_1",
+      "origin": "textproc/php85-dom",
+      "filename": "php85-dom-8.5.13_1.pkg",
+      "sha256": "21d53f01c4bab31d9c22c05846e1a394ad4d33c02797cf2dc367801ea9449636",
+      "root": true,
+      "dependencies": {
+        "libxml2": {
+          "origin": "textproc/libxml2",
+          "version": "2.15.4_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libxml2.so.16"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-ffi",
+      "version": "8.5.13_1",
+      "origin": "devel/php85-ffi",
+      "filename": "php85-ffi-8.5.13_1.pkg",
+      "sha256": "04f1c0552ecaede14327ef2281b4619053df96be1ae8ca20150a3fbd8c3f1714",
+      "root": true,
+      "dependencies": {
+        "libffi": {
+          "origin": "devel/libffi",
+          "version": "3.8.2"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libffi.so.8"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-fileinfo",
+      "version": "8.5.13_1",
+      "origin": "sysutils/php85-fileinfo",
+      "filename": "php85-fileinfo-8.5.13_1.pkg",
+      "sha256": "b17ab68f4a7ba1cada1cc16ec62f10d656e60730ecb90b4b6281c0699eac2cff",
+      "root": true,
+      "dependencies": {
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-filter",
+      "version": "8.5.13_1",
+      "origin": "security/php85-filter",
+      "filename": "php85-filter-8.5.13_1.pkg",
+      "sha256": "9ed14611530b0bb815230f6887f257145dec34f2e12233a6d8eb7f976f21140e",
+      "root": true,
+      "dependencies": {
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-gmp",
+      "version": "8.5.13_1",
+      "origin": "math/php85-gmp",
+      "filename": "php85-gmp-8.5.13_1.pkg",
+      "sha256": "bfd84c736d43ee6b69589f97ab5caceb9dab1fbf000958fcdff2d74026b8ab85",
+      "root": true,
+      "dependencies": {
+        "gmp": {
+          "origin": "math/gmp",
+          "version": "6.3.0_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libgmp.so.10"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-iconv",
+      "version": "8.5.13_1",
+      "origin": "converters/php85-iconv",
+      "filename": "php85-iconv-8.5.13_1.pkg",
+      "sha256": "10ab712d353fa44d99c41aac1fd62a76387e91f02f7cd2571e8502d444350d72",
+      "root": true,
+      "dependencies": {
+        "libiconv": {
+          "origin": "converters/libiconv",
+          "version": "1.18_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libiconv.so.2"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-intl",
+      "version": "8.5.13_1",
+      "origin": "devel/php85-intl",
+      "filename": "php85-intl-8.5.13_1.pkg",
+      "sha256": "99f8b5340d0ef8f030510d4d7c5f254e5fdc5b7bc2bab81f2605c7dc8e6f5181",
+      "root": true,
+      "dependencies": {
+        "icu": {
+          "origin": "devel/icu",
+          "version": "76.1_1,1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc++.so.1",
+        "libc.so.7",
+        "libcxxrt.so.1",
+        "libgcc_s.so.1",
+        "libicui18n.so.76",
+        "libicuio.so.76",
+        "libicuuc.so.76",
+        "libm.so.5"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-maxminddb",
+      "version": "1.15.0",
+      "origin": "devel/php-maxminddb",
+      "filename": "php85-maxminddb-1.15.0.pkg",
+      "sha256": "61b1102ccdc2c0fa8c3400f97e9de6b9fc0af4ea75b401429754cfa942f75940",
+      "root": true,
+      "dependencies": {
+        "libmaxminddb": {
+          "origin": "net/libmaxminddb",
+          "version": "1.14.1_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libmaxminddb.so.0"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-mbstring",
+      "version": "8.5.13_1",
+      "origin": "converters/php85-mbstring",
+      "filename": "php85-mbstring-8.5.13_1.pkg",
+      "sha256": "f633f74242c97dede198c31ccd866102ad4f7fcc62f1b594fc76ab49246804a0",
+      "root": true,
+      "dependencies": {
+        "oniguruma": {
+          "origin": "devel/oniguruma",
+          "version": "6.9.10_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libonig.so.5"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-pdo",
+      "version": "8.5.13_1",
+      "origin": "databases/php85-pdo",
+      "filename": "php85-pdo-8.5.13_1.pkg",
+      "sha256": "77116c2e9d37d6d06842c44329ef8c9c13b29a7d900719f73ff6b27769930a67",
+      "root": true,
+      "dependencies": {
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-session",
+      "version": "8.5.13_1",
+      "origin": "www/php85-session",
+      "filename": "php85-session-8.5.13_1.pkg",
+      "sha256": "71c7a96cdec51137f3887fa9b4c33948dc2eda9673d05a2a9ba47674c0b004bc",
+      "root": true,
+      "dependencies": {
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-simplexml",
+      "version": "8.5.13_1",
+      "origin": "textproc/php85-simplexml",
+      "filename": "php85-simplexml-8.5.13_1.pkg",
+      "sha256": "caab5c4ede95fd36c8f6fbd51a5e7ac5dbef97fe97de5758fe998278d2dee9b5",
+      "root": true,
+      "dependencies": {
+        "libxml2": {
+          "origin": "textproc/libxml2",
+          "version": "2.15.4_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libxml2.so.16"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-sockets",
+      "version": "8.5.13_1",
+      "origin": "net/php85-sockets",
+      "filename": "php85-sockets-8.5.13_1.pkg",
+      "sha256": "c5445f6ce06ae9355d21a87fb6c90abb1b6c26fb01c324a431fcd16fda646063",
+      "root": true,
+      "dependencies": {
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-sodium",
+      "version": "8.5.13_1",
+      "origin": "security/php85-sodium",
+      "filename": "php85-sodium-8.5.13_1.pkg",
+      "sha256": "c59e5995aebe564b0d558cbaa9007bc4e3fc7b9acd64f482dc6f448c9be967a8",
+      "root": true,
+      "dependencies": {
+        "libsodium": {
+          "origin": "security/libsodium",
+          "version": "1.0.22"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libsodium.so.26"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-tokenizer",
+      "version": "8.5.13_1",
+      "origin": "devel/php85-tokenizer",
+      "filename": "php85-tokenizer-8.5.13_1.pkg",
+      "sha256": "f83867aa7ebb089ae6a999a09777f6fce6556103729e78982431e4a87d053e7f",
+      "root": true,
+      "dependencies": {
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-xml",
+      "version": "8.5.13_1",
+      "origin": "textproc/php85-xml",
+      "filename": "php85-xml-8.5.13_1.pkg",
+      "sha256": "b9a0c3b2e4431cf2b8c7c2c38e3a91450df6e7bc910e7947f0b47dbc3aa6eb0e",
+      "root": true,
+      "dependencies": {
+        "libxml2": {
+          "origin": "textproc/libxml2",
+          "version": "2.15.4_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libxml2.so.16"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-xmlwriter",
+      "version": "8.5.13_1",
+      "origin": "textproc/php85-xmlwriter",
+      "filename": "php85-xmlwriter-8.5.13_1.pkg",
+      "sha256": "d3de5dd38436a80c8c4b1b50cd93aa5c86f73e8b327cc173876fa61cf63af538",
+      "root": true,
+      "dependencies": {
+        "libxml2": {
+          "origin": "textproc/libxml2",
+          "version": "2.15.4_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libxml2.so.16"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-zip",
+      "version": "8.5.13_1",
+      "origin": "archivers/php85-zip",
+      "filename": "php85-zip-8.5.13_1.pkg",
+      "sha256": "b99cb8766c86567d78f8de3457fab7c3766c6f9dc8a731c3d2d4a463bf9240c2",
+      "root": true,
+      "dependencies": {
+        "libzip": {
+          "origin": "archivers/libzip",
+          "version": "1.12.1_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libzip.so.5"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-zlib",
+      "version": "8.5.13_1",
+      "origin": "archivers/php85-zlib",
+      "filename": "php85-zlib-8.5.13_1.pkg",
+      "sha256": "fa9646c1e25591e740ce7ba31a6705331f5680f178c7023a7d98ca5eb297b5b5",
+      "root": true,
+      "dependencies": {
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libz.so.6"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "postgresql18-server",
+      "version": "18.7",
+      "origin": "databases/postgresql18-server",
+      "filename": "postgresql18-server-18.7.pkg",
+      "sha256": "83790170c9694621d76c9e20b4e23dde265b3ea623d8868c29be1943a13b5522",
+      "root": true,
+      "dependencies": {
+        "gettext-runtime": {
+          "origin": "devel/gettext-runtime",
+          "version": "1.0_2"
+        },
+        "icu": {
+          "origin": "devel/icu",
+          "version": "76.1_1,1"
+        },
+        "liblz4": {
+          "origin": "archivers/liblz4",
+          "version": "1.11.1_1,1"
+        },
+        "libxml2": {
+          "origin": "textproc/libxml2",
+          "version": "2.15.4_1"
+        },
+        "llvm19": {
+          "origin": "devel/llvm19",
+          "version": "19.1.7_6"
+        },
+        "postgresql18-client": {
+          "origin": "databases/postgresql18-client",
+          "version": "18.7"
+        },
+        "zstd": {
+          "origin": "archivers/zstd",
+          "version": "1.6.0"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libLLVM.so.19.1",
+        "libc++.so.1",
+        "libc.so.7",
+        "libcrypto.so.35",
+        "libcxxrt.so.1",
+        "libexecinfo.so.1",
+        "libgcc_s.so.1",
+        "libicui18n.so.76",
+        "libicuuc.so.76",
+        "libintl.so.8",
+        "liblz4.so.1",
+        "libm.so.5",
+        "libpq.so.5",
+        "libssl.so.35",
+        "libthr.so.3",
+        "libxml2.so.16",
+        "libz.so.6",
+        "libzstd.so.1"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "harfbuzz",
+      "version": "15.2.0_1",
+      "origin": "print/harfbuzz",
+      "filename": "harfbuzz-15.2.0_1.pkg",
+      "sha256": "3112b6972bc43a3e8a20db884c5557f41fafe7253a4d198058c93f890c0feae0",
+      "root": false,
+      "dependencies": {
+        "freetype2": {
+          "origin": "print/freetype2",
+          "version": "2.14.3_1"
+        },
+        "gettext-runtime": {
+          "origin": "devel/gettext-runtime",
+          "version": "1.0_2"
+        },
+        "glib": {
+          "origin": "devel/glib20",
+          "version": "2.88.3_1,2"
+        },
+        "graphite2": {
+          "origin": "graphics/graphite2",
+          "version": "1.3.15_2"
+        },
+        "png": {
+          "origin": "graphics/png",
+          "version": "1.6.59_2"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc++.so.1",
+        "libc.so.7",
+        "libfreetype.so.6",
+        "libglib-2.0.so.0",
+        "libgobject-2.0.so.0",
+        "libgraphite2.so.3",
+        "libm.so.5",
+        "libpng16.so.16",
+        "libthr.so.3",
+        "libz.so.6"
+      ],
+      "shlibs_provided": [
+        "libharfbuzz-gobject.so.0",
+        "libharfbuzz-raster.so.0",
+        "libharfbuzz-subset.so.0",
+        "libharfbuzz-vector.so.0",
+        "libharfbuzz.so.0"
+      ]
+    },
+    {
+      "name": "icecast-azuracast",
+      "version": "2.5.0_2,1",
+      "origin": "audio/icecast-azuracast",
+      "filename": "icecast-azuracast-2.5.0_2,1.pkg",
+      "sha256": "48a8d1209986a29e1e4e0e1f98e4ca30c35b7b0f45186413eea8b39f5964738a",
+      "root": true,
+      "dependencies": {
+        "curl": {
+          "origin": "ftp/curl",
+          "version": "8.23.0_1"
+        },
+        "libigloo": {
+          "origin": "devel/libigloo",
+          "version": "0.9.5"
+        },
+        "libogg": {
+          "origin": "audio/libogg",
+          "version": "1.3.6,4"
+        },
+        "libtheora": {
+          "origin": "multimedia/libtheora",
+          "version": "1.2.0_1"
+        },
+        "libvorbis": {
+          "origin": "audio/libvorbis",
+          "version": "1.3.7_3,3"
+        },
+        "libxml2": {
+          "origin": "textproc/libxml2",
+          "version": "2.15.4_1"
+        },
+        "libxslt": {
+          "origin": "textproc/libxslt",
+          "version": "1.1.45_1"
+        },
+        "rhash": {
+          "origin": "security/rhash",
+          "version": "1.4.6_1"
+        },
+        "speex": {
+          "origin": "audio/speex",
+          "version": "1.2.1_2,1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libcrypt.so.5",
+        "libcrypto.so.35",
+        "libcurl.so.4",
+        "libigloo.so.0",
+        "libogg.so.0",
+        "librhash.so.1",
+        "libspeex.so.1",
+        "libssl.so.35",
+        "libtheora.so.1",
+        "libthr.so.3",
+        "libvorbis.so.0",
+        "libxml2.so.16",
+        "libxslt.so.1"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-curl",
+      "version": "8.5.13_1",
+      "origin": "ftp/php85-curl",
+      "filename": "php85-curl-8.5.13_1.pkg",
+      "sha256": "1a39d8cb3d6859c3fef79f56e80360e4b0c70cb8758535dc23c4640f06c71426",
+      "root": true,
+      "dependencies": {
+        "curl": {
+          "origin": "ftp/curl",
+          "version": "8.23.0_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libcurl.so.4"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-gd",
+      "version": "8.5.13_1",
+      "origin": "graphics/php85-gd",
+      "filename": "php85-gd-8.5.13_1.pkg",
+      "sha256": "274eb300df2bf76f4e3d1fe35fba37a3cb7ad1ef261f61fad0604dd941f7730d",
+      "root": true,
+      "dependencies": {
+        "freetype2": {
+          "origin": "print/freetype2",
+          "version": "2.14.3_1"
+        },
+        "jpeg-turbo": {
+          "origin": "graphics/jpeg-turbo",
+          "version": "3.2.1_1"
+        },
+        "libgd": {
+          "origin": "graphics/gd",
+          "version": "2.3.3_14,1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        },
+        "png": {
+          "origin": "graphics/png",
+          "version": "1.6.59_2"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libgd.so.6"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-pdo_pgsql",
+      "version": "8.5.13_1",
+      "origin": "databases/php85-pdo_pgsql",
+      "filename": "php85-pdo_pgsql-8.5.13_1.pkg",
+      "sha256": "268e7b64189981843d8ee33fbecc7de4c0e39c041bd730c877edd4a7ecaf2d14",
+      "root": true,
+      "dependencies": {
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        },
+        "php85-pdo": {
+          "origin": "databases/php85-pdo",
+          "version": "8.5.13_1"
+        },
+        "postgresql18-client": {
+          "origin": "databases/postgresql18-client",
+          "version": "18.7"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libpq.so.5"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-redis",
+      "version": "6.3.0",
+      "origin": "databases/php-redis",
+      "filename": "php85-redis-6.3.0.pkg",
+      "sha256": "390e45f16a14e6050fd3aa21831a4e176f084e75b8838318bf8088def81ff879",
+      "root": true,
+      "dependencies": {
+        "liblz4": {
+          "origin": "archivers/liblz4",
+          "version": "1.11.1_1,1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        },
+        "php85-session": {
+          "origin": "www/php85-session",
+          "version": "8.5.13_1"
+        },
+        "zstd": {
+          "origin": "archivers/zstd",
+          "version": "1.6.0"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "liblz4.so.1",
+        "libzstd.so.1"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "php85-xmlreader",
+      "version": "8.5.13_1",
+      "origin": "textproc/php85-xmlreader",
+      "filename": "php85-xmlreader-8.5.13_1.pkg",
+      "sha256": "8c7652b53a14e9958c75dcd7c1d52f6f43a264208854ff0aedfa9a7655d06c12",
+      "root": true,
+      "dependencies": {
+        "libxml2": {
+          "origin": "textproc/libxml2",
+          "version": "2.15.4_1"
+        },
+        "php85": {
+          "origin": "lang/php85",
+          "version": "8.5.13_1"
+        },
+        "php85-dom": {
+          "origin": "textproc/php85-dom",
+          "version": "8.5.13_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libxml2.so.16"
+      ],
+      "shlibs_provided": []
+    },
+    {
+      "name": "libass",
+      "version": "0.17.5_1",
+      "origin": "multimedia/libass",
+      "filename": "libass-0.17.5_1.pkg",
+      "sha256": "d9e966a71322f62196bb23b43d821777858be9ca21c1ef2c0ec0a4118201fa28",
+      "root": false,
+      "dependencies": {
+        "fontconfig": {
+          "origin": "x11-fonts/fontconfig",
+          "version": "2.18.4,1"
+        },
+        "freetype2": {
+          "origin": "print/freetype2",
+          "version": "2.14.3_1"
+        },
+        "fribidi": {
+          "origin": "converters/fribidi",
+          "version": "1.0.18_1"
+        },
+        "harfbuzz": {
+          "origin": "print/harfbuzz",
+          "version": "15.2.0_1"
+        },
+        "libunibreak": {
+          "origin": "textproc/libunibreak",
+          "version": "7.0,1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libc.so.7",
+        "libfontconfig.so.1",
+        "libfreetype.so.6",
+        "libfribidi.so.0",
+        "libharfbuzz.so.0",
+        "libm.so.5",
+        "libunibreak.so.7"
+      ],
+      "shlibs_provided": [
+        "libass.so.9"
+      ]
+    },
+    {
+      "name": "ffmpeg-nox11",
+      "version": "9.0.2_5,1",
+      "origin": "multimedia/ffmpeg",
+      "filename": "ffmpeg-nox11-9.0.2_5,1.pkg",
+      "sha256": "24edb0d96bf4499e74f904f63878a9c97d358d789aa3fca56e37698393ebe72e",
+      "root": true,
+      "dependencies": {
+        "aom": {
+          "origin": "multimedia/aom",
+          "version": "3.15.3_1"
+        },
+        "dav1d": {
+          "origin": "multimedia/dav1d",
+          "version": "1.5.5_1"
+        },
+        "fontconfig": {
+          "origin": "x11-fonts/fontconfig",
+          "version": "2.18.4,1"
+        },
+        "freetype2": {
+          "origin": "print/freetype2",
+          "version": "2.14.3_1"
+        },
+        "gmp": {
+          "origin": "math/gmp",
+          "version": "6.3.0_1"
+        },
+        "gnutls": {
+          "origin": "security/gnutls",
+          "version": "3.8.14_1"
+        },
+        "harfbuzz": {
+          "origin": "print/harfbuzz",
+          "version": "15.2.0_1"
+        },
+        "lame": {
+          "origin": "audio/lame",
+          "version": "4.0_1"
+        },
+        "lcms2": {
+          "origin": "graphics/lcms2",
+          "version": "2.20_1"
+        },
+        "libass": {
+          "origin": "multimedia/libass",
+          "version": "0.17.5_1"
+        },
+        "libbluray": {
+          "origin": "multimedia/libbluray",
+          "version": "1.5.1_1,1"
+        },
+        "libdvdnav": {
+          "origin": "multimedia/libdvdnav",
+          "version": "7.0.0"
+        },
+        "libdvdread": {
+          "origin": "multimedia/libdvdread",
+          "version": "7.1.1"
+        },
+        "libvorbis": {
+          "origin": "audio/libvorbis",
+          "version": "1.3.7_3,3"
+        },
+        "libvpx": {
+          "origin": "multimedia/libvpx",
+          "version": "1.17.0_1"
+        },
+        "libx264": {
+          "origin": "multimedia/libx264",
+          "version": "0.165.3223_1"
+        },
+        "libxml2": {
+          "origin": "textproc/libxml2",
+          "version": "2.15.4_1"
+        },
+        "opus": {
+          "origin": "audio/opus",
+          "version": "1.6.1_1"
+        },
+        "srt": {
+          "origin": "www/srt",
+          "version": "1.5.7_1"
+        },
+        "svt-av1": {
+          "origin": "multimedia/svt-av1",
+          "version": "4.3.1"
+        },
+        "webp": {
+          "origin": "graphics/webp",
+          "version": "1.6.0"
+        },
+        "x265": {
+          "origin": "multimedia/x265",
+          "version": "4.3_1"
+        }
+      },
+      "abi": "FreeBSD:15:amd64",
+      "shlibs_required": [
+        "libSvtAv1Enc.so.4",
+        "libaom.so.3",
+        "libass.so.9",
+        "libbluray.so.4",
+        "libbz2.so.4",
+        "libc.so.7",
+        "libdav1d.so.7",
+        "libdvdnav.so.4",
+        "libdvdread.so.8",
+        "libfontconfig.so.1",
+        "libfreetype.so.6",
+        "libgcc_s.so.1",
+        "libgmp.so.10",
+        "libgnutls.so.30",
+        "libharfbuzz.so.0",
+        "liblcms2.so.2",
+        "liblzma.so.5",
+        "libm.so.5",
+        "libmp3lame.so.0",
+        "libopus.so.0",
+        "libsrt.so.1.5",
+        "libthr.so.3",
+        "libvorbis.so.0",
+        "libvorbisenc.so.2",
+        "libvpx.so.12",
+        "libwebp.so.7",
+        "libwebpmux.so.3",
+        "libx264.so.165",
+        "libx265.so.217",
+        "libxml2.so.16",
+        "libz.so.6"
+      ],
+      "shlibs_provided": [
+        "libavcodec.so.63",
+        "libavdevice.so.63",
+        "libavfilter.so.12",
+        "libavformat.so.63",
+        "libavutil.so.61",
+        "libswresample.so.7",
+        "libswscale.so.10"
+      ]
+    }
+  ]
+}

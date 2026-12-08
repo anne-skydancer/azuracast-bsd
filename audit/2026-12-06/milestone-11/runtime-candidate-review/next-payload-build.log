@@ -1,0 +1,304 @@
+Sun Dec  6 09:25:05 UTC 2026
+uid=1001(anne) gid=1001(anne) groups=1001(anne)
+FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2)
+Target: x86_64-unknown-freebsd15.1
+Thread model: posix
+InstalledDir: /usr/bin
+cargo 1.98.1 (797e8a9bc 2026-08-05) (built from a source tarball)
+rustc 1.98.1 (48a229cea 2026-09-01) (built from a source tarball)
+SHA256 (/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/source/azuracast-bsd-source-2e531489a26d/freebsd/native-services/daemon-launch.c) = 6bda78f83114ddd764f8928e6aee1d73016c0b05f7160161ea9252923c4f882a
+SHA256 (/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/source/azuracast-bsd-source-2e531489a26d/engine/Cargo.lock) = 6da9da3c2db8c607b8c8bc953e09e73bfc2b7a16a3cb12800835324106c258a3
+HELPER_COMPILE_EXIT=0
+SHA256 (/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/artifacts/daemon-launch) = 3fd542b53b44ac04ebc734d6b7c38139550edaca9ba5ded2400d931ba90824ac
+Only the registered native daemon launch is supported.
+HELPER_INVALID_ARGUMENT_EXIT=64
+/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/artifacts/daemon-launch:
+	libc.so.7 => /lib/libc.so.7 (0x84f9b0a1000)
+	libsys.so.7 => /lib/libsys.so.7 (0x84f9ca87000)
+	[vdso] (0x84f9a57d000)
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 09 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - FreeBSD
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x18E0
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          9360 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         11
+  Size of section headers:           64 (bytes)
+  Number of section headers:         37
+  Section header string table index: 35
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.46
+   Compiling unicode-ident v1.0.24
+   Compiling cfg-if v1.0.4
+   Compiling log v0.4.33
+   Compiling libc v0.2.186
+   Compiling syn v2.0.118
+   Compiling smallvec v1.15.2
+   Compiling lazy_static v1.5.0
+   Compiling bitflags v1.3.2
+   Compiling stable_deref_trait v1.2.1
+   Compiling arrayvec v0.7.8
+   Compiling pin-project-lite v0.2.19
+   Compiling bytemuck v1.25.1
+   Compiling symphonia-core v0.5.5
+   Compiling synstructure v0.13.2
+   Compiling once_cell v1.21.4
+   Compiling zerofrom-derive v0.1.7
+   Compiling yoke-derive v0.8.2
+   Compiling zerovec-derive v0.11.3
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.3
+   Compiling bytes v1.12.1
+   Compiling itoa v1.0.18
+   Compiling zerovec v0.11.6
+   Compiling displaydoc v0.2.6
+   Compiling serde_core v1.0.228
+   Compiling parking_lot_core v0.9.12
+   Compiling futures-core v0.3.32
+   Compiling scopeguard v1.2.0
+   Compiling lock_api v0.4.14
+   Compiling tracing-core v0.1.36
+   Compiling errno v0.3.14
+   Compiling encoding_rs v0.8.35
+   Compiling find-msvc-tools v0.1.9
+   Compiling autocfg v1.5.1
+   Compiling shlex v2.0.1
+   Compiling cc v1.2.67
+   Compiling symphonia-metadata v0.5.5
+   Compiling num-traits v0.2.19
+   Compiling signal-hook-registry v1.4.8
+   Compiling parking_lot v0.12.5
+   Compiling tinystr v0.8.3
+   Compiling http v1.4.2
+   Compiling tracing-attributes v0.1.31
+   Compiling tokio-macros v2.7.0
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.2
+   Compiling serde v1.0.228
+   Compiling litemap v0.8.2
+   Compiling writeable v0.6.3
+   Compiling icu_locale_core v2.2.0
+   Compiling tokio v1.53.3
+   Compiling tracing v0.1.44
+   Compiling http-body v1.1.0
+   Compiling ring v0.17.14
+   Compiling zerotrie v0.2.4
+   Compiling potential_utf v0.1.5
+   Compiling serde_derive v1.0.228
+   Compiling slab v0.4.12
+   Compiling percent-encoding v2.3.2
+   Compiling icu_normalizer_data v2.2.0
+   Compiling utf8_iter v1.0.4
+   Compiling icu_properties_data v2.2.0
+   Compiling futures-task v0.3.32
+   Compiling futures-util v0.3.32
+   Compiling icu_collections v2.2.0
+   Compiling icu_provider v2.2.0
+   Compiling zeroize v1.9.0
+   Compiling tower-service v0.3.3
+   Compiling httparse v1.10.1
+   Compiling rustls-pki-types v1.15.0
+   Compiling symphonia-utils-xiph v0.5.5
+   Compiling getrandom v0.2.17
+   Compiling try-lock v0.2.5
+   Compiling untrusted v0.9.0
+   Compiling want v0.3.1
+   Compiling icu_properties v2.2.0
+   Compiling icu_normalizer v2.2.0
+   Compiling num-integer v0.1.46
+   Compiling form_urlencoded v1.2.3
+   Compiling futures-channel v0.3.32
+   Compiling sync_wrapper v1.0.2
+   Compiling rustls v0.23.46
+   Compiling atomic-waker v1.1.2
+   Compiling tower-layer v0.3.3
+   Compiling zmij v1.0.23
+   Compiling httpdate v1.0.3
+   Compiling hyper v1.10.1
+   Compiling idna_adapter v1.2.2
+   Compiling rustls-webpki v0.103.16
+   Compiling base64 v0.22.1
+   Compiling subtle v2.6.1
+   Compiling rustversion v1.0.23
+   Compiling ipnet v2.12.0
+   Compiling serde_json v1.0.150
+   Compiling strength_reduce v0.2.4
+   Compiling transpose v0.2.3
+   Compiling hyper-util v0.1.20
+   Compiling idna v1.1.0
+   Compiling tower v0.5.3
+   Compiling primal-check v0.3.4
+   Compiling num-complex v0.4.6
+   Compiling http-body-util v0.1.4
+   Compiling hashbrown v0.17.1
+   Compiling memchr v2.8.3
+   Compiling ryu v1.0.23
+   Compiling regex-syntax v0.8.11
+   Compiling equivalent v1.0.2
+   Compiling indexmap v2.14.0
+   Compiling regex-automata v0.4.15
+   Compiling serde_urlencoded v0.7.1
+   Compiling rustfft v6.4.1
+   Compiling tokio-rustls v0.26.4
+   Compiling url v2.5.9
+   Compiling webpki-roots v1.0.10
+   Compiling serde_spanned v0.6.9
+   Compiling toml_datetime v0.6.11
+   Compiling async-trait v0.1.89
+   Compiling ebur128 v0.1.10
+   Compiling dasp_sample v0.11.0
+   Compiling extended v0.1.0
+   Compiling toml_write v0.1.2
+   Compiling winnow v0.7.15
+   Compiling mime v0.3.17
+   Compiling bitflags v2.13.0
+   Compiling tower-http v0.6.11
+   Compiling axum-core v0.4.5
+   Compiling toml_edit v0.22.27
+   Compiling symphonia-format-riff v0.5.5
+   Compiling dasp_frame v0.11.0
+   Compiling hyper-rustls v0.27.9
+   Compiling realfft v3.5.0
+   Compiling matchers v0.2.0
+   Compiling symphonia-format-ogg v0.5.5
+   Compiling symphonia-codec-vorbis v0.5.5
+   Compiling symphonia-format-mkv v0.5.5
+   Compiling symphonia-bundle-flac v0.5.5
+   Compiling symphonia-format-isomp4 v0.5.5
+   Compiling symphonia-bundle-mp3 v0.5.5
+   Compiling serde_path_to_error v0.1.20
+   Compiling tracing-log v0.2.0
+   Compiling symphonia-codec-pcm v0.5.5
+   Compiling symphonia-codec-adpcm v0.5.5
+   Compiling symphonia-codec-aac v0.5.5
+   Compiling sharded-slab v0.1.7
+   Compiling thread_local v1.1.10
+   Compiling matchit v0.7.3
+   Compiling nu-ansi-term v0.50.3
+   Compiling tracing-subscriber v0.3.23
+   Compiling axum v0.7.9
+   Compiling symphonia v0.5.5
+   Compiling rubato v0.15.0
+   Compiling reqwest v0.12.28
+   Compiling toml v0.8.23
+   Compiling hound v3.5.1
+   Compiling azuracast-engine v0.1.0 (/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/source/azuracast-bsd-source-2e531489a26d/engine)
+warning: methods `persist_feedback`, `acknowledge_feedback`, `recover_feedback`, and `deliver_feedback` are never used
+   --> src/callbacks.rs:318:12
+    |
+103 | impl CallbackClient {
+    | ------------------- methods in this implementation
+...
+318 |     pub fn persist_feedback(&self, record: &PendingFeedback) -> Result<(), String> {
+    |            ^^^^^^^^^^^^^^^^
+...
+322 |     pub fn acknowledge_feedback(&self, event: &str) -> Result<(), String> {
+    |            ^^^^^^^^^^^^^^^^^^^^
+...
+327 |     pub async fn recover_feedback(&self) -> Result<(), String> {
+    |                  ^^^^^^^^^^^^^^^^
+...
+335 |     pub async fn deliver_feedback(&self, record: &PendingFeedback) -> Result<(), String> {
+    |                  ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `incoming_frames` is never read
+   --> src/crossfade.rs:191:9
+    |
+187 | pub struct Transition {
+    |            ---------- field in this struct
+...
+191 |     pub incoming_frames: usize,
+    |         ^^^^^^^^^^^^^^^
+    |
+    = note: `Transition` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: fields `next_id`, `last_title`, and `last_artist` are never read
+  --> src/feedback.rs:15:5
+   |
+12 | pub struct FeedbackDedup {
+   |            ------------- fields in this struct
+...
+15 |     next_id: u64,
+   |     ^^^^^^^
+16 |     last_title: Option<String>,
+   |     ^^^^^^^^^^
+17 |     last_artist: Option<String>,
+   |     ^^^^^^^^^^^
+   |
+   = note: `FeedbackDedup` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: methods `maybe_send` and `enqueue` are never used
+   --> src/feedback.rs:35:18
+    |
+ 20 | impl FeedbackDedup {
+    | ------------------ methods in this implementation
+...
+ 35 |     pub async fn maybe_send(&mut self, client: &CallbackClient, track: &PreparedTrack) {
+    |                  ^^^^^^^^^^
+...
+111 |     fn enqueue(&mut self, client: &CallbackClient, payload: FeedbackPayload) -> bool {
+    |        ^^^^^^^
+
+warning: constant `MAX_RECORD_BYTES` is never used
+  --> src/feedback_store.rs:10:7
+   |
+10 | const MAX_RECORD_BYTES: usize = 20 * 1024;
+   |       ^^^^^^^^^^^^^^^^
+
+warning: method `expired` is never used
+  --> src/feedback_store.rs:33:12
+   |
+25 | impl PendingFeedback {
+   | -------------------- method in this implementation
+...
+33 |     pub fn expired(&self) -> bool {
+   |            ^^^^^^^
+
+warning: methods `load`, `persist`, and `remove` are never used
+   --> src/feedback_store.rs:41:12
+    |
+ 40 | impl FeedbackStore {
+    | ------------------ methods in this implementation
+ 41 |     pub fn load(&self) -> Result<Vec<PendingFeedback>, String> {
+    |            ^^^^
+...
+100 |     pub fn persist(&self, record: &PendingFeedback) -> Result<(), String> {
+    |            ^^^^^^^
+...
+133 |     pub fn remove(&self, event: &str) -> Result<(), String> {
+    |            ^^^^^^
+
+warning: method `is_empty` is never used
+  --> src/prepare.rs:68:12
+   |
+51 | impl TrackMetadata {
+   | ------------------ method in this implementation
+...
+68 |     pub fn is_empty(&self) -> bool {
+   |            ^^^^^^^^
+
+warning: `azuracast-engine` (bin "azuracast-engine") generated 8 warnings
+    Finished `release` profile [optimized] target(s) in 1m 11s
+ENGINE_COMPILE_EXIT=0
+azuracast-engine 0.1.0
+SHA256 (/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/artifacts/azuracast-engine) = 430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f
+/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/artifacts/azuracast-engine:
+	libthr.so.3 => /lib/libthr.so.3 (0x19c0d33c000)
+	libgcc_s.so.1 => /lib/libgcc_s.so.1 (0x19c0e1d0000)
+	libc.so.7 => /lib/libc.so.7 (0x19c0ef32000)
+	libm.so.5 => /lib/libm.so.5 (0x19c0ffa8000)
+	libsys.so.7 => /lib/libsys.so.7 (0x19c10255000)
+	[vdso] (0x19c0b31d000)
+Sun Dec  6 09:26:17 UTC 2026

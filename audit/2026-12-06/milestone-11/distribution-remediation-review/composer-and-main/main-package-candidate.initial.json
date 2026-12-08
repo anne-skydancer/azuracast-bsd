@@ -1,0 +1,13 @@
+{
+  "package": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-payload.zkkrq4qc/main-package-final/azuracast-bsd-0.0.0.g2e531489a26d.pkg",
+  "sha256": "5703646fcd3c0489f0cb63b3f8fbea6b4362f445b844691183dbf6ad70c15783",
+  "bytes": 25529161,
+  "members": 13814,
+  "frontend_manifest": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/web/static/vite_dist/.vite/manifest.json",
+  "frontend_manifest_sha256": "ea75dc178edf1e53bd0e858dc24a18dfe8f8a6a49667437b4763cd417d03357a",
+  "frontend_manifest_references_verified": 251,
+  "composer_packages": 134,
+  "scripts": {},
+  "installation_authorized": false,
+  "qualification": "uninstalled prototype; runtime remediation, frontend advisory disposition and installed integration pending"
+}

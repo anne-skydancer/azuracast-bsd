@@ -1,0 +1,35 @@
+{
+  "scope": "Relocated staged application under existing unprivileged PHP; fresh private state and intentionally missing configuration. No installed root branch or services are exercised.",
+  "checks": [
+    {
+      "arguments": [
+        "version",
+        "--json"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "{\"utility\":\"azuractl\",\"lifecycle\":\"native\",\"interface_version\":1}\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "status",
+        "--json"
+      ],
+      "exit": 3,
+      "expected": 3,
+      "stdout": "{\"admission_open\":true,\"components\":[]}\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "start"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stdout": "",
+      "stderr": "azuractl: The selected application configuration is missing or invalid; complete local configuration before startup.\n"
+    }
+  ],
+  "wrapper_root_guard": "id checks precede PHP/autoload/config; static review only"
+}

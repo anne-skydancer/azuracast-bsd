@@ -1,0 +1,9 @@
+{
+  "package_sha256": "68895954a35a0acaefe0f182956c82e58e5f1cbb59c24ec3296e56889476e365",
+  "all_payload_members_match": true,
+  "members": 13892,
+  "uid": 0,
+  "gid": 0,
+  "safe_payload_prefix": "/usr/local/",
+  "activation_scripts": false
+}

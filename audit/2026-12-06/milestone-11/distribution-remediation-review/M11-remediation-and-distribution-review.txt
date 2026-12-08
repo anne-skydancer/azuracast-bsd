@@ -1,0 +1,96 @@
+M11 REMEDIATION AND DISTRIBUTION REVIEW — 6 December 2026
+
+Decision state
+Runtime construction remains accepted. Installation remains gated. No new administrator-controlled build has been requested, started or registered. Existing runtime snapshot .real_1796540194, m11deps, accepted qualification evidence and the qualification jail have been preserved.
+
+1. Python and setuptools findings and proposed remediation
+
+Setuptools is not required by the current 35-root / 112-package runtime closure. Its reverse runtime dependents in the full 221-package build repository are gobject-introspection, gobject-introspection-bootstrap and setuptools-scm, all outside the shipped closure. Keep setuptools excluded from the runtime batch, while treating its build-tool CVE as a real construction concern.
+
+The pinned setuptools 63.1.0_4 does not contain the CVE-2025-47273 containment fix. Upstream fixes this in 78.1.1. A broad major upgrade would require build-backend compatibility testing across the pinned ports ecosystem. The prepared narrow proposal adapts the upstream path-containment fix to 63.1.0 and uses a new local _5 revision. It uses absolute-path commonpath containment, including a sibling-prefix escape test. Eight focused baseline/patched source cases pass without network or out-of-stage writes.
+
+Python cannot be removed through the existing pinned GLib port's ordinary DOCS/TEST switches: FFmpeg -> HarfBuzz -> GLib requires Python and py-packaging for shipped GLib tools. This is a package-contract dependency, rather than a new Python application daemon. Removing only LLVM or setuptools does not remove Python.
+
+The Python 3.12.16_1 source lacks the POP3/IMAP command-injection guards. The proposal keeps the 3.12 branch and backports the upstream production guards, using a local _2 revision. The IMAP guard rejects NUL/CR/LF; POP3 rejects C0/DEL. The latter is a deliberate behavior change that can affect control-character-containing credentials. Upstream withheld some stable backports because of compatibility concerns; a blind 3.12 update is not an adequate fix claim.162 socket-free source-level baseline/patched mail cases pass.
+
+These are proposed source fixes with regression evidence, not rebuilt package qualification. The existing version-range scanner STILL FLAGS the proposed _2/_5 identities. No advisory was suppressed and no database was modified. Before requesting a new administrator build, review the backports, compatibility implications and explicit patched-source security disposition; alternatively select independently supported fixed upstream versions with a broader compatibility plan. The later build must verify actual packaged module bytes and re-run tests.
+
+Concrete proposal:
+ /home/anne/.cache/azuracast-qualification/application/milestone11/security-remediation.wjcnakxz/m11-runtime-remediation-proposal-v1.tar.gz
+ SHA-256 bed5dd6871da1df8d4bbab21b9c7c7a7f4199183783a467acabc880bcedadc3b
+ 57,521 bytes; safe relative archive members; unregistered.
+All 11 existing custom Icecast/Centrifugo files match the original frozen overlay byte-for-byte.
+
+2. LLVM19 and the eight 32-bit libraries
+
+Only postgresql18-server directly introduces LLVM19 in the accepted runtime graph. Its LLVM option enables optional SQL-expression/tuple JIT acceleration. The eight missing sonames come from three actual ELF32 i386 sanitizer libraries inside LLVM19's COMPILER_RT payload. They are not an application requirement for 32-bit radio services.
+
+Recommended new-set configuration:
+ databases_postgresql18-server_SET_FORCE= DOCS LZ4 NLS SSL XML ZSTD
+ databases_postgresql18-server_UNSET_FORCE= DEBUG DTRACE GSSAPI LDAP LLVM OPTIMIZED_CFLAGS PAM TZDATA
+
+Native metadata queries show --without-llvm, no libLLVM-19.so dependency, and preservation of the other PostgreSQL settings. All 35 root queries have empty IGNORE/BROKEN results. Applying that single verified edge removal to accepted manifests projects a runtime closure of 108 rather than 112, removing llvm19, libedit, lua53 and perl5; no projected :32 soname requirement remains. This is a pre-build projection; the new package closure must be recomputed after construction.
+
+This removes an optional optimization. PostgreSQL retains the interpreted SQL execution path and no explicit application dependence on PostgreSQL JIT/llvmjit was found. It is not a claim of identical throughput: database/application workload and performance qualification with JIT absent remains necessary.
+
+Alternative if retaining SQL JIT is important:
+ devel_llvm19_UNSET_FORCE+= COMPILER_RT
+An isolated query excludes compiler-rt while retaining LLVM/JIT. A fresh package must demonstrate the sanitizer payloads and :32 requirements are gone. This alternative retains the larger LLVM dependency graph. Neither option has been built or applied to an installed jail.
+
+3. Composer distribution construction
+
+Completed two independent, fresh production vendor constructions from the exact frozen source and lock. No private qualification vendor tree was copied.
+ - 134 exact production package identities/source references; development packages excluded.
+ - 12,241 vendor members with identical hashes across both constructions.
+ -Lockfile unchanged, SHA-256 5b0dbd8575859872a9a9133741e4c7b6031bacb89caf2e02819d8171f8dcbc4b.
+ -Plugins and Composer scripts disabled; no platform-ignore or security-bypass flag used.
+ -Both platform-requirement checks pass under the existing private PHP 8.5.13 build tool; this does not qualify the uninstalled candidate PHP. The build tool includes maxminddb 1.14.0, while the candidate package selects 1.15.0.
+ -azuractl version succeeds from both fresh trees.
+ -Live production Composer audit: exit0, no advisories, abandoned packages or filter matches.
+ -Strict composer validation returns 1 solely for the existing deliberate exact getid3 beta version warning; the JSON and lock are not silently changed.
+
+The older cached archives did not match the current lock's download URLs, so the successful constructions use 134 freshly fetched exact 40-character GitHub commit references. Each archive passed ZIP/path validation and has a frozen SHA-256 receipt. The lock supplies no dist.shasum values; these are HTTPS/reference-based acquisitions followed by locally frozen byte hashes, not a claim of upstream-signed archive checksums.
+
+Standalone vendor artifact:
+ /home/anne/.cache/azuracast-qualification/application/milestone11/distribution-payload.zkkrq4qc/distribution-artifacts/azuracast-production-vendor-2e531489a26d.tar.gz
+ SHA-256 6bab2d1eccd358cb702bc2a2793cf9f19c8f009d08b5b02e7a8b4d338d9acf92
+ 16,165,705 bytes, 12,241 members. Ownership, safe paths and every member hash independently verified after collection.
+
+4. Frontend preparation and new gates
+
+All 545 unique tarballs needed for 579 FreeBSD/x64-compatible lock entries were downloaded and integrity-verified. 102 explicitly incompatible platform entries were excluded. The frozen source, package.json and package-lock remain unchanged.
+
+Source/lock drift: package-lock's root still includes codemirror-lang-liquidsoap, removed from package.json. The stale subtree is not automatically equated to shipped browser dependencies.
+Build-input omission: the original source-only archive omitted biome.json, .editorconfig and .gitignore. These were acquired byte-for-byte from the same exact source checkpoint as separately hashed supplements; the original archive was preserved.
+Supplement SHA-256 23f9ccc27b5cb233d87f69d385ddfd6fd2b0c6653c87c293d8d2b4a4a73e306c; two supplement generations match.
+
+The native Node 24.14.0 source pin is preserved. Its private build is separate from system installation; no Node server or new lifecycle owner is introduced. This pin predates known security fixes. It must not be described as security-qualified merely because it can construct assets. A separately reviewed maintained tool pin and repeat construction are required before release.
+
+Exact-version registry advisory analysis identifies 20 affected selected lock instances: 17 reachable from current package.json and 3 confined to the stale Liquidsoap subtree. 11 are in the production-root graph, which is not proof of browser inclusion. Browser-versus-build-tool exposure must be tied to the emitted module ledger; advisory disposition remains open. See the frontend receipts for exact advisories and ranges.
+
+Final native build/asset status is recorded separately in FRONTEND-AND-MAIN-PACKAGE-STATUS.txt.
+
+5. Main AzuraCast-BSD package preparation
+
+Staged 13,562 members under:
+ /home/anne/.cache/azuracast-qualification/application/milestone11/distribution-payload.zkkrq4qc/main-package-root
+Immutable application source and new production vendor are under /usr/local/share/azuracast. Runtime configuration/data are selected externally. No secrets, private build home/cache, node_modules or qualification vendor tree are included.
+
+Added staged package entry points only; no live source/installed files changed:
+ - /usr/local/bin/azuractl selects explicit external bootstrap defaults and rejects root or real/effective UID/GID mismatches before PHP/autoload/configuration.
+ - rc.d retains the existing native owner and fixed action allowlist; it passes quoted trusted environment/data bootstrap paths only after dropping to the unprivileged service identity. Enable defaults to NO.
+ - No account creation, database initialization, service activation, scheduler installation, log rotation or root broker runs during package construction.
+
+Shell syntax checks pass. From the relocated staged tree under an unprivileged private PHP tool, version exits 0, empty status exits 3, and start with deliberately missing private configuration exits 1 before infrastructure probes. No service is started; installed root/boot behavior is not claimed.
+
+The guarded assembler refuses to make an incomplete package without a complete Vite manifest and verifies all referenced files/imports/CSS/assets. Its metadata draft pins the accepted runtime roots plus engine/helper candidates only as a review prototype. These pins must be regenerated against a reviewed remediation snapshot before installation. Source bootstrap core, concrete installed infrastructure bindings, scheduling/rotation and installed services remain separate M11 gates.
+
+Preservation and next decision
+
+The installed build-jail package list is unchanged. Existing runtime/m11deps packages and qualification-jail files were not modified. No administrator build was requested. Proposed set name m11runtime2 is only a label; no set, overlay registration or repository was created.
+
+Before a new administrator-controlled build request:
+ - Review local patch provenance, POP3 compatibility tightening and explicit scanner disposition.
+ - Select noLLVM or the JIT-retained COMPILER_RT alternative; record the intended workload/performance qualification.
+ - Pin the approved new overlay/configuration and fresh administrator-owned input/overlay/set/repository paths.
+ - Keep frontend/tool advisory and source/lock reconciliation gates explicit; do not activate any candidate package.

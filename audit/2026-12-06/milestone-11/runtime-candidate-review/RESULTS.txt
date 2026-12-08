@@ -1,0 +1,79 @@
+M11 RUNTIME CANDIDATE REVIEW — 6 December 2026
+
+RESULT
+Construction verified; installation readiness is blocked by audit findings and target base-library gaps. M11 remains in progress.
+
+REPOSITORY
+Published repository: /usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime
+Inspected snapshot: .real_1796540194
+Published build name: 2026-12-06_02h53m22s
+221 catalog entries and 221 archive manifests. All 221 archives passed pkg checksum against their catalog sums. SHA-256 identities were separately recorded. Catalog and archive origin, ABI, options, dependencies, shared-library records and annotations match.
+All 35 requested runtime roots resolve to the prepared package identities. Their options exactly match the frozen runtime-inputs.json metadata. No option deviations were found.
+All declared package dependencies throughout the repository resolve to exact name, origin and version matches.
+
+BUILD LOGS AND COUNTS
+Initial: 160 built of 221 queued; zero failed, skipped or ignored. Its stored status remains parallel_build. The SSH SIGHUP interruption is administrator-reported.
+Resumed: 61 queued, 61 built, zero failed, skipped, ignored or fetched; status done. Runtime: 14,592 seconds = 04:03:12. Published snapshot identifies this resumed build.
+Logs:
+ /usr/local/poudriere/data/logs/bulk/freebsd151-amd64-default-m11runtime/2026-12-06_01h28m06s
+ /usr/local/poudriere/data/logs/bulk/freebsd151-amd64-default-m11runtime/2026-12-06_02h53m22s
+Both directories were collected. No failed-build logs were discarded.
+
+EFFECTIVE OPTIONS AND PACKAGE IDENTITIES
+Full options for all 35 roots are in runtime-root-options.json; all 221 identities are in package-identities.tsv.
+PHP: php85-8.5.13_1, CLI/CGI/FPM/EMBED enabled; JIT, DEBUG, ZTS, PHPDBG disabled.
+PostgreSQL: client/server 18.7. Server includes LLVM, DOCS, LZ4, NLS, SSL, XML and ZSTD.
+Valkey: 9.2.1, TLS on, JEMALLOC off.
+nginx: 1.30.8_5,3; configured forced on/off options match, including DSO/FILE_AIO/IPV6/THREADS/WWW on and NJS/OTEL off.
+FFmpeg: ffmpeg-nox11-9.0.2_5,1, flavor nox11, LAME/OPUS/VORBIS on, FDK_AAC and NONFREE off.
+Icecast: icecast-azuracast-2.5.0_2,1.
+SFTPGo: sftpgo-2.7.6_3.
+Centrifugo: 6.10.4; log executes and reports Centrifugo v6.10.4 (Go version go1.27.4). This establishes the version stamp, not full feature qualification.
+ABIs: 146 FreeBSD:15:amd64; 75 FreeBSD:15:* (architecture-independent packages).
+Administrator script, overlay and effective set configuration hashes still match the original pins. The published snapshot remained unchanged at the final check.
+
+AUDIT OUTCOMES
+Every repository package was audited by exact name-version against build-bsd's existing /var/db/pkg/vuln.xml. Two packages returned exit 1, all others exit 0:
+ - py312-setuptools-63.1.0_4: CVE-2025-47273 (path traversal).
+ - python312-3.12.16_1: CVE-2025-15366 and CVE-2025-15367 (imaplib/poplib newline command injection).
+Audit database filesystem timestamp: 5 December 2026. SHA-256:
+9b35efb1ae00cd4b7ab3ba8f4bdd4b252e27b6ca541bab8d0f1525c0c1560f89
+That exact database was preserved. It was not refreshed or overwritten; this is a dated snapshot audit, not a claim about a newly fetched database.
+Poudriere logs show PACKAGE_BUILDING=yes. The pinned Mk/bsd.port.mk only runs check-vulnerable when PACKAGE_BUILDING is absent (and other conditions hold). Therefore successful construction is not evidence of a clean vulnerability audit, despite no explicit audit bypass in the handoff script.
+The reported vulnerabilities require an explicit reviewed disposition/remediation before installation. No finding was suppressed.
+
+RUNTIME DEPENDENCY CLOSURE
+The 35 roots expand to 112 packages. The other 109 repository packages are outside that requested runtime closure and are excluded from runtime-packages.list.
+The exact dependency-first list and SHA-256 values are in runtime-closure.json and runtime-packages.sha256. These files are inventory/preparation, not installation authorization.
+Python is inside the runtime closure through at least:
+ postgresql18-server -> llvm19 -> python312
+ ffmpeg-nox11 -> harfbuzz -> glib -> python312
+ ffmpeg-nox11 -> harfbuzz -> glib -> py312-packaging -> python312
+Setuptools is outside the runtime closure, but remains an audited build/repository finding.
+Shared-library requirements resolve against recursive package dependencies plus the Poudriere jail base, including lib32. In azuracast-test's base filesystem, LLVM19 declares eight missing 32-bit sonames:
+ libc++.so.1:32, libc.so.7:32, libcxxrt.so.1:32, libdl.so.1:32,
+ libgcc_s.so.1:32, libm.so.5:32, librt.so.1:32, libthr.so.3:32.
+The target usr/lib32 directory exists, but these files are absent. Resolve the target base32 provision or a separately reviewed candidate profile change; do not silently disable PostgreSQL LLVM or replace the accepted baseline.
+These are manifest/filesystem checks. Installed loader behavior, service startup and application functionality remain unqualified.
+
+NEXT PAYLOAD PREPARATION COMPLETED
+Verified the source archive SHA-256 and all 1,819 member hashes/modes against its ledger:
+ /home/anne/.cache/azuracast-qualification/application/milestone11/azuracast-bsd-source-2e531489a26d.tar.gz
+ SHA-256 77c8ea995a58c909453a71ec7abf066dc48b46b9e21b6237260f738c68fe9432
+ Source checkpoint 2e531489a26d04d0ecad334f8b2b9f1d07d918e7.
+Current repository HEAD is 3451e27c55455a032a6c866387c4ea833229291b. No changes were observed between that source checkpoint and HEAD in the inspected application/engine/build-input paths.
+The existing unrelated tests/Broadcast/.gitignore modification was preserved.
+
+Created a fresh unprivileged source staging area:
+ /home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN
+Native helper built with Clang 19.1.7, stack protection, PIE, RELRO/NOW and warnings as errors. Invalid invocation rejects with EX_USAGE=64. ELF64/PIE and linked base libraries were recorded.
+Engine built using cargo/rustc 1.98.1 with --release --frozen --offline -j 2 and a fresh target directory. Build succeeded; binary reports azuracast-engine 0.1.0. Linked libraries resolve in build-bsd.
+Created two independent package candidates outside the runtime repository:
+ azuracast-native-helper-0.1.0.g2e531489a26d.pkg
+ azuracast-engine-0.1.0.g2e531489a26d.pkg
+Version suffix is a local candidate convention tied to the source checkpoint. The selected archives are under distribution-next.aqfnicjN/packages-final; earlier packaging intermediates are preserved. Packages contain only their binary, explicitly verified UID/GID 0 and root:wheel mode 0555, with no installation/activation scripts. Engine explicitly depends on ffmpeg-nox11 9.0.2_5,1. Package hashes, binary hashes and source annotations are in payload-candidates.json. These were not installed, signed, added to the runtime repository or promoted as qualified release artifacts. A second identical build was not performed, so bit-for-bit reproducibility is not claimed.
+
+REMAINING NEXT MILESTONE
+See NEXT-DISTRIBUTION-MILESTONE.txt. Locked production Composer vendor and frontend assets have not been built. Source lock inventory: 134 production Composer packages plus 60 development packages; 681 npm dependency entries with integrity records; 199 Cargo lock entries including the engine root, with registry checksums present. Node source pin is 24.14.0.
+No PHP, Composer, node or npm command is on build-bsd's normal PATH. Private qualification PHP binaries exist; they and the private qualification vendor tree were not repackaged as production payloads.
+No system/candidate package was installed, no service was activated, and existing m11deps was unchanged by this work.

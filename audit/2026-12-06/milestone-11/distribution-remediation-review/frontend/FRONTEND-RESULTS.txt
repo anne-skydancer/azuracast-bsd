@@ -1,0 +1,68 @@
+M11 FRONTEND DISTRIBUTION PREPARATION — 6 December 2026
+
+CONSTRUCTION COMPLETED
+Fresh private workspace:
+ /home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE
+No system/candidate package installation, qualification-jail modification, service activation, existing repository modification or accepted-evidence overwrite was performed.
+
+Verified source archive SHA-256:
+ 77c8ea995a58c909453a71ec7abf066dc48b46b9e21b6237260f738c68fe9432
+Checkpoint:
+ 2e531489a26d04d0ecad334f8b2b9f1d07d918e7
+The application package-lock.json remained unchanged:
+ aaab21933b46b0af21c0df70ba93a57242d172bb8da3cb6fe68eb24d376f3ea9
+
+NATIVE BUILD TOOL
+Built exact pinned Node.js24.14.0 from the official HTTPS source archive using base Clang19.1.7 and installed Python3.12. Native executable reports freebsd/x64 and Node24.14.0; bundled npm11.9.0.
+Node source SHA-256:
+ 9fe025ef4028aba95d16e7810518bf4a5e8abfb0bdc07d8a3fdbb0afd538d77f
+This matches the official release SHASUMS256.txt, whose SHA-256 is e340782342ed6265ce9e14e9caa81e2260a9b4415bbd2c8ad20cea0e59617d65. A detached release signature was not verified.
+Native binary SHA-256:
+ 4afa7f69cb5861c5236dda161322c362338dcc71f4d16231b8639bb0402de8a5
+The initial4-job build was intentionally terminated and its log/result preserved, then resumed at8jobs using the same source/configuration/completed objects. The resumed build succeeded. It was never installed into a system prefix.
+Node24.14.0 is a historical build pin with known security issues: the immediate24.14.1 security successor fixes at least8 applicable CVEs. Later24.x notices also require review. node-tool-security.json records the exact minimum set and official sources. This tool is not shipped with the application and is not security-qualified. No Node HTTP service or listener was started. Propose a separate reviewed source/tool pin update before release, with asset rebuild/comparison; no silent pin substitution occurred.
+Upstream FreeBSD/x64 support for this Node release is experimental; actual construction evidence does not establish full Node toolchain qualification.
+
+LOCKED DEPENDENCY INPUTS
+Collected545 unique registry tarballs representing579 explicitly FreeBSD/x64-compatible lock entries (80,794,440 bytes), excluding102 explicitly incompatible platform entries. All545 SRI checks passed and every archive's package version matched the lock. The initial input receipt preserved a metadata-reader error for20 legacy named-root @types archives; the final receipt corrects their top-level package.json handling without replacing/re-fetching or changing verified input bytes.
+npm ci --offline --ignore-scripts --include=dev succeeded and installed546 private dependency entries. Initially no dependency lifecycle scripts ran. Reviewed Parcel watcher install hook is a no-op unless explicitly requesting source compilation; its verified native FreeBSD binding loaded successfully without running it. The reviewed vue-demi postinstall only selected its shipped Vue3 bridge and was run in this private dependency tree. No generic install hook batch was enabled.
+The first npm startup used the same empty path for user/global config, which npm rejects. Its failure log was retained; distinct empty paths corrected the tooling setup. Source and lock did not change.
+The frozen lock root still lists codemirror-lang-liquidsoap:^0.4 while current package.json does not. npm ci did not install the affected obsolete subtree versions identified by the advisory classifier. No lock cleanup or update was performed.
+
+SOURCE BUILD INPUT SUPPLEMENT
+The source-only archive omitted biome.json, .editorconfig and .gitignore. These were fetched byte-for-byte from the same exact committed checkpoint, separately hashed, and added as build-only supplements to private staging. An empty new Git context supports Biome's VCS-ignore resolution; no history was copied and no Git metadata is in the delivered asset payload.
+Deterministic three-member supplement:
+ frontend-build-config-2e531489a26d.tar.gz
+ SHA-256 23f9ccc27b5cb233d87f69d385ddfd6fd2b0c6653c87c293d8d2b4a4a73e306c
+Two generations were byte-identical. Original archive/working repository/qualification sources remain unchanged.
+
+ASSET RESULT
+Vite8.1.3 production asset build completed in1.83s, using the original committed Vite configuration and a read-only generateBundle plugin that records emitted module provenance outside the public output.
+Selected directory:
+ /home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/web/static/vite_dist
+Selected asset archive:
+ /home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/azuracast-frontend-2e531489a26d.tar.gz
+ SHA-256 b8309495f4999c4975303ff2e47a3c7e034070fb8965ad6ecdc15bcb19f8c7cf
+ 4,645,814 bytes;252 members;244 manifest entries;19 actual configured entrypoints.
+All275 manifest file references (251 distinct files), static/dynamic imports, CSS/assets and entrypoint keys verified. No private stage path appears in public JS/CSS/JSON. The252-member ledger is in frontend-artifact.json. Output uses the backend's established /web/static/vite_dist/.vite/manifest.json and /static/vite_dist URI contract.
+Source configuration names image inputs without extensions, so generic_song.jpg/webp collide. The actual configured input selects JPG, and backend AlbumArtCustomAsset explicitly requests img/generic_song.jpg; that entry and referenced file are present. The unused WEBP is not an expected configured entrypoint. No source configuration change was made.
+Biome's CLI does not ship a FreeBSD executable in the pinned package. The source Vite plugin logs this and its existing failOnError=false default permits construction. Thus lint qualification is pending, not passed. A browser-compatibility warning also externalized the fs import in pofile; runtime translation handling still requires normal installed/browser qualification.
+
+ADVISORY EXPOSURE
+Captured registry bulk-advisory request/response at2026-12-06T09:39:38Z, with SHA-256 receipts and exact pinned versions. Raw response flags17 package names. Strict numeric comparator filtering gives20 affected package/version instances in the selected lock,17 in the actual installed private build tree, and3 only in the obsolete uninstalled Liquidsoap subtree.
+Only one affected package/version has positive-length modules in emitted browser chunks:
+ axios1.18.1 —50 emitted modules;12 exact matching advisories.
+The16 other affected installed build package/version instances have no positive-length emitted browser module in this build. Their tooling/security disposition still needs review; absence from the public bundle is not an audit suppression.
+Axios browser fetch/XHR/core/toFormData code is emitted. Its Node HTTP adapter, fromDataURI and Node proxy paths are absent. Some matching advisories are specific to those absent Node paths; browser-capable fetch/core/form-data advisories remain relevant for application context review. This evidence does not establish exploitability or justify waiving all Axios findings.
+Proposed reviewed target: Axios1.20.0. All12 observed matching ranges end below1.20.0, current source requirement^1 permits it, and exact registry metadata/integrity was obtained. No lock/package update was performed; the proposal is not an artifact qualification. Recompute and audit its full dependency graph when preparing the separate reviewed lock. Existing non-browser/build dependency findings and Node/lint gates remain.
+See frontend-advisory-bundle-classification.json and axios-remediation-proposal.json.
+
+NOTICE MATERIALS
+Collected exact published top-level license/notice texts and package metadata for all74 package versions with positive-length emitted browser modules. None lacked such notice text.
+ /home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/frontend-licenses-2e531489a26d.tar.gz
+ SHA-256 b6b90c132a61222fc68e23e8f14399e3e9ba0c1c04a9a47c7da82bebfe1a8be9
+ 28,922 bytes;76 members, rooted at frontend-licenses/.
+Includes THIRD-PARTY-NOTICES.txt, complete collected texts and inventory. This is attribution evidence collection, not a legal compliance determination.
+
+DELIVERY STATUS
+Assets, source supplement, notice archive and full machine-readable receipts are ready for the separately staged main application package prototype. Construction success does not remove installation/security/lint/installed functional gates. No administrator-controlled runtime rebuild was requested.

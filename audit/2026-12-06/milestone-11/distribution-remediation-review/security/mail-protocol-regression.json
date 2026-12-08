@@ -1,0 +1,944 @@
+{
+  "cases": 162,
+  "checks": [
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 0,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 0,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 1,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 1,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 2,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 2,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 3,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 3,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 4,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 4,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 5,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 5,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 6,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 6,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 7,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 7,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 8,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 8,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 9,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 9,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 10,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 10,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 11,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 11,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 12,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 12,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 13,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 13,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 14,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 14,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 15,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 15,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 16,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 16,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 17,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 17,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 18,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 18,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 19,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 19,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 20,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 20,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 21,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 21,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 22,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 22,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 23,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 23,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 24,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 24,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 25,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 25,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 26,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 26,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 27,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 27,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 28,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 28,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 29,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 29,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 30,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 30,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 31,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 31,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 127,
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "base",
+      "control": 127,
+      "rejected": false
+    },
+    {
+      "module": "imaplib",
+      "source": "base",
+      "argument_hex": "6e6f726d616c",
+      "rejected": false
+    },
+    {
+      "module": "imaplib",
+      "source": "base",
+      "argument_hex": "612062",
+      "rejected": false
+    },
+    {
+      "module": "imaplib",
+      "source": "base",
+      "argument_hex": "610962",
+      "rejected": false
+    },
+    {
+      "module": "imaplib",
+      "source": "base",
+      "argument_hex": "611f62",
+      "rejected": false
+    },
+    {
+      "module": "imaplib",
+      "source": "base",
+      "argument_hex": "617f62",
+      "rejected": false
+    },
+    {
+      "module": "imaplib",
+      "source": "base",
+      "argument_hex": "610062",
+      "rejected": false
+    },
+    {
+      "module": "imaplib",
+      "source": "base",
+      "argument_hex": "610d62",
+      "rejected": false
+    },
+    {
+      "module": "imaplib",
+      "source": "base",
+      "argument_hex": "610a62",
+      "rejected": false
+    },
+    {
+      "module": "imaplib",
+      "source": "base",
+      "argument_hex": "6e6f726d616c",
+      "rejected": false
+    },
+    {
+      "module": "imaplib",
+      "source": "base",
+      "argument_hex": "610062",
+      "rejected": false
+    },
+    {
+      "module": "imaplib",
+      "source": "base",
+      "argument_hex": "610d62",
+      "rejected": false
+    },
+    {
+      "module": "imaplib",
+      "source": "base",
+      "argument_hex": "610a62",
+      "rejected": false
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 0,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 0,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 1,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 1,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 2,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 2,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 3,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 3,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 4,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 4,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 5,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 5,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 6,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 6,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 7,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 7,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 8,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 8,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 9,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 9,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 10,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 10,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 11,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 11,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 12,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 12,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 13,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 13,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 14,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 14,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 15,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 15,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 16,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 16,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 17,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 17,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 18,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 18,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 19,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 19,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 20,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 20,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 21,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 21,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 22,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 22,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 23,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 23,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 24,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 24,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 25,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 25,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 26,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 26,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 27,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 27,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 28,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 28,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 29,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 29,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 30,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 30,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 31,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 31,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 127,
+      "rejected": true
+    },
+    {
+      "module": "poplib",
+      "source": "patched",
+      "control": 127,
+      "rejected": true
+    },
+    {
+      "module": "imaplib",
+      "source": "patched",
+      "argument_hex": "6e6f726d616c",
+      "rejected": false
+    },
+    {
+      "module": "imaplib",
+      "source": "patched",
+      "argument_hex": "612062",
+      "rejected": false
+    },
+    {
+      "module": "imaplib",
+      "source": "patched",
+      "argument_hex": "610962",
+      "rejected": false
+    },
+    {
+      "module": "imaplib",
+      "source": "patched",
+      "argument_hex": "611f62",
+      "rejected": false
+    },
+    {
+      "module": "imaplib",
+      "source": "patched",
+      "argument_hex": "617f62",
+      "rejected": false
+    },
+    {
+      "module": "imaplib",
+      "source": "patched",
+      "argument_hex": "610062",
+      "rejected": true
+    },
+    {
+      "module": "imaplib",
+      "source": "patched",
+      "argument_hex": "610d62",
+      "rejected": true
+    },
+    {
+      "module": "imaplib",
+      "source": "patched",
+      "argument_hex": "610a62",
+      "rejected": true
+    },
+    {
+      "module": "imaplib",
+      "source": "patched",
+      "argument_hex": "6e6f726d616c",
+      "rejected": false
+    },
+    {
+      "module": "imaplib",
+      "source": "patched",
+      "argument_hex": "610062",
+      "rejected": true
+    },
+    {
+      "module": "imaplib",
+      "source": "patched",
+      "argument_hex": "610d62",
+      "rejected": true
+    },
+    {
+      "module": "imaplib",
+      "source": "patched",
+      "argument_hex": "610a62",
+      "rejected": true
+    }
+  ],
+  "socket_opened": false,
+  "outside_stage_write": false,
+  "passed": true
+}

@@ -1,0 +1,542 @@
+{
+  "downloaded": [],
+  "failures": [
+    {
+      "name": "aws/aws-crt-php",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "azuracast/doctrine-entity-normalizer",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "azuracast/nowplaying",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "beberlei/doctrineextensions",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "brick/math",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "br33f/php-ga4-mp",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "aws/aws-sdk-php",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "carbonphp/carbon-doctrine-types",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "composer/ca-bundle",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "dflydev/fig-cookies",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "devium/toml",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "doctrine/collections",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "doctrine/data-fixtures",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "doctrine/deprecations",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "doctrine/event-manager",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "doctrine/inflector",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "doctrine/instantiator",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "doctrine/dbal",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "doctrine/lexer",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "doctrine/persistence",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "dragonmantank/cron-expression",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "doctrine/migrations",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "doctrine/orm",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "evenement/evenement",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "egulias/email-validator",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "gettext/gettext",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "gettext/languages",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "gettext/php-scanner",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "gettext/translator",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "graham-campbell/guzzle-factory",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "graham-campbell/result-type",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "guzzlehttp/promises",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "guzzlehttp/psr7",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "guzzlehttp/guzzle",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "intervention/gif",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "laravel/serializable-closure",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "intervention/image",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "league/csv",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "james-heinrich/getid3",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "lbuchs/webauthn",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "league/flysystem",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "league/flysystem-local",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "league/flysystem-aws-s3-v3",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "league/flysystem-sftp-v3",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "league/mime-type-detection",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "league/oauth2-client",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "league/plates",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "mezzio/mezzio-session",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "matomo/device-detector",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "mezzio/mezzio-session-cache",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "monolog/monolog",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "mtdowling/jmespath.php",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "mustangostang/spyc",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "myclabs/deep-copy",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "nikic/fast-route",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "nesbot/carbon",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "nikic/php-parser",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "pagerfanta/core",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "paragonie/random_compat",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "paragonie/constant_time_encoding",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "pagerfanta/doctrine-orm-adapter",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "pagerfanta/doctrine-collections-adapter",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "php-di/invoker",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "php-di/php-di",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "php-ds/php-ds",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "php-ffmpeg/php-ffmpeg",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "php-http/discovery",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "phpoption/phpoption",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "phpstan/phpdoc-parser",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "phpseclib/phpseclib",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "promphp/prometheus_client_php",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "potibm/phluesky",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "psr/cache",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "psr/clock",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "psr/container",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "psr/event-dispatcher",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "psr/http-client",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "psr/http-factory",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "psr/http-message",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "psr/http-server-handler",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "psr/http-server-middleware",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "psr/log",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "psr/simple-cache",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "radebatz/type-info-extras",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "ralouphie/getallheaders",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "rlanvin/php-ip",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "slim/http",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "skoerfgen/acmecert",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "slim/slim",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "spatie/dropbox-api",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "spatie/temporary-directory",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "spatie/flysystem-dropbox",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "spomky-labs/otphp",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/cache-contracts",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/clock",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/cache",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/deprecation-contracts",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/console",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/error-handler",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/event-dispatcher",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/event-dispatcher-contracts",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/filesystem",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/finder",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/http-foundation",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/http-kernel",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/lock",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/mailer",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/messenger",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/mime",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/monolog-bridge",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/intl",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/options-resolver",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/polyfill-uuid",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/polyfill-deepclone",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/process",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/property-access",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/property-info",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/service-contracts",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/redis-messenger",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/serializer",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/rate-limiter",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/stopwatch",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/string",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/translation-contracts",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/translation",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/type-info",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/uid",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/var-dumper",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/var-exporter",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/validator",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "symfony/yaml",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "vlucas/phpdotenv",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "wikimedia/composer-merge-plugin",
+      "error": "name 'cache' is not defined"
+    },
+    {
+      "name": "zircote/swagger-php",
+      "error": "name 'cache' is not defined"
+    }
+  ],
+  "integrity_basis": "Exact40-character lock commit fetched via official GitHub HTTPS codeload; SHA256 frozen locally. All lock dist.shasum values are empty; no upstream byte checksum is claimed."
+}

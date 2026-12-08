@@ -1,0 +1,32 @@
+NEXT M11 DISTRIBUTION MILESTONE — LOCKED APPLICATION PAYLOAD AND INSTALLED CLI HANDOFF
+
+Starting evidence
+Use RESULTS.txt, verification-summary.json, runtime-root-options.json, runtime-closure.json, shared-library-closure.json and next-payload-inputs.json. M11 is still in progress; this is not an M12 handoff.
+
+1. Resolve the candidate security and target base gates.
+Preserve runtime snapshot .real_1796540194 and all existing m11deps. Review/remediate Python CVE-2025-15366/15367 and setuptools CVE-2025-47273. Refresh and record the vulnerability database during the reviewed rebuild/installation gate. Python remains runtime-required through PostgreSQL/LLVM and FFmpeg/GLib; removing build-only packages alone does not resolve it.
+Do not globally update packages, silently change the pinned ports tree, disable LLVM, or add an audit bypass. Any remediation should use a separately named candidate overlay/set with explicit input pins and a newly computed complete closure. Review build-tool exposure as well as shipped runtime exposure.
+Resolve LLVM19's eight missing lib32 sonames in azuracast-test through a reviewed base-system prerequisite or an explicitly qualified profile change. Base libraries are separate from pkg dependencies.
+
+2. Complete the production Composer payload from the verified source archive.
+Pin and hash the Composer executable/source and a build PHP runtime with the actual required extensions. The normal PATH currently lacks PHP and Composer. Preserve composer.json/composer.lock and plugin manifests; do not run composer update or ignore platform requirements.
+Prepare exactly the locked production package set (134 entries), not the 60 development packages or the private qualification vendor tree. Review Composer plugins and scripts before enabling them in staging. Validate the lock, install from verified pinned/cache inputs, generate the production autoloader and run platform-requirement checks against the intended candidate PHP/extensions. Preserve package versions/source references, archive checksums, license notices, audit outcomes and a complete output member ledger.
+Do not accept a vendor tree merely because source-only bootstrap tests pass.
+
+3. Complete frontend assets using the exact Node 24.14.0 source pin.
+Select/hash the native Node/npm build-tool inputs; node/npm are absent from normal PATH. Preserve package-lock.json v3. It contains 681 dependency entries with integrity and FreeBSD x64 native-tool entries, but offline tarball/cache availability is not yet established.
+Use an isolated staging copy, npm ci from the lock (including build/dev dependencies), review lifecycle/native scripts and run the locked production Vite build. Do not ship node_modules or substitute a current lockfile. Verify the generated web/static/vite_dist manifest and that every referenced asset exists; record artifact hashes and licensing/security results.
+
+4. Finish package assembly.
+The engine and helper source-built candidates selected for review are in distribution-next.aqfnicjN/packages-final, with exact identities/hashes in payload-candidates.json. Their archives have explicitly verified numeric root ownership and mode 0555. Earlier packaging intermediates remain preserved separately. Complete packaging review, notices/source distribution and native checks before promotion.
+Assemble the application package from the frozen source plus newly constructed vendor and frontend outputs. Record package-owned files, root-owned immutable paths, ABI, exact runtime dependencies, configuration samples and persistent-data exclusions. Preserve .gitinfo from the established Version reader. Do not package credentials, runtime state, caches, Git history, private qualification fixtures or the existing vendor tree.
+Keep package-owned source separate from persistent configuration/data. Do not enable services in a package build or introduce an additional Centrifugo/SFTPGo/engine service owner.
+
+5. Prepare the separate administrator-reviewed installed batch only after those outputs and gates are complete.
+Recompute the combined application/engine/helper/runtime closure, hash every artifact, inspect target installed-package conflicts and accepted-baseline deviations, and build an exact offline administrator batch for azuracast-test. The current 112-package list does not include the future application payload, so it is not the final distribution install plan.
+The batch must implement the existing installed-configuration contract: trusted service identities/ownership, local PostgreSQL/Valkey provisioning, application-UID FPM/Nginx and generated configuration, readiness, interrupted-install recovery, one minute scheduler, boot/stop ordering and log retention/reopen behavior. Resolve privileged listeners explicitly without granting PHP root access.
+Preserve the accepted azuractl/daemon lifecycle ownership and accepted M1–M10 limits. Do not use the historical Supervisor install scripts.
+
+Exit criteria
+All package and source manifests/hashes recorded; security findings have a reviewed disposition; target package/base shared-library requirements satisfied; production vendor/frontend payloads independently built; complete combined closure reviewed; administrator batch concrete and reviewable. Then perform only the separately authorized installed CLI/service/boot/SFTPGo/Centrifugo and storage/upgrade/recovery qualification.
+Installation and activation have not been performed or authorized by these inventory files.

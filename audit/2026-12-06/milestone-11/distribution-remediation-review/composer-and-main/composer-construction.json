@@ -1,0 +1,17 @@
+{
+  "status": "production-vendor-constructed",
+  "fresh_dist_archives": 134,
+  "production_packages": 134,
+  "dev_packages_included": false,
+  "plugins_executed": false,
+  "scripts_executed": false,
+  "platform_requirement_checks_exit": 0,
+  "platform_scope": "existing private PHP8.5.13 build tool; installed candidate PHP not qualified",
+  "azuractl_version_exit": 0,
+  "repeated_vendor_member_hashes_match": true,
+  "member_count": 12241,
+  "differences": [],
+  "audit_exit": 0,
+  "lock_unchanged": true,
+  "vendor_path": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-payload.zkkrq4qc/build-three/azuracast-bsd-source-2e531489a26d/vendor"
+}

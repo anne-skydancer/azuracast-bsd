@@ -1,0 +1,20 @@
+[
+  {
+    "patch": "lang/python312/files/patch-Lib_imaplib.py",
+    "exit": 0,
+    "stdout": "Hmm...  Looks like a unified diff to me...\nThe text leading up to this was:\n--------------------------\n|--- Lib/imaplib.py.orig\n|+++ Lib/imaplib.py\n--------------------------\nPatching file Lib/imaplib.py using Plan A...\nHunk #1 succeeded at 132.\nHunk #2 succeeded at 996.\ndone\n",
+    "stderr": ""
+  },
+  {
+    "patch": "lang/python312/files/patch-Lib_poplib.py",
+    "exit": 0,
+    "stdout": "Hmm...  Looks like a unified diff to me...\nThe text leading up to this was:\n--------------------------\n|--- Lib/poplib.py.orig\n|+++ Lib/poplib.py\n--------------------------\nPatching file Lib/poplib.py using Plan A...\nHunk #1 succeeded at 122.\ndone\n",
+    "stderr": ""
+  },
+  {
+    "patch": "devel/py-setuptools/files/patch-setuptools_package__index.py",
+    "exit": 0,
+    "stdout": "Hmm...  Looks like a unified diff to me...\nThe text leading up to this was:\n--------------------------\n|--- setuptools/package_index.py.orig\n|+++ setuptools/package_index.py\n--------------------------\nPatching file setuptools/package_index.py using Plan A...\nHunk #1 succeeded at 798.\ndone\n",
+    "stderr": ""
+  }
+]

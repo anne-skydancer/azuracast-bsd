@@ -1,0 +1,20 @@
+{
+  "stage": "/home/anne/.cache/azuracast-qualification/application/milestone11/security-remediation.wjcnakxz",
+  "overlay_archive": "/home/anne/.cache/azuracast-qualification/application/milestone11/security-remediation.wjcnakxz/m11-runtime-remediation-proposal-v1.tar.gz",
+  "overlay_sha256": "bed5dd6871da1df8d4bbab21b9c7c7a7f4199183783a467acabc880bcedadc3b",
+  "overlay_bytes": 57521,
+  "35_roots_query_passed": true,
+  "llvm_i386_package_members": 3,
+  "llvm_i386_needed_sonames": [
+    "libc++.so.1",
+    "libc.so.7",
+    "libcxxrt.so.1",
+    "libdl.so.1",
+    "libgcc_s.so.1",
+    "libm.so.5",
+    "librt.so.1",
+    "libthr.so.3"
+  ],
+  "build_started": false,
+  "installed": false
+}

@@ -1,0 +1,442 @@
+All/xmlcatmgr-2.2_4.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/xmlcatmgr-2.2_4.pkg: OK
+All/xxd-9.2.1302_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/xxd-9.2.1302_1.pkg: OK
+All/zstd-1.6.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/zstd-1.6.0.pkg: OK
+All/snowballstemmer-3.2.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/snowballstemmer-3.2.0.pkg: OK
+All/speexdsp-1.2.1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/speexdsp-1.2.1.pkg: OK
+All/sdocbook-xml-1.1_2,2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/sdocbook-xml-1.1_2,2.pkg: OK
+All/samurai-1.3_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/samurai-1.3_1.pkg: OK
+All/xmlcharent-0.3_2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/xmlcharent-0.3_2.pkg: OK
+All/speex-1.2.1_2,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/speex-1.2.1_2,1.pkg: OK
+All/texi2html-5.0_5,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/texi2html-5.0_5,1.pkg: OK
+All/webp-1.6.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/webp-1.6.0.pkg: OK
+All/vmaf-3.2.1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/vmaf-3.2.1.pkg: OK
+All/rhash-1.4.6_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/rhash-1.4.6_1.pkg: OK
+All/srt-1.5.7_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/srt-1.5.7_1.pkg: OK
+All/py312-wheel-0.48.0_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-wheel-0.48.0_1.pkg: OK
+All/py312-typogrify-2.1.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-typogrify-2.1.0.pkg: OK
+All/py312-wheel044-0.44.0_2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-wheel044-0.44.0_2.pkg: OK
+All/py312-trove-classifiers-2026.9.21.13.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-trove-classifiers-2026.9.21.13.pkg: OK
+All/readline-8.3.6_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/readline-8.3.6_1.pkg: OK
+All/py312-sphinxcontrib-serializinghtml-2.0.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-sphinxcontrib-serializinghtml-2.0.0.pkg: OK
+All/py312-sphinxcontrib-jsmath-1.0.1_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-sphinxcontrib-jsmath-1.0.1_1.pkg: OK
+All/py312-toml-0.10.2_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-toml-0.10.2_1.pkg: OK
+All/py312-sphinxcontrib-qthelp-2.0.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-sphinxcontrib-qthelp-2.0.0.pkg: OK
+All/py312-typing-extensions-4.16.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-typing-extensions-4.16.0.pkg: OK
+All/py312-sphinxcontrib-htmlhelp-2.1.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-sphinxcontrib-htmlhelp-2.1.0.pkg: OK
+All/tiff-4.7.2_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/tiff-4.7.2_1.pkg: OK
+All/py312-sphinxcontrib-devhelp-2.0.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-sphinxcontrib-devhelp-2.0.0.pkg: OK
+All/py312-urllib3-2.8.0_1,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-urllib3-2.8.0_1,1.pkg: OK
+All/py312-sphinx-markdown-tables-0.0.17_2,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-sphinx-markdown-tables-0.0.17_2,1.pkg: OK
+All/py312-sphinxcontrib-applehelp-2.0.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-sphinxcontrib-applehelp-2.0.0.pkg: OK
+All/py312-tomlkit-0.15.2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-tomlkit-0.15.2.pkg: OK
+All/py312-smartypants-2.0.2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-smartypants-2.0.2.pkg: OK
+All/py312-roman-numerals-4.1.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-roman-numerals-4.1.0.pkg: OK
+All/py312-snowballstemmer-3.1.1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-snowballstemmer-3.1.1.pkg: OK
+All/py312-setuptools-scm-9.2.2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-setuptools-scm-9.2.2.pkg: OK
+All/re2c-4.6_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/re2c-4.6_1.pkg: OK
+All/py312-pystemmer-3.1.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-pystemmer-3.1.0.pkg: OK
+All/py312-recommonmark-0.5.0_3.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-recommonmark-0.5.0_3.pkg: OK
+All/py312-pysocks-1.7.1_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-pysocks-1.7.1_1.pkg: OK
+All/py312-pyproject-hooks-1.3.3.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-pyproject-hooks-1.3.3.pkg: OK
+All/py312-pyyaml-6.0.4.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-pyyaml-6.0.4.pkg: OK
+All/texinfo-7.3_4,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/texinfo-7.3_4,1.pkg: OK
+All/py312-requests-2.34.2_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-requests-2.34.2_1.pkg: OK
+All/py312-ptyprocess-0.7.0_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-ptyprocess-0.7.0_1.pkg: OK
+All/valkey-9.2.1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/valkey-9.2.1.pkg: OK
+All/x265-4.3_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/x265-4.3_1.pkg: OK
+All/py312-pluggy-1.7.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-pluggy-1.7.0.pkg: OK
+All/py312-pexpect-4.9.0_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-pexpect-4.9.0_1.pkg: OK
+All/py312-pathspec-1.1.1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-pathspec-1.1.1.pkg: OK
+All/py312-parameterized-0.9.0_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-parameterized-0.9.0_1.pkg: OK
+All/py312-mdurl-0.1.2_2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-mdurl-0.1.2_2.pkg: OK
+All/py312-markupsafe-3.0.4.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-markupsafe-3.0.4.pkg: OK
+All/svt-av1-4.3.1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/svt-av1-4.3.1.pkg: OK
+All/py312-mdit-py-plugins-0.7.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-mdit-py-plugins-0.7.0.pkg: OK
+All/py312-myst-parser-5.2.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-myst-parser-5.2.0.pkg: OK
+All/py312-imagesize-2.0.1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-imagesize-2.0.1.pkg: OK
+All/py312-packaging-26.3.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-packaging-26.3.pkg: OK
+All/py312-markdown-it-py-4.3.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-markdown-it-py-4.3.0.pkg: OK
+All/py312-markdown-3.11.3.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-markdown-3.11.3.pkg: OK
+All/py312-idna-3.20.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-idna-3.20.pkg: OK
+All/py312-hatch-vcs-0.5.0_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-hatch-vcs-0.5.0_1.pkg: OK
+All/py312-installer-1.1.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-installer-1.1.0.pkg: OK
+All/py312-hatchling-1.33.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-hatchling-1.33.0.pkg: OK
+All/py312-calver-2025.10.20.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-calver-2025.10.20.pkg: OK
+All/py312-poetry-core-2.5.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-poetry-core-2.5.0.pkg: OK
+All/py312-flit-core-3.12.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-flit-core-3.12.0.pkg: OK
+All/py312-certifi-2026.11.20.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-certifi-2026.11.20.pkg: OK
+All/py312-alabaster-1.0.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-alabaster-1.0.0.pkg: OK
+All/py312-setuptools-63.1.0_4.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-setuptools-63.1.0_4.pkg: OK
+All/py312-charset-normalizer-3.5.3.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-charset-normalizer-3.5.3.pkg: OK
+All/py312-build-1.6.1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-build-1.6.1.pkg: OK
+All/py312-CommonMark-0.9.1_2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-CommonMark-0.9.1_2.pkg: OK
+All/public_suffix_list-20261130.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/public_suffix_list-20261130.pkg: OK
+All/py312-Jinja2-3.1.6_2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-Jinja2-3.1.6_2.pkg: OK
+All/py312-future-1.0.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-future-1.0.0.pkg: OK
+All/py312-docutils-0.22.4,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-docutils-0.22.4,1.pkg: OK
+All/php85-zlib-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-zlib-8.5.13_1.pkg: OK
+All/png-1.6.59_2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/png-1.6.59_2.pkg: OK
+All/pkgconf-3.0.11,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/pkgconf-3.0.11,1.pkg: OK
+All/php85-zip-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-zip-8.5.13_1.pkg: OK
+All/php85-xmlwriter-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-xmlwriter-8.5.13_1.pkg: OK
+All/py312-pygments-2.21.0_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-pygments-2.21.0_1.pkg: OK
+All/php85-xmlreader-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-xmlreader-8.5.13_1.pkg: OK
+All/php85-tokenizer-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-tokenizer-8.5.13_1.pkg: OK
+All/py312-gi-docgen-2026.1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-gi-docgen-2026.1.pkg: OK
+All/py312-sphinx-9.0.4_1,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-sphinx-9.0.4_1,1.pkg: OK
+All/php85-xml-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-xml-8.5.13_1.pkg: OK
+All/php85-sodium-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-sodium-8.5.13_1.pkg: OK
+All/php85-simplexml-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-simplexml-8.5.13_1.pkg: OK
+All/php85-sockets-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-sockets-8.5.13_1.pkg: OK
+All/php85-session-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-session-8.5.13_1.pkg: OK
+All/php85-pdo_pgsql-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-pdo_pgsql-8.5.13_1.pkg: OK
+All/php85-redis-6.3.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-redis-6.3.0.pkg: OK
+All/php85-pdo-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-pdo-8.5.13_1.pkg: OK
+All/php85-iconv-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-iconv-8.5.13_1.pkg: OK
+All/php85-maxminddb-1.15.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-maxminddb-1.15.0.pkg: OK
+All/php85-gmp-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-gmp-8.5.13_1.pkg: OK
+All/php85-filter-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-filter-8.5.13_1.pkg: OK
+All/php85-intl-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-intl-8.5.13_1.pkg: OK
+All/php85-gd-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-gd-8.5.13_1.pkg: OK
+All/php85-ctype-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-ctype-8.5.13_1.pkg: OK
+All/php85-ffi-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-ffi-8.5.13_1.pkg: OK
+All/php85-curl-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-curl-8.5.13_1.pkg: OK
+All/php85-dom-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-dom-8.5.13_1.pkg: OK
+All/p5-Unicode-EastAsianWidth-12.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/p5-Unicode-EastAsianWidth-12.0.pkg: OK
+All/p5-Locale-gettext-1.07.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/p5-Locale-gettext-1.07.pkg: OK
+All/p5-Text-Unidecode-1.30.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/p5-Text-Unidecode-1.30.pkg: OK
+All/php85-mbstring-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-mbstring-8.5.13_1.pkg: OK
+All/php85-fileinfo-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-fileinfo-8.5.13_1.pkg: OK
+All/oniguruma-6.9.10_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/oniguruma-6.9.10_1.pkg: OK
+All/ninja-1.13.2,4.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/ninja-1.13.2,4.pkg: OK
+All/p5-Locale-libintl-1.37.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/p5-Locale-libintl-1.37.pkg: OK
+All/py312-cython-3.2.9.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-cython-3.2.9.pkg: OK
+All/p11-kit-0.26.6_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/p11-kit-0.26.6_1.pkg: OK
+All/swig-4.4.1_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/swig-4.4.1_1.pkg: OK
+All/pcre2-10.49_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/pcre2-10.49_1.pkg: OK
+All/mpdecimal-4.0.1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/mpdecimal-4.0.1.pkg: OK
+All/mpg123-1.34.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/mpg123-1.34.0.pkg: OK
+All/muon-0.7.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/muon-0.7.0.pkg: OK
+All/postgresql18-client-18.7.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/postgresql18-client-18.7.pkg: OK
+All/nginx-1.30.8_5,3.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/nginx-1.30.8_5,3.pkg: OK
+All/nasm-3.02,2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/nasm-3.02,2.pkg: OK
+All/m4-1.4.21_1,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/m4-1.4.21_1,1.pkg: OK
+All/lua54-5.4.8_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/lua54-5.4.8_1.pkg: OK
+All/lua53-5.3.6_2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/lua53-5.3.6_2.pkg: OK
+All/libyaml-0.2.7.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libyaml-0.2.7.pkg: OK
+All/libzip-1.12.1_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libzip-1.12.1_1.pkg: OK
+All/libxslt-1.1.45_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libxslt-1.1.45_1.pkg: OK
+All/nettle-3.10.2_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/nettle-3.10.2_1.pkg: OK
+All/libuv-1.52.1_2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libuv-1.52.1_2.pkg: OK
+All/libvorbis-1.3.7_3,3.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libvorbis-1.3.7_3,3.pkg: OK
+All/libunibreak-7.0,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libunibreak-7.0,1.pkg: OK
+All/libudfread-1.2.0_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libudfread-1.2.0_1.pkg: OK
+All/libx264-0.165.3223_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libx264-0.165.3223_1.pkg: OK
+All/libxml2-2.15.4_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libxml2-2.15.4_1.pkg: OK
+All/meson-1.12.1,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/meson-1.12.1,1.pkg: OK
+All/libunistring-1.5.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libunistring-1.5.pkg: OK
+All/libtheora-1.2.0_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libtheora-1.2.0_1.pkg: OK
+All/libtasn1-4.21.0_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libtasn1-4.21.0_1.pkg: OK
+All/libtool-2.6.2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libtool-2.6.2.pkg: OK
+All/pkg-2.9.4.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/pkg-2.9.4.pkg: OK
+All/libpsl-0.23.3.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libpsl-0.23.3.pkg: OK
+All/libtextstyle-1.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libtextstyle-1.0.pkg: OK
+All/libssh2-1.11.1_2,3.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libssh2-1.11.1_2,3.pkg: OK
+All/libmaxminddb-1.14.1_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libmaxminddb-1.14.1_1.pkg: OK
+All/libvpx-1.17.0_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libvpx-1.17.0_1.pkg: OK
+All/libsodium-1.0.22.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libsodium-1.0.22.pkg: OK
+All/libnghttp2-1.71.0_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libnghttp2-1.71.0_1.pkg: OK
+All/libogg-1.3.6,4.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libogg-1.3.6,4.pkg: OK
+All/opus-1.6.1_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/opus-1.6.1_1.pkg: OK
+All/libigloo-0.9.5.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libigloo-0.9.5.pkg: OK
+All/liblz4-1.11.1_1,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/liblz4-1.11.1_1,1.pkg: OK
+All/libidn2-2.3.8.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libidn2-2.3.8.pkg: OK
+All/libffi-3.8.2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libffi-3.8.2.pkg: OK
+All/libgd-2.3.3_14,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libgd-2.3.3_14,1.pkg: OK
+All/libdvdread-7.1.1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libdvdread-7.1.1.pkg: OK
+All/libdvdnav-7.0.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libdvdnav-7.0.0.pkg: OK
+All/libedit-3.1.20260512_1,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libedit-3.1.20260512_1,1.pkg: OK
+All/libdeflate-1.26.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libdeflate-1.26.pkg: OK
+All/libgpg-error-1.62.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libgpg-error-1.62.pkg: OK
+All/libbluray-1.5.1_1,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libbluray-1.5.1_1,1.pkg: OK
+All/libass-0.17.5_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libass-0.17.5_1.pkg: OK
+All/py312-babel-2.19.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/py312-babel-2.19.0.pkg: OK
+All/lerc-4.3.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/lerc-4.3.0.pkg: OK
+All/libiconv-1.18_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libiconv-1.18_1.pkg: OK
+All/iso8879-1986_3.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/iso8879-1986_3.pkg: OK
+All/indexinfo-0.3.1_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/indexinfo-0.3.1_1.pkg: OK
+All/jbigkit-2.1_3.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/jbigkit-2.1_3.pkg: OK
+All/jsoncpp-1.9.8_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/jsoncpp-1.9.8_1.pkg: OK
+All/lame-4.0_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/lame-4.0_1.pkg: OK
+All/help2man-1.49.3_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/help2man-1.49.3_1.pkg: OK
+All/jpeg-turbo-3.2.1_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/jpeg-turbo-3.2.1_1.pkg: OK
+All/graphite2-1.3.15_2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/graphite2-1.3.15_2.pkg: OK
+All/gtk-doc-1.37.0.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/gtk-doc-1.37.0.pkg: OK
+All/libgcrypt-1.12.4_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/libgcrypt-1.12.4_1.pkg: OK
+All/gperf-3.3_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/gperf-3.3_1.pkg: OK
+All/icecast-azuracast-2.5.0_2,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/icecast-azuracast-2.5.0_2,1.pkg: OK
+All/gmp-6.3.0_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/gmp-6.3.0_1.pkg: OK
+All/gmake-4.4.1_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/gmake-4.4.1_1.pkg: OK
+All/gobject-introspection-1.86.0,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/gobject-introspection-1.86.0,1.pkg: OK
+All/gobject-introspection-bootstrap-1.86.0,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/gobject-introspection-bootstrap-1.86.0,1.pkg: OK
+All/giflib-6.1.3_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/giflib-6.1.3_1.pkg: OK
+All/harfbuzz-15.2.0_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/harfbuzz-15.2.0_1.pkg: OK
+All/lcms2-2.20_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/lcms2-2.20_1.pkg: OK
+All/gettext-runtime-1.0_2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/gettext-runtime-1.0_2.pkg: OK
+All/fribidi-1.0.18_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/fribidi-1.0.18_1.pkg: OK
+All/expat-2.11.0_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/expat-2.11.0_1.pkg: OK
+All/fontconfig-2.18.4,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/fontconfig-2.18.4,1.pkg: OK
+All/docbook-xml-5.0_3.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/docbook-xml-5.0_3.pkg: OK
+All/freetype2-2.14.3_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/freetype2-2.14.3_1.pkg: OK
+All/docbook-1.5.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/docbook-1.5.pkg: OK
+All/gnutls-3.8.14_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/gnutls-3.8.14_1.pkg: OK
+All/docbook-sgml-4.5_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/docbook-sgml-4.5_1.pkg: OK
+All/glib-bootstrap-2.88.3_1,2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/glib-bootstrap-2.88.3_1,2.pkg: OK
+All/dav1d-1.5.5_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/dav1d-1.5.5_1.pkg: OK
+All/ca_root_nss-3.135.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/ca_root_nss-3.135.pkg: OK
+All/gettext-tools-1.0_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/gettext-tools-1.0_1.pkg: OK
+All/brotli-1.2.1_2,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/brotli-1.2.1_2,1.pkg: OK
+All/bash-completion-zfs-2.4.1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/bash-completion-zfs-2.4.1.pkg: OK
+All/bash-completion-freebsd-1.6.1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/bash-completion-freebsd-1.6.1.pkg: OK
+All/curl-8.23.0_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/curl-8.23.0_1.pkg: OK
+All/bash-completion-2.18.0,2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/bash-completion-2.18.0,2.pkg: OK
+All/bison-3.8.2_3,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/bison-3.8.2_3,1.pkg: OK
+All/autoconf-switch-20220527.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/autoconf-switch-20220527.pkg: OK
+All/automake-1.20_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/automake-1.20_1.pkg: OK
+All/php85-8.5.13_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/php85-8.5.13_1.pkg: OK
+All/autoconf-2.73_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/autoconf-2.73_1.pkg: OK
+All/bash-5.3.20_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/bash-5.3.20_1.pkg: OK
+All/postgresql18-server-18.7.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/postgresql18-server-18.7.pkg: OK
+All/aom-3.15.3_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/aom-3.15.3_1.pkg: OK
+All/sftpgo-2.7.6_3.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/sftpgo-2.7.6_3.pkg: OK
+All/glib-2.88.3_1,2.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/glib-2.88.3_1,2.pkg: OK
+All/icu-76.1_1,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/icu-76.1_1,1.pkg: OK
+All/perl5-5.42.3_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/perl5-5.42.3_1.pkg: OK
+All/ffmpeg-nox11-9.0.2_5,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/ffmpeg-nox11-9.0.2_5,1.pkg: OK
+All/docbook-xsl-1.79.1_1,1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/docbook-xsl-1.79.1_1,1.pkg: OK
+All/cmake-core-3.31.12_4.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/cmake-core-3.31.12_4.pkg: OK
+All/python312-3.12.16_1.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/python312-3.12.16_1.pkg: OK
+All/centrifugo-6.10.4.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/centrifugo-6.10.4.pkg: OK
+All/go127-1.27.4.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/go127-1.27.4.pkg: OK
+All/llvm19-19.1.7_6.pkg
+/usr/local/poudriere/data/packages/freebsd151-amd64-default-m11runtime/.real_1796540194/All/llvm19-19.1.7_6.pkg: OK

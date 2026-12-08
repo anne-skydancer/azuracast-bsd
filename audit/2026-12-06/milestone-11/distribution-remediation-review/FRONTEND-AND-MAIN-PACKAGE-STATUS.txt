@@ -1,0 +1,65 @@
+FRONTEND AND MAIN PACKAGE STATUS — 6 December 2026
+
+Completed construction, not installation
+
+Native Node 24.14.0 compiled from its pinned official source and runs as FreeBSD/x64. Bundled npm is 11.9.0. The private source build and all intermediate logs remain preserved; no compiler or build waiter remains active.
+
+The frontend was constructed with the frozen application lock. Offline npm ci with scripts initially disabled succeeded. The reviewed Parcel native binding and Vue bridge checks succeeded, and Vite exited 0. No application source or lock was updated.
+
+Verified output:
+ - 252 asset members.
+ - 244 Vite manifest entries.
+ - All 19 configured entrypoints.
+ - 275 manifest references, 251 unique referenced files.
+ - Every archived member hash matches the output receipt.
+ - No private-stage path leakage in emitted assets.
+ - The existing generic-song image key collision selects the JPG used by the backend; the source configuration was not silently changed.
+
+Asset archive:
+ /home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/azuracast-frontend-2e531489a26d.tar.gz
+ SHA-256 b8309495f4999c4975303ff2e47a3c7e034070fb8965ad6ecdc15bcb19f8c7cf
+ 4,645,814 bytes.
+
+Frontend license collection covers all 74 package versions with positive-length modules in emitted chunks, with 76 notice/text/ledger members. Its archive SHA-256 is b6b90c132a61222fc68e23e8f14399e3e9ba0c1c04a9a47c7da82bebfe1a8be9. Those notices are included in the selected main package prototype.
+
+Remaining frontend gates
+
+Only Axios 1.18.1 among the affected exact package versions has positive-length modules in emitted browser chunks (50 modules). There are 12 matching registry advisories. The Node HTTP adapter is absent, while fetch/XHR/core/toFormData paths are emitted; advisory-specific browser applicability still requires review. Axios 1.20.0 is a verified registry target for review against the known affected ranges. It was not installed or selected in the unchanged lock.
+
+Sixteen other affected installed build package versions have no positive-length emitted browser modules. Three affected stale Liquidsoap-subtree versions were neither installed nor emitted. This distinction is not a blanket clean-security finding for the build environment.
+
+The Node 24.14.0 build-tool pin predates known security fixes (at least eight CVEs corrected by its immediate security successor, with later notices also relevant). It is not shipped as an application runtime. A reviewed maintained tool pin and repeat construction remain release gates; no silent pin substitution occurred.
+
+The pinned Biome CLI has no available FreeBSD binary. The existing source plugin's default failOnError=false allowed Vite construction after logging this condition. No clean-lint result is claimed and no new lint bypass flag was added. A supported lint execution path remains necessary.
+
+The stale lock root and the three omitted build configuration files are separately recorded. Original source archive and lock hashes are unchanged; exact-checkpoint configuration supplements are preserved.
+
+Main package prototype selected for review
+
+Name/version:
+ azuracast-bsd-0.0.0.g2e531489a26d_1
+This is a local candidate package identifier, not a new qualified application release.
+
+File:
+ /home/anne/.cache/azuracast-qualification/application/milestone11/distribution-payload.zkkrq4qc/main-package-final-with-notices/azuracast-bsd-0.0.0.g2e531489a26d_1.pkg
+
+SHA-256:
+ 68895954a35a0acaefe0f182956c82e58e5f1cbb59c24ec3296e56889476e365
+
+Bytes: 25,577,663.
+Payload members: 13,892.
+All payload bytes/symlinks/modes match the selected staging ledger. All archive entries have numeric UID/GID 0 and root:wheel names. Payload paths remain under /usr/local, and no activation scripts are present. Package manifests were read successfully by native pkg. The earlier unnoted prototype remains preserved separately.
+
+Included:
+ - Frozen application runtime source with external configuration/data selection.
+ - The new 134-package, twice-constructed production Composer vendor tree.
+ - The verified frontend assets and Vite manifest.
+ - Application, Composer package and emitted frontend license/notice materials.
+ - The guarded CLI entry point and disabled-by-default native rc.d definition.
+
+Not performed:
+ No system or candidate package installation, service enablement, account creation, database initialization, scheduler/rotation installation or qualification-jail modification.
+
+The package metadata intentionally remains a prototype tied to the accepted runtime roots and existing engine/helper candidates. Before installation it must be regenerated/verified against the approved remediation repository and complete combined closure. Python/setuptools scanner disposition, LLVM option/performance qualification, Axios/Node/lint gates and actual installed bootstrap/services/boot/upgrade/recovery qualification remain open.
+
+All original runtime packages, m11deps and qualification evidence remain preserved. No new administrator-controlled build has been requested.

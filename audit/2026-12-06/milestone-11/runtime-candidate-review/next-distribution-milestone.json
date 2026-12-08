@@ -1,0 +1,77 @@
+{
+  "milestone": "M11 remaining distribution",
+  "state": "prepared; installation gated",
+  "source": {
+    "source_commit": "2e531489a26d04d0ecad334f8b2b9f1d07d918e7",
+    "source_archive": "/home/anne/.cache/azuracast-qualification/application/milestone11/azuracast-bsd-source-2e531489a26d.tar.gz",
+    "sha256": "77c8ea995a58c909453a71ec7abf066dc48b46b9e21b6237260f738c68fe9432",
+    "verified_members": 1819,
+    "member_ledger_verified": true,
+    "locks": {
+      "composer.json": "6abc38ef219d6dbff2cf98ba6e66be73967fc14f66bd96a8633e459195ce6b6a",
+      "composer.lock": "5b0dbd8575859872a9a9133741e4c7b6031bacb89caf2e02819d8171f8dcbc4b",
+      "package.json": "caa5d85fdd72f915931a3e0fa62f5300362b3390c521484b99c40813581fb8d0",
+      "package-lock.json": "aaab21933b46b0af21c0df70ba93a57242d172bb8da3cb6fe68eb24d376f3ea9",
+      "engine/Cargo.lock": "6da9da3c2db8c607b8c8bc953e09e73bfc2b7a16a3cb12800835324106c258a3",
+      "freebsd/native-services/daemon-launch.c": "6bda78f83114ddd764f8928e6aee1d73016c0b05f7160161ea9252923c4f882a"
+    },
+    "production_composer_packages": 134,
+    "development_composer_packages": 60,
+    "composer_unpinned_production_packages": [],
+    "npm_lock_version": 3,
+    "npm_dependency_entries": 681,
+    "npm_entries_without_integrity": [],
+    "cargo_packages_including_root": 199,
+    "cargo_registry_entries_without_checksums": [],
+    "node_source_version": "24.14.0",
+    "no_candidate_installation": true
+  },
+  "runtime_inventory": "runtime-closure.json",
+  "candidate_payloads": [
+    {
+      "name": "azuracast-native-helper",
+      "version": "0.1.0.g2e531489a26d",
+      "package": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/packages-final/azuracast-native-helper-0.1.0.g2e531489a26d.pkg",
+      "sha256": "c732ec14d57ca46fc9296866dacdd0059de054e1a8bc6cf2f100049411db8fe6",
+      "binary": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/artifacts/daemon-launch",
+      "binary_sha256": "3fd542b53b44ac04ebc734d6b7c38139550edaca9ba5ded2400d931ba90824ac",
+      "install_path": "/usr/local/libexec/azuracast/daemon-launch",
+      "dependencies": {},
+      "scripts": {},
+      "installed": false,
+      "original_package": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/packages/azuracast-native-helper-0.1.0.g2e531489a26d.pkg",
+      "original_package_sha256": "69a9b2a15222c3eeb3b8d53fc622c11d30af4a4e58dae032dff0dd214098bbc0",
+      "archive_ownership": "uid=0 gid=0 uname=root gname=wheel; payload mode=0555"
+    },
+    {
+      "name": "azuracast-engine",
+      "version": "0.1.0.g2e531489a26d",
+      "package": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/packages-final/azuracast-engine-0.1.0.g2e531489a26d.pkg",
+      "sha256": "4f2f18d3f6c0679059ab975cdd5a4a545b00151eaf4522ade63b48bc7dabb7cf",
+      "binary": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/artifacts/azuracast-engine",
+      "binary_sha256": "430ba07f1d568a1de04bd1001215330cc84ae03662623cccf5a4bffe7ea6863f",
+      "install_path": "/usr/local/bin/azuracast-engine",
+      "dependencies": {
+        "ffmpeg-nox11": {
+          "origin": "multimedia/ffmpeg",
+          "version": "9.0.2_5,1"
+        }
+      },
+      "scripts": {},
+      "installed": false,
+      "original_package": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-next.aqfnicjN/packages/azuracast-engine-0.1.0.g2e531489a26d.pkg",
+      "original_package_sha256": "c2f5516ea1756490b59030139f93fadbb743d87ad2a10fc06b0b221d1660d261",
+      "archive_ownership": "uid=0 gid=0 uname=root gname=wheel; payload mode=0555"
+    }
+  ],
+  "remaining": [
+    "review/remediate Python and setuptools findings; refresh audit snapshot during reviewed security gate",
+    "resolve target LLVM19 lib32 prerequisites or qualify a separate candidate profile",
+    "pin Composer build tool/PHP platform and construct production vendor from lock",
+    "pin Node 24.14.0 toolchain and construct frontend from integrity-locked npm inputs",
+    "assemble application package and complete combined closure",
+    "prepare administrator-reviewed installed CLI/bootstrap/boot/service/SFTPGo/Centrifugo batch"
+  ],
+  "instructions": "NEXT-DISTRIBUTION-MILESTONE.txt",
+  "install_authorized": false
+}

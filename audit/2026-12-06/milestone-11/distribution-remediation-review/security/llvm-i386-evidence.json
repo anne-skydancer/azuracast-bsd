@@ -1,0 +1,43 @@
+[
+  {
+    "package_path": "/usr/local/llvm19/lib/clang/19/lib/i386-portbld-freebsd15.1/libclang_rt.asan.so",
+    "sha256": "592e8bb808a104d300402fb19f831ba685b7c6c4ae26002f9be03ff7f8f1f163",
+    "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 09 00 00 00 00 00 00 00 00\n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - FreeBSD\n  ABI Version:                       0\n  Type:                              DYN (Shared object file)\n  Machine:                           Intel 80386\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          52 (bytes into file)\n  Start of section headers:          1006940 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               52 (bytes)\n  Size of program headers:           32 (bytes)\n  Number of program headers:         11\n  Size of section headers:           40 (bytes)\n  Number of section headers:         29\n  Section header string table index: 28\n",
+    "dynamic": "Dynamic section at offset 0xf2d70 contains 32 entries:\n  Tag        Type           Name/Value\n  0x00000001 (NEEDED)       Shared library: [libc++.so.1]\n  0x00000001 (NEEDED)       Shared library: [libcxxrt.so.1]\n  0x00000001 (NEEDED)       Shared library: [libgcc_s.so.1]\n  0x00000001 (NEEDED)       Shared library: [libc.so.7]\n  0x00000001 (NEEDED)       Shared library: [libdl.so.1]\n  0x00000001 (NEEDED)       Shared library: [librt.so.1]\n  0x00000001 (NEEDED)       Shared library: [libm.so.5]\n  0x00000001 (NEEDED)       Shared library: [libthr.so.3]\n  0x0000000e (SONAME)       Library soname: [libclang_rt.asan.so]\n  0x0000001e (FLAGS)        STATIC_TLS \n  0x00000011 (REL)          0xf33c\n  0x00000012 (RELSZ)        6048 (bytes)\n  0x00000013 (RELENT)       8 (bytes)\n  0x6ffffffa (RELCOUNT)     354\n  0x00000017 (JMPREL)       0x10adc\n  0x00000002 (PLTRELSZ)     816 (bytes)\n  0x00000003 (PLTGOT)       0xf8ac8\n  0x00000014 (PLTREL)       REL\n  0x00000006 (SYMTAB)       0x1ac\n  0x0000000b (SYMENT)       16 (bytes)\n  0x00000005 (STRTAB)       0x9758\n  0x0000000a (STRSZ)        23524 (bytes)\n  0x6ffffef5 (GNU_HASH)     0x54b4\n  0x00000004 (HASH)         0x72b8\n  0x00000019 (INIT_ARRAY)   0xf4d6c\n  0x0000001b (INIT_ARRAYSZ) 4 (bytes)\n  0x0000000c (INIT)         0xf3314\n  0x0000000d (FINI)         0xf3324\n  0x6ffffff0 (VERSYM)       0x4adc\n  0x6ffffffe (VERNEED)      0x5404\n  0x6fffffff (VERNEEDNUM)   4\n  0x00000000 (NULL)         0x0\n",
+    "needed": [
+      "libc++.so.1",
+      "libcxxrt.so.1",
+      "libgcc_s.so.1",
+      "libc.so.7",
+      "libdl.so.1",
+      "librt.so.1",
+      "libm.so.5",
+      "libthr.so.3"
+    ]
+  },
+  {
+    "package_path": "/usr/local/llvm19/lib/clang/19/lib/i386-portbld-freebsd15.1/libclang_rt.ubsan_minimal.so",
+    "sha256": "a032f041998c6547168b0dc1df699c8078a0ec55cb3b1b972dbbc721200cd36a",
+    "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 09 00 00 00 00 00 00 00 00\n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - FreeBSD\n  ABI Version:                       0\n  Type:                              DYN (Shared object file)\n  Machine:                           Intel 80386\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          52 (bytes into file)\n  Start of section headers:          16168 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               52 (bytes)\n  Size of program headers:           32 (bytes)\n  Number of program headers:         10\n  Size of section headers:           40 (bytes)\n  Number of section headers:         26\n  Section header string table index: 25\n",
+    "dynamic": "Dynamic section at offset 0x3d70 contains 23 entries:\n  Tag        Type         Name/Value\n  0x00000001 (NEEDED)     Shared library: [libgcc_s.so.1]\n  0x00000001 (NEEDED)     Shared library: [libc.so.7]\n  0x0000000e (SONAME)     Library soname: [libclang_rt.ubsan_minimal.so]\n  0x00000011 (REL)        0x10b8\n  0x00000012 (RELSZ)      16 (bytes)\n  0x00000013 (RELENT)     8 (bytes)\n  0x6ffffffa (RELCOUNT)   1\n  0x00000017 (JMPREL)     0x10c8\n  0x00000002 (PLTRELSZ)   32 (bytes)\n  0x00000003 (PLTGOT)     0x6e3c\n  0x00000014 (PLTREL)     REL\n  0x00000006 (SYMTAB)     0x18c\n  0x0000000b (SYMENT)     16 (bytes)\n  0x00000005 (STRTAB)     0x898\n  0x0000000a (STRSZ)      2080 (bytes)\n  0x6ffffef5 (GNU_HASH)   0x568\n  0x00000004 (HASH)       0x6e8\n  0x0000000c (INIT)       0x4ce4\n  0x0000000d (FINI)       0x4cf4\n  0x6ffffff0 (VERSYM)     0x4dc\n  0x6ffffffe (VERNEED)    0x548\n  0x6fffffff (VERNEEDNUM) 1\n  0x00000000 (NULL)       0x0\n",
+    "needed": [
+      "libgcc_s.so.1",
+      "libc.so.7"
+    ]
+  },
+  {
+    "package_path": "/usr/local/llvm19/lib/clang/19/lib/i386-portbld-freebsd15.1/libclang_rt.ubsan_standalone.so",
+    "sha256": "5cedb77f300331d0544313acfe12cc52b44363df95e4365748b48e27bb542e03",
+    "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 09 00 00 00 00 00 00 00 00\n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - FreeBSD\n  ABI Version:                       0\n  Type:                              DYN (Shared object file)\n  Machine:                           Intel 80386\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          52 (bytes into file)\n  Start of section headers:          322280 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               52 (bytes)\n  Size of program headers:           32 (bytes)\n  Number of program headers:         11\n  Size of section headers:           40 (bytes)\n  Number of section headers:         29\n  Section header string table index: 28\n",
+    "dynamic": "Dynamic section at offset 0x4c338 contains 31 entries:\n  Tag        Type           Name/Value\n  0x00000001 (NEEDED)       Shared library: [libc++.so.1]\n  0x00000001 (NEEDED)       Shared library: [libcxxrt.so.1]\n  0x00000001 (NEEDED)       Shared library: [libgcc_s.so.1]\n  0x00000001 (NEEDED)       Shared library: [libc.so.7]\n  0x00000001 (NEEDED)       Shared library: [libdl.so.1]\n  0x00000001 (NEEDED)       Shared library: [librt.so.1]\n  0x00000001 (NEEDED)       Shared library: [libthr.so.3]\n  0x0000000e (SONAME)       Library soname: [libclang_rt.ubsan_standalone.so]\n  0x0000001e (FLAGS)        STATIC_TLS \n  0x00000011 (REL)          0x2738\n  0x00000012 (RELSZ)        2000 (bytes)\n  0x00000013 (RELENT)       8 (bytes)\n  0x6ffffffa (RELCOUNT)     234\n  0x00000017 (JMPREL)       0x2f08\n  0x00000002 (PLTRELSZ)     464 (bytes)\n  0x00000003 (PLTGOT)       0x51904\n  0x00000014 (PLTREL)       REL\n  0x00000006 (SYMTAB)       0x1ac\n  0x0000000b (SYMENT)       16 (bytes)\n  0x00000005 (STRTAB)       0x1618\n  0x0000000a (STRSZ)        4382 (bytes)\n  0x6ffffef5 (GNU_HASH)     0xdd0\n  0x00000004 (HASH)         0x1100\n  0x00000019 (INIT_ARRAY)   0x4e334\n  0x0000001b (INIT_ARRAYSZ) 4 (bytes)\n  0x0000000c (INIT)         0x4cc04\n  0x0000000d (FINI)         0x4cc14\n  0x6ffffff0 (VERSYM)       0xbcc\n  0x6ffffffe (VERNEED)      0xd10\n  0x6fffffff (VERNEEDNUM)   4\n  0x00000000 (NULL)         0x0\n",
+    "needed": [
+      "libc++.so.1",
+      "libcxxrt.so.1",
+      "libgcc_s.so.1",
+      "libc.so.7",
+      "libdl.so.1",
+      "librt.so.1",
+      "libthr.so.3"
+    ]
+  }
+]

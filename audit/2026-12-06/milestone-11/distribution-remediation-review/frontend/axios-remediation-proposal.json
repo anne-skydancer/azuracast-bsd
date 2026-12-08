@@ -1,0 +1,34 @@
+{
+  "queried_utc": "2026-12-06T10:00:01.227538+00:00",
+  "source": "https://registry.npmjs.org/axios/1.20.0",
+  "metadata_sha256": "a39c8d109ba0bb1aa5a3f759468a0225c2f2bb96eae9ef3d18d742fa35d4c873",
+  "name": "axios",
+  "proposed_version": "1.20.0",
+  "dist": {
+    "shasum": "515513445aa60e71d04b6521ca6210829ccb4786",
+    "tarball": "https://registry.npmjs.org/axios/-/axios-1.20.0.tgz",
+    "fileCount": 89,
+    "integrity": "sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==",
+    "signatures": [
+      {
+        "sig": "MEUCIBAwdHAi99YUcm6E6onTp5PLQzlwFbq0b5+1BE5K8avQAiEAqYM/GAvBe7lKa12kDtwshPBUo3Qi7I4FvcXFf4dB2bI=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ],
+    "attestations": {
+      "url": "https://registry.npmjs.org/-/npm/v1/attestations/axios@1.20.0",
+      "provenance": {
+        "predicateType": "https://slsa.dev/provenance/v1"
+      }
+    },
+    "unpackedSize": 1983343
+  },
+  "dependencies": {
+    "form-data": "^4.0.6",
+    "proxy-from-env": "^2.1.0",
+    "follow-redirects": "^1.16.0",
+    "https-proxy-agent": "^5.0.1"
+  },
+  "status": "Proposal metadata only. No package or lock was updated and this proposed artifact has not been built or qualified.",
+  "reason": "All12 currently matched axios1.18.1 advisory ranges end below1.20.0. Current source requirement^1 permits1.20.0, but a fresh reviewed lock and dependency audit are required, including its non-browser dependency graph."
+}

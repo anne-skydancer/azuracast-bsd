@@ -1,0 +1,81 @@
+{
+  "root": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend",
+  "inputs": {
+    "Recover": {
+      "source": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend/js/pages/Recover.js",
+      "manifest_key": "js/pages/Recover.js"
+    },
+    "Login": {
+      "source": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend/js/pages/Login.js",
+      "manifest_key": "js/pages/Login.js"
+    },
+    "Dashboard": {
+      "source": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend/js/pages/Dashboard.js",
+      "manifest_key": "js/pages/Dashboard.js"
+    },
+    "SetupStation": {
+      "source": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend/js/pages/Setup/Station.js",
+      "manifest_key": "js/pages/Setup/Station.js"
+    },
+    "SetupSettings": {
+      "source": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend/js/pages/Setup/Settings.js",
+      "manifest_key": "js/pages/Setup/Settings.js"
+    },
+    "SetupRegister": {
+      "source": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend/js/pages/Setup/Register.js",
+      "manifest_key": "js/pages/Setup/Register.js"
+    },
+    "PublicWebDJ": {
+      "source": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend/js/pages/Public/WebDJ.js",
+      "manifest_key": "js/pages/Public/WebDJ.js"
+    },
+    "PublicSchedule": {
+      "source": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend/js/pages/Public/Schedule.js",
+      "manifest_key": "js/pages/Public/Schedule.js"
+    },
+    "PublicRequests": {
+      "source": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend/js/pages/Public/Requests.js",
+      "manifest_key": "js/pages/Public/Requests.js"
+    },
+    "PublicPodcasts": {
+      "source": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend/js/pages/Public/Podcasts.js",
+      "manifest_key": "js/pages/Public/Podcasts.js"
+    },
+    "PublicPlayer": {
+      "source": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend/js/pages/Public/Player.js",
+      "manifest_key": "js/pages/Public/Player.js"
+    },
+    "PublicOnDemand": {
+      "source": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend/js/pages/Public/OnDemand.js",
+      "manifest_key": "js/pages/Public/OnDemand.js"
+    },
+    "PublicHistory": {
+      "source": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend/js/pages/Public/History.js",
+      "manifest_key": "js/pages/Public/History.js"
+    },
+    "PublicFullPlayer": {
+      "source": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend/js/pages/Public/FullPlayer.js",
+      "manifest_key": "js/pages/Public/FullPlayer.js"
+    },
+    "img_hexbg_dark": {
+      "source": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend/img/hexbg_dark.webp",
+      "manifest_key": "img/hexbg_dark.webp"
+    },
+    "img_hexbg": {
+      "source": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend/img/hexbg.webp",
+      "manifest_key": "img/hexbg.webp"
+    },
+    "img_header_bg": {
+      "source": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend/img/header_bg.webp",
+      "manifest_key": "img/header_bg.webp"
+    },
+    "img_generic_song": {
+      "source": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend/img/generic_song.jpg",
+      "manifest_key": "img/generic_song.jpg"
+    },
+    "Layout": {
+      "source": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/application/azuracast-bsd-source-2e531489a26d/frontend/js/layout.js",
+      "manifest_key": "js/layout.js"
+    }
+  }
+}

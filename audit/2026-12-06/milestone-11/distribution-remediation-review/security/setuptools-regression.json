@@ -1,0 +1,58 @@
+[
+  {
+    "source": "base",
+    "checks": [
+      {
+        "url": "https://example.invalid/pkg-1.0.tar.gz",
+        "rejected": false,
+        "resolved": "/tmp/m11-download-contained/pkg-1.0.tar.gz"
+      },
+      {
+        "url": "https://example.invalid/a.egg.zip",
+        "rejected": false,
+        "resolved": "/tmp/m11-download-contained/a.egg"
+      },
+      {
+        "url": "https://example.invalid/%2fhome%2fother%2foutside",
+        "rejected": false,
+        "resolved": "/home/other/outside"
+      },
+      {
+        "url": "https://example.invalid/%2ftmp%2fm11-download-contained-other%2foutside",
+        "rejected": false,
+        "resolved": "/tmp/m11-download-contained-other/outside"
+      }
+    ],
+    "network_used": false,
+    "files_written": false,
+    "passed": true
+  },
+  {
+    "source": "patched",
+    "checks": [
+      {
+        "url": "https://example.invalid/pkg-1.0.tar.gz",
+        "rejected": false,
+        "resolved": "/tmp/m11-download-contained/pkg-1.0.tar.gz"
+      },
+      {
+        "url": "https://example.invalid/a.egg.zip",
+        "rejected": false,
+        "resolved": "/tmp/m11-download-contained/a.egg"
+      },
+      {
+        "url": "https://example.invalid/%2fhome%2fother%2foutside",
+        "rejected": true,
+        "resolved": null
+      },
+      {
+        "url": "https://example.invalid/%2ftmp%2fm11-download-contained-other%2foutside",
+        "rejected": true,
+        "resolved": null
+      }
+    ],
+    "network_used": false,
+    "files_written": false,
+    "passed": true
+  }
+]

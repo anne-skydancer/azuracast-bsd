@@ -1,0 +1,85 @@
+M11 PYTHON / SETUPTOOLS / LLVM REMEDIATION REVIEW — 6 December 2026
+
+Scope and preservation
+Existing .real_1796540194 runtime packages, all prior logs and m11deps were read only. No package was installed, no qualification-jail file was modified and no administrator build was started. New preparation lives only in:
+ /home/anne/.cache/azuracast-qualification/application/milestone11/security-remediation.wjcnakxz
+The proposed overlay is not registered in Poudriere. This is a review proposal, not a clean-audit or installation receipt.
+
+1. Is setuptools genuinely required at runtime?
+No, for the current 35-root AzuraCast runtime candidate closure. The accepted 112-package manifest-derived runtime closure contains no py312-setuptools. Its only reverse runtime dependencies in the full 221-package repository are gobject-introspection, gobject-introspection-bootstrap and py312-setuptools-scm; all are outside that shipped runtime closure. Introspection/scm/build tools legitimately need it during construction, but the application runtime does not. Keep it excluded from the runtime package batch. Do not treat exclusion from the shipped set as remediation of its build-tool exposure.
+
+CVE-2025-47273 is the PackageIndex download path-containment vulnerability fixed upstream in setuptools 78.1.1. The frozen port is 63.1.0_4. Its existing 6653e747 patch only guards removed pkgutil.ImpImporter APIs; it is unrelated to the CVE.
+A wholesale setuptools major upgrade inside the pinned ports ecosystem would require a wider build-backend compatibility review. The private proposal instead retains the pinned 63.1.0 source and existing compatibility patch, adds a minimal containment guard adapted from upstream commit 250a6d17978f9f6ac3ac887091f2d32886fbbb0b, and increments the port revision to _5. Because the old recipe implements filename selection inside _download_url, it uses os.path.commonpath over absolute paths rather than a string-prefix test. This also rejects an absolute sibling-prefix escape.
+Four source harness cases run against both baseline and patched source (eight total): ordinary tar/egg URLs remain valid; absolute-path and sibling-prefix URLs are rejected only by the patch. Download methods were stubbed; no network request or out-of-stage write occurred. Patch application check succeeds against the hash-verified source. Full port construction remains unexecuted.
+
+2. Why Python still needs remediation
+Python remains runtime-required through:
+ ffmpeg-nox11 -> harfbuzz -> glib -> python312
+ ffmpeg-nox11 -> harfbuzz -> glib -> py312-packaging -> python312
+The pinned HarfBuzz port unconditionally uses glib20; GLib unconditionally declares Python and py-packaging runtime dependencies for its shipped tools. DOCS/MANPAGES/TEST toggles do not honestly remove these runtime declarations. Removing font/shaping capabilities to remove GLib would reduce FFmpeg/application functionality and is not proposed.
+
+The current Python 3.12.16_1 source still lacks the POP3/IMAP command guards. Its two external patches fix FreeBSD divert socket behavior, not these CVEs.
+Upstream initially declined stable-branch backports due compatibility changes. The later IMAP correction narrowed rejection to NUL/CR/LF and was backported to 3.13/3.14; Python3.12 is still included in the current FreeBSD affected ranges. A blind update within3.12 is therefore not a sufficient proposal.
+
+The private python312-3.12.16_2 overlay carries:
+ - IMAP: the production guard from upstream 3.14 commit 298182272a740ce2016aee2f54acbd0bba1944c1, adapted to3.12 context. It rejects NUL/CR/LF arguments and preserves the prior behavior for other control characters; no3.13+ argument-quoting machinery is claimed.
+ - POP3: the exact two-line production guard from upstream 58591540fc2140bd1a79e292af1ceea607ba957a. It rejects all C0/DEL controls. This is an explicit behavioral tightening for3.12; callers with tab/control-containing passwords can be affected, which is why it requires distribution review.
+
+The 162 source-level mail cases pass on existing unprivileged Python3.12: the unchanged source admits the test control inputs, patched POP3 rejects C0/DEL before sending, patched IMAP rejects only NUL/CR/LF while ordinary arguments and other controls retain prior behavior, and normal commands remain valid. All tests are socket free. All generated patches dry-run cleanly against the pinned source. These are focused source regression tests, not a new interpreter build or installed-package qualification.
+
+Scanner disposition remains open
+The existing FreeBSD vulnerability database is version-range based. Auditing the proposed _2 and _5 identities still returns exit1 for all three CVEs, even though source guards are prepared and regression tested. Do not suppress the findings, modify the database or call this a clean audit. Before an administrator build is requested, review the local backports and their compatibility changes and decide the explicit patched-package security disposition (or choose independently supported fixed upstream versions with a wider compatibility plan). Preserve source/patch hashes and tests. A future rebuild must verify the packaged module bytes and re-run the tests; a clean version scanner result cannot be assumed.
+
+3. Exact LLVM19 and lib32 provenance
+Only postgresql18-server directly depends on llvm19 in the accepted package graph. The frozen PostgreSQL master port explains LLVM as support for JIT-compiling SQL expressions and uses LLVM_USES=llvm:lib.
+The actual ELF32 files in llvm19-19.1.7_6.pkg are:
+ /usr/local/llvm19/lib/clang/19/lib/i386-portbld-freebsd15.1/libclang_rt.asan.so
+ /usr/local/llvm19/lib/clang/19/lib/i386-portbld-freebsd15.1/libclang_rt.ubsan_minimal.so
+ /usr/local/llvm19/lib/clang/19/lib/i386-portbld-freebsd15.1/libclang_rt.ubsan_standalone.so
+readelf confirms ELF32. Their combined DT_NEEDED entries exactly match all eight missing :32 sonames: libc++.so.1, libc.so.7, libcxxrt.so.1, libdl.so.1, libgcc_s.so.1, libm.so.5, librt.so.1 and libthr.so.3.
+The LLVM port enables COMPILER_RT by default and adds i386 runtime libraries when /usr/lib32/libc.so.7 exists in the build jail. The Poudriere jail has lib32; the qualification jail does not. These are compiler sanitizer payloads, not an AzuraCast32-bit runtime requirement.
+
+Recommended native option proposal: disable PostgreSQL LLVM
+Change the new set's configuration only:
+ databases_postgresql18-server_SET_FORCE= DOCS LZ4 NLS SSL XML ZSTD
+ databases_postgresql18-server_UNSET_FORCE= DEBUG DTRACE GSSAPI LDAP LLVM OPTIMIZED_CFLAGS PAM TZDATA
+
+An isolated native make query proves --without-llvm, no libLLVM-19.so dependency, and preservation of ICU, LZ4, NLS, SSL, XML, ZSTD and all other prior settings. All35 root make-variable queries have no IGNORE/BROKEN conditions.
+Projection from the accepted manifests after this verified single dependency-edge removal gives108 runtime packages instead of112, removing llvm19, libedit, lua53 and perl5. No :32 shared-library requirement remains in the projected runtime closure. Python remains through GLib and must be patched separately.
+PostgreSQL documents LLVM JIT as optional expression-evaluation/tuple-deforming acceleration; ordinary SQL has an interpreted path. No application source reference to PostgreSQL JIT/llvmjit was found in the inspected backend/freebsd/tests paths. Thus the option removes an optional optimization, not a required application feature identified by this review. A database/application workload and performance qualification with JIT absent is still required; functional/performance equivalence has not been executed or assumed.
+
+Alternative when SQL JIT performance must remain
+Retain PostgreSQL LLVM and set devel_llvm19_UNSET_FORCE+= COMPILER_RT in the new set. An isolated query confirms compiler-rt is absent from LLVM_ENABLE_PROJECTS, while clang/LLVM and JIT remain. This should eliminate the observed i386 sanitizer payloads after a fresh package build, but retains the large LLVM runtime and its other dependencies. It is an alternative, not the recommended dependency reduction.
+
+Prepared proposal
+Set-name proposal: m11runtime2 (not created/registered).
+Archive:
+ /home/anne/.cache/azuracast-qualification/application/milestone11/security-remediation.wjcnakxz/m11-runtime-remediation-proposal-v1.tar.gz
+SHA-256:
+ bed5dd6871da1df8d4bbab21b9c7c7a7f4199183783a467acabc880bcedadc3b
+Bytes: 57,521.
+It preserves the accepted custom Icecast/Centrifugo overlay inputs, contains the two patched ports and revised noLLVM make.conf, and retains original runtime-inputs.json as original-runtime-inputs.json while adding separately labeled proposed-runtime-inputs.json. Individual patch/source hashes, original/noLLVM queries and new package identity queries are in proposal.json and patched-port-queries.json.
+A future administrator handoff must be separately reviewed and pin this new archive/configuration, new root-owned frozen paths and new overlay/set/repository names. Do not run the old administrator script with altered pins or overwrite its accepted artifacts.
+
+Primary references
+Setuptools maintainer advisory:
+ https://github.com/pypa/setuptools/security/advisories/GHSA-5rjg-fvgr-3xxf
+Setuptools upstream fix:
+ https://github.com/pypa/setuptools/commit/250a6d17978f9f6ac3ac887091f2d32886fbbb0b
+CPython POP3 security announcement:
+ https://mail.python.org/archives/list/security-announce@python.org/thread/CBFBOWVGGUJFSGITQCCBZS4GEYYZ7ZNE/
+CPython IMAP security announcement:
+ https://mail.python.org/archives/list/security-announce@python.org/thread/DD7C7JZJYTBXMDOWKCEIEBJLBRU64OMR/
+CPython original POP3 PR and backport compatibility discussion:
+ https://github.com/python/cpython/pull/143924
+CPython narrower IMAP backport discussion:
+ https://github.com/python/cpython/pull/153137
+PostgreSQL18 JIT feature documentation:
+ https://www.postgresql.org/docs/18/jit-reason.html
+PostgreSQL18 --with-llvm build documentation:
+ https://www.postgresql.org/docs/18/install-make.html
+FreeBSD affected ranges (read 6 December2026):
+ https://vuxml.freebsd.org/freebsd/6d3488ae-2e0f-11f1-88c7-00a098b42aeb.html
+ https://vuxml.freebsd.org/freebsd/0be929a5-2e0f-11f1-88c7-00a098b42aeb.html
+ https://vuxml.freebsd.org/freebsd/690144e9-4f88-11f1-982e-00a098b42aeb.html
+

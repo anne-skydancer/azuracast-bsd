@@ -1,0 +1,38 @@
+{
+  "command": [
+    "make",
+    "-C",
+    "/usr/local/poudriere/ports/default/devel/llvm19",
+    "PORTSDIR=/usr/local/poudriere/ports/default",
+    "__MAKE_CONF=/home/anne/.cache/azuracast-qualification/application/milestone11/security-remediation.wjcnakxz/jit-retained-no-sanitizers-make.conf",
+    "PORT_DBDIR=/home/anne/.cache/azuracast-qualification/application/milestone11/security-remediation.wjcnakxz/query-options",
+    "BATCH=yes",
+    "-V",
+    "PKGNAME",
+    "-V",
+    "PORT_OPTIONS",
+    "-V",
+    "LLVM_ENABLE_PROJECTS",
+    "-V",
+    "CMAKE_ARGS",
+    "-V",
+    "LIB_DEPENDS",
+    "-V",
+    "RUN_DEPENDS",
+    "-V",
+    "IGNORE",
+    "-V",
+    "BROKEN"
+  ],
+  "values": {
+    "PKGNAME": "llvm19-19.1.7_6",
+    "PORT_OPTIONS": " BE_AMDGPU BE_STANDARD BE_WASM CLANG DOCS EXTRAS LIT LLD LLDB MLIR OPENMP POLLY PYCLANG STATIC_LIBS",
+    "LLVM_ENABLE_PROJECTS": "clang clang-tools-extra lld lldb mlir openmp polly",
+    "CMAKE_ARGS": "-DLLVM_BUILD_LLVM_DYLIB=ON -DLLVM_LINK_LLVM_DYLIB=ON -DLLVM_ENABLE_RTTI=ON -DLLVM_DEFAULT_TARGET_TRIPLE=x86_64-portbld-freebsd15.1 -DLLVM_HOST_TRIPLE=x86_64-portbld-freebsd15.1 -DLLVM_PARALLEL_LINK_JOBS=1 -DLLVM_ENABLE_Z3_SOLVER=OFF -DLLVM_ENABLE_LIBXML2=OFF -DLLVM_ENABLE_LIBEDIT=OFF -DLLVM_VERSION_SUFFIX= -DCLANG_DEFAULT_OPENMP_RUNTIME=libomp -DLLVM_ENABLE_SPHINX=ON  -DSPHINX_EXECUTABLE=/usr/local/bin/sphinx-build-3.12  -DSPHINX_WARNINGS_AS_ERRORS=OFF  -DLLVM_BUILD_DOCS=ON -DLUA_INCLUDE_DIR=/usr/local/include/lua53  -DLUA_LIBRARY=/usr/local/lib/liblua-5.3.so  -DCURSES_INCLUDE_PATH=/usr/include  -DCURSES_CURSES_LIBRARY=/usr/lib/libcurses.so  -DCURSES_FORM_LIBRARY=/usr/lib/libform.so  -DCURSES_NCURSES_LIBRARY=/usr/lib/libncurses.so  -DLLDB_ENABLE_LIBXML2=OFF  -DPANEL_LIBRARIES=/usr/lib/libpanel.so -DLIBOMPTARGET_BUILD_DEVICERTL_BCLIB=OFF  -DLIBOMPTARGET_DEP_LIBFFI_INCLUDE_DIR=\"\"  -DLIBOMPTARGET_DEP_LIBFFI_LIBRARIES=\"\" -DCLANG_PYTHON_BINDINGS_VERSIONS=3.12 -DLLVM_ENABLE_PROJECTS=\"clang;clang-tools-extra;lld;lldb;mlir;openmp;polly\" -DCMAKE_C_COMPILER:STRING=\"cc\"  -DCMAKE_CXX_COMPILER:STRING=\"c++\"  -DCMAKE_C_FLAGS:STRING=\"-O2 -pipe  -fstack-protector-strong -isystem /usr/local/include -fno-strict-aliasing \"  -DCMAKE_C_FLAGS_DEBUG:STRING=\"-O2 -pipe  -fstack-protector-strong -isystem /usr/local/include -fno-strict-aliasing \"  -DCMAKE_C_FLAGS_RELEASE:STRING=\"-O2 -pipe  -fstack-protector-strong -isystem /usr/local/include -fno-strict-aliasing  -DNDEBUG\"  -DCMAKE_CXX_FLAGS:STRING=\"-O2 -pipe -fstack-protector-strong -isystem /usr/local/include -fno-strict-aliasing   -isystem /usr/local/include \"  -DCMAKE_CXX_FLAGS_DEBUG:STRING=\"-O2 -pipe -fstack-protector-strong -isystem /usr/local/include -fno-strict-aliasing   -isystem /usr/local/include \"  -DCMAKE_CXX_FLAGS_RELEASE:STRING=\"-O2 -pipe -fstack-protector-strong -isystem /usr/local/include -fno-strict-aliasing   -isystem /usr/local/include  -DNDEBUG\"  -DCMAKE_EXE_LINKER_FLAGS:STRING=\" \"  -DCMAKE_MODULE_LINKER_FLAGS:STRING=\" \"  -DCMAKE_SHARED_LINKER_FLAGS:STRING=\" \"  -DCMAKE_INSTALL_PREFIX:PATH=\"/usr/local/llvm19\"  -DCMAKE_AUTOGEN_PARALLEL:STRING=\"16\"  -DCMAKE_BUILD_TYPE:STRING=\"Release\"  -DTHREADS_HAVE_PTHREAD_ARG:BOOL=YES  -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=YES  -DCMAKE_VERBOSE_MAKEFILE:BOOL=ON  -DFETCHCONTENT_FULLY_DISCONNECTED:BOOL=ON -DCMAKE_COLOR_MAKEFILE:BOOL=OFF -GNinja -DPython_ADDITIONAL_VERSIONS=3.12 -DPython_EXECUTABLE:FILEPATH=\"/usr/local/bin/python3.12\" -DPython3_EXECUTABLE:FILEPATH=\"/usr/local/bin/python3.12\" -DBOOST_PYTHON_SUFFIX:STRING=312",
+    "LIB_DEPENDS": "libzstd.so:archivers/zstd liblua-5.3.so:lang/lua53 libedit.so.0:devel/libedit",
+    "RUN_DEPENDS": "/usr/local/bin/python3.12:lang/python312 perl5>=5.42.r<5.43:lang/perl5.42 ",
+    "IGNORE": "",
+    "BROKEN": ""
+  },
+  "stderr": ""
+}

@@ -1,0 +1,13 @@
+{
+  "archive": "/home/anne/.cache/azuracast-qualification/application/milestone11/distribution-payload.zkkrq4qc/distribution-artifacts/azuracast-production-vendor-2e531489a26d.tar.gz",
+  "sha256": "6bab2d1eccd358cb702bc2a2793cf9f19c8f009d08b5b02e7a8b4d338d9acf92",
+  "bytes": 16165705,
+  "members": 12241,
+  "production_packages": 134,
+  "composer_lock_sha256": "5b0dbd8575859872a9a9133741e4c7b6031bacb89caf2e02819d8171f8dcbc4b",
+  "source_commit": "2e531489a26d04d0ecad334f8b2b9f1d07d918e7",
+  "two_vendor_constructions_identical": true,
+  "audit_exit": 0,
+  "installed": false,
+  "platform_check_scope": "existing private PHP build tool; uninstalled candidate platform qualification remains gated"
+}

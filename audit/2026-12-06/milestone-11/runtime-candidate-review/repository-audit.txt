@@ -1,0 +1,900 @@
+/var/db/pkg/vuln.xml size=10677300 mtime=1796428812 owner=root mode=-r--r--r--
+SHA256 (/var/db/pkg/vuln.xml) = 9b35efb1ae00cd4b7ab3ba8f4bdd4b252e27b6ca541bab8d0f1525c0c1560f89
+
+=== aom-3.15.3_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== autoconf-2.73_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== autoconf-switch-20220527 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== automake-1.20_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== bash-5.3.20_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== bash-completion-2.18.0,2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== bash-completion-freebsd-1.6.1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== bash-completion-zfs-2.4.1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== bison-3.8.2_3,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== brotli-1.2.1_2,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== ca_root_nss-3.135 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== centrifugo-6.10.4 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== cmake-core-3.31.12_4 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== curl-8.23.0_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== dav1d-1.5.5_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== docbook-1.5 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== docbook-sgml-4.5_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== docbook-xml-5.0_3 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== docbook-xsl-1.79.1_1,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== expat-2.11.0_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== ffmpeg-nox11-9.0.2_5,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== fontconfig-2.18.4,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== freetype2-2.14.3_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== fribidi-1.0.18_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== gettext-runtime-1.0_2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== gettext-tools-1.0_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== giflib-6.1.3_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== glib-2.88.3_1,2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== glib-bootstrap-2.88.3_1,2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== gmake-4.4.1_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== gmp-6.3.0_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== gnutls-3.8.14_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== go127-1.27.4 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== gobject-introspection-1.86.0,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== gobject-introspection-bootstrap-1.86.0,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== gperf-3.3_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== graphite2-1.3.15_2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== gtk-doc-1.37.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== harfbuzz-15.2.0_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== help2man-1.49.3_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== icecast-azuracast-2.5.0_2,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== icu-76.1_1,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== indexinfo-0.3.1_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== iso8879-1986_3 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== jbigkit-2.1_3 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== jpeg-turbo-3.2.1_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== jsoncpp-1.9.8_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== lame-4.0_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== lcms2-2.20_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== lerc-4.3.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libass-0.17.5_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libbluray-1.5.1_1,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libdeflate-1.26 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libdvdnav-7.0.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libdvdread-7.1.1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libedit-3.1.20260512_1,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libffi-3.8.2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libgcrypt-1.12.4_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libgd-2.3.3_14,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libgpg-error-1.62 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libiconv-1.18_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libidn2-2.3.8 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libigloo-0.9.5 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== liblz4-1.11.1_1,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libmaxminddb-1.14.1_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libnghttp2-1.71.0_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libogg-1.3.6,4 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libpsl-0.23.3 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libsodium-1.0.22 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libssh2-1.11.1_2,3 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libtasn1-4.21.0_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libtextstyle-1.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libtheora-1.2.0_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libtool-2.6.2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libudfread-1.2.0_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libunibreak-7.0,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libunistring-1.5 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libuv-1.52.1_2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libvorbis-1.3.7_3,3 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libvpx-1.17.0_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libx264-0.165.3223_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libxml2-2.15.4_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libxslt-1.1.45_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libyaml-0.2.7 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== libzip-1.12.1_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== llvm19-19.1.7_6 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== lua53-5.3.6_2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== lua54-5.4.8_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== m4-1.4.21_1,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== meson-1.12.1,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== mpdecimal-4.0.1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== mpg123-1.34.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== muon-0.7.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== nasm-3.02,2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== nettle-3.10.2_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== nginx-1.30.8_5,3 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== ninja-1.13.2,4 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== oniguruma-6.9.10_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== opus-1.6.1_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== p11-kit-0.26.6_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== p5-Locale-gettext-1.07 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== p5-Locale-libintl-1.37 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== p5-Text-Unidecode-1.30 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== p5-Unicode-EastAsianWidth-12.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== pcre2-10.49_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== perl5-5.42.3_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-ctype-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-curl-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-dom-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-ffi-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-fileinfo-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-filter-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-gd-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-gmp-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-iconv-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-intl-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-maxminddb-1.15.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-mbstring-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-pdo-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-pdo_pgsql-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-redis-6.3.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-session-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-simplexml-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-sockets-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-sodium-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-tokenizer-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-xml-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-xmlreader-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-xmlwriter-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-zip-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== php85-zlib-8.5.13_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== pkg-2.9.4 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== pkgconf-3.0.11,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== png-1.6.59_2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== postgresql18-client-18.7 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== postgresql18-server-18.7 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== public_suffix_list-20261130 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-CommonMark-0.9.1_2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-Jinja2-3.1.6_2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-alabaster-1.0.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-babel-2.19.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-build-1.6.1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-calver-2025.10.20 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-certifi-2026.11.20 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-charset-normalizer-3.5.3 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-cython-3.2.9 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-docutils-0.22.4,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-flit-core-3.12.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-future-1.0.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-gi-docgen-2026.1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-hatch-vcs-0.5.0_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-hatchling-1.33.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-idna-3.20 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-imagesize-2.0.1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-installer-1.1.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-markdown-3.11.3 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-markdown-it-py-4.3.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-markupsafe-3.0.4 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-mdit-py-plugins-0.7.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-mdurl-0.1.2_2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-myst-parser-5.2.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-packaging-26.3 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-parameterized-0.9.0_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-pathspec-1.1.1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-pexpect-4.9.0_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-pluggy-1.7.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-poetry-core-2.5.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-ptyprocess-0.7.0_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-pygments-2.21.0_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-pyproject-hooks-1.3.3 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-pysocks-1.7.1_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-pystemmer-3.1.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-pyyaml-6.0.4 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-recommonmark-0.5.0_3 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-requests-2.34.2_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-roman-numerals-4.1.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-setuptools-63.1.0_4 ===
+py312-setuptools-63.1.0_4 is vulnerable:
+  py-setuptools -- Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')
+  CVE: CVE-2025-47273
+  WWW: https://vuxml.FreeBSD.org/freebsd/690144e9-4f88-11f1-982e-00a098b42aeb.html
+
+1 problem(s) in 1 package(s) found.
+AUDIT_EXIT=1
+
+=== py312-setuptools-scm-9.2.2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-smartypants-2.0.2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-snowballstemmer-3.1.1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-sphinx-9.0.4_1,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-sphinx-markdown-tables-0.0.17_2,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-sphinxcontrib-applehelp-2.0.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-sphinxcontrib-devhelp-2.0.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-sphinxcontrib-htmlhelp-2.1.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-sphinxcontrib-jsmath-1.0.1_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-sphinxcontrib-qthelp-2.0.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-sphinxcontrib-serializinghtml-2.0.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-toml-0.10.2_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-tomlkit-0.15.2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-trove-classifiers-2026.9.21.13 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-typing-extensions-4.16.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-typogrify-2.1.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-urllib3-2.8.0_1,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-wheel-0.48.0_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== py312-wheel044-0.44.0_2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== python312-3.12.16_1 ===
+python312-3.12.16_1 is vulnerable:
+  Python -- poplib module, when passed a user-controlled command, can have additional commands injected using newlines
+  CVE: CVE-2025-15367
+  WWW: https://vuxml.FreeBSD.org/freebsd/6d3488ae-2e0f-11f1-88c7-00a098b42aeb.html
+
+  Python -- imaplib module, when passed a user-controlled command, can have additional commands injected using newlines
+  CVE: CVE-2025-15366
+  WWW: https://vuxml.FreeBSD.org/freebsd/0be929a5-2e0f-11f1-88c7-00a098b42aeb.html
+
+2 problem(s) in 1 package(s) found.
+AUDIT_EXIT=1
+
+=== re2c-4.6_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== readline-8.3.6_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== rhash-1.4.6_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== samurai-1.3_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== sdocbook-xml-1.1_2,2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== sftpgo-2.7.6_3 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== snowballstemmer-3.2.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== speex-1.2.1_2,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== speexdsp-1.2.1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== srt-1.5.7_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== svt-av1-4.3.1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== swig-4.4.1_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== texi2html-5.0_5,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== texinfo-7.3_4,1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== tiff-4.7.2_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== valkey-9.2.1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== vmaf-3.2.1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== webp-1.6.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== x265-4.3_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== xmlcatmgr-2.2_4 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== xmlcharent-0.3_2 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== xxd-9.2.1302_1 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0
+
+=== zstd-1.6.0 ===
+0 problem(s) in 0 package(s) found.
+AUDIT_EXIT=0

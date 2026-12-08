@@ -1,0 +1,29 @@
+{
+  "source_commit": "2e531489a26d04d0ecad334f8b2b9f1d07d918e7",
+  "archive": "/home/anne/.cache/azuracast-qualification/application/milestone11/frontend-preparation.C4F55obE/frontend-build-config-2e531489a26d.tar.gz",
+  "sha256": "23f9ccc27b5cb233d87f69d385ddfd6fd2b0c6653c87c293d8d2b4a4a73e306c",
+  "bytes": 8288,
+  "member_count": 3,
+  "members": [
+    {
+      "path": "biome.json",
+      "git_object": "30b5540a484a0caf136402a5a87fb5d2f3edc404",
+      "sha256": "54811ebdbd2108d2646614ec9618c147f2106b2a238574d9c02b5e4157cf376a",
+      "bytes": 2512
+    },
+    {
+      "path": ".editorconfig",
+      "git_object": "b4013cfa7b3b2d8fca05b857807e1c51ac567ec1",
+      "sha256": "482d5f18d5db5ebee0493c850c2a17ffd82208642011eeaba80bd588cf0c7aa3",
+      "bytes": 48121
+    },
+    {
+      "path": ".gitignore",
+      "git_object": "da0166576f8ebe49fed384d08309b7910ca11253",
+      "sha256": "453eeb74752924841d0bbd18c84eff0843ad9f0e65a20fea5aae561d2465789a",
+      "bytes": 1126
+    }
+  ],
+  "two_generations_identical": true,
+  "role": "Build-only supplemental inputs omitted by original source-only archive; no original artifact overwritten; empty private Git metadata is not included."
+}

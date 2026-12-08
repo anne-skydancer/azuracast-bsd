@@ -1,0 +1,14 @@
+{
+  "cpython-imap-3.14.patch": {
+    "sha256": "aa4e8712585cbe38182f7a33c63107d8199baee014d37e8355cfef8969c11ecd",
+    "bytes": 3605
+  },
+  "cpython-pop3.patch": {
+    "sha256": "84aec94559c23af50168b877d7c27d68d75aaf49c2d0b980f9587f814fec4a6c",
+    "bytes": 2297
+  },
+  "setuptools-path-traversal.patch": {
+    "sha256": "a0b8d587eabf9548074eadd945adac875843a18faa1444212bdf60f9bbb454f6",
+    "bytes": 1919
+  }
+}

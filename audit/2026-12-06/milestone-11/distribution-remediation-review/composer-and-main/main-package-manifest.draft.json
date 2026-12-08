@@ -1,0 +1,170 @@
+{
+  "name": "azuracast-bsd",
+  "version": "0.0.0.g2e531489a26d",
+  "origin": "local/azuracast-bsd",
+  "comment": "M11 native AzuraCast-BSD application payload candidate",
+  "maintainer": "local-build",
+  "www": "https://www.azuracast.com/",
+  "prefix": "/usr/local",
+  "abi": "FreeBSD:15:amd64",
+  "arch": "freebsd:15:x86:64",
+  "licenselogic": "single",
+  "licenses": [
+    "AGPLv3+"
+  ],
+  "deps": {
+    "php85": {
+      "origin": "lang/php85",
+      "version": "8.5.13_1"
+    },
+    "postgresql18-server": {
+      "origin": "databases/postgresql18-server",
+      "version": "18.7"
+    },
+    "postgresql18-client": {
+      "origin": "databases/postgresql18-client",
+      "version": "18.7"
+    },
+    "valkey": {
+      "origin": "databases/valkey",
+      "version": "9.2.1"
+    },
+    "nginx": {
+      "origin": "www/nginx",
+      "version": "1.30.8_5,3"
+    },
+    "ffmpeg-nox11": {
+      "origin": "multimedia/ffmpeg",
+      "version": "9.0.2_5,1"
+    },
+    "php85-redis": {
+      "origin": "databases/php-redis",
+      "version": "6.3.0"
+    },
+    "php85-maxminddb": {
+      "origin": "devel/php-maxminddb",
+      "version": "1.15.0"
+    },
+    "php85-pdo": {
+      "origin": "databases/php85-pdo",
+      "version": "8.5.13_1"
+    },
+    "php85-pdo_pgsql": {
+      "origin": "databases/php85-pdo_pgsql",
+      "version": "8.5.13_1"
+    },
+    "php85-session": {
+      "origin": "www/php85-session",
+      "version": "8.5.13_1"
+    },
+    "php85-filter": {
+      "origin": "security/php85-filter",
+      "version": "8.5.13_1"
+    },
+    "php85-zip": {
+      "origin": "archivers/php85-zip",
+      "version": "8.5.13_1"
+    },
+    "php85-sockets": {
+      "origin": "net/php85-sockets",
+      "version": "8.5.13_1"
+    },
+    "php85-gmp": {
+      "origin": "math/php85-gmp",
+      "version": "8.5.13_1"
+    },
+    "php85-ffi": {
+      "origin": "devel/php85-ffi",
+      "version": "8.5.13_1"
+    },
+    "php85-curl": {
+      "origin": "ftp/php85-curl",
+      "version": "8.5.13_1"
+    },
+    "php85-fileinfo": {
+      "origin": "sysutils/php85-fileinfo",
+      "version": "8.5.13_1"
+    },
+    "php85-gd": {
+      "origin": "graphics/php85-gd",
+      "version": "8.5.13_1"
+    },
+    "php85-iconv": {
+      "origin": "converters/php85-iconv",
+      "version": "8.5.13_1"
+    },
+    "php85-intl": {
+      "origin": "devel/php85-intl",
+      "version": "8.5.13_1"
+    },
+    "php85-mbstring": {
+      "origin": "converters/php85-mbstring",
+      "version": "8.5.13_1"
+    },
+    "php85-ctype": {
+      "origin": "textproc/php85-ctype",
+      "version": "8.5.13_1"
+    },
+    "php85-dom": {
+      "origin": "textproc/php85-dom",
+      "version": "8.5.13_1"
+    },
+    "php85-simplexml": {
+      "origin": "textproc/php85-simplexml",
+      "version": "8.5.13_1"
+    },
+    "php85-xml": {
+      "origin": "textproc/php85-xml",
+      "version": "8.5.13_1"
+    },
+    "php85-xmlreader": {
+      "origin": "textproc/php85-xmlreader",
+      "version": "8.5.13_1"
+    },
+    "php85-xmlwriter": {
+      "origin": "textproc/php85-xmlwriter",
+      "version": "8.5.13_1"
+    },
+    "php85-zlib": {
+      "origin": "archivers/php85-zlib",
+      "version": "8.5.13_1"
+    },
+    "php85-sodium": {
+      "origin": "security/php85-sodium",
+      "version": "8.5.13_1"
+    },
+    "php85-tokenizer": {
+      "origin": "devel/php85-tokenizer",
+      "version": "8.5.13_1"
+    },
+    "icecast-azuracast": {
+      "origin": "audio/icecast-azuracast",
+      "version": "2.5.0_2,1"
+    },
+    "sftpgo": {
+      "origin": "ftp/sftpgo",
+      "version": "2.7.6_3"
+    },
+    "zstd": {
+      "origin": "archivers/zstd",
+      "version": "1.6.0"
+    },
+    "centrifugo": {
+      "origin": "net/centrifugo",
+      "version": "6.10.4"
+    },
+    "azuracast-engine": {
+      "origin": "local/azuracast-engine",
+      "version": "0.1.0.g2e531489a26d"
+    },
+    "azuracast-native-helper": {
+      "origin": "local/azuracast-native-helper",
+      "version": "0.1.0.g2e531489a26d"
+    }
+  },
+  "annotations": {
+    "source_commit": "2e531489a26d04d0ecad334f8b2b9f1d07d918e7",
+    "qualification": "UNINSTALLED PROTOTYPE; runtime security, frontend security and installed native qualification are open",
+    "runtime_dependency_pins": "Accepted runtime snapshot .real_1796540194; regenerate against reviewed remediation build before installation"
+  }
+}

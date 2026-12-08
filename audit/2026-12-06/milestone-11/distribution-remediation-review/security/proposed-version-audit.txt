@@ -1,0 +1,18 @@
+python312-3.12.16_2 is vulnerable:
+  Python -- poplib module, when passed a user-controlled command, can have additional commands injected using newlines
+  CVE: CVE-2025-15367
+  WWW: https://vuxml.FreeBSD.org/freebsd/6d3488ae-2e0f-11f1-88c7-00a098b42aeb.html
+
+  Python -- imaplib module, when passed a user-controlled command, can have additional commands injected using newlines
+  CVE: CVE-2025-15366
+  WWW: https://vuxml.FreeBSD.org/freebsd/0be929a5-2e0f-11f1-88c7-00a098b42aeb.html
+
+2 problem(s) in 1 package(s) found.
+PYTHON_AUDIT_EXIT=1
+py312-setuptools-63.1.0_5 is vulnerable:
+  py-setuptools -- Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')
+  CVE: CVE-2025-47273
+  WWW: https://vuxml.FreeBSD.org/freebsd/690144e9-4f88-11f1-982e-00a098b42aeb.html
+
+1 problem(s) in 1 package(s) found.
+SETUPTOOLS_AUDIT_EXIT=1
