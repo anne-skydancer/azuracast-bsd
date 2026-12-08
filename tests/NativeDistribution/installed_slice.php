@@ -104,6 +104,8 @@ if ($action === 'preservation') {
         $values = $em->getConnection()->fetchAllAssociative('SELECT * FROM ' . $table . ' ORDER BY id');
         foreach ($values as &$value) {
             // Playback progress can advance while preservation is observed; retain every configuration/ownership field.
+            // Storage usage is maintained asynchronously; retain every storage configuration field.
+            if ($table === 'storage_location') { unset($value['storage_used']); }
             if ($table === 'station_playlists') { unset($value['played_at'], $value['queue_reset_at']); }
             if ($table === 'station_playlist_media') { unset($value['last_played'], $value['is_queued']); }
         }
