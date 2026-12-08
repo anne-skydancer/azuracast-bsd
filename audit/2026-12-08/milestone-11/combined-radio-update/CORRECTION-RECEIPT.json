@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "change": "Preserve current PF management-network removal; add only proxy-out to application9443",
+  "only_changed_bundle_member": "pf.candidate.conf",
+  "prior_attempt": "2Vu9wFjZ",
+  "prior_application_stop_requested": false,
+  "prior_phases": {},
+  "prior_marker_preserved": true,
+  "new_once_marker": "/root/radio-public-proxy-v2.once",
+  "root_batch_executed": false,
+  "wrapper_sha256": "ac8310aa8e0fd5c78e5fefcd164f7fb525f6404d8aad9ac0f09b4b377a2af404"
+}
