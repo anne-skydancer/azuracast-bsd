@@ -1,0 +1,16 @@
+{
+  "module": "/home/anne/.cache/azuracast-qualification/application/milestone11/certificate-cli-app-refresh-a9d4/package-update.py",
+  "module_sha256": "0144f37cf8aa86bf6065a9e161990f1e64d4592391fc79fb6c0485e874cc1c97",
+  "package_inputs": "/home/anne/.cache/azuracast-qualification/application/milestone11/certificate-cli-app-refresh-a9d4/package-inputs-app-refresh.tar.gz",
+  "package_inputs_sha256": "88e481da7df47033d8f940fe0a1b80d3ef7773df0a9798ebb436611bf5c77d44",
+  "source_revision": "a9d4ebd946eb41c6ea5dbb6f045ada8b1502be70",
+  "engine_source_revision": "4cd2747ed2b002a29a17d2b6f25d31023a134a7d",
+  "count": 2,
+  "application_version": "0.11.0.1796758988.ga9d4ebd946eb",
+  "engine_package_sha256": "4c9cf63db8164b5336d9b779648e75f6bf7dfe61172f8c064dea6275ab66541e",
+  "certificate_cli_sha256": "de361d27af8e0e323b5fb8b774f60c5cef80f5b09ae74d76692dd2e7940fea43",
+  "fixture": "/home/anne/.cache/azuracast-qualification/application/milestone11/certificate-cli-full.jjmhe0dv/result.json",
+  "application_constructed": false,
+  "engine_rebuilt": false,
+  "installed": false
+}

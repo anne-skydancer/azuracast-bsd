@@ -1,0 +1,357 @@
+{
+  "work": "/home/anne/.cache/azuracast-qualification/application/milestone11/certificate-cli-full.jjmhe0dv",
+  "uid": 1001,
+  "production_vendor": "/home/anne/.cache/azuracast-qualification/application/milestone11/stereo-package-upgrade-20261208/qualified-app-stage/stage/usr/local/share/azuracast/vendor",
+  "old_cli_sha256": "143ec309d23c1875c82ab028d72827c5549fa9e8f75bf303569d9c0d57e6bef4",
+  "fixed_cli_sha256": "de361d27af8e0e323b5fb8b774f60c5cef80f5b09ae74d76692dd2e7940fea43",
+  "scope": "Exact CLI entry point, isolated native-owned nginx and generated fixture TLS; no infrastructure credentials/services",
+  "commands": [
+    {
+      "label": "old-cli-before-input",
+      "exit": 1,
+      "expected_exit": 1,
+      "json": null
+    },
+    {
+      "label": "owned-nginx-start",
+      "exit": 0,
+      "expected_exit": 0,
+      "json": {
+        "nginx": {
+          "desired": "running",
+          "phase": "alive",
+          "processes": [
+            {
+              "pid": 72830,
+              "ppid": 1,
+              "uid": 1001,
+              "jail": 0,
+              "group": 72830,
+              "session": 72830,
+              "started": "Tue Dec  8 19:44:20 2026",
+              "state": "SsJ",
+              "name": "daemon"
+            },
+            {
+              "pid": 72918,
+              "ppid": 72830,
+              "uid": 1001,
+              "jail": 0,
+              "group": 72830,
+              "session": 72830,
+              "started": "Tue Dec  8 19:44:20 2026",
+              "state": "SJ",
+              "name": "nginx"
+            },
+            {
+              "pid": 88325,
+              "ppid": 72918,
+              "uid": 1001,
+              "jail": 0,
+              "group": 72830,
+              "session": 72830,
+              "started": "Tue Dec  8 19:44:20 2026",
+              "state": "SJ",
+              "name": "nginx"
+            }
+          ],
+          "owner_pid": 72830,
+          "child_pid": 72918,
+          "attempts": 1,
+          "normal_cycles": 0,
+          "resume": false,
+          "generation": "9f56b8d2205d0710819be4fbb581510fbb51630f07273a5503857c075db1f76f",
+          "ready": null,
+          "observation_complete": true
+        }
+      }
+    },
+    {
+      "label": "owned-status-before",
+      "exit": 0,
+      "expected_exit": 0,
+      "json": {
+        "nginx": {
+          "desired": "running",
+          "phase": "alive",
+          "processes": [
+            {
+              "pid": 72830,
+              "ppid": 1,
+              "uid": 1001,
+              "jail": 0,
+              "group": 72830,
+              "session": 72830,
+              "started": "Tue Dec  8 19:44:20 2026",
+              "state": "SsJ",
+              "name": "daemon"
+            },
+            {
+              "pid": 72918,
+              "ppid": 72830,
+              "uid": 1001,
+              "jail": 0,
+              "group": 72830,
+              "session": 72830,
+              "started": "Tue Dec  8 19:44:20 2026",
+              "state": "SJ",
+              "name": "nginx"
+            },
+            {
+              "pid": 88325,
+              "ppid": 72918,
+              "uid": 1001,
+              "jail": 0,
+              "group": 72830,
+              "session": 72830,
+              "started": "Tue Dec  8 19:44:20 2026",
+              "state": "SJ",
+              "name": "nginx"
+            }
+          ],
+          "owner_pid": 72830,
+          "child_pid": 72918,
+          "attempts": 1,
+          "normal_cycles": 0,
+          "resume": false,
+          "generation": "9f56b8d2205d0710819be4fbb581510fbb51630f07273a5503857c075db1f76f",
+          "ready": null,
+          "observation_complete": true
+        }
+      }
+    },
+    {
+      "label": "actual-cli-import",
+      "exit": 0,
+      "expected_exit": 0,
+      "json": {
+        "cleanup_pending": false,
+        "status": "passed",
+        "certificate": {
+          "sha256": "010ecc944a43e17a421d4d195c881113dc9e7f4e71599925a53018d915f3aebb",
+          "valid_until": 1796845460,
+          "subject_alt_name": "DNS:bsdbuild.skydancerfamily.net"
+        },
+        "previous_retained": true,
+        "nginx_reloaded": true,
+        "audio_restarted": false
+      }
+    },
+    {
+      "label": "owned-status-after-import",
+      "exit": 0,
+      "expected_exit": 0,
+      "json": {
+        "nginx": {
+          "desired": "running",
+          "phase": "alive",
+          "processes": [
+            {
+              "pid": 16826,
+              "ppid": 72918,
+              "uid": 1001,
+              "jail": 0,
+              "group": 72830,
+              "session": 72830,
+              "started": "Tue Dec  8 19:44:20 2026",
+              "state": "SJ",
+              "name": "nginx"
+            },
+            {
+              "pid": 72830,
+              "ppid": 1,
+              "uid": 1001,
+              "jail": 0,
+              "group": 72830,
+              "session": 72830,
+              "started": "Tue Dec  8 19:44:20 2026",
+              "state": "SsJ",
+              "name": "daemon"
+            },
+            {
+              "pid": 72918,
+              "ppid": 72830,
+              "uid": 1001,
+              "jail": 0,
+              "group": 72830,
+              "session": 72830,
+              "started": "Tue Dec  8 19:44:20 2026",
+              "state": "SJ",
+              "name": "nginx"
+            }
+          ],
+          "owner_pid": 72830,
+          "child_pid": 72918,
+          "attempts": 1,
+          "normal_cycles": 0,
+          "resume": false,
+          "generation": "9f56b8d2205d0710819be4fbb581510fbb51630f07273a5503857c075db1f76f",
+          "ready": null,
+          "observation_complete": true
+        }
+      }
+    },
+    {
+      "label": "actual-cli-rollback",
+      "exit": 0,
+      "expected_exit": 0,
+      "json": {
+        "status": "passed",
+        "rolled_back": true,
+        "sha256": "09671a28d60de626e6479f2f758b7088dddad6b8a33a33bd98ed494654a1127a"
+      }
+    },
+    {
+      "label": "actual-cli-wrong-san",
+      "exit": 1,
+      "expected_exit": 1,
+      "json": {
+        "status": "failed",
+        "stage": "certificate-import",
+        "error_class": "RuntimeException"
+      }
+    },
+    {
+      "label": "owned-nginx-stop",
+      "exit": 0,
+      "expected_exit": 0,
+      "json": {
+        "nginx": {
+          "desired": "stopped",
+          "phase": "stopped",
+          "processes": [],
+          "owner_pid": null,
+          "child_pid": null,
+          "attempts": 1,
+          "normal_cycles": 0,
+          "resume": false,
+          "generation": "9f56b8d2205d0710819be4fbb581510fbb51630f07273a5503857c075db1f76f",
+          "ready": null,
+          "observation_complete": true
+        }
+      }
+    }
+  ],
+  "old_cli_failure_before_reading_input": null,
+  "passed": true,
+  "actual_cli_import_passed": true,
+  "actual_cli_rollback_passed": true,
+  "wrong_san_rejected_without_leaf_change": true,
+  "old_fingerprint": "09671a28d60de626e6479f2f758b7088dddad6b8a33a33bd98ed494654a1127a",
+  "new_fingerprint": "010ecc944a43e17a421d4d195c881113dc9e7f4e71599925a53018d915f3aebb",
+  "owned_status_before": {
+    "nginx": {
+      "desired": "running",
+      "phase": "alive",
+      "processes": [
+        {
+          "pid": 72830,
+          "ppid": 1,
+          "uid": 1001,
+          "jail": 0,
+          "group": 72830,
+          "session": 72830,
+          "started": "Tue Dec  8 19:44:20 2026",
+          "state": "SsJ",
+          "name": "daemon"
+        },
+        {
+          "pid": 72918,
+          "ppid": 72830,
+          "uid": 1001,
+          "jail": 0,
+          "group": 72830,
+          "session": 72830,
+          "started": "Tue Dec  8 19:44:20 2026",
+          "state": "SJ",
+          "name": "nginx"
+        },
+        {
+          "pid": 88325,
+          "ppid": 72918,
+          "uid": 1001,
+          "jail": 0,
+          "group": 72830,
+          "session": 72830,
+          "started": "Tue Dec  8 19:44:20 2026",
+          "state": "SJ",
+          "name": "nginx"
+        }
+      ],
+      "owner_pid": 72830,
+      "child_pid": 72918,
+      "attempts": 1,
+      "normal_cycles": 0,
+      "resume": false,
+      "generation": "9f56b8d2205d0710819be4fbb581510fbb51630f07273a5503857c075db1f76f",
+      "ready": null,
+      "observation_complete": true
+    }
+  },
+  "owned_status_after_import": {
+    "nginx": {
+      "desired": "running",
+      "phase": "alive",
+      "processes": [
+        {
+          "pid": 16826,
+          "ppid": 72918,
+          "uid": 1001,
+          "jail": 0,
+          "group": 72830,
+          "session": 72830,
+          "started": "Tue Dec  8 19:44:20 2026",
+          "state": "SJ",
+          "name": "nginx"
+        },
+        {
+          "pid": 72830,
+          "ppid": 1,
+          "uid": 1001,
+          "jail": 0,
+          "group": 72830,
+          "session": 72830,
+          "started": "Tue Dec  8 19:44:20 2026",
+          "state": "SsJ",
+          "name": "daemon"
+        },
+        {
+          "pid": 72918,
+          "ppid": 72830,
+          "uid": 1001,
+          "jail": 0,
+          "group": 72830,
+          "session": 72830,
+          "started": "Tue Dec  8 19:44:20 2026",
+          "state": "SJ",
+          "name": "nginx"
+        }
+      ],
+      "owner_pid": 72830,
+      "child_pid": 72918,
+      "attempts": 1,
+      "normal_cycles": 0,
+      "resume": false,
+      "generation": "9f56b8d2205d0710819be4fbb581510fbb51630f07273a5503857c075db1f76f",
+      "ready": null,
+      "observation_complete": true
+    }
+  },
+  "nginx_master_identity_preserved": true,
+  "fixture_credentials_and_pem_absent_from_cli_output": true,
+  "cleanup": {
+    "nginx": {
+      "desired": "stopped",
+      "phase": "stopped",
+      "processes": [],
+      "owner_pid": null,
+      "child_pid": null,
+      "attempts": 1,
+      "normal_cycles": 0,
+      "resume": false,
+      "generation": "9f56b8d2205d0710819be4fbb581510fbb51630f07273a5503857c075db1f76f",
+      "ready": null,
+      "observation_complete": true
+    }
+  }
+}
