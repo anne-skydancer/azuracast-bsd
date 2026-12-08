@@ -1,0 +1,2 @@
+# Preserve immutable native evidence bytes across receiving mirrors.
+* -text
