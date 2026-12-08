@@ -1,0 +1,29 @@
+One authenticated initialized-state repair/remaining-tests launch on Gatekeeper.
+No package installation/replacement, bootstrap replay, fixture setup, old launcher reset
+or new doas rule. Only the two exact PHP source deltas and missing existing proxy template,
+then the existing station4/5 broadcasting assertions, log rotation and named jail boot tests.
+The job detaches once without automatic retry. Keep all original state/evidence.
+
+```zsh
+doas /bin/sh -s <<'M11_INITIALIZED_CONTINUE'
+set -eu
+PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
+export PATH
+umask 077
+[ "$(hostname)" = gatekeeper.skydancerfamily.net ]
+[ "$(sysctl -n security.jail.jailed)" = 0 ]
+[ ! -e /root/m11-initialized-station-repair.once ]
+source=/jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone11/initialized-continuation.9ntwi7my
+work=$(mktemp -d /root/m11-initialized-launch.XXXXXXXX)
+for name in continue.py azuractl.php NativeConfiguration.php initialized_continuation.py installed_slice.php repair-proxy.php; do
+    install -o root -g wheel -m 0400 "$source/$name" "$work/$name"
+done
+[ "$(sha256 -q "$work/continue.py")" = 4865ba090d35934e9bf347a108fb2cfab19ecf436f5cfba99821393dedb71e8c ]
+/usr/sbin/daemon -f -o "$work/launcher.log" /usr/bin/env -i PATH="$PATH" HOME=/root USER=root LOGNAME=root LC_ALL=C /usr/local/bin/python3.12 -I "$work/continue.py"
+printf 'Detached initialized continuation: %s\n' "$work"
+M11_INITIALIZED_CONTINUE
+```
+
+Reply done after the detached-launch receipt. The agent retrieves progress/evidence itself
+through existing anne access; no user log copying. No reinstall or bootstrap occurs.
+If the launch is refused, preserve its output/state; do not reset or repeat.

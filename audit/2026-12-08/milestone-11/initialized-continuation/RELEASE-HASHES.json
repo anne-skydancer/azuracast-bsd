@@ -1,0 +1,46 @@
+{
+  "source_revision": "31616223bdb5602f47707e071496674cac176d2e",
+  "base_package_application_revision": "dae587a367e56479aba2202de0fb7312b9dd08ab",
+  "packaging_revision": "23cb9b08d25b979279d1b47776ad3a8818676c89",
+  "native_directory": "/home/anne/.cache/azuracast-qualification/application/milestone11/initialized-continuation.9ntwi7my",
+  "gatekeeper_directory": "/jails/build-bsd/home/anne/.cache/azuracast-qualification/application/milestone11/initialized-continuation.9ntwi7my",
+  "host_script_sha256": "4865ba090d35934e9bf347a108fb2cfab19ecf436f5cfba99821393dedb71e8c",
+  "payload_sha256": {
+    "azuractl.php": "100caac2fe12a1f0cbc31c6128fbc53bc39a44c041a42b91578f9a29760434fd",
+    "NativeConfiguration.php": "6c1d733ebc2ff11972b2a27c8d4c949efae94cbac33d8debfcf59ac2596a76e6",
+    "initialized_continuation.py": "90464cf4acef40a0ab21f0f4b4b5720f099e35e6e12bea92af1db64524255bf7",
+    "installed_slice.php": "e7bd356efd3e7c473f5edcbdd410b4cb249b899cf9534e86a5ac63060e98f8af",
+    "repair-proxy.php": "44d855eb25d3851708e9f38d9d2874f7b5534bab09ae977345e929eca164b266"
+  },
+  "patches": {
+    "azuractl.php": {
+      "target": "usr/local/share/azuracast/backend/bin/azuractl",
+      "old": "e39c61dded6a667ab707ee8a1d0a3a789a9d03587b0e8a20eff6e7653e0c13a0"
+    },
+    "NativeConfiguration.php": {
+      "target": "usr/local/share/azuracast/backend/src/Bootstrap/NativeConfiguration.php",
+      "old": "a40b37e507c2d40ddb964345f4bcf0eca57864669af081eede518705a10fc951"
+    }
+  },
+  "handoff_sha256": "2826d87336fea35443c27ee5e324192925099b8e6e96fd3345540d2d9afab9b7",
+  "runtime_execution": false,
+  "installed_deltas_applied": false,
+  "no_reinstall": true,
+  "no_bootstrap": true,
+  "station_ids": [
+    4,
+    5
+  ],
+  "decoded_listener_seconds_before_boot": 40,
+  "decoded_listener_seconds_after_boot": 24,
+  "preserved_prior_passes": [
+    "111-package-payload-installation",
+    "administrator-bootstrap",
+    "native-readiness",
+    "SFTP"
+  ],
+  "deferred_by_current_directive": [
+    "same-source package replacement/rollback",
+    "bootstrap recovery/reinstall replay"
+  ]
+}
