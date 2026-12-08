@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "existing_degraded_health_recorded_without_blocking_update": true,
+  "final_degraded_health_still_rejected": true,
+  "final_healthy_status_accepted": true,
+  "unconfirmed_stop_still_rejected": true,
+  "private_arguments_not_exported": true,
+  "package_preparation_not_replayed": true,
+  "verified_stop_precedes_replacement": true
+}

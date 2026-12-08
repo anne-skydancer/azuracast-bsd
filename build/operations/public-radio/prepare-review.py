@@ -18,7 +18,7 @@ for item in [out/'package-update.py',src/'host-template.py.in']:
  for node in ast.walk(ast.parse(item.read_text())):
   if isinstance(node,ast.Raise) and isinstance(node.exc,ast.Call) and node.exc.args and isinstance(node.exc.args[0],ast.Constant) and isinstance(node.exc.args[0].value,str):errors.add(node.exc.args[0].value)
 cli=set()
-for item in [r/'backend/bin/azuractl',r/'backend/src/Service/Native/CertificateImport.php']:
+for item in [r/'backend/bin/azuractl',*(r/'backend/src/Service/Native').glob('*.php')]:
  cli.update(re.findall(r"throw new RuntimeException\('([^'\n]+)'\)",item.read_text()))
 code=code.replace('__PUBLIC_ERRORS__',repr(sorted(errors))).replace('__PUBLIC_CLI_ERRORS__',repr(sorted(cli)))
 compile(code,'host.py','exec');(out/'host.py').write_text(code)

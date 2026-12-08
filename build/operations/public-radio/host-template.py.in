@@ -39,6 +39,18 @@ def request_https(host,path,peer=None,trust=None,maximum=1048576):
  connection.request('GET',path,headers={'Host':host,'User-Agent':'AzuraCast-public-route-verification'})
  response=connection.getresponse();data=response.read(maximum);headers={k.lower():v for k,v in response.getheaders()};code=response.status;connection.close()
  return code,headers,data
+def lifecycle_summary(value):
+ result={}
+ readiness=value.get('readiness',{})
+ if isinstance(readiness,dict):
+  result['owned_http_ready']=readiness.get('owned_http_ready') if type(readiness.get('owned_http_ready')) is bool else None
+  deps=readiness.get('dependencies',{})
+  if isinstance(deps,dict):result['dependencies']={k:deps[k] for k in ['postgresql','valkey'] if type(deps.get(k)) is bool}
+ components=value.get('components',value)
+ if isinstance(components,dict):
+  result['components']={k:{'phase':v['phase'],'desired_running':v.get('desired')=='running'} for k,v in components.items() if isinstance(k,str) and re.fullmatch(r'[a-z_0-9]{1,64}',k) and isinstance(v,dict) and isinstance(v.get('phase'),str) and re.fullmatch(r'[a-z_]{1,40}',v['phase'])}
+ return result
+
 def main():
  if os.getuid()!=0 or os.geteuid()!=0 or os.uname().nodename!='gatekeeper.skydancerfamily.net':raise SystemExit('Reviewed Gatekeeper administrator only')
  work=Path(__file__).absolute().parent
@@ -61,22 +73,31 @@ def main():
  if previous_marker.read_text()!=str(previous)+'\n':raise RuntimeError('Failed construction marker differs; preserve it')
  failed=json.loads((previous/'result.json').read_text())
  if failed.get('status')!='failed' or failed.get('phase')!='construct-and-verify-packages-before-disruption' or failed.get('phases')!={} or failed.get('application_stop_requested') is not False:raise RuntimeError('Failed construction reached mutation; review required')
- marker=Path('/root/radio-public-proxy-resume.once')
+ completed=Path('/root/radio-public-proxy.g2fCirpw')
+ for name,expected in [('host.py','a4fb9cabb3868884fcabb68963234ae8f4ddef354c23e3984d14a27db7f53230'),('result.json','67c82a0153dec3bf1094099639410b63af6ffb24e098cd38033a71cf73116a02')]:
+  regular(completed/name)
+  if sha(completed/name)!=expected:raise RuntimeError('Prepared update evidence differs; preserve it')
+ completed_marker=Path('/root/radio-public-proxy-resume.once');regular(completed_marker)
+ if completed_marker.read_text()!=str(completed)+'\n':raise RuntimeError('Prepared update marker differs; preserve it')
+ previous_result=json.loads((completed/'result.json').read_text())
+ if previous_result.get('status')!='failed' or previous_result.get('phase')!='initial-application-readiness' or previous_result.get('application_stop_requested') is not False:raise RuntimeError('Prepared update already reached mutation; review required')
+ marker=Path('/root/radio-public-proxy-complete.once')
  fd=os.open(marker,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600);os.write(fd,(str(work)+'\n').encode());os.close(fd)
  state={'status':'running','phase':'preflight','root_evidence':str(work),'phases':{},'dashboard':'https://radioskydancer.skydancerfamily.net',
   'station':'https://radio.skydancerfamily.net/public/radio_skydancer','stream':'https://radio.skydancerfamily.net/radio.mp3','planned_application_restart':True,'application_stop_requested':False,'automatic_retry':False,'started_at_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
  payload=work/'inputs';payload.mkdir(mode=0o700);publish(work,state,'started')
  app_before=None;app_after=None;app_stage=None;active=False;dns_committed=False;hotfix=None;prepared=None;stopped=False;mutated=False;catalog_before=None;run_serial=0;certificate_changed=False;start_attempted=False;private_stage=None
- def run(label,args,data=None):
+ def run(label,args,data=None,accepted=(0,)):
   nonlocal run_serial
   run_serial+=1;operation=f'{run_serial:03d}-'+label
   state['phase']=label;publish(work,state,operation+'-running');started=time.monotonic()
   result=subprocess.run(list(map(str,args)),input=data,env=ENV,capture_output=True,timeout=90)
   (work/(operation+'.PRIVATE.log')).write_bytes(result.stdout+result.stderr)
   state['phases'][operation]={'exit':result.returncode,'seconds':time.monotonic()-started}
-  if result.returncode:
+  if result.returncode not in accepted:
    try:
     capsule=json.loads(result.stdout)
+    if isinstance(capsule,dict) and lifecycle_summary(capsule).get('components'):state['lifecycle_failure']=lifecycle_summary(capsule)
     if capsule.get('status')=='failed' and re.fullmatch(r'[A-Za-z0-9_\\]+',capsule.get('error_class','')):
      state['failure_capsule']={key:capsule[key] for key in ['status','stage','error_class','sqlstate'] if key in capsule and isinstance(capsule[key],str) and len(capsule[key])<160}
    except (ValueError,TypeError,AttributeError):pass
@@ -94,10 +115,16 @@ def main():
  def cli(label,action):
   if action not in ['start','stop','status']:raise RuntimeError('Invalid lifecycle action')
   script='if [ "$RADIO_ACTION" = status ]; then exec /usr/local/bin/azuractl status --readiness --json; else exec /usr/local/bin/azuractl "$RADIO_ACTION" --json; fi'
-  return json.loads(run(label,['/usr/sbin/jexec','azuracast-bsd','/usr/bin/env','-i','PATH='+ENV['PATH'],'HOME=/var/db/azuracast','AZURACAST_DATA_DIR=/var/db/azuracast','AZURACAST_ENV_FILE=/var/db/azuracast/config/application.env','RADIO_ACTION='+action,'RADIO_COMMAND='+script,'/usr/bin/su','-m','azuracast','-c','exec /bin/sh -c "$RADIO_COMMAND"']))
+  output=run(label,['/usr/sbin/jexec','azuracast-bsd','/usr/bin/env','-i','PATH='+ENV['PATH'],'HOME=/var/db/azuracast','AZURACAST_DATA_DIR=/var/db/azuracast','AZURACAST_ENV_FILE=/var/db/azuracast/config/application.env','RADIO_ACTION='+action,'RADIO_COMMAND='+script,'/usr/bin/su','-m','azuracast','-c','exec /bin/sh -c "$RADIO_COMMAND"'],accepted=(0,1) if action=='status' else (0,))
+  value=json.loads(output)
+  if action=='status':
+   if not isinstance(value,dict) or not isinstance(value.get('components'),dict) or not isinstance(value.get('readiness'),dict) or type(value['readiness'].get('owned_http_ready')) is not bool or not isinstance(value['readiness'].get('dependencies'),dict) or set(value['readiness']['dependencies'])!={'postgresql','valkey'} or any(type(v) is not bool for v in value['readiness']['dependencies'].values()):raise RuntimeError('Application status did not return structured lifecycle health')
+   value['_control_exit']=state['phases'][next(reversed(state['phases']))]['exit']
+   state.setdefault('health_observations',{})[label]={'exit':value['_control_exit'],**lifecycle_summary(value)}
+  return value
  def ready(label):
   value=cli(label,'status')
-  if not value['readiness']['owned_http_ready'] or not all(value['readiness']['dependencies'].values()):raise RuntimeError('Application readiness failed')
+  if value['_control_exit']!=0 or not value['readiness']['owned_http_ready'] or not all(value['readiness']['dependencies'].values()):raise RuntimeError('Application readiness failed')
   for name in ['php_fpm','nginx','php_worker','php_nowplaying','sftpgo','centrifugo','station_1_backend','station_1_frontend']:
    if value['components'].get(name,{}).get('phase')!='alive':raise RuntimeError('Required application or station process not alive')
   return value
@@ -128,23 +155,44 @@ def main():
   if min(shutil.disk_usage(work).free,shutil.disk_usage(APP/'usr/local').free,shutil.disk_usage('/jails/build-bsd/root').free)<512*2**20:raise RuntimeError('Insufficient private construction/recovery space')
   state['phase']='verify-reused-packages-before-disruption';publish(work,state,'packages-preparing')
   spec=importlib.util.spec_from_file_location('radio_package_update',payload/'package-update.py');hotfix=importlib.util.module_from_spec(spec);sys.modules[spec.name]=hotfix;spec.loader.exec_module(hotfix)
-  prepared=hotfix.prepare(APP,payload/'package-inputs.tar.gz',FILES['package-inputs.tar.gz'],work/'package-update',HOTFIX_SOURCE,HOTFIX_PATHS)
+  package_work=completed/'package-update'
+  for name in ['plan.json','rollback.json']:regular(package_work/name)
+  plan=json.loads((package_work/'plan.json').read_text());rollback=json.loads((package_work/'rollback.json').read_text())
+  hashes={'azuracast-bsd':'6e67d459c3805d9f4d49d07e18321b501da213db985a55ff3a3b68495bf75711','azuracast-engine':'4c9cf63db8164b5336d9b779648e75f6bf7dfe61172f8c064dea6275ab66541e'}
+  old_hashes={'azuracast-bsd':'1a12e7f1e51f4041e52b10ed642a708793de0c70dbaeae53537b97776945aa90','azuracast-engine':'4f2f18d3f6c0679059ab975cdd5a4a545b00151eaf4522ade63b48bc7dabb7cf'}
+  if plan.get('source_revision')!=HOTFIX_SOURCE or plan.get('engine_source_revision')!=HOTFIX_SOURCE or set(plan.get('records',{}))!=set(hashes) or set(rollback.get('records',{}))!=set(hashes):raise RuntimeError('Prepared package identities differ')
+  for records,expected,directory in [(plan['records'],hashes,package_work/'new'),(rollback['records'],old_hashes,package_work)]:
+   for name,record in records.items():
+    archive=Path(record['archive']);regular(archive)
+    if archive.parent!=directory or archive.name!=name+'-'+record['metadata']['version']+'.pkg' or record['metadata']['name']!=name or record['sha256']!=expected[name] or sha(archive)!=expected[name]:raise RuntimeError('Prepared package archive differs')
+    hotfix.identity(hotfix.raw(archive=archive),record['metadata'])
+    if hotfix.archive_ledger(archive,record['metadata'])!=record['files']:raise RuntimeError('Prepared package payload differs')
+  for name,record in rollback['records'].items():
+   hotfix.identity(hotfix.raw(name),record['metadata']);hotfix.check_files(APP,record['files'])
+  prepared=(plan,package_work/'new',rollback)
   state['hotfix']={'application_source':prepared[0]['source_revision'],'engine_source':prepared[0]['engine_source_revision'],'package_count':len(prepared[0]['records']),'registered_package_update':True,'packages':{name:{'sha256':record['sha256'],'version':record['metadata']['version']}for name,record in prepared[0]['records'].items()}}
   conf=PROXY/'usr/local/etc/nginx'
   for name in ['radio-public.conf','radio-cloudflare-realip.conf','azuracast-origin.pem']:
    target=conf/name
-   if os.path.lexists(target):raise RuntimeError('Public-radio include already exists; preserve it')
-   shutil.copyfile(payload/name,target);os.chown(target,0,0);target.chmod(0o644)
+   if os.path.lexists(target):
+    regular(target)
+    if sha(target)!=FILES[name]:raise RuntimeError('Staged public-radio include differs; preserve it')
+   else:
+    shutil.copyfile(payload/name,target);os.chown(target,0,0);target.chmod(0o644)
   candidate=conf/'nginx.radio-candidate.conf'
-  if os.path.lexists(candidate):raise RuntimeError('Candidate path already exists')
-  shutil.copyfile(payload/'nginx.candidate.conf',candidate);candidate.chmod(0o600)
+  if os.path.lexists(candidate):
+   regular(candidate)
+   if sha(candidate)!=FILES['nginx.candidate.conf']:raise RuntimeError('Staged nginx candidate differs; preserve it')
+  else:
+   shutil.copyfile(payload/'nginx.candidate.conf',candidate);candidate.chmod(0o600)
   run('validate-firewall',['/sbin/pfctl','-nf',payload/'pf.candidate.conf'])
   run('validate-public-nginx',['/usr/sbin/jexec','proxy-out','/usr/local/sbin/nginx','-t','-c','/usr/local/etc/nginx/nginx.radio-candidate.conf'])
   app_stage=subprocess.check_output(['/usr/sbin/jexec','azuracast-bsd','/usr/bin/mktemp','-d','/var/db/azuracast-public-origin.XXXXXXXX'],text=True).strip()
   if not re.fullmatch(r'/var/db/azuracast-public-origin\.[A-Za-z0-9]+',app_stage):raise RuntimeError('Unexpected helper staging path')
   stage=APP/app_stage.lstrip('/');stage.chmod(0o755);shutil.copyfile(payload/'app-public-origin.php',stage/'app-public-origin.php');(stage/'app-public-origin.php').chmod(0o444)
   run('validate-app-helper',['/usr/sbin/jexec','azuracast-bsd','/usr/local/bin/php','-l',app_stage+'/app-public-origin.php'])
-  ready('initial-application-readiness')
+  try:cli('record-existing-application-health','status')
+  except Exception as observed_error:state['existing_health_unavailable']={'error_class':type(observed_error).__name__,'does_not_bypass_verified_shutdown':True}
   # Consume only the existing named root-protected pair recovered from our TLS handoff.
   for path in [Path('/storage/proxy-out/tls/origin.crt'),Path('/storage/proxy-out/tls/origin.key')]:regular(path)
   der=run('verify-existing-origin-certificate',['/usr/bin/openssl','x509','-in','/storage/proxy-out/tls/origin.crt','-outform','DER'])

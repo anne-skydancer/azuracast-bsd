@@ -1,0 +1,52 @@
+{
+  "status": "failed",
+  "phase": "initial-application-readiness",
+  "root_evidence": "/root/radio-public-proxy.g2fCirpw",
+  "phases": {
+    "001-validate-firewall": {
+      "exit": 0,
+      "seconds": 0.00425119700958021
+    },
+    "002-validate-public-nginx": {
+      "exit": 0,
+      "seconds": 0.009750541008543223
+    },
+    "003-validate-app-helper": {
+      "exit": 0,
+      "seconds": 0.013511900004232302
+    },
+    "004-initial-application-readiness": {
+      "exit": 1,
+      "seconds": 0.36736189198563807
+    }
+  },
+  "dashboard": "https://radioskydancer.skydancerfamily.net",
+  "station": "https://radio.skydancerfamily.net/public/radio_skydancer",
+  "stream": "https://radio.skydancerfamily.net/radio.mp3",
+  "planned_application_restart": true,
+  "application_stop_requested": false,
+  "automatic_retry": false,
+  "started_at_utc": "2026-12-08T19:29:56Z",
+  "hotfix": {
+    "application_source": "4cd2747ed2b002a29a17d2b6f25d31023a134a7d",
+    "engine_source": "4cd2747ed2b002a29a17d2b6f25d31023a134a7d",
+    "package_count": 2,
+    "registered_package_update": true,
+    "packages": {
+      "azuracast-engine": {
+        "sha256": "4c9cf63db8164b5336d9b779648e75f6bf7dfe61172f8c064dea6275ab66541e",
+        "version": "0.1.0.1796748429.g4cd2747ed2b0"
+      },
+      "azuracast-bsd": {
+        "sha256": "6e67d459c3805d9f4d49d07e18321b501da213db985a55ff3a3b68495bf75711",
+        "version": "0.11.0.1796748429.g4cd2747ed2b0"
+      }
+    }
+  },
+  "failure_phase": "initial-application-readiness",
+  "error_class": "RuntimeError",
+  "failure_detail": "Private diagnostic retained",
+  "error_fingerprint": "e2b920cac242a48283f7ee3c2dbe6c4a6ce4adcf44529b3e89a52e05b835c32a",
+  "action": "Preserve current state and private evidence; no automatic retry",
+  "completed_at_utc": "2026-12-08T19:30:05Z"
+}
