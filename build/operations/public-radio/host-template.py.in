@@ -78,6 +78,8 @@ def preservation_comparison(before,after):
    identity_files_unchanged=before['identity_files']==after['identity_files'],
    other_environment_unchanged=before['other_environment_sha256']==after['other_environment_sha256'],
    all_other_protected_values_unchanged=unchanged)
+  result['changed_protected_tables']=sorted(k for k in set(before['catalog'])|set(after['catalog']) if k!=table and before['catalog'].get(k)!=after['catalog'].get(k))
+  result['changed_identity_files']=sorted(k.rsplit('/',1)[-1] for k in set(before['identity_files'])|set(after['identity_files']) if before['identity_files'].get(k)!=after['identity_files'].get(k))
   result['matched']=not old-new and unchanged
  except (KeyError,TypeError,ValueError):result['invalid_snapshot']=True
  return result
