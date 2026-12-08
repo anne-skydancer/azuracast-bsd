@@ -1,0 +1,13 @@
+# Fresh installation — preparation status
+
+A complete source path is prepared: one host job → exact offline112archive staging (110runtime, corrected app and pinned pkg bootstrap) → full installed metadata/payload checks → existing native bootstrap → native readiness/process-owner checks → first-run registration and packaged asset delivery. No new DB/schema/service coordinator was introduced. It refuses existing data and initialized/build jails. Upgrade/rollback is excluded.
+
+The corrected app archive already exists; no rebuild is required. Existing app source31616223..., packaging23cb9b08..., app SHA2561a12e7f1e51f4041e52b10ed642a708793de0c70dbaeae53537b97776945aa90. Root-private app/runtime archives remain preserved in the accepted qualification jail; the future installer reads them only and writes only the reviewed fresh target.
+
+The original package metadata/license/actual-checksum verification body is reused unchanged. The strict exact14460file application payload verifier is reused in exact mode; only its fresh target hostname/staging guard is adapted. All sources/file bindings are frozen from committed authoritative code before any future job. Root bootstrap and first-run facilities are reused. Shell/Python checks, denied existing-jail/unprivileged targets, source inventory and actual pinned pkg archive/binary decode checks passed. This is meaningful preparation evidence, not a claim that the fresh job ran.
+
+No existing application state, package, service, jail, network, permissions or production resource was changed. No package construction or Git push occurred. Existing accepted evidence and upgrade/rollback candidate remain separate.
+
+One actual external input remains: the new jail's name, hostname/IP and FreeBSD/architecture. Requested through the concise asynchronous question; no terminal diagnostics or privileges needed. Actual identity is necessary to generate the final fixed target/hash-bound administrator command. No invented deployment target is substituted. If it is not provisioned yet, that must be identified before installation. Source/docs can be independently reviewed now; no job is authorized or executed.
+
+After a passed installation, normal first-run UI creates the real administrator and station, configures the URL, accepts real media through Media Manager or mandatory application-managed SFTP2022, and starts the playlist. The handoff explains listen links, several actual track transitions and now-playing/history verification. No synthetic administrator/station or assertion of audio from an empty library is introduced. Existing actual native audio evidence remains valid in scope; audible broadcasting in the new jail remains an observation to record after actual setup.

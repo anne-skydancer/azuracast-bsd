@@ -1,0 +1,12 @@
+{
+  "status": "source_preparation_passed_target_identity_pending",
+  "python_syntax": true,
+  "exact_reused_install_body_shell_syntax": true,
+  "runtime_packages": 110,
+  "application_packages": 1,
+  "separate_pinned_pkg_bootstrap": true,
+  "protected_target_names_and_unprivileged_execution_denied": true,
+  "actual_pkg_bootstrap_archive_and_binary_verified": true,
+  "builds_installs_services_jail_changes_executed": false,
+  "limit": "Not an actual fresh installation; target identity required before final pinned handoff and explicit execution approval."
+}

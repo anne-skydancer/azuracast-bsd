@@ -1,0 +1,25 @@
+#!/bin/sh
+# Reviewed fresh-jail entry; package verification body is reused unchanged.
+set -eu
+PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
+export PATH
+umask 077
+[ "$(id -u)" -eq 0 ] && [ "$(hostname)" = __HOSTNAME__ ] || exit 77
+[ "$(sysctl -n security.jail.jailed)" = 1 ] || exit 77
+[ "$(freebsd-version -u)" = 15.1-RELEASE-p8 ] && [ "$(uname -m)" = amd64 ] || exit 77
+inputs=$1
+case "$inputs" in /var/db/azuracast-fresh-inputs.*) ;; *) exit 64;; esac
+for state in /var/db/azuracast /var/db/postgres/data18 /var/azuracast; do
+    [ ! -e "$state" ] && [ ! -L "$state" ] || { echo 'Existing application data: fresh installation refused.' >&2; exit 1; }
+done
+[ "$(stat -f %u "$inputs")" = 0 ] && [ ! -L "$inputs" ] || exit 77
+mode=$(stat -f %OLp "$inputs")
+[ $((0$mode & 0022)) -eq 0 ] || exit 77
+mkdir "$inputs/bootstrap-empty-repositories" "$inputs/bootstrap-cache"
+printf 'REPOS_DIR: [ "%s/bootstrap-empty-repositories" ]\nPKG_CACHEDIR: "%s/bootstrap-cache"\nREPO_AUTOUPDATE: false\nPKG_ENABLE_PLUGINS: false\nHANDLE_RC_SCRIPTS: false\n' "$inputs" "$inputs" > "$inputs/bootstrap-pkg.conf"
+[ "$(sha256 -q "$inputs/pkg-2.9.4.pkg")" = f90cb66a1a6b6130b37425d351274da53a45944228402238837f770f874fcf6d ] || exit 1
+/usr/bin/bsdtar -xOf "$inputs/pkg-2.9.4.pkg" /usr/local/sbin/pkg-static > "$inputs/pkg-static"
+[ "$(sha256 -q "$inputs/pkg-static")" = eb1847c865ec77d43775f571603375d4c6b484781287143b53b11aed03002aa5 ] || exit 1
+chmod 0500 "$inputs/pkg-static"
+"$inputs/pkg-static" -C "$inputs/bootstrap-pkg.conf" add -f "$inputs/pkg-2.9.4.pkg"
+/usr/local/sbin/pkg -C "$inputs/bootstrap-pkg.conf" check -s pkg

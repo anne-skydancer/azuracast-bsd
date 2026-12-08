@@ -1,3 +1,5 @@
+> **M11 fresh packaged installation:** the current native candidate procedure is [the fresh-jail handoff](../build/installation/fresh-jail/README.md). It uses the completed corrected package, PostgreSQL, native azuractl/rc services and application-managed SFTPGo. The source-build, MariaDB and Supervisor recipes below are historical and are not the current clean-install path. Actual target-bound installation remains subject to review and explicit administrator approval.
+
 > M10 native service notice: the Supervisor deployment/control recipe below is historical. See [the native service architecture and M11 handoff](native-services/README.md). Do not install competing lifecycle owners. Production installation remains an M11 gate.
 
 > **Milestone 5A update:** PostgreSQL is the sole supported production database.
