@@ -1,0 +1,43 @@
+{
+  "regular_tools": {
+    "/usr/local/bin/python3.12": {
+      "sha256": "a66eb370e5b80ffccfee0a7b3259b33dadd13fb0821ea8547ce7463d11afd01a",
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "mode": "0o555",
+      "type": "regular"
+    },
+    "/usr/local/sbin/pkg": {
+      "sha256": "871bf233ceba69f480e063c09007fc30db39cf2ca687dfd8602c50302dd8de09",
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "mode": "0o755",
+      "type": "regular"
+    },
+    "/usr/local/bin/zstd": {
+      "sha256": "843cd706f1601b8efbb81cc940ea505298aa189b27b3bdd42f9c45cc06b789b8",
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "mode": "0o555",
+      "type": "regular"
+    },
+    "/usr/bin/bsdtar": {
+      "sha256": "a36ea9dd8ef47029b8116c43b82b2c76f75b7b5c1134fe2f218cc0743ef2cc90",
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "mode": "0o555",
+      "type": "regular"
+    }
+  },
+  "only_alias": {
+    "path": "/usr/bin/tar",
+    "literal_target": "bsdtar",
+    "uid": 0,
+    "gid": 0,
+    "nlink": 1
+  }
+}

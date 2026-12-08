@@ -1,0 +1,9 @@
+{
+  "scope": "preparation only; no actual package construction/native writer fixture/compiler/installation/root/service/retry/rearm",
+  "regular_bsdtar_lstat_and_exact_alias": "passed native read-only check",
+  "same_real_tool_sha_as_prior_tar_digest": "a36ea9dd8ef47029b8116c43b82b2c76f75b7b5c1134fe2f218cc0743ef2cc90",
+  "previous_result_hash_from_actual_published_root_curated_archive": "1fdc7a1cef6b2f076cb823d53a408726efe5fd854d3b80387ed513a2c8deb985",
+  "prior_failed_state_refusal_fixtures": "passed; deny prior build/package hashes/app stop/completed variants/other phase/root/status",
+  "other_approved_contracts": "retained unchanged",
+  "actual_future_package_hashes": null
+}
