@@ -204,7 +204,7 @@ def main():
   updates=['server 127.0.0.1','zone skydancerfamily.net.']
   additions=[]
   for host in ['radio.skydancerfamily.net.','radioskydancer.skydancerfamily.net.']:
-   answer=subprocess.check_output(['/usr/local/bin/drill','@10.8.0.53',host,'CNAME'],text=True)
+   answer=subprocess.check_output(['/usr/bin/drill','@10.8.0.53',host,'CNAME'],text=True)
    if re.search(re.escape(host)+r'\s+\d+\s+IN\s+CNAME\s+skydancerfamily\.net\.',answer):continue
    if 'rcode: NXDOMAIN' not in answer:raise RuntimeError('Existing local hostname record differs; preserve it')
    updates.append('prereq nxdomain '+host);additions.append('update add '+host+' 300 CNAME skydancerfamily.net.')
@@ -216,7 +216,7 @@ def main():
   while True:
    for resolver in ['10.8.0.53','10.8.0.54']:
     for host in ['radio.skydancerfamily.net.','radioskydancer.skydancerfamily.net.']:
-     answer=subprocess.check_output(['/usr/local/bin/drill','@'+resolver,host,'A'],text=True)
+     answer=subprocess.check_output(['/usr/bin/drill','@'+resolver,host,'A'],text=True)
      dns[resolver+'/'+host]=bool(re.search(re.escape(host)+r'\s+\d+\s+IN\s+CNAME\s+skydancerfamily\.net\.',answer))
    if all(dns.values()):break
    if time.monotonic()>deadline:raise RuntimeError('Local alias transfer remains pending')
@@ -306,4 +306,3 @@ if __name__=='__main__':
    try:publish(work,{'status':'preflight_failed','root_evidence':str(work),'action':'Preserve private launcher log; no retry or marker reset'},'early-failed')
    except Exception:pass
   raise
-

@@ -1,0 +1,214 @@
+[
+  {
+    "path": "/usr/bin/drill",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/usr/sbin/jexec",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/usr/sbin/jls",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/usr/sbin/daemon",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/usr/bin/openssl",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/usr/bin/install",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/usr/bin/sha256",
+    "error": "FileNotFoundError"
+  },
+  {
+    "path": "/usr/bin/mktemp",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/usr/bin/env",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/sbin/pfctl",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/sbin/sysctl",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/usr/local/bin/python3.12",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/usr/local/sbin/pkg",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o755",
+    "symlink": false
+  },
+  {
+    "path": "/usr/local/bin/zstd",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/jails/ns1/usr/local/bin/nsupdate",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/jails/proxy-out/usr/local/sbin/nginx",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/jails/proxy-out/usr/sbin/service",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/jails/proxy-out/usr/bin/nc",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/jails/azuracast-bsd/usr/local/bin/php",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o755",
+    "symlink": false
+  },
+  {
+    "path": "/jails/azuracast-bsd/usr/local/bin/ffmpeg",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o755",
+    "symlink": false
+  },
+  {
+    "path": "/jails/azuracast-bsd/usr/local/bin/azuractl",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/jails/azuracast-bsd/usr/bin/su",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o4555",
+    "symlink": false
+  },
+  {
+    "path": "/jails/azuracast-bsd/usr/bin/mktemp",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/jails/build-bsd/usr/local/bin/python3.12",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/jails/build-bsd/usr/local/sbin/pkg",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o755",
+    "symlink": false
+  },
+  {
+    "path": "/jails/build-bsd/usr/local/bin/zstd",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o555",
+    "symlink": false
+  },
+  {
+    "path": "/jails/build-bsd/usr/bin/su",
+    "executable": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o4555",
+    "symlink": false
+  }
+]
