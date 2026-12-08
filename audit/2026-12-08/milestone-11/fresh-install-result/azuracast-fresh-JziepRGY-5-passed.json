@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "target_jail": "azuracast-bsd",
+  "hostname": "radio.skydancerfamily.net",
+  "root_evidence": "/root/azuracast-fresh-install.JziepRGY",
+  "phase": "native-readiness-and-first-run",
+  "phases": {
+    "install-exact-offline-packages": {
+      "exit": 0,
+      "seconds": 16.922541000996716
+    },
+    "exact-installed-application-payload": {
+      "exit": 0,
+      "seconds": 1.2423289610014763
+    },
+    "bootstrap": {
+      "exit": 0,
+      "seconds": 2.390801506000571
+    },
+    "enable-minute-scheduler": {
+      "exit": 0,
+      "seconds": 0.013988042017444968
+    },
+    "native-readiness-and-first-run": {
+      "exit": 0,
+      "seconds": 0.40630443798727356
+    }
+  },
+  "clean_install": true,
+  "upgrade_rollback": false,
+  "construction": false,
+  "automatic_retry": false,
+  "automatic_restore": false,
+  "inputs": "/var/db/azuracast-fresh-inputs.WaaatBoC",
+  "archive_count": 112,
+  "setup_url": "https://radio.skydancerfamily.net:9443/setup",
+  "next_action": "Create administrator, station and upload music in the normal web UI; no default password or synthetic station was created",
+  "audible_playback_in_this_fresh_jail": "pending user station/media"
+}

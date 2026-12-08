@@ -1,0 +1,15 @@
+{
+  "status": "running",
+  "target_jail": "azuracast-bsd",
+  "hostname": "radio.skydancerfamily.net",
+  "root_evidence": "/root/azuracast-fresh-install.JziepRGY",
+  "phase": "install-exact-offline-packages",
+  "phases": {},
+  "clean_install": true,
+  "upgrade_rollback": false,
+  "construction": false,
+  "automatic_retry": false,
+  "automatic_restore": false,
+  "inputs": "/var/db/azuracast-fresh-inputs.WaaatBoC",
+  "archive_count": 112
+}
