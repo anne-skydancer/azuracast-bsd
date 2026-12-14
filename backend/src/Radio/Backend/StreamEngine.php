@@ -9,6 +9,7 @@ use App\Entity\Station;
 use App\Entity\StationStreamer;
 use App\Http\Router;
 use App\Nginx\CustomUrls;
+use App\Nginx\StationPublicUrls;
 use App\Radio\AbstractLocalAdapter;
 use App\Radio\Configuration;
 use App\Radio\Enums\AudioProcessingMethods;
@@ -399,6 +400,11 @@ final class StreamEngine extends AbstractLocalAdapter implements BackendInterfac
 
     public function getHlsUrl(Station $station, ?UriInterface $baseUrl = null): UriInterface
     {
+        $publicUrl = StationPublicUrls::get($station, '/hls/live.m3u8');
+        if (null !== $publicUrl) {
+            return $publicUrl;
+        }
+
         $baseUrl ??= $this->router->getBaseUrl();
         return $baseUrl->withPath(
             $baseUrl->getPath() . CustomUrls::getHlsUrl($station) . '/live.m3u8'

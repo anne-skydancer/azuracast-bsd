@@ -8,6 +8,7 @@ use App\Entity\Api\NowPlaying\Station as NowPlayingStation;
 use App\Entity\Api\ResolvableUrl;
 use App\Entity\Station;
 use App\Http\Router;
+use App\Nginx\StationPublicUrls;
 use App\Radio\Adapters;
 use Psr\Http\Message\UriInterface;
 
@@ -40,19 +41,19 @@ final readonly class StationApiGenerator
         $response->requests_enabled = $station->enable_requests;
 
         $response->public_player_url = new ResolvableUrl(
-            $this->router->namedAsUri(
+            StationPublicUrls::get($station, '/') ?? $this->router->namedAsUri(
                 'public:index',
                 ['station_id' => $station->short_name]
             )
         );
         $response->playlist_pls_url = new ResolvableUrl(
-            $this->router->namedAsUri(
+            StationPublicUrls::get($station, '/playlist.pls') ?? $this->router->namedAsUri(
                 'public:playlist',
                 ['station_id' => $station->short_name, 'format' => 'pls']
             )
         );
         $response->playlist_m3u_url = new ResolvableUrl(
-            $this->router->namedAsUri(
+            StationPublicUrls::get($station, '/playlist.m3u') ?? $this->router->namedAsUri(
                 'public:playlist',
                 ['station_id' => $station->short_name, 'format' => 'm3u']
             )

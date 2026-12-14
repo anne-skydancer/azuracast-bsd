@@ -10,6 +10,7 @@ use App\Entity\Api\Vue\StationGlobals;
 use App\Enums\StationFeatures;
 use App\Http\Response;
 use App\Http\ServerRequest;
+use App\Nginx\StationPublicUrls;
 use App\Service\IpGeolocation;
 use Psr\Http\Message\ResponseInterface;
 
@@ -45,33 +46,33 @@ final class GetDashboardAction implements SingleActionInterface
             maxMounts: $station->max_mounts,
             maxHlsStreams: $station->max_hls_streams,
             enablePublicPages: $station->enable_public_page,
-            publicPageUrl: $router->named(
+            publicPageUrl: (string)(StationPublicUrls::get($station, '/') ?? $router->namedAsUri(
                 routeName: 'public:index',
                 routeParams: ['station_id' => $station->short_name],
                 absolute: true
-            ),
+            )),
             enableOnDemand: $station->enable_on_demand,
-            onDemandUrl: $router->named(
+            onDemandUrl: (string)(StationPublicUrls::get($station, '/ondemand') ?? $router->namedAsUri(
                 routeName: 'public:ondemand',
                 routeParams: ['station_id' => $station->short_name],
                 absolute: true
-            ),
+            )),
             enableStreamers: $station->enable_streamers,
             webDjUrl: (string)($router->namedAsUri(
                 routeName: 'public:dj',
                 routeParams: ['station_id' => $station->short_name],
                 absolute: true
             )->withScheme('https')),
-            publicPodcastsUrl: $router->named(
+            publicPodcastsUrl: (string)(StationPublicUrls::get($station, '/podcasts') ?? $router->namedAsUri(
                 routeName: 'public:podcasts',
                 routeParams: ['station_id' => $station->short_name],
                 absolute: true
-            ),
-            publicScheduleUrl: $router->named(
+            )),
+            publicScheduleUrl: (string)(StationPublicUrls::get($station, '/schedule') ?? $router->namedAsUri(
                 routeName: 'public:schedule',
                 routeParams: ['station_id' => $station->short_name],
                 absolute: true
-            ),
+            )),
             enableRequests: $station->enable_requests,
             features: new StationGlobalFeatures(
                 media: StationFeatures::Media->supportedForStation($station, $settings),

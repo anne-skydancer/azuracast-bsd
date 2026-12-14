@@ -12,6 +12,26 @@ use OpenApi\Attributes as OA;
 #[OA\Schema(schema: "StationFrontendConfiguration", type: "object")]
 final class StationFrontendConfiguration extends AbstractArrayEntity
 {
+    /** Public HTTPS hostname, configured only after its station routes are provisioned. */
+    #[OA\Property(example: "radio.example.com")]
+    public ?string $public_hostname = null {
+        set {
+            $hostname = strtolower(trim($value ?? ''));
+            if ($hostname === '') {
+                $this->public_hostname = null;
+            } elseif (
+                !str_contains($hostname, '.')
+                || str_ends_with($hostname, '.')
+                || false === filter_var($hostname, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)
+                || false !== filter_var($hostname, FILTER_VALIDATE_IP)
+            ) {
+                throw new \InvalidArgumentException('Invalid public station hostname.');
+            } else {
+                $this->public_hostname = $hostname;
+            }
+        }
+    }
+
     #[OA\Property]
     public ?string $custom_config = null {
         set => Types::stringOrNull($value, true);

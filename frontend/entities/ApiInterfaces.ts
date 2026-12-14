@@ -2253,6 +2253,8 @@ export interface StationBrandingConfiguration {
 }
 
 export interface StationFrontendConfiguration {
+    /** @example "radio.example.com" */
+    public_hostname?: string | null;
     custom_config?: string | null;
     source_pw?: string;
     admin_pw?: string;

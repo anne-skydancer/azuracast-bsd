@@ -10,6 +10,7 @@ use App\Entity\Station;
 use App\Entity\StationMount;
 use App\Http\Router;
 use App\Nginx\CustomUrls;
+use App\Nginx\StationPublicUrls;
 use App\Radio\AbstractLocalAdapter;
 use App\Radio\Configuration;
 use App\Service\Native\Lifecycle;
@@ -66,6 +67,13 @@ abstract class AbstractFrontend extends AbstractLocalAdapter
     ): UriInterface {
         if ($mount === null) {
             return $this->getPublicUrl($station, $baseUrl);
+        }
+
+        if ($mount->is_default && $mount->name === '/radio.mp3') {
+            $publicUrl = StationPublicUrls::get($station, '/radio.mp3');
+            if (null !== $publicUrl) {
+                return $publicUrl;
+            }
         }
 
         $customListenUri = $mount->getCustomListenUrlAsUri();

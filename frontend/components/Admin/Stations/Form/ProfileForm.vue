@@ -97,6 +97,14 @@
             </template>
 
             <div class="row g-3">
+                <form-group-field
+                    id="edit_form_public_hostname"
+                    class="col-md-12"
+                    :field="r$.frontend_config.public_hostname"
+                    :label="$gettext('Public Hostname')"
+                    :description="$gettext('Specify the public hostname without a scheme, port or path. Leave blank to use standard AzuraCast URLs.')"
+                />
+
                 <form-group-checkbox
                     id="edit_form_enable_public_page"
                     class="col-md-12"

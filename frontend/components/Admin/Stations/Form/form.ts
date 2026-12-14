@@ -40,6 +40,7 @@ export const useAdminStationsForm = defineStore("form-admin-stations", () => {
         api_history_items: 5,
         frontend_type: FrontendAdapters.Icecast,
         frontend_config: {
+            public_hostname: null,
             sc_license_id: "",
             sc_user_id: "",
             source_pw: "",
@@ -124,6 +125,7 @@ export const useAdminStationsForm = defineStore("form-admin-stations", () => {
                     fields.description,
                     fields.genre,
                     fields.url,
+                    fields.frontend_config.public_hostname,
                     fields.timezone,
                     fields.enable_public_page,
                     fields.enable_public_api,
