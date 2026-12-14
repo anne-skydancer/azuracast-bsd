@@ -36,7 +36,11 @@ final readonly class LocalStorageGuard
         if (!$result['available']) {
             return $result;
         }
-        $paths = array_values(array_filter(array_map('trim', preg_split('/\R/', $this->required))));
+        $declarations = preg_split('/\R/', $this->required);
+        if ($declarations === false) {
+            return [...$result, 'available' => false, 'reason' => 'Required mount declarations could not be parsed'];
+        }
+        $paths = array_values(array_filter(array_map('trim', $declarations)));
         if (count($paths) > 32) {
             return [...$result,'available' => false,'reason' => 'At most 32 required mount boundaries are supported'];
         }
@@ -52,13 +56,14 @@ final readonly class LocalStorageGuard
             $mounts = [];
             foreach (explode("\n", $table) as $line) {
                 $fields = preg_split('/\s+/', trim($line));
-                if (count($fields) >= 4) {
+                if ($fields !== false && count($fields) >= 4) {
                     $mounts[stripcslashes($fields[1])] = explode(',', $fields[3]);
                 }
             }
             foreach ($paths as $declaration) {
-                [$path,$identity] = array_pad(explode('|', $declaration, 2), 2, null);
-                $path = trim($path);
+                $parts = explode('|', $declaration, 2);
+                $path = trim($parts[0]);
+                $identity = $parts[1] ?? null;
                 $target = Path::canonicalize(Path::isAbsolute($path) ? $path : $root . '/' . $path);
                 clearstatcache(true, $target);
                 $device = @stat($target);

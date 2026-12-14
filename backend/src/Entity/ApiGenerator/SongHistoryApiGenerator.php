@@ -44,8 +44,8 @@ final readonly class SongHistoryApiGenerator
 
         if (($record->engine_playback['reporting_version'] ?? null) === 2) {
             $native = $record->engine_playback;
-            $instance = explode(':', $record->engine_playback_id)[0];
-            $execution = $record->station->engine_reporting['executions'][$instance] ?? null;
+            $instance = $record->engine_playback_id === null ? null : explode(':', $record->engine_playback_id)[0];
+            $execution = $instance === null ? null : ($record->station->engine_reporting['executions'][$instance] ?? null);
             $state = $native['reporting_state'];
             if (
                 !($native['final_position_known'] ?? false)

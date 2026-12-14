@@ -9,6 +9,7 @@ use App\Event\Nginx\WriteNginxConfiguration;
 use App\Service\Native\Lifecycle;
 use App\Service\Native\Runtime;
 use Psr\EventDispatcher\EventDispatcherInterface;
+use RuntimeException;
 use Symfony\Component\Filesystem\Filesystem;
 use Throwable;
 
@@ -32,6 +33,9 @@ final class Nginx
         $currentConfig = (is_file($configPath))
             ? file_get_contents($configPath)
             : null;
+        if ($currentConfig === false) {
+            throw new RuntimeException('Existing nginx configuration could not be read; refusing replacement.');
+        }
 
         $newConfig = $this->getConfiguration($station, true);
 

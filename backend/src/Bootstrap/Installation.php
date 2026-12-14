@@ -119,7 +119,11 @@ final class Installation
             throw new RuntimeException('Bootstrap progress is unreadable; explicit repair is required.');
         }
         try {
-            $state = json_decode(file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
+            $contents = file_get_contents($path);
+            if ($contents === false) {
+                throw new RuntimeException('Bootstrap progress could not be read.');
+            }
+            $state = json_decode($contents, true, flags: JSON_THROW_ON_ERROR);
         } catch (Throwable) {
             throw new RuntimeException('Bootstrap progress is invalid; refusing fresh initialization.');
         }

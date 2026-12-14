@@ -104,7 +104,7 @@ final readonly class NativeConfiguration
         if ($nginx === false) {
             throw new RuntimeException('The installed nginx template is missing.');
         }
-        $nginx = preg_replace('/^#.*\n/m', '', $nginx);
+        $nginx = self::replaceTemplate('/^#.*\n/m', $nginx);
         $systemConfig = self::path($values['NATIVE_NGINX_SYSTEM_CONFIG_DIR'] ?? '/usr/local/etc/nginx');
         $nginx = strtr($nginx, [
             '/usr/local/etc/nginx/mime.types' => $systemConfig . '/mime.types',
@@ -137,7 +137,7 @@ final readonly class NativeConfiguration
         if ($proxyParams === false) {
             throw new RuntimeException('The installed nginx proxy template is missing.');
         }
-        $sftp = json_decode(file_get_contents($template . 'sftpgo.json'), true, flags: JSON_THROW_ON_ERROR);
+        $sftp = json_decode(self::readTemplate($template . 'sftpgo.json'), true, flags: JSON_THROW_ON_ERROR);
         $sftpAssets = self::path($values['NATIVE_SFTPGO_ASSETS_DIR'] ?? '/usr/local/share/sftpgo');
         $sftp['smtp']['templates_path'] = $sftpAssets . '/templates';
         $sftp['httpd']['templates_path'] = $sftpAssets . '/templates';
@@ -156,16 +156,20 @@ final readonly class NativeConfiguration
         if (!in_array($redis['host'], ['127.0.0.1', 'localhost'], true)) {
             throw new RuntimeException('Native bootstrap requires local Valkey.');
         }
-        $centrifugo = file_get_contents($template . 'centrifugo-config.toml');
-        $centrifugo = preg_replace('/^#.*\n/m', '', $centrifugo);
+        $centrifugo = self::replaceTemplate(
+            '/^#.*\n/m',
+            self::readTemplate($template . 'centrifugo-config.toml')
+        );
         $centrifugo = strtr($centrifugo, [
             '[http_server]' => "[http_server]\naddress = \"127.0.0.1\"\ninternal_address = \"127.0.0.1\"",
             'redis.address = "127.0.0.1:6379"' => 'redis.address = "127.0.0.1:' . (int)$redis['port'] . '"',
             'redis.db = 0' => 'redis.db = ' . (int)$redis['db']]);
         $fpm = "[global]\nerror_log = $parent/php-fpm/error.log\npid = $parent/php-fpm/php-fpm.pid\ndaemonize = no\n";
         foreach (['www', 'internal'] as $pool) {
-            $content = file_get_contents($template . 'php-fpm.d/' . $pool . '.conf');
-            $content = preg_replace('/^(?:;.*|(?:user|group|listen.owner|listen.group) = .*)\n/m', '', $content);
+            $content = self::replaceTemplate(
+                '/^(?:;.*|(?:user|group|listen.owner|listen.group) = .*)\n/m',
+                self::readTemplate($template . 'php-fpm.d/' . $pool . '.conf')
+            );
             $content = strtr($content, [
                 '/var/run/php-fpm-' . $pool . '.sock' => $parent . '/php-fpm/' . $pool . '.sock',
                 '/var/log/azuracast/php-errors.log' => $parent . '/php-fpm/php-errors.log']);
@@ -181,7 +185,7 @@ final readonly class NativeConfiguration
         try {
             foreach ($files as $path => $content) {
                 self::directory(dirname($path));
-                $old[$path] = is_file($path) ? file_get_contents($path) : null;
+                $old[$path] = is_file($path) ? self::readTemplate($path) : null;
                 EnvironmentFile::replace($path, $content, true);
             }
             $runtime = new Runtime($environment, new Lifecycle($environment, static function (): never {
@@ -199,6 +203,24 @@ final readonly class NativeConfiguration
             }
             throw $error;
         }
+    }
+
+    private static function readTemplate(string $path): string
+    {
+        $contents = file_get_contents($path);
+        if ($contents === false) {
+            throw new RuntimeException('Required configuration or certificate material could not be read.');
+        }
+        return $contents;
+    }
+
+    private static function replaceTemplate(string $pattern, string $contents): string
+    {
+        $result = preg_replace($pattern, '', $contents);
+        if ($result === null) {
+            throw new RuntimeException('Configuration or certificate processing failed.');
+        }
+        return $result;
     }
 
     private function certificate(): void
@@ -241,12 +263,18 @@ final readonly class NativeConfiguration
             $this->validateCertificatePair($certificate, $key);
         } else {
             $private = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 3072]);
+            if ($private === false) {
+                throw new RuntimeException('Cannot generate the initial fallback TLS private key.');
+            }
             $csr = openssl_csr_new(
                 ['commonName' => gethostname() ?: 'localhost'],
                 $private,
                 ['digest_alg' => 'sha256']
             );
-            $cert = $csr === false ? false : openssl_csr_sign($csr, null, $private, 365, ['digest_alg' => 'sha256']);
+            if (!$csr instanceof \OpenSSLCertificateSigningRequest) {
+                throw new RuntimeException('Cannot generate the initial fallback TLS certificate request.');
+            }
+            $cert = openssl_csr_sign($csr, null, $private, 365, ['digest_alg' => 'sha256']);
             if (
                 $cert === false || !openssl_pkey_export($private, $privatePem)
                 || !openssl_x509_export($cert, $certPem)
@@ -268,10 +296,10 @@ final readonly class NativeConfiguration
         ) {
             throw new RuntimeException('TLS material is unreadable or the combined PEM is linked.');
         }
-        $pem = file_get_contents($certificate);
-        $keyPem = file_get_contents($key);
+        $pem = self::readTemplate($certificate);
+        $keyPem = self::readTemplate($key);
         preg_match_all('/-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----/s', $pem, $chain);
-        $remainder = preg_replace('/-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----/s', '', $pem);
+        $remainder = self::replaceTemplate('/-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----/s', $pem);
         if ($chain[0] === [] || trim($remainder) !== '') {
             throw new RuntimeException('The supplied certificate chain is not PEM certificate data.');
         }

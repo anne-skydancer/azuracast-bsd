@@ -27,7 +27,12 @@ final class Version20261204000100 extends AbstractMigration
             'Baseline requires an empty database. Existing installations require explicit migration.'
         );
         $this->abortIf(!is_file(__DIR__ . '/baseline-schema.json'), 'Validated PostgreSQL baseline file is missing.');
-        $sql = json_decode(file_get_contents(__DIR__ . '/baseline-schema.json'), true, flags: JSON_THROW_ON_ERROR);
+        $contents = file_get_contents(__DIR__ . '/baseline-schema.json');
+        if ($contents === false) {
+            $this->abortIf(true, 'Validated PostgreSQL baseline could not be read.');
+            return;
+        }
+        $sql = json_decode($contents, true, flags: JSON_THROW_ON_ERROR);
         foreach ($sql as $statement) {
             $this->addSql($statement);
         }
