@@ -74,7 +74,9 @@ final class Application
                 usleep(100000);
             } while (hrtime(true) < $until);
             if (in_array(false, $dependencies, true)) {
-                throw new RuntimeException('Required dependency authentication or current application schema is unavailable.');
+                throw new RuntimeException(
+                    'Required dependency authentication or current application schema is unavailable.'
+                );
             }
             // Validate static shared configuration before disrupting any existing service.
             foreach (array_keys($this->runtime->names()) as $name) {
@@ -103,9 +105,17 @@ final class Application
             $em = $di->get(ReloadableEntityManagerInterface::class);
             $adapters = $di->get(Adapters::class);
             $stations = [];
-            foreach ($em->getRepository(Station::class)->findBy(['is_enabled' => true, 'has_started' => true]) as $station) {
+            $enabledStations = $em->getRepository(Station::class)->findBy([
+                'is_enabled' => true,
+                'has_started' => true,
+            ]);
+            foreach ($enabledStations as $station) {
                 $stations[$station->id] = [];
-                foreach ([$adapters->getFrontendAdapter($station), $adapters->getBackendAdapter($station)] as $adapter) {
+                $stationAdapters = [
+                    $adapters->getFrontendAdapter($station),
+                    $adapters->getBackendAdapter($station),
+                ];
+                foreach ($stationAdapters as $adapter) {
                     if ($adapter === null || !$adapter->hasCommand($station)) {
                         continue;
                     }
@@ -186,6 +196,8 @@ final class Application
             }
             usleep(100000);
         } while (hrtime(true) < $until);
-        throw new RuntimeException('Owned listener/application readiness failed; new components are being rolled back.');
+        throw new RuntimeException(
+            'Owned listener/application readiness failed; new components are being rolled back.'
+        );
     }
 }

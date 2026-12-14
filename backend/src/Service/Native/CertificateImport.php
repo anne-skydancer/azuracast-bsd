@@ -341,7 +341,8 @@ final readonly class CertificateImport
                     $activate(openssl_x509_fingerprint($before['ssl.crt']['bytes'], 'sha256'));
                 } catch (Throwable) {
                     throw new RuntimeException(
-                        'Certificate activation failed; previous files restored, but nginx requires administrator recovery.'
+                        'Certificate activation failed; previous files restored, '
+                        . 'but nginx requires administrator recovery.'
                     );
                 }
                 $this->prune(array_filter([$current, $previous]));
@@ -398,7 +399,11 @@ final readonly class CertificateImport
                 );
             }
             $this->link($current, $this->directory . '/custom-tls-previous');
-            return ['status' => 'passed', 'rolled_back' => true, 'sha256' => openssl_x509_fingerprint($chain, 'sha256')];
+            return [
+                'status' => 'passed',
+                'rolled_back' => true,
+                'sha256' => openssl_x509_fingerprint($chain, 'sha256'),
+            ];
         });
     }
 

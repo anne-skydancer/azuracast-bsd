@@ -86,7 +86,9 @@ final class ServiceControl
     {
         if ($this->lifecycle->isNative()) {
             if ($service === 'php-fpm') {
-                throw new InvalidArgumentException('Use native administrator control to restart the HTTP request runtime.');
+                throw new InvalidArgumentException(
+                    'Use native administrator control to restart the HTTP request runtime.'
+                );
             }
             $this->runtime->restart($service);
             return;
