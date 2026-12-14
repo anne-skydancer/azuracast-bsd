@@ -524,8 +524,22 @@ export interface ApiAdminStationLogList {
 }
 
 export type ApiAdminStorageLocation = HasLinks & {
-    availability?: {available: boolean | null; read_only?: boolean; reason: string; free_bytes?: number | null};
-    staging?: Record<string, {pending?: number; ready?: number; bytes?: number; total_limit?: number; error?: string}>;
+    availability?: {
+        available: boolean | null;
+        read_only?: boolean;
+        reason: string;
+        free_bytes?: number | null;
+    };
+    staging?: Record<
+        string,
+        {
+            pending?: number;
+            ready?: number;
+            bytes?: number;
+            total_limit?: number;
+            error?: string;
+        }
+    >;
     /** @example "75" */
     storageUsedPercent?: number | null;
     /** @example "true" */
@@ -785,7 +799,12 @@ export interface ApiNotification {
 }
 
 export type ApiNowPlayingCurrentSong = ApiNowPlayingSongHistory & {
-    playback?: { position_frames: number; duration_frames: number | null; sample_rate: number; observed_at_ms: number } | null;
+    playback?: {
+        position_frames: number;
+        duration_frames: number | null;
+        sample_rate: number;
+        observed_at_ms: number;
+    } | null;
     timing_available?: boolean;
     /**
      * Elapsed time of the song's playback since it started.
@@ -857,9 +876,16 @@ export interface ApiNowPlaying {
 }
 
 export interface ApiNowPlayingSongHistory {
-    playback_reporting?: {state: string; start_known: boolean; observed_start_at: number | null;
-        final_position_known: boolean; end_time_known: boolean; calendar_observation_uncertain: boolean;
-        reconciled: boolean; event_detail_incomplete: boolean} | null;
+    playback_reporting?: {
+        state: string;
+        start_known: boolean;
+        observed_start_at: number | null;
+        final_position_known: boolean;
+        end_time_known: boolean;
+        calendar_observation_uncertain: boolean;
+        reconciled: boolean;
+        event_detail_incomplete: boolean;
+    } | null;
 
     native_timeline?: boolean;
     engine_playback_id?: string | null;
@@ -1368,10 +1394,21 @@ export interface ApiStationServiceStatus {
     backendReady?: boolean | null;
     backendLifecycle?: ApiNativeLifecycleStatus | null;
     frontendLifecycle?: ApiNativeLifecycleStatus | null;
-    feedback?: {initialized: boolean; durable: boolean; recovery_pending: boolean; pending_events: number;
-        retained_occurrences: number; oldest_pending_ms: number | null; last_acknowledged_ms: number | null;
-        unadmitted_events: number; expired_events: number; capacity_compactions: number;
-        evicted_occurrences: number; storage_failures: number; error: string | null} | null;
+    feedback?: {
+        initialized: boolean;
+        durable: boolean;
+        recovery_pending: boolean;
+        pending_events: number;
+        retained_occurrences: number;
+        oldest_pending_ms: number | null;
+        last_acknowledged_ms: number | null;
+        unadmitted_events: number;
+        expired_events: number;
+        capacity_compactions: number;
+        evicted_occurrences: number;
+        storage_failures: number;
+        error: string | null;
+    } | null;
     playbackReporting?: Record<string, unknown> | null;
 
     /** @example true */

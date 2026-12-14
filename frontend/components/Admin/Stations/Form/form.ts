@@ -17,8 +17,12 @@ export type StationRecord = Omit<
     Required<Station>,
     "id" | "is_streamer_live" | "branding_config"
 > & {
-    frontend_config: Required<Omit<StationFrontendConfiguration,
-        "supervisor_port" | "supervisor_username" | "supervisor_password">>;
+    frontend_config: Required<
+        Omit<
+            StationFrontendConfiguration,
+            "supervisor_port" | "supervisor_username" | "supervisor_password"
+        >
+    >;
     backend_config: Required<StationBackendConfiguration>;
     media_storage_location: string | number;
     recordings_storage_location: string | number;

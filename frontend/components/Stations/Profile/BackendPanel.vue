@@ -81,10 +81,10 @@
 </template>
 
 <script setup lang="ts">
-import ServiceLifecycleStatus from "~/components/Common/ServiceLifecycleStatus.vue";
 import { computed } from "vue";
 import RunningBadge from "~/components/Common/Badges/RunningBadge.vue";
 import CardPage from "~/components/Common/CardPage.vue";
+import ServiceLifecycleStatus from "~/components/Common/ServiceLifecycleStatus.vue";
 import useMakeApiCall from "~/components/Stations/Profile/useMakeApiCall.ts";
 import { useStationProfileData } from "~/components/Stations/Profile/useProfileQuery.ts";
 import {

@@ -48,10 +48,10 @@
 </template>
 
 <script setup lang="ts">
-import ServiceLifecycleStatus from "~/components/Common/ServiceLifecycleStatus.vue";
 import { useQuery } from "@tanstack/vue-query";
 import RunningBadge from "~/components/Common/Badges/RunningBadge.vue";
 import Loading from "~/components/Common/Loading.vue";
+import ServiceLifecycleStatus from "~/components/Common/ServiceLifecycleStatus.vue";
 import { useNotify } from "~/components/Common/Toasts/useNotify.ts";
 import { ApiAdminServiceData } from "~/entities/ApiInterfaces.ts";
 import { QueryKeys } from "~/entities/Queries.ts";
