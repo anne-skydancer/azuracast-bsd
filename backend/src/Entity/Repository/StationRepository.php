@@ -299,6 +299,4 @@ final class StationRepository extends Repository
         $this->em->persist($station);
         $this->em->flush();
     }
-
-
 }

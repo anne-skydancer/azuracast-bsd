@@ -206,7 +206,6 @@ return static function (RouteCollectorProxy $group) {
                         '/geolite',
                         Controller\Api\Admin\GeoLite\PostAction::class
                     );
-
                 }
             )->add(new Middleware\Permissions(GlobalPermissions::Settings));
 

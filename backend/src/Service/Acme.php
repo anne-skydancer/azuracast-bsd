@@ -13,6 +13,7 @@ use App\Message\AbstractMessage;
 use App\Message\GenerateAcmeCertificate;
 use App\Nginx\Nginx;
 use App\Radio\Adapters;
+use App\Service\Native\CertificateImport;
 use App\Utilities\File;
 use Exception;
 use Monolog\Handler\StreamHandler;
@@ -67,12 +68,12 @@ final class Acme
 
     public function getCertificate(bool $force = false): void
     {
-        \App\Service\Native\CertificateImport::withLock(self::getAcmeDirectory(),fn()=>$this->getCertificateUnlocked($force));
+        CertificateImport::withLock(self::getAcmeDirectory(), fn() => $this->getCertificateUnlocked($force));
     }
 
     private function getCertificateUnlocked(bool $force): void
     {
-        if (is_link(self::getAcmeDirectory().'/custom-tls-current')) {
+        if (is_link(self::getAcmeDirectory() . '/custom-tls-current')) {
             throw new RuntimeException('Custom certificate is managed through azuractl certificate-import; automatic ACME replacement is disabled.');
         }
         // Check folder permissions.

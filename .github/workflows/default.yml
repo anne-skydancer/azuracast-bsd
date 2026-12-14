@@ -63,10 +63,17 @@ jobs:
           vendor/bin/phpstan analyze --memory-limit=-1 --no-progress --error-format=checkstyle | tee /dev/stderr | cs2pr
 
       - name: Run PHP Code Sniffer
+        id: phpcs
         if: ${{ !cancelled() && (success() || steps.phpstan.outcome == 'failure') }}
         shell: bash
         run: |
           vendor/bin/phpcs --report=checkstyle | tee /dev/stderr | cs2pr
+
+      - name: Show proposed PHP formatting corrections
+        if: ${{ !cancelled() && steps.phpcs.outcome == 'failure' }}
+        shell: bash
+        run: |
+          vendor/bin/phpcs --report=diff --no-colors
 
   node-test:
     name: Node Test Suite

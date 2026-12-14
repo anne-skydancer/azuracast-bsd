@@ -6,10 +6,12 @@ namespace App\Bootstrap;
 
 use App\Environment;
 use App\Service\Acme;
+use App\Service\Native\CertificateImport;
 use App\Service\Native\Lifecycle;
 use App\Service\Native\ProcessIdentity;
 use App\Service\Native\Runtime;
 use App\Utilities\EnvironmentFile;
+use OpenSSLCertificateSigningRequest;
 use RuntimeException;
 use Throwable;
 
@@ -226,7 +228,7 @@ final readonly class NativeConfiguration
     private function certificate(): void
     {
         Environment::setInstance($this->environment);
-        \App\Service\Native\CertificateImport::withLock(Acme::getAcmeDirectory(),fn()=>$this->certificateUnlocked());
+        CertificateImport::withLock(Acme::getAcmeDirectory(), fn() => $this->certificateUnlocked());
     }
 
     private function certificateUnlocked(): void
@@ -271,7 +273,7 @@ final readonly class NativeConfiguration
                 $private,
                 ['digest_alg' => 'sha256']
             );
-            if (!$csr instanceof \OpenSSLCertificateSigningRequest) {
+            if (!$csr instanceof OpenSSLCertificateSigningRequest) {
                 throw new RuntimeException('Cannot generate the initial fallback TLS certificate request.');
             }
             $cert = openssl_csr_sign($csr, null, $private, 365, ['digest_alg' => 'sha256']);
