@@ -16,6 +16,7 @@ use App\Service\Native\Lifecycle;
 use App\Utilities\Arrays;
 use App\Xml\Writer;
 use DOMDocument;
+use DOMElement;
 use DOMXPath;
 use GuzzleHttp\Client;
 use GuzzleHttp\Promise\Utils;
@@ -184,6 +185,9 @@ class Icecast extends AbstractFrontend
                 throw new RuntimeException('Icecast requires a valid unprivileged listening port.');
             }
             foreach ($sockets as $port) {
+                if (!$port instanceof DOMElement) {
+                    throw new RuntimeException('Invalid Icecast listening port element.');
+                }
                 $value = trim($port->textContent);
                 if (!ctype_digit($value) || (int)$value < 1024 || (int)$value > 65535) {
                     throw new RuntimeException('Icecast listening port is outside the unprivileged range.');

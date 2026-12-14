@@ -218,7 +218,13 @@ final class Configuration
                 }
                 $path = $adapter->getConfigurationPath($station);
                 if ($path !== null) {
-                    $snapshots[$path] = is_file($path) ? file_get_contents($path) : null;
+                    $previous = is_file($path) ? file_get_contents($path) : null;
+                    if ($previous === false) {
+                        throw new RuntimeException(
+                            'Existing station configuration could not be read; refusing replacement.'
+                        );
+                    }
+                    $snapshots[$path] = $previous;
                 }
                 $changed[$role] = $adapter->write($station);
             }
@@ -243,7 +249,7 @@ final class Configuration
                 }
             }
             foreach (['frontend' => $frontend, 'backend' => $backend] as $role => $adapter) {
-                if (!array_key_exists($role, $changed)) {
+                if ($adapter === null || !array_key_exists($role, $changed)) {
                     continue;
                 }
                 if (($force || $changed[$role]) && $adapter->isRunning($station)) {

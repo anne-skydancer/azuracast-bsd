@@ -170,7 +170,7 @@ abstract class AbstractLocalAdapter
                 && in_array($payload['statename'] ?? '', ['STOPPED', 'EXITED', 'FATAL', 'BACKOFF'], true);
         }
         $status = $this->getLifecycleStatus($station);
-        return $status['processes'] === []
+        return $status !== null && $status['processes'] === []
             && in_array($status['phase'], ['stopped', 'unregistered', 'restart_limit_reached', 'owner_exited'], true);
     }
 
@@ -205,7 +205,7 @@ abstract class AbstractLocalAdapter
 
         if ($this->usesNativeLifecycle()) {
             $status = $this->getLifecycleStatus($station);
-            return $status['phase'] === 'alive' && $status['child_pid'] !== null;
+            return $status !== null && $status['phase'] === 'alive' && $status['child_pid'] !== null;
         }
 
         $programName = $this->getSupervisorFullName($station);
@@ -287,9 +287,13 @@ abstract class AbstractLocalAdapter
             if (!$this->hasCommand($station)) {
                 throw new RuntimeException('Station role is disabled or externally managed.');
             }
+            $arguments = $this->getCommandArguments($station);
+            if ($arguments === null) {
+                throw new RuntimeException('Station role has no native command.');
+            }
             $this->lifecycle->manager()->restart(
                 $this->getSupervisorProgramName($station),
-                $this->getCommandArguments($station),
+                $arguments,
                 $station->getRadioConfigDir(),
                 ['TZ' => $station->timezone, ...$this->getEnvironmentVariables($station)]
             );
@@ -322,7 +326,7 @@ abstract class AbstractLocalAdapter
         if ($this->usesNativeLifecycle()) {
             if (
                 $this->isExternallyManaged($station)
-                && $this->getLifecycleStatus($station)['phase'] === 'externally_managed'
+                && ($this->getLifecycleStatus($station)['phase'] ?? null) === 'externally_managed'
             ) {
                 throw new RuntimeException('External frontend administration is not managed by the local service account.');
             }
@@ -368,9 +372,13 @@ abstract class AbstractLocalAdapter
             if ($path !== null) {
                 $this->verifyConfiguration((string)file_get_contents($path));
             }
+            $arguments = $this->getCommandArguments($station);
+            if ($arguments === null) {
+                throw new RuntimeException('Station role has no native command.');
+            }
             $this->lifecycle->manager()->start(
                 $this->getSupervisorProgramName($station),
-                $this->getCommandArguments($station),
+                $arguments,
                 $station->getRadioConfigDir(),
                 ['TZ' => $station->timezone, ...$this->getEnvironmentVariables($station)],
             );

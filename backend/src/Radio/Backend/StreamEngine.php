@@ -231,6 +231,9 @@ final class StreamEngine extends AbstractLocalAdapter implements BackendInterfac
             // rather than failing the whole config.
             // Preserve TLS/legacy transport intent. Unsupported transports fail
             // engine validation rather than sending credentials over plaintext.
+            if ($remoteSource->protocol === null) {
+                throw new LogicException('Remote relay source has no configured protocol.');
+            }
             $protocol = $remoteSource->protocol->value;
             $outputLines[] = 'protocol = ' . self::tomlString('http' === $protocol ? 'icecast' : $protocol);
         }

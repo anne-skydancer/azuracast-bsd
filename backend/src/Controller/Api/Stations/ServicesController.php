@@ -141,6 +141,7 @@ final class ServicesController
         $backend = $this->adapters->getBackendAdapter($station);
         $frontend = $this->adapters->getFrontendAdapter($station);
 
+        $observedInstance = $station->engine_instance;
         $confirmedDead = false;
         if ($backend instanceof StreamEngine && $station->engine_instance !== null) {
             try {
@@ -153,11 +154,14 @@ final class ServicesController
             $confirmedDead
             && ($station->engine_reporting['executions'][$station->engine_instance]['status'] ?? '') !== 'terminated_unknown'
         ) {
-            $this->em->wrapInTransaction(function () use ($station): void {
+            $this->em->wrapInTransaction(function () use ($station, $observedInstance): void {
                 $db = $this->em->getConnection();
                 $db->fetchOne('SELECT id FROM station WHERE id = ? FOR UPDATE', [$station->id]);
                 $this->em->refresh($station);
-                PlaybackReporting::closeExecution($station, $db, $station->engine_instance, 'terminated_unknown');
+                if ($observedInstance === null || $station->engine_instance !== $observedInstance) {
+                    return;
+                }
+                PlaybackReporting::closeExecution($station, $db, $observedInstance, 'terminated_unknown');
                 $this->em->persist($station);
             });
         }
@@ -239,7 +243,7 @@ final class ServicesController
 
             case 'restart':
             default:
-                $frontend->verifyConfiguration($frontend->getCurrentConfiguration($station));
+                $frontend->verifyConfiguration($frontend->getCurrentConfiguration($station) ?? '');
                 if ($frontend->usesNativeLifecycle()) {
                     $frontend->write($station);
                     $frontend->restart($station);

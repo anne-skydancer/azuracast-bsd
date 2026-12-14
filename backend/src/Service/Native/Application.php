@@ -111,15 +111,16 @@ final class Application
                     }
                     $before = $adapter->getLifecycleStatus($station);
                     if (
-                        $before['desired'] === 'stopped' && !($before['resume'] ?? false)
-                        && $before['phase'] !== 'unregistered'
+                        $before === null
+                        || ($before['desired'] === 'stopped' && !($before['resume'] ?? false)
+                            && $before['phase'] !== 'unregistered')
                     ) {
                         continue; // An intentional station stop survives an application restart.
                     }
                     try {
                         $adapter->start($station);
                         $status = $adapter->getLifecycleStatus($station);
-                        if (($status['generation'] ?? null) !== ($before['generation'] ?? null)) {
+                        if (isset($status['generation']) && $status['generation'] !== ($before['generation'] ?? null)) {
                             $started[$adapter->getSupervisorProgramName($station)] = $status['generation'];
                         }
                         $stations[$station->id][] = $status;
