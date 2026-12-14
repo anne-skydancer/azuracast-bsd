@@ -19,6 +19,8 @@ final class Version20261205000400 extends AbstractMigration
     }
     public function down(Schema $schema): void
     {
-        $this->throwIrreversibleMigrationException('Preserve required mount declarations when restoring a validated backup.');
+        $this->throwIrreversibleMigrationException(
+            'Preserve required mount declarations when restoring a validated backup.'
+        );
     }
 }

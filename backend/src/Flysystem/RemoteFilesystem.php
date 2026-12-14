@@ -88,7 +88,9 @@ final class RemoteFilesystem extends AbstractFilesystem
         $staged = (new StagingFiles(dirname($localPath), allowEmpty: true))->receive($this, $from);
         try {
             if (!@rename($staged, $localPath)) {
-                throw new RuntimeException('Cannot atomically publish download; destination must be on the staging filesystem');
+                throw new RuntimeException(
+                    'Cannot atomically publish download; destination must be on the staging filesystem'
+                );
             }
         } finally {
             if (is_file($staged)) {

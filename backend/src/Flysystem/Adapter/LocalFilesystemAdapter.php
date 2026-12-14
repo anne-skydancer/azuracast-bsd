@@ -97,7 +97,10 @@ final class LocalFilesystemAdapter extends LeagueLocalFilesystemAdapter implemen
             $this->checkMounts();
             clearstatcache(true, $location);
             $after = @stat($location);
-            if ($identity !== false && ($after === false || $identity['dev'] !== $after['dev'] || $identity['ino'] !== $after['ino'])) {
+            if (
+                $identity !== false
+                && ($after === false || $identity['dev'] !== $after['dev'] || $identity['ino'] !== $after['ino'])
+            ) {
                 throw new RuntimeException('Storage directory changed during enumeration');
             }
         } catch (Throwable $exception) {
@@ -187,7 +190,8 @@ final class LocalFilesystemAdapter extends LeagueLocalFilesystemAdapter implemen
         $staged = null;
         try {
             $sourceFs = new LocalFilesystem(new self(dirname($source)));
-            $staged = (new StagingFiles(dirname($destination), allowEmpty: true))->receive($sourceFs, basename($source));
+            $staged = (new StagingFiles(dirname($destination), allowEmpty: true))
+                ->receive($sourceFs, basename($source));
             $this->checkMounts();
             $mode = is_file($destination) ? (fileperms($destination) & 0777) : (0666 & ~umask());
             if (!chmod($staged, $mode)) {

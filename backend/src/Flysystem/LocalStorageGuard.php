@@ -30,9 +30,13 @@ final readonly class LocalStorageGuard
         $root = Path::canonicalize($this->root);
         clearstatcache(true, $root);
         $free = is_dir($root) ? @disk_free_space($root) : false;
-        $result = ['available' => is_dir($root) && is_readable($root) && is_executable($root),'read_only' => !is_writable($root),
-            'reason' => 'Storage root is missing or unreadable','required_mounts' => [],
-            'free_bytes' => $free === false ? null : (int)$free];
+        $result = [
+            'available' => is_dir($root) && is_readable($root) && is_executable($root),
+            'read_only' => !is_writable($root),
+            'reason' => 'Storage root is missing or unreadable',
+            'required_mounts' => [],
+            'free_bytes' => $free === false ? null : (int)$free,
+        ];
         if (!$result['available']) {
             return $result;
         }
@@ -76,12 +80,18 @@ final readonly class LocalStorageGuard
                     && hash_equals($identity, trim((string)file_get_contents($marker)));
                 if (
                     !Path::isBasePath($root, $target) || is_link($target) || !is_readable($target)
-                    || !is_executable($target) || ($identity !== null ? !$identified : (!isset($mounts[$target]) && !$boundary))
+                    || !is_executable($target)
+                    || ($identity !== null ? !$identified : (!isset($mounts[$target]) && !$boundary))
                 ) {
-                    return [...$result,'available' => false,'reason' => 'A required mount is absent or invalid: ' . $path];
+                    return [
+                        ...$result,
+                        'available' => false,
+                        'reason' => 'A required mount is absent or invalid: ' . $path,
+                    ];
                 }
                 $result['required_mounts'][] = $path;
-                $result['read_only'] = $result['read_only'] || !is_writable($target) || in_array('ro', $mounts[$target] ?? [], true);
+                $result['read_only'] = $result['read_only'] || !is_writable($target)
+                    || in_array('ro', $mounts[$target] ?? [], true);
             }
         }
         $result['reason'] = 'Storage is available';

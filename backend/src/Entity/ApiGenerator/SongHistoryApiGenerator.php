@@ -45,7 +45,9 @@ final readonly class SongHistoryApiGenerator
         if (($record->engine_playback['reporting_version'] ?? null) === 2) {
             $native = $record->engine_playback;
             $instance = $record->engine_playback_id === null ? null : explode(':', $record->engine_playback_id)[0];
-            $execution = $instance === null ? null : ($record->station->engine_reporting['executions'][$instance] ?? null);
+            $execution = $instance === null
+                ? null
+                : ($record->station->engine_reporting['executions'][$instance] ?? null);
             $state = $native['reporting_state'];
             if (
                 !($native['final_position_known'] ?? false)
@@ -71,7 +73,8 @@ final readonly class SongHistoryApiGenerator
                     || $execution === null || ($execution['loss']['unadmitted_events'] ?? 0) > 0
                     || ($execution['loss']['expired_events'] ?? 0) > 0
                     || ($execution['loss']['capacity_compactions'] ?? 0) > 0
-                    || ($execution['loss']['evicted_occurrences'] ?? 0) > 0 || ($execution['loss']['unknown_older_history'] ?? false),
+                    || ($execution['loss']['evicted_occurrences'] ?? 0) > 0
+                    || ($execution['loss']['unknown_older_history'] ?? false),
             ];
         }
 

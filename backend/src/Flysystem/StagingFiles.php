@@ -145,7 +145,16 @@ final readonly class StagingFiles
 
     public function inspect(): array
     {
-        $stats = ['files' => 0,'pending' => 0,'ready' => 0,'bytes' => 0,'reserved_bytes' => 0,'file_limit' => $this->fileLimit,'total_limit' => $this->totalLimit,'count_limit' => $this->countLimit];
+        $stats = [
+            'files' => 0,
+            'pending' => 0,
+            'ready' => 0,
+            'bytes' => 0,
+            'reserved_bytes' => 0,
+            'file_limit' => $this->fileLimit,
+            'total_limit' => $this->totalLimit,
+            'count_limit' => $this->countLimit,
+        ];
         if (!is_dir($this->directory)) {
             return $stats;
         }
@@ -179,7 +188,11 @@ final readonly class StagingFiles
             throw new RuntimeException('Invalid staging directory link');
         }
         foreach (new DirectoryIterator($this->directory) as $entry) {
-            if (!preg_match('/^[a-f0-9]{32}\.(?:part|ready(?:\.[a-z0-9]{1,10})?)$/D', $entry->getFilename()) || $entry->isLink() || $entry->getMTime() > time() - self::ORPHAN_SECONDS) {
+            if (
+                !preg_match('/^[a-f0-9]{32}\.(?:part|ready(?:\.[a-z0-9]{1,10})?)$/D', $entry->getFilename())
+                || $entry->isLink()
+                || $entry->getMTime() > time() - self::ORPHAN_SECONDS
+            ) {
                 continue;
             }
             $file = @fopen($entry->getPathname(), 'r+b');

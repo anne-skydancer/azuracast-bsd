@@ -60,7 +60,9 @@ final class ProcessManager
                     if (($old['desired'] ?? '') === 'running') {
                         return $status;
                     }
-                    throw new RuntimeException('A previous service generation is still stopping; replacement is fenced.');
+                    throw new RuntimeException(
+                        'A previous service generation is still stopping; replacement is fenced.'
+                    );
                 }
             }
             $launch = bin2hex(random_bytes(16));
@@ -84,7 +86,8 @@ final class ProcessManager
                 '-t',
                     'azuracast-' . $id . '-' . $launch,
                     '/bin/sh', $this->source . '/freebsd/native-services/launch.sh',
-                $this->php, $this->source . '/backend/bin/native-service-guard', $id, $cycle ? 'cycle' : 'once', ...$arguments];
+                $this->php, $this->source . '/backend/bin/native-service-guard',
+                $id, $cycle ? 'cycle' : 'once', ...$arguments];
             $vendor = getenv('COMPOSER_VENDOR_DIR') ?: $this->source . '/vendor';
             $process = new Process($command, $cwd, [...$environment, 'AZURACAST_SERVICE_RUNTIME' => $this->root,
                 'AZURACAST_LAUNCH_ID' => $launch, 'COMPOSER_VENDOR_DIR' => $vendor]);
@@ -179,8 +182,10 @@ final class ProcessManager
             } elseif ($state['desired'] === 'stopped') {
                 $phase = $members === [] ? 'stopped' : 'stop_pending';
             } elseif ($ownerIdentity === null) {
-                $phase = $members !== [] ? 'orphaned' : ($state['restart_limit'] > 0 && ($state['attempts'] ?? 0) >= $state['restart_limit'] + 1
-                    ? 'restart_limit_reached' : 'owner_exited');
+                $phase = $members !== [] ? 'orphaned' : (
+                    $state['restart_limit'] > 0 && ($state['attempts'] ?? 0) >= $state['restart_limit'] + 1
+                        ? 'restart_limit_reached' : 'owner_exited'
+                );
             } elseif ($childIdentity === null) {
                 $phase = 'retry_wait';
             } else {
