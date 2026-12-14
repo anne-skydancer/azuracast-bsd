@@ -91,7 +91,12 @@ final class EngineProtocol
             throw new RuntimeException('Engine instance has been superseded.');
         }
         if ($station->engine_instance !== null) {
-            PlaybackReporting::closeExecution($station, $em->getConnection(), $station->engine_instance, 'superseded_unknown');
+            PlaybackReporting::closeExecution(
+                $station,
+                $em->getConnection(),
+                $station->engine_instance,
+                'superseded_unknown'
+            );
         }
         // A new boot recovers prepared/unplayed rows, never completed playback.
         $em->getConnection()->executeStatement(

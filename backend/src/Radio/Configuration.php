@@ -244,7 +244,9 @@ final class Configuration
                 if ($adapter === null || !$adapter->hasCommand($station)) {
                     $status = $this->lifecycle->manager()->stop(self::getSupervisorProgramName($station, $role));
                     if (!in_array($status['phase'], ['stopped', 'unregistered'], true)) {
-                        throw new RuntimeException('Retired station role is still stopping; configuration activation is pending.');
+                        throw new RuntimeException(
+                            'Retired station role is still stopping; configuration activation is pending.'
+                        );
                     }
                 }
             }
@@ -575,7 +577,9 @@ final class Configuration
                 foreach (['backend', 'frontend'] as $role) {
                     $status = $this->lifecycle->manager()->stop(self::getSupervisorProgramName($station, $role));
                     if (!in_array($status['phase'], ['stopped', 'unregistered'], true)) {
-                        throw new RuntimeException('Station shutdown is pending; configuration removal was not completed.');
+                        throw new RuntimeException(
+                            'Station shutdown is pending; configuration removal was not completed.'
+                        );
                     }
                 }
             }

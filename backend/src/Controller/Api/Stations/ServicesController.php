@@ -152,7 +152,8 @@ final class ServicesController
         }
         if (
             $confirmedDead
-            && ($station->engine_reporting['executions'][$station->engine_instance]['status'] ?? '') !== 'terminated_unknown'
+            && ($station->engine_reporting['executions'][$station->engine_instance]['status'] ?? '')
+                !== 'terminated_unknown'
         ) {
             $this->em->wrapInTransaction(function () use ($station, $observedInstance): void {
                 $db = $this->em->getConnection();

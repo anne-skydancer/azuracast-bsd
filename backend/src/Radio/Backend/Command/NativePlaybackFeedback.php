@@ -20,7 +20,10 @@ trait NativePlaybackFeedback
 {
     private function runNative(Station $station, array $payload, string $eventId, string $instance): void
     {
-        if (($payload['station_id'] ?? null) !== $station->id || strlen(json_encode($payload, JSON_THROW_ON_ERROR)) > 20480) {
+        if (
+            ($payload['station_id'] ?? null) !== $station->id
+            || strlen(json_encode($payload, JSON_THROW_ON_ERROR)) > 20480
+        ) {
             throw new RuntimeException('Invalid native feedback station or size.');
         }
         $hash = hash('sha256', json_encode(self::canonicalFeedback($payload), JSON_THROW_ON_ERROR));
@@ -29,7 +32,10 @@ trait NativePlaybackFeedback
             $db->fetchOne('SELECT id FROM station WHERE id = ? FOR UPDATE', [$station->id]);
             $this->em->refresh($station);
             $now = EngineProtocol::advanceWindow($station, $db);
-            $receipt = $this->em->find(EngineFeedbackReceipt::class, ['station' => $station->id, 'event_key' => $eventId]);
+            $receipt = $this->em->find(
+                EngineFeedbackReceipt::class,
+                ['station' => $station->id, 'event_key' => $eventId]
+            );
             if ($receipt instanceof EngineFeedbackReceipt) {
                 if (!hash_equals($receipt->payload_hash, $hash)) {
                     throw new RuntimeException('Feedback identity reused with a different payload.');
@@ -38,7 +44,10 @@ trait NativePlaybackFeedback
             }
             $sequence = PlaybackReporting::identity($eventId, $instance);
             $issued = EngineProtocol::issuedAt($eventId);
-            if ($issued > $now + EngineProtocol::FUTURE_SKEW_MS || $now - $issued >= EngineProtocol::RETRY_LIFETIME_MS) {
+            if (
+                $issued > $now + EngineProtocol::FUTURE_SKEW_MS
+                || $now - $issued >= EngineProtocol::RETRY_LIFETIME_MS
+            ) {
                 throw new RuntimeException('Native delivery expired; retained observations require reconciliation.');
             }
             // V2 causal retirement is per execution; a calendar rollback does not reopen a sequence.
@@ -177,7 +186,8 @@ trait NativePlaybackFeedback
             }
         }
         $calendarUncertain = $calendarUncertain || ($checkpoint !== null
-            && $checkpoint['observed_at_ms'] > EngineProtocol::nowMs($this->em->getConnection()) + EngineProtocol::FUTURE_SKEW_MS);
+            && $checkpoint['observed_at_ms']
+                > EngineProtocol::nowMs($this->em->getConnection()) + EngineProtocol::FUTURE_SKEW_MS);
         $execution = PlaybackReporting::execution($state, $instance);
         if ($sequence >= $execution['last_sequence']) {
             $execution['last_observation'] = $p;
@@ -265,7 +275,12 @@ trait NativePlaybackFeedback
             }
             // timestamp_start is a legacy required column. start_known=false identifies observation-only rows.
             $observed = $start['playback']['observed_at_ms'] ?? $p['observed_at_ms'];
-            $history = $this->getSongHistory($station, $payload, CarbonImmutable::createFromTimestampMs($observed, 'UTC'), true);
+            $history = $this->getSongHistory(
+                $station,
+                $payload,
+                CarbonImmutable::createFromTimestampMs($observed, 'UTC'),
+                true
+            );
             $history->engine_playback_id = $p['occurrence_id'];
             if ($queue !== null) {
                 $queue->engine_feedback_key = $firstId;
@@ -305,13 +320,15 @@ trait NativePlaybackFeedback
             }
         }
         $merged['reporting_version'] = 2;
-        $merged['calendar_observation_uncertain'] = ($old['calendar_observation_uncertain'] ?? false) || $calendarUncertain;
+        $merged['calendar_observation_uncertain'] =
+            ($old['calendar_observation_uncertain'] ?? false) || $calendarUncertain;
         $merged['out_of_order_seen'] = ($old['out_of_order_seen'] ?? false) || $sequence < $lastSequence;
         $merged['start'] = $knownStart;
         $merged['start_known'] = $knownStart !== null;
         $merged['reconciled'] = ($old['reconciled'] ?? false) || $recovered;
         $ended = in_array($merged['kind'] ?? '', ['completed', 'interrupted'], true);
-        $unknownEnd = !$ended && ($terminated || in_array($execution['status'], ['terminated_unknown', 'superseded_unknown'], true));
+        $unknownEnd = !$ended && ($terminated
+            || in_array($execution['status'], ['terminated_unknown', 'superseded_unknown'], true));
         $finiteEndObserved = ($checkpoint['source_active'] ?? true) === false
             && $p['duration_frames'] !== null && $checkpoint['position_frames'] === $p['duration_frames'];
         $merged['final_position_known'] = $ended || $finiteEndObserved;

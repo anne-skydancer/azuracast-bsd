@@ -47,7 +47,11 @@ final class PlaybackReporting
                 $state['unknown_older_history'] = true;
             }
             $state['executions'][$instance] = [
-                'last_sequence' => 0, 'retired_through' => 0, 'status' => 'observed', 'unknown_tail' => false, 'loss' => [],
+                'last_sequence' => 0,
+                'retired_through' => 0,
+                'status' => 'observed',
+                'unknown_tail' => false,
+                'loss' => [],
             ];
         }
         $entry = $state['executions'][$instance];
@@ -82,7 +86,8 @@ final class PlaybackReporting
         $rows = $db->fetchFirstColumn(
             'SELECT event_key FROM engine_feedback_receipt WHERE station_id = ? AND protocol_version = 2'
             . ' AND (expires_at_ms <= ? OR event_key IN (SELECT event_key FROM engine_feedback_receipt'
-            . ' WHERE station_id = ? AND protocol_version = 2 ORDER BY acknowledged_at DESC, event_key DESC OFFSET 4096))'
+            . ' WHERE station_id = ? AND protocol_version = 2'
+            . ' ORDER BY acknowledged_at DESC, event_key DESC OFFSET 4096))'
             . ' LIMIT 4096',
             [$station->id, $now, $station->id]
         );

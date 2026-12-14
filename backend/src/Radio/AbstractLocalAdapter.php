@@ -328,7 +328,9 @@ abstract class AbstractLocalAdapter
                 $this->isExternallyManaged($station)
                 && ($this->getLifecycleStatus($station)['phase'] ?? null) === 'externally_managed'
             ) {
-                throw new RuntimeException('External frontend administration is not managed by the local service account.');
+                throw new RuntimeException(
+                    'External frontend administration is not managed by the local service account.'
+                );
             }
             $status = $this->lifecycle->manager()->stop($this->getSupervisorProgramName($station));
             if ($status['phase'] !== 'stopped' && $status['phase'] !== 'unregistered') {
@@ -363,7 +365,9 @@ abstract class AbstractLocalAdapter
     {
         if ($this->usesNativeLifecycle()) {
             if (!$this->hasCommand($station)) {
-                throw new RuntimeException('Station role is disabled or externally managed; no local service was started.');
+                throw new RuntimeException(
+                    'Station role is disabled or externally managed; no local service was started.'
+                );
             }
             $path = $this->getConfigurationPath($station);
             if ($path !== null && !is_file($path)) {
