@@ -142,20 +142,7 @@ jobs:
           npm ci --include=dev
           backend/bin/console locale:generate
 
-      - name: Pull latest translations.
-        uses: crowdin/github-action@v2.16.3
-        with:
-          upload_sources: true
-          download_translations: true
-          export_only_approved: false
-          push_translations: false
-          crowdin_branch_name: main
-          config: crowdin.yaml
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
-          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
-
+      # Use the repository's translations; no external localization service is required.
       - name: Import locales, build static assets.
         run: |
           backend/bin/console locale:import
