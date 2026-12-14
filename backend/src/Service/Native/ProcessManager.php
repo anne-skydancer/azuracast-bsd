@@ -296,7 +296,11 @@ final class ProcessManager
             ) {
                 throw new RuntimeException('Service is intentionally stopped or its launch has been superseded.');
             }
-            $self = $this->identity->snapshot(getmypid());
+            $pid = getmypid();
+            if ($pid === false) {
+                throw new RuntimeException('Launch process identity unavailable.');
+            }
+            $self = $this->identity->snapshot($pid);
             if ($self === null || $self['uid'] !== $this->identity->getUid()) {
                 throw new RuntimeException('Launch ownership unavailable.');
             }
@@ -305,6 +309,7 @@ final class ProcessManager
             if (
                 $shell === null
                 || $owner === null
+                || !is_int($owner['pid'] ?? null)
                 || $this->pid($dir . '/owner.pid') !== $owner['pid']
                 || $this->identity->owned($owner['pid'], $launch) === null
                 || $this->identity->executable($owner['pid']) !== '/usr/sbin/daemon'
@@ -583,8 +588,13 @@ final class ProcessManager
         }
         chmod($path, 0600);
         $until = hrtime(true) + 5_000_000_000;
+        $mode = match ($operation) {
+            LOCK_SH => LOCK_SH | LOCK_NB,
+            LOCK_EX => LOCK_EX | LOCK_NB,
+            default => throw new RuntimeException('Invalid native lock mode.'),
+        };
         do {
-            if (flock($file, $operation | LOCK_NB)) {
+            if (flock($file, $mode)) {
                 return $file;
             }
             usleep(20000);

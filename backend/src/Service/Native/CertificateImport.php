@@ -25,7 +25,7 @@ final readonly class CertificateImport
         if ($lock===false) throw new RuntimeException('Cannot open certificate lock.');
         try {
             $s=fstat($lock);$l=lstat($path);
-            if ($s['uid']!==(new ProcessIdentity())->getUid() || $s['nlink']!==1 || ($s['mode']&0077)!==0
+            if ($s===false || $l===false || $s['uid']!==(new ProcessIdentity())->getUid() || $s['nlink']!==1 || ($s['mode']&0077)!==0
                 || ($s['mode']&0170000)!==0100000 || $s['ino']!==$l['ino'] || $s['dev']!==$l['dev']) throw new RuntimeException('Unsafe certificate lock.');
             if (!flock($lock,LOCK_EX|LOCK_NB)) throw new RuntimeException('Another certificate operation is in progress.');
             return $operation();
@@ -36,12 +36,14 @@ final readonly class CertificateImport
     {
         if (strlen($chain)>1048576 || strlen($key)>65536) throw new RuntimeException('Certificate input exceeds its size limit.');
         preg_match_all('/-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----/s',$chain,$parts);
-        if (!$parts[0] || count($parts[0])>8 || trim(preg_replace('/-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----/s','',$chain))!=='') throw new RuntimeException('Supply a PEM certificate chain, leaf first.');
+        $remainder = preg_replace('/-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----/s', '', $chain);
+        if ($remainder === null || !$parts[0] || count($parts[0])>8 || trim($remainder)!=='') throw new RuntimeException('Supply a PEM certificate chain, leaf first.');
         $previous=null;$leaf=null;$leafInfo=null;$canonical='';
         foreach ($parts[0] as $part) {
             $cert=@openssl_x509_read($part);$info=$cert===false?false:openssl_x509_parse($cert);
             if ($info===false || $info['validFrom_time_t']>time() || $info['validTo_time_t']<=time()) throw new RuntimeException('Certificate is malformed, expired or not yet valid.');
-            if ($previous!==null && (@openssl_x509_verify($previous,openssl_pkey_get_public($cert))!==1
+            $publicKey = openssl_pkey_get_public($cert);
+            if ($previous!==null && ($publicKey === false || @openssl_x509_verify($previous,$publicKey)!==1
                 || !str_contains($info['extensions']['basicConstraints']??'','CA:TRUE'))) throw new RuntimeException('Certificate chain signatures or order are invalid.');
             if ($leaf===null) {$leaf=$cert;$leafInfo=$info;}
             openssl_x509_export($cert,$normalized);$canonical.=$normalized;$previous=$cert;
@@ -79,7 +81,7 @@ final readonly class CertificateImport
         if ($file===false) throw new RuntimeException('Certificate input is unreadable by the application identity.');
         try {
             $s=fstat($file);$l=lstat($path);$uid=(new ProcessIdentity())->getUid();
-            if (($s['mode']&0170000)!==0100000 || $s['nlink']!==1 || $s['ino']!==$l['ino'] || $s['dev']!==$l['dev']
+            if ($s===false || $l===false || ($s['mode']&0170000)!==0100000 || $s['nlink']!==1 || $s['ino']!==$l['ino'] || $s['dev']!==$l['dev']
                 || $s['size']>($private?65536:1048576) || ($private && (($s['mode']&0037)!==0 || !in_array($s['uid'],[0,$uid],true)))) throw new RuntimeException('Unsafe certificate input ownership, type, permissions or size.');
             $value=stream_get_contents($file,($private?65536:1048576)+1);
             if ($value===false || strlen($value)!==$s['size']) throw new RuntimeException('Certificate input changed while reading.');
@@ -124,8 +126,12 @@ final readonly class CertificateImport
     private function reference(string $path): ?string
     {
         if (!file_exists($path) && !is_link($path)) return null;
-        if (!is_link($path) || !preg_match('#^custom-certificates/g[a-f0-9]{24}$#D',(string)readlink($path))) throw new RuntimeException('Unsafe custom certificate reference.');
-        $target=readlink($path);NativeConfiguration::directory($this->directory.'/'.$target);return $target;
+        $target = is_link($path) ? readlink($path) : false;
+        if ($target === false || !preg_match('#^custom-certificates/g[a-f0-9]{24}$#D', $target)) {
+            throw new RuntimeException('Unsafe custom certificate reference.');
+        }
+        NativeConfiguration::directory($this->directory.'/'.$target);
+        return $target;
     }
 
     private function snapshot(string $name): ?array
@@ -135,7 +141,21 @@ final readonly class CertificateImport
         $resolved=realpath($path);$root=realpath($this->directory).'/';
         if (!$resolved || !str_starts_with($resolved,$root) || fileowner($resolved)!==(new ProcessIdentity())->getUid()
             || !is_file($resolved) || (fileperms($resolved)&(str_ends_with($name,'.crt')?0022:0077))!==0 || filesize($resolved)>2097152) throw new RuntimeException('Unsafe installed certificate material.');
-        return ['link'=>is_link($path)?readlink($path):null,'bytes'=>file_get_contents($resolved)];
+        $link = is_link($path) ? readlink($path) : null;
+        $bytes = file_get_contents($resolved);
+        if ($link === false || $bytes === false) {
+            throw new RuntimeException('Installed certificate material could not be read.');
+        }
+        return ['link' => $link, 'bytes' => $bytes];
+    }
+
+    private function requiredBytes(string $name): string
+    {
+        $snapshot = $this->snapshot($name);
+        if ($snapshot === null) {
+            throw new RuntimeException('Required certificate generation is incomplete.');
+        }
+        return $snapshot['bytes'];
     }
 
     /** The callback must validate nginx configuration, reload it and observe the expected leaf. */
@@ -183,14 +203,15 @@ final readonly class CertificateImport
             $previous=$this->reference($this->directory.'/custom-tls-previous');
             $current=$this->reference($this->directory.'/custom-tls-current');
             if($previous===null || $current===null)throw new RuntimeException('No complete previous certificate generation is available.');
-            $chain=$this->snapshot($previous.'/ssl.crt')['bytes'];$key=$this->snapshot($previous.'/ssl.key')['bytes'];
+            $chain = $this->requiredBytes($previous.'/ssl.crt');
+            $key = $this->requiredBytes($previous.'/ssl.key');
             $this->link($previous,$this->directory.'/custom-tls-current');
             $this->write($this->directory.'/ssl_combined.pem',rtrim($chain)."\n".rtrim($key)."\n");
             try {$activate(openssl_x509_fingerprint($chain,'sha256'));}
             catch(Throwable){
                 $this->link($current,$this->directory.'/custom-tls-current');
-                $this->write($this->directory.'/ssl_combined.pem',rtrim($this->snapshot('ssl.crt')['bytes'])."\n".rtrim($this->snapshot('ssl.key')['bytes'])."\n");
-                try{$activate(openssl_x509_fingerprint($this->snapshot('ssl.crt')['bytes'],'sha256'));}catch(Throwable){throw new RuntimeException('Previous files restored but certificate rollback requires administrator recovery.');}
+                $this->write($this->directory.'/ssl_combined.pem',rtrim($this->requiredBytes('ssl.crt'))."\n".rtrim($this->requiredBytes('ssl.key'))."\n");
+                try{$activate(openssl_x509_fingerprint($this->requiredBytes('ssl.crt'),'sha256'));}catch(Throwable){throw new RuntimeException('Previous files restored but certificate rollback requires administrator recovery.');}
                 throw new RuntimeException('Certificate rollback could not be activated; current certificate retained.');
             }
             $this->link($current,$this->directory.'/custom-tls-previous');

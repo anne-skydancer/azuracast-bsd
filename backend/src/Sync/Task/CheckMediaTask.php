@@ -18,7 +18,6 @@ use App\Media\MimeType;
 use App\Message\AddNewMediaMessage;
 use App\Message\ProcessCoverArtMessage;
 use App\Message\ReprocessMediaMessage;
-use App\MessageQueue\QueueManagerInterface;
 use App\Radio\Quota;
 use App\Utilities\Types;
 use Brick\Math\BigInteger;
@@ -46,8 +45,7 @@ final class CheckMediaTask extends AbstractTask
         private readonly StationMediaRepository $mediaRepo,
         private readonly UnprocessableMediaRepository $unprocessableMediaRepo,
         private readonly StorageLocationRepository $storageLocationRepo,
-        private readonly MessageBus $messageBus,
-        private readonly QueueManagerInterface $queueManager
+        private readonly MessageBus $messageBus
     ) {
     }
 
@@ -318,6 +316,10 @@ final class CheckMediaTask extends AbstractTask
         }
     }
 
+    /**
+     * @param MediaSyncStats $stats
+     * @param-out MediaSyncStats $stats
+     */
     private function processExistingMediaRows(
         StorageLocation $storageLocation,
         array &$musicFiles,
@@ -374,6 +376,10 @@ final class CheckMediaTask extends AbstractTask
         return true;
     }
 
+    /**
+     * @param MediaSyncStats $stats
+     * @param-out MediaSyncStats $stats
+     */
     private function processUnprocessableMediaRows(
         StorageLocation $storageLocation,
         array &$musicFiles,
@@ -419,6 +425,10 @@ final class CheckMediaTask extends AbstractTask
         $this->em->clear();
     }
 
+    /**
+     * @param MediaSyncStats $stats
+     * @param-out MediaSyncStats $stats
+     */
     private function processNewFiles(
         StorageLocation $storageLocation,
         array $musicFiles,

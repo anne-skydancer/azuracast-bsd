@@ -18,6 +18,7 @@ use App\Utilities\File;
 use App\Utilities\Time;
 use Carbon\CarbonImmutable;
 use League\Csv\Writer;
+use RuntimeException;
 use Symfony\Component\Filesystem\Filesystem;
 use Throwable;
 
@@ -146,6 +147,9 @@ final class RunAnalyticsTask extends AbstractTask
                     $tableName = $this->em->getClassMetadata(Analytics::class)->getTableName();
                     $conn = $this->em->getConnection();
                     $handle = fopen($tempCsvPath, 'rb');
+                    if ($handle === false) {
+                        throw new RuntimeException('Analytics CSV could not be opened.');
+                    }
                     try {
                         while (($values = fgetcsv($handle, escape: '')) !== false) {
                             $row = array_combine(
