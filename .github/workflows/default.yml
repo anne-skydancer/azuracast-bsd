@@ -57,12 +57,16 @@ jobs:
           vendor/bin/parallel-lint . --exclude vendor --checkstyle | cs2pr
 
       - name: Run PHPStan
+        id: phpstan
+        shell: bash
         run: |
-          vendor/bin/phpstan analyze --memory-limit=-1 --error-format=checkstyle | cs2pr
+          vendor/bin/phpstan analyze --memory-limit=-1 --no-progress --error-format=checkstyle | tee /dev/stderr | cs2pr
 
       - name: Run PHP Code Sniffer
+        if: ${{ !cancelled() && (success() || steps.phpstan.outcome == 'failure') }}
+        shell: bash
         run: |
-          vendor/bin/phpcs --report=checkstyle | cs2pr
+          vendor/bin/phpcs --report=checkstyle | tee /dev/stderr | cs2pr
 
   node-test:
     name: Node Test Suite
