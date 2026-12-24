@@ -1,0 +1,46 @@
+[
+  {
+    "host": "radio.skydancerfamily.net",
+    "family": "IPv4",
+    "http": 200,
+    "peer": "10.8.0.80",
+    "seconds": 0.03597,
+    "tls_verification_result": 0,
+    "station_id": 1,
+    "online": true,
+    "certificate_bypass": false
+  },
+  {
+    "host": "radio.skydancerfamily.net",
+    "family": "IPv6",
+    "http": 200,
+    "peer": "fdc1:5d5b:ed9d:2100::80",
+    "seconds": 0.02169,
+    "tls_verification_result": 0,
+    "station_id": 1,
+    "online": true,
+    "certificate_bypass": false
+  },
+  {
+    "host": "entanglementsradio.skydancerfamily.net",
+    "family": "IPv4",
+    "http": 200,
+    "peer": "10.8.0.80",
+    "seconds": 0.039358,
+    "tls_verification_result": 0,
+    "station_id": 4,
+    "online": true,
+    "certificate_bypass": false
+  },
+  {
+    "host": "entanglementsradio.skydancerfamily.net",
+    "family": "IPv6",
+    "http": 200,
+    "peer": "fdc1:5d5b:ed9d:2100::80",
+    "seconds": 0.019513,
+    "tls_verification_result": 0,
+    "station_id": 4,
+    "online": true,
+    "certificate_bypass": false
+  }
+]

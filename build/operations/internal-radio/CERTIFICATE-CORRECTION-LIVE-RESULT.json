@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "phase": "completed",
+  "operation": "correct-issued-certificate-name-and-PKI-extensions",
+  "job": "radio-cert-name-fix.Fl5PYL31",
+  "root_evidence": "/root/radio-cert-name-fix.Fl5PYL31",
+  "source_revision": "e21dc0c52c223387999fcd1b36933aeee8ec669c",
+  "checks": {
+    "common_name": "radio.skydancerfamily.net",
+    "revocation": {
+      "root": {
+        "http": 200,
+        "sha256": "ceb282a422270937594d1100472552ed9a3e0c573264889e05f64c02e84d38ed",
+        "metadata": "issuer=C=PT, O=AMC202D, CN=AMC202D Root CA\nlastUpdate=Dec  2 03:22:12 2026 GMT\nnextUpdate=Dec  2 03:22:12 2027 GMT\ncrlNumber=0x1000\n",
+        "issuer_http": 200,
+        "issuer_sha256": "dfbb45ba4a750bd062f770e79ed777f15e36c06547df253209a5afdab4a78d41"
+      },
+      "infrastructure": {
+        "http": 200,
+        "sha256": "729661302d663843f17ff6e45f27cf25b38cf0aba446d85dafe41c58345bda12",
+        "metadata": "issuer=C=PT, O=AMC202D, CN=AMC202D Infrastructure CA\nlastUpdate=Dec  2 03:23:50 2026 GMT\nnextUpdate=Jan  1 03:23:50 2027 GMT\ncrlNumber=0x1000\n",
+        "issuer_http": 200,
+        "issuer_sha256": "bc982560031fbe30b6730d3876551a53747b4e4ecf027c988c8b6f067d4c3910"
+      }
+    },
+    "revocation_extensions": "X509v3 CRL Distribution Points: \n    Full Name:\n      URI:http://pki.skydancerfamily.net/infrastructure.crl\n\nAuthority Information Access: \n    CA Issuers - URI:http://pki.skydancerfamily.net/infrastructure.crt\n",
+    "private_IPv4_IPv6_TLS_and_API": true,
+    "key_unchanged": true,
+    "nginx_config_unchanged": true
+  },
+  "started_utc": "2026-12-24T04:15:46Z",
+  "DNS_changed": false,
+  "certificate_authority_changed": false,
+  "player_changed": false,
+  "application_or_media_modified": false,
+  "public_proxy_or_PF_modified": false,
+  "publish_sequence": 5,
+  "ca_initial_state": {
+    "mounted": "no",
+    "keystatus": "unavailable",
+    "canmount": "noauto",
+    "mountpoint": "/storage/pki",
+    "keyformat": "passphrase",
+    "keylocation": "prompt"
+  },
+  "ca_deployment": "/storage/pki/infrastructure/deployment/radio-cert-name-fix.Fl5PYL31",
+  "certificate_sha256": "461a3f1ff4f6a8b0b6e7270b768281164770322b623a9703ed1a00dc2e05ab2b",
+  "certificate_metadata": "subject=C=PT, O=AMC202D, CN=radio.skydancerfamily.net\nissuer=C=PT, O=AMC202D, CN=AMC202D Infrastructure CA\nnotBefore=Dec 24 04:16:03 2026 GMT\nnotAfter=Dec 24 04:16:03 2027 GMT\nX509v3 Subject Alternative Name: \n    DNS:radio.skydancerfamily.net, DNS:entanglementsradio.skydancerfamily.net\n",
+  "ca_final_state": {
+    "mounted": "no",
+    "keystatus": "unavailable",
+    "canmount": "noauto",
+    "mountpoint": "/storage/pki",
+    "keyformat": "passphrase",
+    "keylocation": "prompt"
+  },
+  "finished_utc": "2026-12-24T04:16:09Z"
+}
