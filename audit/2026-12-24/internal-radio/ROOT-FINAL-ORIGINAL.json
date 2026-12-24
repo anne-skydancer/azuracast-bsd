@@ -1,0 +1,334 @@
+{
+  "status": "passed",
+  "phase": "completed",
+  "job": "radio-internal-launch.CYCsbMxc",
+  "root_evidence": "/root/radio-internal-launch.CYCsbMxc",
+  "source_revision": "b67ef872075c021222a910a8386f355155c53155",
+  "checks": {
+    "listeners": {
+      "private-radio.skydancerfamily.net-mp3": {
+        "transport": {
+          "http": 200,
+          "content_type": "audio/mpeg",
+          "peer": "10.8.0.80",
+          "certificate_sha256": "d3834365368767be6114ebfd51085e8808f240be3560d044e9439ab016869a37",
+          "first_response_seconds": 0.0706,
+          "bytes": 455000,
+          "capture_seconds": 8.1287,
+          "tls_verified": true
+        },
+        "audio": {
+          "decoded_seconds": 8.0,
+          "pcm_bytes": 128000,
+          "peak": 19926,
+          "pcm_sha256": "5200f83838094b19c104285f2338d0bb570be97861b913b312677ba948cdeafe",
+          "method": "validated HTTPS capture then native installed decoder"
+        }
+      },
+      "private-radio.skydancerfamily.net-hls": {
+        "transport": {
+          "http": 200,
+          "content_type": "application/vnd.apple.mpegurl",
+          "peer": "10.8.0.80",
+          "certificate_sha256": "d3834365368767be6114ebfd51085e8808f240be3560d044e9439ab016869a37",
+          "first_response_seconds": 0.0029,
+          "bytes": 298,
+          "capture_seconds": 0.0029,
+          "tls_verified": true,
+          "media_playlist": "/hls/hls.m3u8",
+          "segments": 3,
+          "advertised_segment_seconds": 12.004711
+        },
+        "audio": {
+          "decoded_seconds": 8.0,
+          "pcm_bytes": 128000,
+          "peak": 20331,
+          "pcm_sha256": "a893a8324d6052e270fea3a3f756e1547807729d5e56f8ed0be1bbf3a2159b84",
+          "method": "validated HTTPS capture then native installed decoder"
+        }
+      },
+      "public-radio.skydancerfamily.net-mp3": {
+        "transport": {
+          "http": 200,
+          "content_type": "audio/mpeg",
+          "peer": "104.21.71.202",
+          "certificate_sha256": "291db7361d6285b6f7165d99400fd14e590fbba1bec5c4cbd3496bac617f1cbc",
+          "first_response_seconds": 0.233,
+          "bytes": 457800,
+          "capture_seconds": 8.3325,
+          "tls_verified": true
+        },
+        "audio": {
+          "decoded_seconds": 8.0,
+          "pcm_bytes": 128000,
+          "peak": 19936,
+          "pcm_sha256": "0aa10514bf9d70123c7bde5824104a1ec2fdd5045d896609402faed05fa7bcec",
+          "method": "validated HTTPS capture then native installed decoder"
+        }
+      },
+      "public-radio.skydancerfamily.net-hls": {
+        "transport": {
+          "http": 200,
+          "content_type": "application/vnd.apple.mpegurl",
+          "peer": "104.21.71.202",
+          "certificate_sha256": "291db7361d6285b6f7165d99400fd14e590fbba1bec5c4cbd3496bac617f1cbc",
+          "first_response_seconds": 0.0862,
+          "bytes": 298,
+          "capture_seconds": 0.0863,
+          "tls_verified": true,
+          "media_playlist": "/hls/hls.m3u8",
+          "segments": 3,
+          "advertised_segment_seconds": 12.004711
+        },
+        "audio": {
+          "decoded_seconds": 8.0,
+          "pcm_bytes": 128000,
+          "peak": 20502,
+          "pcm_sha256": "f69849f1beac368f68f618fdeb15011298767795e7b9ac6bd85a1bb2115cdb40",
+          "method": "validated HTTPS capture then native installed decoder"
+        }
+      },
+      "private-entanglementsradio.skydancerfamily.net-mp3": {
+        "transport": {
+          "http": 200,
+          "content_type": "audio/mpeg",
+          "peer": "10.8.0.80",
+          "certificate_sha256": "d3834365368767be6114ebfd51085e8808f240be3560d044e9439ab016869a37",
+          "first_response_seconds": 0.1014,
+          "bytes": 453600,
+          "capture_seconds": 8.1404,
+          "tls_verified": true
+        },
+        "audio": {
+          "decoded_seconds": 8.0,
+          "pcm_bytes": 128000,
+          "peak": 3648,
+          "pcm_sha256": "5846cb551ab1a9525606c88cfc52dba31c4717d2bcd2ad471da0e29c6aaff3ca",
+          "method": "validated HTTPS capture then native installed decoder"
+        }
+      },
+      "private-entanglementsradio.skydancerfamily.net-hls": {
+        "transport": {
+          "http": 200,
+          "content_type": "application/vnd.apple.mpegurl",
+          "peer": "10.8.0.80",
+          "certificate_sha256": "d3834365368767be6114ebfd51085e8808f240be3560d044e9439ab016869a37",
+          "first_response_seconds": 0.0029,
+          "bytes": 298,
+          "capture_seconds": 0.0029,
+          "tls_verified": true,
+          "media_playlist": "/hls/hls.m3u8",
+          "segments": 3,
+          "advertised_segment_seconds": 12.004711
+        },
+        "audio": {
+          "decoded_seconds": 8.0,
+          "pcm_bytes": 128000,
+          "peak": 23400,
+          "pcm_sha256": "032930a8c948b14b422b0b0821ba5567411a762fc2076f84ac009e4a00ada034",
+          "method": "validated HTTPS capture then native installed decoder"
+        }
+      },
+      "public-entanglementsradio.skydancerfamily.net-mp3": {
+        "transport": {
+          "http": 200,
+          "content_type": "audio/mpeg",
+          "peer": "104.21.71.202",
+          "certificate_sha256": "291db7361d6285b6f7165d99400fd14e590fbba1bec5c4cbd3496bac617f1cbc",
+          "first_response_seconds": 0.1446,
+          "bytes": 453600,
+          "capture_seconds": 8.2426,
+          "tls_verified": true
+        },
+        "audio": {
+          "decoded_seconds": 8.0,
+          "pcm_bytes": 128000,
+          "peak": 3645,
+          "pcm_sha256": "c3d8bf99972c01c5745844e3160f6bca9615612c27b11e700e83c38da86dfdb1",
+          "method": "validated HTTPS capture then native installed decoder"
+        }
+      },
+      "public-entanglementsradio.skydancerfamily.net-hls": {
+        "transport": {
+          "http": 200,
+          "content_type": "application/vnd.apple.mpegurl",
+          "peer": "104.21.71.202",
+          "certificate_sha256": "291db7361d6285b6f7165d99400fd14e590fbba1bec5c4cbd3496bac617f1cbc",
+          "first_response_seconds": 0.0661,
+          "bytes": 298,
+          "capture_seconds": 0.0662,
+          "tls_verified": true,
+          "media_playlist": "/hls/hls.m3u8",
+          "segments": 3,
+          "advertised_segment_seconds": 12.004711
+        },
+        "audio": {
+          "decoded_seconds": 8.0,
+          "pcm_bytes": 128000,
+          "peak": 3753,
+          "pcm_sha256": "16358e3aa385d65716062184ab44b59ded7beca9b0bcb5bfd73b2e70828601c9",
+          "method": "validated HTTPS capture then native installed decoder"
+        }
+      }
+    },
+    "recursive_DNS": {
+      "10.8.0.53/radio.skydancerfamily.net/A": {
+        "valid": true,
+        "values": [
+          "10.8.0.80"
+        ]
+      },
+      "10.8.0.53/radio.skydancerfamily.net/AAAA": {
+        "valid": true,
+        "values": [
+          "fdc1:5d5b:ed9d:2100::80"
+        ]
+      },
+      "10.8.0.53/entanglementsradio.skydancerfamily.net/A": {
+        "valid": true,
+        "values": [
+          "10.8.0.80"
+        ]
+      },
+      "10.8.0.53/entanglementsradio.skydancerfamily.net/AAAA": {
+        "valid": true,
+        "values": [
+          "fdc1:5d5b:ed9d:2100::80"
+        ]
+      },
+      "10.8.0.54/radio.skydancerfamily.net/A": {
+        "valid": true,
+        "values": [
+          "10.8.0.80"
+        ]
+      },
+      "10.8.0.54/radio.skydancerfamily.net/AAAA": {
+        "valid": true,
+        "values": [
+          "fdc1:5d5b:ed9d:2100::80"
+        ]
+      },
+      "10.8.0.54/entanglementsradio.skydancerfamily.net/A": {
+        "valid": true,
+        "values": [
+          "10.8.0.80"
+        ]
+      },
+      "10.8.0.54/entanglementsradio.skydancerfamily.net/AAAA": {
+        "valid": true,
+        "values": [
+          "fdc1:5d5b:ed9d:2100::80"
+        ]
+      }
+    },
+    "persisted_DNS": {
+      "radio.skydancerfamily.net": {
+        "A": {
+          "ttl": 300,
+          "values": [
+            "10.8.0.80"
+          ]
+        },
+        "AAAA": {
+          "ttl": 300,
+          "values": [
+            "fdc1:5d5b:ed9d:2100::80"
+          ]
+        }
+      },
+      "entanglementsradio.skydancerfamily.net": {
+        "A": {
+          "ttl": 300,
+          "values": [
+            "10.8.0.80"
+          ]
+        },
+        "AAAA": {
+          "ttl": 300,
+          "values": [
+            "fdc1:5d5b:ed9d:2100::80"
+          ]
+        }
+      }
+    },
+    "private_station_config_sha256": "1303de65c8612602ac2438d2d3063be45cc9a934277f1d196f1b28a4d2e7ef07",
+    "public_proxy_and_PF_unchanged": true,
+    "Icecast_admin_denied": true
+  },
+  "started_utc": "2026-12-24T02:18:46Z",
+  "player_changed": false,
+  "application_or_media_modified": false,
+  "public_proxy_or_pf_modified": false,
+  "publish_sequence": 16,
+  "ca_initial_state": {
+    "mounted": "no",
+    "keystatus": "unavailable",
+    "canmount": "noauto",
+    "mountpoint": "/storage/pki",
+    "keyformat": "passphrase",
+    "keylocation": "prompt"
+  },
+  "credential_continuation": "same frozen job; original SSH terminal unavailable",
+  "ca_deployment": "/storage/pki/infrastructure/deployment/radio-internal-launch.CYCsbMxc",
+  "certificate_sha256": "d3834365368767be6114ebfd51085e8808f240be3560d044e9439ab016869a37",
+  "certificate_metadata": "subject=C=PT, O=AMC202D, CN=radio-stations.skydancerfamily.net\nissuer=C=PT, O=AMC202D, CN=AMC202D Infrastructure CA\nnotBefore=Dec 24 02:48:39 2026 GMT\nnotAfter=Dec 24 02:48:39 2027 GMT\nX509v3 Subject Alternative Name: \n    DNS:radio.skydancerfamily.net, DNS:entanglementsradio.skydancerfamily.net\n",
+  "ca_final_state": {
+    "mounted": "no",
+    "keystatus": "unavailable",
+    "canmount": "noauto",
+    "mountpoint": "/storage/pki",
+    "keyformat": "passphrase",
+    "keylocation": "prompt"
+  },
+  "DNS_last_answers": {
+    "10.8.0.53/radio.skydancerfamily.net/A": {
+      "valid": true,
+      "values": [
+        "10.8.0.80"
+      ]
+    },
+    "10.8.0.53/radio.skydancerfamily.net/AAAA": {
+      "valid": true,
+      "values": [
+        "fdc1:5d5b:ed9d:2100::80"
+      ]
+    },
+    "10.8.0.53/entanglementsradio.skydancerfamily.net/A": {
+      "valid": true,
+      "values": [
+        "10.8.0.80"
+      ]
+    },
+    "10.8.0.53/entanglementsradio.skydancerfamily.net/AAAA": {
+      "valid": true,
+      "values": [
+        "fdc1:5d5b:ed9d:2100::80"
+      ]
+    },
+    "10.8.0.54/radio.skydancerfamily.net/A": {
+      "valid": true,
+      "values": [
+        "10.8.0.80"
+      ]
+    },
+    "10.8.0.54/radio.skydancerfamily.net/AAAA": {
+      "valid": true,
+      "values": [
+        "fdc1:5d5b:ed9d:2100::80"
+      ]
+    },
+    "10.8.0.54/entanglementsradio.skydancerfamily.net/A": {
+      "valid": true,
+      "values": [
+        "10.8.0.80"
+      ]
+    },
+    "10.8.0.54/entanglementsradio.skydancerfamily.net/AAAA": {
+      "valid": true,
+      "values": [
+        "fdc1:5d5b:ed9d:2100::80"
+      ]
+    }
+  },
+  "finished_utc": "2026-12-24T02:51:56Z"
+}

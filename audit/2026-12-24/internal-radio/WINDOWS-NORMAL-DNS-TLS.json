@@ -1,0 +1,100 @@
+{
+  "scope": "Windows normal DNS and trusted HTTPS; no TLS exceptions, address overrides or browser/player changes",
+  "created_utc": "2026-12-24T02:52:36Z",
+  "stations": {
+    "radio.skydancerfamily.net": {
+      "resolved_addresses": [
+        "10.8.0.80",
+        "fdc1:5d5b:ed9d:2100::80"
+      ],
+      "status": "passed",
+      "checks": {
+        "/": {
+          "http": 200,
+          "peer": "10.8.0.80",
+          "tls_verified": true,
+          "certificate_sha256": "d3834365368767be6114ebfd51085e8808f240be3560d044e9439ab016869a37",
+          "first_body_seconds": 0.0307,
+          "bytes_read": 8018,
+          "content_type": "text/html; charset=utf-8"
+        },
+        "/api/nowplaying/radio_skydancer": {
+          "http": 200,
+          "peer": "10.8.0.80",
+          "tls_verified": true,
+          "certificate_sha256": "d3834365368767be6114ebfd51085e8808f240be3560d044e9439ab016869a37",
+          "first_body_seconds": 0.0349,
+          "bytes_read": 13852,
+          "content_type": "application/json",
+          "station_id": 1,
+          "station_online": true
+        },
+        "/radio.mp3": {
+          "http": 200,
+          "peer": "10.8.0.80",
+          "tls_verified": true,
+          "certificate_sha256": "d3834365368767be6114ebfd51085e8808f240be3560d044e9439ab016869a37",
+          "first_body_seconds": 0.2913,
+          "bytes_read": 4090,
+          "content_type": "audio/mpeg"
+        },
+        "/hls/live.m3u8": {
+          "http": 200,
+          "peer": "10.8.0.80",
+          "tls_verified": true,
+          "certificate_sha256": "d3834365368767be6114ebfd51085e8808f240be3560d044e9439ab016869a37",
+          "first_body_seconds": 0.0348,
+          "bytes_read": 88,
+          "content_type": "application/vnd.apple.mpegurl"
+        }
+      }
+    },
+    "entanglementsradio.skydancerfamily.net": {
+      "resolved_addresses": [
+        "10.8.0.80",
+        "fdc1:5d5b:ed9d:2100::80"
+      ],
+      "status": "passed",
+      "checks": {
+        "/": {
+          "http": 200,
+          "peer": "10.8.0.80",
+          "tls_verified": true,
+          "certificate_sha256": "d3834365368767be6114ebfd51085e8808f240be3560d044e9439ab016869a37",
+          "first_body_seconds": 0.013,
+          "bytes_read": 8080,
+          "content_type": "text/html; charset=utf-8"
+        },
+        "/api/nowplaying/radio_entanglements": {
+          "http": 200,
+          "peer": "10.8.0.80",
+          "tls_verified": true,
+          "certificate_sha256": "d3834365368767be6114ebfd51085e8808f240be3560d044e9439ab016869a37",
+          "first_body_seconds": 0.0365,
+          "bytes_read": 8946,
+          "content_type": "application/json",
+          "station_id": 4,
+          "station_online": true
+        },
+        "/radio.mp3": {
+          "http": 200,
+          "peer": "10.8.0.80",
+          "tls_verified": true,
+          "certificate_sha256": "d3834365368767be6114ebfd51085e8808f240be3560d044e9439ab016869a37",
+          "first_body_seconds": 0.2668,
+          "bytes_read": 4090,
+          "content_type": "audio/mpeg"
+        },
+        "/hls/live.m3u8": {
+          "http": 200,
+          "peer": "10.8.0.80",
+          "tls_verified": true,
+          "certificate_sha256": "d3834365368767be6114ebfd51085e8808f240be3560d044e9439ab016869a37",
+          "first_body_seconds": 0.0083,
+          "bytes_read": 88,
+          "content_type": "application/vnd.apple.mpegurl"
+        }
+      }
+    }
+  }
+}
