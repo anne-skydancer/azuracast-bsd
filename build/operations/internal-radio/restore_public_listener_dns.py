@@ -6,6 +6,7 @@ private publication. No HSTS/trust bypass, PKI unlock, app or media changes.
 import hashlib
 import http.client
 import importlib.util
+import ipaddress
 import json
 import os
 from pathlib import Path
@@ -64,6 +65,17 @@ def main():
             persisted = all(frozen.parse_zone(job.util("zone","list",frozen.ZONE,jail=jail))==previous for jail in ("ns1","ns2"))
             valid = persisted
             checks = {}
+            recursive = {}
+            for resolver in ("10.8.0.53","10.8.0.54"):
+                for name in frozen.STATIONS:
+                    text=job.run("public-DNS-"+str(time.monotonic_ns()),["/usr/bin/drill","@"+resolver,name,"A"],timeout=6,accept=tuple(range(256))).decode()
+                    rows=[line.split() for line in text.splitlines() if not line.startswith(";")]
+                    aliases=[row[4] for row in rows if len(row)>=5 and row[0].rstrip(".")==name and row[3]=="CNAME"]
+                    addresses=[row[4] for row in rows if len(row)>=5 and row[3]=="A"]
+                    good=aliases==[frozen.ZONE+"."] and bool(addresses) and all(ipaddress.ip_address(address).is_global for address in addresses)
+                    recursive[resolver+"/"+name]={"valid":good,"aliases":aliases,"addresses":addresses}
+                    valid=valid and good
+            job.state["checks"]["recursive_DNS"]=recursive
             for name,(ident,station) in frozen.STATIONS.items():
                 try:
                     addresses={item[4][0] for item in socket.getaddrinfo(name,443,0,socket.SOCK_STREAM)}
