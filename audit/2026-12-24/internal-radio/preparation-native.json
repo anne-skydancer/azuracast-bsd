@@ -1,0 +1,7 @@
+{
+  "work": "/home/anne/.cache/azuracast-qualification/internal-radio-native.qidhfrf8",
+  "native_nginx_exit": 0,
+  "native_nginx_output": "nginx: the configuration file /home/anne/.cache/azuracast-qualification/internal-radio-native.qidhfrf8/nginx.conf syntax is ok\nnginx: configuration file /home/anne/.cache/azuracast-qualification/internal-radio-native.qidhfrf8/nginx.conf test is successful\n",
+  "contract_tests": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n",
+  "scope": "ordinary UID1001, nginx -t only, temporary local fixture ports; no running service, production key or DNS operation"
+}
