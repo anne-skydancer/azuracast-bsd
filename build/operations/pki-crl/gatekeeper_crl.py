@@ -10,6 +10,7 @@ import http.client
 import json
 import os
 from pathlib import Path
+import pwd
 import re
 import signal
 import ssl
@@ -46,8 +47,22 @@ def delivery_status(text, tag, recipient):
     if any('delivery failed' in line for line in relevant):
         return 'rejected: Spamhaus block' if any('Spamhaus' in line for line in relevant) else 'delivery failed'
     if any('delivery successful' in line for line in relevant):
-        return 'accepted by destination mail server'
+        return 'delivered to local mailbox' if '@' not in recipient else 'accepted by destination mail server'
     return 'unconfirmed'
+
+
+def validate_addresses(recipient, sender):
+    email = r'[A-Za-z0-9.!#$%&\x27*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+'
+    if not re.fullmatch(email, sender):
+        raise RuntimeError('Invalid notification sender address')
+    if re.fullmatch(email, recipient):
+        return
+    if not re.fullmatch(r'[a-z_][a-z0-9_-]*', recipient):
+        raise RuntimeError('Invalid notification recipient')
+    try:
+        pwd.getpwnam(recipient)
+    except KeyError:
+        raise RuntimeError('Local notification recipient does not exist') from None
 
 
 def command(*args, data=None):
@@ -83,9 +98,7 @@ def warnings(directory=PUBLIC, now=None):
 def send_warning(test=False):
     settings = json.loads(SETTINGS.read_text())
     recipient, sender = settings['recipient'], settings['sender']
-    for address in (recipient, sender):
-        if not re.fullmatch(r'[A-Za-z0-9.!#$%&\x27*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+', address):
-            raise RuntimeError('Invalid notification email address')
+    validate_addresses(recipient, sender)
     lines = warnings()
     if not lines and not test:
         return {'warning_sent': False, 'reason': 'Both CRLs have at least 30 days remaining'}
@@ -124,7 +137,7 @@ def send_warning(test=False):
         if delivery != 'unconfirmed' or time.monotonic() >= deadline:
             break
         time.sleep(.1)
-    report = {'warning_sent': delivery == 'accepted by destination mail server',
+    report = {'warning_sent': delivery in ('accepted by destination mail server', 'delivered to local mailbox'),
               'test': test, 'recipient': recipient, 'message_id': token, 'log_tag': tag,
               'native_mail_exit': result.returncode, 'delivery': delivery, 'inbox_receipt_verified': False}
     if not report['warning_sent']:
@@ -327,6 +340,7 @@ def install_monitor(recipient):
         parts = line.split()
         if len(parts) == 2 and parts[0] == 'MASQUERADE' and '@' in parts[1]:
             sender = parts[1]
+    validate_addresses(recipient, sender)
     atomic(SETTINGS, (json.dumps({'recipient': recipient, 'sender': sender})+'\n').encode(), 0o644)
     wrapper = '#!/bin/sh\n# Read-only CRL expiry check; no CA unlock/signing.\nexec /usr/local/bin/python3.12 -I /usr/local/sbin/gatekeeper-crl check\n'
     if DAILY.exists() and DAILY.read_text() != wrapper:
@@ -348,7 +362,7 @@ def mail_route():
 def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=('renew', 'setup', 'check', 'test-warning'))
+    parser.add_argument('action', choices=('renew', 'setup', 'configure-warnings', 'check', 'test-warning'))
     parser.add_argument('--recipient')
     args = parser.parse_args()
     if args.action in ('check', 'test-warning'):
@@ -356,21 +370,33 @@ def main():
         return
     if os.geteuid() != 0 or os.uname().nodename != 'gatekeeper.skydancerfamily.net':
         raise RuntimeError('Run on Gatekeeper as administrator')
-    if args.action == 'setup' and not args.recipient:
-        parser.error('setup requires --recipient')
+    if args.action in ('setup', 'configure-warnings') and not args.recipient:
+        parser.error('This action requires --recipient')
     for signum in (signal.SIGTERM, signal.SIGHUP):
         signal.signal(signum, lambda number, frame: (_ for _ in ()).throw(SystemExit(128+number)))
     with open('/var/run/gatekeeper-pki-maintenance.lock', 'a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        work = Path(tempfile.mkdtemp(prefix='pki-crl-renewal.', dir='/root'))
-        receipt = {'status': 'running', 'root_evidence': str(work), 'audit': audit_jobs()}
+        notification_only = args.action == 'configure-warnings'
+        prefix = 'pki-crl-notify.' if notification_only else 'pki-crl-renewal.'
+        work = Path(tempfile.mkdtemp(prefix=prefix, dir='/root'))
+        receipt = {'status': 'running', 'root_evidence': str(work), 'notification_only': notification_only,
+                   'program_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
         try:
-            renew(work, receipt)
-            if args.action == 'setup':
+            if not notification_only:
+                receipt['audit'] = audit_jobs()
+                renew(work, receipt)
+            else:
+                receipt['storage_before'] = state()
+            if args.action in ('setup', 'configure-warnings'):
                 install_monitor(args.recipient)
                 receipt['daily_job'] = str(DAILY)
                 receipt['mail_route'] = mail_route()
                 receipt['test_warning'] = send_warning(test=True)
+            if notification_only:
+                receipt['storage_after'] = state()
+                receipt['CA_storage_changed'] = receipt['storage_before'] != receipt['storage_after']
+                if receipt['CA_storage_changed']:
+                    raise RuntimeError('PKI lock state changed concurrently; no PKI action was performed by this notification operation')
             receipt['status'] = 'passed'
         except BaseException as error:
             receipt['status'] = 'failed'

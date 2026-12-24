@@ -4,6 +4,7 @@
 
 - `setup --recipient ADDRESS`: audit existing scheduled hooks, perform the manual renewal, install the read-only daily check, and send a test through that check's actual native DMA mail path.
 - `renew`: manual Infrastructure CRL renewal only.
+- `configure-warnings --recipient ADDRESS`: change only the warning destination/checker and send a test; do not unlock or renew PKI. Existing local BSD account names, such as `anne`, are supported as well as external email addresses.
 - `check`: inspect both published DER CRLs and mail a warning when either has under 30 days left, is expired, missing, invalid or future-dated.
 - `test-warning`: force a clearly labelled test through the same warning path.
 

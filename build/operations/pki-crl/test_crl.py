@@ -27,6 +27,24 @@ Dec 24 host gk-crl-test[xyz.456][1]: <root> delivery successful
     assert crl.delivery_status(successful, 'gk-crl-test', 'recipient@example.net') == 'accepted by destination mail server'
     assert crl.delivery_status(successful, 'different-tag', 'recipient@example.net') == 'unconfirmed'
     results['tests'].append('Actual SMTP bounce pattern rejected; successful local bounce cannot mask failed recipient delivery')
+    crl.validate_addresses('anne', 'root@gatekeeper.skydancerfamily.net')
+    crl.validate_addresses('recipient@example.net', 'root@gatekeeper.skydancerfamily.net')
+    local = '''Dec 24 host gk-crl-local[abc][1]: mail to=<anne> queued as abc.123
+Dec 24 host gk-crl-local[abc.123][1]: <anne> delivery successful
+'''
+    assert crl.delivery_status(local, 'gk-crl-local', 'anne') == 'delivered to local mailbox'
+    for bad in ('-root', 'anne\nBcc: other@example.net', 'crl_fixture_missing_account_92399'):
+        try:
+            crl.validate_addresses(bad, 'root@gatekeeper.skydancerfamily.net')
+            raise AssertionError('Invalid recipient accepted')
+        except RuntimeError:
+            pass
+    results['tests'].append('Existing local BSD recipient accepted; nonexistent accounts and header/option injection rejected')
+    if '--mail-only' in sys.argv:
+        results['source_sha256'] = hashlib.sha256(Path(__file__).with_name('gatekeeper_crl.py').read_bytes()).hexdigest()
+        results['passed'] = True
+        print(json.dumps(results, indent=2))
+        return
     with tempfile.TemporaryDirectory(prefix='pki-crl-fixture.') as name:
         work = Path(name)
         def openssl(*args):

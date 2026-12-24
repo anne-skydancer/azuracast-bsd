@@ -1,0 +1,9 @@
+{
+  "uid": 1001,
+  "tests": [
+    "Actual SMTP bounce pattern rejected; successful local bounce cannot mask failed recipient delivery",
+    "Existing local BSD recipient accepted; nonexistent accounts and header/option injection rejected"
+  ],
+  "source_sha256": "58039b675efacbcfcedcfdde8f11f4b91c1c8afe326a48a9c7e7dd7a320a8882",
+  "passed": true
+}
