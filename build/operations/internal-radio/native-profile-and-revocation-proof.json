@@ -1,0 +1,31 @@
+{
+  "source_sha256": {
+    "batch.py": "f0b74a47d76886a3649c8f870df4bdfdad3c8b25ea2da7a06feeae9bfc7ddf8c",
+    "correct_certificate_name.py": "97d6c742d6bbf68945c4956cbd74fed57754f95211526151b65b84b671b3f3ee"
+  },
+  "privileged_operation": false,
+  "fixture": {
+    "subject": "subject=CN=radio.skydancerfamily.net,O=AMC202D,C=PT",
+    "extensions": "X509v3 Subject Alternative Name: \n    DNS:radio.skydancerfamily.net, DNS:entanglementsradio.skydancerfamily.net\nX509v3 CRL Distribution Points: \n    Full Name:\n      URI:http://pki.skydancerfamily.net/infrastructure.crl\n\nAuthority Information Access: \n    CA Issuers - URI:http://pki.skydancerfamily.net/infrastructure.crt\n",
+    "both_hostname_verifications": true,
+    "same_server_key": true
+  },
+  "published_revocation": {
+    "root": {
+      "http": 200,
+      "sha256": "ceb282a422270937594d1100472552ed9a3e0c573264889e05f64c02e84d38ed",
+      "metadata": "issuer=C=PT, O=AMC202D, CN=AMC202D Root CA\nlastUpdate=Dec  2 03:22:12 2026 GMT\nnextUpdate=Dec  2 03:22:12 2027 GMT\ncrlNumber=0x1000\n",
+      "issuer_http": 200,
+      "issuer_sha256": "dfbb45ba4a750bd062f770e79ed777f15e36c06547df253209a5afdab4a78d41"
+    },
+    "infrastructure": {
+      "http": 200,
+      "sha256": "729661302d663843f17ff6e45f27cf25b38cf0aba446d85dafe41c58345bda12",
+      "metadata": "issuer=C=PT, O=AMC202D, CN=AMC202D Infrastructure CA\nlastUpdate=Dec  2 03:23:50 2026 GMT\nnextUpdate=Jan  1 03:23:50 2027 GMT\ncrlNumber=0x1000\n",
+      "issuer_http": 200,
+      "issuer_sha256": "bc982560031fbe30b6730d3876551a53747b4e4ecf027c988c8b6f067d4c3910"
+    }
+  },
+  "existing_chain_full_revocation_check": true,
+  "passed": true
+}

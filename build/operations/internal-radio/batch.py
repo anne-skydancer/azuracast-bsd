@@ -41,6 +41,15 @@ MARKER = Path("/root/azuracast-internal-radio.once")
 ROOT_CERT = Path("/storage/pki-public/root.crt")
 INTERMEDIATE = Path("/storage/pki-public/infrastructure.crt")
 RR_TYPES = ("CNAME", "A", "AAAA")
+CERTIFICATE_SUBJECT = "/C=PT/O=AMC202D/CN=radio.skydancerfamily.net"
+CERTIFICATE_PROFILE = (
+    "[server_cert]\nsubjectKeyIdentifier=hash\nauthorityKeyIdentifier=keyid:always,issuer\n"
+    "basicConstraints=critical,CA:false\nkeyUsage=critical,digitalSignature,keyEncipherment\n"
+    "extendedKeyUsage=serverAuth\n"
+    "subjectAltName=DNS:radio.skydancerfamily.net,DNS:entanglementsradio.skydancerfamily.net\n"
+    "crlDistributionPoints=URI:http://pki.skydancerfamily.net/infrastructure.crl\n"
+    "authorityInfoAccess=caIssuers;URI:http://pki.skydancerfamily.net/infrastructure.crt\n"
+)
 
 
 def sha(path):
@@ -262,7 +271,7 @@ class Job:
                        "mounted,keystatus,canmount,mountpoint,keyformat,keylocation", CA_DATASET]).decode()
         return dict(line.split("\t", 1) for line in raw.splitlines())
 
-    def certificate(self):
+    def certificate(self, existing_key=None):
         initial = self.zfs_properties()
         expected = {"mounted": "no", "keystatus": "unavailable", "canmount": "noauto",
                     "mountpoint": str(CA), "keyformat": "passphrase", "keylocation": "prompt"}
@@ -284,13 +293,15 @@ class Job:
             deploy = CA / "infrastructure/deployment" / self.work.name
             deploy.mkdir(mode=0o700)
             key, csr, leaf = (deploy / name for name in ("server.key.pem", "server.csr.pem", "server.cert.pem"))
-            self.run("generate-station-key", ["/usr/bin/openssl", "genpkey", "-algorithm", "RSA", "-pkeyopt", "rsa_keygen_bits:3072", "-out", str(key)])
+            if existing_key is None:
+                self.run("generate-station-key", ["/usr/bin/openssl", "genpkey", "-algorithm", "RSA", "-pkeyopt", "rsa_keygen_bits:3072", "-out", str(key)])
+            else:
+                key.write_bytes(Path(existing_key).read_bytes())
+                key.chmod(0o600)
             self.run("station-CSR", ["/usr/bin/openssl", "req", "-new", "-sha384", "-key", str(key), "-out", str(csr),
-                     "-subj", "/C=PT/O=AMC202D/CN=radio-stations.skydancerfamily.net"])
+                     "-subj", CERTIFICATE_SUBJECT])
             profile = deploy / "server.cnf"
-            profile.write_text("[server_cert]\nsubjectKeyIdentifier=hash\nauthorityKeyIdentifier=keyid:always,issuer\n"
-                               "basicConstraints=critical,CA:false\nkeyUsage=critical,digitalSignature,keyEncipherment\n"
-                               "extendedKeyUsage=serverAuth\nsubjectAltName=DNS:radio.skydancerfamily.net,DNS:entanglementsradio.skydancerfamily.net\n")
+            profile.write_text(CERTIFICATE_PROFILE)
             self.publish("waiting-for-infrastructure-CA-signing", ca_deployment=str(deploy))
             self.run("issue-station-certificate", ["/usr/bin/openssl", "ca", "-batch", "-config", str(CA / "infrastructure/openssl.cnf"),
                      "-extfile", str(profile), "-extensions", "server_cert", "-days", "365", "-md", "sha384", "-notext",
