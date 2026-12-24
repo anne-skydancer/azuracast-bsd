@@ -3,8 +3,10 @@ import importlib.util
 import json
 from pathlib import Path
 import ssl
+import sys
 import tempfile
 
+sys.dont_write_bytecode = True
 spec = importlib.util.spec_from_file_location("batch", Path(__file__).with_name("batch.py"))
 batch = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(batch)
