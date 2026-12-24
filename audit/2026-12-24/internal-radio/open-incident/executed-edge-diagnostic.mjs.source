@@ -1,0 +1,72 @@
+// One unmodified native-browser playback attempt in a disposable profile.
+// No autoplay, TLS, sandbox, codec, player or server workarounds.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { setTimeout as sleep } from 'node:timers/promises';
+
+const root = path.resolve(import.meta.dirname, '..');
+const profile = await fs.mkdtemp(path.join(root, 'work', 'edge-native-owned-'));
+const output = path.join(root, 'outputs', 'WINDOWS-RADIO-DIAGNOSIS', 'after-routing-edge-native.json');
+const result = {scope:'Installed Edge, disposable profile, actual unmodified station page and native audio element; no browser security/codec/autoplay flag changes', started_utc:new Date().toISOString(), profile_disposable:true, responses:[], media:[], samples:[]};
+const child = spawn('C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', ['--headless=new','--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'], {stdio:'ignore', windowsHide:true});
+let ws;
+const requests=new Map(); let counter=0;
+const start=performance.now();
+async function call(method, params={}, sessionId) {
+    const id=++counter;
+    return new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>{requests.delete(id);reject(new Error('CDP timeout: '+method));},12000);
+        requests.set(id,{resolve,reject,timer});
+        ws.send(JSON.stringify({id,method,params,...(sessionId?{sessionId}:{})}));
+    });
+}
+try {
+    let active;
+    for(let i=0;i<100;i++){try{active=(await fs.readFile(path.join(profile,'DevToolsActivePort'),'utf8')).trim().split('\n');break;}catch{}await sleep(100);}
+    if(!active) throw new Error('Owned browser did not publish its local debug endpoint');
+    ws=new WebSocket('ws://127.0.0.1:'+active[0]+active[1]);
+    await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true});});
+    ws.addEventListener('message', e=>{
+        const message=JSON.parse(e.data);
+        if(message.id){const pending=requests.get(message.id);if(pending){clearTimeout(pending.timer);requests.delete(message.id);message.error?pending.reject(new Error(JSON.stringify(message.error))):pending.resolve(message.result);}return;}
+        if(message.method?.startsWith('Media.')) result.media.push({elapsed_ms:Math.round(performance.now()-start),method:message.method,params:message.params});
+        if(message.method==='Network.responseReceived'){
+            const r=message.params.response;
+            if(new URL(r.url).hostname.endsWith('.skydancerfamily.net') && (message.params.type==='Media'||r.url.endsWith('/')))
+                result.responses.push({url:r.url,http:r.status,peer:r.remoteIPAddress,protocol:r.protocol,mime:r.mimeType,security_state:r.securityState,elapsed_ms:Math.round(performance.now()-start)});
+        }
+    });
+    result.browser=await call('Browser.getVersion');
+    const {targetId}=await call('Target.createTarget',{url:'about:blank'});
+    const {sessionId}=await call('Target.attachToTarget',{targetId,flatten:true});
+    for(const domain of ['Page','Runtime','Network','Media']) await call(domain+'.enable',{},sessionId);
+    await call('Page.navigate',{url:'https://radio.skydancerfamily.net/'},sessionId);
+    let button;
+    for(let i=0;i<60;i++){
+        const read=await call('Runtime.evaluate',{expression:`(()=>{const b=document.querySelector('button[title="Play"]');if(!b||document.body.innerText.includes('Station Offline'))return null;const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,title:document.title};})()`,returnByValue:true},sessionId);
+        button=read.result.value;if(button)break;await sleep(250);
+    }
+    if(!button) throw new Error('Station page did not expose an online Play control');
+    result.click_utc=new Date().toISOString();const clicked=performance.now();
+    await call('Input.dispatchMouseEvent',{type:'mousePressed',x:button.x,y:button.y,button:'left',clickCount:1},sessionId);
+    await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:button.x,y:button.y,button:'left',clickCount:1},sessionId);
+    for(let i=0;i<132;i++){
+        const read=await call('Runtime.evaluate',{expression:`Array.from(document.querySelectorAll('audio')).map(a=>({src:a.currentSrc||a.src,time:a.currentTime,ready:a.readyState,network:a.networkState,paused:a.paused,error:a.error?.code??null}))`,returnByValue:true},sessionId);
+        const sample={since_click_seconds:+((performance.now()-clicked)/1000).toFixed(3),audio:read.result.value};result.samples.push(sample);
+        if(sample.audio?.some(a=>a.time>=2&&!a.paused)){result.first_playing_sample_seconds=sample.since_click_seconds;break;}
+        await sleep(500);
+    }
+    result.status=result.first_playing_sample_seconds?'native-audio-started':'native-audio-not-started-in-66-seconds';
+} catch(error){result.status='diagnostic-error';result.error=String(error);}
+finally {
+    result.finished_utc=new Date().toISOString();
+    await fs.writeFile(output,JSON.stringify(result,null,2)+'\n');
+    if(ws?.readyState===WebSocket.OPEN){try{await call('Browser.close');}catch{}ws.close();}
+    await sleep(1500);
+    if(path.resolve(profile).startsWith(path.join(root,'work')+path.sep) && (await fs.lstat(profile)).isDirectory()){
+        try{await fs.rm(profile,{recursive:true,maxRetries:5,retryDelay:300});result.profile_cleaned=true;}catch(error){result.profile_cleaned=false;result.cleanup_error=String(error);}
+    }
+    await fs.writeFile(output,JSON.stringify(result,null,2)+'\n');
+}
+console.log(JSON.stringify({output,status:result.status,error:result.error,browser:result.browser?.product,first_playing_sample_seconds:result.first_playing_sample_seconds,responses:result.responses,sample_count:result.samples.length,profile_cleaned:result.profile_cleaned},null,2));

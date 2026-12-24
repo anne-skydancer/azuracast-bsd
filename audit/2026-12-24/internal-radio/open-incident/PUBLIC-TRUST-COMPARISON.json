@@ -1,0 +1,72 @@
+[
+  {
+    "hostname": "radio.skydancerfamily.net",
+    "peer": "10.8.0.80",
+    "trust": "bundled public CA roots only; no private AMC202D CA",
+    "verified": false,
+    "verify_code": 20,
+    "verify_message": "unable to get local issuer certificate"
+  },
+  {
+    "hostname": "radio.skydancerfamily.net",
+    "peer": "104.21.71.202",
+    "trust": "bundled public CA roots only; no private AMC202D CA",
+    "verified": true,
+    "issuer": [
+      [
+        [
+          "countryName",
+          "US"
+        ]
+      ],
+      [
+        [
+          "organizationName",
+          "Google Trust Services"
+        ]
+      ],
+      [
+        [
+          "commonName",
+          "WE1"
+        ]
+      ]
+    ],
+    "certificate_sha256": "291db7361d6285b6f7165d99400fd14e590fbba1bec5c4cbd3496bac617f1cbc"
+  },
+  {
+    "hostname": "entanglementsradio.skydancerfamily.net",
+    "peer": "10.8.0.80",
+    "trust": "bundled public CA roots only; no private AMC202D CA",
+    "verified": false,
+    "verify_code": 20,
+    "verify_message": "unable to get local issuer certificate"
+  },
+  {
+    "hostname": "entanglementsradio.skydancerfamily.net",
+    "peer": "104.21.71.202",
+    "trust": "bundled public CA roots only; no private AMC202D CA",
+    "verified": true,
+    "issuer": [
+      [
+        [
+          "countryName",
+          "US"
+        ]
+      ],
+      [
+        [
+          "organizationName",
+          "Google Trust Services"
+        ]
+      ],
+      [
+        [
+          "commonName",
+          "WE1"
+        ]
+      ]
+    ],
+    "certificate_sha256": "291db7361d6285b6f7165d99400fd14e590fbba1bec5c4cbd3496bac617f1cbc"
+  }
+]

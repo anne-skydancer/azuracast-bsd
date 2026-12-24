@@ -1,0 +1,196 @@
+{
+  "scope": "Windows default trust and strict hostname/IP validation; certificate handshakes only, no bypass or HTTP request",
+  "checks": [
+    {
+      "peer": "10.8.0.80",
+      "port": 443,
+      "verified_name": "radio.skydancerfamily.net",
+      "verified": true,
+      "subject": [
+        [
+          [
+            "countryName",
+            "PT"
+          ]
+        ],
+        [
+          [
+            "organizationName",
+            "AMC202D"
+          ]
+        ],
+        [
+          [
+            "commonName",
+            "radio-stations.skydancerfamily.net"
+          ]
+        ]
+      ],
+      "issuer": [
+        [
+          [
+            "countryName",
+            "PT"
+          ]
+        ],
+        [
+          [
+            "organizationName",
+            "AMC202D"
+          ]
+        ],
+        [
+          [
+            "commonName",
+            "AMC202D Infrastructure CA"
+          ]
+        ]
+      ],
+      "subject_alt_names": [
+        [
+          "DNS",
+          "radio.skydancerfamily.net"
+        ],
+        [
+          "DNS",
+          "entanglementsradio.skydancerfamily.net"
+        ]
+      ],
+      "certificate_sha256": "d3834365368767be6114ebfd51085e8808f240be3560d044e9439ab016869a37"
+    },
+    {
+      "peer": "10.8.0.80",
+      "port": 443,
+      "verified_name": "entanglementsradio.skydancerfamily.net",
+      "verified": true,
+      "subject": [
+        [
+          [
+            "countryName",
+            "PT"
+          ]
+        ],
+        [
+          [
+            "organizationName",
+            "AMC202D"
+          ]
+        ],
+        [
+          [
+            "commonName",
+            "radio-stations.skydancerfamily.net"
+          ]
+        ]
+      ],
+      "issuer": [
+        [
+          [
+            "countryName",
+            "PT"
+          ]
+        ],
+        [
+          [
+            "organizationName",
+            "AMC202D"
+          ]
+        ],
+        [
+          [
+            "commonName",
+            "AMC202D Infrastructure CA"
+          ]
+        ]
+      ],
+      "subject_alt_names": [
+        [
+          "DNS",
+          "radio.skydancerfamily.net"
+        ],
+        [
+          "DNS",
+          "entanglementsradio.skydancerfamily.net"
+        ]
+      ],
+      "certificate_sha256": "d3834365368767be6114ebfd51085e8808f240be3560d044e9439ab016869a37"
+    },
+    {
+      "peer": "10.8.0.80",
+      "port": 443,
+      "verified_name": "radioskydancer.skydancerfamily.net",
+      "verified": true,
+      "subject": [
+        [
+          [
+            "countryName",
+            "PT"
+          ]
+        ],
+        [
+          [
+            "organizationName",
+            "AMC202D"
+          ]
+        ],
+        [
+          [
+            "commonName",
+            "radioskydancer.skydancerfamily.net"
+          ]
+        ]
+      ],
+      "issuer": [
+        [
+          [
+            "countryName",
+            "PT"
+          ]
+        ],
+        [
+          [
+            "organizationName",
+            "AMC202D"
+          ]
+        ],
+        [
+          [
+            "commonName",
+            "AMC202D Infrastructure CA"
+          ]
+        ]
+      ],
+      "subject_alt_names": [
+        [
+          "DNS",
+          "radioskydancer.skydancerfamily.net"
+        ]
+      ],
+      "certificate_sha256": "6936799dad6e0a311cc7c87ae019e7fe4f1d803855ca4280e3e6747e40ebb664"
+    },
+    {
+      "peer": "10.8.0.200",
+      "port": 9443,
+      "verified_name": "radio.skydancerfamily.net",
+      "verified": false,
+      "verify_code": 20,
+      "verify_message": "unable to get local issuer certificate"
+    },
+    {
+      "peer": "10.8.0.80",
+      "port": 443,
+      "verified_name": "10.8.0.80",
+      "verified": false,
+      "verify_code": 64,
+      "verify_message": "IP address mismatch, certificate is not valid for '10.8.0.80'."
+    },
+    {
+      "peer": "10.8.0.200",
+      "port": 9443,
+      "verified_name": "10.8.0.200",
+      "verified": false,
+      "verify_code": 20,
+      "verify_message": "unable to get local issuer certificate"
+    }
+  ]
+}

@@ -1,0 +1,1597 @@
+{
+  "scope": "Installed Edge, disposable profile, actual unmodified station page and native audio element; no browser security/codec/autoplay flag changes",
+  "started_utc": "2026-12-24T03:18:29.522Z",
+  "profile_disposable": true,
+  "responses": [
+    {
+      "url": "https://radio.skydancerfamily.net/",
+      "http": 200,
+      "peer": "[fdc1:5d5b:ed9d:2100::80]",
+      "protocol": "http/1.1",
+      "mime": "text/html",
+      "security_state": "secure",
+      "elapsed_ms": 742
+    },
+    {
+      "url": "https://radio.skydancerfamily.net/radio.mp3",
+      "http": 200,
+      "peer": "[fdc1:5d5b:ed9d:2100::80]",
+      "protocol": "http/1.1",
+      "mime": "audio/mpeg",
+      "security_state": "secure",
+      "elapsed_ms": 1247
+    }
+  ],
+  "media": [
+    {
+      "elapsed_ms": 1082,
+      "method": "Media.playerCreated",
+      "params": {
+        "player": {
+          "playerId": "EBFE8EBA788CF0923D332B56B33D88B1"
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2078,
+      "method": "Media.playerEventsAdded",
+      "params": {
+        "playerId": "EBFE8EBA788CF0923D332B56B33D88B1",
+        "events": [
+          {
+            "timestamp": 391604.991983,
+            "value": "{\"created\":\"2026-12-24 03:18:30.614737 UTC\",\"event\":\"kMediaLogCreated\"}"
+          },
+          {
+            "timestamp": 391604.993426,
+            "value": "{\"event\":\"kWebMediaPlayerCreated\",\"origin_url\":\"https://radio.skydancerfamily.net/\"}"
+          },
+          {
+            "timestamp": 391604.993497,
+            "value": "{\"event\":\"kLoad\",\"url\":\"https://radio.skydancerfamily.net/radio.mp3\"}"
+          },
+          {
+            "timestamp": 391605.244276,
+            "value": "{\"event\":\"kRendererCreated\",\"renderer_created\":{\"renderer_engine\":\"Default\",\"renderer_type\":\"RendererImpl\"}}"
+          },
+          {
+            "timestamp": 391605.25366,
+            "value": "{\"event\":\"kPipelineStateChange\",\"pipeline_state\":\"kStarting\"}"
+          }
+        ]
+      }
+    },
+    {
+      "elapsed_ms": 2078,
+      "method": "Media.playerPropertiesChanged",
+      "params": {
+        "playerId": "EBFE8EBA788CF0923D332B56B33D88B1",
+        "properties": [
+          {
+            "name": "kIsRangeHeaderSupported",
+            "value": "false"
+          },
+          {
+            "name": "kIsStreaming",
+            "value": "true"
+          },
+          {
+            "name": "kRendererName",
+            "value": "RendererImpl"
+          },
+          {
+            "name": "kTotalBytes",
+            "value": "0xffffffffffffffff"
+          },
+          {
+            "name": "kFrameUrl",
+            "value": "https://radio.skydancerfamily.net/"
+          },
+          {
+            "name": "kFrameTitle",
+            "value": "Radio Skydancer - AzuraCast"
+          }
+        ]
+      }
+    },
+    {
+      "elapsed_ms": 2078,
+      "method": "Media.playerMessagesLogged",
+      "params": {
+        "playerId": "EBFE8EBA788CF0923D332B56B33D88B1",
+        "messages": [
+          {
+            "level": "info",
+            "message": "kForceMFMediaEngineRenderer:No; kMediaFoundationClearPlayback:No; DCompDisabled:No; MediaFoundationDecisionResult:No; CDMAvailable:Yes; MFClearWorkaround:Enabled"
+          }
+        ]
+      }
+    },
+    {
+      "elapsed_ms": 51817,
+      "method": "Media.playerMessagesLogged",
+      "params": {
+        "playerId": "EBFE8EBA788CF0923D332B56B33D88B1",
+        "messages": [
+          {
+            "level": "info",
+            "message": "FFmpegDemuxer: created audio stream, config codec: mp3, profile: unknown, bytes_per_channel: 4, channel_layout: STEREO, channels: 2, samples_per_second: 44100, sample_format: Float 32-bit planar, bytes_per_frame: 8, seek_preroll: 0us, codec_delay: 0, has extra data: false, encryption scheme: Unencrypted, discard decoder delay: true, target_output_channel_layout: NONE, target_output_sample_format: Unknown sample format, has aac extra data: false"
+          }
+        ]
+      }
+    },
+    {
+      "elapsed_ms": 52820,
+      "method": "Media.playerEventsAdded",
+      "params": {
+        "playerId": "EBFE8EBA788CF0923D332B56B33D88B1",
+        "events": [
+          {
+            "timestamp": 391655.767567,
+            "value": "{\"event\":\"kPipelineStateChange\",\"pipeline_state\":\"kPlaying\"}"
+          },
+          {
+            "timestamp": 391655.731924,
+            "value": "{\"duration\":\"unknown\",\"event\":\"kDurationChanged\"}"
+          },
+          {
+            "timestamp": 391655.76815,
+            "value": "{\"audio_buffering_state\":{\"state\":\"BUFFERING_HAVE_ENOUGH\"},\"event\":\"kBufferingStateChanged\"}"
+          },
+          {
+            "timestamp": 391655.768263,
+            "value": "{\"event\":\"kBufferingStateChanged\",\"pipeline_buffering_state\":{\"for_suspended_start\":false,\"state\":\"BUFFERING_HAVE_ENOUGH\"}}"
+          },
+          {
+            "timestamp": 391655.732608,
+            "value": "{\"event\":\"kPlay\"}"
+          }
+        ]
+      }
+    },
+    {
+      "elapsed_ms": 52820,
+      "method": "Media.playerPropertiesChanged",
+      "params": {
+        "playerId": "EBFE8EBA788CF0923D332B56B33D88B1",
+        "properties": [
+          {
+            "name": "kBitrate",
+            "value": "192000"
+          },
+          {
+            "name": "kAudioDecoderName",
+            "value": "SymphoniaAudioDecoder"
+          },
+          {
+            "name": "kIsStreaming",
+            "value": "true"
+          },
+          {
+            "name": "kFrameUrl",
+            "value": "https://radio.skydancerfamily.net/"
+          },
+          {
+            "name": "kAudioTracks",
+            "value": "[{\"bytes per channel\":4,\"bytes per frame\":8,\"channel layout\":\"STEREO\",\"channels\":2,\"codec\":\"mp3\",\"codec delay\":0,\"discard decoder delay\":true,\"encryption scheme\":\"Unencrypted\",\"has extra data\":false,\"profile\":\"unknown\",\"sample format\":\"Float 32-bit planar\",\"samples per second\":44100,\"seek preroll\":\"0us\"}]"
+          },
+          {
+            "name": "kIsRangeHeaderSupported",
+            "value": "false"
+          },
+          {
+            "name": "kStartTime",
+            "value": "0.0"
+          },
+          {
+            "name": "kRendererName",
+            "value": "RendererImpl"
+          },
+          {
+            "name": "kTotalBytes",
+            "value": "0xffffffffffffffff"
+          },
+          {
+            "name": "kMaxDuration",
+            "value": "kInfiniteDuration"
+          },
+          {
+            "name": "kIsAudioDecryptingDemuxerStream",
+            "value": "false"
+          },
+          {
+            "name": "kFrameTitle",
+            "value": "Radio Skydancer - AzuraCast"
+          },
+          {
+            "name": "kIsPlatformAudioDecoder",
+            "value": "false"
+          }
+        ]
+      }
+    },
+    {
+      "elapsed_ms": 52820,
+      "method": "Media.playerMessagesLogged",
+      "params": {
+        "playerId": "EBFE8EBA788CF0923D332B56B33D88B1",
+        "messages": [
+          {
+            "level": "info",
+            "message": "Effective playback rate changed from 0 to 1"
+          },
+          {
+            "level": "info",
+            "message": "Selected SymphoniaAudioDecoder for audio decoding, config: codec: mp3, profile: unknown, bytes_per_channel: 4, channel_layout: STEREO, channels: 2, samples_per_second: 44100, sample_format: Float 32-bit planar, bytes_per_frame: 8, seek_preroll: 0us, codec_delay: 0, has extra data: false, encryption scheme: Unencrypted, discard decoder delay: true, target_output_channel_layout: STEREO, target_output_sample_format: Unknown sample format, has aac extra data: false"
+          }
+        ]
+      }
+    }
+  ],
+  "samples": [
+    {
+      "since_click_seconds": 0.009,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 3,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 0.541,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 1.044,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 1.561,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 2.066,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 2.578,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 3.09,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 3.603,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 4.115,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 4.626,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 5.138,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 5.651,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 6.162,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 6.665,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 7.166,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 7.67,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 8.183,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 8.695,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 9.207,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 9.719,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 10.231,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 10.743,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 11.255,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 11.769,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 12.282,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 12.795,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 13.297,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 13.804,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 14.317,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 14.828,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 15.34,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 15.853,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 16.354,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 16.864,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 17.377,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 17.889,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 18.397,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 18.9,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 19.412,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 19.923,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 20.435,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 20.947,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 21.454,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 21.958,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 22.471,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 22.983,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 23.496,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 24.008,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 24.52,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 25.032,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 25.544,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 26.065,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 26.57,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 27.086,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 27.625,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 28.14,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 28.665,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 29.179,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 29.77,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 30.825,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 31.396,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 31.913,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 32.426,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 32.935,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 33.448,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 33.959,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 34.474,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 34.986,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 35.498,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 36.012,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 36.523,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 37.037,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 37.546,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 38.058,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 38.57,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 39.083,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 39.594,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 40.098,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 40.602,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 41.114,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 41.626,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 42.139,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 42.651,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 43.164,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 43.677,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 44.189,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 44.698,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 45.213,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 45.744,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 46.254,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 46.755,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 47.295,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 47.797,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 48.305,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 48.819,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 49.331,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 49.848,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 50.355,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 0,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 50.857,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0,
+          "ready": 3,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 51.365,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0.184627,
+          "ready": 3,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 51.877,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 0.699884,
+          "ready": 3,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 52.389,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 1.202354,
+          "ready": 3,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 52.897,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 1.709277,
+          "ready": 3,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "since_click_seconds": 53.397,
+      "audio": [
+        {
+          "src": "https://radio.skydancerfamily.net/radio.mp3",
+          "time": 2.208611,
+          "ready": 3,
+          "network": 2,
+          "paused": false,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Edg/159.0.4402.78",
+    "revision": "@61046c966d521af1a09faa023fb22cbcbb7fe70e",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "jsVersion": "15.9.17.7"
+  },
+  "click_utc": "2026-12-24T03:18:30.558Z",
+  "first_playing_sample_seconds": 53.397,
+  "status": "native-audio-started",
+  "finished_utc": "2026-12-24T03:19:23.955Z",
+  "profile_cleaned": true
+}

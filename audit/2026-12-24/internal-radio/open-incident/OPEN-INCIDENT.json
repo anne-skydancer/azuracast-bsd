@@ -1,0 +1,31 @@
+{
+  "status": "UNRESOLVED_PLAYBACK_AND_REPORTED_MOBILE_TLS_REGRESSION",
+  "private_DNS_nginx_operation": "completed within its server-side scope; not evidence that the user playback problem is fixed",
+  "mobile_HSTS": "reported over Wi-Fi; exact phone URL/error code not collected; no further phone troubleshooting requested",
+  "certificate_facts": "Both supported station DNS names are in the private certificate SAN. Strict public-only CA trust rejects that certificate with issuer error20 and accepts the existing Cloudflare public certificate for both names. Literal proxy IP is not in the certificate; no claim that the phone used that IP.",
+  "Windows_browser": "Edg/159.0.4402.78",
+  "native_player_initialization_seconds": 50.775584,
+  "native_audio_current_time_at_end": 2.208611,
+  "browser_test_scope": "Installed Edge, disposable headless profile, actual unchanged page/native audio, private IPv6 proxy, trusted TLS, no personal extensions or codec/security/autoplay/player workaround flags",
+  "browser_profile_cleaned": true,
+  "live_changes_since_mobile_HSTS_report": false,
+  "administrator_access": "Existing SSH is unprivileged; doas -n returned Authorization required",
+  "recovery": {
+    "status": "REVIEW_ONLY_NOT_EXECUTED",
+    "source_revision": "22d45b687c0632b906537bbf541dbe2ecd93dce8",
+    "scope": "Restore only the two station DNS aliases to their previous publicly trusted Cloudflare TLS path; this is regression containment, not completion of private publication or browser startup repair",
+    "helper_sha256": "d2125402390294fb9781b919ea522020d91111bcda36fcd22b21876b817a6a9c",
+    "public_CA_roots_sha256": "15783a17671365196e5e4ba6ddea3132df72538fef70be91bbd91f45c85c170f",
+    "launcher_sha256": "b6a301317e6862c0e4517c2ce102de4f133b66e95c94491799aaed19c7454b80",
+    "command": "doas /bin/sh /home/anne/recover-radio-public-tls.sh",
+    "original_frozen_DNS_module_sha256": "20ff89a536192dd7b09839ef244a7f557b416f7cd9856eca3989417774ad2e16",
+    "original_completed_root_receipt_sha256": "bd44908ba2c2b1538e0227c7478540c220aaf839246880619e63de8435e1ec8b",
+    "no_private_CA_unlock": true,
+    "no_player_changes": true,
+    "no_application_or_library_changes": true,
+    "no_firewall_or_proxy_configuration_changes": true,
+    "privileged_execution_authorized": false
+  },
+  "remaining": "Publicly trusted TLS for direct internal listener publication is not provisioned. The Windows native MP3 initialization regression remains; vendor reports match it. Do not mark the overall task complete.",
+  "user_action_now": "No phone checks requested. Recovery is review-only and cannot activate without a normal administrator authentication."
+}
