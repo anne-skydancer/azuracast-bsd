@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "root_evidence": "/root/pki-crl-notify.osxxy99a",
+  "notification_only": true,
+  "program_sha256": "58039b675efacbcfcedcfdde8f11f4b91c1c8afe326a48a9c7e7dd7a320a8882",
+  "storage_before": {
+    "mounted": "no",
+    "keystatus": "unavailable"
+  },
+  "daily_job": "/usr/local/etc/periodic/daily/480.gatekeeper-crl-expiry",
+  "mail_route": {},
+  "test_warning": {
+    "warning_sent": true,
+    "test": true,
+    "recipient": "anne",
+    "message_id": "<179809355942.72629.3161060767648260940@gatekeeper.skydancerfamily.net>",
+    "log_tag": "gk-crl-3326e03fd94f",
+    "native_mail_exit": 0,
+    "delivery": "delivered to local mailbox",
+    "inbox_receipt_verified": false
+  },
+  "storage_after": {
+    "mounted": "no",
+    "keystatus": "unavailable"
+  },
+  "CA_storage_changed": false,
+  "finished_utc": "2026-12-24T06:25:59.520288+00:00"
+}

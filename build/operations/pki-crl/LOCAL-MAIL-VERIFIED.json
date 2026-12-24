@@ -1,0 +1,12 @@
+{
+  "mailbox_receipt_verified": true,
+  "mailbox": "/var/mail/anne",
+  "message_id": "<179809355942.72629.3161060767648260940@gatekeeper.skydancerfamily.net>",
+  "subject": "TEST: Gatekeeper CRL expiry",
+  "to": "anne",
+  "date": "Thu, 24 Dec 2026 06:25:59 +0000",
+  "message_sha256": "88c752bcac7b9d62060cd0f7b2c5434483cbe1a912c5aade16fdd3a6f03518b0",
+  "contains_current_CRL_dates": true,
+  "mailbox_modified": false,
+  "CA_storage_unchanged": true
+}
