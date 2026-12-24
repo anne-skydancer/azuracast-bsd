@@ -184,8 +184,9 @@ class Job:
                                 streams.unregister(item.fileobj)
                                 continue
                             buffers[item.data].extend(chunk)
-                            if item.data == "err":
-                                tty.write(chunk)
+                            # ZFS prompts on stdout; OpenSSL prompts on stderr.
+                            # Both are native program output, never terminal input.
+                            tty.write(chunk)
                     p.wait(timeout=5)
                 except BaseException:
                     if p.poll() is None:
