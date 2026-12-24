@@ -17,6 +17,16 @@ spec.loader.exec_module(crl)
 def main():
     results = {'uid': __import__('os').geteuid(), 'tests': []}
     assert results['uid'] != 0
+    mail = '''Dec 24 host gk-crl-test[abc][1]: mail to=<recipient@example.net> queued as abc.123
+Dec 24 host gk-crl-test[abc.123][1]: remote delivery failed after MAIL FROM: 550 blocked using Spamhaus
+Dec 24 host gk-crl-test[abc.123][1]: delivery failed, bouncing as xyz
+Dec 24 host gk-crl-test[xyz.456][1]: <root> delivery successful
+'''
+    assert crl.delivery_status(mail, 'gk-crl-test', 'recipient@example.net') == 'rejected: Spamhaus block'
+    successful = mail.splitlines()[0]+'\nDec 24 host gk-crl-test[abc.123][1]: <recipient@example.net> delivery successful\n'
+    assert crl.delivery_status(successful, 'gk-crl-test', 'recipient@example.net') == 'accepted by destination mail server'
+    assert crl.delivery_status(successful, 'different-tag', 'recipient@example.net') == 'unconfirmed'
+    results['tests'].append('Actual SMTP bounce pattern rejected; successful local bounce cannot mask failed recipient delivery')
     with tempfile.TemporaryDirectory(prefix='pki-crl-fixture.') as name:
         work = Path(name)
         def openssl(*args):

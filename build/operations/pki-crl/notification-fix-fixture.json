@@ -1,0 +1,17 @@
+{
+  "uid": 1001,
+  "tests": [
+    "Actual SMTP bounce pattern rejected; successful local bounce cannot mask failed recipient delivery",
+    "Native gencrl: exact 180 days; active setting changed; Root settings preserved; signature verified",
+    "Damaged signature rejected",
+    "Both CRLs: strict under-30-day boundary, expiration and missing-file warnings",
+    "Atomic DER publication and temporary-file cleanup",
+    "Cleanup locks successful sessions and reports an unmount failure explicitly"
+  ],
+  "generated_CRL_dates": {
+    "lastUpdate": "2026-12-24T06:16:03+00:00",
+    "nextUpdate": "2027-06-22T06:16:03+00:00"
+  },
+  "source_sha256": "22c74637425ba39e3da656989e947e8d1fda3cf50c94f81be22094caa7199b44",
+  "passed": true
+}

@@ -16,6 +16,8 @@ import ssl
 import stat
 import subprocess
 import tempfile
+import time
+import uuid
 
 DATASET = 'gatekeeper/storage/pki'
 CA = Path('/storage/pki')
@@ -26,6 +28,26 @@ PROGRAM = Path('/usr/local/sbin/gatekeeper-crl')
 DAILY = Path('/usr/local/etc/periodic/daily/480.gatekeeper-crl-expiry')
 URL = 'http://pki.skydancerfamily.net/infrastructure.crl'
 UTC = timezone.utc
+
+
+class DeliveryError(RuntimeError):
+    def __init__(self, result):
+        self.result = result
+        super().__init__('Warning delivery not confirmed: '+result['delivery'])
+
+
+def delivery_status(text, tag, recipient):
+    lines = [line for line in text.splitlines() if tag+'[' in line]
+    queued = [line.split(' queued as ', 1)[1].strip() for line in lines
+              if f'mail to=<{recipient}> queued as ' in line]
+    if not queued:
+        return 'unconfirmed'
+    relevant = [line for line in lines if tag+'['+queued[-1]+']' in line]
+    if any('delivery failed' in line for line in relevant):
+        return 'rejected: Spamhaus block' if any('Spamhaus' in line for line in relevant) else 'delivery failed'
+    if any('delivery successful' in line for line in relevant):
+        return 'accepted by destination mail server'
+    return 'unconfirmed'
 
 
 def command(*args, data=None):
@@ -84,12 +106,30 @@ def send_warning(test=False):
             body.append(f'http://pki.skydancerfamily.net/{ca}.crl — unreadable or invalid')
     message.set_content('\n'.join(body)+'\n')
     # Native dma: -D stays in foreground; no SMTP credentials are read by this script.
-    result = subprocess.run(['/usr/libexec/dma', '-D', '-i', '-L', 'gatekeeper-crl', recipient],
+    tag = 'gk-crl-'+uuid.uuid4().hex[:12]
+    log = Path('/var/log/maillog')
+    before = log.stat()
+    result = subprocess.run(['/usr/libexec/dma', '-D', '-i', '-L', tag, recipient],
                             input=message.as_bytes(), capture_output=True, timeout=90)
     if result.returncode:
         raise RuntimeError(f'Native mail submission failed (exit {result.returncode}); see private maillog')
-    return {'warning_sent': True, 'test': test, 'recipient': recipient, 'message_id': token,
-            'native_mail_exit': result.returncode, 'inbox_receipt_verified': False}
+    deadline = time.monotonic()+3
+    while True:
+        after = log.stat()
+        start = before.st_size if before.st_ino == after.st_ino else max(0, after.st_size-262144)
+        with log.open('rb') as handle:
+            handle.seek(start)
+            text = handle.read(262144).decode(errors='replace')
+        delivery = delivery_status(text, tag, recipient)
+        if delivery != 'unconfirmed' or time.monotonic() >= deadline:
+            break
+        time.sleep(.1)
+    report = {'warning_sent': delivery == 'accepted by destination mail server',
+              'test': test, 'recipient': recipient, 'message_id': token, 'log_tag': tag,
+              'native_mail_exit': result.returncode, 'delivery': delivery, 'inbox_receipt_verified': False}
+    if not report['warning_sent']:
+        raise DeliveryError(report)
+    return report
 
 
 def sections(text):
@@ -216,7 +256,10 @@ def audit_jobs():
             for name in re.findall(r'/(?:usr/local/(?:sbin|bin|libexec)|root|etc)/[A-Za-z0-9_./-]+', line):
                 target = Path(name)
                 if target.is_file() and str(target) not in checked:
-                    pending.append(target)
+                    with target.open('rb') as handle:
+                        is_script = handle.read(2) == b'#!'
+                    if is_script or target.suffix in ('.sh', '.py', '.pl'):
+                        pending.append(target)
     return {'checked_schedule_files': checked, 'CRL_related_entries_before_install': matches}
 
 
@@ -333,6 +376,8 @@ def main():
             receipt['status'] = 'failed'
             receipt['failure_class'] = type(error).__name__
             receipt['failure'] = str(error) if isinstance(error, RuntimeError) else 'Operation interrupted or native command failed; see attended terminal'
+            if isinstance(error, DeliveryError):
+                receipt['test_warning'] = error.result
             raise
         finally:
             receipt['finished_utc'] = datetime.now(UTC).isoformat()
