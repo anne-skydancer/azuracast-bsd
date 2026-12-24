@@ -9,6 +9,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import pwd
 import re
 import socket
 import ssl
@@ -110,4 +111,17 @@ def main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except Exception as error:
+        # Detached initialization failures must also be readable without
+        # another privileged diagnostic command. Unknown text stays private.
+        work=Path(sys.argv[1]) if len(sys.argv)>1 else None
+        if os.geteuid()==0 and work and work.parent==Path("/root") and work.name.startswith("radio-tls-recovery."):
+            data={"status":"failed","phase":"recovery-initialization","failure_class":type(error).__name__,"root_evidence":str(work),"configuration_mutation_started":False}
+            target=Path(pwd.getpwnam("anne").pw_dir)/("radio-internal-"+work.name+"-fatal.json")
+            fd=os.open(target,os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o640)
+            with os.fdopen(fd,"w") as handle:
+                json.dump(data,handle)
+                os.fchmod(handle.fileno(),0o640)
+        raise
