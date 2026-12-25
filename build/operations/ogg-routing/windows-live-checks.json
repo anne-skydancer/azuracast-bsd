@@ -1,0 +1,29 @@
+[
+  {
+    "name": "reported-entanglements",
+    "url": "https://radioskydancer.skydancerfamily.net/listen/radio_entanglements/radio.ogg",
+    "http": 200,
+    "peer": "10.8.0.80",
+    "content_type": "application/ogg",
+    "tls_verification_result": 0,
+    "audio_body_bytes_saved": 0
+  },
+  {
+    "name": "skydancer-ogg",
+    "url": "https://radio.skydancerfamily.net/radio.ogg",
+    "http": 200,
+    "peer": "10.8.0.80",
+    "content_type": "application/ogg",
+    "tls_verification_result": 0,
+    "audio_body_bytes_saved": 0
+  },
+  {
+    "name": "skydancer-current-custom-url",
+    "url": "https://radio.skydancerfamily.net/radio.mp3",
+    "http": 404,
+    "peer": "10.8.0.80",
+    "content_type": "text/xml; charset=utf-8",
+    "tls_verification_result": 0,
+    "audio_body_bytes_saved": 0
+  }
+]

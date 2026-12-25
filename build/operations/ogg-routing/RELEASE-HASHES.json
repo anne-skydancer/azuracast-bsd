@@ -1,0 +1,12 @@
+{
+  "source_revision": "c8e498072ced44d30e1915abf1cd2fff808c40bc",
+  "hashes": {
+    "apply.py": "5d2fc3ffdda9496c742a3e5dd2d67d253d1b8e869d44429198ddb16527101124",
+    "plan.json": "50c0588f1d5c79efd5e8a03260b5565d5952e4ea82b830ddc40d1f6fc71fc0af",
+    "dashboard.conf": "362c92d0caaaf35de476f41de73ac4881766848d55bfd449bab76379f97b8cf7",
+    "stations.conf": "ee77d3984e3b9881004166642add6fb3a6084dc42e97a4a7d20426f30e3281fe",
+    "public.conf": "5030f7f956b648f710ad7d3d6c6a68b6a1b5ae70fa23cc6d0160ae7a6c5bc9b8",
+    "publish-ogg-routes.sh": "a365de9912ebbd6904af15aa8e6156a2df08b9e81c19b1a0d496f78807d4b451"
+  },
+  "privileged_execution_performed": false
+}

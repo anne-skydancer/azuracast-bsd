@@ -1,0 +1,188 @@
+{
+  "status": "passed",
+  "root_evidence": "/root/radio-ogg-routing.vKBhEoxx",
+  "checks": {
+    "private": [
+      {
+        "host": "radioskydancer.skydancerfamily.net",
+        "peer": "10.8.0.80",
+        "path": "/listen/radio_skydancer/radio.ogg",
+        "http": 200,
+        "content_type": "application/ogg",
+        "tls_verified": true,
+        "audio_body_saved": false
+      },
+      {
+        "host": "radio.skydancerfamily.net",
+        "peer": "10.8.0.80",
+        "path": "/listen/radio_skydancer/radio.ogg",
+        "http": 200,
+        "content_type": "application/ogg",
+        "tls_verified": true,
+        "audio_body_saved": false
+      },
+      {
+        "host": "radio.skydancerfamily.net",
+        "peer": "10.8.0.80",
+        "path": "/radio.ogg",
+        "http": 200,
+        "content_type": "application/ogg",
+        "tls_verified": true,
+        "audio_body_saved": false
+      },
+      {
+        "host": "radioskydancer.skydancerfamily.net",
+        "peer": "10.8.0.80",
+        "path": "/listen/radio_entanglements/radio.ogg",
+        "http": 200,
+        "content_type": "application/ogg",
+        "tls_verified": true,
+        "audio_body_saved": false
+      },
+      {
+        "host": "entanglementsradio.skydancerfamily.net",
+        "peer": "10.8.0.80",
+        "path": "/listen/radio_entanglements/radio.ogg",
+        "http": 200,
+        "content_type": "application/ogg",
+        "tls_verified": true,
+        "audio_body_saved": false
+      },
+      {
+        "host": "entanglementsradio.skydancerfamily.net",
+        "peer": "10.8.0.80",
+        "path": "/radio.ogg",
+        "http": 200,
+        "content_type": "application/ogg",
+        "tls_verified": true,
+        "audio_body_saved": false
+      },
+      {
+        "host": "radioskydancer.skydancerfamily.net",
+        "peer": "10.8.0.80",
+        "path": "/listen/radio_skydancer/admin/stats",
+        "http": 404,
+        "content_type": "text/html",
+        "tls_verified": true,
+        "audio_body_saved": false
+      },
+      {
+        "host": "radioskydancer.skydancerfamily.net",
+        "peer": "10.8.0.80",
+        "path": "/listen/radio_entanglements/admin/stats",
+        "http": 404,
+        "content_type": "text/html",
+        "tls_verified": true,
+        "audio_body_saved": false
+      }
+    ],
+    "public": [
+      {
+        "host": "radioskydancer.skydancerfamily.net",
+        "peer": "104.21.71.202",
+        "path": "/listen/radio_skydancer/radio.ogg",
+        "http": 200,
+        "content_type": "application/ogg",
+        "tls_verified": true,
+        "audio_body_saved": false
+      },
+      {
+        "host": "radio.skydancerfamily.net",
+        "peer": "104.21.71.202",
+        "path": "/listen/radio_skydancer/radio.ogg",
+        "http": 200,
+        "content_type": "application/ogg",
+        "tls_verified": true,
+        "audio_body_saved": false
+      },
+      {
+        "host": "radio.skydancerfamily.net",
+        "peer": "104.21.71.202",
+        "path": "/radio.ogg",
+        "http": 200,
+        "content_type": "application/ogg",
+        "tls_verified": true,
+        "audio_body_saved": false
+      },
+      {
+        "host": "radioskydancer.skydancerfamily.net",
+        "peer": "104.21.71.202",
+        "path": "/listen/radio_entanglements/radio.ogg",
+        "http": 200,
+        "content_type": "application/ogg",
+        "tls_verified": true,
+        "audio_body_saved": false
+      },
+      {
+        "host": "entanglementsradio.skydancerfamily.net",
+        "peer": "104.21.71.202",
+        "path": "/listen/radio_entanglements/radio.ogg",
+        "http": 200,
+        "content_type": "application/ogg",
+        "tls_verified": true,
+        "audio_body_saved": false
+      },
+      {
+        "host": "entanglementsradio.skydancerfamily.net",
+        "peer": "104.21.71.202",
+        "path": "/radio.ogg",
+        "http": 200,
+        "content_type": "application/ogg",
+        "tls_verified": true,
+        "audio_body_saved": false
+      }
+    ]
+  },
+  "application_or_media_modified": false,
+  "certificates_modified": false,
+  "PF_modified": false,
+  "source_revision": "c8e498072ced44d30e1915abf1cd2fff808c40bc",
+  "files": {
+    "dashboard.conf": {
+      "target": "/jails/proxy-in/usr/local/etc/nginx/conf.d/radioskydancer.conf",
+      "before_sha256": "396a6420170261bc793a207f0dc3120b4a61bfaff8c4fd4154f45f3860521132",
+      "after_sha256": "362c92d0caaaf35de476f41de73ac4881766848d55bfd449bab76379f97b8cf7",
+      "added_paths": [
+        "/listen/radio_skydancer/radio.ogg",
+        "/listen/radio_entanglements/radio.ogg"
+      ],
+      "outside_additions_unchanged": true
+    },
+    "stations.conf": {
+      "target": "/jails/proxy-in/usr/local/etc/nginx/conf.d/zz-radio-stations.conf",
+      "before_sha256": "daa4dc292d1d1c561f4dd6c6126de399cac969a59550b03b6a3e22ff07476a73",
+      "after_sha256": "ee77d3984e3b9881004166642add6fb3a6084dc42e97a4a7d20426f30e3281fe",
+      "added_paths": [
+        "/radio.ogg",
+        "/listen/radio_skydancer/radio.ogg",
+        "/radio.ogg",
+        "/listen/radio_skydancer/radio.ogg",
+        "/radio.ogg",
+        "/listen/radio_entanglements/radio.ogg",
+        "/radio.ogg",
+        "/listen/radio_entanglements/radio.ogg"
+      ],
+      "outside_additions_unchanged": true
+    },
+    "public.conf": {
+      "target": "/jails/proxy-out/usr/local/etc/nginx/radio-public.conf",
+      "before_sha256": "8713f93245fbd164a0cc9597ad4c421d8b16939ed074e495347e46cd9973df60",
+      "after_sha256": "5030f7f956b648f710ad7d3d6c6a68b6a1b5ae70fa23cc6d0160ae7a6c5bc9b8",
+      "added_paths": [
+        "/listen/radio_skydancer/radio.ogg",
+        "/listen/radio_entanglements/radio.ogg",
+        "/radio.ogg",
+        "/listen/radio_skydancer/radio.ogg",
+        "/listen/radio_skydancer/radio.ogg",
+        "/radio.ogg",
+        "/radio.ogg",
+        "/listen/radio_entanglements/radio.ogg",
+        "/listen/radio_entanglements/radio.ogg",
+        "/radio.ogg"
+      ],
+      "outside_additions_unchanged": true
+    }
+  },
+  "public_passed": true,
+  "finished_utc": "2026-12-25T12:02:27Z"
+}
