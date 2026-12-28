@@ -152,7 +152,8 @@ const submit = async () => {
     }
 
     const { sftp_idle_timeout, ...settings } = form.value;
-    const timeoutChanged = savedTimeout.value !== null && savedTimeout.value !== sftp_idle_timeout;
+    const timeoutChanged =
+        savedTimeout.value !== null && savedTimeout.value !== sftp_idle_timeout;
     await axios({
         method: "PUT",
         url: apiUrl.value,
@@ -161,7 +162,9 @@ const submit = async () => {
 
     notifySuccess(
         timeoutChanged
-            ? $gettext("Changes saved. Restart sftpgo after transfers finish to apply the idle timeout.")
+            ? $gettext(
+                  "Changes saved. Restart sftpgo after transfers finish to apply the idle timeout.",
+              )
             : $gettext("Changes saved."),
     );
     emit("saved");

@@ -114,7 +114,7 @@ final class SettingsController extends AbstractApiCrudController
             $settings->updateSetupComplete();
         }
 
-        if (isset($sftp)) {
+        if (isset($sftp, $timeout)) {
             // Validate and flush first. A failed override write rolls back the database changes.
             $this->em->getConnection()->transactional(function () use ($data, $settings, $context, $sftp, $timeout) {
                 $this->editRecord($data, $settings, $context);

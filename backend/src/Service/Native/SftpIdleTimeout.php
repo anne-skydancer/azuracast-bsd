@@ -63,7 +63,11 @@ final readonly class SftpIdleTimeout
             }
             return self::minutes($values[self::KEY]);
         }
-        $json = json_decode(file_get_contents($dir . '/sftpgo.json'), true, flags: JSON_THROW_ON_ERROR);
+        $contents = file_get_contents($dir . '/sftpgo.json');
+        if ($contents === false) {
+            throw new RuntimeException('Cannot read the SFTP configuration.');
+        }
+        $json = json_decode($contents, true, flags: JSON_THROW_ON_ERROR);
         return self::minutes($json['common']['idle_timeout'] ?? self::DEFAULT_MINUTES);
     }
 

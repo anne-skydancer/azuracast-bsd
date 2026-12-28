@@ -84,7 +84,11 @@ export const useAdminSettingsForm = defineStore("form-admin-settings", () => {
             base_url: { required },
             history_keep_days: { required },
             analytics: { required },
-            sftp_idle_timeout: { required, integer, between: between(0, 153722867) },
+            sftp_idle_timeout: {
+                required,
+                integer,
+                between: between(0, 153722867),
+            },
         },
         {
             validationGroups: (fields) => ({
