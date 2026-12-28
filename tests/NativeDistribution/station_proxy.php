@@ -20,6 +20,15 @@ $environment = new App\Environment([
     'AZURACAST_HTTP_PORT' => 18080, 'AZURACAST_HTTPS_PORT' => 18443,
 ]);
 $writer = new App\Bootstrap\NativeConfiguration($environment); $writer->write();
+// The FreeBSD package defaults to www during a privileged config test. Preserve the actual service identity.
+$user = trim((new Symfony\Component\Process\Process(['/usr/bin/id', '-un']))->mustRun()->getOutput());
+$group = trim((new Symfony\Component\Process\Process(['/usr/bin/id', '-gn']))->mustRun()->getOutput());
+$rendered = file_get_contents($root . '/data/nginx/nginx.conf');
+if (preg_match_all('/^user\s+(.+);$/m', $rendered, $users) !== 1 || $users[1][0] !== "$user $group") {
+    throw new RuntimeException('nginx must explicitly bind its temporary paths to the service identity');
+}
+echo "PASS: nginx names the actual unprivileged user and group\n";
+
 $station = new App\Entity\Station();
 $station->name = 'Station proxy fixture'; $station->short_name = 'station_proxy_fixture';
 $station->radio_base_dir = $root . '/data/stations/fixture';

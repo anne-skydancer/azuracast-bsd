@@ -25,6 +25,15 @@ final class ProcessIdentity
         return $this->uid;
     }
 
+    /** @return array{string, string} Effective account and group of the unprivileged service. */
+    public function getAccountNames(): array
+    {
+        return [
+            trim($this->run(['/usr/bin/id', '-un'])),
+            trim($this->run(['/usr/bin/id', '-gn'])),
+        ];
+    }
+
     public function snapshot(int $pid): ?array
     {
         if ($pid < 2) {

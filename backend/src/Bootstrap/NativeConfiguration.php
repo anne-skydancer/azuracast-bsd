@@ -108,10 +108,19 @@ final readonly class NativeConfiguration
         }
         $nginx = self::replaceTemplate('/^#.*\n/m', $nginx);
         $systemConfig = self::path($values['NATIVE_NGINX_SYSTEM_CONFIG_DIR'] ?? '/usr/local/etc/nginx');
+        // Even nginx -t can chown temp directories to the compiled default (www) when run as root.
+        // The normal unprivileged master already runs as this account and ignores the directive.
+        [$user, $group] = (new ProcessIdentity())->getAccountNames();
+        foreach ([$user, $group] as $name) {
+            if (!preg_match('/^[A-Za-z0-9_.-]+$/D', $name)) {
+                throw new RuntimeException('Unsupported service account or group name for nginx.');
+            }
+        }
         $nginx = strtr($nginx, [
             '/usr/local/etc/nginx/mime.types' => $systemConfig . '/mime.types',
             '/usr/local/etc/nginx/fastcgi_params' => $systemConfig . '/fastcgi_params',
-            'user azuracast;' => '', 'worker_rlimit_nofile 65000;' => '',
+            'user azuracast;' => "user $user $group;",
+            'worker_rlimit_nofile 65000;' => '',
             'worker_connections 65000;' => 'worker_connections 1024;',
             '/var/azuracast/www/web' => $base . '/web', '/var/azuracast/docs' => $base . '/docs',
             '/var/azuracast/storage/acme' => $acmeDirectory,
