@@ -38,8 +38,14 @@ with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
         members[member.name] = (archive.extractfile(member).read(), 0o555 if member.mode & 0o111 else 0o444)
 # Git's release export-ignore excludes Markdown; include the license explicitly from the same commit.
 members['LICENSE.md'] = (subprocess.check_output(['git', 'show', revision + ':LICENSE.md'], cwd=root), 0o444)
-members['.gitinfo'] = (('COMMIT_LONG=' + revision + '\nCOMMIT_DATE="' + date
-                        + '"\nBRANCH=milestone11/native-distribution\n').encode(), 0o444)
+# A detached export or historical SHA has no unambiguous branch. Never label it as a milestone.
+gitinfo = f'COMMIT_LONG={revision}\nCOMMIT_DATE="{date}"\n'
+head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+if revision == head:
+    branch = subprocess.check_output(['git', 'branch', '--show-current'], cwd=root, text=True).strip()
+    if branch and all(c.isascii() and (c.isalnum() or c in '._/-') for c in branch):
+        gitinfo += f'BRANCH={branch}\n'
+members['.gitinfo'] = (gitinfo.encode(), 0o444)
 if 'plugins/.gitkeep' not in members:
     raise RuntimeError('Source archive omitted the required empty plugins directory placeholder')
 source = out / ('azuracast-source-' + revision[:12] + '.tar.gz')
@@ -80,7 +86,7 @@ inputs = {'source_revision': revision, 'source_epoch': epoch, 'manifest': manife
           'artifacts': {'source': artifact(source), 'vendor': artifact(a.vendor),
                         'frontend': artifact(Path(frontend['archive'])),
                         'frontend_notices': artifact(Path(notices['archive']))}}
-tool_revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+tool_revision = head
 tool_hashes = {}
 for name in ['build-package.py', 'package_archive.py']:
     path = root / 'freebsd/distribution' / name
