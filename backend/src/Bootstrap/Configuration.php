@@ -9,6 +9,7 @@ use App\Environment;
 use App\Installer\EnvFiles\AzuraCastEnvFile;
 use App\Installer\EnvFiles\EnvFile;
 use App\Radio\Configuration as RadioConfiguration;
+use App\Service\Native\SftpIdleTimeout;
 use InvalidArgumentException;
 
 /** One native questionnaire contract. Additional environment settings are not questions. */
@@ -40,6 +41,8 @@ final class Configuration
     public static function merge(Environment $environment, array $existing, array $input): array
     {
         $defaults = self::defaults($environment);
+        // Installation setting, separate from the interactive port questionnaire.
+        $defaults[Environment::SFTP_IDLE_TIMEOUT] = SftpIdleTimeout::DEFAULT_MINUTES;
         if (array_diff_key($input, $defaults) !== []) {
             throw new InvalidArgumentException('Unsupported bootstrap configuration field.');
         }
@@ -54,7 +57,8 @@ final class Configuration
         if (!in_array($values['LANG'], $locales, true)) {
             throw new InvalidArgumentException('Select a supported installation language.');
         }
-        foreach (array_keys($defaults) as $key) {
+        $values[Environment::SFTP_IDLE_TIMEOUT] = SftpIdleTimeout::minutes($values[Environment::SFTP_IDLE_TIMEOUT]);
+        foreach (array_keys(self::fields($environment)) as $key) {
             if ($key === 'LANG' || $key === 'NGINX_BLOCK_BOTS') {
                 continue;
             }

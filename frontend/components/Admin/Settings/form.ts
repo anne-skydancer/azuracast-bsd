@@ -1,4 +1,4 @@
-import { required } from "@regle/rules";
+import { between, integer, required } from "@regle/rules";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import {
@@ -25,6 +25,7 @@ type Form = Required<
         | "enable_all_webhooks"
         | "filter_local_user_urls"
         | "check_for_updates"
+        | "sftp_idle_timeout"
         | "acme_email"
         | "acme_domains"
         | "mail_enabled"
@@ -59,6 +60,7 @@ export const useAdminSettingsForm = defineStore("form-admin-settings", () => {
         enable_all_webhooks: true,
         filter_local_user_urls: true,
         check_for_updates: true,
+        sftp_idle_timeout: 15,
         acme_email: "",
         acme_domains: "",
         mail_enabled: false,
@@ -82,6 +84,7 @@ export const useAdminSettingsForm = defineStore("form-admin-settings", () => {
             base_url: { required },
             history_keep_days: { required },
             analytics: { required },
+            sftp_idle_timeout: { required, integer, between: between(0, 153722867) },
         },
         {
             validationGroups: (fields) => ({
@@ -101,6 +104,7 @@ export const useAdminSettingsForm = defineStore("form-admin-settings", () => {
                 ],
                 servicesTab: [
                     fields.check_for_updates,
+                    fields.sftp_idle_timeout,
                     fields.acme_email,
                     fields.acme_domains,
                     fields.mail_enabled,

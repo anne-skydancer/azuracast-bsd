@@ -110,3 +110,31 @@ The native broadcasting profile exercises the actual PostgreSQL, Valkey, FPM, Ng
 Station isolation here is application authorization and independent lifecycle ownership. A shared application Unix UID is not a kernel sandbox against a compromised PHP process or encoder with that UID. Privileged OS administration, actual boot and unrestricted hard-NFS kernel stalls are not qualified by the unprivileged tests.
 
 M11 separates installed configuration and persistent data from package-owned source. See `INSTALLED-CONFIGURATION.md` for the bootstrap/path, failure and lifecycle-ownership contract; installed package/boot qualification remains a distinct gate.
+
+## SFTP idle timeout
+
+Open **System Administration → System Settings → Services → SFTP → Idle Timeout (minutes)**.
+One SFTPGo serves every station. The default is **15**. Enter a whole number such as
+**60** for a longer session, or **0** to disable idle disconnections. Each SSH
+connection has its own activity timer. A file browser can expire while another
+connection is uploading.
+
+**Save Changes** stores the selection without interrupting clients. After transfers
+finish, use **System Administration → Server Status → Services → sftpgo → Restart**.
+Only administrators with service restart permission can perform that action.
+Restarting SFTPGo disconnects its clients. Stations can stay on air.
+
+For a new package installation, the native bootstrap accepts
+`AZURACAST_SFTP_IDLE_TIMEOUT` as an environment input. It seeds
+`common.idle_timeout` in the generated `sftpgo.json`. Existing installations keep
+their configured JSON value until edited. The admin setting takes precedence
+via `env.d/azuracast-idle.env` under the SFTPGo configuration directory.
+The application writes only `SFTPGO_COMMON__IDLE_TIMEOUT` there and leaves
+host keys, hooks, storage locations and the other service options intact.
+Keep this file with the service configuration when restoring backups.
+Avoid setting a competing override for this key in another environment file.
+
+The general settings API exposes `sftp_idle_timeout` when native SFTPGo is configured.
+Use a JSON integer with `PUT /api/admin/settings/general`. Omitting the field
+preserves the current value. The response to `GET` shows the saved value for
+the next start. No application database schema update is required.

@@ -28,6 +28,7 @@ p.add_argument('--media-profile', type=Path)
 p.add_argument('--skip-storage-interruption', action='store_true')
 p.add_argument('--comparison-schema-source')
 p.add_argument('--installed-fixtures', action='store_true')
+p.add_argument('--sftp-idle-only', action='store_true', help='Only exercise the SFTP settings and native reader')
 a = p.parse_args()
 source = Path(__file__).resolve().parents[2]
 out = a.output.resolve()
@@ -141,6 +142,10 @@ try:
     # Values here are generated alphanumerics/absolute fixture paths, not a second application parser.
     (data / 'config/application.env').write_text(''.join(k + '=' + str(v) + '\n' for k, v in settings.items()))
     (data / 'config/application.env').chmod(0o600)
+    if a.sftp_idle_only:
+        result = command('sftp-idle', [php, source / 'tests/NativeDistribution/sftp_idle.php', short])
+        print(result.stdout, end='')
+        raise SystemExit(0)
     command('bootstrap', [php, code / 'backend/bin/bootstrap', '--defaults', '--reinstall'], timeout=180)
     state = json.loads((data / 'bootstrap/state.json').read_text())
     if state['status'] != 'complete':
@@ -200,7 +205,7 @@ try:
 finally:
     # Always attempt every cleanup operation, even if a failed application stop remains fenced.
     cleanup_errors = []
-    if (short / 'data/service-state').exists():
+    if not a.sftp_idle_only and (short / 'data/service-state').exists():
         try:
             command('application-stop', [php, code / 'backend/bin/azuractl', 'stop', '--json'])
         except Exception as error:

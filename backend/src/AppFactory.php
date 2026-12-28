@@ -142,7 +142,7 @@ final class AppFactory
         $_ENV = getenv();
         $rawEnvironment = array_merge(
             array_filter($_ENV),
-            array_intersect_key($_ENV, [Environment::DB_PASSWORD => true]),
+            array_intersect_key($_ENV, [Environment::DB_PASSWORD => true, Environment::SFTP_IDLE_TIMEOUT => true]),
             $rawEnvironment
         );
         $environment = new Environment($rawEnvironment);

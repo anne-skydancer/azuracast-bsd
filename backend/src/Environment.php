@@ -55,6 +55,7 @@ final class Environment
     public const string RELEASE_CHANNEL = 'AZURACAST_VERSION';
 
     public const string SFTP_PORT = 'AZURACAST_SFTP_PORT';
+    public const string SFTP_IDLE_TIMEOUT = 'AZURACAST_SFTP_IDLE_TIMEOUT';
 
     public const string AUTO_ASSIGN_PORT_MIN = 'AUTO_ASSIGN_PORT_MIN';
     public const string AUTO_ASSIGN_PORT_MAX = 'AUTO_ASSIGN_PORT_MAX';

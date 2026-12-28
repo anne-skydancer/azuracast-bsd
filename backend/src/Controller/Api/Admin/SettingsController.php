@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace App\Controller\Api\Admin;
 
+use App\Container\EnvironmentAwareTrait;
 use App\Container\SettingsAwareTrait;
 use App\Controller\Api\AbstractApiCrudController;
+use App\Entity\Api\Error;
 use App\Entity\Api\Status;
 use App\Entity\Settings;
 use App\Http\Response;
 use App\Http\ServerRequest;
 use App\OpenApi;
+use App\Service\Native\SftpIdleTimeout;
 use OpenApi\Attributes as OA;
 use Psr\Http\Message\ResponseInterface;
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
@@ -47,6 +50,7 @@ use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 ]
 final class SettingsController extends AbstractApiCrudController
 {
+    use EnvironmentAwareTrait;
     use SettingsAwareTrait;
 
     protected string $entityClass = Settings::class;
@@ -64,12 +68,14 @@ final class SettingsController extends AbstractApiCrudController
             $context[AbstractNormalizer::GROUPS] = [$group];
         }
 
-        return $response->withJson(
-            $this->toArray(
-                $this->readSettings(),
-                $context
-            )
-        );
+        $data = $this->toArray($this->readSettings(), $context);
+        if ($group === Settings::GROUP_GENERAL || $group === null) {
+            $minutes = (new SftpIdleTimeout($this->environment))->read();
+            if ($minutes !== null) {
+                $data['sftp_idle_timeout'] = $minutes;
+            }
+        }
+        return $response->withJson($data);
     }
 
     public function updateAction(
@@ -85,13 +91,38 @@ final class SettingsController extends AbstractApiCrudController
             $context[AbstractNormalizer::GROUPS] = [$group];
         }
 
+        $data = (array)$request->getParsedBody();
+        $timeout = null;
+        if (array_key_exists('sftp_idle_timeout', $data)) {
+            $timeout = $data['sftp_idle_timeout'];
+            $sftp = new SftpIdleTimeout($this->environment);
+            if (
+                !in_array($group, [null, Settings::GROUP_GENERAL], true)
+                || !is_int($timeout) || $timeout < 0 || $timeout > SftpIdleTimeout::MAX_MINUTES
+                || $sftp->read() === null
+            ) {
+                return $response->withStatus(400)->withJson(
+                    new Error(400, __('Invalid or unavailable SFTP idle timeout.'))
+                );
+            }
+            unset($data['sftp_idle_timeout']);
+        }
+
         $settings = $this->settingsRepo->readSettings();
 
         if ($group === Settings::GROUP_GENERAL && !$settings->isSetupComplete()) {
             $settings->updateSetupComplete();
         }
 
-        $this->editRecord((array)$request->getParsedBody(), $settings, $context);
+        if (isset($sftp)) {
+            // Validate and flush first. A failed override write rolls back the database changes.
+            $this->em->getConnection()->transactional(function () use ($data, $settings, $context, $sftp, $timeout) {
+                $this->editRecord($data, $settings, $context);
+                $sftp->save($timeout);
+            });
+        } else {
+            $this->editRecord($data, $settings, $context);
+        }
 
         return $response->withJson(Status::success());
     }

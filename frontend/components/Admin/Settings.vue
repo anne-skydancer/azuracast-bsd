@@ -37,6 +37,7 @@
                         <settings-security-privacy-tab/>
                         <settings-services-tab
                             :release-channel="data.releaseChannel"
+                            :has-sftp="savedTimeout !== null"
                         />
                         <settings-debugging-tab/>
                     </tabs>
@@ -100,6 +101,7 @@ const { form, r$ } = storeToRefs(formStore);
 const { $reset: resetForm } = formStore;
 
 const formLoading = ref(true);
+const savedTimeout = ref<number | null>(null);
 const error = ref(null);
 
 const { axios } = useAxios();
@@ -133,6 +135,7 @@ const relist = async () => {
 
     const { data } = await axios.get(apiUrl.value);
 
+    savedTimeout.value = data.sftp_idle_timeout ?? null;
     populateForm(data);
     formLoading.value = false;
 };
@@ -148,13 +151,19 @@ const submit = async () => {
         return;
     }
 
+    const { sftp_idle_timeout, ...settings } = form.value;
+    const timeoutChanged = savedTimeout.value !== null && savedTimeout.value !== sftp_idle_timeout;
     await axios({
         method: "PUT",
         url: apiUrl.value,
-        data: form.value,
+        data: timeoutChanged ? { ...settings, sftp_idle_timeout } : settings,
     });
 
-    notifySuccess($gettext("Changes saved."));
+    notifySuccess(
+        timeoutChanged
+            ? $gettext("Changes saved. Restart sftpgo after transfers finish to apply the idle timeout.")
+            : $gettext("Changes saved."),
+    );
     emit("saved");
 };
 </script>

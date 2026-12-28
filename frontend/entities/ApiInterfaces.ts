@@ -1880,6 +1880,8 @@ export type Relay = HasAutoIncrementId & {
 };
 
 export interface Settings {
+    /** Native SFTPGo idle timeout in minutes. Zero disables the idle cutoff. */
+    sftp_idle_timeout?: number;
     app_unique_identifier?: string;
     /**
      * Site Base URL

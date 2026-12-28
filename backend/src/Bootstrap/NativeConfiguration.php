@@ -154,6 +154,7 @@ final readonly class NativeConfiguration
         $sftp['httpd']['templates_path'] = $sftpAssets . '/templates';
         $sftp['httpd']['static_files_path'] = $sftpAssets . '/static';
         $sftp['common']['actions']['execute_on'] = ['pre-upload', 'pre-download', 'upload', 'pre-delete', 'rename'];
+        $sftp['common']['idle_timeout'] = $values[Environment::SFTP_IDLE_TIMEOUT];
         $sftp['common']['temp_path'] = $parent . '/www_tmp/sftpgo_temp';
         $sftp['common']['actions']['hook'] = (string)$internal . '/api/internal/sftp-event';
         $sftp['sftpd']['bindings'][0]['port'] = $values['AZURACAST_SFTP_PORT'];

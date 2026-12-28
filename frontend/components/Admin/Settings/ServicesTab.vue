@@ -38,6 +38,26 @@
             </div>
         </form-fieldset>
 
+        <form-fieldset v-if="hasSftp">
+            <template #label>
+                {{ $gettext('SFTP') }}
+            </template>
+            <div class="row g-3">
+                <form-group-field
+                    id="edit_form_sftp_idle_timeout"
+                    class="col-md-6"
+                    :field="r$.sftp_idle_timeout"
+                    input-type="number"
+                    :input-attrs="{ min: 0, step: 1, max: 153722867 }"
+                    :label="$gettext('Idle Timeout (minutes)')"
+                    :description="$gettext('Applies to all stations. The default is 15 minutes. Enter 0 to disable idle disconnections.')"
+                />
+                <div class="col-md-6 align-self-center">
+                    {{ $gettext('After saving, restart sftpgo from the Services panel in System Administration. Restarting disconnects SFTP clients, so wait for transfers to finish.') }}
+                </div>
+            </div>
+        </form-fieldset>
+
         <form-fieldset>
             <template #label>
                 {{ $gettext('LetsEncrypt') }}
@@ -276,6 +296,7 @@ import IconIcSend from "~icons/ic/baseline-send";
 
 const props = defineProps<{
     releaseChannel: string;
+    hasSftp: boolean;
 }>();
 
 const { getApiUrl } = useApiRouter();

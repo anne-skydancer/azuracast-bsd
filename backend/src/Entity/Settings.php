@@ -21,7 +21,16 @@ use Stringable;
 use Symfony\Component\Serializer\Attribute as Serializer;
 
 #[
-    OA\Schema(schema: "Settings", type: "object"),
+    OA\Schema(schema: "Settings", type: "object", properties: [
+        new OA\Property(
+            property: 'sftp_idle_timeout',
+            description: 'Native SFTP idle timeout in minutes. Zero disables the cutoff. Applies at SFTPGo startup.',
+            type: 'integer',
+            minimum: 0,
+            maximum: \App\Service\Native\SftpIdleTimeout::MAX_MINUTES,
+            example: 15
+        ),
+    ]),
     ORM\Entity,
     ORM\Table(name: 'settings'),
     Attributes\Auditable
